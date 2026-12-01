@@ -19,7 +19,7 @@ from a session transcript.
 | 9 catalogues | 318 | no | no | 1,968 words (old) |
 | 10 variants, QTL | 355 | no | no | 2,072 words (old) |
 | 11 transcript to protein | 316 | no | no | 2,669 words (old) |
-| 12 proteoforms, drugs | 115 | yes | yes | 5,839 words |
+| 12 proteoforms, drugs | 135 | yes, incl. BRAF block | yes | 5,839 words |
 | 13 accounting | — | — | — | 1,279 words (old) |
 
 All seven CI gates pass. `verify_claims.py` passes on chapter 7: 312 claims, 0
@@ -27,36 +27,52 @@ problems, after this pass widened sixteen records' `evidence.lines`.
 
 ## Done since the pause: the BRAF case, 2026-12-01
 
-The user asked whether Poulikakos et al. 2011 was reachable in the corpus and
-wanted the case used in the cancer chapter. It was already anchored in chapter
-12, carrying a conflict with a 2024 report that attributes the same shortened
-BRAF messages to genomic deletions rather than to splicing. A pass tried to
-settle that and narrowed it without closing it.
+The user asked whether Poulikakos et al. 2011 was reachable and wanted the case
+used in the cancer chapter. A first pass concluded the origin of the shortened
+BRAF transcripts was contested and wrote that into chapters 6 and 12. The user
+then supplied four PDFs, two of which were abstract-only in the corpus. They
+reverse that conclusion.
 
-What it found. The splicing account has exactly one proposed lesion, a
-substitution at the intron 8 branch point. An independent Australian group,
-Pupo et al. 2017, sequenced that position in three resistant patients carrying
-the transcript and found wild-type sequence in all of them. That paper was not
-in this project. The same group reports that the variants alone do not confer
-MEK-inhibitor resistance, so patients on a BRAF plus MEK combination rarely
-acquire resistance this way. Johnson et al. 2018 found the same exon loss as a
-genomic deletion, six years before the 2024 paper, but present it as a separate
-mechanism rather than a reattribution. Salton et al. 2015, the paper supplying
-the splicing mechanism, shares three authors with Poulikakos et al. 2011, so it
-is one programme and not a confirmation.
+What they show. Whole-genome sequencing of the parental melanoma line and of the
+resistant C3 clone, the clone the splicing account was worked out in, finds a
+deletion covering the exons the shortened message lacks, confirmed by a genomic
+PCR product crossing the breakpoint. Five resistant lines carry four distinct
+shortened messages between them and a deletion in each line matching its own
+missing exons. The one lesion the splicing account proposed is present in that
+clone, failed to reproduce across five reporter constructs, and was not found to
+be a branch point when branch points in that intron were mapped experimentally.
+The array copy-number result that originally excluded a deletion was worded as
+an absence of evidence.
 
-Where it lands. Contested, not resolved. The book may not call BRAF a second
-example of a drug selecting a splice isoform, and may not call it settled
-genomic either. Two things stand whatever the origin is: the dimerisation
-mechanism, and six of nineteen patients progressing on vemurafenib against none
-of twenty-seven unexposed tumours.
+Where it lands. Resolved for the cell models, open for patients. Deletions were
+found in two of the three relevant patient tumours and in none of the other
+five, and the authors decline to claim they are universal. One conflict outlives
+the resolution: the 2024 paper concludes splicing drugs cannot help here without
+testing one, while an earlier paper measured that two such drugs lower the
+resistant message specifically and block resistant tumours in mice.
 
-What would settle it. A copy-number or breakpoint assay on the C3 SKMEL-239
-clone, the one line the splicing mechanism was worked out in. The 2024 paper is
-abstract-only here and no citing paper held in the corpus says whether its
-models include that clone, so this needs the full text from outside.
+What the chapter may no longer say. Not that BRAF is a second example of a drug
+selecting a splice isoform. Not that the case is open. Not "about thirty per
+cent", since the published counts range from thirteen per cent upward across
+cohorts that share authors. And not that the drug selects rather than induces:
+that is unestablished for BRAF, and it must stop being presented as parallel to
+CD19, where pre-existence is measured.
 
-Seven records added, DRG-119 to DRG-125, none reviewed by a second agent.
+Twenty records now, DRG-127 to DRG-146, less DRG-129 which was removed as a
+duplicate of DRG-077. Reviewed by two agents, whose reports are in
+`research/reviews/ch12/`. Their corrections are applied: six claims were
+narrowed, one record deleted, two notes that put this project's reasoning into
+authors' mouths now say so. 135 claims verify with 0 problems.
+
+The four PDFs are in the user's paperclip clipboard at `/clipboard/braf/`, not
+the public corpus, so `verify_claims.py` gained a clipboard branch. A new
+local-only `scripts/check_external_overlap.py` compares records and prose
+against full source text, which the CI gates cannot see because they only hold
+twenty-five-word quotes. It reports no shared wording outside a stored quote.
+
+Chapter prose for 6 and 12 was being written by two agents from the records when
+this entry was last updated; if the chapters still carry the "contested"
+framing, that step did not finish.
 
 ## The next five things, in order
 
