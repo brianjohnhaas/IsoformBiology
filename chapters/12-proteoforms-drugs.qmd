@@ -3,11 +3,13 @@
 ::: {.callout-warning}
 ## First draft
 Written from `research/12-proteoforms-drugs.yml` and not yet reviewed by a
-second reader. Four of its sources are FDA regulatory documents and one is a
-trial registry record, cited as primary evidence for an approval and its trials.
-Eight sources are abstract-only, and those carry the proteoform-scale estimate,
-two of the historical cases and both reports of a genomic cause for the BRAF
-transcripts.
+second reader, except for the BRAF section, whose records two readers checked
+against their sources. Four of its sources are FDA regulatory documents and one
+is a trial registry record, cited as primary evidence for an approval and its
+trials. Six sources are abstract-only, and those carry the proteoform-scale
+estimate and two of the historical cases. Four of the BRAF sources reached this
+book as PDFs rather than through the corpus, so their line references point to a
+private document store and cannot be followed from a public copy.
 :::
 
 A drug binds a molecule with a particular shape, and @sec-what-changes showed
@@ -465,72 +467,87 @@ CD20-negative samples [@kermani2026cd20nono]. An antigen-escape isoform should
 do the opposite. Neither paper addresses the other, and the two were read from
 a preprint and a journal article respectively.
 
-### BRAF, where the cause of the transcript is disputed
+### BRAF, a deletion mistaken for splicing
 
-Two things about the second-best-known case are not in doubt. Shortened BRAF
-messages, missing the exons that encode the RAS-binding domain, were recovered
+Two findings about the BRAF case have survived everything else. Shortened BRAF
+messages, lacking the exons that encode the RAS-binding domain, were recovered
 from six of nineteen melanoma patients progressing on vemurafenib. None of
-twenty-seven tumours from patients never given the drug carried them, nor did
-two patients with intrinsic resistance [@poulikakos2011braf]. The shorter
-kinase resists for a reason that has been pinned down. Vemurafenib inhibited it
-and the full-length protein at similar concentrations in vitro, so the drug
-reaches it. Blocking dimerisation restored sensitivity in cells, which places
-the resistance in RAS-independent dimerisation [@poulikakos2011braf]. That much
-holds whatever produces the message.
+twenty-seven tumours from patients never given the drug carried them, and
+neither did two patients with intrinsic resistance [@poulikakos2011braf]. A
+second group, sharing no author with the first, found the same messages in
+twelve of thirty-eight progressing tumours [@rizos2014brafresistance]. The
+resistance those messages carry was pinned down early. Vemurafenib inhibited the
+shorter kinase and the full-length protein at similar concentrations in vitro,
+so the drug reaches it. Blocking dimerisation restored sensitivity in cells,
+which places the resistance in RAS-independent dimerisation
+[@poulikakos2011braf]. Neither finding depends on what produces the message.
 
-What produces it was read as splicing from a negative result. Array-based
-copy-number profiling of the BRAF locus in the resistant clones showed no
-somatic deletion there. The patient tumours were not profiled that way
-[@poulikakos2011braf]. A candidate lesion followed four years later, from the
-same programme rather than a second group. Three authors are common to the two
-papers. Comparing one vemurafenib-resistant clone against its parent line
-turned up a single C-to-G substitution, fifty-one nucleotides upstream of the
-intron 8 acceptor, at a predicted branch point and on the mutant allele only
-[@salton2015braf]. Its positive evidence is a reporter construct. A minigene
-holding BRAF exons 3, 4, 8 and 9 roughly doubled its output of the shortened
-form when the substitution was present, at the expense of the full one
-[@salton2015braf].
+What produced it was read as splicing, from a negative result. Copy-number
+profiling of the BRAF locus in the resistant clones showed no sign of a deletion
+inside the gene [@poulikakos2011braf; @genomicdeletions2024altbraf]. Patient
+tumours were never profiled that way [@poulikakos2011braf]. A candidate lesion
+arrived four years later. One resistant clone differed from its parent by a
+C-to-G substitution fifty-one nucleotides upstream of the intron 8 acceptor, at
+a predicted branch point and on the mutant allele alone [@salton2015braf]. Its
+positive evidence was a minigene in which the substitution roughly doubled the
+shortened form [@salton2015braf].
 
-That substitution was then looked for in patients and not found. An independent
-group, sharing no author with either earlier paper, sequenced the intron 8
-branch point and the exon 9 acceptor in three patients resistant to a BRAF
-inhibitor. Their progressing tumours carried the exon 4 to 8 deleted
-transcript. Both positions were wild-type in every tumour, before treatment and
-at progression [@pupo2017brafintronic]. Prediction tools did not score the base
-as a broken branch point either, and among sixty-six disease-causing branch
-point mutations the splicing-altering ones sit on the conserved adenine
-[@pupo2017brafintronic]. That argument is prediction rather than measurement.
+The measurement that could decide it came in 2024, on the same pair of lines.
+Whole-genome sequencing of the melanoma line and its resistant clone found read
+depth falling away across part of two introns in the clone alone, with reads
+matching both introns at once. Amplifying that region from genomic DNA gave a
+product that read from one intron into the other [@genomicdeletions2024altbraf].
+Five vemurafenib-resistant lines, carrying four different messages between them,
+each held a deletion of its own. In each line the missing DNA covered just those
+exons its own message lacked [@genomicdeletions2024altbraf].
 
-The result removes the mechanism the splicing account had proposed, and it
-settles less than that sounds. Those authors still attribute the transcripts to
-splicing, driven by a cis-acting change they could not identify. The wild-type
-allele is transcribed and processed normally, while the shortened messages come
-only from the mutant copy [@pupo2017brafintronic]. An intragenic deletion
-predicts a cis-acting change there too. Wild-type sequence at one junction also
-leaves a deletion with breakpoints elsewhere untouched.
+The substitution is real, and it is not the cause. It sits in the resistant
+clone's own genome, and the group that found it there could not reproduce the
+splicing change credited to it, across several cell lines and five reporter
+constructs [@genomicdeletions2024altbraf]. Branch points in that intron had
+already been mapped directly, by sequencing the looped intermediates splicing
+leaves behind. The proposed position was not among them, in the normal or the
+resistant version of the sequence [@ajiro2015brafbranchpoints]. The clone also
+carries a second change in the same intron, about four hundred bases further
+from the junction [@ajiro2015brafbranchpoints].
 
-The genomic route exists, and how much of the case it takes is open. One
-patient progressing on dabrafenib with trametinib had lost BRAF exons 2 to 8
-from the DNA at progression. A large melanoma series held ten further internal
-deletions, 0.4 per cent of melanomas examined [@brafinternaldeletions2018].
-That report offers its deletions as a mechanism analogous to the shortened
-messages, not as their explanation. Its frequency counts all melanomas examined
-rather than resistant ones, and it shares an author with the 2011 paper. Only
-one source read here reattributes the known variants. That 2024 report found
-matching deletions in melanoma cell models and in tumours expressing the
-variants, and the variants themselves in BRAF wild-type and untreated melanoma
-[@genomicdeletions2024altbraf]. Both genomic reports reach this book as
-abstracts, so neither method can be checked.
+In patient material the evidence is thinner. A pan-cancer screen of 2,835
+metastatic samples found eight producing one of the shortened messages. Three of
+those carried the mutation the drugs target. Reads compatible with a deletion
+appeared in two of the three, a melanoma and a breast cancer, and in none of the
+other five [@genomicdeletions2024altbraf]. Those two had the deepest coverage of
+this stretch of the gene [@genomicdeletions2024altbraf]. The authors say
+themselves that tumours are mixtures, and the sequencing too shallow to show a
+deletion behind every such message [@genomicdeletions2024altbraf]. An earlier
+progression biopsy had tied such a deletion to the shortened message in one
+tumour, with the reading frame undisturbed [@brafinternaldeletions2018].
 
-The clinical stake is smaller than in the single-agent era. Expressing the
-variants does not make a melanoma resistant to MEK inhibition, and patients
-given both inhibitors together rarely acquire resistance this way, which leaves
-less for a splicing-directed drug to treat [@pupo2017brafintronic]. That
-prospect is not nil, since the patient above carried the exon loss while
-progressing on two drugs at once [@brafinternaldeletions2018]. BRAF stays in
-this chapter as a resistance mechanism whose origin is contested. What would
-decide it is the DNA of resistant patient tumours carrying the shortened
-message, read for an internal deletion rather than inferred from clones.
+The case does not carry this section's theme. In the 2024 report the shortened
+messages also turn up in tumours from patients given neither drug, and in
+tumours lacking the mutation the drugs target [@genomicdeletions2024altbraf].
+The same authors leave open that the drugs promote the rearrangements in the
+first place [@genomicdeletions2024altbraf]. Pre-existence was measured for CD19
+[@dam2026cd19exon2] and has not been measured here.
+
+One disagreement survives the resolution of the main question. The 2024 report
+concludes that drugs acting on splice site selection cannot restore the normal
+message, or the sensitivity that depends on it, and it tests no such drug
+[@genomicdeletions2024altbraf]. Two such drugs had already been measured in the
+resistant clone. Each lowered the resistant form of the message, leaving the
+normal junction in the same cells unaffected. The resistant cells were more
+sensitive to one of them than their parent. In mice the other blocked tumour
+formation by the resistant cells alone [@salton2015braf]. A deletion still
+leaves a junction to be spliced, so the two need not conflict. That is this
+book's reading, not either paper's finding.
+
+The case is kept here for a different reason now: the RNA work was not wrong.
+What no assay in that work could do was separate an exon skipped during splicing
+from an exon missing from the DNA, because both leave the same junction in the
+same reading frame. The copy-number array meant to tell them apart returned an
+absence of evidence. That was taken for evidence of absence for thirteen years.
+This reading of the case is the book's own, stated in no paper cited here. It
+reaches past BRAF: any isoform called from RNA alone invites the same confusion
+wherever the DNA has not been read at matching resolution.
 
 ### Soluble decoys
 
