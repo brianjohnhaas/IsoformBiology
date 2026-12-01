@@ -56,7 +56,31 @@ def corpus_root(doc_id: str) -> str:
         return "/trials"
     if re.fullmatch(r"[OPQ][0-9][A-Z0-9]{3}[0-9](-\d+)?", doc_id):
         return "/proteins"
+    if doc_id.startswith("usr_"):
+        return CLIPBOARD_ROOT
     return "/papers"
+
+
+# Documents the user supplied as PDFs live in their private paperclip clipboard
+# rather than in the public corpus, and carry usr_ identifiers. They are real
+# full text and a claim may cite them, but two things differ. The folder is part
+# of the path, and `cat --lines` answers "Document not found" on them while
+# `grep` works. So a clipboard quote is checked by searching the document for it
+# instead of reading the cited line and testing containment, which also confirms
+# the quote sits on the line the record claims. Quotes containing parentheses
+# cannot be checked this way: paperclip's grep does not honour -F for them.
+CLIPBOARD_ROOT = "/clipboard/braf"
+
+
+def clipboard_quote(doc_id: str, lines: str, quote: str) -> tuple[bool, str]:
+    """Is `quote` in this clipboard document, and on which line label."""
+    res = subprocess.run(
+        ["paperclip", "grep", "-n", "-F", quote,
+         f"{CLIPBOARD_ROOT}/{doc_id}/content.lines"],
+        capture_output=True, text=True, timeout=120,
+    )
+    labels = re.findall(r"^L(\d+):", res.stdout or "", re.M)
+    return bool(labels), ",".join(f"L{x}" for x in labels)
 
 
 _FIRST_LABEL: dict[str, int] = {}
@@ -182,8 +206,18 @@ def main() -> int:
 
             if quote and lines and doc_id and len(quote.split()) <= MAX_QUOTE_WORDS:
                 try:
-                    body = fetch(doc_id, lines)
-                    if quote not in body:
+                    if doc_id.startswith("usr_"):
+                        if "(" in quote or ")" in quote:
+                            fails.append("clipboard quote contains parentheses, "
+                                         "which paperclip grep cannot match")
+                        else:
+                            found, where = clipboard_quote(doc_id, lines, quote)
+                            if not found:
+                                fails.append("QUOTE NOT FOUND in document")
+                            elif not (set(re.findall(r"L\d+", where))
+                                      & set(re.findall(r"L\d+", lines))):
+                                fails.append(f"quote is at {where}, record cites {lines}")
+                    elif quote not in fetch(doc_id, lines):
                         fails.append("QUOTE NOT FOUND in cited lines")
                 except Exception as exc:  # noqa: BLE001
                     fails.append(f"could not read source: {exc}")
