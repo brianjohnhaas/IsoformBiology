@@ -1500,6 +1500,9 @@ claims:
   confidence: high
   figure_idea: 'A horizontal exon map of BRAF with one row per resistant patient, shading the exons each variant
     has lost. Six rows, four different deletion boundaries, one shared consequence: the RAS-binding domain is gone.'
+  note: STILL STANDS AFTER THE 2026-12-01 REVERSAL, and it is one of the two things that does. The frequency and
+    the before-and-after contrast are measurements of the transcript and do not depend on what produces it. Use
+    this record, not DRG-077, when the chapter says these forms are enriched under treatment.
 - id: DRG-077
   claim: The shortened BRAF protein was originally reported as a splicing product rather than a deleted gene, on
     the evidence that array-based copy-number profiling of the BRAF locus in the vemurafenib-resistant melanoma
@@ -1522,6 +1525,13 @@ claims:
     anchor: https://paperclip.gxl.ai/citations/papers/PMC3266695#L20
     quote: array CGH data suggested no evidence of an intragenic somatic deletion within the BRAF gene
   confidence: high
+  note: Corrected 2026-12-01 after a second records review. WORTH QUOTING FOR ITS HEDGING, and this is the record
+    to use for it. The 2011 authors wrote that the array data suggested no evidence of a deletion, which is weaker
+    than an exclusion, and the 2024 whole-genome result at DRG-127 shows the caution was warranted. A record DRG-129
+    was briefly added on 2026-12-01 saying the same thing from the same line of the same paper, and was removed
+    as a duplicate of this one. The 2024 authors' own account of why the array missed it is cell heterogeneity hiding
+    a deletion carried by part of the population, which is DRG-128's source at its L91; any argument from the resolution
+    of the array is this project's inference and must be written as such.
 - id: DRG-078
   claim: The shorter BRAF kinase does not resist because the drug cannot reach it. Vemurafenib inhibited the truncated
     and the full-length kinase at similar concentrations in vitro, and introducing a mutation that blocks dimerisation
@@ -1567,13 +1577,17 @@ claims:
   confidence: high
   figure_idea: A close-up of one intron's three-prime end showing branch point, polypyrimidine tract and acceptor,
     with the substituted base marked and the two cryptic branch points further upstream that it brings into use.
+  note: 'MOSTLY OVERTURNED ON 2026-12-01, and this record must not be used to illustrate that a splicing change
+    can have a single-base cause. The substitution is real and is present in the resistant clone, confirmed independently
+    at DRG-144. What has gone is its causal role, on three counts: its effect did not reproduce across five reporter
+    constructs, DRG-131; experimental mapping of branch points in that intron did not find this position to be one,
+    DRG-142; and the clone carries a deletion that accounts for the transcript without it, DRG-127.'
 - id: DRG-080
   claim: The splicing account of these resistance-associated BRAF messages was overturned for the cell models it
-    was built in. A 2024 report sequenced the genomes of five resistant melanoma lines and found in each one a deletion
-    removing just the exons that line's shortened message lacks, including in the clone the original account came
-    from. The same report found matching deletions in two patient tumours, and found the shortened messages in tumours
-    never exposed to either drug.
-  topic: 'counter-evidence: the BRAF variants may be genomic after all'
+    was built in. A 2024 report traced each shortened message to a deletion in the gene rather than to a choice
+    between splice sites, and also found such deletions in two patient tumours that were producing the shortened
+    messages, one a melanoma and one a breast cancer.
+  topic: 'BRAF variants: the splicing account overturned in the models it came from'
   source:
     doc_id: usr_43dc345219f1
     title: Genomic deletions explain the generation of alternative BRAF isoforms conferring resistance to MAPK inhibitors
@@ -1598,9 +1612,13 @@ claims:
   note: 'THE HEADLINE RECORD FOR THE RESOLUTION; the detail is in DRG-127 to DRG-135 and the chapter should rest
     on those rather than on this summary. Upgraded from abstract-only to full text on 2026-12-01. Source supplied
     by the user as a PDF on 2026-12-01 and held in the paperclip clipboard at /clipboard/braf/, not in the public
-    corpus. Keep two limits in view: the cell-line evidence is strong and the patient evidence is two tumours out
-    of eight that expressed the message, DRG-133, and the authors themselves decline to claim the deletions are
-    universal, DRG-134. The senior author is a splicing specialist, which is worth knowing when weighing a paper
+    corpus. Corrected 2026-12-01 after a records review checked every claim against the source. An earlier version
+    of this claim said the paper sequenced the genomes of five resistant lines. It does not say that: whole-genome
+    sequencing is named for the parental line and the C3 clone at L65 and for two further resistant lines at L92,
+    while breakpoints are reported for five lines in all, some by PCR and Sanger sequencing rather than by sequencing
+    a genome. Keep two limits in view: the cell-line evidence is strong and the patient evidence is two tumours
+    out of eight that expressed the message, DRG-133, and the authors themselves decline to claim the deletions
+    are universal, DRG-134. The senior author is a splicing specialist, which is worth knowing when weighing a paper
     that argues a celebrated splicing case is not one.'
 - id: DRG-081
   claim: Two PD-L1 splice forms lacking the transmembrane domain were recovered from the relapsed tumours of two
@@ -2639,10 +2657,11 @@ claims:
     transcripts are not spliced. These same authors still attribute them to splicing by an unidentified cis-acting
     change, which is DRG-122. A genomic deletion on the mutant allele is also not excluded by a wild-type read here:
     Sanger sequencing of a bulk tumour is dominated by the intact allele, and a deletion breakpoint may lie outside
-    the span they sequenced. SUPERSEDED IN PART ON 2026-12-01. The case is no longer open: DRG-127 reports the deletion
-    in the clone itself. This record keeps its value as the patient half of the argument, and it now reads consistently
-    with DRG-131, which finds the same substitution present in the resistant clone''s DNA. Absent in these patients,
-    present in that clone, and without a reproducible effect in either: the substitution is not the cause.'
+    the span they sequenced. SUPERSEDED IN PART ON 2026-12-01 by DRG-127, which reports a deletion in the clone
+    itself. This record keeps its value as the patient half of the argument, and it now reads consistently with
+    DRG-131, which finds the same substitution present in the resistant clone''s DNA. Absent in these patients,
+    present in that clone, and without an effect that reproduced when it was tested in reporters: the substitution
+    is not the cause.'
   figure_idea: Two tracks of the same intron drawn above each other, the clone where the substitution was found
     and the patient tumours where it was looked for and absent, with the position tested marked on both.
 - id: DRG-120
@@ -2670,7 +2689,10 @@ claims:
   note: 'tier: prediction and comparative sequence argument, not measurement. It is recorded because it explains
     why the same authors doubted the mechanism rather than merely failing to find it, and the prediction scores
     they report are in their own Table 1 at L22 to L31. They also report that the equivalent position is degenerate
-    across mammals, which is on the same line.'
+    across mammals, which is on the same line. The prediction argument here now points the same way as a measurement.
+    DRG-142 reports that branch points in this intron were mapped experimentally and that this position was not
+    among them, which is stronger than the prediction-tool argument this record rests on. Prefer DRG-142 and keep
+    this as support.'
 - id: DRG-121
   claim: The clinical weight of the BRAF variants fell when treatment changed. Expressing them does not make a melanoma
     resistant to MEK inhibition, and patients given a BRAF inhibitor together with a MEK inhibitor rarely acquire
@@ -2697,7 +2719,10 @@ claims:
     experiment in a supplementary figure this corpus does not hold. The second half rests on their reference 11,
     a separate combination-therapy cohort, so it is secondhand here. Poulikakos et al. 2011 predicted exactly this
     at L27, proposing MEK inhibitors with vemurafenib to prevent resistance by this mechanism, which makes the outcome
-    a confirmed prediction rather than a reversal.'
+    a confirmed prediction rather than a reversal. INDEPENDENCE CAVEAT ADDED 2026-12-01: the combination-treated
+    cohort here is the same Sydney programme as DRG-136, not a separate group. Also no longer the whole picture,
+    since three combination-treated tumours carrying these deletions are now on record, two at DRG-133 and one at
+    DRG-123.'
   figure_idea: One timeline of melanoma practice with the share of acquired resistance attributed to BRAF variants
     on it, single-agent era against combination era, and the point where the mechanism stopped being common marked.
 - id: DRG-122
@@ -2726,7 +2751,9 @@ claims:
     on the mutant allele is satisfied by a splice-site change and by an intragenic genomic deletion equally. The
     authors'' own conclusion on the same line is that the cause is cis-acting and unidentified, which is as far
     as the evidence went in 2017. The allele specificity itself is theirs secondhand, cited to Poulikakos et al.
-    2011 and Rizos et al. 2014.'
+    2011 and Rizos et al. 2014. The unidentified cis-acting alteration these authors invoke has since been identified,
+    and it is a deletion rather than a splicing variant: DRG-127 and DRG-130. This record is now best read as the
+    splicing account''s last position before it was resolved.'
 - id: DRG-123
   claim: The same loss of the RAS-binding region occurs as a DNA lesion. A patient progressing on dabrafenib with
     trametinib carried an internal genomic deletion removing BRAF exons 2 to 8 in the progression biopsy, and a
@@ -2757,12 +2784,16 @@ claims:
     resolved from Crossref, not from this corpus, whose record carries none. The large series is a commercial sequencing
     cohort, so 0.4 per cent is what a DNA panel called, not what a dedicated search for intragenic deletions would
     find. The 0.4 per cent denominator is all melanomas examined, not resistant melanomas, so it cannot be set against
-    the roughly 30 per cent of resistant patients reported to express the shortened transcripts. Both figures in
-    this claim sit on the same abstract line as the single-patient result. UPDATED 2026-12-01: full text is now
-    held at /clipboard/braf/usr_302497547ad7, so the method is no longer unknown. It was a hybrid-capture panel
-    sequencing the exons of 315 genes and the introns of 28. DRG-140 and DRG-141 carry what the full text adds,
-    including RNA confirmation in the index patient and the 2,439-melanoma denominator. The sentence above saying
-    direct support for the reattribution is one abstract is now out of date; see DRG-127.'
+    the the frequency figure discussed at DRG-139 of resistant patients reported to express the shortened transcripts.
+    Both figures in this claim sit on the same abstract line as the single-patient result. UPDATED 2026-12-01: full
+    text is now held at /clipboard/braf/usr_302497547ad7, so the method is no longer unknown. It was a hybrid-capture
+    panel sequencing the exons of 315 genes and the introns of 28. DRG-140 and DRG-141 carry what the full text
+    adds, including RNA confirmation in the index patient and the 2,439-melanoma denominator. The sentence above
+    saying direct support for the reattribution is one abstract is now out of date; see DRG-127. Corrected 2026-12-01
+    after a records review checked every claim against the source. One detail from the full text that bears on reading
+    the case as resistance to the combination: the progression lesion that was sequenced was removed about two months
+    after the MEK inhibitor had been stopped, while the patient was on the BRAF inhibitor with an immune checkpoint
+    antibody added.'
   figure_idea: A single gene diagram with the deleted span drawn twice, once as missing DNA and once as a skipped
     block in the message, to show that the finished transcript looks the same either way.
 - id: DRG-124
@@ -2812,7 +2843,10 @@ claims:
   note: 'Recorded because the heterogeneity is what a writing pass needs and the original record of this result,
     DRG-076, gives only the six of nineteen fraction. The four patterns are listed on the same line as the fraction.
     Do not present the heterogeneity as evidence for either cause: distinct genomic deletion breakpoints and distinct
-    cryptic splicing outcomes both produce it, and no source in this corpus makes that argument either way.'
+    cryptic splicing outcomes both produce it, and no source in this corpus makes that argument either way. ITS
+    INSTRUCTION IS NOW STALE. This record warned against using the variety of transcript boundaries as evidence
+    about mechanism. That variety is now evidence, because each boundary tracks a different deletion in the same
+    gene, DRG-130. The warning applied when the only available explanation was a shared splicing lesion.'
 - id: DRG-126
   claim: The 2018 deletion report does not reattribute the known transcripts. Its authors present the genomic deletion
     as a new mechanism of resistance, analogous to the BRAF fusions and splice variants already described, rather
@@ -2841,11 +2875,11 @@ claims:
     it shows the 2018 authors were not claiming to have explained the 2011 transcripts, and so the book should not
     credit them with it.'
 - id: DRG-127
-  claim: The question of what produces the shortened BRAF messages was settled by sequencing the whole genome of
-    the melanoma line they were first found in, alongside its drug-resistant clone. In the resistant clone alone,
-    read depth fell away across part of two introns, and reads appeared that matched both of those introns at once.
-    Amplifying that region from genomic DNA gave a product whose sequence ran from one intron straight into the
-    other, at the position the read alignment had predicted.
+  claim: What produces the shortened BRAF messages was established by sequencing the whole genome of the melanoma
+    line they were first found in, alongside its drug-resistant clone. In the resistant clone alone, read depth
+    fell away across part of two introns, and reads appeared that matched both of those introns at once. Amplifying
+    that region from genomic DNA gave a product whose sequence ran from one intron straight into the other, at the
+    position the read alignment had predicted.
   topic: 'BRAF variants: a deletion found in the DNA of the clone the splicing account came from'
   source:
     doc_id: usr_43dc345219f1
@@ -2863,17 +2897,19 @@ claims:
     anchor: https://paperclip.gxl.ai/citations/clipboard/braf/usr_43dc345219f1#L91
     quote: consistent with the presence of a large intragenic deletion occurring between introns 3 and 8
   confidence: high
-  note: 'TIER: direct measurement, and the decisive one. This is the assay whose absence the earlier record set
-    called the open question. It is made on the same resistant clone the 2011 splicing account was worked out in,
-    which is why it settles rather than merely contradicts. Source supplied by the user as a PDF on 2026-12-01 and
-    held in the paperclip clipboard at /clipboard/braf/, not in the public corpus. Full text, so details beyond
-    the abstract are citable. NAMING DISCREPANCY to carry carefully: this paper calls the parental line SKMEL-293
-    throughout, while the 2011 paper calls it SKMEL-239. Grounds for treating them as one line are strong and should
-    be stated rather than assumed: the paper cites the 2011 work as its source for the models, uses the same clone
-    name C3, credits the Solit and Rosen laboratory, and describes the same transcript missing exons 4 to 8 and
-    the same intron 8 substitution. Do not silently normalise the spelling, and do not alter it inside a quote.'
+  note: 'TIER: direct measurement, and the decisive one. The authors'' own summary of its weight is that it changes
+    the prevailing paradigm, which is the register to write in; avoid saying the paper settles the question in those
+    words. This is the assay whose absence the earlier record set called the open question. It is made on the same
+    resistant clone the 2011 splicing account was worked out in, which is why it settles rather than merely contradicts.
+    Source supplied by the user as a PDF on 2026-12-01 and held in the paperclip clipboard at /clipboard/braf/,
+    not in the public corpus. Full text, so details beyond the abstract are citable. NAMING DISCREPANCY to carry
+    carefully: this paper calls the parental line SKMEL-293 throughout, while the 2011 paper calls it SKMEL-239.
+    Grounds for treating them as one line are strong and should be stated rather than assumed: the paper cites the
+    2011 work as its source for the models, uses the same clone name C3, credits the Solit and Rosen laboratory,
+    and describes the same transcript missing exons 4 to 8 and the same intron 8 substitution. Do not silently normalise
+    the spelling, and do not alter it inside a quote.'
   figure_idea: One gene diagram with two tracks beneath it. The upper track shows sequencing depth across the parental
-    line, flat. The lower track shows the resistant clone, with depth falling to nothing between two marked points,
+    line, level. The lower track shows the resistant clone, with depth dropping away between two marked points,
     and a few reads drawn spanning the gap.
 - id: DRG-128
   claim: The same 2024 report states what the original attribution to splicing rested on. An array-based comparison
@@ -2896,39 +2932,13 @@ claims:
     anchor: https://paperclip.gxl.ai/citations/clipboard/braf/usr_43dc345219f1#L36
     quote: did not find evidence of intragenic deletions, the production of BRAF3-9 was attributed to AS
   confidence: high
-  note: This is the 2024 authors' account of the 2011 reasoning, not the 2011 paper's own words. DRG-129 records
+  note: This is the 2024 authors' account of the 2011 reasoning, not the 2011 paper's own words. DRG-077 records
     the 2011 wording directly, and the two agree. Source supplied by the user as a PDF on 2026-12-01 and held in
     the paperclip clipboard at /clipboard/braf/, not in the public corpus. Full text, so details beyond the abstract
     are citable.
-- id: DRG-129
-  claim: The 2011 exclusion of a DNA cause was reported as an absence rather than as a positive finding. Its authors
-    wrote that looking at the gene's locus in array copy-number data suggested no evidence of a somatic deletion
-    inside the gene.
-  topic: 'BRAF variants: how the original paper worded its exclusion of a deletion'
-  source:
-    doc_id: PMC3266695
-    title: RAF inhibitor resistance is mediated by dimerization of aberrantly spliced BRAF(V600E)
-    authors: Poulikakos, P. I.; Persaud, Y.; Janakiraman, M.; Kong, X.; Ng, C.; Moriceau, G.; Shi, H.; Atefi, M.;
-      Titz, B.; Gabay, M. T.; Salton, M.; Dahlman, K. B.; Tadi, M.; Wargo, J. A.; Flaherty, K. T.; Kelley, M. C.;
-      Misteli, T.; Chapman, P. B.; Sosman, J. A.; Graeber, T. G.; Ribas, A.; Lo, R. S.; Rosen, N.; Solit, D. B.
-    journal: Nature
-    year: 2011
-    doi: 10.1038/nature10662
-    bibkey: poulikakos2011braf
-  evidence:
-    text_access: full_text
-    lines: L20
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC3266695#L20
-    quote: by array CGH data suggested no evidence of an intragenic somatic deletion within the BRAF gene
-  confidence: high
-  note: Worth quoting in the book for its hedging. The authors wrote that the data 'suggested no evidence', which
-    is weaker than an exclusion, and the 2024 result shows the caution was warranted. An array of that era compares
-    copy number in windows far wider than the deletion, so a single-copy loss of a few tens of kilobases in part
-    of a population is near its detection floor. That reading of why it was missed is the 2024 authors' explanation,
-    recorded at DRG-133's note, and it is a rationale rather than a measurement.
 - id: DRG-130
-  claim: Five vemurafenib-resistant melanoma lines, each carrying a different one of the shortened messages, each
-    turned out to carry a different deletion in the gene. In every pair the stretch of DNA missing from the resistant
+  claim: Five vemurafenib-resistant melanoma lines, between them producing four different shortened messages, each
+    turned out to carry a deletion of its own in the gene. In every pair the stretch of DNA missing from the resistant
     line covered just the exons absent from that line's message.
   topic: 'BRAF variants: five lines, five deletions, each matching its own transcript'
   source:
@@ -2947,11 +2957,17 @@ claims:
     anchor: https://paperclip.gxl.ai/citations/clipboard/braf/usr_43dc345219f1#L92
     quote: For each pair, a genomic deletion precisely encompassing the skipped exons was observed
   confidence: high
-  note: This is what makes the result hard to explain any other way. A shared splicing defect would not produce
-    a different deletion in each line whose boundaries track that line's own missing exons. It also absorbs DRG-125,
+  note: 'This is what makes the result hard to explain any other way. A shared splicing defect would not produce
+    a different deletion in each line whose boundaries track that line''s own missing exons. It also absorbs DRG-125,
     which recorded four different transcript boundaries among six patients as a puzzle for a single splicing lesion;
-    the puzzle now has an answer. Source supplied by the user as a PDF on 2026-12-01 and held in the paperclip clipboard
-    at /clipboard/braf/, not in the public corpus. Full text, so details beyond the abstract are citable.
+    the puzzle now has an answer. Corrected 2026-12-01 after a records review checked every claim against the source.
+    TWO CORRECTIONS. The five lines carry FOUR distinct messages, not five: the same form appears in two of the
+    lines, at L63 and L92, so do not write five lines and five different transcripts. And DO NOT NAME WHICH OF THE
+    TWO SUBLINES OF THE 1205Lu PARENT CARRIES WHICH FORM: the paper assigns them one way at L63 and the other way
+    round at L92, and this project cannot tell which is correct. Whether the two lines sharing a form have different
+    breakpoints is shown only in a figure panel whose text did not survive extraction, so it is not citable. Source
+    supplied by the user as a PDF on 2026-12-01 and held in the paperclip clipboard at /clipboard/braf/, not in
+    the public corpus.'
 - id: DRG-131
   claim: The substitution that had been proposed as the splicing cause is present in the resistant clone's own genome,
     and the group that found it there could not reproduce the splicing change it was reported to cause. They tried
@@ -2969,8 +2985,8 @@ claims:
     bibkey: genomicdeletions2024altbraf
   evidence:
     text_access: full_text
-    lines: L75,L76
-    anchor: https://paperclip.gxl.ai/citations/clipboard/braf/usr_43dc345219f1#L75
+    lines: L65,L76
+    anchor: https://paperclip.gxl.ai/citations/clipboard/braf/usr_43dc345219f1#L76
     quote: we could not reproduce this effect using a variety of cell lines and 5 different minigene reporters
   confidence: high
   note: 'READ THIS TOGETHER WITH DRG-119 OR IT LOOKS LIKE A CONTRADICTION. The substitution is in this clone''s
@@ -2978,14 +2994,16 @@ claims:
     the substitution not being the cause: it rides along in this one clone, which also carries the deletion, and
     is simply not present in the patients. This is also a failed replication of the minigene experiment recorded
     at DRG-124, and it is a genuinely independent one, sharing no authors with it. The 2024 authors thank the originators
-    for the reporter, so they tested the same construct among others. Source supplied by the user as a PDF on 2026-12-01
-    and held in the paperclip clipboard at /clipboard/braf/, not in the public corpus. Full text, so details beyond
-    the abstract are citable.'
+    for sharing their reporter, at L134 and L181, so the same construct was probably among those tested; that it
+    was is this project''s inference and not a statement in the paper. Corrected 2026-12-01 after a records review
+    checked every claim against the source. The line set previously included a figure legend that supports none
+    of this. Source supplied by the user as a PDF on 2026-12-01 and held in the paperclip clipboard at /clipboard/braf/,
+    not in the public corpus. Full text, so details beyond the abstract are citable.'
 - id: DRG-132
-  claim: In every resistant line examined, the shortened message came only from the mutant copy of the gene and
-    never from the normal copy. The authors read that as pointing to an alteration in the DNA of that one copy rather
-    than to any change in the machinery the cell splices with, since a change in the machinery would have no way
-    to tell the two copies apart.
+  claim: In the resistant lines where the two copies of the gene could be told apart, the shortened message came
+    from the mutant copy and not the normal one. The authors read that as pointing to an alteration in the DNA of
+    that one copy rather than to a change in the machinery the cell splices with, on the grounds that a change in
+    the machinery would be unlikely to discriminate between the two copies.
   topic: 'BRAF variants: the transcript comes from one allele only, which points at the DNA'
   source:
     doc_id: usr_43dc345219f1
@@ -3007,11 +3025,17 @@ claims:
     is the allele restriction; the inference is that the cause is local to that allele. It does not by itself distinguish
     a deletion from a cis-acting splicing variant, which is why DRG-127 and DRG-130 carry the weight. Source supplied
     by the user as a PDF on 2026-12-01 and held in the paperclip clipboard at /clipboard/braf/, not in the public
-    corpus. Full text, so details beyond the abstract are citable.
+    corpus. Full text, so details beyond the abstract are citable. Corrected 2026-12-01 after a records review checked
+    every claim against the source. The claim previously said the message never came from the normal copy in every
+    line. One of the five lines carries the mutation on both copies, at L64, so in that line there is no comparison
+    to make. The reasoning is also the authors' own and is worded by them as what a trans-acting change would be
+    unlikely to do, not as something it could not do.
 - id: DRG-133
-  claim: In patient material the picture is thinner than in the cell lines. Screening 2,835 metastatic tumour samples
-    found eight expressing one of the shortened messages, and sequencing found a deletion in two of those eight.
-    Those two were the samples sequenced most deeply across the gene.
+  claim: In patient material the picture is thinner than in the cell lines. A screen of 2,835 metastatic tumour
+    samples across many cancer types found eight that produced one of the shortened messages, and only three of
+    those eight carried the mutation the drugs target. Sequencing reads compatible with a deletion were found in
+    two of those three, a melanoma and a breast cancer, and in none of the other five tumours. The two were the
+    samples with the deepest coverage of this part of the gene.
   topic: 'BRAF variants: in patients the deletion was found in two of eight transcript-positive tumours'
   source:
     doc_id: usr_43dc345219f1
@@ -3025,20 +3049,30 @@ claims:
     bibkey: genomicdeletions2024altbraf
   evidence:
     text_access: full_text
-    lines: L97
-    anchor: https://paperclip.gxl.ai/citations/clipboard/braf/usr_43dc345219f1#L97
+    lines: L96,L97
+    anchor: https://paperclip.gxl.ai/citations/clipboard/braf/usr_43dc345219f1#L96
     quote: Of the 8 tumor samples, evidence for intragenic deletions
   confidence: high
-  note: THE WEAK HALF OF THE 2024 PAPER, AND THE BOOK MUST NOT OVERSTATE IT. A deletion was found in two of eight.
+  note: 'THE WEAK HALF OF THE 2024 PAPER, AND THE BOOK MUST NOT OVERSTATE IT. A deletion was found in two of eight.
     For the other six the authors offer insufficient sequencing depth as the reason, which is a rationale and not
     a result. Their own limitations paragraph, DRG-134, concedes they cannot show the deletions are universal. The
     strong claim is about the cell lines; in patients the honest statement is that the deletion has been seen where
     there was depth to see it. Source supplied by the user as a PDF on 2026-12-01 and held in the paperclip clipboard
-    at /clipboard/braf/, not in the public corpus. Full text, so details beyond the abstract are citable.
+    at /clipboard/braf/, not in the public corpus. Full text, so details beyond the abstract are citable. Corrected
+    2026-12-01 after a records review checked every claim against the source. Three further corrections, all in
+    the direction of weakening it. The screen is pan-cancer and not a melanoma series, so the denominator of 2,835
+    is not comparable with any cohort of resistant melanomas. The patient-level evidence is read alignments the
+    authors describe as compatible with a deletion, with no confirmation by PCR and sequencing of the kind done
+    in the cell lines, and the figure legends say the deletions potentially explain the messages. And the coverage
+    comparison is relative, within this region, not a statement that these were the most deeply sequenced samples
+    overall. Corrected 2026-12-01 after a second records review. The denominator that matters is three and not eight:
+    five of the eight tumours did not carry the mutation at all, and no deletion was found in any of them. Writing
+    ''two of eight'' understates the hit rate among the relevant tumours and overstates the breadth of the search
+    at the same time.'
 - id: DRG-134
-  claim: The authors of the 2024 report state their own limits. Tumours are mixtures of cells and the sequencing
-    of them is not deep enough, so they cannot say how common the shortened messages are, nor show that a deletion
-    lies behind every one of them.
+  claim: The authors of the 2024 report state their own limits. Because tumours are mixtures of cells and the sequencing
+    of them is not deep enough, they say it is difficult to estimate how common the shortened messages are, or to
+    establish that a deletion lies behind every one of them.
   topic: 'BRAF variants: the 2024 authors'' own statement of what they cannot show'
   source:
     doc_id: usr_43dc345219f1
@@ -3061,8 +3095,8 @@ claims:
     at /clipboard/braf/, not in the public corpus. Full text, so details beyond the abstract are citable.
 - id: DRG-135
   claim: The shortened messages also appear in tumours from patients who never received either drug, and in tumours
-    lacking the mutation the drugs are aimed at. The authors take this to mean that deletions in this stretch of
-    the gene arise on their own, with the drug selecting the cells that carry them rather than causing them.
+    lacking the mutation the drugs are aimed at. The authors take this to mean that alterations in this stretch
+    of the gene are common enough to arise without any selection pressure.
   topic: 'BRAF variants: the same transcripts occur without the drug and without the target mutation'
   source:
     doc_id: usr_43dc345219f1
@@ -3080,17 +3114,20 @@ claims:
     anchor: https://paperclip.gxl.ai/citations/clipboard/braf/usr_43dc345219f1#L116
     quote: the detection of altBRAF in treatment-naive
   confidence: high
-  note: This matters for how the chapter frames the whole case. The drug does not create the form, and on this evidence
-    it does not even create the lesion; it selects cells in which the lesion is already present. That keeps the
-    example inside the chapter's theme of selection among forms already there, even though the form turns out to
-    be made by a deletion rather than by splicing. Source supplied by the user as a PDF on 2026-12-01 and held in
-    the paperclip clipboard at /clipboard/braf/, not in the public corpus. Full text, so details beyond the abstract
-    are citable.
+  note: 'This matters for how the chapter frames the whole case, but it does NOT settle whether the drug creates
+    the lesion. Corrected 2026-12-01 after a records review checked every claim against the source. AN EARLIER VERSION
+    OF THIS CLAIM SAID THE AUTHORS READ THIS AS THE DRUG SELECTING THE LESION RATHER THAN CAUSING IT. The paper
+    says the opposite of that exclusivity: at L117 it calls it conceivable that the drugs promote rearrangements
+    of this kind which are then followed by selection, and offers that as an explanation for why the deletion is
+    always on the mutant copy. It lists the question as unresolved. So the book may say the lesion can arise without
+    the drug, and may not say the drug does not cause it. The weaker statement is still enough for the chapter''s
+    theme of selection among forms already present, which is independently supported for this case by DRG-078 and
+    by the caveat in the 2011 paper recorded in the leads.'
 - id: DRG-136
   claim: A separate group, with no authors in common with the one that first described them, found the shortened
     messages in twelve of thirty-eight progressing tumours. The study examined fifty-nine tumours from thirty patients
     treated with either of the two BRAF inhibitors then in use.
-  topic: 'BRAF variants: an independent patient frequency'
+  topic: 'BRAF variants: an independent frequency, counted per progressing tumour'
   source:
     doc_id: usr_da02758a0830
     title: 'BRAF inhibitor resistance mechanisms in metastatic melanoma: spectrum and clinical impact'
@@ -3114,10 +3151,19 @@ claims:
     patients while its result says twelve of thirty-eight progressing tumours, and it does not reconcile the two.
     Use the tumour figure and the thirty-patient cohort size; do not quote the patient percentage. Source supplied
     by the user as a PDF on 2026-12-01 and held in the paperclip clipboard at /clipboard/braf/, not in the public
-    corpus. Full text, so details beyond the abstract are citable.'
+    corpus. Full text, so details beyond the abstract are citable. Corrected 2026-12-01 after a records review checked
+    every claim against the source. A patient-level count appears to be recoverable from the paper''s own per-patient
+    table, which a reviewer read as nine of thirty patients, close to the thirty-one per cent the discussion states.
+    This project has not checked that table itself and the record therefore does not assert it; anyone who wants
+    a patient figure must verify it first. On the relationship to DRG-119: that paper''s authors are almost all
+    authors of this one, and a reviewer reports that it names three patients by number and cites this cohort for
+    them, which would make its patients a subset of these. The corpus record for that paper is too short to confirm
+    it, so treat the two as one programme without asserting the patient overlap.'
 - id: DRG-137
-  claim: In that same independent cohort the shorter messages carried only the mutant form of the altered codon,
-    while full-length message from the same tumours carried both the mutant and the normal form.
+  claim: In that same independent cohort the shorter messages carried only one version of the altered codon, the
+    mutant one, confirmed by a blot in which an antibody specific to the mutant protein picked up the shortened
+    product. Full-length message in the matched biopsies taken before treatment usually carried both versions, which
+    the authors read as both copies of the gene being spliced correctly at that stage.
   topic: 'BRAF variants: the allele restriction was visible in patients in 2014'
   source:
     doc_id: usr_da02758a0830
@@ -3135,11 +3181,16 @@ claims:
     anchor: https://paperclip.gxl.ai/citations/clipboard/braf/usr_da02758a0830#L75
     quote: shorter BRAF transcripts were always homozygous for BRAFV600
   confidence: high
-  note: A nice point for the book. The allele restriction that the 2024 paper uses to argue for a DNA cause was
-    on record in patients ten years earlier, read off RNA alone, and at the time was taken as a feature of the splicing.
-    The observation did not change; what changed was the explanation available for it. Source supplied by the user
-    as a PDF on 2026-12-01 and held in the paperclip clipboard at /clipboard/braf/, not in the public corpus. Full
-    text, so details beyond the abstract are citable.
+  note: 'A nice point for the book. The allele restriction that the 2024 paper uses to argue for a DNA cause was
+    on record in patients, read off RNA alone, and at the time was taken as a feature of the splicing. The observation
+    did not change; what changed was the explanation available for it. Corrected 2026-12-01 after a records review
+    checked every claim against the source. Two corrections. The two-version result is from the matched PRE-TREATMENT
+    biopsies and not from the progressing tumours, and the paper hedges it as what was usually seen. And the priority
+    point belongs to the 2011 paper, not to this one: it is at L27 of PMC3266695. QUOTE CAUTION: the stored quote
+    reads ''homozygous for BRAFV600'', and this paper uses BRAFV600 elsewhere to mean the position rather than the
+    mutant form, so read literally the quote is ambiguous and must not be put in front of a reader as it stands.
+    The mutant reading is what the same line supports, through the antibody result. Source supplied by the user
+    as a PDF on 2026-12-01 and held in the paperclip clipboard at /clipboard/braf/, not in the public corpus.'
 - id: DRG-138
   claim: A third series put the frequency lower, finding the shortened messages in six of forty-eight progressing
     tumours, counting only those for which matched pre-treatment tumour RNA was available.
@@ -3160,15 +3211,17 @@ claims:
     anchor: https://paperclip.gxl.ai/citations/clipboard/braf/usr_277e2cb81eaa#L30
     quote: were detected in 6 of 48
   confidence: high
-  note: 'NOT INDEPENDENT OF THE 2011 PAPER: eight authors are on both bylines, including its first author. It also
-    draws part of its material from the same Australian institute as DRG-136 and shares two authors with it. So
-    the three published frequencies are not three independent cohorts, and the book must not line them up as agreement
-    or as replication. The denominator is also narrower than it looks, being restricted to tumours with matched
-    pre-treatment RNA. Source supplied by the user as a PDF on 2026-12-01 and held in the paperclip clipboard at
-    /clipboard/braf/, not in the public corpus. Full text, so details beyond the abstract are citable.'
+  note: 'NOT INDEPENDENT OF THE 2011 PAPER: eight authors are on both bylines, and this paper''s own first author
+    is among them. It also draws part of its material from the same Australian institute as DRG-136 and shares two
+    authors with it. So the three published frequencies are not three independent cohorts, and the book must not
+    line them up as agreement or as replication. The denominator is also narrower than it looks, being restricted
+    to tumours with matched pre-treatment RNA. Source supplied by the user as a PDF on 2026-12-01 and held in the
+    paperclip clipboard at /clipboard/braf/, not in the public corpus. Full text, so details beyond the abstract
+    are citable.'
 - id: DRG-139
-  claim: The figure of up to thirty per cent of treated patients, often repeated for this route to resistance, is
-    carried in the 2024 report as a citation of three earlier papers rather than as anything measured in it.
+  claim: The figure of up to thirty per cent of patients, often repeated for this route to resistance, is carried
+    in the 2024 report as a citation of three earlier papers rather than as anything measured in it, and it is stated
+    for patients on a BRAF inhibitor alone.
   topic: 'BRAF variants: where the thirty per cent figure comes from'
   source:
     doc_id: usr_43dc345219f1
@@ -3187,16 +3240,20 @@ claims:
     quote: emerging in up to 30% of melanoma patients under BRAFi
   confidence: high
   note: DO NOT WRITE 'ABOUT THIRTY PER CENT' IN THE BOOK. The phrase is 'up to', so it is the top of a range, and
-    the published members of that range are six of nineteen, twelve of thirty-eight and six of forty-eight, the
-    last being thirteen per cent. Two of the three cited sources are the papers at DRG-136 and DRG-138; the third
-    is a 2015 paper not held here. Since those cohorts are not mutually independent, see DRG-138, the honest statement
-    is a range across overlapping series, not a central estimate. Source supplied by the user as a PDF on 2026-12-01
-    and held in the paperclip clipboard at /clipboard/braf/, not in the public corpus. Full text, so details beyond
-    the abstract are citable.
+    the published frequencies are six of nineteen, twelve of thirty-eight and six of forty-eight, the last being
+    thirteen per cent. Corrected 2026-12-01 after a records review checked every claim against the source. THE PROVENANCE
+    IN AN EARLIER VERSION OF THIS NOTE WAS WRONG. The three sources cited at this point are the 2011 paper, the
+    cohort at DRG-136, and a 2015 paper by Johnson and colleagues that is not held here. The cohort at DRG-138 is
+    NOT among them, so its six of forty-eight is not a member of the range this figure summarises. Note also that
+    the same figure appears elsewhere in the paper with different sources attached, so 'three' is specific to this
+    sentence. Since none of the cited cohorts is independent of all the others, and the 2015 paper shares authors
+    with DRG-136 as well, the honest statement is a range across overlapping series and not a central estimate.
+    Source supplied by the user as a PDF on 2026-12-01 and held in the paperclip clipboard at /clipboard/braf/,
+    not in the public corpus.
 - id: DRG-140
-  claim: In the 2018 patient case the deletion and the shortened message were demonstrated in the same tumour. The
-    breaks lay in two introns, the DNA between them was lost without disturbing the reading frame, and sequencing
-    the RNA confirmed a single shortened message rather than a fusion with another gene.
+  claim: In the 2018 patient case the deletion and the shortened message were tied together in the same tumour.
+    The breaks lay in two introns, the DNA between them was lost without disturbing the reading frame, and sequencing
+    the RNA showed that what resulted was an internal deletion rather than a fusion with another gene.
   topic: 'BRAF variants: a deletion and its transcript shown together in one patient'
   source:
     doc_id: usr_302497547ad7
@@ -3237,10 +3294,142 @@ claims:
     anchor: https://paperclip.gxl.ai/citations/clipboard/braf/usr_302497547ad7#L32
     quote: Among 2439 melanomas, 10 additional BRAF internal deletions were identified
   confidence: high
-  note: THE DENOMINATOR IS ALL MELANOMAS SEQUENCED, NOT RESISTANT ONES, so this figure must never be set beside
-    a frequency measured in progressing tumours such as DRG-136 or DRG-138. Most of those 2,439 were presumably
-    never treated with a BRAF inhibitor. Source supplied by the user as a PDF on 2026-12-01 and held in the paperclip
-    clipboard at /clipboard/braf/, not in the public corpus. Full text, so details beyond the abstract are citable.
+  note: 'THE DENOMINATOR IS ALL MELANOMAS SEQUENCED, NOT RESISTANT ONES, so this figure must never be set beside
+    a frequency measured in progressing tumours such as DRG-136 or DRG-138. Corrected 2026-12-01 after a records
+    review checked every claim against the source. Whether most of those melanomas were untreated is a presumption
+    and not in the paper, which gives no treatment status for them, so the book must not state it as fact. The ten
+    deletions are also not ten copies of one lesion: they remove different sets of exons from one another and from
+    the index case.'
+- id: DRG-142
+  claim: The position proposed as the branch point behind the splicing change was tested by mapping branch points
+    in that intron directly, through sequencing the looped intermediates that splicing produces. The position was
+    not among the branch points found, in either the normal or the resistant version of the sequence.
+  topic: 'BRAF variants: branch point mapping did not find a branch point at the proposed position'
+  source:
+    doc_id: PMC4687071
+    title: Vemurafenib-resistant BRAF selects alternative branch points different from its wild-type BRAF in intron
+      8 for RNA splicing
+    authors: Ajiro, M.; Zheng, Z.-M.
+    journal: Cell and Bioscience
+    year: 2015
+    doi: 10.1186/s13578-015-0061-7
+    bibkey: ajiro2015brafbranchpoints
+  evidence:
+    text_access: full_text
+    lines: L26
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4687071#L26
+    quote: was not mapped as an authentic BP in this study
+  confidence: high
+  note: 'A measurement where DRG-120 had only a prediction, and it is independent of both the splicing programme
+    and the 2024 group by authorship. These authors took the cells from the group that proposed the substitution,
+    so the materials are shared and the analysis is not. They did not conclude the substitution was irrelevant:
+    they proposed instead that it interferes with proteins binding that region. That proposal is not supported by
+    any measurement recorded here, and the deletion at DRG-127 explains the transcript without it.'
+- id: DRG-143
+  claim: The construct used to show that the resistant sequence favours the shorter message was not an intact copy
+    of the region. It was a hybrid in which the start of one intron was joined directly to the end of the intron
+    eight exons further along, with the intervening DNA left out.
+  topic: 'BRAF variants: the in vitro splicing substrate already had the intervening DNA removed'
+  source:
+    doc_id: PMC4687071
+    title: Vemurafenib-resistant BRAF selects alternative branch points different from its wild-type BRAF in intron
+      8 for RNA splicing
+    authors: Ajiro, M.; Zheng, Z.-M.
+    journal: Cell and Bioscience
+    year: 2015
+    doi: 10.1186/s13578-015-0061-7
+    bibkey: ajiro2015brafbranchpoints
+  evidence:
+    text_access: full_text
+    lines: L30
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4687071#L30
+    quote: has a chimeric intron 3 and intron 8 of which the intron 3 5
+  confidence: high
+  note: THIS IS THE PROJECT'S READING AND NOT A STATEMENT IN THE PAPER, so write it as an observation about the
+    construct and not as the authors' conclusion. The authors built the hybrid for a practical reason, to keep an
+    in vitro substrate short, and had no reason in 2015 to think the arrangement mattered. What it means after DRG-127
+    is that their substrate already had the topology a genomic deletion produces. So the experiment shows that this
+    arrangement is spliced efficiently, which is not in dispute, rather than showing that an intact transcript skips
+    the exons. Note also that it carries both intron 8 substitutions, so it does not isolate either.
+- id: DRG-144
+  claim: The resistant clone carries two changes in that intron rather than one, a second about four hundred bases
+    further from the junction than the proposed branch point.
+  topic: 'BRAF variants: the resistant clone carries two intron 8 substitutions'
+  source:
+    doc_id: PMC4687071
+    title: Vemurafenib-resistant BRAF selects alternative branch points different from its wild-type BRAF in intron
+      8 for RNA splicing
+    authors: Ajiro, M.; Zheng, Z.-M.
+    journal: Cell and Bioscience
+    year: 2015
+    doi: 10.1186/s13578-015-0061-7
+    bibkey: ajiro2015brafbranchpoints
+  evidence:
+    text_access: full_text
+    lines: L19
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4687071#L19
+    quote: harbor both -435 C-to-A and -51 C-to-G mutations within the BRAF intron 8
+  confidence: high
+  note: A third source confirming the proposed substitution is present in this clone, after DRG-079 and DRG-131,
+    and from a group independent of both in authorship. It also shows the clone was never a clean test of one variant.
+    For the chapter the useful point is that the clone accumulated several changes at this locus, which is what
+    a rearranged region looks like.
+- id: DRG-145
+  claim: Two drugs that interfere with splice site selection reduced the resistant form of the message in the resistant
+    clone while leaving the normal junction in the same cells unaffected. The resistant cells were more sensitive
+    to one of them than their parent line, and in mice the other blocked tumour formation by the resistant cells
+    while not affecting the parent line.
+  topic: 'BRAF variants: splicing modulators lowered the resistant message and blocked resistant tumours'
+  source:
+    doc_id: PMC4435825
+    title: Inhibition of vemurafenib-resistant melanoma by interference with pre-mRNA splicing
+    authors: Salton, M.; Kasprzak, W. K.; Voss, T.; Shapiro, B. A.; Poulikakos, P. I.; Misteli, T.
+    journal: Nature Communications
+    year: 2015
+    doi: 10.1038/ncomms8103
+    bibkey: salton2015braf
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L21,L26
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4435825#L21
+    quote: the formation of tumors by vemurafenib-resistant cells was effectively blocked in the presence of SSA
+  confidence: high
+  note: 'THE MOST INTERESTING THING LEFT IN THIS CASE, and the file had filed it under therapeutics rather than
+    mechanism. These are measurements and they survive the reversal untouched: what changed is the explanation of
+    where the message comes from, not whether these drugs reduce it. The specificity is the part to keep, since
+    the resistant junction fell and the normal one in the same cells did not. Set this against DRG-146, which asserts
+    the opposite clinical conclusion without testing it.'
+- id: DRG-146
+  claim: The 2024 report concludes from its own finding that drugs acting on splice site selection will not restore
+    the normal message or the drug sensitivity that depends on it. It reaches that conclusion without testing such
+    a drug.
+  topic: 'BRAF variants: the 2024 paper''s clinical conclusion goes beyond what it tested'
+  source:
+    doc_id: usr_43dc345219f1
+    title: Genomic deletions explain the generation of alternative BRAF isoforms conferring resistance to MAPK inhibitors
+      in melanoma
+    authors: Aya, F.; Lanuza-Gracia, P.; González-Pérez, A.; Bonnal, S.; Mancini, E.; López-Bigas, N.; Arance, A.;
+      Valcárcel, J.
+    journal: Cell Reports
+    year: 2024
+    doi: 10.1016/j.celrep.2024.114048
+    bibkey: genomicdeletions2024altbraf
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L113
+    anchor: https://paperclip.gxl.ai/citations/clipboard/braf/usr_43dc345219f1#L113
+    quote: splicing modulatory drugs will not restore the splicing patterns of BRAF
+  confidence: high
+  note: 'A CONFLICT THAT OUTLIVES THE RESOLUTION, and the chapter should say so rather than close the case tidily.
+    This paper argues that because the cause is a deletion, splicing drugs are beside the point. DRG-145 measured
+    that those drugs lower the resistant message specifically and block resistant tumours in mice. Both can be true:
+    a deletion leaves a junction that is still spliced, so a drug acting on splice site selection can still act
+    on it. THAT RECONCILIATION IS THIS PROJECT''S INFERENCE and neither paper states it, so it must be written as
+    reasoning and not as a finding. What is citable is the contrast between an untested prediction and a measurement.
+    Source supplied by the user as a PDF on 2026-12-01 and held in the paperclip clipboard at /clipboard/braf/,
+    not in the public corpus.'
 leads:
 - note: 'The Nature Reviews Genetics review is abstract-only in this corpus, so only its abstract-level statements
     are cited. Its author list and journal were not in meta.json and are marked RESOLVE_FROM_DOI for scripts/resolve_metadata.py
@@ -3435,23 +3624,26 @@ leads:
 
     '
 - note: 'RESOLVED 2026-12-01, and the resolution reverses what this file said earlier the same day. The shortened
-    BRAF messages are produced by genomic deletions, not by alternative splicing, in every cell model that has been
-    sequenced for it. The decisive measurement is DRG-127: whole-genome sequencing of the parental melanoma line
-    and of the resistant C3 clone, the clone the 2011 splicing account was worked out in, showing read depth falling
-    away across two introns in the resistant clone and a genomic PCR product whose sequence crosses the breakpoint.
-    DRG-130 adds five lines with five different deletions, each matching the exons its own message lacks. DRG-131
-    adds that the one lesion the splicing account ever proposed is present in that clone and that its reported effect
-    did not reproduce across five reporter constructs. The array copy-number result that originally excluded a deletion,
-    DRG-128 and DRG-129, was stated as an absence of evidence and was wrong. WHAT SURVIVES REGARDLESS: the dimerisation
-    mechanism, and the enrichment of these forms under treatment, DRG-077 and DRG-078. WHAT IS STILL NOT SETTLED:
-    whether a deletion lies behind every such message in patients. In patients the deletion has been shown in two
-    of eight transcript-positive tumours, DRG-133, and the authors decline to claim universality, DRG-134.'
-  why: 'It decides what the book may call this case, and the answer changed. BRAF is no longer an example of a drug
-    selecting a splice isoform. It is the cautionary case: an RNA-level observation attributed to splicing because
-    a low-resolution DNA assay found nothing, and corrected thirteen years later by sequencing the same clone. For
-    a book about isoform biology that is the more useful lesson, and it is the reason to keep the case rather than
-    drop it. Note that the drug still selects rather than induces, DRG-135, so the case stays inside the chapter''s
-    theme.'
+    BRAF messages are produced by genomic deletions, not by selection between splice sites, in every cell model
+    that has been looked at properly. The decisive measurement is DRG-127: whole-genome sequencing of the parental
+    melanoma line and of the resistant C3 clone, the clone the 2011 splicing account was worked out in, showing
+    coverage dropping across two introns in the resistant clone and a genomic PCR product whose sequence crosses
+    the breakpoint. DRG-130 adds five resistant lines, four distinct shortened messages between them, and a deletion
+    in each line matching the exons its own message lacks. Whole genomes were read for three of those resistant
+    lines, not five; the rest rests on PCR and Sanger sequencing of the breakpoints, and an earlier version of this
+    lead got that wrong. The splicing account''s one proposed lesion is dead on three counts, DRG-131, DRG-142 and
+    DRG-144. The array copy-number result that originally excluded a deletion was worded as an absence of evidence,
+    DRG-077. WHAT SURVIVES REGARDLESS: the dimerisation mechanism, DRG-078, and the frequency and before-and-after
+    contrast at DRG-076. An earlier version of this lead credited DRG-077 with the enrichment, which is wrong; DRG-077
+    is the overturned array reasoning. WHAT IS STILL NOT SETTLED: whether a deletion lies behind every such message
+    in patients. Deletions were found in two of the three relevant patient tumours and in none of the other five,
+    DRG-133, and the authors decline to claim universality, DRG-134. AND ONE CONFLICT OUTLIVES THE RESOLUTION: DRG-146
+    against DRG-145, on whether splicing drugs can do anything here.'
+  why: It decides what the book may call this case, and the answer changed. BRAF is no longer an example of a drug
+    selecting a splice isoform. It is the case where the RNA evidence was right and the cause attributed to it was
+    wrong for thirteen years, which for a book about isoform biology is the more useful lesson and the reason to
+    keep the case rather than drop it. SEE THE SEPARATE LEAD ON WHAT THE CHAPTER MAY SAY ABOUT SELECTION, because
+    this case can no longer carry that argument on its own.
 - note: The 2024 genomic-deletion paper also reports these isoforms in BRAF wild-type melanoma and in melanoma never
     exposed to MAPK inhibitors, now anchored as DRG-135 from full text. FULL TEXT IS NOW HELD, supplied by the user
     as a PDF on 2026-12-01 and parsed into the paperclip clipboard at /clipboard/braf/usr_43dc345219f1. The earlier
@@ -3463,8 +3655,13 @@ leads:
     exclude that the BRAF splice variants were expressed in small amounts before treatment and then selected under
     continuous drug. Set beside DRG-072 on pre-existing CD19 exon 2 skipping, neither anchor case has demonstrated
     de novo induction of an isoform, only enrichment of one.'
-  why: It fixes what the chapter may claim. 'The drug selects an isoform the tumour was already making' is supported;
-    'the tumour switches isoform under the drug' is not, in either case.
+  why: 'It fixes what the chapter may claim, and an earlier version of this lead got it wrong by calling the selection
+    reading supported. A result that cannot exclude pre-existing expression supports neither reading: not that the
+    drug selects a form already present, and not that the tumour switches. For BRAF the honest position after the
+    2026-12-01 reversal is that neither is established, and the 2024 authors explicitly leave open that the drugs
+    promote the rearrangements themselves, DRG-135. THE TWO ANCHOR CASES ARE THEREFORE NOT PARALLEL AND MUST NOT
+    BE WRITTEN AS THOUGH THEY WERE: for CD19 the pre-existence is measured, DRG-072, so the selection theme survives
+    there on evidence. On BRAF it is an open question.'
 - note: 'Sotillo et al. 2015, doc_id 62242331, L1, abstract-only, frame the mechanism as selection for pre-existing
     alternatively spliced CD19 isoforms with a compromised CAR epitope, and report that exon 2 skipping bypasses
     exon 2 mutations and allows a truncated CD19 that fails to trigger CAR killing but partly rescues the defects
@@ -3707,12 +3904,29 @@ leads:
     transcript.'
   why: Records that the question is closed and how, so no later pass repeats the search, and warns about the digit
     transposition that hides the cell line.
-- note: STILL OPEN, and the only substantial gap left in the BRAF case. The figure of up to thirty per cent cites
-    three papers, DRG-139. Two are held and anchored, DRG-136 and DRG-138, and the third is a 2015 paper by Johnson
-    and colleagues on acquired resistance that is not held here and was not sought. Without it the range behind
-    that figure cannot be stated completely. Separately, no published series has looked for the deletions in a cohort
-    of resistant tumours with sequencing deep enough to find them; the 2024 patient analysis was a retrospective
-    screen of an existing database, DRG-133.
-  why: It bounds what the chapter may say about frequency. A range across overlapping cohorts is defensible, a single
-    central estimate is not, and the book should say that the patient-level question is open rather than imply the
-    cell-line result settles it.
+- note: 'STILL OPEN, but smaller than it looked. The figure of up to thirty per cent cites three papers, DRG-139.
+    Two are held and anchored, the originating 2011 paper and DRG-136. The third, a 2015 paper by Johnson and colleagues,
+    is not held here, and a reviewer reports it is a multicentre pooled re-analysis whose authors include those
+    of DRG-136. If that is right, obtaining it would not add an independent cohort to the range and there is little
+    point chasing it; the range is two overlapping series and a pooled re-analysis of them. The real gap is different:
+    no published series has looked for these deletions in a cohort of resistant tumours with sequencing deep enough
+    to find them. The 2024 patient analysis was a retrospective screen of an existing database and found deletions
+    only in its two deepest-covered samples, DRG-133.'
+  why: It bounds what the chapter may say about frequency, and stops a later pass spending effort on a paper that
+    cannot settle anything. A range across overlapping cohorts is defensible, a single central estimate is not,
+    and the patient-level question should be stated as open rather than implied to follow from the cell lines.
+- note: 'WHAT THIS CASE IS ACTUALLY AN EXAMPLE OF, written down because it is the chapter''s point and no single
+    source states it. The RNA evidence was never wrong. A shorter message missing a known run of exons, carrying
+    the mutation, from the drug-resistant cells and not their parents, enriched in progressing patients: all of
+    that replicated, and three groups working independently on the same cell pair reached the same reading of it.
+    What none of their assays could do was tell an exon skipped during splicing from an exon absent from the DNA,
+    because both produce the same junction in the same reading frame. The DNA assay that was supposed to settle
+    it, an array comparing copy number, returned an absence of evidence that was taken for evidence of absence,
+    DRG-077. It took whole-genome sequencing of the same clone thirteen years later, DRG-127. THIS IS THIS PROJECT''S
+    OWN SYNTHESIS, not a claim in any paper, and anything built on it must be written as the book''s reading. The
+    independent reproduction is, however, anchorable: DRG-076, DRG-136 and DRG-138 are three groups'' transcript
+    measurements, and DRG-142 and DRG-143 are a third group''s analysis of the same clone.'
+  why: 'It is the reason to keep BRAF in the book at all once it stops being a splicing example, and it belongs
+    to the chapter''s argument about what a measurement can and cannot distinguish. It also generalises, which the
+    original story did not: any isoform called from RNA alone is open to the same confusion wherever the DNA has
+    not been read at matching resolution.'
