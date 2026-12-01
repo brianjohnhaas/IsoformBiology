@@ -70,9 +70,18 @@ local-only `scripts/check_external_overlap.py` compares records and prose
 against full source text, which the CI gates cannot see because they only hold
 twenty-five-word quotes. It reports no shared wording outside a stored quote.
 
-Chapter prose for 6 and 12 was being written by two agents from the records when
-this entry was last updated; if the chapters still carry the "contested"
-framing, that step did not finish.
+Chapter prose is done and pushed. Chapter 12's subsection is "BRAF, a deletion
+mistaken for splicing" at 764 words, chapter 6's passage is 356, and chapter 6's
+section heading became "Three shorter cases and two exclusions". The closing
+paragraph of chapter 12 no longer claims a general selection rule, because
+pre-existence is measured for CD19 and is not measured for BRAF.
+
+One record is written but unused in prose. DRG-148 records that the series with
+the lowest published frequency shares eight authors with the paper that first
+described these messages. It exists so the three published counts, thirteen per
+cent upward, can be given with the shared-authorship caveat rather than dropped.
+Restoring them is a small edit to the first paragraph of the BRAF subsection and
+needs no new reading.
 
 ## The next five things, in order
 

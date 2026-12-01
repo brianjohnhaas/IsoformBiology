@@ -1,14 +1,15 @@
 Resistance through isoform identity is real and narrower than it is usually
-stated. What holds differs between the two best-known cases. For CD19 the form
-was already there to be selected, counted in untreated marrows before any drug
-was given [@dam2026cd19exon2], while the dominant mechanism in the one deeply
-sequenced series was genetic rather than a splicing change
-[@chen2022cd19genomic]. For BRAF the shortened messages come from deletions in
-the DNA of the models they were found in [@genomicdeletions2024altbraf]. Those
-authors think it conceivable that the inhibitors promote such rearrangements,
-which clonal selection would then act on [@genomicdeletions2024altbraf]. No
-general rule about selection covers both. What survives is a mechanism with
-good primary evidence in soluble PD-L1 and FAS.
+stated. What holds differs between the two best-known cases. For CD19 the
+exon-skipped form was already present, counted in untreated marrows before any
+drug was given [@dam2026cd19exon2], while the dominant mechanism in the one
+deeply sequenced series was genetic rather than a splicing change
+[@chen2022cd19genomic]. For BRAF a 2024 report traced the shortened messages
+to deletions in the DNA of the cell models examined
+[@genomicdeletions2024altbraf]. Its authors think it conceivable that the
+inhibitors promote such rearrangements, which clonal selection would then act
+on [@genomicdeletions2024altbraf]. No general rule about selection covers
+both. What survives is a mechanism with good primary evidence in soluble PD-L1
+and FAS.
 
 ---
 
@@ -22,4 +23,8 @@ numbers in it. The 2024 patient evidence, DRG-133 and DRG-134, is also left out,
 so this paragraph says the deletions were found in the cell models and claims
 nothing about how general they are in patients.
 
-Word count: 114 by scripts/wordcount.py.
+The sentence from DRG-147 was written from the coordinator's paraphrase of that
+record, not from the record itself. This paragraph also carries citations where
+the section's other three paragraphs carry none.
+
+Word count: 113 by scripts/wordcount.py.
