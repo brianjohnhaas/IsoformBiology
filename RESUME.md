@@ -19,11 +19,44 @@ from a session transcript.
 | 9 catalogues | 318 | no | no | 1,968 words (old) |
 | 10 variants, QTL | 355 | no | no | 2,072 words (old) |
 | 11 transcript to protein | 316 | no | no | 2,669 words (old) |
-| 12 proteoforms, drugs | 108 | yes | yes | 5,839 words |
+| 12 proteoforms, drugs | 115 | yes | yes | 5,839 words |
 | 13 accounting | — | — | — | 1,279 words (old) |
 
 All seven CI gates pass. `verify_claims.py` passes on chapter 7: 312 claims, 0
 problems, after this pass widened sixteen records' `evidence.lines`.
+
+## Done since the pause: the BRAF case, 2026-12-01
+
+The user asked whether Poulikakos et al. 2011 was reachable in the corpus and
+wanted the case used in the cancer chapter. It was already anchored in chapter
+12, carrying a conflict with a 2024 report that attributes the same shortened
+BRAF messages to genomic deletions rather than to splicing. A pass tried to
+settle that and narrowed it without closing it.
+
+What it found. The splicing account has exactly one proposed lesion, a
+substitution at the intron 8 branch point. An independent Australian group,
+Pupo et al. 2017, sequenced that position in three resistant patients carrying
+the transcript and found wild-type sequence in all of them. That paper was not
+in this project. The same group reports that the variants alone do not confer
+MEK-inhibitor resistance, so patients on a BRAF plus MEK combination rarely
+acquire resistance this way. Johnson et al. 2018 found the same exon loss as a
+genomic deletion, six years before the 2024 paper, but present it as a separate
+mechanism rather than a reattribution. Salton et al. 2015, the paper supplying
+the splicing mechanism, shares three authors with Poulikakos et al. 2011, so it
+is one programme and not a confirmation.
+
+Where it lands. Contested, not resolved. The book may not call BRAF a second
+example of a drug selecting a splice isoform, and may not call it settled
+genomic either. Two things stand whatever the origin is: the dimerisation
+mechanism, and six of nineteen patients progressing on vemurafenib against none
+of twenty-seven unexposed tumours.
+
+What would settle it. A copy-number or breakpoint assay on the C3 SKMEL-239
+clone, the one line the splicing mechanism was worked out in. The 2024 paper is
+abstract-only here and no citing paper held in the corpus says whether its
+models include that clone, so this needs the full text from outside.
+
+Seven records added, DRG-119 to DRG-125, none reviewed by a second agent.
 
 ## The next five things, in order
 
