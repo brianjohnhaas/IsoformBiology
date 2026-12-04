@@ -1,148 +1,118 @@
 # Where this is up to, and what to do next
 
-Paused 2026-11-23 at the user's request, part-way through chapter 7's writing
-pass. Everything below is on disk and committed; nothing needs to be rebuilt
-from a session transcript.
+Last worked 2026-12-04. Everything below is on disk and committed; nothing
+needs to be rebuilt from a session transcript.
 
 ## State
 
 | chapter | records | reviewed against sources | corrections applied | prose |
 |---|---|---|---|---|
-| 1 foundations | 268 | yes | yes | 19,088 words |
-| 2 animals | 125 | yes | yes | 7,728 words |
-| 3 plants, fungi, other | 261 | yes | yes | 13,380 words |
-| 4 technology arc | 231 | yes | yes | 9,919 words |
-| 5 long reads | 128 | yes | yes | 6,827 words |
-| 6 cancer | 163 | yes | yes | 10,599 words |
-| **7 neuro, Mendelian** | **312** | **yes, 6 blocks** | **yes** | **2 of 11 sections drafted** |
-| **8 single-cell, spatial** | **226** | **yes, 3 blocks** | **no** | 1,742 words (old) |
-| 9 catalogues | 318 | no | no | 1,968 words (old) |
-| 10 variants, QTL | 355 | no | no | 2,072 words (old) |
-| 11 transcript to protein | 316 | no | no | 2,669 words (old) |
-| 12 proteoforms, drugs | 137 | yes, incl. BRAF block | yes | 5,839 words |
-| 13 accounting | — | — | — | 1,279 words (old) |
+| 1 foundations | 268 | yes | yes | 18,729 words |
+| 2 animals | 125 | yes | yes | 7,539 words |
+| 3 plants, fungi, other | 261 | yes | yes | 12,906 words |
+| 4 technology arc | 231 | yes | yes | 9,662 words |
+| 5 long reads | 128 | yes | yes | 6,634 words |
+| 6 cancer | 163 | yes | yes | 10,465 words |
+| 7 neuro, Mendelian | 388 | yes, 6 blocks | yes | 13,446 words |
+| **8 single-cell, spatial** | **226** | **yes, 3 blocks** | **yes** | **writing pass running** |
+| 9 catalogues | 318 | no | no | 1,892 words (old) |
+| 10 variants, QTL | 355 | no | no | 2,010 words (old) |
+| 11 transcript to protein | 316 | no | no | 2,548 words (old) |
+| 12 proteoforms, drugs | 137 | yes, incl. BRAF block | yes | 6,300 words |
+| 13 accounting | — | — | — | 831 words (old) |
 
-All seven CI gates pass. `verify_claims.py` passes on chapter 7: 312 claims, 0
-problems, after this pass widened sixteen records' `evidence.lines`.
+Book total 95,999 words by `scripts/wordcount.py`, before chapter 8's writing
+pass lands. All seven CI gates pass.
 
-## Done since the pause: the BRAF case, 2026-12-01
+## Done on 2026-12-04
 
-The user asked whether Poulikakos et al. 2011 was reachable and wanted the case
-used in the cancer chapter. A first pass concluded the origin of the shortened
-BRAF transcripts was contested and wrote that into chapters 6 and 12. The user
-then supplied four PDFs, two of which were abstract-only in the corpus. They
-reverse that conclusion.
+### Chapter 7 is finished
 
-What they show. Whole-genome sequencing of the parental melanoma line and of the
-resistant C3 clone, the clone the splicing account was worked out in, finds a
-deletion covering the exons the shortened message lacks, confirmed by a genomic
-PCR product crossing the breakpoint. Five resistant lines carry four distinct
-shortened messages between them and a deletion in each line matching its own
-missing exons. The one lesion the splicing account proposed is present in that
-clone, failed to reproduce across five reporter constructs, and was not found to
-be a branch point when branch points in that intron were mapped experimentally.
-The array copy-number result that originally excluded a deletion was worded as
-an absence of evidence.
+1,968 to 13,446 words, twelve sections, from 312 records grown to 388. The
+chapter's section order is `sec-brain-splicing`, `sec-mapt`, `sec-tdp43`,
+`sec-other-lesions`, `sec-retina-splicing-factors`, `sec-sma`, `sec-dmd`,
+`sec-scn1a-poison-exon`, `sec-mendelian-fraction`, `sec-rnaseq-diagnosis`,
+`sec-splice-prediction`, `sec-nof1`. All 388 records verify with 0 problems.
 
-Where it lands. Resolved for the cell models, open for patients. Deletions were
-found in two of the three relevant patient tumours and in none of the other
-five, and the authors decline to claim they are universal. One conflict outlives
-the resolution: the 2024 paper concludes splicing drugs cannot help here without
-testing one, while an earlier paper measured that two such drugs lower the
-resistant message specifically and block resistant tumours in mice.
+Eight writers wrote ten sections from inputs carrying record notes. Four prose
+reviewers then read the chapter. Two sections written in November, before the
+notes reached writers, were rewritten rather than patched: a reviewer found 30
+defects in their 115 factual sentences, about four times the rate of the
+sections written from note-carrying inputs. Three therapeutics sections were
+revised in place and gained the accelerated-approval contrast, which is now
+anchored on an FDA dataset with one row per product.
 
-What the chapter may no longer say. Not that BRAF is a second example of a drug
-selecting a splice isoform. Not that the case is open. Not "about thirty per
-cent", since the published counts range from thirteen per cent upward across
-cohorts that share authors. And not that the drug selects rather than induces:
-that is unestablished for BRAF, and it must stop being presented as parallel to
-CD19, where pre-existence is measured.
+**The lesson of the pass.** The notes had never been audited, and they are what
+every writer is told to obey. Sending agents to turn notes into citable claims
+found 22 note defects, overstating about as often as understating, and three
+times the source supported something stronger than the note claimed. Those are
+in `research/reviews/ch07/NOTE-DEFECTS.md`.
 
-Twenty-one records now, DRG-127 to DRG-148, less DRG-129 which was removed as a
-duplicate of DRG-077. Reviewed by two agents, whose reports are in
-`research/reviews/ch12/`. Their corrections are applied: six claims were
-narrowed, one record deleted, two notes that put this project's reasoning into
-authors' mouths now say so. 137 claims verify with 0 problems.
+One sentence was deleted and deliberately not replaced: no record states
+zorevunersen's regulatory status, and a corpus search finding no regulatory
+document is not a source. The gap is in the promotion queue.
 
-DRG-147 and DRG-148 were written after those two reviews and have not been
-read by a reviewer. DRG-147 is cited in chapter 12's closing paragraph.
+### Chapter 8's corrections are applied
 
-The four PDFs are in the user's paperclip clipboard at `/clipboard/braf/`, not
-the public corpus, so `verify_claims.py` gained a clipboard branch. A new
-local-only `scripts/check_external_overlap.py` compares records and prose
-against full source text, which the CI gates cannot see because they only hold
-twenty-five-word quotes. It reports no shared wording outside a stored quote.
+150 of 226 records replaced. All 226 now carry a `note` with a `tier` string;
+33 had no note at all. The three findings the reviewers called most
+load-bearing were all real: a cross-species claim running the wrong way, an
+inverted ten-author byline hiding a four-record laboratory overlap, and two
+records stating 144 cells where the analysis used 107.
 
-Chapter prose is done and pushed. Chapter 12's subsection is "BRAF, a deletion
-mistaken for splicing" at 764 words, chapter 6's passage is 356, and chapter 6's
-section heading became "Three shorter cases and two exclusions". The closing
-paragraph of chapter 12 no longer claims a general selection rule, because
-pre-existence is measured for CD19 and is not measured for BRAF.
+### New tools
 
-One record is written but unused in prose. DRG-148 records that the series with
-the lowest published frequency shares eight authors with the paper that first
-described these messages. It exists so the three published counts, thirteen per
-cent upward, can be given with the shared-authorship caveat rather than dropped.
-Restoring them is a small edit to the first paragraph of the BRAF subsection and
-needs no new reading.
+- `scripts/writer_input.py` builds writer inputs straight from a research file,
+  emitting `note` and the routed `leads` and withholding `quote`, `lines` and
+  `anchor`. **Use this, not `claims_digest.py`, to dispatch a writer.** The
+  digest prints `note:` only for leads, so a writer given the digest cannot see
+  the caveat that decides what a claim may say. That defect had already shipped
+  into chapter 7 once. The header line now also prints `PREPRINT`.
+- `scripts/merge_blocks.py` merges per-agent claim blocks by id without
+  reflowing, detecting the file's PyYAML dump width with difflib. The widths
+  differ per file: ch08 is 100, most are 105, ch06 and ch12 are 110.
+- `scripts/check_copyedit.py` compares a file before and after a copy-edit on
+  citation keys, numeric tokens, heading identifiers and image paths. Citations
+  are a set and numbers a multiset, because folding two sentences that cite one
+  key legitimately drops a bracket. **Run `check_overlap.py` after a
+  copy-editing pass too**: splitting a sentence can expose a run of source
+  wording the original broke up, and one did.
+- `scripts/check_review_leak.py` gained `--base`, a strict mode comparing every
+  corrected field against the whole review report minus spans the record
+  already had. Read every hit and expect most to be fine; it is a reading list,
+  never a pass/fail count.
 
 ## The next five things, in order
 
-### 1. Finish chapter 7's prose (8 writer agents, no corpus access needed)
+### 1. Finish chapter 8's prose
 
-The inputs are built and committed. `research/drafts/ch07/` holds the digest,
-the eleven sections routed into eight writer files `W1.md` to `W8.md`, the
-writer brief, the key checker, and the router that produced the split.
+Inputs are built and committed in `research/drafts/ch08/`: `routes.json`,
+`SECTION-MAP.md` with all seventeen sections and their fixed headings,
+`WRITER-BRIEF.md`, and `W1.md` to `W10.md` (there is no W6; W5 and W6 were
+merged). Nine writers were dispatched on 2026-12-04 and write to
+`out-W*.md` in the same directory.
 
-Two sections are drafted and banked:
+Five section identifiers are linked from other chapters and must survive
+verbatim: `sec-sc-structure` (chapters 11 and 13), `sec-isoform-only`
+(chapters 5 and 13), `sec-brain-atlas` (chapter 5), `sec-sc-methods`
+(chapter 5) and `sec-sc-apa` (chapters 11 and 13). The `#fig-within-cell`
+block must survive byte-identically, and it is banked at
+`research/drafts/ch08/fig-within-cell.block`.
 
-- `research/drafts/ch07/sec-mendelian-fraction.md` (1,780 words, from W4)
-- `research/drafts/ch07/sec-nof1.md` (1,035 words, from W7)
+Two records come from other chapters' files, because a second bibkey for one
+work fails a gate: `LR-035` (appended to W1) and `FND-259` (appended to W10).
 
-Six remain: W1 brain and tau, W2 TDP-43, W3 SMA and DMD, W5 RNA-seq diagnosis,
-W6 prediction and retina, W8 the SCN1A poison exon programme. Dispatch one
-agent per file with `research/drafts/ch07/WRITER-BRIEF.md` as its contract. The
-per-section word targets and the chapter-specific traps each writer must be
-warned about are in this session's dispatch prompts; the traps are all
-recoverable from the records' own notes, which now carry them, and from
-`research/reviews/ch07/`.
+Then write the chapter's opening passage, assemble, run a copy editor with
+`check_copyedit.py` as its guard, run `check_overlap.py` again, and run the
+gates. Budget about 10,500 words.
 
-Three section identifiers are linked from other chapters and must survive
-verbatim: `#sec-mapt` (chapter 13), `#sec-sma` (chapter 12),
-`#sec-rnaseq-diagnosis` (the glossary).
+### 2. Review chapters 9, 10 and 11, then write them
 
-Then assemble, run a copy editor over the whole chapter with a content guard
-proving every citation bracket and numeric token survives, and run the gates.
-Budget about 11,000 words; at 35 words per record that is the whole file.
-
-### 2. Apply chapter 8's corrections, then write it
-
-`research/reviews/ch08/{A,B,C}.md` hold all 226 records checked. Not yet
-applied. The three findings each reviewer called most load-bearing:
-
-- **A cross-species claim runs the wrong way.** One record says splicing
-  programmes are conserved well enough to transfer between mouse and human;
-  the cited line supports mouse to human only, and tested the other way about
-  57 per cent of human cell-type-specific exons are constitutively included in
-  mouse, which those authors read as human exons a mouse cannot model.
-- **An inverted author list hid a four-record laboratory overlap.** One
-  document's ten authors are all recorded given-name-as-surname, so a group
-  that appears four times in the file, and whose own data another record
-  reanalyses, looks like four independent sources.
-- **Two records state 144 cells where the analysis used 107**, on a line they
-  cite, and everything downstream rests on 107.
-- `SCS-207`'s 42.3 per cent has an arithmetically impossible denominator: the
-  source gives the percentage with no denominator and the record supplied one
-  that cannot be right.
-- The whole `SCS-001` to `SCS-035` block has no `note` field, so no tier. Same
-  defect chapter 7's oldest block had.
-
-### 3. Review chapters 9, 10 and 11, then write them
-
-989 merged records, none reviewed. Five chapter 9 reviewers were dispatched and
-stopped at the pause, having produced nothing; re-dispatch from scratch. Use
-five or six at a time, not twenty: the corpus rate limit is about 25 calls a
-minute shared across every agent running.
+989 merged records, none reviewed. Five chapter 9 reviewers were dispatched in
+November and stopped at a pause, having produced nothing; re-dispatch from
+scratch. Use five or six at a time: the corpus rate limit is about 25 search
+starts a minute shared across every agent running, while `grep` and `cat` are
+not limited.
 
 Suggested blocks: chapter 9 as CAT-001..053 plus 101..150, 161..219, 221..279,
 281..337, 341..390. Chapters 10 and 11 split similarly.
@@ -167,10 +137,39 @@ each needs checking against the documents. The ones to check first:
 - Chapter 11's "two independent directions" cites a statement whose two named
   authors are both authors of the citing paper.
 
+**Before starting chapter 9, put the proportions question to the user.** It is
+the first item under "Two things the user should decide" below, and the answer
+decides whether 9 to 11 exhaust their records or select from them.
+
+### 3. The records passes that chapter 7 and 8 left open
+
+- `research/reviews/ch07/PROMOTIONS.md` holds the round-two promotion queue: 13
+  requests from the n-of-1 rewrite, 9 from the fraction rewrite, 7 from a
+  therapeutics revision. Highest value: zorevunersen's own regulatory status,
+  the fourth FIREFISH death and its March 2020 cut-off, Voskobiynyk's
+  non-independence from the discovery paper, and the chemistry class of the
+  other three Duchenne drugs.
+- Record defects routed to a records pass. `NEU-187`'s claim equates a
+  regulatory study code with a published trial while its own note forbids it,
+  and NEU-502/504 now link both pairs so it is resolvable. One sentence is
+  attributed to two different papers under two bibkeys (`NEU-244` against
+  `NEU-253`). `NEU-227`'s per-genotype counts contradict its own summary. Five
+  chapter 8 anchors disagree with their own `lines` in untouched blocks.
+  `research/ALLOCATION.md` needs an entry for `bio_654e1f147131` and, per
+  chapter 8's LEAD 11, four more.
+- **Read the milasen primary**, so chapter 7's n-of-1 section can say what the
+  drug blocks. Four corpus documents give three answers and the primary is
+  abstract-only in the public corpus, so this needs the clipboard route.
+
 ### 4. Chapter 13 last
 
 It restates the home chapters' figures, adds no new source and computes no
-totals, so it cannot be written until 7 to 11 are final.
+totals, so it cannot be written until 7 to 11 are final. Its accounting table
+already takes three rows from chapter 8's `sec-isoform-only` and `sec-sc-apa`,
+and chapter 8's LEAD 19 says the five numbers in this project for "isoform
+change without gene change" measure four different things. The table must carry
+the axis, unit, denominator and thresholds per row or it will read as one
+spread.
 
 ### 5. The fable review, last of all
 
@@ -184,22 +183,25 @@ records before applying anything.
 
 ## Two things the user should decide
 
-- **Chapter 2 is the book's centre by the user's own instruction, and it is
-  currently its shortest deepened chapter at 7,728 words.** Chapter 1 at 19,088
-  nearly equals chapters 2 and 3 combined. Nothing here is wrong, but the
-  proportions now cut against "the tree of life section deserves much more
-  content and attention than other parts of the book".
-- **The word-count target will be overshot.** At the measured 41 words of prose
-  per record, chapters 7, 9, 10 and 11 land near 13,000 each and the book near
-  135,000, against the 105,000 to 115,000 in `CONTRIBUTING.md`. Either select
-  records rather than exhausting them, or raise the target.
+- **Chapter 2 is the book's centre by the user's own instruction, and it is its
+  shortest deepened chapter at 7,539 words.** Chapter 1 at 18,729 nearly equals
+  chapters 2 and 3 combined, and chapter 7 at 13,446 is nearly double chapter 2.
+  Nothing in those chapters is wrong, but the proportions now cut against "the
+  tree of life section deserves much more content and attention than other
+  parts of the book". Either chapters 2 and 3 grow, or 9 to 11 select rather
+  than exhaust.
+- **The word-count target will be overshot.** Chapter 7 came in at 35 words of
+  prose per record and chapter 1 at 41. At those rates chapters 9, 10 and 11
+  land near 12,000 each and the book near 140,000, against the 105,000 to
+  115,000 in `CONTRIBUTING.md`. Either select records rather than exhausting
+  them, or raise the target.
 
 ## Three longstanding items
 
 - Three glossary terms rest on no source and await the user's sign-off.
-- Four chapter 1 figures are specified but not drawn, in this session's
-  scratchpad `ch01/FIGURES-TODO.md`, each needing a light and a dark variant
-  and a manifest entry.
+- Four chapter 1 figures are specified but not drawn, in `ch01/FIGURES-TODO.md`
+  in a session scratchpad, each needing a light and a dark variant and a
+  manifest entry.
 - `scripts/check_claim_digits.py` is written but its matching is unsound: it
   matches by substring, so "27" passes on "127", and it ignores a corpus read's
   return code, so a throttled read comes back empty and reports every number

@@ -35,6 +35,10 @@ HEADER = """# {area}: writer input
 # The audit quotes and line anchors are withheld by design. Write from the
 # CLAIM sentences, which are already this project's own prose.
 #
+# PREPRINT on the header line means the source has not been through peer
+# review. Say so in the prose, as the rest of the book does, rather than
+# presenting the number as settled.
+#
 # A NOTE is the research pass's own commentary on the record above it. It is
 # NOT citable and NOT a source. Use it to decide what a sentence may not say.
 # A number, a date or a qualifier that appears ONLY in a note or a lead must
@@ -70,7 +74,8 @@ def wrap(label: str, text: str, width: int = 78) -> list[str]:
 def render_record(c: dict) -> str:
     src, ev = c.get("source", {}), c.get("evidence", {})
     head = (f"[{c['id']}] @{src.get('bibkey','NO-BIBKEY')} ({src.get('year','?')}) "
-            f"{ev.get('text_access','?')} conf={c.get('confidence','?')}")
+            f"{ev.get('text_access','?')} conf={c.get('confidence','?')}"
+            + (" PREPRINT" if src.get("preprint") else ""))
     out = [head]
     out += wrap("  CLAIM:", c.get("claim", ""))
     if c.get("note"):
