@@ -17,6 +17,13 @@ Word changes are what a copy editor is for and are not reported. A number that
 moves between sentences is not caught, and no script can catch it: that needs
 a reader.
 
+Run check_overlap.py after any copy-editing pass as well. Splitting a sentence
+can expose a run of source wording that the original broke up: on chapter 7 a
+split turned a seven-word span matching a stored quote into an eight-word one,
+by changing "that" to "which", and the chapter's own claim had been phrased to
+stay under the threshold. This script cannot see that, because the words are
+exactly what it ignores.
+
 Usage:
     python3 scripts/check_copyedit.py before.qmd after.qmd
 Exit 1 on any difference.
@@ -47,11 +54,34 @@ def tokens(text: str) -> dict[str, collections.Counter]:
     }
 
 
+# Numbers are compared as a multiset: splitting or folding a sentence never
+# changes how many times a figure appears, so a count change is a real loss.
+# Citations are compared as a set. Folding two sentences that cite one key
+# drops a bracket legitimately, and splitting a sentence whose halves both need
+# the key adds one. Counting those as defects forbids the very repair the pass
+# exists to make, which is how this script first blocked a copy editor that was
+# doing as it was told. A key appearing or disappearing entirely is still a
+# defect, and a count change is reported without failing.
+SET_KINDS = {"citation", "identifier", "image path"}
+
+
 def main() -> int:
     before, after = (pathlib.Path(a) for a in sys.argv[1:3])
     a, b = tokens(before.read_text()), tokens(after.read_text())
     problems = 0
     for kind in a:
+        if kind in SET_KINDS:
+            for tok in sorted(set(a[kind]) - set(b[kind])):
+                problems += 1
+                print(f"LOST {kind}: {tok}")
+            for tok in sorted(set(b[kind]) - set(a[kind])):
+                problems += 1
+                print(f"NEW {kind}: {tok}")
+            for tok in sorted(set(a[kind]) & set(b[kind])):
+                if a[kind][tok] != b[kind][tok]:
+                    print(f"note: {kind} {tok} appears "
+                          f"{a[kind][tok]} -> {b[kind][tok]} times")
+            continue
         lost = a[kind] - b[kind]
         gained = b[kind] - a[kind]
         for tok, n in sorted(lost.items()):
