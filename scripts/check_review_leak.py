@@ -27,14 +27,23 @@ wrapped in quotation marks is treated as the source's. A blunter version
 compared whole reports and was useless, because a report quotes the record
 under review verbatim and so almost every record matched itself.
 
---base is the strict mode, and it is the one to use on a corrections pass. It
-compares every corrected field against the WHOLE report, and subtracts the
-spans that record already had in the pre-correction file named by --base. That
-removes the self-match the blunt version drowned in, while covering the whole
-report rather than its quoted fragments. A chapter 8 corrections agent built
-this check by hand, found 173 spans its own first draft had taken from the
-report, and rewrote every one. The quoted-fragment mode had found two, both
-pre-existing. So the narrow mode sees a small fraction of the real exposure.
+--base is the strict mode. It compares every corrected field against the WHOLE
+report and subtracts the spans that record already had in the pre-correction
+file named by --base, which removes the self-match the blunt version drowned
+in while covering the whole report rather than its quoted fragments.
+
+**Read every strict-mode hit, and expect most of them to be fine.** A reviewer
+report is mostly the reviewer's own analytical prose, and a corrected note
+states the reviewer's finding, so the two legitimately share wording. Run on
+chapter 8's merged corrections it flagged twelve fields, and all twelve were
+the reviewer's analysis, a cell-type name, a selection rule stated in a table,
+or this project's own record ids. None was a source's words. The narrow mode's
+two hits were both pre-existing record text.
+
+So strict mode is not a stricter measure of the same thing. It catches source
+wording a reviewer quoted OUTSIDE a "source says:" block, which the narrow
+mode cannot see, at the cost of flagging agreement with the reviewer, which is
+not a defect. Use it as a reading list, never as a pass/fail count.
 
 Expect false positives of two kinds, and read every hit rather than trusting the
 count: this project's own tier strings, which reviewers quote back, and spans
