@@ -19,7 +19,7 @@ from a session transcript.
 | 9 catalogues | 318 | no | no | 1,968 words (old) |
 | 10 variants, QTL | 355 | no | no | 2,072 words (old) |
 | 11 transcript to protein | 316 | no | no | 2,669 words (old) |
-| 12 proteoforms, drugs | 135 | yes, incl. BRAF block | yes | 5,839 words |
+| 12 proteoforms, drugs | 137 | yes, incl. BRAF block | yes | 5,839 words |
 | 13 accounting | — | — | — | 1,279 words (old) |
 
 All seven CI gates pass. `verify_claims.py` passes on chapter 7: 312 claims, 0
@@ -58,11 +58,14 @@ cohorts that share authors. And not that the drug selects rather than induces:
 that is unestablished for BRAF, and it must stop being presented as parallel to
 CD19, where pre-existence is measured.
 
-Twenty records now, DRG-127 to DRG-146, less DRG-129 which was removed as a
+Twenty-one records now, DRG-127 to DRG-148, less DRG-129 which was removed as a
 duplicate of DRG-077. Reviewed by two agents, whose reports are in
 `research/reviews/ch12/`. Their corrections are applied: six claims were
 narrowed, one record deleted, two notes that put this project's reasoning into
-authors' mouths now say so. 135 claims verify with 0 problems.
+authors' mouths now say so. 137 claims verify with 0 problems.
+
+DRG-147 and DRG-148 were written after those two reviews and have not been
+read by a reviewer. DRG-147 is cited in chapter 12's closing paragraph.
 
 The four PDFs are in the user's paperclip clipboard at `/clipboard/braf/`, not
 the public corpus, so `verify_claims.py` gained a clipboard branch. A new

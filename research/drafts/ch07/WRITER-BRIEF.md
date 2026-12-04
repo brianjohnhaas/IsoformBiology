@@ -33,9 +33,22 @@ sources.
   prose must not present them as independent corroboration. Where a note says
   "shares a name string with", that is weaker than a shared laboratory and your
   sentence should be weaker too.
-- **A note is not citable.** Notes in the digest are context for you. A
-  qualifier that matters to a reader has to be in a claim; if it is only in a
-  note, you may use it to decide what *not* to write, but not as a stated fact.
+- **A note is not citable, and neither is a lead.** Your input file carries,
+  under each record, a `NOTE` written by the research pass, and at the end a
+  block of `LEAD`s. Both are this project's own commentary on what it read.
+  Neither is source text. A number, a date, a cohort size or a qualifier that
+  appears **only** in a note or a lead must not appear in your prose, however
+  useful it looks and however confident the wording is. Use them to decide
+  what *not* to write.
+- **When you want something that is only in a note or a lead, ask for it.**
+  Leave it out of the prose and list it in your hand-back under the heading
+  `PROMOTION REQUESTS`, one line each: the note or lead it is in, the sentence
+  you would have written, and why the passage is weaker without it. A research
+  pass will then go back to the paper and make it a claim with its own source.
+  This has happened for real on this book: a writer wanted "the authors leave
+  open that the drug may cause the lesion", found it only in a note, and
+  asserted it with a citation to a record that does not state it. The citation
+  was to a paper that says no such thing. Asking is the whole fix.
 
 ## House style, which CI enforces
 
@@ -64,7 +77,12 @@ it is worth three that each report a result.
 ## Deliverable
 
 Markdown, no YAML front matter, starting at the heading level you are told to
-use. Write to the output path you are given, then hand back: the word count,
-the record ids you used, **the record ids you did not use and why**, and any
-place where you believe two records conflict in a way the prose could not
-resolve.
+use. Write to the output path you are given, then hand back:
+
+- the word count;
+- the record ids you used;
+- **the record ids you did not use and why**;
+- `PROMOTION REQUESTS`: everything you wanted to state that lives only in a
+  note or a lead, as described above, or the word none;
+- any place where you believe two records conflict in a way the prose could
+  not resolve.
