@@ -110,6 +110,24 @@ def main() -> int:
             print(f"DUPLICATE id after merge: {cid} x{n}")
             problems += 1
 
+    # SCHEMA.md forbids two records sharing a (doc_id, lines) anchor unless the
+    # whole document is one line, because it usually means one piece of
+    # evidence counted twice. Nothing checked this, and a corrections pass
+    # found two collisions that each sat in a different agent's block, so
+    # neither agent could see them. Reported as a warning, not a failure: the
+    # single-line-abstract case is legitimate and common.
+    anchors = collections.defaultdict(list)
+    for c in base["claims"]:
+        ev = c.get("evidence") or {}
+        key = (c.get("source", {}).get("doc_id"), str(ev.get("lines")))
+        if all(key):
+            anchors[key].append(c["id"])
+    for (doc, lines), ids in sorted(anchors.items()):
+        if len(ids) > 1:
+            print(f"note: shared anchor {doc} {lines}: {', '.join(sorted(ids))}"
+                  f" (legitimate only if the document is a single line and the"
+                  f" quotes differ)")
+
     for cid, who, changed, lost, gained in sorted(replaced):
         print(f"  replaced {cid} ({who}) fields={','.join(changed) or 'none'}")
         if lost or gained:
