@@ -7786,9 +7786,11 @@ claims:
     a class; the source scopes both to its own pipeline explicitly, and the chapter''s bound rests on this
     record. This is the sensitivity audit the chapter lacks and the cleanest explanation of why yields are
     low: this transcriptome pipeline is nearly blind to missense variants and largely blind to frameshifts,
-    which the authors attribute to incomplete nonsense-mediated decay. All five denominators are single digits,
-    and they sum to 41 against 40 diagnosed cases, so the source''s classes are not disjoint; this record does
-    not claim they are. A positive-control design, so the figures are conditional on the diagnosis already
+    which the authors attribute to incomplete nonsense-mediated decay. CORRECTED 2026-12-04: this note said
+    all five denominators are single digits. Four of the five are, and the fifth is 14, the genes where a
+    missense variant was causal; a writer caught it and dropped the sentence that would have repeated it. The
+    five sum to 41 against 40 diagnosed cases, so the source''s classes are not disjoint; this record does not
+    claim they are. A positive-control design, so the figures are conditional on the diagnosis already
     being known. tier: cohort measurement of assay performance; none of the three isoform tiers applies
 
     '
@@ -10425,7 +10427,8 @@ claims:
 
     '
 - id: NEU-370
-  claim: 'An unconnected group reached the same strategy for a different neurodevelopmental gene: mapping where
+  claim: 'A group sharing no author with the programme''s other papers reached the same strategy for a different
+    neurodevelopmental gene: mapping where
     the neuronal splicing factor PTBP2 binds in human brain identified a non-productive alternative 3-prime
     splice site in SYNGAP1 exon 11x, oligonucleotide walks across it raised productive splicing, SYNGAP1 mRNA
     and SYNGAP1 protein dose-dependently in HEK293T cells, and in neurons differentiated from two patients''
@@ -10453,8 +10456,12 @@ claims:
 
       '
   confidence: high
-  note: 'tier: isoform-specific perturbation with a molecular outcome in patient-derived cells. Independent
-    of the company programme, but NOT a blind convergence: these authors used the company''s own SYNGAP1 oligonucleotide
+  note: 'CORRECTED 2026-12-04: this claim opened "An unconnected group", which is the same overstatement
+    NEU-354''s claim was already corrected away from. No shared author does not establish no connection to
+    the sponsor, and this paper uses two of the sponsor''s proprietary oligonucleotides. A writer caught the
+    two records contradicting each other and rested its prose on the weaker one rather than cite this
+    sentence. tier: isoform-specific perturbation with a molecular outcome in patient-derived cells. Not
+    a blind convergence: these authors used the company''s own SYNGAP1 oligonucleotide
     STK-071 as a comparator and its Scn1a oligonucleotide STK-135 as a positive control (NEU-354), so the right
     description is a second group extending a published strategy. The rescue in patient neurons is reported
     as modest and significant without a stated fold change, and the effect on productive splicing was small
@@ -11257,8 +11264,12 @@ leads:
     comparing it against Brown's 179.
 - note: 'Irwin and colleagues report at their L80 that another group detected the HDGFL2 cryptic protein in
     cerebrospinal fluid of presymptomatic C9orf72 carriers by targeted mass spectrometry, citing it as their
-    reference 29. That primary paper was not identified in the corpus during this pass, so the independent
-    replication is recorded only as a restatement at NEU-166.
+    reference 29. SUPERSEDED 2026-12-04: that reference was read at the citing paper''s L202 and is "Seddighi,
+    S. et al. Mis-spliced transcripts generate de novo proteins in TDP-43-related ALS/FTD. Preprint at bioRxiv
+    10.1101/2023.01.23.525149 (2023)", which is NEU-157''s source document PMC9900763, same DOI and same title.
+    So the apparent independent replication is the same work as the 340-junction catalogue, exactly as NEU-166''s
+    note says, and a chapter reading NEU-157 and NEU-166 as two confirmations counts one paper twice. This lead
+    was written before a later agent located the paper.
 
     '
   why: A genuinely independent fluid-biomarker replication, with its own cohort and detection rate, would be
@@ -11586,14 +11597,22 @@ leads:
   why: It is the only figure in this corpus that normalises tools against each other by their genome-wide call
     rate, which is the quantity a diagnostic laboratory actually cares about, and it would let the chapter
     state the exon penalty as a sensitivity loss rather than as an area under a curve.
-- note: Smith and Kitzman describe SpliceAI and Pangolin as sharing training sets (PMC10187268 L25) and describe
-    the best-performing deep-learning predictors as trained on gene model annotations (its L9), whereas Pangolin's
-    own paper states that it was trained on RNA splicing measurements from four species while SpliceAI was
-    trained on human sequences only (PMC9022248 L13). All three lines were read. NEU-302 follows the primary
-    and NEU-304 and NEU-321 attribute the other description to its authors.
-  why: 'A sentence saying the two best tools are nearly the same tool has to rest on the right reason: shared
-    architecture and near-identical scores, which both sources support, rather than shared training data, which
-    the primary contradicts.'
+- note: 'CORRECTED 2026-12-04: this lead said Smith and Kitzman describe SpliceAI and Pangolin as "sharing"
+    training sets. Their line reads "which share similar model architectures and training sets" (PMC10187268
+    L25, the stored quote at NEU-321), and dropping "similar" turns a resemblance into an identity. The same
+    authors describe the best-performing deep-learning predictors as trained on gene model annotations (its
+    L9), while Pangolin''s own paper states it was trained on RNA splicing measurements from four species and
+    SpliceAI on human sequences only (PMC9022248 L13). All these lines were read. On "similar" the two accounts
+    do NOT contradict each other, which NEU-321''s note records: Pangolin''s paper says its architecture
+    resembles SpliceAI''s and both learn splice-site labels from RNA sequencing and annotation, differing in
+    species count and in whether the label is binary or continuous. The contradiction holds only against the
+    stronger reading no record now carries. This lead''s overstatement reached a writer dispatch on 2026-12-04
+    and the writer caught it against NEU-321''s note.
+
+    '
+  why: 'A sentence saying the two best tools are nearly the same tool has to rest on the right reason: similar
+    architecture and a measured correlation of 0.97, which both sources support. It must not rest on shared
+    training data, which neither source claims and which the primary would contradict.'
 - note: No primary description of SpliceAI's own training labels exists in this corpus, because the SpliceAI
     paper is held as an abstract only (doc 34980441, cited at NEU-028) and the abstract does not describe the
     training set. The SpliceAI2 preprint says only that SpliceAI established sequence-based splice site prediction
