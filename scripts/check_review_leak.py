@@ -20,11 +20,21 @@ words with text a reviewer had marked as the source's, and all four were found
 by this check and restated.
 
     python3 scripts/check_review_leak.py REVIEWDIR research/07-neuro-mendelian.yml
+    python3 scripts/check_review_leak.py REVIEWDIR corrected.yml --base research/08-singlecell-spatial.yml
 
-Only text the reviewer introduced with "source says:" and wrapped in quotation
-marks is treated as the source's. A blunter version compared whole reports and
-was useless, because a report quotes the record under review verbatim and so
-almost every record matched itself.
+Without --base, only text the reviewer introduced with "source says:" and
+wrapped in quotation marks is treated as the source's. A blunter version
+compared whole reports and was useless, because a report quotes the record
+under review verbatim and so almost every record matched itself.
+
+--base is the strict mode, and it is the one to use on a corrections pass. It
+compares every corrected field against the WHOLE report, and subtracts the
+spans that record already had in the pre-correction file named by --base. That
+removes the self-match the blunt version drowned in, while covering the whole
+report rather than its quoted fragments. A chapter 8 corrections agent built
+this check by hand, found 173 spans its own first draft had taken from the
+report, and rewrote every one. The quoted-fragment mode had found two, both
+pre-existing. So the narrow mode sees a small fraction of the real exposure.
 
 Expect false positives of two kinds, and read every hit rather than trusting the
 count: this project's own tier strings, which reviewers quote back, and spans
@@ -50,8 +60,22 @@ def words(text: str | None) -> list[str]:
     return re.findall(r"[a-z0-9]+", (text or "").lower())
 
 
+def record_spans(rec: dict) -> set[str]:
+    """Every N-gram a record already carries, across claim and note."""
+    out: set[str] = set()
+    for field in ("claim", "note"):
+        w = words(rec.get(field))
+        out |= {" ".join(w[i:i + N]) for i in range(len(w) - N + 1)}
+    return out
+
+
 def main() -> int:
-    revdir, target = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+    argv = [a for a in sys.argv[1:] if a != "--base"]
+    base_path = None
+    if "--base" in sys.argv:
+        base_path = pathlib.Path(sys.argv[sys.argv.index("--base") + 1])
+        argv = [a for a in argv if a != str(base_path)]
+    revdir, target = pathlib.Path(argv[0]), pathlib.Path(argv[1])
     blob = " ".join(p.read_text(encoding="utf-8", errors="replace")
                     for p in sorted(revdir.rglob("*.md")))
 
@@ -68,15 +92,31 @@ def main() -> int:
         for i in range(len(w) - N + 1):
             spans.setdefault(" ".join(w[i:i + N]), q[:110])
 
+    if base_path is not None:
+        # Strict mode: the whole report is the source text, and each record's
+        # own prior wording is subtracted instead of the report being narrowed.
+        spans = {}
+        w = words(blob)
+        for i in range(len(w) - N + 1):
+            spans.setdefault(" ".join(w[i:i + N]), "(whole report)")
+        base = {r["id"]: r for r in
+                yaml.safe_load(base_path.read_text(encoding="utf-8"))["claims"]}
+        print(f"strict mode: {len(spans)} span(s) across the whole of {revdir}, "
+              f"minus each record's own prior wording from {base_path.name}")
+    else:
+        base = {}
+
     doc = yaml.safe_load(target.read_text(encoding="utf-8"))
     hits = 0
     for c in doc["claims"]:
+        already = record_spans(base[c["id"]]) if c["id"] in base else set()
         for field in ("claim", "note"):
             w = words(c.get(field))
             found = [(" ".join(w[i:i + N]), spans[" ".join(w[i:i + N])])
                      for i in range(len(w) - N + 1)
                      if " ".join(w[i:i + N]) in spans]
             found = [(s, q) for s, q in found if not any(h in s for h in HOUSE)]
+            found = [(s, q) for s, q in found if s not in already]
             if found:
                 hits += 1
                 print(f"[{c['id']}.{field}] {len(found)} span(s)")
