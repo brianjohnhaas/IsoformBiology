@@ -238,3 +238,57 @@ wrong, but a claim asserting more than its source.
 - **NEU-034**, which W5 names as its own worst loss: with it gone, NEU-296's
   claim to be independent of the other long-read comparison is unused, so the
   chapter no longer sets two independent long-read assessments side by side.
+
+---
+
+# Round two, 2026-12-04, after the rewrite of the two November sections
+
+The first round's seventy requests produced 76 new records. These are what the
+rewritten sections asked for, written against inputs that already carry the
+notes. They are therefore not the first round's leftovers; they are what is
+still note-only after it.
+
+## From the n-of-1 rewrite
+
+| # | record / lead | what the writer wanted to say |
+|---|---|---|
+| 1 | NEU-324, NEU-329, NEU-325 notes | the three single-patient reports share name strings, the senior author among them, so they are not three independent bodies of clinical experience. Without it the section sets a clean three-year safety record against two serious harms and a reader takes them as independent experience, which is the whole reason the harms record exists |
+| 2 | NEU-338 note | the paper states the organisation's full independence from a named company while its lead author had been that company's chief executive and lead scientist. The funnel statistics are that organisation's own numbers and this is the reader's only handle on their provenance |
+| 3 | NEU-338 note | those authors say the median rests on only eight applications and is not a stable statistic. The prose has to offer that as the book's own aside where the authors say it themselves |
+| 4 | NEU-324 note | that abstract attaches no magnitude, no timepoint and no treatment duration to the fall, which is why the figure must be attributed to the review rather than the primary |
+| 5 | NEU-333, NEU-335 notes | the screen applied guidelines whose byline shares ten name strings with its own, so it is not an independent test of those criteria. Otherwise the 4.9 per cent reads as a third party's audit of the scheme |
+| 6 | NEU-332 note | both comparisons were within-patient **and unblinded**. An unblinded within-patient seizure count is the weakest endpoint in the section |
+| 7 | NEU-331 note | those authors expect the trial to run for years because the steepest decline falls between ages five and ten, so at age six no efficacy conclusion is available. The prose reports three years of tolerability beside a partial benefit and a reader may take tolerability for benefit |
+| 8 | NEU-337 note | the guidance is draft, by its own statement not binding, and scoped to a product's initial development rather than to marketing or long-term treatment |
+| 9 | NEU-323 note | the intended human dose was taken from another drug rather than derived for this one, which is the step that made the one-year timeline possible and the step least supported by data |
+| 10 | NEU-333 note | after disease and delivery considerations only 11 of the 26 patients remained candidates, so the 4.9 per cent is an upper bound |
+| 11 | NEU-328 note | the 11 tested variants were chosen by sample availability and no variant the taxonomy called unlikely was tested, so the test bounds the false-positive rate and says nothing about the false-negative rate |
+| 12 | NEU-325 note | the cohort was collected by a patient advocacy foundation and is predominantly from one country, so founder-variant frequencies will differ elsewhere. Otherwise the 15 per cent reads as a property of the disease |
+| 13 | NEU-329 note | the authors' working hypothesis is that one harm was dose-related, and the other was reported as of uncertain relation to the drug since it occurs in the disease itself. The prose can only say the harms stand either way, which is weaker in both directions than what the paper says |
+
+### The rewrite left one hole open on purpose, and it is the right call
+
+**The section now describes a drug without saying what it blocks.** Four
+secondhand corpus documents give three different answers for the lesion the
+first single-patient oligonucleotide was designed against: inclusion of one
+intron, cryptic splicing or a cryptic splice site, and a pseudoexon. The
+primary is abstract-only and does not name the event. So the writer wrote no
+mechanism at all rather than pick among three secondhand accounts. Reading the
+published primary is the only fix.
+
+### A record deliberately left unused
+
+The record the old version had attached to the second treated patient's drug
+sits two paragraphs from that case in the same paper and under the same
+bibkey, which is exactly how the false link formed. The rewrite declined to
+use it anywhere in this section, on the grounds that proximity would invite
+the same inference again. It belongs in a passage explicitly about bench
+correction rather than about a treated child.
+
+### A slip in my own dispatch, found by the writer
+
+My dispatch said three of 532 patients "were candidates for splice
+correction". The record counts 25 unique variants in 26 patients and
+apportions mechanisms across the variants, so three is a variant count. The
+old section's heading made the same slip, which is what the reviewer caught.
+The rewrite counts variants in both its prose and its heading.
