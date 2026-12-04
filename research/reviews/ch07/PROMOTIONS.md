@@ -292,3 +292,52 @@ correction". The record counts 25 unique variants in 26 patients and
 apportions mechanisms across the variants, so three is a variant count. The
 old section's heading made the same slip, which is what the reviewer caught.
 The rewrite counts variants in both its prose and its heading.
+
+## From the Mendelian-fraction rewrite
+
+| # | record / lead | what the writer wanted to say |
+|---|---|---|
+| 1 | LEAD 48 | the denominator for the one within-study background rate, 7 of 228 common SNPs. Without it the section's only internal comparator has no denominator, in the subsection whose whole argument is denominators, so **the 3 per cent was dropped and another record with it**. A one-line amendment to an existing record |
+| 2 | NEU-245 note | loss of one or more pyrimidines was significantly less often pathogenic than AG creation or minus-3 loss, with its test statistic. The prose can currently say only that a composition is not a risk, which states the trap without the paper's answer to it |
+| 3 | NEU-242 note | the paper's own statement that the tools estimate different quantities while the assays measure steady-state abundance, so the scores are not interchangeable. This is what would let two records do real work here instead of supplying a description |
+| 4 | NEU-224 note | the mechanism is stated by the same laboratory that assembled the patient cohort, citing its own earlier reports. As written the cohort and the mechanism read as two sources |
+| 5 | NEU-256 note | those authors read the same facts the other way, arguing the concordance with patient tissue shows the construct keeps what matters. The defence half is carried for the benchmark but not for the assay behind the headline fraction |
+| 6 | NEU-247 note | false-positive rates in both databases improved over the six years examined, so a current figure is not the figure for the archive an earlier analysis used. **Needed before that record can be placed near the published fractions at all; lacking it, it was left out entirely** |
+| 7 | NEU-226 note | the paper reports both totals and does not choose between them. The prose says they are not interchangeable, which is the book's observation rather than the paper's |
+| 8 | NEU-249 note | what the audit questions is the score as a continuous measure, not the 513 calls, which required an effect in two independent assays. Without it a reader may take the audit as overturning the headline fraction |
+| 9 | NEU-230 note | the odds ratios are enrichment in a referral population rather than penetrance in a birth cohort, and the two referral groups differ in sex ratio and mean age at testing. Would make that record usable in two sentences instead of three |
+
+### My dispatch repeated the defect it was written to fix
+
+My rewrite contract told the writer that "a third record measures only
+deep-intronic variants", which it inherited from the original November
+dispatch. That is not what the record says: the cohort made 54 diagnoses of
+which five were deep-intronic, and the class of the other 49 is unstated. It is
+the same error the reviewer logged as its own finding 3, and I reproduced it
+in the instruction to avoid it. The writer caught it, described the cohort as
+what it is, and moved the paragraph so the cohort is introduced before it is
+compared. It also declined the contract's phrase "these denominators do not
+overlap", because no record asserts it, writing instead that the three are
+different sets that cannot be added or set against each other.
+
+### Two record defects found while writing
+
+- **One sentence, attributed to two different papers.** Two records give a
+  near-identical closing sentence, that the assay is generally well correlated
+  with patient material and has a sufficient track record to be accepted as
+  functional evidence, under two different bibkeys. Only one is cited, so the
+  prose is safe either way, but one of the two records is wrong.
+- **A claim whose own arithmetic contradicts its own wording.** It gives
+  per-genotype counts of 3, 2, 5, 1 and 2 subjects, so three of the five points
+  rest on two subjects or fewer, while the same claim's prose says two of the
+  five rest on one and two subjects. The second reviewer of this chapter found
+  the same thing independently.
+
+### A warning for whoever copy-edits this section
+
+Several records in it are one paper apiece: five from one and six from another,
+with two of those sharing a line. The prose deliberately keeps each group as a
+single voice, "the same paper's discussion", "those authors". **The natural
+copy-edit is to vary the attributions for readability, and that would
+manufacture independence the records do not support.** The only external check
+on the larger group is one audit record.
