@@ -75,6 +75,15 @@ NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 # number in one sentence are not attributing the number to it, which is the
 # first false-positive class in the docstring and by far the commonest. Both of
 # the genuine finds carry a cue from this list.
+# A note complaining that the other side of a shared anchor has not declared it.
+# Seven of these were stale in one chapter: each named a neighbour that now does
+# declare, because today's passes added the missing halves. A stale complaint is
+# the same hazard as a stale figure, and it sends a reader looking for a defect
+# that has been fixed.
+UNDECLARED = re.compile(
+    r"\b(does not declare|do not declare|does not name|do not name|"
+    r"fails? to declare|undeclared|not declared|needs? the matching|"
+    r"still needs?|only one side|one-sided|owes? the)\b", re.I)
 ATTRIB = re.compile(
     r"\b(states?|stating|carries|carry|carrying|gives|giving|holds?|holding|"
     r"reports?|reporting|records?|recording|has|have|figures? of|count of|"
@@ -170,6 +179,23 @@ def main() -> int:
                         found.append((c["id"], other,
                                       "not in that record's claim: "
                                       + ", ".join(missing), sent))
+        # Second check: a note saying the other side has not declared a
+        # shared anchor, where the other side now does.
+        for c in doc.get("claims") or []:
+            note = c.get("note") or ""
+            for sent in sentences(note):
+                if not UNDECLARED.search(sent):
+                    continue
+                for other in sorted({f"{a}-{b}" for a, b in ID.findall(sent)}
+                                     - {c["id"]}):
+                    target = everything.get(other)
+                    if target is None:
+                        continue
+                    if c["id"] in (target.get("note") or ""):
+                        found.append((c["id"], other,
+                                      "says that record has not declared the "
+                                      "shared anchor; it now names this one",
+                                      sent))
         if found:
             print(f"\n## {path.name}")
             for cid, other, why, sent in found:
@@ -177,7 +203,7 @@ def main() -> int:
                 print(f"  [{cid}] -> {other}: {why}")
                 print(f"      note: {sent[:200]}")
     print(f"\n{hits} note sentence(s) describing a figure the record they name "
-          f"does not carry.")
+          f"does not carry, or complaining of a declaration that now exists.")
     print("Read each one. A note correctly recording that a figure was removed "
           "is not stale, and this cannot always tell the difference.")
     return 0

@@ -1,0 +1,1223 @@
+claims:
+- id: CAT-217
+  claim: 'Quantification is not insulated from the annotation either, even at gene level and even on genes
+    both annotations contain. At a read length of 75 bases, among the genes common to RefGene, Ensembl and
+    UCSC, a fifth registered no reads under either annotation and only 16.3 per cent came out with the same
+    count; 28.1 per cent of genes came out at least 5 per cent apart between RefGene and Ensembl, and 2,038
+    genes came out at least half apart, which is a subset of that 28.1 per cent and not a second group beside
+    it. Named cases trace the difference to the gene models: Ensembl''s longer PIK3CA definition collected
+    1,094 reads in liver against 492 under RefGene.'
+  topic: 'cost of a policy: gene-level counts under two annotations'
+  source:
+    doc_id: PMC4339237
+    title: A comprehensive evaluation of ensembl, RefSeq, and UCSC annotations in the context of RNA-seq read
+      mapping and gene quantification
+    authors: Zhao, S.; Zhang, B.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/s12864-015-1308-8
+    bibkey: zhao2015annotations
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L39,L60
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4339237#L39,L60
+    quote: Identical counts were obtained for only 16.3% of genes. Approximately 28.1% of genes’ expression
+      levels differed by 5% or higher
+  confidence: medium
+  note: 'tier: a measurement of how much a gene-level expression estimate changes with the annotation, on one
+    dataset analysed three ways, with named loci diagnosed. Human Body Map 2.0, 16 tissues, 75 bp reads. The
+    paper puts its common-gene count three ways, not the two this note had recorded. It is 21,958 in the abstract
+    at L8, in the results at L39 and in the summary at L95; it is 21,598 at L35 to L37, where the three-way
+    intersection is described and the analysis set is fixed; and it is 25,958 in the discussion at L90. The
+    claim therefore names no total. The source is also inconsistent about what the 9.3 per cent is a share
+    of, and it is the discussion line that proves the inconsistency is the source''s own: L39 makes the 9.3
+    per cent a share of the 28.1 per cent group, L90 makes it a share of the common genes, and the arithmetic
+    fits the second, since 2,038 is 9.3 per cent of 21,958 but about a third of the 28.1 per cent group. That
+    is why this claim gives the 2,038 count and neither percentage. It is also why a wording this claim previously
+    used was wrong under either reading: a set of genes disagreeing by half or more lies inside the set disagreeing
+    by 5 per cent or more, so it cannot be an additional share beside it. Ruled 2026-12-04 by the rulings pass,
+    which opened the line and compared quote offsets in it rather than reading the records: on PMC4339237 L39
+    this record''s quote and CAT-359''s begin at the same offset and run to the same length, and both claims
+    give the RefGene-against-Ensembl concordance figures, so the pair was one finding twice. CAT-359 is dropped
+    and this record survives, in chapter 9, because it also cites L60 and because CAT-359 printed the 9.3 per
+    cent share and the common-gene count behind it, two figures this note shows the source gives more than
+    one way. The read length of 75 bases is in body prose on both cited lines. The RefGene-against-UCSC figures
+    further along L39 are a separate finding no record in this file carries.'
+- id: CAT-131
+  claim: 'Holding the software fixed and swapping only the transcript set changes the answer most where it
+    matters most: annotating 80,981,575 variant calls with one tool against RefSeq release 57 of January 2013
+    and against Ensembl version 69 of October 2012, the overall annotation match rate was 85 per cent but only
+    44 per cent for putative loss-of-function variants, and of 590,893 variants called exonic by either set,
+    488,113, 83 per cent, got precisely matching annotations.
+
+    '
+  topic: catalogues against each other
+  source:
+    doc_id: PMC4062061
+    title: Choice of transcripts and software has a large effect on variant annotation
+    authors: McCarthy, D. J.; Humburg, P.; Kanapin, A.; Rivas, M. A.; Gaulton, K.; The WGS500 Consortium; Cazier,
+      J. B.; Donnelly, P.
+    journal: Genome Medicine
+    year: 2014
+    doi: 10.1186/gm543
+    bibkey: mccarthy2014transcriptchoice
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L35,L37,L53-L54
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4062061#L35,L37,L53-L54
+    quote: 'Across all 80 million variants there is an overall match rate of 85%. However, the matching annotation
+      rate is 44% for LoF variants
+
+      '
+  confidence: high
+  note: 'The variant total is at L35 and the two release identifiers at L37, both inside the cited comma list;
+    the tool is ANNOVAR version 2013Feb21, also at L37. The variants come from 276 whole genomes in one clinical
+    sequencing project, so the match rates are over that cohort''s variant spectrum. tier: head-to-head annotation
+    of one variant set under two reference transcript sets. Independent of both catalogues: these authors built
+    neither RefSeq nor Ensembl, which distinguishes this from CAT-130 and CAT-133 to CAT-135. Ruled 2026-12-04
+    by the rulings pass, which opened the line and compared quote offsets in it rather than reading the records:
+    three records anchored on PMC4062061 L53 and their quotes overlapped pairwise: this one at offset 197,
+    CAT-214 and CAT-362 both at 276, so CAT-214''s and CAT-362''s were byte-identical and each overlapped this
+    one by 52 characters. The worklist listed two of those three pairs and not the third. CAT-362 is dropped,
+    its claim content being wholly inside this one, and this record keeps the headline figures: the 85 per
+    cent overall and the 44 per cent for the loss-of-function class, with the exonic 83 per cent of 590,893
+    from L54. CAT-214 survives re-sliced to the class-ordering sentence later in the same line and now states
+    no agreement percentage, so the two no longer overlap. This record is now the firsthand home of the 44
+    per cent figure CAT-216 cites at second hand. It shares L37 with CAT-112, which quotes the transcript totals
+    of the two releases while this record''s quote is on L53, so those spans are disjoint too.'
+- id: CAT-214
+  claim: 'Disagreement between two transcript sets is not spread evenly over the genome. Across the 80,981,575
+    variant calls that comparison annotated under both RefSeq and Ensembl, merged from 276 individual genomes
+    in one project''s fifth data freeze, the classes that fell furthest below the 85 per cent overall agreement
+    rate were variants in non-coding RNA and in untranslated regions, while exonic and intronic variants agreed
+    better than that average; the line reporting the ordering attaches no percentage to any of the four classes,
+    and those authors read the pattern as agreement following how much is already settled about a region''s
+    coding structure.
+
+    '
+  topic: 'cost of a policy: where the two transcript sets disagree'
+  source:
+    doc_id: PMC4062061
+    title: Choice of transcripts and software has a large effect on variant annotation
+    authors: McCarthy, D. J.; Humburg, P.; Kanapin, A.; Rivas, M. A.; Gaulton, K.; The WGS500 Consortium; Cazier,
+      J. B.; Donnelly, P.
+    journal: Genome Medicine
+    year: 2014
+    doi: 10.1186/gm543
+    bibkey: mccarthy2014transcriptchoice
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L35,L53
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4062061#L35,L53
+    quote: 'substantially lower than the overall match rate for variants in non-coding RNA and UTR regions,
+      but there is better agreement for exonic and intronic variants.
+
+      '
+  confidence: high
+  note: 'tier: a direct measurement of how much a downstream result changes with the reference annotation,
+    on one variant set analysed two ways. Ruled 2026-12-04 by the rulings pass, which opened the line and compared
+    quote offsets in it rather than reading the records: this record previously carried the same 85 and 44
+    per cent headline as CAT-131 and CAT-362 and quoted a span byte-identical to CAT-362''s, and the three
+    quotes on PMC4062061 L53 overlapped pairwise. Of the two findings that line holds, the headline agreement
+    rates have gone to CAT-131 and this record has been narrowed to the second, the ordering of agreement by
+    consequence class, with its quote re-sliced to that sentence; the two spans are now disjoint on the line.
+    The class ordering is stated against the overall rate and not against the loss-of-function rate, and the
+    paper''s exonic figure of 83 per cent is in CAT-215 and CAT-131 rather than here. The variant total and
+    the cohort behind it are both on L35, so the ordering holds over the variant spectrum of one clinical sequencing
+    project rather than of a population sample. Between the two runs only the transcript set moved; the annotation
+    program was the same one both times.'
+  figure_idea: 'Agreement rate between two transcript sets by variant consequence class on a single axis, with
+    the overall rate drawn as a reference line so the classes above and below it separate, and each bar left
+    unlabelled where the source gives no number.
+
+    '
+- id: CAT-216
+  claim: 'A second attempt at the same measurement, with a different annotation tool and later releases of
+    both genesets, found roughly 30 per cent of loss-of-function variant calls in conflict between the two
+    transcript sets. The earlier study''s 44 per cent, which the same line quotes, is a rate of agreement and
+    not of conflict, so the two figures are not the single series the source treats them as. The pattern underneath
+    was consistent: coding-sequence variants agreed in more than 90 per cent of cases under every condition
+    tested, while non-coding and untranslated-region variants were discordant in up to 56 per cent. Those authors
+    attribute the difference from the earlier figure to the change of tool, from Annovar to VEP, or to both
+    genesets having moved since.'
+  topic: 'cost of a policy: the same measurement with a different tool'
+  source:
+    doc_id: PMC4502323
+    title: Comparison of GENCODE and RefSeq gene annotation and the impact of reference geneset on variant
+      effect prediction
+    authors: Frankish, A.; Uszczynska, B.; Ritchie, G. R.; Gonzalez, J. M.; Pervouchine, D.; Petryszak, R.;
+      Mudge, J. M.; Fonseca, N.; Brazma, A.; Guigo, R.; Harrow, J.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/1471-2164-16-S8-S2
+    bibkey: frankish2015gencoderefseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L45
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4502323#L45
+    quote: approximately 30% of LoF variant calls are in conflict
+  confidence: high
+  note: 'tier: a second measurement of the same quantity under different tooling, recorded as a disagreement
+    rather than smoothed into the first. Watch the polarity, which the source itself gets wrong when it sets
+    its own figure against the earlier one as a single series: the like-for-like pair is 56 against 30 per
+    cent disagreement, not 44 against 30. The 56 is a complement neither paper prints, so this claim no longer
+    states it, and a reader must not confuse it with the up-to-56-per-cent discordance on the same line, which
+    belongs to the non-coding and untranslated-region class and is a different quantity that happens to round
+    to the same number. CAT-131 is the firsthand source for the 44 and carries the same warning. Compares GENCODE
+    v21 with RefSeq Annotation Release 106 using Ensembl VEP version 76. GENCODE authorship, so the comparison
+    is not independent of one of the two genesets being compared, and the exome dataset used in part of the
+    analysis was captured against RefSeq transcripts, which the paper states explicitly. Ruled 2026-12-04 by
+    the rulings pass, which opened the line and compared quote offsets in it rather than reading the records:
+    on PMC4502323 L45 this record''s quote sits at offset 622 inside CAT-367''s, which starts at 594 and only
+    prefixes it with the authors'' own attribution, and both claims give the same 30 per cent and the same
+    reconciliation with the earlier study. CAT-367 is dropped and this record survives, in chapter 9, because
+    it also carries the class-dependence figures from the same line. One point CAT-367 raised and this note
+    now carries, checked against the lines rather than taken from that record: the 30 per cent is a non-concordance
+    figure, and the results text at L44 works with discordant and geneset-unique calls together under that
+    word while the Figure 4 legend at L46 is where the paper spells the definition out, so the 30 per cent
+    and the earlier study''s 44 per cent agreement are not two sides of one hundred, and neither may be derived
+    from the other by subtraction in any chapter sentence. The abstract at L11 puts the same quantity at no
+    more than roughly 30 per cent of the loss-of-function class.'
+  figure_idea: Two measurements of loss-of-function discordance between the same two annotations, 56 and 30
+    per cent, drawn on one axis with the tool and release labelled on each, and the polarity stated on the
+    axis so the pair cannot be misread.
+- id: CAT-181
+  claim: 'CHESS 3''s authors, arguing for their own valid-ORF rule, put numbers on the GENCODE practice they
+    reject: they count 33,750 GENCODE transcripts tagged retained intron and 20,933 tagged nonsense mediated
+    decay at protein-coding loci, and for the GENCODE release they name as their comparison, release 41, they
+    count 110,309 protein-coding transcripts at 19,419 protein-coding loci on the primary chromosomes.'
+  topic: 'biotypes as decisions: how many models carry a non-coding label'
+  source:
+    doc_id: PMC10614308
+    title: 'CHESS 3: an improved, comprehensive catalog of human genes and transcripts based on large-scale
+      expression data, phylogenetic analysis, and protein structure'
+    authors: Varabyou, A.; Sommer, M. J.; Erdogdu, B.; Shinder, I.; Minkin, I.; Chao, K. H.; Park, S.; Heinz,
+      J.; Pockrandt, C.; Shumate, A.; Rincon, N.; Puiu, D.; Steinegger, M.; Salzberg, S. L.; Pertea, M.
+    journal: Genome Biology
+    year: 2023
+    doi: 10.1186/s13059-023-03088-4
+    bibkey: varabyou2023chess3
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L41,L42,L43
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10614308#L41,L42,L43
+    quote: “retained intron” (33,750 transcripts) or “nonsense mediated decay” (20,933 transcripts)
+  confidence: high
+  note: 'tier: one catalogue''s count of another catalogue''s biotype usage, reported in support of its own
+    inclusion rule. These are the only per-biotype transcript counts for a named annotation release found anywhere
+    in this search, and they answer part of the open question recorded in the leads of research/01-foundations.yml,
+    which notes that no source was found stating what share of a release carries the NMD, retained-intron or
+    processed-transcript biotype. They answer it only partly: processed_transcript is not counted, the figures
+    are a third party''s count rather than GENCODE''s, and no share is computable without mixing denominators,
+    because 110,309 is a sibling count of coding transcripts rather than the total at those loci, while GENCODE''s
+    own release-41 table in CAT-180 gives 167,599 transcripts at protein-coding genes. The decisive reason
+    not to divide the two is that they count different units, transcripts labelled protein-coding against every
+    transcript at a protein-coding gene. The second reason an earlier version of this note gave, differing
+    scaffold rules, is not established either way, and that clause has been dropped. This paper is itself inconsistent
+    about its counting region: the body sentence now cited at L42, which restates the 110,309, names the primary
+    chromosomes alone, as does the earlier L36, while the Table 1 legend at L37, which is not cited here, adds
+    unplaced scaffolds and excludes alternative ones. The claim therefore takes the region from the body sentence,
+    and a reader should be told that the paper gives it two ways. The release is named in body text at L42
+    as well as on the table row at L41. CAT-042 of this file cites the range L36-L42 and quotes the opening
+    CHESS sentence of L36, which does not overlap this record''s quote; CAT-172 quotes the valid-ORF rule near
+    the start of L43. Ruled 2026-12-04 by the rulings pass, which opened the line and compared quote offsets
+    in it rather than reading the records: CAT-378''s quote on L43 starts at offset 691 and contains this record''s,
+    which starts at 717, and reports the same two biotype counts, so that pair was one finding twice. CAT-378
+    is dropped and this record survives, in chapter 9, as the home of the biotype counts and of the release-41
+    totals from L41 and L42; L43 holds no third finding for CAT-378 to be re-sliced to, because its opening
+    is the valid-ORF rule that CAT-172 already owns and its RefSeq sentence is already inside CAT-172''s claim.
+    The counting region this claim takes from the body has also been checked against the rest of the paper:
+    unplaced scaffolds are named by the Table 1 legend at L37 and by nothing else, while L31, L36, L42 and
+    the Table 4 legend at L93 all count on the primary chromosomes alone, so that legend''s wider region cannot
+    be re-anchored and is recorded as a lead by this pass.'
+  figure_idea: A single bar for GENCODE release 41's transcripts at protein-coding loci, segmented into protein-coding,
+    retained intron, NMD and remainder, with the remainder left explicitly unlabelled because no source names
+    it.
+- id: CAT-172
+  claim: 'CHESS 3 states its inclusion rule for protein-coding loci as a single test: every transcript must
+    carry a valid open reading frame matching the protein it is said to encode, and any splice variant that
+    would not yield a functional protein is classified as transcriptional noise and left out of the catalogue
+    altogether. Those authors place RefSeq close to their own position, with nearly every transcript at a coding
+    locus carrying a valid ORF, and GENCODE on the other side of the line.'
+  topic: 'admission rules: CHESS requires a working protein'
+  source:
+    doc_id: PMC10614308
+    title: 'CHESS 3: an improved, comprehensive catalog of human genes and transcripts based on large-scale
+      expression data, phylogenetic analysis, and protein structure'
+    authors: Varabyou, A.; Sommer, M. J.; Erdogdu, B.; Shinder, I.; Minkin, I.; Chao, K. H.; Park, S.; Heinz,
+      J.; Pockrandt, C.; Shumate, A.; Rincon, N.; Puiu, D.; Steinegger, M.; Salzberg, S. L.; Pertea, M.
+    journal: Genome Biology
+    year: 2023
+    doi: 10.1186/s13059-023-03088-4
+    bibkey: varabyou2023chess3
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L43
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10614308#L43
+    quote: Any alternative splice variant or isoform that does not produce a functional protein is considered
+      to be transcriptional noise
+  confidence: high
+  note: 'tier: a catalogue''s own statement of its inclusion rule, including its characterisation of two other
+    catalogues'' rules. The characterisation of RefSeq and GENCODE is CHESS 3''s, not those projects''. Shares
+    the (doc_id, lines) anchor PMC10614308 L43 with CAT-181, which takes the biotype counts from the far end
+    of the same paragraph line, and formerly with CAT-378, which quoted the biotype-count span as well. This
+    record''s quote runs from offset 236 to 362 of that line, the valid-ORF rule near its start, and overlaps
+    neither. Ruled 2026-12-04 by the rulings pass, which opened the line and compared quote offsets in it rather
+    than reading the records: CAT-378 is dropped. Its quote did not overlap this record''s, so the pair passed
+    the written condition, but its claim stated this record''s inclusion rule and CAT-181''s two biotype counts
+    and nothing else, which makes it the second case in this pass where different spans carried the same content.
+    Nothing in CAT-378 is lost: the RefSeq comparison it also carried is already in this claim.'
+- id: CAT-173
+  claim: 'CHESS 3''s second filter is a length ratio with a stated provenance: any predicted protein shorter
+    than one fifth of the longest protein at its own locus is treated as non-functional and removed unless
+    independent evidence says otherwise, and the one-fifth figure was chosen by looking at how protein lengths
+    are distributed in RefSeq. The assumption behind it is stated rather than tested, namely that a severely
+    truncated protein is very unlikely to work. The transcripts the rule removes are not discarded but shipped
+    with the release as a separate set, so a user who rejects the rule can recover them.'
+  topic: 'admission rules: CHESS length threshold'
+  source:
+    doc_id: PMC10614308
+    title: 'CHESS 3: an improved, comprehensive catalog of human genes and transcripts based on large-scale
+      expression data, phylogenetic analysis, and protein structure'
+    authors: Varabyou, A.; Sommer, M. J.; Erdogdu, B.; Shinder, I.; Minkin, I.; Chao, K. H.; Park, S.; Heinz,
+      J.; Pockrandt, C.; Shumate, A.; Rincon, N.; Puiu, D.; Steinegger, M.; Salzberg, S. L.; Pertea, M.
+    journal: Genome Biology
+    year: 2023
+    doi: 10.1186/s13059-023-03088-4
+    bibkey: varabyou2023chess3
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L44,L45
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10614308#L44,L45
+    quote: we chose a threshold of one-fifth the maximum length at a locus, and any protein shorter than that
+      was considered non-functional and removed from CHESS
+  confidence: high
+  note: 'tier: a catalogue''s own statement of a numerical inclusion threshold and of where the number came
+    from. The threshold was calibrated on another catalogue''s annotation, which makes CHESS 3''s protein-length
+    distribution partly inherited from RefSeq''s; no count of transcripts removed by this specific filter is
+    given on the cited line. Ruled 2026-12-04 by the rulings pass, which opened the line and compared quote
+    offsets in it rather than reading the records: on PMC10614308 L44 this record''s quote and CAT-379''s begin
+    at the same offset, 438, and this one runs eleven characters further, and both claims state the same threshold,
+    the same RefSeq provenance and the same untested assumption. CAT-379 is dropped and this record survives,
+    in chapter 9. The one thing CAT-379 held that this record did not is on L45 rather than L44, that the release
+    ships the filtered-out transcripts as a separate catalogue for anyone who wants to mine them; L45 has been
+    added to the cited lines and the clause to the claim, so the merge loses nothing. No record in this file
+    quotes L45.'
+  figure_idea: A per-locus protein-length plot with the one-fifth-of-maximum line drawn across it, marking
+    which isoforms each catalogue keeps.
+- id: CAT-382
+  claim: 'What manual curation costs shows up as a limit on what can be checked: because expert annotation
+    reviews every read and builds every transcript model by hand, the manually curated gold standard for a
+    community long-read benchmark could cover only 50 human and 50 mouse loci, a ceiling set by the speed of
+    the process rather than by the data.
+
+    '
+  topic: who pays for annotation
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.;
+      Hunt, T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol,
+      I.; Bostan, H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani,
+      S.; Herwig, R.; Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.;
+      Pertea, M.; Ritchie, M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes,
+      I.; Berry, A. E.; Capella-Gutierrez, S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral,
+      L.; Garcia-Reyero, N.; Götz, S.; Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.;
+      Menor, C.; Mestre-Tomás, J.; Mudge, J. M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.;
+      Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman, L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth,
+      I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.; Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold,
+      B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman, G. M.; Mortazavi, A.; Conesa, A.; Brooks, A.
+      N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L206
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L206
+    quote: limits the number of loci that could be considered for the LRGASP project, with 50 human and 50
+      mouse loci being selected
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation. The same line claims very high sensitivity and
+    specificity for that manual process, which is the annotators'' own assessment and not a measurement against
+    an independent truth. This is the only quantitative consequence of curation cost found in this pass: no
+    person-year or cost-per-locus figure was located anywhere in the corpus. Ruled 2026-12-04 by the rulings
+    pass, which opened the line and compared quote offsets in it rather than reading the records: on PMC11543605
+    L206 this record''s quote starts at offset 400 and CAT-290''s at 375, overlapping by 106 of their characters,
+    and both claims state the same 50 human and 50 mouse loci and the same reason for the ceiling. CAT-290
+    is dropped and this record survives, in chapter 9: its quote runs to the end of the source''s sentence
+    where CAT-290''s stopped short of it, and the file''s own leads entry on the cost of curation already points
+    here. What CAT-290 pointed at is kept elsewhere: the selection constraints are in CAT-291 and the gold
+    standard they produced in CAT-292 and CAT-293.
+
+    '
+  figure_idea: 'The truth sets one benchmark used, placed on a log scale by how many features each holds, which
+    puts the set built entirely by hand at the small end.
+
+    '
+- id: CAT-205
+  claim: 'LRGASP tested the curators'' own rejections. Three groups of isoforms, drawn at random within each
+    group, were amplified and sequenced: 26 already annotated by GENCODE, 41 novel ones that manual annotation
+    had confirmed, and nine that annotators had investigated and refused. Validation rates were 81 per cent,
+    63 per cent and two of nine respectively, and both of the two rejected isoforms that did amplify were subsequently
+    shown to be mismapped across tandem repeats. Novel isoforms that failed tended to be lower in abundance
+    than those that validated.'
+  topic: 'curation against automation: were the curators right to say no'
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.;
+      Hunt, T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol,
+      I.; Bostan, H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani,
+      S.; Herwig, R.; Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.;
+      Pertea, M.; Ritchie, M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes,
+      I.; Berry, A. E.; Capella-Gutierrez, S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral,
+      L.; Garcia-Reyero, N.; Götz, S.; Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.;
+      Menor, C.; Mestre-Tomás, J.; Mudge, J. M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.;
+      Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman, L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth,
+      I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.; Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold,
+      B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman, G. M.; Mortazavi, A.; Conesa, A.; Brooks, A.
+      N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L138
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L138
+    quote: unsupported isoforms that were investigated but did not pass rigorous manual curation (GENCODE-rejected
+      n = 9)
+  confidence: high
+  note: 'tier: prior manual-curation verdicts, the refusals included, put to an orthogonal amplification assay
+    over one locus set. The three labels existed before the assay ran, but no model was known in advance to
+    be genuine or spurious: the amplification result is the standard here and this experiment is what produced
+    it, which is why the tier reads this way and not as a test against a standard fixed beforehand. Human WTC11.
+    The nine refused models carry the whole negative side of the design. The cited line sets the annotated
+    group at 26 isoforms and then reports that five of twenty-eight targets did not come up although orthogonal
+    evidence backed them, which those authors put down to primers or reaction conditions, and it never says
+    how the twenty-eight relates to the 26; 21 of 26 and 23 of 28 both round to the 81 per cent stated, so
+    no chapter sentence should give that rate a denominator. Nothing else located in this search scores what
+    a reference project turned away rather than what it let in. The randomness stated here operates inside
+    groups that were themselves picked with abundance and distinguishable sequence in view, which is the rule
+    the methods give at L220 and CAT-321 records. Ruled 2026-12-04 by the rulings pass, which opened the line
+    and compared quote offsets in it rather than reading the records: this record and CAT-323 quoted different
+    spans of PMC11543605 L138, at offsets 221 and 52 with ten characters between them, so the pair met the
+    written non-overlap condition and the duplication sat in the content instead: both claims gave the three
+    group counts and the three rates. On the judgement the written rule cannot make they are one finding, and
+    CAT-323 is dropped. This record survives, in chapter 9, because its claim reports the refused group''s
+    outcome and its quote is that group''s definition, the part of the line nothing else carries; the random
+    selection and the L220 caveat CAT-323 held have been read off the lines and are folded in here.'
+  figure_idea: Three bars, annotated, curator-accepted novel and curator-rejected, with validation rate and
+    group size on each, since the group sizes carry most of the uncertainty.
+- id: CAT-043
+  claim: 'A diverse-ancestry long-read cohort shows how much a catalogue''s content depends on who was sequenced:
+    380,519 candidate transcript models were cut to 155,875 by filters whose reproducibility thresholds varied
+    with gene biotype and structural category, of which 41,297 were novel against GENCODE and 31,097 were absent
+    from the GTEx, ENCODE4 and CHESS3 catalogues.
+
+    '
+  topic: other large-scale cataloging efforts
+  source:
+    doc_id: PMC12675792
+    title: Long-read transcriptomics of a diverse human cohort reveals ancestry bias in gene annotation
+    authors: Clavell-Revelles, P.; Reese, F.; Carbonell-Sala, S.; Degalez, F.; Arnan, C.; Oliveros, W.; Palumbo,
+      E.; Perteghella, T.; Guigó, R.; Melé, M.
+    journal: Nature Communications
+    year: 2025
+    doi: 10.1038/s41467-025-66096-x
+    bibkey: clavellrevelles2025ancestry
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L21,L23
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12675792#L21,L23
+    quote: 'we discovered 31,097 novel transcripts (75.3%) that have not already been described by the other
+      catalogs
+
+      '
+  confidence: high
+  note: 'tier: a catalogue''s own composition, against one named release and against three other catalogues.
+    Narrowed 2026-12-04: the earlier claim called the cut reproducibility filtering, which compresses a filter
+    the cited line describes as varying by gene biotype and structural category, so the share discarded is
+    class-dependent and not one threshold. Shares the L21,L23 anchor with CAT-268, which gives the denominator
+    behind the novel count and the release it was scored against: non-overlapping quotes, different findings.
+    Checked 2026-12-04 by offsets in the line rather than by the other records'' notes: this record also shares
+    L21 with CAT-266, whose quote sits at offset 706 of that line, and with CAT-267, whose quote sits at 1870,
+    while this record''s quote is on L23. The three spans are disjoint and the three findings differ, so both
+    are legitimate shared anchors; CAT-266 and CAT-267 declare this record and this record had not declared
+    them.'
+- id: CAT-115
+  claim: 'GENCODE''s own release report for human GENCODE 35 tabulated, by gene functional biotype so that
+    every transcript at a protein-coding gene is counted whatever its own biotype, 154,580 transcripts across
+    19,954 protein-coding genes, which by division is about 7.7 per gene, alongside 48,684 lncRNA transcripts
+    at 17,957 lncRNA genes, 18,664 pseudogene transcripts, 7,569 small RNA transcripts and 666 IG/TR transcripts,
+    which by addition is 230,163 transcripts in all; the report gives no calendar date for the release.
+
+    '
+  topic: the annotation growth curve
+  source:
+    doc_id: PMC7778937
+    title: GENCODE 2021
+    authors: Frankish, A.; Diekhans, M.; Jungreis, I.; Lagarde, J.; Loveland, J. E.; Mudge, J. M.; Sisu, C.;
+      Wright, J. C.; Armstrong, J.; Barnes, I.; Berry, A.; Bignell, A.; Boix, C.; Carbonell Sala, S.; Cunningham,
+      F.; Di Domenico, T.; Donaldson, S.; Fiddes, I. T.; García Girón, C.; Gonzalez, J. M.; Grego, T.; Hardy,
+      M.; Hourlier, T.; Howe, K. L.; Hunt, T.; Izuogu, O. G.; Johnson, R.; Martin, F. J.; Martínez, L.; Mohanan,
+      S.; Muir, P.; Navarro, F. C. P.; Parker, A.; Pei, B.; Pozo, F.; Riera, F. C.; Ruffier, M.; Schmitt, B.
+      M.; Stapleton, E.; Suner, M. M.; Sycheva, I.; Uszczynska-Ratajczak, B.; Wolf, M. Y.; Xu, J.; Yang, Y.
+      T.; Yates, A.; Zerbino, D.; Zhang, Y.; Choudhary, J. S.; Gerstein, M.; Guigó, R.; Hubbard, T. J. P.;
+      Kellis, M.; Paten, B.; Tress, M. L.; Flicek, P.
+    journal: Nucleic Acids Research
+    year: 2021
+    doi: 10.1093/nar/gkaa1087
+    bibkey: frankish2021gencode
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L85-L88
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7778937#L85-L88
+    quote: 'Total numbers of genes and transcripts in the GENCODE 35 (Human) and GENCODE M25 (Mouse) releases
+      by gene functional biotype
+
+      '
+  confidence: high
+  note: 'The 7.7 and the 230,163 are my arithmetic on the tabulated counts and the claim says so. This table''s
+    caption, unlike the GENCODE 41 and GENCODE 47 captions (CAT-117, CAT-146), says nothing about excluding
+    readthrough loci, so a GENCODE 35 total and a GENCODE 41 total are not stated to be computed on the same
+    rule and should not be plotted as one series without saying so. The 2023 report places releases 35 to 41
+    after June 2020 but gives no date for 35 itself. tier: resource''s own release statistics. The cited range
+    covers the table caption and both human rows. Flagged 2026-12-04 for the caption ruling: the counting convention
+    this claim states - that the table is organised by gene functional biotype, so a transcript at a protein-coding
+    gene is counted there whatever its own biotype - is stated in the table caption and nowhere in this paper''s
+    body prose, and the caption is also this record''s quote. research/SCHEMA.md no longer allows a caption
+    to be the sole anchor for a fact. The tabulated counts themselves are table rows, not a caption. Left as
+    it stands, like CAT-117, pending the orchestrator''s ruling. Checked 2026-12-04 by offsets: this record
+    shares L85, L87 and L88 with CAT-179, which takes the human transcript row at offset 4 of L88 while this
+    record''s quote is the table caption at offset 10 of L85. The spans sit on different lines of the shared
+    range and do not overlap, and the findings differ, the caption being the counting convention and CAT-179
+    the counts. CAT-179 declares this record and this record had not declared it.'
+- id: CAT-120
+  claim: 'Even in 2012 the two main human catalogues disagreed about a large block of coding sequence: GENCODE
+    release 7 held 20,687 protein-coding and 9,640 long non-coding RNA loci, and 33,977 of its coding transcripts
+    were represented in neither UCSC genes nor RefSeq; the paper gives no release date for GENCODE 7 and names
+    no release of the two sets it was compared against.
+
+    '
+  topic: catalogues against each other
+  source:
+    doc_id: PMC3431492
+    title: 'GENCODE: The reference human genome annotation for The ENCODE Project'
+    authors: Harrow, J.; Frankish, A.; Gonzalez, J. M.; Tapanari, E.; Diekhans, M.; Kokocinski, F.; Aken, B.
+      L.; Barrell, D.; Zadissa, A.; Searle, S.; Barnes, I.; Bignell, A.; Boychenko, V.; Hunt, T.; Kay, M.;
+      Mukherjee, G.; Rajan, J.; Despacio-Reyes, G.; Saunders, G.; Steward, C.; Harte, R.; Lin, M.; Howald,
+      C.; Tanzer, A.; Derrien, T.; Chrast, J.; Walters, N.; Balasubramanian, S.; Pei, B.; Tress, M.; Rodriguez,
+      J. M.; Ezkurdia, I.; van Baren, J.; Brent, M.; Haussler, D.; Kellis, M.; Valencia, A.; Reymond, A.; Gerstein,
+      M.; Guigó, R.; Hubbard, T. J.
+    journal: Genome Research
+    year: 2012
+    doi: 10.1101/gr.135350.111
+    bibkey: harrow2012gencode
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L12
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3431492#L12
+    quote: 'The GENCODE 7 release contains 20,687 protein-coding and 9640 long noncoding RNA loci and has 33,977
+      coding transcripts not represented in UCSC genes and RefSeq
+
+      '
+  confidence: high
+  note: 'The cited line is that paper''s abstract, within a document held as full text. The 33,977 figure is
+    one-directional: it counts GENCODE coding transcripts absent from the other two sets and says nothing about
+    transcripts those sets held and GENCODE did not. The missing release identifiers for UCSC genes and RefSeq
+    are the chapter''s own warning case. tier: resource''s own comparison against two other catalogues, by
+    the group that built one of them. Checked 2026-12-04 by offsets: this record shares L12 with CAT-210, which
+    cites L12 and L57 and takes its finding from L57, where its quote sits at offset 21, while this record''s
+    quote is at offset 363 of L12. The spans are on different lines and the findings differ, this record''s
+    being GENCODE 7''s loci and its coding transcripts absent from the other two sets and CAT-210''s the alternative-transcript
+    counts of the three sets. Neither record declared the other, so CAT-210 owes the reciprocal and is reported
+    for it.'
+- id: CAT-146
+  claim: 'GENCODE''s 2023 report tabulated human GENCODE 41 across all five gene biotypes, counting every transcript
+    at a gene of that biotype whatever the transcript''s own biotype: 167,599 transcripts at 19,370 protein-coding
+    genes, 54,291 transcripts at 19,095 lncRNA genes, 19,737 pseudogene transcripts, 7,566 small RNA transcripts
+    and 420 IG/TR transcripts, which by addition is 249,613 transcripts at 61,178 genes, with readthrough loci
+    spanning more than one protein-coding gene excluded from the counts.
+
+    '
+  topic: the annotation growth curve
+  source:
+    doc_id: PMC9825462
+    title: 'GENCODE: reference annotation for the human and mouse genomes in 2023'
+    authors: Frankish, A.; Carbonell-Sala, S.; Diekhans, M.; Jungreis, I.; Loveland, J. E.; Mudge, J. M.; Sisu,
+      C.; Wright, J. C.; Arnan, C.; Barnes, I.; Banerjee, A.; Bennett, R.; Berry, A.; Bignell, A.; Boix, C.;
+      Calvet, F.; Cerdán-Vélez, D.; Cunningham, F.; Davidson, C.; Donaldson, S.; Dursun, C.; Fatima, R.; Giorgetti,
+      S.; Giron, C. G.; Gonzalez, J. M.; Hardy, M.; Harrison, P. W.; Hourlier, T.; Hollis, Z.; Hunt, T.; James,
+      B.; Jiang, Y.; Johnson, R.; Kay, M.; Lagarde, J.; Martin, F. J.; Gómez, L. M.; Nair, S.; Ni, P.; Pozo,
+      F.; Ramalingam, V.; Ruffier, M.; Schmitt, B. M.; Schreiber, J. M.; Steed, E.; Suner, M. M.; Sumathipala,
+      D.; Sycheva, I.; Uszczynska-Ratajczak, B.; Wass, E.; Yang, Y. T.; Yates, A.; Zafrulla, Z.; Choudhary,
+      J. S.; Gerstein, M.; Guigo, R.; Hubbard, T. J. P.; Kellis, M.; Kundaje, A.; Paten, B.; Tress, M. L.;
+      Flicek, P.
+    journal: Nucleic Acids Research
+    year: 2023
+    doi: 10.1093/nar/gkac1071
+    bibkey: frankish2023gencode
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L90-L93
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9825462#L90-L93
+    quote: 'Human | GENCODE 41 | Genes | 19370 | 19095 | 14737 | 7566 | 410
+
+      '
+  confidence: high
+  note: 'The two sums are my addition of the tabulated counts and the claim says so. This is the only GENCODE
+    release in the papers read for which a whole-annotation transcript total can be computed from stated numbers
+    under a stated inclusion rule: GENCODE 47''s table prints a slash for three biotypes (CAT-116) and GENCODE
+    35''s caption carries no readthrough rule (CAT-115). The protein-coding gene count fell from 19,954 at
+    GENCODE 35 to 19,370 here, by subtraction a drop of 584, but the two tables state different inclusion rules
+    so that difference is partly a change of rule. No calendar date for GENCODE 41 is given on these lines;
+    the GENCODE 2025 report dates it to April 2022 (CAT-116). tier: resource''s own release statistics. Flagged
+    2026-12-04 for the caption ruling: the readthrough exclusion this claim ends on is stated in the table
+    caption only. A within-document grep finds the word nowhere else in this paper, so under research/SCHEMA.md''s
+    amended rule the record rests on a caption for that clause. The counts are table rows. Left as it stands,
+    like CAT-117 and CAT-115, pending the ruling. Checked 2026-12-04 by offsets: this record shares L90, L92
+    and L93 with CAT-180, whose quote is the Transcripts row at offset 4 of L93 while this record''s is the
+    Genes row at offset 0 of L92, so the spans are on different lines of the shared range and do not overlap.
+    The findings are not fully separate, though, and a declaration of non-overlap alone would hide it: the
+    two gene-locus counts in CAT-180''s claim are read off the very row this record quotes. CAT-180 declares
+    this record and this record had not declared it. The caption-only readthrough clause this claim ends on
+    is the one CAT-180 has now dropped and that this pass records as a lead; it still stands here and is reported,
+    not silently removed.'
+- id: CAT-356
+  claim: 'That study''s most awkward finding for annotation growth is that the newer RefSeq release was worse
+    than the older one it replaced, which the authors attribute to models built from sequencing data: RefSeq
+    transcripts for vertebrate mammals rose from 3.6 million in March 2015 to 7.8 million by July 2020, more
+    than doubling in about five years.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC8969366
+    title: Impact of gene annotation choice on the quantification of RNA-seq data
+    authors: Chisanga, D.; Liao, Y.; Shi, W.
+    journal: BMC Bioinformatics
+    year: 2022
+    doi: 10.1186/s12859-022-04644-8
+    bibkey: chisanga2022annotationchoice
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L96
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8969366#L96
+    quote: increased significantly from 3.6 million to 7.8 million (https://www.ncbi.nlm.nih.gov/refseq/statistics/),
+      a more than twofold increase in just around 5 years
+  confidence: high
+  note: 'tier: catalogue growth figure plus the authors'' attribution of an accuracy loss to it. The denominator
+    is RefSeq transcripts across vertebrate mammalian organisms, not human transcripts, and the figure is cited
+    by those authors to NCBI''s own RefSeq statistics page. Their explanation, that reconstruction errors from
+    short-read data entered the annotation after NCBI began using such data around 2013, is a suspicion they
+    label as such, and the chapter must attribute it rather than assert it. Checked 2026-12-04 by offsets:
+    this record shares L96 with CAT-218, whose quote sits at offset 478 of that line and this record''s at
+    1223, 563 characters apart and non-overlapping. The content is not separate: both claims state the same
+    growth from 3.6 million to 7.8 million transcripts and both state that the newer RefSeq release quantified
+    worse than the older one, so the pair is a content duplicate that a non-overlap declaration would conceal,
+    and it is reported as one rather than resolved here, since the ruling needed is which record owns the growth
+    figure. CAT-218 declares this record and this record had not declared it.'
+- id: CAT-368
+  claim: 'The sizes behind those numbers were set by inclusion rules rather than by biology: at protein-coding
+    loci on GRCh38, GENCODE v21''s comprehensive set held more than three times as many transcript structures
+    as the full RefSeq set including its automated models, while GENCODE Basic held roughly half the number
+    in that RefSeq set, and the comprehensive set''s surplus included retained-intron and processed-transcript
+    models that carry no coding sequence.
+
+    '
+  topic: how a catalogue defines what it includes
+  source:
+    doc_id: PMC4502323
+    title: Comparison of GENCODE and RefSeq gene annotation and the impact of reference geneset on variant
+      effect prediction
+    authors: Frankish, A.; Uszczynska, B.; Ritchie, G. R.; Gonzalez, J. M.; Pervouchine, D.; Petryszak, R.;
+      Mudge, J. M.; Fonseca, N.; Brazma, A.; Guigo, R.; Harrow, J.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/1471-2164-16-S8-S2
+    bibkey: frankish2015gencoderefseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L31,L33,L57
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4502323#L31,L33,L57
+    quote: The GENCODE Comprehensive geneset contains more than three times as many unique transcripts as RefSeq
+      NXR
+  confidence: high
+  note: 'tier: catalogue''s own statement of what its sets include. The absolute transcript counts are in that
+    paper''s Additional file 3 Table S1 rather than the text, so only the ratios are quotable; the biotype
+    reason is on L31 and L48. Releases are on L57: GENCODE v21 and RefSeq Annotation Release 106. The two sets
+    share more than 32,000 translations. Checked 2026-12-04 by offsets, against the lines rather than the other
+    records'' notes. This record''s quote is the opening 105 characters of L33. It shares L33 with CAT-135,
+    whose quote starts at offset 119 of the same sentence, fourteen characters further on, and states the GENCODE
+    Basic side of the comparison rather than the comprehensive side; it shares L31 with CAT-177, whose quote
+    is at offset 545 of that line and states why translations fall short of transcripts; and it shares the
+    methods line L57 with CAT-108, whose quote is at offset 1114 there, and with CAT-133 and CAT-134, which
+    take their findings from L40 and L41. None of those spans overlaps this record''s, and all five findings
+    differ. CAT-177 declares this record; CAT-108, CAT-133, CAT-134 and CAT-135 do not, and are reported for
+    the reciprocal.'
+- id: CAT-286
+  claim: 'Of the consortium''s four evaluation scenarios, the one that scores calls against the GENCODE annotation
+    is the one it calls the real dataset scenario, and it states that in this scenario the ground truth is
+    not entirely known; it says the limitation was partially mitigated by a manually annotated subset of GENCODE
+    models and by follow-up PCR validation of a small set of transcripts, and that exhaustive validation of
+    the real data is not possible.
+
+    '
+  topic: benchmark ground truth
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.;
+      Hunt, T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol,
+      I.; Bostan, H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani,
+      S.; Herwig, R.; Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.;
+      Pertea, M.; Ritchie, M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes,
+      I.; Berry, A. E.; Capella-Gutierrez, S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral,
+      L.; Garcia-Reyero, N.; Götz, S.; Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.;
+      Menor, C.; Mestre-Tomás, J.; Mudge, J. M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.;
+      Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman, L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth,
+      I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.; Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold,
+      B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman, G. M.; Mortazavi, A.; Conesa, A.; Brooks, A.
+      N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L156
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L156
+    quote: 'Evaluation against the GENCODE annotation[37] represents this real dataset scenario, although in
+      this case, the ground truth is not entirely known
+
+      '
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation. Shares line L156 with CAT-284 and CAT-285. The
+    manual subset is CAT-291 to CAT-293 and CAT-382 and the validation set CAT-321 to CAT-325; the consortium''s
+    own word for what they deliver is an inferred estimate of performance.
+
+    '
+- id: CAT-311
+  claim: 'The gap between a filter''s apparent and its experimentally checked accuracy is measurable: the classifier
+    reached an area under the curve of 99.54 per cent on a held-out fifth of its own label set and 82.41 per
+    cent on the separate set of novel transcripts assayed by PCR, which had been excluded from training. Judged
+    against those PCR outcomes it also beat the two rules it was compared with, with an F1 score of 71.7 against
+    57.9 for discarding transcripts with a non-canonical junction and 41.1 for a splice-junction quality filter,
+    and a false discovery rate of 11 per cent against 53.3 and 58.8 per cent.
+
+    '
+  topic: transcript filtering
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in full-length
+      transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco, H.;
+      Ferrell, M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez, J.; Tress,
+      M.; Mortazavi, A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L55
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L55
+    quote: 'while the AUC for the set of NIC/NNC transcripts assayed by RT-PCR was 82.41%
+
+      '
+  confidence: high
+  note: "tier: a filter scored twice over, once against a label set its authors built and fixed before the\
+    \ measurement and once against the outcome of an assay run afterwards. The first half is an area-under-curve\
+    \ figure computed on the one fifth of that constructed label set which training never saw, so a standard\
+    \ did exist beforehand; the second half, the 82.41 per cent together with the F1 and false-discovery figures,\
+    \ is scored on PCR outcomes, which is the kind of standard this pass ruled is not a prior ground truth\
+    \ at CAT-205, CAT-312, CAT-324 and CAT-328. The record keeps a known-standard reading only for the part\
+    \ that has one. The PCR set is the stratified 67-transcript sample of CAT-327. Shares line L55 with CAT-310,\
+    \ non-overlapping spans. The winning method is the evaluating authors' own and the two it beats are earlier\
+    \ published practice rather than tools entered by their developers, which is the comparison shape this\
+    \ project's reviewers have flagged elsewhere. The paper's own explanation of the margin is that the simpler\
+    \ rules keep transcripts whose junctions are all canonical and which still fail to amplify. \n"
+- id: CAT-363
+  claim: 'The disagreement is asymmetric in the direction annotation size predicts: Ensembl release 69 offered
+    208,677 transcripts, of which the annotator used 115,091 including 92,776 with coding sequence, against
+    RefSeq release 57''s 105,258 transcripts of which 41,501 were used, and the larger set yielded more than
+    2,000 extra frameshift insertions or deletions and more than 1,000 extra calls of a gained or lost stop
+    codon.
+
+    '
+  topic: annotation-dependence of a reported result
+  source:
+    doc_id: PMC4062061
+    title: Choice of transcripts and software has a large effect on variant annotation
+    authors: McCarthy, D. J.; Humburg, P.; Kanapin, A.; Rivas, M. A.; Gaulton, K.; The WGS500 Consortium; Cazier,
+      J. B.; Donnelly, P.
+    journal: Genome Medicine
+    year: 2014
+    doi: 10.1186/gm543
+    bibkey: mccarthy2014transcriptchoice
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L92
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4062061#L92
+    quote: Using ENSEMBL here would gain over 2,000 frameshift indels and over 1,000 stop-gain/stop-loss variants
+      compared with using REFSEQ
+  confidence: high
+  note: 'tier: same variants re-annotated against two transcript sets. Denominator: the same 80 million variants
+    as CAT-131. This record also shares L92 with CAT-362, which has been dropped by the 2026-12-04 rulings
+    pass, so nothing now shares that line with it. The transcript counts and the coding-sequence genome coverage
+    figures are on the same line. This is the benefit half of the trade-off measured in the same place as the
+    cost half, which is what makes this source worth carrying: the larger set finds more candidate loss-of-function
+    variants and agrees with the smaller one less often.
+
+    '
+- id: CAT-219
+  claim: 'Mappability puts a number on how much work an annotation makes for a read assigner, and it can be
+    computed from the annotation alone. Reads are simulated along every transcript and each read''s weight
+    is divided equally between all the places it aligns, so a transcript whose sequence it shares with its
+    neighbours keeps only a fraction of what it generated, and the metric does not require a read to be unique.
+    Filtering a release raised the figure in both pairs measured: mean transcript mappability was 0.58 for
+    GENCODE Basic against 0.44 for the full GENCODE release 31, and in RefSeq release 109 of 7 June 2019 the
+    cluster of very low values came specifically from automatically annotated transcripts, the ones the curated
+    RefSeq subset leaves out. A filtered view is therefore not merely smaller; its transcripts are individually
+    easier to assign reads to.'
+  topic: 'cost of a policy: why a filtered view quantifies better'
+  source:
+    doc_id: PMC8501603
+    title: Impact of human gene annotations on RNA-seq differential expression analysis
+    authors: Hamaguchi, Y.; Zeng, C.; Hamada, M.
+    journal: BMC Genomics
+    year: 2021
+    doi: 10.1186/s12864-021-08038-7
+    bibkey: hamaguchi2021mappability
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L26,L28,L80
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8501603#L26,L28,L80
+    quote: GENCODE-Basic showed higher average mappability (0.58 for GENCODE-Basic vs. 0.44 for GENCODE
+  confidence: high
+  note: 'tier: a computed property of four named annotation sets, measured on simulated reads rather than on
+    biological data. Mappability here is a property of the annotation and the read length, not a measurement
+    of any sample. Two corrections to an earlier version of this record. First, the metric does not require
+    a read to be unique: the methods line divides a read that lands in several places between those places
+    and adds the fractions up, so a read matching its own transcript plus one more is worth half a count there
+    instead of nothing, and where the results text gives the metric a one-line gloss it attaches no such condition.
+    Second, the computation was run at three window lengths of fifty, one hundred and one hundred and fifty
+    bases, and only the legend of Figure 2 at document L81 ties the 0.58-against-0.44 pair to one of them;
+    the read length has therefore been taken out of the claim, and it cannot be re-anchored: the methods line
+    L28 gives the mappability computation three window lengths of 50, 100 and 150 bases rather than one, the
+    only other body occurrence of a hundred bases is at L35 and belongs to the simulated library for the differential-expression
+    analysis, which is a different computation, and L80 reports the 0.58-against-0.44 pair with no length attached.
+    A within-document search spelling out the case found no other statement of it. It is recorded as a lead
+    by the 2026-12-04 rulings pass with the legend line. The paper orders the five sets it measured by mean
+    mappability with NONCODE at the top, GENCODE Basic second, full GENCODE third, curated RefSeq fourth and
+    full RefSeq last, so the largest RefSeq set scores worst and full GENCODE outscores both RefSeq sets; and
+    the paper counts transcripts for RefSeq and its curated subset only, 160,796 against 73,442, giving none
+    for GENCODE. Mappability therefore cannot be offered as something catalogue size determines, and what the
+    paper does support is a comparison of each trimmed set with the release it was trimmed from. The paper
+    also reports at document L85, which is not cited here, that differential-expression performance climbs
+    with mappability for four of the five pipelines it tested and not for the fifth.'
+  figure_idea: Mappability distributions for a full annotation and its curated subset on one axis, with the
+    automatically annotated low-mappability peak shaded.
+- id: CAT-180
+  claim: Two years later the same table for human release 41 gave 167,599 transcripts at protein-coding genes,
+    54,291 at lncRNA genes, 19,737 at pseudogenes, 7,566 small RNAs and 420 immunoglobulin or T-cell receptor
+    transcripts, across 19,370 protein-coding and 19,095 lncRNA gene loci.
+  topic: 'biotypes as decisions: counts by gene biotype'
+  source:
+    doc_id: PMC9825462
+    title: 'GENCODE: reference annotation for the human and mouse genomes in 2023'
+    authors: Frankish, A.; Carbonell-Sala, S.; Diekhans, M.; Jungreis, I.; Loveland, J. E.; Mudge, J. M.; Sisu,
+      C.; Wright, J. C.; Arnan, C.; Barnes, I.; Banerjee, A.; Bennett, R.; Berry, A.; Bignell, A.; Boix, C.;
+      Calvet, F.; Cerdán-Vélez, D.; Cunningham, F.; Davidson, C.; Donaldson, S.; Dursun, C.; Fatima, R.; Giorgetti,
+      S.; Giron, C. G.; Gonzalez, J. M.; Hardy, M.; Harrison, P. W.; Hourlier, T.; Hollis, Z.; Hunt, T.; James,
+      B.; Jiang, Y.; Johnson, R.; Kay, M.; Lagarde, J.; Martin, F. J.; Gómez, L. M.; Nair, S.; Ni, P.; Pozo,
+      F.; Ramalingam, V.; Ruffier, M.; Schmitt, B. M.; Schreiber, J. M.; Steed, E.; Suner, M. M.; Sumathipala,
+      D.; Sycheva, I.; Uszczynska-Ratajczak, B.; Wass, E.; Yang, Y. T.; Yates, A.; Zafrulla, Z.; Choudhary,
+      J. S.; Gerstein, M.; Guigo, R.; Hubbard, T. J. P.; Kellis, M.; Kundaje, A.; Paten, B.; Tress, M. L.;
+      Flicek, P.
+    journal: Nucleic Acids Research
+    year: 2023
+    doi: 10.1093/nar/gkac1071
+    bibkey: frankish2023gencode
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L90,L92,L93,L129
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9825462#L90,L92,L93,L129
+    quote: Transcripts | 167599 | 54291 | 19737 | 7566 | 420
+  confidence: high
+  note: 'tier: a reference project''s own release statistics for a second named release, directly comparable
+    with CAT-179 because the two tables use the same counting unit. Neither paper states any difference between
+    the two releases, so the chapter should give the two sets of counts rather than their difference. The release
+    identity is body-anchored at L129, now cited, where the release current at the time is named in prose as
+    GENCODE 41, dated July 2022. A clause this claim previously carried, exempting readthrough loci that cover
+    more than one protein-coding gene from the tally, is stated in this paper only in the Table 1 legend at
+    L90 and in no body line, so it has been taken out of the claim. The 2026-12-04 rulings pass confirmed it
+    cannot be re-anchored: a within-document search for the word in both capitalisations and with and without
+    the hyphen returns L90 alone in this paper. It is recorded as a lead with that legend line. The same clause
+    still stands in CAT-146''s claim and is reported there. Nothing in this paper or in CHESS 3''s text states
+    a scaffold rule for these GENCODE counts, so the 110,309 of CAT-181 must not be divided into the 167,599
+    here; what decides that pair is the counting unit, since the smaller figure admits a transcript only when
+    its own label is protein-coding while the larger one takes in everything sitting at such a locus. Shares
+    the anchor lines PMC9825462 L90-L93 with CAT-146 of this file, whose quote is the Genes row while this
+    record''s is the Transcripts row; the quotes do not overlap, but the two loci counts this claim reports
+    sit on the row CAT-146 quotes, so the pair is reported as a possible duplicate of that finding. CAT-146
+    declares pairs with CAT-115 and CAT-116 but not with this record.'
+- id: CAT-346
+  claim: 'Within a single annotation, quantification accuracy falls as a gene accumulates annotated isoforms:
+    scoring simulated reads against GENCODE v25, of whose 198,093 annotated transcripts 92,139 passed the expression
+    filter, with transcripts binned by their gene''s isoform count into groups of 1-5, 6-10, 11-15 and more
+    than 15, accuracy fell across those bins for the eight methods tested, the smallest loss being Cufflinks''
+    at 0.013 of R2 and 0.057 of mean absolute relative difference and the largest eXpress'' at 0.056 of R2.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC5547501
+    title: Evaluation and comparison of computational tools for RNA-seq isoform quantification
+    authors: Zhang, C.; Zhang, B.; Lin, L. L.; Zhao, S.
+    journal: BMC Genomics
+    year: 2017
+    doi: 10.1186/s12864-017-4002-1
+    bibkey: zhang2017isoformtools
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L31,L61
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5547501#L31,L61
+    quote: There was a solid trend that the quantification accuracy decreased as the number of isoforms increased
+  confidence: high
+  note: "tier: method benchmark against simulated ground truth. Truth: an RSEM simulation of fifty million\
+    \ paired-end reads drawn from the read distribution of the HBRR-C4 brain reference sample (L43), quantified\
+    \ by eight method configurations. This is a stratification within one annotation, not the same data quantified\
+    \ against a larger and a smaller transcript set, so it bears on the mechanism rather than on catalogue\
+    \ size directly. The eXpress figure for mean absolute relative difference is truncated in the corpus text,\
+    \ which reads 'MARDS increased by 0.', so only its R2 change can be quoted. These authors overlap with\
+    \ those of CAT-358 and CAT-217 (Zhang and Zhao), so the two results are not independent; the pointer here\
+    \ previously named CAT-359, which the 2026-12-04 rulings pass dropped as a duplicate of CAT-217. At L85\
+    \ these authors set their result against an earlier one from Kanitz and colleagues, in which accuracy had\
+    \ shown no clear downward trend with either count, and they put the disagreement down to that study's simulator\
+    \ picking its expressed transcripts at random so that short ones dominated. That third result is now a\
+    \ claim of its own, CAT-391, written from the earlier study's own lines in the corpus rather than from\
+    \ this paper's account of it, and the two differ: those authors report their effect as small rather than\
+    \ absent, and the one bin where they do find a loss is the single-isoform bin, which is the opposite end\
+    \ of the range from this record's. Counting by record, the isoform-count question stands at one result\
+    \ for a cost, this one, against three against it, CAT-347, CAT-353 and CAT-391, not at two against two.\
+    \ The units also differ and the chapter must not pool them: this record bins transcripts by their own gene's\
+    \ isoform count, while CAT-391 bins genes. The explanation this paper offers for the disagreement, that\
+    \ the other simulator drew its expressed transcripts at random so that short ones dominated, is these authors'\
+    \ own reasoning and must be attributed to them. \n"
+  figure_idea: 'Accuracy on the vertical axis against the number of annotated isoforms per gene on the horizontal,
+    one line per quantifier, so the slope is the cost of annotation density and the spread between lines is
+    the cost of tool choice.
+
+    '
+- id: CAT-218
+  claim: The clearest evidence that expansion has a price comes from comparing one catalogue with its own earlier
+    self. On the SEQC benchmark, gene-level quantification against the August 2020 RefSeq annotation, release
+    109.20200815, was more accurate than against the April 2020 Ensembl annotation, version 100, judged overall
+    across titration monotonicity, TaqMan RT-PCR correlation and microarray correlation, but quantification
+    against the April 2015 RefSeq annotation shipped as the Rsubread default beat the 2020 RefSeq in almost
+    every comparison. Those authors suspect transcript-reconstruction errors introduced once short-read data
+    entered the RefSeq pipeline around 2013, during which period RefSeq's vertebrate mammalian transcript count
+    rose from 3.6 million in March 2015 to 7.8 million in July 2020.
+  topic: 'cost of a policy: a bigger annotation quantified worse'
+  source:
+    doc_id: PMC8969366
+    title: Impact of gene annotation choice on the quantification of RNA-seq data
+    authors: Chisanga, D.; Liao, Y.; Shi, W.
+    journal: BMC Bioinformatics
+    year: 2022
+    doi: 10.1186/s12859-022-04644-8
+    bibkey: chisanga2022annotationchoice
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L32,L33,L34,L96
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8969366#L32,L33,L34,L96
+    quote: we also found that the RefSeq-Rsubread annotation yielded more accurate quantification results than
+      the RefSeq-NCBI annotation in almost all the comparisons, which is very surprising
+  confidence: high
+  note: 'tier: a benchmark comparison of three annotation versions against three independent ground truths,
+    with the authors'' stated causal hypothesis. The RefSeq-over-Ensembl result is stated as an overall judgement
+    rather than a win on every metric. The causal attribution is a suspicion those authors state, not a measurement,
+    and must be reported as such. Ground truths were titration monotonicity built into the SEQC design, 846
+    to 901 matched TaqMan genes and about 14,400 matched microarray genes, all after filtering at 0.5 counts
+    per million in at least four libraries. The 3.6 and 7.8 million counts are across vertebrate mammalian
+    RefSeq, not human alone, and they sit on L96, which CAT-356 of this file also cites for the same growth
+    figure, so the two records report one quantity from one line. Checked by offsets 2026-12-04: this record''s
+    quote sits at 478 of L96 and CAT-356''s at 1223, so the spans do not overlap, but both claims state the
+    growth figure and both state that the newer release quantified worse, which is a content duplicate rather
+    than two findings and is reported for a ruling on which record owns the growth figure. The statement that
+    the same paper''s correlation analysis puts Ensembl and the 2020 RefSeq close together on the genes common
+    to all three annotations was re-derived on 2026-12-04 and holds for one ground truth only; it is now recorded
+    as CAT-391''s sibling claim CAT-392 from L85 and L89 rather than carried as a note here. Still sitting
+    on lines this record does not cite, and still unconfirmed: the characterisation of the newer annotation
+    as larger and the statement that the older RefSeq is not a subset of it. L54 says only that most of the
+    older set''s genes are found in the newer RefSeq or in Ensembl, which is weaker than either. This record''s
+    cited lines L32, L33, L34 and L96 overlap those of CAT-355, CAT-356, CAT-360 and CAT-361 of this file;
+    the quotes are spans of different sentences and do not overlap, and none of those four records declares
+    the relationship.'
+  figure_idea: Quantification accuracy against three independent ground truths for an old and a new release
+    of the same annotation, which is the comparison that isolates expansion from catalogue identity.
+- id: CAT-196
+  claim: 'The most consequential sentence in the Ribo-seq annotation effort is a statement of the standard
+    of proof reference projects actually apply: calling a gene protein-coding does not require certainty, only
+    the judgement that coding is the most likely reading of the available evidence. On that standard GENCODE
+    annotated 10 ORFs from the Phase I catalogue as protein-coding, with 15 more having become protein-coding
+    over the preceding two years, and those authors say the decisions rested largely on PhyloCSF, which shows
+    protein evolution rather than protein function.'
+  topic: 'translation evidence as policy: the standard of proof'
+  source:
+    doc_id: bio_12f0efcd6fff
+    title: A community-driven roadmap to advance research on translated open reading frames detected by Ribo-seq
+    authors: Mudge, J. M.; Ruiz-Orera, J.; Prensner, J. R.; Brunet, M. A.; Calvet, F.; Jungreis, I.; Gonzalez,
+      J. M.; Magrane, M.; Martinez, T. F.; Schulz, J. F.; Yang, Y. T.; Albà, M. M.; Aspden, J. L.; Baranov,
+      P. V.; Bazzini, A. A.; Bruford, E.; Martin, M. J.; Calviello, L.; Carvunis, A. R.; Chen, J.; Couso, J.
+      P.; Deutsch, E. W.; Flicek, P.; Frankish, A.; Gerstein, M.; Hubner, N.; Ingolia, N. T.; Kellis, M.; Menschaert,
+      G.; Moritz, R. L.; Ohler, U.; Roucou, X.; Saghatelian, A.; Weissman, J. S.; van Heesch, S.
+    journal: Nature Biotechnology
+    year: 2022
+    doi: 10.1038/s41587-022-01369-0
+    bibkey: mudge2022riboseqorfs
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L91
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_12f0efcd6fff#L91
+    quote: the criteria for classifying a protein-coding gene in reference annotation projects does not require
+      certainty
+  confidence: high
+  note: 'tier: a reference project''s own statement of its standard of proof, with the number of candidates
+    it admitted under that standard. The 10 are Ribo-seq ORFs drawn from the Phase I datafile of CAT-192. The
+    15 are not: the cited line calls them further entries in the same supplementary file, which GENCODE had
+    already reclassified over the two years before this effort on the strength of earlier conservation and
+    profiling work, and it does not place them inside the 7,264. A wording this note previously used made both
+    figures shares of that catalogue, which the line supports for the 10 only, so no chapter sentence should
+    give the 15 a denominator. The reading that the methods had already discarded ORFs annotated as protein-coding
+    before the catalogue was formed was checked against the methods on 2026-12-04 and is now its own claim,
+    CAT-393, with the scope the methods actually state: the exclusion is of ORFs falling in frame inside a
+    coding sequence annotated in Ensembl release 101 of August 2020, which those authors equate to GENCODE
+    v37, and it is not a test of protein-coding status at any later date. It therefore does not by itself place
+    the 15 outside the 7,264, since the line says they became protein-coding over the two years before this
+    work, a window that straddles that release. What keeps the 15 outside is the cited line itself, which lists
+    them as further entries of a supplementary table rather than as members of the Phase I catalogue. The authors
+    say the decisions were made unilaterally by GENCODE, which matters for any sentence about consensus. Preprint
+    lines; see CAT-191.'
+- id: CAT-192
+  claim: 'Faced with ORF lists that disagreed between studies, the consortium made recurrence the criterion
+    rather than any single experiment''s statistics: an ORF counted as replicated if more than one dataset
+    reported it. That left 3,085 replicated ORFs out of the 7,264 collapsed ORFs in the Phase I catalogue,
+    and the pass rate differed sharply by ORF class, 62.8 per cent of overlapping upstream ORFs and 57.3 per
+    cent of upstream ORFs against 30.1 per cent of ORFs in annotated lncRNAs, 13.6 per cent of internal out-of-frame
+    ORFs and 12.8 per cent of downstream ORFs.'
+  topic: 'translation evidence as policy: recurrence as the test'
+  source:
+    doc_id: bio_12f0efcd6fff
+    title: A community-driven roadmap to advance research on translated open reading frames detected by Ribo-seq
+    authors: Mudge, J. M.; Ruiz-Orera, J.; Prensner, J. R.; Brunet, M. A.; Calvet, F.; Jungreis, I.; Gonzalez,
+      J. M.; Magrane, M.; Martinez, T. F.; Schulz, J. F.; Yang, Y. T.; Albà, M. M.; Aspden, J. L.; Baranov,
+      P. V.; Bazzini, A. A.; Bruford, E.; Martin, M. J.; Calviello, L.; Carvunis, A. R.; Chen, J.; Couso, J.
+      P.; Deutsch, E. W.; Flicek, P.; Frankish, A.; Gerstein, M.; Hubner, N.; Ingolia, N. T.; Kellis, M.; Menschaert,
+      G.; Moritz, R. L.; Ohler, U.; Roucou, X.; Saghatelian, A.; Weissman, J. S.; van Heesch, S.
+    journal: Nature Biotechnology
+    year: 2022
+    doi: 10.1038/s41587-022-01369-0
+    bibkey: mudge2022riboseqorfs
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L79,L123
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_12f0efcd6fff#L79,L123
+    quote: we have focused on the list of Ribo-seq ORFs found by more than one dataset as an indicator of robustness
+      of the Ribo-seq signal
+  confidence: high
+  note: 'tier: a consortium''s own statement of the inclusion criterion it adopted, with the pass rate by ORF
+    class. The denominators for the class percentages are the identified ORFs of each class, which differ from
+    each other; the 3,085 of 7,264 is the only whole-catalogue ratio. Datasets were seven published Ribo-seq
+    studies using different protocols and ORF-calling tools, which the authors say is the reason recurrence
+    was used at all. Preprint lines; see the note on CAT-191. This record''s quote is on L79. It shares the
+    other cited line, L123, with CAT-393, added by the 2026-12-04 rulings pass, which quotes the exclusion
+    clause later in that paragraph: the two spans are disjoint and the two findings differ, this record''s
+    being the recurrence criterion and CAT-393''s the mapping and exclusion steps that fixed the 7,264 the
+    recurrence rate is measured against.'
+  figure_idea: A dot plot of replication rate by ORF class with the per-class denominators printed beside each
+    point, since the classes differ by a factor of five.
+- id: CAT-391
+  claim: A third benchmark of the same question found the effect close to absent rather than reversed. Sorting
+    genes into bins by how many transcript isoforms each had annotated and scoring the surveyed quantifiers
+    against a 30-million-read synthetic ground truth by Spearman correlation, those authors found single-isoform
+    genes the least accurately quantified by every method but Scripture, which they read as a consequence of
+    such genes being the ones that yield single-exon transcripts, 621 of 1,322 or about 47 per cent; above
+    that bin the number of isoforms at a locus made little difference, the largest gap between bins running
+    from under 0.01 for Sailfish to about 0.09 for rSeq, with seven of the methods under 0.01.
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC4511015
+    title: Comparative assessment of methods for the computational inference of transcript isoform abundance
+      from RNA-seq data
+    authors: Kanitz, A.; Gypas, F.; Gruber, A. J.; Gruber, A. R.; Martin, G.; Zavolan, M.
+    journal: Genome Biology
+    year: 2015
+    doi: 10.1186/s13059-015-0702-5
+    bibkey: kanitz2015isoformabundance
+  evidence:
+    text_access: full_text
+    lines: L53,L55
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4511015#L53,L55
+    quote: Otherwise, the complexity of the locus appears to have little impact on the accuracy of isoform
+      abundance estimation
+  confidence: high
+  note: 'tier: method benchmark against simulated ground truth, with the structural property varied rather
+    than the annotation. This is the third result on whether isoform count drives quantification error and
+    it was found by following the study CAT-346''s own discussion names; the record is written from this paper''s
+    own lines, not from that paper''s account of it, and the two accounts differ. CAT-346 reports the result
+    as no clear trend; what these authors state is a small effect with one exception at the single-isoform
+    end, which is the opposite end of the range from where CAT-346 finds its loss. The unit also differs: here
+    genes are binned by their own annotated isoform count, while CAT-346 bins transcripts by their gene''s
+    count, so the chapter cannot pool them. The bins were restricted to mid-range expression on purpose, because
+    these authors expected any structural effect to be small beside the expression effect, so the comparison
+    is not over the whole expression range. The accuracy figures are Spearman coefficients between estimate
+    and simulated truth, with no external truth anywhere in the design. The 621 of 1,322 and the per-method
+    gaps are on L55 and the binning, the read depth and the correlation metric on L53. Metadata taken from
+    this document''s meta.json; the orchestrator should run resolve_metadata.py over this record so the author
+    list and journal carry the same provenance as the rest of the file.'
+  figure_idea: Accuracy against how many isoforms a gene has annotated, one line per method, set beside the
+    same axes from the study that did find a slope, which shows that the two disagree on the direction and
+    not only on the size.
+- id: CAT-392
+  claim: Which annotation looks best depends on which ground truth is asked, and the question survives restricting
+    the comparison to the genes all three annotations share. On those genes the comprehensive Ensembl release
+    and the August 2020 RefSeq release gave similar correlations with TaqMan RT-PCR measurements, so against
+    that truth the two are not separable; against the microarray readings taken from the same RNA, Ensembl
+    gave the worst correlation of the three in every comparison run, whichever normalisation was applied and
+    whether the genes were those matched to each annotation separately or those common to all three.
+  topic: 'cost of a policy: a bigger annotation quantified worse'
+  source:
+    doc_id: PMC8969366
+    title: Impact of gene annotation choice on the quantification of RNA-seq data
+    authors: Chisanga, D.; Liao, Y.; Shi, W.
+    journal: BMC Bioinformatics
+    year: 2022
+    doi: 10.1186/s12859-022-04644-8
+    bibkey: chisanga2022annotationchoice
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L85,L89
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8969366#L85,L89
+    quote: the use of the Ensembl annotation resulted in the worst correlation between RNA-seq data and microarray
+      data in all the comparisons
+  confidence: high
+  note: 'tier: gene-level quantification benchmarked against two independent external measurements of the same
+    RNA. Written on 2026-12-04 from L85 and L89 to settle a statement that had been carried in CAT-218''s note
+    and scoped there as unanchored. It holds in one direction only, and that is the point of the record: the
+    similarity between Ensembl and the 2020 RefSeq is confined to the RT-PCR panel restricted to genes common
+    to all three annotations, and on the same restricted set the microarray comparison separates them, with
+    Ensembl last. The correlation coefficients themselves live in that paper''s Figures 6 and 7, so only the
+    ordering can be quoted and not the sizes; the matched-gene counts are 856, 901 and 901 against RT-PCR with
+    846 common, and 14,405, 14,561 and 14,508 against the microarray with 13,424 common, all after filtering
+    for low expression. Both comparisons are correlations against a different assay rather than against a known
+    truth. The counting software and the best-performing annotation are both the authors'' own, as CAT-355
+    and CAT-360 record, so the ranking is not independent of them; what this record rests on is the relative
+    placement of the two annotations neither of them built. Lines L86 and L90 are figure legends and are deliberately
+    not cited.'
+- id: CAT-393
+  claim: Before the Phase I Ribo-seq ORF catalogue reached its published size the consortium removed candidates
+    on grounds of annotation status rather than of evidence. Remapping every reported ORF onto the Ensembl
+    release 101 transcriptome of August 2020 left 8,805 unique ORFs once 1,767 that would not map onto any
+    transcript in that release were set aside, 80 of which had been reported by more than one study; a further
+    423 overlapping pseudogenes and 560 lying in frame inside the coding sequence of a protein-coding or nonsense-mediated-decay
+    transcript were then excluded, on the stated ground that the contributing studies had worked from older
+    releases in which those sequences were not yet annotated, and only after that were near-identical variants
+    collapsed to give 7,264.
+  topic: 'translation evidence as policy: what the pipeline removed first'
+  source:
+    doc_id: bio_12f0efcd6fff
+    title: A community-driven roadmap to advance research on translated open reading frames detected by Ribo-seq
+    authors: Mudge, J. M.; Ruiz-Orera, J.; Prensner, J. R.; Brunet, M. A.; Calvet, F.; Jungreis, I.; Gonzalez,
+      J. M.; Magrane, M.; Martinez, T. F.; Schulz, J. F.; Yang, Y. T.; Albà, M. M.; Aspden, J. L.; Baranov,
+      P. V.; Bazzini, A. A.; Bruford, E.; Martin, M. J.; Calviello, L.; Carvunis, A. R.; Chen, J.; Couso, J.
+      P.; Deutsch, E. W.; Flicek, P.; Frankish, A.; Gerstein, M.; Hubner, N.; Ingolia, N. T.; Kellis, M.; Menschaert,
+      G.; Moritz, R. L.; Ohler, U.; Roucou, X.; Saghatelian, A.; Weissman, J. S.; van Heesch, S.
+    journal: Nature Biotechnology
+    year: 2022
+    doi: 10.1038/s41587-022-01369-0
+    bibkey: mudge2022riboseqorfs
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L123
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_12f0efcd6fff#L123
+    quote: we further excluded ORFs overlapping pseudogenes (423) or in-frame coding (CDS) sequences from protein-coding
+      or nonsense-mediated decay transcripts (560)
+  confidence: high
+  note: 'tier: a consortium''s own statement of the exclusions its pipeline applied before its catalogue was
+    formed. Written on 2026-12-04 to settle a reading that a corrections pass had declined to write, and the
+    scope is the part that matters: the in-frame test is against coding sequence annotated in Ensembl release
+    101, which those authors equate to GENCODE v37, so it is an exclusion of ORFs the annotation of that date
+    already covered and not a test of protein-coding status at any later date. The consequence for CAT-196
+    is recorded there. The 80 replicated ORFs among the 1,767 unmapped are the ones GENCODE was still examining
+    when this was written, so that number is a snapshot. The collapsing step is by amino-acid sequence identity
+    at 90 per cent or more rather than by genomic position, and 549 of the 7,264 stand for more than one variant.
+    Figures of 423, 560, 1,767, 8,805 and 7,264 are all on the cited line, which also gives the per-study range
+    of 846 to 3,062 considered ORFs. Shares L123 with CAT-192, whose quote is on L79 and whose finding is the
+    recurrence criterion; the two spans do not overlap. Preprint lines; see the note on CAT-191. These figures
+    previously existed only in a leads entry of this file, which the orchestrator should now trim, since a
+    leads entry is not citable and a merge cannot remove one.'
+leads:
+- note: The read length behind the mappability pair in CAT-219, mean transcript mappability 0.58 for GENCODE
+    Basic against 0.44 for full GENCODE release 31, is given as 100 bases in the Figure 2 legend of PMC8501603
+    at L81 and in no body line of that paper. The methods at L28 state that the computation was run over windows
+    of fifty, one hundred and one hundred and fifty bases without tying any result to one of them, L80 reports
+    the pair with no length attached, and the only other body mention of a hundred bases, at L35, is the read
+    length of the simulated library used for the differential-expression analysis, a different computation.
+    Demoted from CAT-219's claim by the caption ruling and parked here because it could not be re-anchored.
+  why: Mappability is a function of read length and the paper says so, so a chapter that quotes 0.58 against
+    0.44 without a length is quoting an incomplete measurement; the published version or the supplementary
+    figures may state it in text.
+- note: GENCODE leaves out of its release-statistics table any locus where a readthrough transcript covers
+    two or more separate protein-coding genes. That rule is stated in the Table 1 legend of PMC9825462 at L90
+    and nowhere else in that paper. A within-document search for the term in both capitalisations and with
+    and without the hyphen returns that line alone. Demoted from CAT-180's claim by the caption ruling and
+    parked here because it could not be re-anchored; the same clause still stands in CAT-146's claim, taken
+    from the same legend.
+  why: It is the inclusion rule under which this release's counts were computed, so whether two GENCODE releases
+    can be plotted as one series depends on it; CAT-115 records that the GENCODE 35 table's caption states
+    no such rule.
+- note: CHESS 3's wider counting region, the primary chromosomes together with the unplaced scaffolds and excluding
+    the alternative scaffolds, is stated in the Table 1 legend of PMC10614308 at L37 and nowhere in that paper's
+    body prose. L31, L36 and L42 all count on the primary chromosomes alone, L36 saying so explicitly as a
+    choice made for consistency, and the Table 4 legend at L93 also says primary chromosomes excluding alternative
+    scaffolds. Demoted from CAT-181's claim by the caption ruling and parked here because it could not be re-anchored.
+  why: The release-41 and CHESS counts in CAT-180, CAT-181 and CAT-042 can only be compared if each one's counting
+    region is known, and this paper gives its own two ways; the supplementary methods may settle which region
+    Table 1 was computed on.
