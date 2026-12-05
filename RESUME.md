@@ -9,13 +9,13 @@ needs to be rebuilt from a session transcript.
 |---|---|---|---|---|
 | 1 foundations | 268 | yes | yes | 18,729 words |
 | **2 animals** | **164** | **yes + coverage pass + animal-tree research** | **yes** | **7,539 words, needs a build** |
-| 3 plants, fungi, other | 261 | yes | yes | 12,906 words |
+| **3 plants, fungi, other** | **319** | **yes + coverage pass + research** | **yes** | **12,906 words, needs a build** |
 | 4 technology arc | 231 | yes | yes | 9,662 words |
 | 5 long reads | 128 | yes | yes | 6,634 words |
 | 6 cancer | 163 | yes | yes | 10,465 words |
 | 7 neuro, Mendelian | 388 | yes, 6 blocks | yes | 13,446 words |
 | 8 single-cell, spatial | 282 | yes, 3 blocks + 5 prose | yes | 13,564 words |
-| **9 catalogues** | **495** | **yes: 6 blocks, note audit, promotion, 4 reviews, 2 gap passes** | **yes** | **18,398 words, revised** |
+| **9 catalogues** | **497** | **yes: 6 blocks, note audit, 3 promotions, 4 reviews, 2 gap passes** | **yes** | **18,398 words, revised** |
 | **10 variants, QTL** | **366** | **yes, 7 blocks, corrected, digits closed** | **no** | **2,010 words (old)** |
 | **11 transcript to protein** | **334** | **yes: 7 blocks + matrix, corrected, promoted** | **no** | **2,548 words (old)** |
 | 12 proteoforms, drugs | 137 | yes, incl. BRAF block | yes | 6,300 words |
