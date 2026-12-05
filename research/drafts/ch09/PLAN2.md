@@ -63,20 +63,21 @@ indefinitely, and the joint clinical transcript set exists on the newer build
 alone. A tumour panel holding premarket approval dated 21 August 2024 maps both
 its DNA and its RNA reads to hg19, and splits its annotation into a copy that
 cannot be updated, which is the copy its companion diagnostic calling uses, and
-a copy that can be, which serves the output carrying the weaker claim. An
-accrediting body tells a transitioning laboratory it may need to carry both
-builds, potentially indefinitely. And where that has been put to the people
-doing the work, fewer than one respondent in ten put any priority on a
-transcript sequence never changing. `sec-which-assembly`, `sec-build-transition`,
+a copy that can be, which serves the output carrying the weaker claim. A
+professional body tells accredited laboratories that completing the move may
+mean carrying GRCh38 and GRCh37 together, potentially indefinitely. And across
+all respondents to the one survey that asked, fewer than one in ten put any
+priority on a transcript sequence never changing. `sec-which-assembly`, `sec-build-transition`,
 `sec-frozen-device` and `sec-lab-practice` carry this, and it is the chapter's
 own thesis met in regulated practice rather than in the literature.
 
 **And one argument stated once, at the close.** Most of the comparisons this
 chapter rests on are not independent of the things compared: a group scoring its
 own product, a benchmark whose winning annotation ships inside the
-benchmarkers' own software, a cohort drawn from the panels its novelty is
-measured against, a recount finding one annotation the most consistent of three
-that was made by a group contributing to it. The consequence is that no body of
+benchmarkers' own software, a cohort most of whose donors sit in the reference
+genome and variant panels, a recount reporting that one of the three catalogues
+agrees with the other two at 99.5 per cent that was made by a group
+contributing to it. The consequence is that no body of
 any kind arbitrates between them, which is why the closing choice between a
 reference per use and one maximally labelled set cannot be settled on the
 evidence this chapter read. That claim is made once, in `sec-what-a-reference-is-for`, and is
@@ -202,7 +203,7 @@ identifiers survive: `sec-mane` (linked from `chapters/99-glossary.qmd:115`),
 | 23 | `sec-reads-astray` | Reads lost and reads spread thin | REVISED | 13 | 435 | W6 |
 | 24 | `sec-which-annotation` | Annotation size and quantification accuracy | REVISED | 17 | 545 | W6 |
 | 25 | `sec-surplus-models` | Unannotated transcription does not go missing | REVISED | 8 | 320 | W6 |
-| 26 | `sec-quant-vs-id` | Discovery and quantification pull apart | REVISED | 8 | 370 | W7 |
+| 26 | `sec-quant-vs-id` | Discovery and quantification pull apart | REVISED | 9 | 410 | W7 |
 | 27 | `sec-what-novel-means` | Novel means absent from one chosen reference | MOVED | 9 | 400 | W7 |
 | 28 | `sec-encode4` | The ENCODE4 long-read collection | UNCHANGED | 10 | 385 | W7 |
 | 29 | `sec-gtex-long-read` | Two counts for one GTEx survey | UNCHANGED | 10 | 345 | W7 |
@@ -214,7 +215,7 @@ identifiers survive: `sec-mane` (linked from `chapters/99-glossary.qmd:115`),
 | 35 | `sec-outside-human` | Most of the tree has no catalogue | NEW | 6 | 235 | W9 |
 | 36 | `sec-prediction-tools` | Lifted annotation cannot hold new splicing | NEW | 8 | 270 | W9 |
 | 37 | `sec-lrgasp` | LRGASP: length for structure, depth for abundance | REVISED | 16 | 520 | W9 |
-| 38 | `sec-outside-benchmarks` | Four answers to the absence of truth | REVISED | 11 | 460 | W9 |
+| 38 | `sec-outside-benchmarks` | Four answers to the absence of truth | REVISED | 10 | 420 | W9 |
 | 39 | `sec-tool-disagreement` | Pipelines report different novel isoforms | REVISED | 12 | 430 | W10 |
 | 40 | `sec-filtering` | SQANTI filters as an inclusion rule | REVISED | 15 | 515 | W10 |
 | 41 | `sec-validation` | Novel isoforms taken to PCR | REVISED | 8 | 290 | W10 |
@@ -245,9 +246,9 @@ cut. Budget from the section entry below, not from the count.
 | W4 | 14–17 | 60 | 1,820 |
 | W5 | 18–21 | 38 | 1,325 |
 | W6 | 22–25 | 55 | 1,890 |
-| W7 | 26–29 | 37 | 1,500 |
+| W7 | 26–29 | 38 | 1,540 |
 | W8 | 30–33 | 61 | 1,815 |
-| W9 | 34–38 | 53 | 1,855 |
+| W9 | 34–38 | 52 | 1,815 |
 | W10 | 39–42 | 42 | 1,715 |
 | OUT | `sec-routed-elsewhere` | 2 | 0 |
 
@@ -411,6 +412,13 @@ the two extreme class rates carry the point that replication depends on frame
 class, and the sentence explaining that six rates on six sets are not a
 partition of one belongs in the record, where it is, and not on the page.
 
+**Also.** This section carries twenty-one numbers across three paragraphs with
+no `[@key]` in any of them, inheriting the key from the paragraph above
+(`prose/B.md`, uncounted). Every figure is supported by a record of the key the
+section is using, so the fix is to attach the citation per paragraph. The same
+holds for one paragraph each in `sec-per-gene-counts`,
+`sec-what-counts-as-noise` and `sec-novel-fraction`.
+
 **Trap.** Every class pass rate has its own denominator, so no sentence may add
 them. Failure to replicate is not falsity and the consortium says so. CAT-196
 supports a denominator for ten of its two figures and not for the other
@@ -488,7 +496,10 @@ annotation turns over. **Make the second statement of
 87,852 a back-reference** (`prose/A.md` D7). **State the two counting rules
 behind 149 and 89 absent gene bodies** (`prose/A.md` D6) in the chapter's house
 style: one counts all gene bodies and the other only the protein-coding ones,
-and no source relates them.
+and no source relates them. **Cut the absence** (`prose/B.md` finding 13): "No
+comparable per-release deletion rate for RefSeq or Ensembl was found in the
+literature read here" is a lead written as the book's voice, and the lead bounds
+its own negative to one keyword pass.
 
 **Trap.** **Do not write "89 of those 149."** Neither record states a subset
 relation and it need not hold, because a biotype reassignment can take a gene
@@ -531,7 +542,14 @@ the release-numbering passage** and the forty words establishing that two ratios
 cannot be chained, down to a clause. **Fix the self-contradiction** (`prose/B.md`
 finding 7): the paragraph says the paper's own data pull one way about the
 capture bias and then says five lines later that no direction is stated, which
-is CAT-472's note. Keep the second and drop the first.
+is CAT-472's note. Keep the second and drop the first. **Stop saying that
+`sec-ancestry` prices the European ancestry of both cohorts** (`prose/A.md` C3):
+that section prices ancestry for catalogue content and says of its own central
+result that it is a direction of enrichment with no effect size attached, so the
+pointer promises a price the target cannot pay. Write "which `@sec-ancestry`
+returns to". Anything stronger, such as that a European-only cohort is the
+condition under which two annotations look most alike, is an inference no record
+carries and would need its own claim first.
 
 **Trap.** On the duplication, four limits, all of them in `gaps/TREE-REPORT.md`
 and all verified at the documents. CAT-555 states a **function** and not a
@@ -585,8 +603,9 @@ almost a fifth, three quarters of what one catalogue holds alone is readthrough,
 and the curators of that catalogue mean to reclassify the whole class. Measured
 with readthrough genes and immunoglobulin fragments held out of both ends, the
 three sets agree on 249 more genes than in 2018 and 717 fewer fall outside the
-intersection. **And the recount that found one of the three the most consistent
-was made by a group that contributes to it.**
+intersection. **And the recount putting 99.5 per cent of one catalogue's coding
+genes in agreement with both of the others was made by a group that contributes
+to that catalogue.**
 
 **Records (10).** CAT-561, CAT-562, CAT-566 to CAT-571, CAT-573, CAT-574.
 
@@ -642,6 +661,13 @@ in 2005 and a clinical-sequence project in 2008, which is CAT-426 and CAT-106 in
 `sec-conventions`, so twenty years of deliberate reconciliation at the coding
 layer partly explains the high coding-sequence agreement this section reports
 unqualified (`coverage/R1.md` verdict and §1.9). Cross-reference, do not restate.
+**State this comparison's standing positively, from CAT-420** (`prose/A.md` A9):
+the section currently reports its single-institution byline in the register of a
+disclosure, with a disclaimer attached to stop it reading as an accusation, and
+leaves the reader feeling something has been conceded. Of the chapter's
+head-to-head comparisons of two reference annotations, this is the one whose
+address block names neither project, and `sec-what-a-reference-is-for` is where
+that standing is set against the comparison one project made of itself.
 
 **Trap.** **Scope the harmonisation point to the coding and
 representative-transcript layer only.** The two catalogues share a fifth to a
@@ -658,10 +684,10 @@ CAT-133's four variant classes are not subtractable.
 ### 13. `sec-lab-practice` — Clinical reporting runs on RefSeq — NEW
 
 **Argues.** What laboratories use has been measured, once, by one of the
-annotation projects: of 285 clinical respondents 73 per cent reported using
-RefSeq against 24 per cent for the other project, and 27 per cent used frozen
-locus reference sequences as well, against 4 per cent of non-clinical
-respondents. Asked what a single transcript should be, the two groups wanted
+annotation projects. Its clinical respondents, 285 of 788 by the one question
+that sorts them, answered 73 per cent for RefSeq against 24 per cent for the
+other project, with 27 per cent using frozen locus reference sequences as well,
+against 4 per cent of the non-clinical respondents. Asked what a single transcript should be, the two groups wanted
 different things: clinical respondents the one spanning the most clinically
 relevant variants, non-clinical respondents the most abundant. And 77 per cent of
 all respondents preferred not to interpret against just one transcript unless it
@@ -706,8 +732,7 @@ the loci one transcript cannot cover. Its coverage now exceeds 99 per cent of
 protein-coding genes, and the set has quietly stopped being protein-coding only.
 
 **Records (22).** CAT-015 to CAT-019, CAT-052, CAT-102, CAT-110, CAT-127,
-CAT-130, CAT-140, CAT-143, CAT-147, CAT-149, CAT-412 to CAT-415, CAT-417 to
-CAT-419.
+CAT-130, CAT-140, CAT-143, CAT-147, CAT-149, CAT-412 to CAT-419.
 
 **Budget 515.** Measured 502, plus 45 for the two-sentence residue of
 `sec-mane-growth`, plus 30 for the non-coding extension, less 60 of trim; this
@@ -721,8 +746,12 @@ protein-coding genes, and the published figures are counted against different
 counters and in different units — genes, file records and transcripts — so they
 are not growth. The nineteen-point gap between two documents a month apart is an
 artefact of that non-reconciliation and not a fact about annotation. **The
-non-coding extension moves here** and is a real finding. Keep the identifier:
-the glossary links it.
+non-coding extension moves here** and is a real finding. **Do not carry the cut
+section's closing absence across** (`prose/B.md` finding 14): "none of the
+sources read here measures it", on how often a representative transcript is
+replaced, is a lead written as the book's voice. The trap below states the same
+thing as a bound on what the chapter reports. Keep the identifier: the glossary
+links it.
 
 **Trap.** The 14 per cent is one measurement on the transcripts available in May
 2018 and not a standing rate. The paper is by the collaboration that owns the
@@ -975,8 +1004,12 @@ junction credited with oncological function survives either filter; a survivor i
 kept only on sufficient read support; and **the device's entire splice output is
 one targeted variant in one gene**, which the regulator's own benefit assessment
 places among the tumour profiling claims rather than the companion diagnostic
-ones. **The chapter may argue the inference in the book's voice. It may not cite
-the document for it.** *Fifth*, the release the fusion database is identified as
+ones — and CAT-621 sharpens that bound, because **both of the device's companion
+diagnostic indications are fusions**, with no splice variant and no small DNA
+variant in the table as printed. So the annotation copy that cannot be updated
+governs a splice call that is not itself one of the claims it was frozen for.
+Write CAT-621 beside CAT-616. **The chapter may argue the inference in the book's
+voice. It may not cite the document for it.** *Fifth*, the release the fusion database is identified as
 is nowhere dated in the document, so the chapter can say the release is frozen
 and not how far behind it is (lead 88) — the review's date for it was the
 reviewer's and not the source's. *Sixth*, the read-support threshold is
@@ -993,10 +1026,11 @@ thesis it is.
 
 **Argues.** The first community attempt to measure automatic annotation against
 manual curation found no method reproducing more than 45 per cent of curated
-coding transcripts exactly. **That is the firmest result in the subject, and
-something follows from it**: hand annotation continued, at a price nobody has
-published, and the automatically predicted models of the other project are kept
-under accessions of their own. The organisers then named the circularity
+coding transcripts exactly. **That is the firmest result in the subject, and the
+chapter should say what it is before it says what is wrong with it.** Both
+reference projects still annotate by hand, at a price nobody has published, and
+the automatically predicted models of one of them are kept under accessions of
+their own. The organisers then named the circularity
 in their own design, because the methods that best matched the curators were
 built from the evidence the curators used.
 
@@ -1058,7 +1092,15 @@ corpus" claims a completeness the search did not have (`prose/B.md` finding 15).
 **Cut "eleven names on its author line"** and keep the dependence beside it
 (`coverage/R1.md` §3.8), which is CAT-441: the standard those verdicts were
 scored against was built by the judged project's own staff from the consortium's
-data.
+data. **Name the exercise here, at its first definite use, and cross-reference
+`@sec-lrgasp`** (`prose/A.md` D3). This section is where "the consortium" first
+appears definitely, 460 lines before `sec-lrgasp` names the exercise, and by then
+a different consortium has been introduced in `sec-translation-evidence` and a
+third collection is named in `sec-encode4`. One clause fixes it, and it is the
+reason `sec-lrgasp` does not move. **Add the missing pointer** (`prose/A.md` D4):
+"the release paper this chapter cites for that project's own totals" has no
+target here, while two other sections make the same reference with one. Write
+`@sec-gencode`.
 
 **Trap.** CAT-451 gives the 82 per cent two scopes in two consecutive lines of
 one paper; state one, and not as a validation rate for the annotation as a whole,
@@ -1096,9 +1138,12 @@ appears on that line and nowhere else in the document's corpus text. **Drop "The
 release that won is the house annotation"** (`prose/A.md` A5a): six words doing
 the work of an accusation, in the section's most loaded position. State the
 dependence and the control in the same sentence instead. **Cut either the
-mappability pair or its caveat, not both** (`coverage/R2.md` §5.6): mappability
-is read-length dependent, no body line of that paper gives a read length, so
-printing the pair and then withdrawing it spends a sentence on nothing. CAT-507 is
+mappability pair or its caveat, not both** (`coverage/R2.md` §5.6 and
+`prose/B.md` finding 8, which adds that the negative and the "quoted here
+incomplete" judgement are the record's note and the lead's rather than a claim's,
+although the prose scopes both correctly): mappability is read-length dependent,
+no body line of that paper gives a read length, so printing the pair and then
+withdrawing it spends a sentence on nothing. CAT-507 is
 new and closes writer request 8, also LOAD-BEARING.
 
 **Trap.** CAT-507's consequence is that this section and
@@ -1143,9 +1188,9 @@ example they isolated in real data, call it an edge case, and say their own
 comparison carries an extreme amount of differential expression next to a
 typical experiment. **That replaces "an isolated case by those authors' own
 account"**, which was CAT-348's note put into the paper's mouth behind its
-citation and which `prose/B.md` ranks as the worst of its eighteen defects, the
-failure mode this project has recorded as producing a false citation on this
-book. `coverage/R1.md` §3.6 would cut the sentence instead; with CAT-518 it can
+citation and which `prose/B.md` finding 1 ranks as the worst of its eighteen
+defects, the failure mode this project has recorded as producing a false
+citation on this book. `coverage/R1.md` §3.6 would cut the sentence instead; with CAT-518 it can
 be written properly, which is better.
 
 **Trap.** **No sentence may state a count of results on the sibling-isoform
@@ -1206,17 +1251,20 @@ program those benchmarkers built themselves, completeness being one of five
 settings they varied, and scoring isoform detection rather than
 quantification.**
 
-**Records (8).** CAT-303, CAT-320, CAT-331, CAT-332, CAT-357, CAT-491, CAT-496,
-**CAT-509**.
+**Records (9).** **CAT-299**, CAT-303, CAT-320, CAT-331, CAT-332, CAT-357,
+CAT-491, CAT-496, **CAT-509**.
 
-**Budget 370.** Measured 321, plus 30 for the scope clause, plus 20 for CAT-509.
+**Budget 410.** Measured 321, plus 30 for the scope clause, plus 20 for CAT-509,
+plus 40 for CAT-299, which this revision re-homes here from
+`sec-outside-benchmarks`.
 
-**Changes.** **Name the design in the same sentence as the result**
-(`prose/A.md` A2). The section's governing claim currently rests on an assessment
-whose organism, simulator, ownership and scored quantity are disclosed 500 lines
-later in another writer's section, and both writers obeyed the old plan. All of
-it is inside CAT-299's claim and is writable today; cross-reference
-`sec-outside-benchmarks`. **Say that what improved was detection precision and
+**Changes.** **CAT-299 is re-homed to this section**, which is the routing half
+of the fix below: all four facts the section needs sit inside that one claim, and
+in the old routing it was in another writer's file. **Name the design in the same
+sentence as the result** (`prose/A.md` A2). The section's governing claim
+currently rests on an assessment whose organism, simulator, ownership and scored
+quantity are disclosed 500 lines later in another writer's section, and both
+writers obeyed the old plan. **Say that what improved was detection precision and
 sensitivity**, not quantification, which is a second defect in the same sentence
 and independent of the first. CAT-509 is new and closes writer request 20, which
 was LOAD-BEARING: the smaller of the two references in the attribution-switch
@@ -1237,7 +1285,10 @@ and not a measured penalty. CAT-357's experiment struck entries from a spike-in
 annotation on purpose, so it prices filling a deliberate gap and not holding
 models the sample lacks, and its two arms measure different things. CAT-332
 carries a count and no share, so its 470 genes may not be called a majority.
-CAT-496 is route-only. Chapter 5 owns apportioning.
+CAT-496 is route-only. **The second definite "the consortium" in the chapter is
+in this section** ("given an annotation the consortium calls inaccurate"), still
+before the exercise is named, so it takes the same repair as `sec-curation-audit`
+(`prose/A.md` D3). Chapter 5 owns apportioning.
 
 ### 27. `sec-what-novel-means` — Novel means absent from one chosen reference — MOVED
 
@@ -1500,9 +1551,11 @@ LOAD-BEARING: **the long-read side of the manatee comparison is the reporting
 authors' own annotation**, set in the first person against a public release
 produced from short reads by the archive's own pipeline, so the comparison in
 this section previously carried no dependence at all. **The other half was
-already a claim**, CAT-495, which is routed to `sec-outside-benchmarks`;
-cross-reference it rather than restating, and note that it is in the same
-writer's block.
+already a claim**, CAT-495, which this plan routes to `sec-filtering` — **W10's
+block, not this writer's**, so it is not in this writer's file. Cross-reference
+`@sec-filtering` and restate nothing. The two facts it carries, that the long
+reads benchmarked on were the consortium's and that five of eight authors are on
+the consortium's line, belong to that section's subject and are stated there.
 
 **Trap.** CAT-447 must be written and is one of the byline records that keeps its
 place: five of the six names on the cattle catalogue are on the chicken one, so
@@ -1656,10 +1709,12 @@ Two of the twelve names on one of them are printed identically on the consortium
 exercise's byline, so a benchmark offered beside that exercise is not independent
 of it.
 
-**Records (11).** CAT-294 to CAT-300, CAT-333, CAT-334, CAT-499, **CAT-511**.
+**Records (10).** CAT-294 to CAT-298, CAT-300, CAT-333, CAT-334, CAT-499,
+**CAT-511**.
 
-**Budget 460.** Measured 453, plus 38 for CAT-511, less 50 of byline, plus 20
-for the counterweight.
+**Budget 420.** Measured 453, plus 38 for CAT-511, less 50 of byline, plus 20
+for the counterweight, less 40 where CAT-299's design sentence moves to
+`sec-quant-vs-id`.
 
 **Changes.** **Fix the count the records contradict three times**
 (`prose/A.md` A4). The section asserts that three of the four had a stake in what
@@ -1685,6 +1740,14 @@ the paragraph then states what the chapter concludes and whose step that is.
 **Attach the stake to the arm the chapter reports**: the stake as written
 qualifies a differential-expression ranking the chapter never reports, while
 CAT-298's claim carries a stake bearing on the detection arm it does report.
+**CAT-299 moves to `sec-quant-vs-id`, and with it the sentence introducing the
+simulator.** That is the routing half of `prose/A.md` D2: the paper appears under
+four indefinite descriptions across three sections, and naming it once at its
+first use means naming it in the earlier section. This section keeps CAT-300 for
+that paper's experimental arm, where the truth is not known, and CAT-302 for the
+browser re-inspection, and **refers back to `@sec-quant-vs-id` for the simulator
+rather than introducing it again.** The corrected count sentence then points
+there for the one stake that is in a truth set rather than in a ranked tool.
 
 **Trap.** **Do not write that the winner is not an author's tool**: that is
 note-only, and it also names the wrong arm, because the chapter reports recovery
@@ -1744,11 +1807,13 @@ annotation it was built to extend.
 
 **Budget 515.** Measured 500, plus 15.
 
-**Changes.** **CAT-495 gains a second consumer**: `sec-nonhuman` needs it for the
-manatee comparison's authorship half, so state it here, where the study that
-reuses the consortium's data is already the subject, and let that section
-cross-reference. Both sections are in the same writer's block, which is why this
-works. **CAT-486 becomes route-only** (`coverage/R1.md` §3.8): three shared names
+**Changes.** **CAT-495 stays here and is stated here**, not in `sec-nonhuman`,
+which also needs it: this is where the study that reuses the consortium's data is
+already the subject, and its own dependence for the manatee comparison is now
+CAT-510. **The two sections are in different writers' blocks**, W10 and W9, so
+`sec-nonhuman` cross-references this section and neither writer restates the
+other. **W10's writer must therefore state CAT-495 in full**, because W9's
+pointer resolves to nothing otherwise. **CAT-486 becomes route-only** (`coverage/R1.md` §3.8): three shared names
 between a tool paper and the consortium do work that CAT-484 and CAT-485 already
 do better, and the old plan's own traps separated them cleanly.
 
@@ -1806,9 +1871,10 @@ evidence supports. **It cannot, and the reason is the chapter's fourth
 argument.** Most of the comparisons this literature rests on are not independent
 of the things compared — a group scoring its own product, a benchmark whose
 winning annotation ships inside the benchmarkers' own software, a cohort drawn
-from the panels its novelty is measured against, a classifier trained on labels
-taken from the annotation it extends, a recount finding one of three catalogues
-the most consistent that was made by a group contributing to it. Of the chapter's
+most of whose donors sit in the reference genome and variant panels, a
+classifier trained on labels taken from the annotation it extends, a recount
+putting one of three catalogues in agreement with the other two at 99.5 per cent
+that was made by a group contributing to it. Of the chapter's
 head-to-head comparisons of two reference annotations, one has an address block
 naming neither project. **So nothing in this field arbitrates**, which is why the
 closing choice cannot be settled on the evidence read here.
@@ -1880,11 +1946,14 @@ input data, or a group defining, recommending or evaluating its own product.
 **ROUTE-ONLY** means the record stays in the writer's file as context and **no
 sentence states it**; it is there so a writer can see what was weighed.
 
-The rule, from `coverage/R1.md` §3.8 and `coverage/R2.md` §4.3: keep a group
-defining, recommending or evaluating its own product; keep a shared input or a
-shared tool **wherever the input or the tool is the thing being measured**; keep
-a cohort or a benchmark that is not independent of the panel it is scored
-against. Drop bare byline and address overlap. Two groups do the annotation for
+The rule, from `coverage/R1.md` §3.8 and `coverage/R2.md` §4.3, in four parts.
+Keep a group defining, recommending or evaluating its own product. Keep a shared
+input or a shared tool **wherever the input or the tool is the thing being
+measured**. Keep a cohort or a benchmark that is not independent of the panel it
+is scored against. And keep a byline overlap **only where the two papers stand
+in a measuring relation** — one scores the other's product, or the chapter uses
+the two as separate lines of evidence — and drop it where they are two papers
+neither of which measures the other, however many names they share. Two groups do the annotation for
 human and the same handful of laboratories sit on most of the author lines that
 matter, so an overlap between any two of them is close to the base rate, and the
 base rate tells a reader nothing about the number printed beside it.
@@ -1942,12 +2011,16 @@ base rate tells a reader nothing about the number printed beside it.
 | CAT-511 | `sec-outside-benchmarks` | KEEP | two of twelve names are on the consortium exercise's byline, so a benchmark offered beside it is not independent of it |
 | CAT-512 | `sec-appris` | KEEP | three of five names are printed identically on the byline of the catalogue's own report, read two sections away |
 | CAT-571 | `sec-readthrough` | KEEP | names the group and its funder, as the premise CAT-573 corrects |
-| CAT-573 | `sec-readthrough` | KEEP | the recount finding one of the three most consistent was made by a group the other project's own status paper places inside it |
+| CAT-573 | `sec-readthrough` | KEEP | the recount reporting that one catalogue agrees with the other two at 99.5 per cent was made by a group the other project's own status paper places inside it |
 | CAT-574 | `sec-readthrough` | KEEP | the recount scores through a resource that the same line says feeds the reconciliation it is measuring |
 
-**12 route-only, 42 kept.** Each kept one is one clause, which takes the
-provenance material from about 970 words to about 520, plus the 130-word
-paragraph in the close. **Every byline inference is marked kind 3 inside its own
+**53 records, 12 route-only and 41 kept.** Each kept one becomes a single
+clause. On the reviews' own census of 47 sentences and about 970 words, dropping
+the twelve removes roughly 250, and compressing the eight or so survivors that
+currently run to two or three sentences removes roughly 200 more, so the
+provenance material lands near 520 words plus the 130-word paragraph in the
+close. **Those are estimates, not measurements**: the 47 and the 970 are a
+regex count checked by eye, which `prose/A.md` says to treat as approximate. **Every byline inference is marked kind 3 inside its own
 record's note**: the claim states the printed strings, and that a repeated name
 string is one person is this project's step, which the chapter takes in its own
 voice and never behind a citation.
@@ -2006,6 +2079,17 @@ Unchanged prose should not be rewritten and risk new defects. Three values.
 | `sec-what-a-reference-is-for` | REWRITE | the chapter's fourth argument lands here |
 | the opening | REWRITE | triples in length and changes job |
 | the eight NEW sections | REWRITE | no prose exists |
+
+**One check every patched or rewritten section needs**, because four sections are
+cut, one moves four places and three absorb a neighbour: grep the section's body
+for `above`, `below`, `earlier`, `later`, `previous` and `next`, and for every
+`@sec-` pointer, and confirm each still resolves. A sweep of the current chapter
+finds most uses are thresholds ("above 1 TPM") or ordinary adjectives
+("already-annotated") and are safe, and three are positional and are not:
+`sec-nonhuman`'s "different thing from the 61 per cent above", whose antecedent
+sits in the paragraph `prose/A.md` B4 cuts; and one sentence each in
+`sec-isoform-count` and `sec-which-annotation`, which the merge puts in a new
+neighbourhood.
 
 **Of 42 sections, 14 are rewritten, 24 patched and 4 lifted** — and 8 of the 14
 are new, so only 6 existing sections are re-drafted. **About 11,400 words of the
@@ -2112,11 +2196,53 @@ the benchmark they come from scored no fungus, protist or non-vascular plant.
    §1.7 is right that the chapter presents one group's noise filter as the
    field's only position, and that the other side sits in a paper the chapter
    cites 21 times. No record carries it. A research request.
-9. **Promoting the two remaining note-only dependences by writing them from the
+9. **Applying the byline rule to CAT-507, CAT-511 and CAT-512 as well.** All
+   three are byline overlaps of exactly the shape this plan drops in CAT-444,
+   CAT-446 and CAT-486, and all three were load-bearing writer requests that the
+   promotion pass answered. They are kept and the other three are not, on the
+   fourth part of the rule above: each of the three kept ones puts a paper beside
+   a paper it measures, or beside a result the chapter uses as separate evidence,
+   and names the figure the overlap bears on. The three dropped ones put two
+   papers side by side where neither measures the other, and the own-work
+   relation that matters in each case is already carried by a stronger record —
+   CAT-202 for the assessment, CAT-337 for the scoring engine, CAT-273 for the
+   two long-read catalogues. **Where `coverage/R1.md` §3.8 and a writer's
+   load-bearing request disagreed about a byline record, the request won**,
+   because the request names the number the overlap bears on and R1 was counting
+   sentences.
+10. **Promoting the two remaining note-only dependences by writing them from the
    reviewers' quotes.** `prose/A.md` A3 and A7 both name a fix that cannot be
    written: this project has already recorded that a fix drafted from a
    reviewer's quotation of a source puts that source's wording into the record,
    where nothing downstream is looking for it. Both stay unwritten. See below.
+
+---
+
+## Antecedents in another writer's file
+
+`writer_input.py` groups a file by topic and shows no section boundaries, so a
+writer cannot see which record an anaphor points at, and a record can live in
+only one section. Where this revision makes one section depend on a record in
+another writer's file, the pairing is named here. **Write a cross-reference, not
+a restatement**, and if the pointer cannot be made to resolve, say so in the
+hand-back rather than inventing the fact.
+
+| the section | needs | which is in | owned by |
+|---|---|---|---|
+| `sec-nonhuman` (W9) | CAT-495, the authorship half of the manatee comparison | `sec-filtering` | W10 |
+| `sec-outside-benchmarks` (W9) | CAT-299, the simulator design | `sec-quant-vs-id` | W7 |
+| `sec-variant-annotation` (W3) | CAT-106, CAT-426, the twenty-year reconciliation lineage | `sec-conventions` | W4 |
+| `sec-what-a-reference-is-for` (W10) | CAT-420's positive standing | `sec-variant-annotation` | W3 |
+| `sec-what-a-reference-is-for` (W10) | the book's-voice tree-of-life sentence | `sec-outside-human` | W9 |
+| `sec-churn` (W2) | CAT-038, CAT-039, the long-read data CAT-422 re-reads | `sec-gtex-long-read` | W7 |
+| `sec-curation-audit` (W6) | CAT-321, CAT-324, the target-selection experiment | `sec-validation` | W10 |
+| `sec-tool-disagreement` (W10) | CAT-309 to CAT-312, what became of the middle output | `sec-filtering` | W10, same writer |
+| `sec-admission-rules` (W1) | CAT-208, the model share | `sec-gencode-refseq` | W2 |
+| `sec-appris` (W4) | CAT-401, the first-person statement, which this section may **not** use | `sec-clinical-coverage` | W4, same writer |
+
+The old plan's own table of 51 such pairs, at `PLAN.md` lines 509 to 562, still
+holds for every pairing this revision does not change, and a writer should read
+it beside this one.
 
 ---
 
@@ -2188,9 +2314,9 @@ points, 9 joins, the order finding and the length finding.
 | C1 the measurement half of novelty | `sec-what-novel-means` | DONE, with the arithmetic corrected |
 | C2 topic sentence describes another paragraph | `sec-conventions` | DONE |
 | C3 pointer promising a price | `sec-gencode-refseq`, `sec-ancestry` | DONE, "prices" drops |
-| D1 one set twice under two descriptions | `sec-quant-vs-id`, `sec-filtering`, `sec-tool-disagreement` | DONE, cross-referenced; the identity question goes to research |
+| D1 one set twice under two descriptions | `sec-quant-vs-id` and `sec-tool-disagreement` change; `sec-filtering` is the pointer target and does not | DONE, cross-referenced; the identity question goes to research |
 | D2 one paper, four indefinite descriptions | `sec-quant-vs-id` first | DONE, named once |
-| D3 "the consortium" before the consortium | `sec-curation-audit` | DONE, named at first use; see decided-against 3 |
+| D3 "the consortium" before the consortium | `sec-curation-audit`, `sec-quant-vs-id` | DONE, named at first use in both; see decided-against 3 |
 | D4 unresolved anaphor on a release paper | `sec-curation-audit` | DONE, pointer added |
 | D5 assembly total stated twice | `sec-per-gene-counts` | DONE |
 | D6 149 against 89 gene bodies | `sec-churn` | DONE, both rules stated; no subset relation written |
@@ -2242,7 +2368,8 @@ which is replaced by CAT-518 and 5.9 whose two extremes stay.
 
 - `python3 -I` build script, verifying `routes2.json` against
   `research/09-catalogs.yml`: **495 records in the file, 495 ids in `by_id`, both
-  set differences empty.** Every `by_id` value is a section in some group; every
+  set differences empty.** The script is the only thing that wrote that file, so
+  the routing is derived rather than typed. Every `by_id` value is a section in some group; every
   `leads` key is a grouped section except `_all`; 42 sections plus one holding
   section; no duplicate section; all 99 lead indices accounted for, 93 routed and
   6 dropped.
@@ -2257,9 +2384,9 @@ which is replaced by CAT-518 and 5.9 whose two extremes stay.
   | W4 | 60 | 17 |
   | W5 | 38 | 11 |
   | W6 | 55 | 17 |
-  | W7 | 37 | 11 |
+  | W7 | 38 | 11 |
   | W8 | 61 | 11 |
-  | W9 | 53 | 17 |
+  | W9 | 52 | 17 |
   | W10 | 42 | 9 |
   | OUT | 2 | 5 |
 
@@ -2277,6 +2404,10 @@ which is replaced by CAT-518 and 5.9 whose two extremes stay.
   47 rows, 17,080 words, 16,910 in section bodies, and the ten writer blocks
   summing to the figures in the writer table. 30 REVISED, 8 NEW, 4 UNCHANGED, 4
   CUT, 1 MOVED.
+- **Every section entry's `Records` line was diffed against `by_id` by script**,
+  in both directions, and the one discrepancy it found was fixed: `sec-mane` had
+  listed 21 of its 22 ids. The dependence table's 53 rows were checked the same
+  way, and every row's section matches `by_id`.
 - **Shingled at six words against all five review files**, three times, with the
   residue inspected each time and the plan rewritten where a reviewer's
   formulation had been carried into an `Argues` or a `Trap` line. **Zero
