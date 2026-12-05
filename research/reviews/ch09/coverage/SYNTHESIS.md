@@ -216,3 +216,83 @@ notes had been narrowed to the opposite that morning.
 pointed at the underlying report and told the synthesis may have overstated it.**
 Both agents that caught this did so by reading the primary report against the
 summary, which is why both briefs now name the report as well as the plan.
+
+# CORRECTIONS, second set. The thesis correction is narrower than claimed
+
+The research agent sent to establish the tree-of-life and institutional gaps
+reported seven more places where this file overstated its sources, and reversed
+one of its own findings in the process.
+
+**The deliberate-duplication point does not carry the weight this file placed on
+it.** The sentence is real, and it is narrower than "the duplication is
+deliberate":
+
+- It states a **function** ("serves to"), not a decision.
+- It is **asserted without a citation** in its own paper.
+- **Only one of the two parties is speaking.** All three authors share one
+  institute's affiliation, and the same paper places one of the two annotation
+  groups there. No purpose statement from the other side exists in anything
+  read, established by a within-document search with the terms spelled out.
+- **The same paragraph prices the duplication as a cost, twice.**
+
+So the usable set-piece is not that the duplication is deliberate. It is that
+**one side describes it as useful while both sides have spent twenty years
+building machinery to reduce it.** Comparing and converging sit on the same
+line; they are not alternatives, and the chapter already holds records for three
+reconciliation projects since 2005.
+
+The other six:
+
+1. **"Seven of twelve commonly used tools" is wrong.** Twelve
+   **configurations**, not twelve programs: one pipeline appears three times,
+   two others twice each.
+2. **"No non-coding RNA and no untranslated regions" is the authors'
+   presumption** from tool design, not a measurement they made.
+3. **"717 fewer, about a third fewer" holds only in a comparison that held two
+   of the three largest disputed categories out of both ends.** The condition is
+   now inside the claims rather than beside them.
+4. **The 99.5 per cent is printed with no denominator and no condition**, and is
+   not reproducible from the paper's other counts.
+5. **"Protein-based rather than coordinate-based"** — the source contrasts
+   proteins against genes, and "coordinate-based" is nowhere on the lines.
+6. **"Submission requires a chromosome-level assembly"** is one archive's
+   requirement as these authors report it, and the data condition is that
+   RNA-seq exist for the species, not that the submitter provide it.
+
+## The independence case that does earn its keep, found by reversal
+
+The agent's first draft recorded that the group behind the three-catalogue
+recount "sits at neither of the catalogues it grades", from an affiliation line.
+It then found that **false, and false in the flattering direction**: within one
+of those annotation projects that same unit evaluates mass-spectrometry support
+for annotated and proposed proteins, it is listed among that project's own
+affiliations, two of the recount's three authors are on its byline, and the
+recount runs through a pipeline it says feeds the one-transcript set.
+
+**So the recount finding one annotation most consistent was made by a
+contributor to it.** That is a sharper dependence than any of the bare byline
+overlaps the reviews told us to cut, and it was found by one agent disbelieving
+its own earlier record.
+
+## What belongs in chapters 2 and 3
+
+The routing matters because the author's own priority is the tree of life. The
+single most valuable record is the one establishing that **annotation transfer
+recovers only the splicing already present in the source genome**, so the
+transfer tool's own authors call it the wrong instrument for studying splicing
+evolution. Two more on what still needs curators and on a sampling proposal
+follow it, and the coverage and resource-asymmetry records serve all three
+chapters.
+
+Neither chapter 2's nor chapter 3's research file holds a record from any of
+these five documents, or mentions any of the four annotation tools or the
+large-scale sequencing project by name.
+
+## The claim no record supports, and which the book must own
+
+**"The annotation question changes shape outside human" is this project's
+judgement.** The facts on both sides are now anchored: for human the chapter can
+cite who built the catalogue under what rules, and for everything else it can
+cite coverage, entry conditions and what the tools return. The inference between
+them is the book's, and the chapter either says it in its own voice or does not
+say it.
