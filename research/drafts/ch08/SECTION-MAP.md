@@ -21,14 +21,22 @@ about what a bulk average hides. Do not write an introduction.
 | 9 | `sec-bimodality` | Does one cell use one isoform or several | 24 | 950 |
 | 10 | `sec-exclusive-choice` | The systems where exclusive choice is measured | 14 | 600 |
 | 11 | `sec-spatial` | Isoform use mapped in tissue sections | 14 | 650 |
-| 12 | `sec-spatial-resolution` | Spot size bounds every spatial isoform claim | 10 | 500 |
+| 12 | `sec-spatial-resolution` | Spot size bounds every spot-based claim | 10 | 500 |
 | 13 | `sec-imaging` | Imaging resolves only some isoform differences | 7 | 400 |
 | 14 | `sec-localisation` | Isoforms sorted inside the cell | 15 | 650 |
 | 15 | `sec-sc-chain` | Molecules lost between the cell and the library | 22 | 800 |
 | 16 | `sec-sc-assignment` | Assigning a read to an isoform, and testing a difference | 17 | 700 |
 | 17 | `sec-sc-limits` | Limits from cell number and testing | 15 | 700 |
 
-**Headings and identifiers are fixed.** Use the heading text and the
+**Three headings changed after the writing pass, by the orchestrator.** Sections
+6 and 10 opened with a Wh-word, and the chapter's cap is two, both spent on
+sections 2 and 9; that only surfaced once an unterminated callout fence was
+fixed, because every heading inside such a fence is skipped by the style gate.
+Section 12's heading overstated its section, which a reviewer found: spot size
+bounds the spot-based claims, and the chapter also carries imaging results at
+single-cell resolution that it does not bound. The identifiers did not change.
+
+**Headings and identifiers are otherwise fixed.** Use the heading text and the
 `{#sec-...}` identifier exactly as the table gives them, at `##`. Five of these
 identifiers are linked from other chapters and the build breaks without them:
 `sec-sc-structure`, `sec-isoform-only`, `sec-brain-atlas`, `sec-sc-methods` and

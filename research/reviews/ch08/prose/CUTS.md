@@ -15,6 +15,10 @@ by `scripts/wordcount.py`.** Re-check any single-line anchor before cutting.
 Two headings now depart from `SECTION-MAP.md`, which says heading text is
 fixed. The five linked identifiers are intact, so the build is not at risk.
 
+`chapters/13-accounting.qmd` also changed during the review (md5
+`1240c956cf85da36641c7be58cfdebcd`). Its pointer into `sec-sc-structure` moved
+from line 69 to line 68 and now promises more; see section E.
+
 Read: the chapter in full, `SECTION-MAP.md`, `WRITER-BRIEF.md`, and `W1`-`W10`
 (no `W6`) for the records behind each candidate. `research/08-singlecell-spatial.yml`
 was not opened, and neither were the writers' own hand-backs in `out-W*.md`:
@@ -407,7 +411,7 @@ of the three measurements in `sec-sc-limits:1298-1309` are already in
 |---|---|---|---|
 | 1,416 against 9,802 computable splicing scores | L688-691, with figures | L1299-1302, with figures | **duplicate: cut from ch08** |
 | 3'-biased droplet reads never reach some events | L690-692 | L1302-1303 | **duplicate: cut from ch08** |
-| Saferali junction recall not falling toward the 5' end | L696-701, **qualitative, no figures** | L1303-1308, with 71.4, 80.2 and 14.4 per cent | **not a duplicate: ch08 holds the only figures. Keep.** |
+| Saferali junction recall not falling toward the 5' end | L697-701, **qualitative, no figures** | L1303-1308, with 71.4, 80.2 and 14.4 per cent | **not a duplicate: ch08 holds the only figures. Keep.** |
 
 So the cut is narrower than it first looks:
 
@@ -618,7 +622,7 @@ The build breaks without them. All five are present and must keep their exact
 
 | identifier | line | linked from |
 |---|---|---|
-| `sec-sc-structure` | 59 | `13-accounting.qmd:69`, `11-transcript-to-protein.qmd:251` |
+| `sec-sc-structure` | 59 | `13-accounting.qmd:68`, `11-transcript-to-protein.qmd:251` |
 | `sec-isoform-only` | 134 | `13-accounting.qmd:30,31,32`, `05-long-reads.qmd:703,744` |
 | `sec-brain-atlas` | 220 | `05-long-reads.qmd:680,705,745` |
 | `sec-sc-methods` | 289 | `05-long-reads.qmd:706` |
@@ -627,7 +631,13 @@ The build breaks without them. All five are present and must keep their exact
 ### The specific results those chapters promise are here
 
 - **`11-transcript-to-protein.qmd:251`** says "`@sec-sc-structure` gives the accuracies". The two-donor k-means accuracies at **65-76** stay in full: 78, 84 and 95 per cent in one donor, 70, 100 and 49 per cent in the second. C1 trims only the endothelial share.
-- **`13-accounting.qmd:69`** says "`@sec-sc-structure` gives both sides". Both sides stay: the monocyte split at **65-67** and the Benegas annotation-free negative at **78-81**.
+- **`13-accounting.qmd:68`** now says "`@sec-sc-structure` gives them all, together with the reason counting them does not settle the question", and adds that "the analyses on the other side now outnumber" the negative. **Chapter 13 was edited during this review and this promise got larger.** What must stay is therefore more than both sides:
+  - the framing at **61-63**, "Four analyses report it, one published result did not find it, and the count is not what settles it";
+  - all four positives: the monocyte split at **65-67**, the ARHGAP15 T cell split at **83-88**, the breast and embryonic-liver clusters at **88-98**, and the two T cell states at **100-109**;
+  - the Benegas annotation-free negative at **78-81**;
+  - the reason the count does not settle it, at **111-117**: "How the positive cases were characterised matters more than how many there are."
+
+  Nothing in parts A, B, C or D touches any of that. The only cuts proposed in this section are C1, C2 and C3, all apparatus.
 - **`05-long-reads.qmd:705`** says "`@sec-brain-atlas` charges regional differences to one compartment". The accounting at **222-230** stays: 75 per cent to one compartment, 24.4 per cent to both, one gene to neither.
 - **`05-long-reads.qmd:706`** says "`@sec-sc-methods` separates two T cell states by one receptor's isoform". The IL23R result at **291-296** stays, with its single-donor qualifier. **B3 cuts a different paragraph of that section and leaves this one.**
 - **`05-long-reads.qmd:703`** and **`:744`** send readers to `sec-isoform-only` for the share gene-level counting cannot explain, and to `sec-brain-atlas`. Both sections keep their leading figures.
@@ -677,30 +687,68 @@ in single cells at all, and the lead-in is what the caption refers back to.
 
 | part | saving |
 |---|---|
-| A, passages carrying no argument | 405 |
-| C, numbers | 415 |
+| A, passages carrying no argument | 521 |
+| C, numbers | 389 |
 | D, moral endings | 190 |
-| **A + C + D, deduplicated** | **1,010** |
-| B, restatement (chapter-8 side only) | 509 |
-| **all four** | **1,519** |
+| **A + C + D, deduplicated** | **1,100** |
+| B, restatement (chapter-8 side only) | 340 |
+| **all four** | **1,440** |
 
-A10 carries no saving (it looked safe and is load-bearing). D3's fourteen words
-sit inside B3's hundred and ten and are counted once, in D. B6 is excluded
-because chapter 5 should lose that copy, not chapter 8.
+A10 carries no saving, and that is the point of listing it: it was the safest
+looking cut in the chapter and it holds a qualifier the record requires. D3's
+fourteen words sit inside B3's span and are counted once, in D. B4, B6 and B5's
+Saferali row carry no saving because they are not restatements.
 
-The chapter is **2,961 words over** the 10,500 budget. **This list reaches
-1,519 of that, a little over half.** The remaining 1,440 cannot come from
-restatement, decoration or register. It has to come from records: roughly
-thirty-five of them, at the book's measured 41 words per record.
+The chapter is **2,961 words over** the 10,500 budget. **This list reaches 1,440
+of that, just under half.** The remaining 1,521 cannot come from restatement,
+decoration or register. It has to come from records: about thirty-seven of them,
+at the book's measured 41 words per record.
 
-`CONTRIBUTING.md` says a chapter is finished when its cases are covered and
-that the selection criterion is how well a case is evidenced. Applied honestly
-to this chapter, that criterion points at `sec-sc-apa` (+313), `sec-apa-methods`
-(+188) and `sec-sc-chain` (+213). Between them they hold about sixty records on
-how a poly(A) site is called, which tool called it, which stand-in for truth
-scored it, and what fraction of reads survived which filter. Those are the
-sections where a record was written up because it exists, and they are not where
-the chapter's cases are.
+### Where those thirty-seven should come from
+
+`CONTRIBUTING.md` says a chapter is finished when its cases are covered and that
+the selection criterion is how well a case is evidenced. Applied to this
+chapter, that points at three sections and names candidates.
+
+**`sec-apa-methods`, 19 records for 750 words, running at 938.** The section's
+case is made by three records: the two kinds of caller, the agreement score of
+0.08 to 0.21, and the 92,598 / 28,367 / 15,252 spread. Candidates beyond those:
+SCS-191 and SCS-192 (`@chamberlin2024avidity`, polyApipe's own mispriming
+flags), SCS-187 (`@moon2024polyasite`, why the atlas pooled by tissue), SCS-201
+(`@jiang2025spatialapa`, a third concordance reference), SCS-199 and SCS-200
+(`@burri2021shortening`, two datasets making one point about scale), and the
+third of the three `@bi2026benchmarking` agreement records.
+
+**`sec-sc-apa`, 24 records for 900 words, running at 1,213.** A1 and A11 above
+take SCS-212 and SCS-218. Further candidates: SCS-204 and SCS-205 (the pig atlas
+appears twice, at 431 and 479, and its only function both times is to be a third
+incompatible unit), SCS-217 (`@singh2018intronic`, measured by bulk 3'-end
+sequencing rather than single-cell, so the section inherits a bound rather than
+reporting a result), and one of SCS-210 / SCS-211, which are two records from
+`@blake2024alternative` on one activation time course.
+
+**`sec-sc-chain`, 22 records for 800 words, running at 1,013.** A13 takes
+SCS-111. Beyond it: SCS-104 and SCS-137 are both `@svensson2017power`, and
+SCS-110's note states that SCS-104, SCS-137 and SCS-110 "are one line of work
+rather than three measurements" because two of the five control datasets come
+from that 2017 paper. The chapter presents them at 1060-1068 and 1136 as
+separate strands. That is an independence problem as well as a length problem,
+and it is worth a records pass before it is worth a cut.
+
+What should **not** be raided for the thirty-seven: `sec-exclusive-choice` (735
+words) and `sec-bimodality` (1,097). Those hold the only measurements in the
+chapter where per-cell exclusivity is measured rather than inferred, and the
+chapter's central question lives in them.
+
+### Three things for the records pass rather than the editor
+
+1. **`sec-sc-chain:1149`** (D11) is SCS-112's `note:` asserted as a conclusion.
+   A note is not citable. Promote it or drop it.
+2. **SCS-229's** unused half, that the excitatory-neuron result went against the
+   authors' own stated expectation, lives only in a note and is stronger than
+   the confidence-interval detail A12 cuts.
+3. **SCS-104 / SCS-137 / SCS-110** are presented as independent and the records
+   say they are not (see above).
 
 # Judgement
 
@@ -728,7 +776,8 @@ LongCell's 268 twice, the Jiang benchmark twice, Wijewardena twice, and the
 whole of chapter 5's `sec-sc-chemistry` once more. A writer who could see only a
 one-line summary of a neighbour's scope wrote the measurement out in full rather
 than risk the reader not having it, nine times over. That is a process defect,
-not a writing defect, and it accounts for 509 words.
+not a writing defect, and it accounts for 340 words once the three apparent
+duplicates that are not duplicates are set aside.
 
 The second symptom is the one the earlier reviewers named. The chapter's
 characteristic move is a measurement followed by a sentence saying what it does
@@ -748,5 +797,5 @@ The test that settles it: `sec-sc-apa` and `sec-apa-methods` together run to
 said so. `sec-exclusive-choice`, which holds the protocadherin and Dscam1
 measurements, the only places in the chapter where per-cell exclusivity is
 actually measured rather than inferred, runs to 735. The chapter's cases are not
-in proportion to its words, and the 1,440 words this list cannot find should
+in proportion to its words, and the 1,521 words this list cannot find should
 come out of the first pair rather than the second.
