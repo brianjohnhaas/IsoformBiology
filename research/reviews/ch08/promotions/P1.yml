@@ -1,0 +1,748 @@
+area: singlecell-spatial-promotions-class1
+researcher: agent-ch08-promotions-P1
+date: '2026-12-04'
+corpus: paperclip 0.8.23
+claims:
+- id: SCS-301
+  claim: 'The paper that supplies this chapter''s spot-resolution figure describes two different pieces
+    of mouse brain tissue in one publication: an olfactory bulb preparation and two sections cut across
+    the left hemisphere, which it labels CBS1 and CBS2, so the slice that bounds spot-based measurement
+    and the coronal data another group later reworked were reported together by one set of authors.'
+  topic: 'source independence: the spatial isoform laboratories'
+  source:
+    doc_id: PMC10164556
+    title: The spatial landscape of gene expression isoforms in tissue sections
+    authors: Lebrigand, K.; Bergenstråhle, J.; Thrane, K.; Mollbrink, A.; Meletis, K.; Barbry, P.; Waldmann,
+      R.; Lundeberg, J.
+    journal: Nucleic Acids Research
+    year: 2023
+    doi: 10.1093/nar/gkad169
+    bibkey: lebrigand2023spatial
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L53
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10164556#L53
+    quote: 'two regions of the mouse brain: the olfactory bulb (MOB) and two coronal sections of the left
+      hemisphere (CBS1, CBS2)'
+  confidence: high
+  note: 'tier: scope of one publication, read from its own results text. Promotes the relation that the
+    notes on SCS-221 and SCS-022 state and no claim carried. SCS-221 takes its per-spot medians from the
+    olfactory bulb part of this paper, and SCS-022 rests on a reanalysis of the CBS1 and CBS2 part: one
+    paper, two tissue preparations, not two independent spatial experiments. SCS-023 is not part of that,
+    although it shares the L34 anchor: L39 of bio_8065490174b9 calls the short-read Visium material behind
+    SCS-023 a separate sample with a reference of its own. This record states only what the cited line
+    says. The project''s own inference, which the chapter may carry as reasoning rather than as a cited
+    finding, is that a chapter citing SCS-221 for the limit of spot-based measurement and SCS-022 for
+    a spatially variable gene count is drawing twice on the same material.'
+- id: SCS-302
+  claim: Eight names sign the spatial isoform transcriptomics paper that supplies this chapter's spot-resolution
+    bound, Kevin Lebrigand first, Pascal Barbry sixth and Joakim Lundeberg last.
+  topic: 'source independence: the spatial isoform laboratories'
+  source:
+    doc_id: PMC10164556
+    title: The spatial landscape of gene expression isoforms in tissue sections
+    authors: Lebrigand, K.; Bergenstråhle, J.; Thrane, K.; Mollbrink, A.; Meletis, K.; Barbry, P.; Waldmann,
+      R.; Lundeberg, J.
+    journal: Nucleic Acids Research
+    year: 2023
+    doi: 10.1093/nar/gkad169
+    bibkey: lebrigand2023spatial
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10164556#L3
+    quote: Kevin Lebrigand, Joseph Bergenstråhle, Kim Thrane, Annelie Mollbrink, Konstantinos Meletis,
+      Pascal Barbry, Rainer Waldmann, Joakim Lundeberg
+  confidence: high
+  note: 'tier: byline read directly from the document''s own author line. Written because the overlap
+    the chapter needs can only be anchored on this side of it. The imaging preprint bio_c5d1158a6fe7 carries
+    no author line anywhere in content.lines: its byline exists in the corpus only in meta.json, surname-first,
+    and its last two entries there are Barbry Pascal and Lebrigand Kevin, which is also what source.authors
+    on SCS-235, SCS-236, SCS-237 and SCS-259 records. So the name-string overlap between the two papers
+    is Lebrigand and Barbry, and it cannot be given a line anchor on the imaging side; SCS-304 establishes
+    the same relation from the imaging paper''s own text instead, which is stronger. The notes on SCS-235,
+    SCS-236, SCS-237 and SCS-259 give the positions correctly, Barbry and Lebrigand being sixth and first
+    here and the last two on the imaging preprint read surname-first, and this pass confirms that from
+    the two documents. One caution for the chapter: the overlap is two of these eight names, and Lundeberg,
+    last here, is not on the imaging byline at all, so the two papers are not one author list. Affiliations
+    are printed at L4 to L6 of this document, Universite Cote d''Azur CNRS IPMC and KTH Stockholm, but
+    content.lines preserves no mapping from an author to an affiliation, so the documents do not by themselves
+    prove that two matching name strings are two matching people.'
+- id: SCS-303
+  claim: The preprint whose reanalysis produces the larger spatially variable gene count states in its
+    results that the two adult mouse coronal samples it reworked, CBS1 and CBS2, came from the published
+    SiT study it cites as its reference eighteen, and both of its reference lists give that reference
+    as the 2023 Nucleic Acids Research paper of Lebrigand and colleagues, one of them printing its full
+    eight-author byline including Pascal Barbry.
+  topic: 'source independence: the spatial isoform laboratories'
+  source:
+    doc_id: bio_8065490174b9
+    title: A computational framework for mapping isoform landscape and regulatory mechanisms from spatial
+      transcriptomics data
+    authors: Su, J.; Qu, Y.; Schertzer, M.; Yang, H.; Jiang, J.; Lhakhang, T.; Nelson, T. M.; Park, S.;
+      Lai, Q.; Fu, X.; Choi, S. w.; Knowles, D. A.; Rabadan, R.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.05.02.651907
+    bibkey: su2025splisosm
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L34,L321,L399
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_8065490174b9#L34,L321,L399
+    quote: We reanalyzed two SiT 18  coronal brain section samples (CBS1, CBS2) from adult mouse
+  confidence: high
+  note: 'tier: dataset provenance stated by the reanalysing paper in its own results text, with the reference
+    resolved in its reference lists. This is what lets the chapter say that the 150-against-61 comparison
+    is two analyses of one other group''s sections rather than a second spatial experiment. Shared anchor:
+    L34 of this document also carries SCS-022 and SCS-023, which quote non-overlapping spans of it for
+    different findings, the gene counts rather than the provenance; amended copies of both are in this
+    file declaring the pair, as research/SCHEMA.md requires the declaration on every side. The document
+    carries two reference lists, a numbered one at L321 and an alphabetical one at L399 keyed [LBT+23];
+    the full byline is on the second. Read as a bioRxiv preprint. The project''s own inference, not a
+    claim: the reanalysing group shares no name with the data-producing group, so the analysis is independent
+    of the data while the tissue is not.'
+- id: SCS-304
+  claim: 'The imaging-based isoform preprint presents the earlier spot-based spatial long-read method
+    as its own authors'' earlier work: the first-person pronoun opening its cross-platform comparison
+    carries a superscript citation to its reference twelve, and its reference list gives that reference
+    as the 2023 Nucleic Acids Research paper of Lebrigand and colleagues, which is the source of this
+    chapter''s spot-resolution bound.'
+  topic: 'source independence: the spatial isoform laboratories'
+  source:
+    doc_id: bio_c5d1158a6fe7
+    title: Imaging-based spatial isoform transcriptomics resolves transcript diversity at cellular and
+      subcellular resolution
+    authors: McAndrew, E.; Fierville, M.; Gautier-Isola, M.; Pignol, M.; Arguel, M.-J.; Cadis, H.; Barrès,
+      R.; Mari, B.; Barbry, P.; Lebrigand, K.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.09.22.753429
+    bibkey: mcandrew2026imaging
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L10,L39
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_c5d1158a6fe7#L10,L39
+    quote: We12 and others27 have previously demonstrated that these technologies can uncover isoform
+      switches that remain obscured by conventional short-read protocols
+  confidence: high
+  note: 'tier: self-attribution in the citing paper''s own text. The strongest form of this relation available
+    anywhere in these documents, and it does not depend on matching name strings: the imaging group writes
+    the spot-based paper into its own first person. It is therefore the record the chapter should cite
+    when it needs to say that the spot-resolution bound and the imaging alternative come from one laboratory,
+    with SCS-302 supplying the byline on the other side. The cited sentence also credits a second group
+    for the same demonstration, so the first person covers reference twelve and not reference twenty-seven.
+    Reference twelve is resolved on L39, the reference list, which gives it as Lebrigand, K. et al., Nucleic
+    Acids Res. 51, e47. Read as a bioRxiv preprint whose corpus posting date is a placeholder.'
+- id: SCS-305
+  claim: Three names sign the paper arguing that single-cell splicing bimodality is a coverage artefact,
+    Nir Yosef second of the three, and the same document's reference list prints the eighteen-author byline
+    of the 2013 bimodality report it disputes with Yosef N in eighth place.
+  topic: 'source independence: the single-cell bimodality dispute'
+  source:
+    doc_id: PMC7498265
+    title: Coverage-dependent bias creates the appearance of binary splicing in single cells
+    authors: Buen Abad Najar, C. F.; Yosef, N.; Lareau, L. F.
+    journal: eLife
+    year: 2020
+    doi: 10.7554/eLife.54603
+    bibkey: buenabadnajar2020coverage
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L246
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7498265#L3,L246
+    quote: Carlos F Buen Abad Najar, Nir Yosef, Liana F Lareau
+  confidence: high
+  note: 'tier: byline read directly from the document, with the disputed paper''s byline resolved in the
+    same document''s reference list. Promotes the relation stated in the notes on SCS-261 and SCS-266
+    and carried by no claim: the two sides of the chapter''s central dispute are not two separate groups
+    of people. What the documents support is a shared name string with a matching given name, which SCS-306
+    anchors on the other side; that two papers seven years apart share an author is this project''s reading
+    of it, not a sentence either document contains.'
+- id: SCS-306
+  claim: The report of bimodal expression and splicing in single immune cells carries eighteen names in
+    its own document, Alex K. Shalek first, Nir Yosef eighth and Aviv Regev last, so the given name behind
+    the initial in the later paper's reference list is the same.
+  topic: 'source independence: the single-cell bimodality dispute'
+  source:
+    doc_id: PMC3683364
+    title: Single-cell transcriptomics reveals bimodality in expression and splicing in immune cells
+    authors: Shalek, A. K.; Satija, R.; Adiconis, X.; Gertner, R. S.; Gaublomme, J. T.; Raychowdhury,
+      R.; Schwartz, S.; Yosef, N.; Malboeuf, C.; Lu, D.; Trombetta, J. J.; Gennert, D.; Gnirke, A.; Goren,
+      A.; Hacohen, N.; Levin, J. Z.; Park, H.; Regev, A.
+    journal: Nature
+    year: 2013
+    doi: 10.1038/nature12172
+    bibkey: shalek2013bimodality
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3683364#L3
+    quote: Alex K. Shalek, Rahul Satija, Xian Adiconis, Rona S. Gertner, Jellert T. Gaublomme, Raktima
+      Raychowdhury, Schragi Schwartz, Nir Yosef
+  confidence: high
+  note: 'tier: byline read directly from the document''s own author line. The other half of the relation
+    in SCS-305, and the reason this is a name match rather than a guess: both documents print Nir Yosef
+    in full, not an initial. The caution this project has been wrong about in both directions still applies.
+    Both documents print numbered affiliation lines, five here at L4 to L8, all of them Boston-area, and
+    five at L4 to L8 of PMC7498265 of which three are the University of California, Berkeley while one
+    is the Ragon Institute of MGH, MIT and Harvard, so the two lists are not disjoint. Neither document''s
+    content.lines maps an author to a numbered affiliation, so no institution can be attached to the shared
+    name from either document. The documents therefore support a matching name string whose given name
+    also matches; a researcher at a different institution seven years later is the ordinary reading and
+    is this project''s inference, not something either document states.'
+- id: SCS-307
+  claim: 'The coverage-artefact paper names the work it argues against: its introduction attributes the
+    conclusion that splicing is often bimodal among cells supposed to be alike to four single-cell studies,
+    the 2013 report first among them.'
+  topic: 'source independence: the single-cell bimodality dispute'
+  source:
+    doc_id: PMC7498265
+    title: Coverage-dependent bias creates the appearance of binary splicing in single cells
+    authors: Buen Abad Najar, C. F.; Yosef, N.; Lareau, L. F.
+    journal: eLife
+    year: 2020
+    doi: 10.7554/eLife.54603
+    bibkey: buenabadnajar2020coverage
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L16
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7498265#L16
+    quote: splicing was often bimodal among supposedly homogeneous cells (Shalek et al., 2013; Marinov
+      et al., 2014; Song et al., 2017; Westoby et al., 2018)
+  confidence: high
+  note: 'tier: the disputing paper''s own statement of whose conclusion it disputes. Answers the first
+    half of the question the chapter has to settle before it can stage these two works against each other.
+    The cited line names three further studies alongside the 2013 one, so the chapter should not write
+    the dispute as a two-paper affair without saying that the 2020 argument addresses a literature. SCS-308
+    and SCS-309 answer the second half, which is whether the argument also reanalyses the 2013 data.'
+- id: SCS-308
+  claim: 'The disagreement is not only about interpretation: the methods of the coverage-artefact paper
+    list six publicly available single-cell datasets that it analysed, and one of them is the 2013 study''s
+    own mouse bone-marrow-derived dendritic cells, eighteen cells of Smart-seq data under accession GSE41265,
+    credited in that list to the 2013 study.'
+  topic: 'source independence: the single-cell bimodality dispute'
+  source:
+    doc_id: PMC7498265
+    title: Coverage-dependent bias creates the appearance of binary splicing in single cells
+    authors: Buen Abad Najar, C. F.; Yosef, N.; Lareau, L. F.
+    journal: eLife
+    year: 2020
+    doi: 10.7554/eLife.54603
+    bibkey: buenabadnajar2020coverage
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L75,L83
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7498265#L75,L83
+    quote: Six publicly available single cell RNA sequencing datasets were analyzed
+  confidence: high
+  note: 'tier: the disputing paper''s own account of the material it reanalysed. This is the distinction
+    the chapter must make and currently cannot: the 2020 paper both argues against the 2013 conclusion
+    and reruns its analysis on the 2013 cells. The quote is from the methods sentence at L75; the row
+    identifying the dataset, its organism, its cell count, its protocol and its accession is on L83, which
+    is a row of the methods table that the sentence introduces and not a figure caption. The note on SCS-013
+    says that nothing new was measured, which stays true: reanalysis of someone else''s cells is not a
+    new measurement.'
+- id: SCS-309
+  claim: 'Run on the dendritic cells of the study it disputes, the later paper''s filtering criteria remove
+    almost all of the bimodality: the row for those cells in its prevalence table covers 13 cells and
+    149 exons, of which 51, or 34 per cent, counted as bimodal before those criteria were applied, while
+    of the 27 exons retained afterwards only one still counted as bimodal.'
+  topic: 'source independence: the single-cell bimodality dispute'
+  source:
+    doc_id: PMC7498265
+    title: Coverage-dependent bias creates the appearance of binary splicing in single cells
+    authors: Buen Abad Najar, C. F.; Yosef, N.; Lareau, L. F.
+    journal: eLife
+    year: 2020
+    doi: 10.7554/eLife.54603
+    bibkey: buenabadnajar2020coverage
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L43,L45,L60
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7498265#L43,L45,L60
+    quote: Shalek | BMDC | 13 | 149 | 51 | 34% | 27 | 1 | 4% | 6.6e-05
+  confidence: high
+  note: 'tier: the disputing paper''s own quantitative result on the disputed paper''s cells. The sharpest
+    available statement of what the 2020 argument does to the 2013 observation, and it is a number the
+    chapter can cite instead of a characterisation. Two cautions. The cell count differs between the two
+    tables: this row counts 13 cells while the dataset row at L83 lists the dataset as 18, and the lines
+    read do not say why, so the chapter must not present 13 as the study''s cell count. And the column
+    names are on L45, the table''s header row, which is cited here with the data row; the table''s title
+    sits on L44 and is not an anchor for this record, since research/SCHEMA.md forbids building a claim
+    on a caption. The words before and after filtering come from the body sentence at L43, which introduces
+    this table and describes discarding the observations that failed the criteria and keeping, for each
+    cluster, only exons with observations left in at least half the cells; the criteria themselves are
+    set out at L38 and L39, a recovery minimum of ten mRNA molecules plus an expected splice-junction
+    read count, and are not restated here. The quoted row is a table row rather than prose, which is why
+    every figure in the claim is named against its column.'
+- id: SCS-310
+  claim: Eight names sign the heart spatial isoform paper, Christoph Dieterich last among them, its acknowledgements
+    thank a colleague for maintaining a computing cluster the authors call the Dieterich Lab's, and the
+    postnatal mouse brain isoform atlas this chapter sets beside it is its reference eighteen.
+  topic: 'source independence: the heart paper beside the brain papers'
+  source:
+    doc_id: PMC9354982
+    title: Full-Length Spatial Transcriptomics Reveals the Unexplored Isoform Diversity of the Myocardium
+      Post-MI
+    authors: Boileau, E.; Li, X.; Naarmann-de Vries, I. S.; Becker, C.; Casper, R.; Altmüller, J.; Leuschner,
+      F.; Dieterich, C.
+    journal: Frontiers in Genetics
+    year: 2022
+    doi: 10.3389/fgene.2022.912572
+    bibkey: boileau2022fulllength
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L4,L61,L98
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9354982#L3,L4,L61,L98
+    quote: Etienne Boileau, Xue Li, Isabel S Naarmann-de Vries, Christian Becker, Ramona Casper, Janine
+      Altmüller, Florian Leuschner, Christoph Dieterich
+  confidence: high
+  note: 'tier: byline and acknowledgement read directly from the document. Promotes the relation stated
+    in the notes on SCS-230 and SCS-257, both of which ask the chapter to carry it if it sets this heart
+    work beside the brain results as separate laboratories. The acknowledgement at L61 is what makes this
+    more than a name string on this side: the authors name a laboratory, and the initials they sign it
+    with are the first and last author''s. The first of its five numbered affiliations, cited here at
+    L4, is a Heidelberg section of bioinformatics and systems cardiology, and SCS-311 finds that same
+    section name in the brain atlas''s affiliation list. The reference-list entry at L98 shows the heart
+    paper citing the brain atlas, but it stops after six names and so does not itself show the shared
+    author; SCS-311 supplies the brain byline. The chapter should read the two together.'
+- id: SCS-311
+  claim: Thirty names sign the postnatal mouse brain isoform atlas, Anoushka Joglekar first and Hagen
+    U. Tilgner last, with Christoph Dieterich eighteenth, a middle position rather than the senior one;
+    its fifteenth numbered affiliation is a section of bioinformatics and systems cardiology at a Heidelberg
+    university hospital, the same section name that heads the heart paper's affiliation list.
+  topic: 'source independence: the heart paper beside the brain papers'
+  source:
+    doc_id: PMC7815907
+    title: A spatially resolved brain region- and cell type-specific isoform atlas of the postnatal mouse
+      brain
+    authors: Joglekar, A.; Prjibelski, A.; Mahfouz, A.; Collier, P.; Lin, S.; Schlusche, A. K.; Marrocco,
+      J.; Williams, S. R.; Haase, B.; Hayes, A.; Chew, J. G.; Weisenfeld, N. I.; Wong, M. Y.; Stein, A.
+      N.; Hardwick, S. A.; Hunt, T.; Wang, Q.; Dieterich, C.; Bent, Z.; Fedrigo, O.; Sloan, S. A.; Risso,
+      D.; Jarvis, E. D.; Flicek, P.; Luo, W.; Pitt, G. S.; Frankish, A.; Smit, A. B.; Ross, M. E.; Tilgner,
+      H. U.
+    journal: Nature Communications
+    year: 2021
+    doi: 10.1038/s41467-020-20343-5
+    bibkey: joglekar2021spatially
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L18
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7815907#L3,L18
+    quote: Simon A. Hardwick, Toby Hunt, Qi Wang, Christoph Dieterich, Zachary Bent, Olivier Fedrigo
+  confidence: high
+  note: 'tier: byline read directly from the document''s own author line, with positions counted on that
+    line. This is the record that corrects the framing the chapter would otherwise inherit. The promotion
+    list for this chapter describes the brain-against-heart contrast as being between two papers that
+    share a senior author; the bylines do not say that. Dieterich is last of eight on the heart paper
+    and eighteenth of thirty here, where the last author is Tilgner, so the relation is a shared author
+    in a senior position on one side and a middle position on the other. The notes on SCS-230 and SCS-257
+    say only also an author, which is right, and the notes on SCS-015 and SCS-019 identify Joglekar and
+    Tilgner as the group behind seven records here, which this line supports. The affiliation at L18 is
+    what lifts this above a name-string match: the brain atlas lists the same Heidelberg section that
+    heads the heart paper''s affiliation list at its L4, and that section appears in the brain atlas on
+    no other account. Neither document maps an author to a numbered affiliation in content.lines, so the
+    chapter must not write that this affiliation is Dieterich''s; that it is his is this project''s inference
+    from the two lists and from the acknowledgement at L61 of the heart paper. This document carries no
+    author-contributions section and no acknowledgement naming a laboratory; a grep for both found neither.'
+- id: SCS-312
+  claim: A later single-Purkinje-cell protocadherin study treats both of this chapter's protocadherin
+    primaries as its own authors' earlier work, calling the 2005 and 2006 results its previous analysis
+    when it checks its new method's control gene against them.
+  topic: 'source independence: the protocadherin primaries'
+  source:
+    doc_id: PMC3431597
+    title: Single-neuron diversity generated by Protocadherin-β cluster in mouse central and peripheral
+      nervous systems
+    authors: Hirano, K.; Kaneko, R.; Izawa, T.; Kawaguchi, M.; Kitsukawa, T.; Yagi, T.
+    journal: Frontiers in Molecular Neuroscience
+    year: 2012
+    doi: 10.3389/fnmol.2012.00090
+    bibkey: hirano2012pcdhbetasingleneuron
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L48
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3431597#L48
+    quote: This was consistent with our previous analysis (Esumi et al., 2005; Kaneko et al., 2006), which
+      was obtained by split single-cell RT-PCR
+  confidence: high
+  note: 'tier: self-attribution in a third paper''s own text. This is the best anchor in the corpus for
+    the relation the notes on SCS-281 and SCS-282 assert, and it does not rest on name strings: a third
+    study calls both primaries its own previous analysis. The same document also pairs the two at L16
+    and L41 without the possessive, and at L31 describes its method as based on a previously published
+    method of its own. Shared anchor: L48 of this document already carries DSC-026 in research/02-animals.yml,
+    which quotes a non-overlapping span of it for the monoallelic count. That record is in another chapter''s
+    file and outside this pass''s remit, so the declaration here is one-sided and the hand-back flags
+    it. SCS-313 supplies the two bylines from the same document''s reference list.'
+- id: SCS-313
+  claim: That third paper's reference list prints both protocadherin primaries in full, ten names for
+    the 2005 report and seven for the 2006 one, and four name strings stand on both, Esumi S., Hirayama
+    T., Hirabayashi T. and Yagi T., with Yagi T. last on each.
+  topic: 'source independence: the protocadherin primaries'
+  source:
+    doc_id: PMC3431597
+    title: Single-neuron diversity generated by Protocadherin-β cluster in mouse central and peripheral
+      nervous systems
+    authors: Hirano, K.; Kaneko, R.; Izawa, T.; Kawaguchi, M.; Kitsukawa, T.; Yagi, T.
+    journal: Frontiers in Molecular Neuroscience
+    year: 2012
+    doi: 10.3389/fnmol.2012.00090
+    bibkey: hirano2012pcdhbetasingleneuron
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L87,L102
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3431597#L87,L102
+    quote: Kaneko R. Kato H. Kawamura Y. Esumi S. Hirayama T. Hirabayashi T. Yagi T. ( 2006 )
+  confidence: high
+  note: 'tier: two bylines read from one document''s reference list, which is the only place in the corpus
+    that holds either of them. The notes on SCS-281 and SCS-282 state exactly this overlap of four names
+    with Yagi last on both, and the notes are right: this pass confirms them from a citable line, where
+    before they rested on Crossref metadata. The two primaries are abstract-only records in the corpus,
+    132137371 and 123334332, and neither their content.lines nor their meta.json carries any author list
+    or journal, which is why the overlap has to be read out of a third document. A reference list abbreviates
+    given names to initials, so this is a match of four surname-and-initial strings, not of four verified
+    people; the strength of the relation comes from SCS-312, where a paper from that group claims both
+    works as its own. The reference list of bio_6b4afd596f2e holds the same two entries at L124 and L154
+    but truncates each after six names, so Yagi is not visible there.'
+- id: SCS-314
+  claim: 'The second protocadherin primary frames itself as a continuation rather than an independent
+    look at the locus: its abstract states that monoallelic and combinatorial expression patterns had
+    already been found in single Purkinje cells for the Pcdh-alpha isoforms before saying what this study
+    adds for the other exon groups.'
+  topic: 'source independence: the protocadherin primaries'
+  source:
+    doc_id: '123334332'
+    title: Allelic Gene Regulation of Pcdh-α and Pcdh-γ Clusters Involving Both Monoallelic and Biallelic
+      Expression in Single Purkinje Cells
+    authors: Kaneko, R.; Kato, H.; Kawamura, Y.; Esumi, S.; Hirayama, T.; Hirabayashi, T.; Yagi, T.
+    journal: Journal of Biological Chemistry
+    year: 2006
+    doi: 10.1074/jbc.m605677200
+    bibkey: pcdh2006allelicgeneregulation
+    metadata_source: crossref
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/123334332#L1
+    quote: For the Pcdh-alpha isoforms, differential expression patterns have been found in single Purkinje
+      cells by unusual monoallelic and combinatorial types of gene regulation.
+  confidence: high
+  note: 'tier: the follow-up study''s own framing of what came before it, read from the abstract. Promotes
+    the sentence in the note on SCS-282 that the abstract presents the work as following an earlier single-Purkinje-cell
+    result. The abstract does not name the earlier study or its authors, so the identification of that
+    result with SCS-281 comes from SCS-312 and SCS-313, not from this line. Shared anchor: this document
+    is an abstract-only record whose whole text is L1, and SCS-282 cites the same line for the study''s
+    findings; the two quotes do not overlap and the findings differ, which research/SCHEMA.md allows,
+    and an amended copy of SCS-282 declaring the pair is in this file. No year is stated on the abstract
+    line, so none is in the claim.'
+- id: SCS-315
+  claim: 'The mouse embryonic brain cells behind one of the Longcell paper''s three heterogeneity estimates
+    are not that group''s own measurement: the sentence that introduces them cites its reference nineteen,
+    which its reference list gives as a 2020 Nature Communications paper by Lebrigand, Magnone, Barbry
+    and Waldmann.'
+  topic: 'source independence: two datasets behind one bibkey'
+  source:
+    doc_id: PMC12276307
+    title: Single cell and spatial alternative splicing analysis with Nanopore long read sequencing
+    authors: Fu, Y.; Kim, H.; Roy, S.; Huang, S.; Adams, J. I.; Grimes, S. M.; Lau, B. T.; Sathe, A.;
+      Ji, H. P.; Zhang, N. R.
+    journal: Nature Communications
+    year: 2025
+    doi: 10.1038/s41467-025-60902-2
+    bibkey: fu2025longcell
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L59,L158
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12276307#L59,L158
+    quote: Lebrigand K Magnone V Barbry P Waldmann R High throughput error corrected Nanopore single cell
+      transcriptome sequencing
+  confidence: high
+  note: 'tier: dataset provenance stated by the reanalysing paper. Promotes the sentence that the notes
+    on SCS-009, SCS-010, SCS-133 and SCS-295 all carry and no claim does. With SCS-316 it establishes
+    that two of the three datasets under this one bibkey were produced by one laboratory, so three sentences
+    resting on them are not three looks at tissue. The third dataset, the colorectal material, is the
+    authors'' own: L57 describes their processing of that sample and the methods at L96 their own Nanopore
+    sequencing of its libraries. Shared anchor: L59,L158 is exactly the anchor of SCS-295, and L59 also
+    carries SCS-133. The three quote non-overlapping spans for different findings, the splicing results
+    against this provenance, and an amended SCS-295 declaring the pair is in this file; SCS-133 needs
+    the same sentence added and the hand-back says so. The project''s own inference: the analysis is independent
+    of the data, the data are not independent of SCS-221, SCS-302 and SCS-304.'
+- id: SCS-316
+  claim: 'The olfactory bulb slice behind the Longcell paper''s spatial results is another group''s as
+    well: its benchmark section credits the sequencing of that sample to Lebrigand and colleagues under
+    its reference twenty-seven, which its reference list gives as the 2023 Nucleic Acids Research paper
+    on the spatial landscape of isoforms in tissue sections.'
+  topic: 'source independence: two datasets behind one bibkey'
+  source:
+    doc_id: PMC12276307
+    title: Single cell and spatial alternative splicing analysis with Nanopore long read sequencing
+    authors: Fu, Y.; Kim, H.; Roy, S.; Huang, S.; Adams, J. I.; Grimes, S. M.; Lau, B. T.; Sathe, A.;
+      Ji, H. P.; Zhang, N. R.
+    journal: Nature Communications
+    year: 2025
+    doi: 10.1038/s41467-025-60902-2
+    bibkey: fu2025longcell
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L45,L166
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12276307#L45,L166
+    quote: Lebrigand et al. sequenced the sample with Nanopore sequencing and library-matched 10× short
+      read sequencing near saturation[27]
+  confidence: high
+  note: 'tier: dataset provenance stated by the reanalysing paper. The companion to SCS-315, and the one
+    that closes the loop on relation one: this is the same olfactory bulb preparation that SCS-301 shows
+    was reported alongside CBS1 and CBS2, and whose per-spot medians are SCS-221. So the laboratory behind
+    SCS-221 also supplied the material for SCS-010 and SCS-296, for SCS-295 through SCS-315, and for SCS-022
+    through SCS-303, and it signs the imaging preprint behind SCS-235 to SCS-259 through SCS-304. The
+    same paper returns to this slice at L70 and L72, which SCS-010 and SCS-296 cite for the results; this
+    record cites the benchmark line at L45, which is where the provenance is stated and which no other
+    record anchors.'
+- id: SCS-022
+  claim: 'Reanalysing two published long-read spatial brain sections with a statistical model built for
+    sparse isoform counts, and without using region annotations, raised the number of genes called spatially
+    variable in their processing from the 61 previously reported on the same sections to 150 that cleared
+    an adjusted p of 0.05 in both replicates.
+
+    '
+  topic: spatial isoform biology
+  source:
+    doc_id: bio_8065490174b9
+    title: A computational framework for mapping isoform landscape and regulatory mechanisms from spatial
+      transcriptomics data
+    authors: Su, J.; Qu, Y.; Schertzer, M.; Yang, H.; Jiang, J.; Lhakhang, T.; Nelson, T. M.; Park, S.;
+      Lai, Q.; Fu, X.; Choi, S. w.; Knowles, D. A.; Rabadan, R.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.05.02.651907
+    bibkey: su2025splisosm
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L34
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_8065490174b9#L34
+    quote: 'SPLISOSM detected 150 spatially variably processed (SVP) genes shared by both replicates
+
+      '
+  confidence: medium
+  note: 'tier: the proposing method''s own output set against a figure already published for the same
+    sections. Nothing outside the two methods adjudicates: 150 against 61 says how far two analyses of
+    one pair of sections disagree, not how many genes vary in space, and the bigger number belongs to
+    the method being introduced. Between-replicate agreement of the p-value ranks runs from Spearman 0.39
+    to 0.52, which is modest. The lines read are a preprint. One laboratory stands behind the material:
+    PMC12276307 cites its reference 19 at L59 for the mouse embryonic brain cells and its reference 27
+    at L45 and L70 for the olfactory bulb slice, and its reference list at L158 and L166 names those as
+    Lebrigand, Magnone, Barbry and Waldmann 2020, which is the paper behind SCS-105, and Lebrigand and
+    colleagues 2023. The coronal sections reanalysed at SCS-022 are from that same 2023 paper, cited as
+    reference 18 at L34 of bio_8065490174b9 and listed with its byline at L321 and L399. The three reanalysing
+    groups are therefore independent of one another and of whoever produced the data. What the records
+    SCS-010, SCS-022 and SCS-133 draw on, between them, is two datasets out of one laboratory, so the
+    chapter must not count them as three measurements of tissue. Same paper as SCS-023. ADDED IN THIS
+    PASS, and nothing before this sentence is changed: Shared anchor declared: L34 of bio_8065490174b9
+    also carries SCS-023 and now SCS-303, which quotes the provenance sentence of the same line. The three
+    quotes do not overlap and the findings differ. SCS-303 now carries, as a citable claim, the dataset
+    provenance this note states in prose. This record is an AMENDED COPY of the record of this id in research/08-singlecell-spatial.yml
+    and replaces it there in place; the declaration was added because research/SCHEMA.md requires a shared
+    anchor to be declared on every record that holds it, and the other side of this pair is new.'
+- id: SCS-023
+  claim: 'In ordinary short-read Visium spatial data from adult mouse brain, 815 genes varied spatially
+    in which 3-prime end they used at an adjusted p of 0.01, and 95 of them also emerged from the same
+    framework''s long-read spatial analysis; the authors put the bigger short-read tally down to how much
+    more deeply that sample was sequenced, a reading they checked by thinning the reads.
+
+    '
+  topic: spatial alternative polyadenylation
+  source:
+    doc_id: bio_8065490174b9
+    title: A computational framework for mapping isoform landscape and regulatory mechanisms from spatial
+      transcriptomics data
+    authors: Su, J.; Qu, Y.; Schertzer, M.; Yang, H.; Jiang, J.; Lhakhang, T.; Nelson, T. M.; Park, S.;
+      Lai, Q.; Fu, X.; Choi, S. w.; Knowles, D. A.; Rabadan, R.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.05.02.651907
+    bibkey: su2025splisosm
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L34,L39
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_8065490174b9#L34,L39
+    quote: 'we identified 815 SVP genes with spatially variable TREND usage
+
+      '
+  confidence: medium
+  note: 'tier: the same framework''s count on a second platform, with the authors'' own account of why
+    it is larger. Before this pass the record divided 815 by the 150 at SCS-022 and called the quotient
+    a fivefold platform gap. The two tallies cannot be divided and the paper never divides them: one counts
+    genes whose 3-prime end usage varies in a single short-read sample, the other counts genes whose splicing
+    varies and must clear a looser threshold in each of two replicates, so the kind of event, the number
+    of samples required and the cut-off all move at once. The authors'' own explanation, depth rather
+    than platform class, is now in the claim. A Slide-seqV2 dataset yielded fewer patterns, which they
+    put down to sparsity. The lines read are a preprint. Same paper as SCS-022. ADDED IN THIS PASS, and
+    nothing before this sentence is changed: Shared anchor declared: L34 of bio_8065490174b9 also carries
+    SCS-022 and now SCS-303, which quotes the provenance sentence of the same line for a different finding;
+    the three quotes do not overlap. This record is an AMENDED COPY of the record of this id in research/08-singlecell-spatial.yml
+    and replaces it there in place; the declaration was added because research/SCHEMA.md requires a shared
+    anchor to be declared on every record that holds it, and the other side of this pair is new.'
+- id: SCS-133
+  claim: 'The long-read pipeline that reports widespread within-cell isoform mixing obtained a confident
+    estimate of between-cell dispersion for only 88 groups of splice sites in 57 genes in its single-cell
+    colorectal dataset, 268 in 156 genes in mouse embryonic brain and 185 in 131 genes in a Visium slice,
+    all of them highly expressed genes.
+
+    '
+  topic: partitioning isoform variance into technical and biological
+  source:
+    doc_id: PMC12276307
+    title: Single cell and spatial alternative splicing analysis with Nanopore long read sequencing
+    authors: Fu, Y.; Kim, H.; Roy, S.; Huang, S.; Adams, J. I.; Grimes, S. M.; Lau, B. T.; Sathe, A.;
+      Ji, H. P.; Zhang, N. R.
+    journal: Nature Communications
+    year: 2025
+    doi: 10.1038/s41467-025-60902-2
+    bibkey: fu2025longcell
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L57,L59,L70
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12276307#L57,L59,L70
+    quote: 'estimation for 88 meta splicing sites in 57 genes
+
+      '
+  confidence: high
+  note: 'tier: the denominator behind a published within-cell against between-cell decomposition. This
+    is the bound the chapter needs on SCS-009 and SCS-010, which come from this paper: the conclusion
+    that cells routinely carry several isoforms of a gene rests on dozens of genes, not on a transcriptome,
+    and only on the most highly expressed ones. The decomposition splits a beta-binomial into within-cell
+    and between-cell components, which is not a technical against biological partition, because the within-cell
+    term takes in both real within-cell mixing and the sampling of molecules. One laboratory stands behind
+    the material: PMC12276307 cites its reference 19 at L59 for the mouse embryonic brain cells and its
+    reference 27 at L45 and L70 for the olfactory bulb slice, and its reference list at L158 and L166
+    names those as Lebrigand, Magnone, Barbry and Waldmann 2020, which is the paper behind SCS-105, and
+    Lebrigand and colleagues 2023. The coronal sections reanalysed at SCS-022 are from that same 2023
+    paper, cited as reference 18 at L34 of bio_8065490174b9 and listed with its byline at L321 and L399.
+    The three reanalysing groups are therefore independent of one another and of whoever produced the
+    data. What the records SCS-010, SCS-022 and SCS-133 draw on, between them, is two datasets out of
+    one laboratory, so the chapter must not count them as three measurements of tissue. Two of the three
+    denominators counted in this record come from those two datasets, so they are not independent of each
+    other in their source material either. ADDED IN THIS PASS, and nothing before this sentence is changed:
+    Shared anchor declared: L59 of PMC12276307 also carries SCS-295 and now SCS-315, which quotes the
+    reference-list entry at L158 for the provenance of the mouse embryonic brain data. The quotes do not
+    overlap and the findings differ. The provenance this note states in prose is now citable as SCS-315
+    and SCS-316. This record is an AMENDED COPY of the record of this id in research/08-singlecell-spatial.yml
+    and replaces it there in place; the declaration was added because research/SCHEMA.md requires a shared
+    anchor to be declared on every record that holds it, and the other side of this pair is new.'
+- id: SCS-295
+  claim: 'In Nanopore single-cell data from mouse embryonic brain, with the number of cells not stated
+    in the lines read, confident within-against-between cell heterogeneity estimates survived for only
+    268 meta splicing sites in 156 genes, most of which showed high within-cell and low between-cell heterogeneity,
+    with all four isoforms of Serbp1 co-expressed in single cells along the neuroblast to glutamatergic
+    trajectory, while two splice sites in Pkm showed very high between-cell heterogeneity and Pkm exon
+    9 retention rose continuously as those cells matured.
+
+    '
+  topic: mutually exclusive vs mixed isoform expression
+  source:
+    doc_id: PMC12276307
+    title: Single cell and spatial alternative splicing analysis with Nanopore long read sequencing
+    authors: Fu, Y.; Kim, H.; Roy, S.; Huang, S.; Adams, J. I.; Grimes, S. M.; Lau, B. T.; Sathe, A.;
+      Ji, H. P.; Zhang, N. R.
+    journal: Nature Communications
+    year: 2025
+    doi: 10.1038/s41467-025-60902-2
+    bibkey: fu2025longcell
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L59,L158
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12276307#L59,L158
+    quote: 'These four isoforms are co-expressed in single cells across the neuroblast to glutamatergic
+      neuron differentiation trajectory, with no obvious cell type-specific distinction
+
+      '
+  confidence: high
+  note: 'tier: UMI-corrected long-read decomposition of within-cell against between-cell heterogeneity,
+    with named genes. The denominator the chapter needs behind SCS-009: the conclusion that same-cell
+    co-expression is common rests, in this dataset, on 156 genes that survived the confidence filter.
+    It also gives the gene-dependence directly, because the same analysis finds Serbp1 mixed within cells
+    and Pkm near exclusive between them, and it shows the exclusive case tracking a differentiation trajectory
+    rather than being stochastic, which is the same resolution SCS-290 reaches for a different gene. Depth
+    is stated as the number of sites that kept a confident estimate, not as UMIs per cell per gene; the
+    lines read give no per-cell count. The embryonic brain reads are not these authors'' own: the line
+    carrying the result cites the 2020 Nature Communications paper of Lebrigand, Magnone, Barbry and Waldmann,
+    which is the reference cited here alongside it, so the data though not the analysis come from the
+    laboratory whose own report is SCS-221. The barcoding chemistry of that dataset is not stated anywhere
+    in this document, which is why the claim names none. Same document as SCS-009 and SCS-010; different
+    line and a different finding. ADDED IN THIS PASS, and nothing before this sentence is changed: Shared
+    anchor declared: L59,L158 is also the anchor of SCS-315, which quotes the reference-list entry at
+    L158 for the provenance of this dataset while this record quotes the result sentence at L59; the quotes
+    do not overlap and the findings differ. L59 also carries SCS-133. The provenance this note states
+    in prose is now citable as SCS-315. This record is an AMENDED COPY of the record of this id in research/08-singlecell-spatial.yml
+    and replaces it there in place; the declaration was added because research/SCHEMA.md requires a shared
+    anchor to be declared on every record that holds it, and the other side of this pair is new.'
+- id: SCS-282
+  claim: 'Across the two protocadherin clusters the answer differs between exon groups: split single-cell
+    reverse transcription of individual Purkinje cells at postnatal day 21 found almost every cell expressing
+    all the C-type variable exons from both alleles, while the Pcdh-alpha variable exons were monoallelic
+    and combinatorial in those same cells and the Pcdh-gammaA and gammaB exons were likewise mixed, which
+    the authors sum up as monoallelic regulation sitting beside biallelic regulation in clusters whose
+    variable exons splice onto the same constant exons.
+
+    '
+  topic: mutually exclusive vs mixed isoform expression
+  source:
+    doc_id: '123334332'
+    title: Allelic Gene Regulation of Pcdh-α and Pcdh-γ Clusters Involving Both Monoallelic and Biallelic
+      Expression in Single Purkinje Cells
+    authors: Kaneko, R.; Kato, H.; Kawamura, Y.; Esumi, S.; Hirayama, T.; Hirabayashi, T.; Yagi, T.
+    journal: Journal of Biological Chemistry
+    year: 2006
+    doi: 10.1074/jbc.m605677200
+    bibkey: pcdh2006allelicgeneregulation
+    metadata_source: crossref
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/123334332#L1
+    quote: 'almost all of the Purkinje cells at postnatal day 21 biallelically expressed all the C-type
+      isoforms, whereas the Pcdh-alpha isoforms showed both monoallelic
+
+      '
+  confidence: high
+  note: 'tier: allele-resolved single-cell RT-PCR, no molecule counting. The sharpest available answer
+    to what exclusivity depends on, because the comparison is between exon groups rather than between
+    genes: exclusivity looks like a property of the promoter group. The abstract spans the Pcdh-alpha
+    and Pcdh-gamma clusters and never places the C-type exons C1 to C5 in one of them, so the comparison
+    cannot be described as inside a single locus or a single transcription unit. Nor is it one of only
+    two phased per-cell measurements in this block: SCS-281 is allele-resolved as well, and SCS-298 assigns
+    60 per cent of its molecules to an allele, so there are at least four. The abstract presents the work
+    as following an earlier single-Purkinje-cell result, which is SCS-281, and the two bylines share four
+    name strings, Esumi, Hirayama, Hirabayashi and Yagi, with Yagi last on both: one group''s own follow-up
+    rather than a second look at the locus. Both records are abstract-only, so those are shared names
+    rather than a verified shared laboratory. The species is not named in the abstract. The title is spelled
+    with the Greek letters, as the corpus has them. ADDED IN THIS PASS, and nothing before this sentence
+    is changed: Shared anchor declared: L1 of 123334332 is the whole of an abstract-only record and also
+    carries SCS-314, which quotes the abstract''s statement of what had been found before this study;
+    the quotes do not overlap and the findings differ. The byline overlap this note states from Crossref
+    metadata is now citable as SCS-313, read from a third paper''s reference list, and the follow-up framing
+    as SCS-314. This record is an AMENDED COPY of the record of this id in research/08-singlecell-spatial.yml
+    and replaces it there in place; the declaration was added because research/SCHEMA.md requires a shared
+    anchor to be declared on every record that holds it, and the other side of this pair is new.'
