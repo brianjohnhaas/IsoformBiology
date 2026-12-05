@@ -14,14 +14,14 @@ needs to be rebuilt from a session transcript.
 | 5 long reads | 128 | yes | yes | 6,634 words |
 | 6 cancer | 163 | yes | yes | 10,465 words |
 | 7 neuro, Mendelian | 388 | yes, 6 blocks | yes | 13,446 words |
-| 8 single-cell, spatial | 282 | yes, 3 blocks + 5 prose | yes | 13,082 words |
-| **9 catalogues** | **406** | **yes, 6 blocks + note audit + promotion** | **yes** | **writers out, 13,750-word plan** |
-| **10 variants, QTL** | **364** | **yes, 7 blocks, corrected** | **no** | **2,010 words (old)** |
-| 11 transcript to protein | 316 | no | no | 2,548 words (old) |
+| 8 single-cell, spatial | 282 | yes, 3 blocks + 5 prose | yes | 13,564 words |
+| **9 catalogues** | **495** | **yes: 6 blocks, note audit, promotion, 4 reviews, 2 gap passes** | **yes** | **18,398 words, revised** |
+| **10 variants, QTL** | **366** | **yes, 7 blocks, corrected, digits closed** | **no** | **2,010 words (old)** |
+| **11 transcript to protein** | **316** | **yes: 7 blocks + overlap matrix; corrections out** | **no** | **2,548 words (old)** |
 | 12 proteoforms, drugs | 137 | yes, incl. BRAF block | yes | 6,300 words |
-| 13 accounting | — | — | — | 831 words (old) |
+| 13 accounting | — | — | — | 837 words (old) |
 
-Book total 107,473 words by `scripts/wordcount.py`. All seven CI gates pass,
+Book total 124,374 words by `scripts/wordcount.py`. All seven CI gates pass,
 and 2,972 claim records verify byte-exact.
 
 ## Done on 2026-12-04
