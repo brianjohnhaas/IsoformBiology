@@ -14,15 +14,15 @@ needs to be rebuilt from a session transcript.
 | 5 long reads | 128 | yes | yes | 6,634 words |
 | 6 cancer | 163 | yes | yes | 10,465 words |
 | 7 neuro, Mendelian | 388 | yes, 6 blocks | yes | 13,446 words |
-| **8 single-cell, spatial** | **226** | **yes, 3 blocks + 5 prose** | **yes** | **13,461 words, in revision** |
-| 9 catalogues | 318 | no | no | 1,892 words (old) |
+| 8 single-cell, spatial | 282 | yes, 3 blocks + 5 prose | yes | 13,082 words |
+| **9 catalogues** | **318** | **yes, 6 blocks** | **yes** | **1,944 words (old)** |
 | 10 variants, QTL | 355 | no | no | 2,010 words (old) |
 | 11 transcript to protein | 316 | no | no | 2,548 words (old) |
 | 12 proteoforms, drugs | 137 | yes, incl. BRAF block | yes | 6,300 words |
 | 13 accounting | — | — | — | 831 words (old) |
 
-Book total 95,999 words by `scripts/wordcount.py`, before chapter 8's writing
-pass lands. All seven CI gates pass.
+Book total 107,473 words by `scripts/wordcount.py`. All seven CI gates pass,
+and 2,972 claim records verify byte-exact.
 
 ## Done on 2026-12-04
 
@@ -84,7 +84,69 @@ records stating 144 cells where the analysis used 107.
 
 ## The next five things, in order
 
-### 1. Finish chapter 8's prose
+### 1. Chapter 8's remaining promotion queue
+
+Chapter 8 is written, reviewed by five readers, edited for what carried no
+argument, and revised. What is left is a second promotion round, and it is
+worth doing before chapter 9's prose rather than after, because the same
+defect class will recur there.
+
+`research/reviews/ch08/PROMOTIONS.md` holds the queue. The reviser left these
+untouched on purpose, since fixing one by writing a note's content into prose
+is the defect the whole pipeline prevents:
+
+- Nine byline and dataset relations from the reviewers' blocking set that the
+  first promotion round did not reach, including two counts from one shared
+  dataset that a reader will take for an arithmetic error, a comparison refereed
+  by one of its players, and a benchmark's own yardstick.
+- One lead-based absence still standing in the prose, an unscoped superlative
+  about a switch measured beside a flat gene total.
+- Two counts from one experiment printed two sections apart with nothing
+  joining them, which the source does not explain, so this one needs a ruling
+  rather than a record.
+- Three records the chapter presents as separate strands that one of their own
+  notes says are one line of work.
+
+**134 words of cuts are blocked behind that queue**, on sentences the editor
+listed and the reviser could not touch because they carry Group A content.
+Release them once the promotions land, and the two 3'-end sections lose the
+proportion problem the editor named.
+
+### 2. Chapter 9's prose, which is where the real work is
+
+318 records, all corrected, all tiered. The prose is still the old 1,944 words
+and **its closing argument runs the wrong way**, which the records now say
+plainly: the cost of a surplus of models is measured and small, rather than
+unmeasured. See the tail of `research/reviews/notes-ch09.md`, headed "Checked
+against the sources", for the thirteen research-pass findings that do not hold
+and must not be inherited.
+
+Before dispatching writers, do what chapter 8 taught: **promote the
+independence notes to claims first.** On chapter 8 the five prose reviewers'
+highest-value findings were all qualifiers no writer was permitted to state,
+which cost a full writing pass.
+
+`research/reviews/ch09/corrections/RULINGS-OUTSTANDING.md` holds what the
+corrections passes could not settle: eight pairs of records whose quotes
+overlap, fourteen records owing the other half of an anchor declaration, three
+facts the caption ruling left homeless, and a third study on the isoform-count
+question that must become a claim before any sentence calls that question
+settled.
+
+### 3. Chapters 10 and 11
+
+671 merged records, none reviewed. Same shape as chapter 9: six blocks of
+reviewers, then corrections, then promotion, then writing. `check_claim_digits.py`
+is now trustworthy and worth running over both files first, since it is cheap
+and finds the off-anchor figures a reviewer would otherwise hunt by hand.
+
+### 4. Chapters 2 and 3, the author's own priority
+
+The largest remaining piece of work, and the one the author chose on 2026-12-04.
+Not started. A research pass then a writing pass on both, to the depth the
+subject asks for rather than to a word count.
+
+### 5. Superseded: finish chapter 8's prose
 
 Inputs are built and committed in `research/drafts/ch08/`: `routes.json`,
 `SECTION-MAP.md` with all seventeen sections and their fixed headings,
