@@ -134,9 +134,32 @@ and the current one, and one record already has them backwards. Established by
 two reviewers independently, from two documents read whole plus the 1994
 abstract:
 
-- seven exons = the newer `b` = the older `a` = the three-lysine form
-- six exons = the newer `a` = the older `b` = the two-lysine form
+- **seven exons = the newer `a` = the older `b` = the three-lysine form**
+- **six exons = the newer `b` = the older `a` = the two-lysine form**
 - five exons = `c` in both = the PKE form
+
+**CORRECTED 2026-12-05. The first two bullets were written inverted, in the file
+written to stop exactly that error.** They contradicted the sentence directly
+beneath them, which was right, and a corrections agent obeying the bullets
+literally would have judged the defective record already correct and left it
+inverted.
+
+Four legs, each read whole by that agent and re-read by the orchestrator:
+
+- L41 of the newer paper: the transcripts named `Rps24a`, `Rps24b`, `Rps24c`
+  encode the protein isoforms S24-3K, S24-2K and S24-PKE respectively.
+- L242 of the same paper: transcripts containing 7, 6 or 5 exons were designated
+  `S24b`, `S24a`, `S24c` in the older scheme, and the authors renamed these
+  `Rps24a`, `Rps24b`, `Rps24c`.
+- The L42 legend.
+- The 1994 abstract: `S24a` lacks exon V and is missing a C-terminal lysine that
+  the other form encodes.
+
+**The lesson is that writing a mapping down is not the same as writing it down
+correctly**, and a cross-reference table is exactly where an inversion survives,
+because every later reader treats it as settled. The prose sentence beneath
+these bullets stayed right while the bullets were wrong, which is why the
+contradiction was findable at all.
 
 **The `a` and `b` labels swap between the two schemes; `c` is stable.** Anything
 reading the newer `a` as the 1994 `a`, or as the lysine-poorer form, has it
