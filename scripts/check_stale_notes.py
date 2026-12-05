@@ -29,21 +29,31 @@ that a figure was REMOVED from the named record, which is the opposite of stale;
 and a number may be the project's own arithmetic over the named record. Exit
 status is 0 on findings for that reason.
 
-**Measured precision, so nobody trusts the count.** On chapter 9's 318 records
-it reports 26 sentences, of which two were genuine and are the kind no agent
-found by hand all day. One note said two records "state the same figures from
-it: the 21,958 common genes", after a corrections pass had removed that total
-from the record it names. Another spoke of "the 100, 90 and 50 per cent figures"
-of a record whose claim says "validated all consistently detected" rather than
-100 per cent, which is a difference a reader would not notice and a writer
-would propagate. The rest are the first false-positive class above. Across the
-whole project it reports 283, which is a measure of how often notes name a
-record and a number together, not of how much is stale.
+**Measured precision, so nobody trusts the count.** It reports 19 sentences on
+chapter 7, 10 on chapter 8 and 16 on chapter 9, and two of chapter 9's are
+genuine. Both are the kind no agent found by hand all day. One note said two
+records "state the same figures from it: the 21,958 common genes", after a
+corrections pass had deliberately removed that total from the record it names,
+because the source gives that count three different ways. The other spoke of
+"the 100, 90 and 50 per cent figures" of a record whose claim says it validated
+all consistently detected isoforms, which is the authors' wording about a
+selected set and not a rate; the 90 and 50 are real and the 100 is not. That is
+a difference a reader would not notice and a writer would propagate.
 
-The first draft reported 267 on one chapter because it counted the digits of the
-ids and line labels it had just matched. Those, document identifiers and dates
-are now stripped before any figure is looked for, which is most of what this
-script is.
+So read the hits and expect most to be fine. Roughly one in eight is worth
+acting on, which makes this a reading list of ten to twenty sentences per
+chapter rather than a gate.
+
+**Most of this script is subtraction, and each piece of it was the dominant
+noise at some point.** The first draft reported 267 on one chapter, every early
+hit being the digits of an id or line label it had just matched. Stripping those
+left document identifiers; then lead numbers, PMIDs, reference numbers,
+developmental stages and the exon numbers in drug names; then file paths, which
+contributed an "08" to almost every shared-anchor declaration. The single
+largest gain, about two and a half times, came from requiring the sentence to
+say that the named record *holds* the figure, because most notes mentioning a
+record and a number are not attributing one to the other. Both genuine finds
+survive every one of those filters, which is the only reason to trust them.
 
 Cross-file ids are resolved, because a note in one chapter's file legitimately
 names a record in another's.
@@ -60,9 +70,20 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ID = re.compile(r"\b([A-Z]{3})-(\d{3})\b")
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 # A note saying a figure is gone, or was never there, is doing its job.
+# The note has to be SAYING the named record holds the figure. Without this,
+# precision was about one in twenty: most notes that mention a record and a
+# number in one sentence are not attributing the number to it, which is the
+# first false-positive class in the docstring and by far the commonest. Both of
+# the genuine finds carry a cue from this list.
+ATTRIB = re.compile(
+    r"\b(states?|stating|carries|carry|carrying|gives|giving|holds?|holding|"
+    r"reports?|reporting|records?|recording|has|have|figures? of|count of|"
+    r"value of|number of|same figures|puts? it at)\b", re.I)
 NEGATED = re.compile(
     r"\b(no longer|not|never|removed|dropped|withdrew|withdrawn|gone|was|"
-    r"previously|used to|stale|superseded|instead of|rather than)\b", re.I)
+    r"previously|used to|stale|superseded|instead of|rather than|"
+    r"before this pass|until this pass|had divided|this one on|this record's)\b",
+    re.I)
 SKIP = {"0", "1", "2", "3", "4", "5"}
 
 
@@ -111,6 +132,26 @@ def main() -> int:
                 bare = re.sub(r"\b(?:PMC|GSE|SRP|PRJ)\d+\b", " ", bare)
                 bare = re.sub(r"\b(?:bio|med|usr|tri)_[0-9a-f]+\b", " ", bare)
                 bare = re.sub(r"\bdoc_id\b[^.;]{0,40}?\b\d{6,}\b", " ", bare)
+                # The rest of a note's own vocabulary. Each of these was the
+                # dominant false positive on some chapter: LEAD 26, pmid
+                # 33258917, "its reference eighteen" and "reference 7", a
+                # developmental stage E14.5, and a drug whose name ends in the
+                # exon it skips (Exondys 51). Chapter 7's notes are full of the
+                # last kind and chapter 8's of the second.
+                bare = re.sub(r"\bLEADS?\s+\d+", " ", bare, flags=re.I)
+                # File paths and chapter folders. "research/reviews/ch08/..."
+                # contributed an "08" to almost every shared-anchor declaration.
+                bare = re.sub(r"\b(?:research|scripts|chapters|figures)/[\w./-]+",
+                              " ", bare)
+                bare = re.sub(r"\bch\d\d\b", " ", bare)
+                bare = re.sub(r"\b(?:pmid|pmcid|doi|accession)\b[^.;]{0,20}?"
+                              r"\b[\d.]{4,}\b", " ", bare, flags=re.I)
+                bare = re.sub(r"\breferences?\s+\d+", " ", bare, flags=re.I)
+                bare = re.sub(r"\bE\d+\.\d+\b", " ", bare)
+                bare = re.sub(r"\b[A-Z][a-z]{3,}(?:dys|sen|nersen|plam)\s+\d+",
+                              " ", bare)
+                if not ATTRIB.search(sent):
+                    continue
                 nums = [t.strip(".,") for t in NUM.findall(bare)]
                 nums = [t for t in nums if t and t not in SKIP]
                 if not nums:
