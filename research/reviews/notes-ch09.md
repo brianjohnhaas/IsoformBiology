@@ -454,3 +454,134 @@ false-negative rate** in a knockdown screen from alternative start-site use, and
 **Eleven new source blocks carry author strings in the corpus format rather than
 the project's.** `resolve_metadata.py --write` must run over the merged file
 before the bibliography is built, or it will carry two author formats.
+
+---
+
+# Checked against the sources, 2026-12-04
+
+Six reviewers read all 318 records against their cited documents. Their reports
+are `research/reviews/ch09/A.md` to `F.md`, one per block. **Most of the
+findings above hold. The ones below do not, and the writing pass must not
+inherit them.** Each was checked by opening the cited lines, not by re-reading
+the record.
+
+## Assertions in this file that do not hold
+
+- **"No measurement in the corpus varies catalogue size and shows an
+  isoform-level cost" is false.** CAT-351's over-annotation arm and CAT-388 both
+  do exactly that, and this file quotes CAT-351 two lines after asserting the
+  negative. The anchored statement is that the cost of surplus **is measured and
+  is small**, not that it is unmeasured. That is a stronger and more useful
+  position than the negative, and it is the one the chapter should take.
+- **"CAT-349, CAT-355 and CAT-357 find the larger annotation more accurate" is
+  backwards for CAT-355.** In that paper RefSeq beat Ensembl against all three
+  truths, Ensembl was worst in every comparison, and the **older, smaller**
+  RefSeq beat the newer one in almost all of them. The record's own claim says
+  so. This file contradicts the record it cites.
+- **"CAT-390 agrees with CAT-351" is wrong.** CAT-390 is a limitation statement,
+  that some of what a method calls noise may be real isoforms. It varies no
+  annotation and measures no cost.
+- **"CAT-388 is the only comparison with no stake" is false.** CAT-346,
+  CAT-358/359 and CAT-362 to CAT-364 have no stake, checked against each paper's
+  reference list, while CAT-388's own authors wrote the simulator that defines
+  its truth and the baseline it compares against.
+- **"CAT-219 gives the mechanism for CAT-218" is this project's own inference
+  across two unrelated experiments, not a finding.** CAT-218's authors name a
+  different suspected cause. CAT-219 never measures two releases of one
+  annotation, and in its own ranking the full RefSeq set has the lowest
+  mappability of the five measured, so the quantity does not order annotations
+  the way the argument needs. The two results are compatible and may be reported
+  as pointing the same way. They are not one result.
+- **The "metadata conflict to reconcile at merge" no longer exists.** CAT-038
+  and CAT-039 both already carry the journal DOI with `preprint: true`, and
+  CAT-031 and CAT-033 both already set it. A repo-wide check found 1,174 distinct
+  bibkeys across every `research/*.yml` and none with more than one DOI. The
+  identical warning inside CAT-221's own `note:` is stale too.
+- **The shared-anchor inventory is wrong in both directions.** It is not seven
+  records plus one. In CAT-221 to CAT-279 alone there are twelve records in six
+  same-block pairs, plus four cases of sharing with a pre-existing record, and
+  three records share one line. Five more pairs sit in CAT-161 to CAT-219 and
+  eight anchors involve CAT-001 to CAT-053.
+- **"Shares four authors with that exercise" is five**, by exact full-name
+  intersection of the two author lines. The notes on CAT-283, CAT-317 and
+  CAT-319 undercount the same kind of overlap, and CAT-319's is at least four
+  rather than three.
+- **"A measured error rate across three references ... differing by a factor of
+  three" is nearer four.** The ratios are 3.7-fold and 3.9-fold. The records
+  state the three percentages and no ratio, which is right, so nothing needs
+  amending, but no chapter sentence should say threefold.
+- **"CAT-328 gives 6 of 30, so the gap is a criterion difference rather than a
+  different sample" is only half right.** The criterion difference is real and
+  the arithmetic holds at fifteen of thirty. But it is also a different sample,
+  in a different species, from a different experiment, which CAT-328's own note
+  says. That fifteen of thirty is also 50 per cent is a coincidence across two
+  experiments, and the chapter must not build the claim on it.
+- **"The same classifier's filter was evaluated on its own training labels"
+  joins two works.** The classifier in CAT-310 and CAT-311 is the predecessor
+  tool from a different paper. And the figure in question is the area under the
+  curve on a held-out fifth of a split, not on training instances. That the
+  held-out fifth carries the same constructed labels is the point worth making.
+- **The CAT-138 item is true but not from the line CAT-138 cites.** The CAT-142
+  item is stated more firmly than the record allows, and CAT-142's own note has
+  it right. The CAT-148 gloss is not what its line supports.
+- **"Both records carry the polarity warning" is wrong: only CAT-216 does.**
+  A writer who reaches CAT-214 first has nothing stopping them putting the two
+  clinical figures side by side, and they are an agreement rate against a
+  disagreement rate.
+
+## Assertions that hold but need a qualification this file drops
+
+- **The published anchor dataset finding holds**, verified at both ends, and the
+  published full text is genuinely not held in the corpus. The same defect
+  recurs for a second dataset: the published version of the Workman nanopore
+  paper **is** in the corpus as PMC7768885 full text, found by a title search
+  after a DOI lookup missed it, and it replaces 78,199 with 33,984 in the same
+  sentence while relabelling those transcripts. So CAT-278's note is wrong to
+  infer that a comparison used a subset the other authors selected: the smaller
+  figure is that paper's own published stringent set, which makes CAT-227
+  stronger rather than weaker.
+- **The corner-to-corner novelty range holds exactly**, and so does the much
+  smaller agreement between two reference annotations. One caveat: the exact-match
+  criterion is named only for the intersection, not for the recovery rates.
+- **The one-laboratory contrast holds and is exactly five shared authors.** The
+  two quantities really are different, 6 per cent of novel loci against 61 per
+  cent of novel isoforms of known genes, and the 21 per cent exact-match figure
+  agrees across both papers.
+- **The exclusion policy finding holds on both counts**, and the stake runs
+  deeper than recorded: the tool that won that comparison was written by two of
+  the three authors of the paper the policy rests on.
+- **One comparison's aligner, counter and winning annotation are all its own
+  authors'**, which no note says. Another study found no trend on the
+  isoform-count question, so that question is two results against two, not one
+  against one.
+- **The recovery of agreement when two high-output tools are dropped** is
+  reached by dropping them **and** by taking each platform and preparation
+  separately, and discrepancies persisted between structural categories. The
+  recovery cannot be charged to dropping the two tools alone.
+- **One gold-standard set's circularity operates on locus selection, not on the
+  models.** The transcripts built for the short-read screen chose the loci and
+  did not enter the annotation. The chapter should say the loci are enriched for
+  short-read-visible splicing, not that the models required such support.
+
+## Four rulings the orchestrator owes before corrections are applied
+
+1. **Shared `(doc_id, lines)` anchors.** Four reviewers raised it independently
+   and all ten to twenty pairs pass the test SCHEMA actually states: the quotes
+   are non-overlapping spans of a single long paragraph line and the findings
+   differ. SCHEMA's written exception covers only abstract-only records, so the
+   written rule is narrower than the applied one. Decide whether to widen SCHEMA
+   or to narrow the file, and either way require a `note:` on each.
+2. **CAT-001 to CAT-053 declares no tier at all.** The convention starts at
+   CAT-101. This is the oldest block and predates it, and a later tier reviewer
+   will read 44 absences as 44 failures. The same block carries almost no
+   independence notes despite eight records of one project assessing its own work.
+3. **Whether a figure or table legend may be an anchor.** The file is currently
+   inconsistent: one record is praised in these notes for refusing a caption,
+   and at least five others take a release date, a tissue scope, a read length,
+   a cohort or a counting region from one. Settle it once. If captions are
+   barred, five records need their qualifier moved or dropped.
+4. **The journal-issue against online-publication year.** At least eight records
+   carry a `year` one later than the corpus `pub_year`, in every case because the
+   record took the journal issue year from Crossref. It is benign and consistent,
+   but `resolve_metadata.py` should be told which to prefer before it runs, and
+   two records put the other year inside a claim sentence.

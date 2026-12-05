@@ -29,6 +29,15 @@ else writes the book prose from your records and will never see the source text.
 3. The chapter's existing research file. Do not re-record what is there.
 4. Run `paperclip skill` before your first paperclip command.
 
+### The scratchpad is shared between you and every agent running beside you
+
+Two reviewers on 2026-12-04 wrote an intermediate file to a generic name in the
+session scratchpad and had it overwritten within a minute by a sibling agent
+doing the same. One of them read 59 claim records from another reviewer's block
+before noticing the ids were outside its own range. **Put every intermediate
+file in a subdirectory named after your own block or section**, and if you read
+back a file you wrote, check it still holds what you wrote.
+
 ### Corpus quirks that have each cost an agent real time
 
 - `-s` is required on search: `paperclip search -s papers "query" -n 8`.
