@@ -52,6 +52,20 @@ else writes the book prose from your records and will never see the source text.
   institutional claim is about the block and the "same people" step is this
   project's reading, not the document's.
 
+### If you rewrite a claim, word-diff it against the previous text
+
+No gate can see a dropped word in a claim, and none ever will. A claim is this
+project's own prose, so there is no external text to compare it against:
+`verify_claims.py` checks the stored quote, `check_claim_echo.py` looks for
+*too much* shared wording, and `check_claim_digits.py` checks the figures. A
+dropped word that changes the meaning and removes no digit is invisible to all
+three.
+
+On 2026-12-05 every gate passed while an edit had silently dropped a word from a
+claim, changing what it said. The agent caught it by reading, then word-diffed
+all four claims it had rewritten against their previous text. Do that before
+handing back, and say in your hand-back that you did.
+
 ### If you are applying corrections, check your own output for contamination
 
 Writing a fix from a reviewer's "source says" sentence carries the paper's words,
