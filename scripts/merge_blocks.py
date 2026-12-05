@@ -149,9 +149,17 @@ def main() -> int:
         # supported between instances of 'int' and 'str'" and took the whole
         # merge down, in the shared-anchor report rather than in the merge, so
         # the failure pointed nowhere near the cause.
-        key = (str(c.get("source", {}).get("doc_id")), str(ev.get("lines")))
-        if all(key):
-            anchors[key].append(c["id"])
+        # Key on each LINE, not on the lines string. Keying on the string
+        # misses a partial overlap: "L41,L57" and "L41" are different strings
+        # and the same line, so a genuine duplicate pair on L41 was invisible
+        # to this report while it listed 37 other shared anchors. Found on
+        # 2026-12-05 by a pass that computed the offsets by hand.
+        for one in re.split(r"[,;]", str(ev.get("lines") or "")):
+            one = one.strip()
+            if one:
+                anchors[(str(c.get("source", {}).get("doc_id")), one)].append(
+                    c["id"])
+        continue
     for (doc, lines), ids in sorted(anchors.items()):
         if len(ids) > 1:
             print(f"note: shared anchor {doc} {lines}: {', '.join(sorted(ids))}"

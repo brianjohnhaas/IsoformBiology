@@ -9639,11 +9639,11 @@ claims:
     the same line as one detected by more than half the pipelines on one platform and fewer than half on the
     other. Claim restated 2026-11-23 to remove an 8-word span shared with its own audit quote; content unchanged.'
 - id: CAT-326
-  claim: 'The non-model validation used the most hand-picked sample of the three: seven immune-pathway genes
-    selected manually from a custom genome-browser track, with 22 primers designed to amplify 26 transcript
-    predictions and amplified regions from 78 to 2,633 base pairs; all isoforms validated at the five genes
-    that had few of them, and about half the targets validated at the two genes where many models were predicted
-    and participants varied most.
+  claim: 'The validation that ran without a reference annotation, on the manatee data, used a hand-chosen gene
+    set: seven immune-pathway genes picked by eye from a custom genome-browser track, with 22 primers designed
+    to amplify 26 transcript predictions and amplified regions from 78 to 2,633 base pairs; every isoform validated
+    at the five genes carrying few of them, and roughly half of the targets at the two genes where many isoform
+    models had been predicted and participants varied more.
 
     '
   topic: orthogonal validation
@@ -9677,13 +9677,38 @@ claims:
 
       '
   confidence: high
-  note: "tier: description of a published selection rule. Florida manatee, with PacBio sequencing of the amplicons.\
-    \ Neither cited line names the tissue, so this record does not. L235, a methods line this record leaves\
-    \ out of its anchor, is where two of the seven are said to have been taken as positive controls on the\
-    \ grounds that the pipelines agreed on a single isoform for each. Line L142, cited as well, states that\
-    \ this challenge had fewer submissions and that the goal was deliberately not to compare pipelines but\
-    \ to assess whether the data could return accurate isoform annotation, so no tool ranking follows from\
-    \ it. \n"
+  note: 'tier: description of a published selection rule. Florida manatee, with PacBio sequencing of the amplicons.
+    Neither cited line names the tissue, so this record does not. Line L142, cited as well, states that this
+    challenge had fewer submissions and that the goal was deliberately not to compare pipelines but to assess
+    whether the data could return accurate isoform annotation, so no tool ranking follows from it. Rewritten
+    2026-12-05. The five-and-two split in this claim is L143''s own, and it is the whole of what this record
+    says about how the set was divided. The methods paragraphs describe a different division: L235 gives two
+    genes chosen because one clear isoform had been called consistently across pipelines, L236 six more chosen
+    from a conserved-gene database for a role in immunity and for varying in predicted isoform number, and
+    two plus six is not seven. Nothing in the body reconciles the two counts. An earlier version of this note
+    said the L235 pair were two of the seven and were taken as positive controls; both were withdrawn, the
+    first because the arithmetic does not support it and the second because the paper writes only that the
+    pair was selected to validate the approach. Neither phrase is in the document. Where each entered the record
+    was not fully traced: the wording that reached the note is the wording in the corrections block that wrote
+    it, and a reviewer''s report had separately reported the same relation as real. What a ruling pass searched
+    before withdrawing them: the whole of this methods section, L233 to L243, which ends where the reporting
+    summary begins at L244; the document for all eight symbols and all eight spelled-out names, each pattern
+    carrying its own capitalisation instead of relying on a case-insensitive flag; the document for the words
+    seven and eight and for the counts written as digits; and the document for the word manatee, which returned
+    L54, L63, L126 to L134, L142, L201, L203 and L233 to L243, none of which outside L143 states a gene count.
+    Outside L235 and L236 the eight names occur only in reference entries, TNFAIP3 at L334, PTX3 at L339, Secreted
+    phosphoprotein 1 at L335 and Granzyme K at L336; no body line outside those two gives any of the eight.
+    The count itself is stated only at L143 and in the Fig. 5l legend at L137, both as seven, and nowhere as
+    a digit. Where a reconciliation would sit if one exists is Supplementary Data 17, the primer list referred
+    to at L240, and Supplementary Data 18, the per-amplicon statistics referred to at L243; the corpus holds
+    neither. The methods division is a claim of its own at CAT-501, which relates it to this record''s seven
+    in no way. One further trap for a writer: the two genes in this claim are the ones with many predicted
+    models and more variability, while the two in CAT-501 are the ones with a single consistently called isoform,
+    so the two pairs are described in opposite terms and must not be merged. The claim also no longer calls
+    this the most hand-picked of the three validation samples, which ranked three experiments on a line that
+    says nothing about the other two.
+
+    '
 - id: CAT-327
   claim: 'A second validation set was stratified by structure rather than drawn at random: 67 transcripts were
     chosen to span the structural categories, 23 full splice matches of which three had non-canonical junctions,
@@ -10352,40 +10377,49 @@ claims:
     anchor: https://paperclip.gxl.ai/citations/papers/PMC5547501#L31,L61
     quote: There was a solid trend that the quantification accuracy decreased as the number of isoforms increased
   confidence: high
-  note: "tier: method benchmark against simulated ground truth. Truth: an RSEM simulation of fifty million\
-    \ paired-end reads drawn from the read distribution of the HBRR-C4 brain reference sample (L43), quantified\
-    \ by eight method configurations. This is a stratification within one annotation, not the same data quantified\
-    \ against a larger and a smaller transcript set, so it bears on the mechanism rather than on catalogue\
-    \ size directly. The eXpress figure for mean absolute relative difference is truncated in the corpus text,\
-    \ which reads 'MARDS increased by 0.', so only its R2 change can be quoted. These authors overlap with\
-    \ those of CAT-358 and CAT-217 (Zhang and Zhao), so the two results are not independent; the pointer here\
-    \ previously named CAT-359, which the 2026-12-04 rulings pass dropped as a duplicate of CAT-217. At L85\
-    \ these authors set their result against an earlier one from Kanitz and colleagues, in which accuracy had\
-    \ shown no clear downward trend with either count, and they put the disagreement down to that study's simulator\
-    \ picking its expressed transcripts at random so that short ones dominated. That third result is now a\
-    \ claim of its own, CAT-391, written from the earlier study's own lines in the corpus rather than from\
-    \ this paper's account of it, and the two differ: those authors report their effect as small rather than\
-    \ absent, and the one bin where they do find a loss is the single-isoform bin, which is the opposite end\
-    \ of the range from this record's. The records that bear on the same question are CAT-347, which ranked\
-    \ the number of sibling isoforms below both of transcript length and exon count, CAT-353, which tested\
-    \ the same explanation inside its own benchmark and found the variability it measured unrelated to the\
-    \ transcript count behind an event, and CAT-391. What none of them licenses is a scoreline: no chapter\
-    \ sentence should state a count of results on this question at all, since the four do not measure the same\
-    \ quantity on the same unit, and the rulings report sets out why rather than tallying them here. The units\
-    \ also differ and the chapter must not pool them: this record bins transcripts by their own gene's isoform\
-    \ count, while CAT-391 bins genes. The explanation offered just above for the disagreement is these authors'\
-    \ reasoning about another group's design, and must be attributed to them rather than asserted. \n"
+  note: 'tier: method benchmark against simulated ground truth. Truth: an RSEM simulation of fifty million
+    paired-end reads drawn from the read distribution of the HBRR-C4 brain reference sample (L43), quantified
+    by eight method configurations. This is a stratification within one annotation, not the same data quantified
+    against a larger and a smaller transcript set, so it bears on the mechanism rather than on catalogue size
+    directly. The eXpress figure for mean absolute relative difference is truncated in the corpus text, which
+    reads ''MARDS increased by 0.'', so only its R2 change can be quoted. These authors overlap with those
+    of CAT-358 and CAT-217 (Zhang and Zhao), so the two results are not independent; the pointer here previously
+    named CAT-359, which the 2026-12-04 rulings pass dropped as a duplicate of CAT-217. At L85 these authors
+    set their result against an earlier one from Kanitz and colleagues, in which accuracy had shown no clear
+    downward trend with either count, and they put the disagreement down to that study''s simulator picking
+    its expressed transcripts at random so that short ones dominated. That earlier study''s own result is now
+    a claim of its own, CAT-391, written from the earlier study''s own lines in the corpus rather than from
+    this paper''s account of it, and the two differ: those authors report their effect as small rather than
+    absent, and the one bin where they do find a loss is the single-isoform bin, which is the opposite end
+    of the range from this record''s. The records that bear on the same question are CAT-347, which ranked
+    the number of sibling isoforms below both of transcript length and exon count, CAT-353, which tested the
+    same explanation inside its own benchmark and found the variability it measured unrelated to the transcript
+    count behind an event, and CAT-391. What none of them licenses is a scoreline: no chapter sentence should
+    state a count of results on this question at all, since the four do not measure the same quantity on the
+    same unit, and the rulings report sets out why rather than tallying them here. Amended 2026-12-05: this
+    note called CAT-391 the third result, which is itself a count of results on the question the same sentence
+    bars counting, and the ordinal is withdrawn. The units also differ and the chapter must not pool them:
+    this record bins transcripts by their own gene''s isoform count, while CAT-391 bins genes. The explanation
+    offered just above for the disagreement is these authors'' reasoning about another group''s design, and
+    must be attributed to them rather than asserted.
+
+    '
   figure_idea: 'Accuracy on the vertical axis against the number of annotated isoforms per gene on the horizontal,
     one line per quantifier, so the slope is the cost of annotation density and the spread between lines is
     the cost of tool choice.
 
     '
 - id: CAT-347
-  claim: "A second benchmark on the same question reached the opposite conclusion: testing which structural\
-    \ properties separated, for each method in each of two tissues, the 2000 transcripts furthest from the\
-    \ true counts from all the rest, with Kolmogorov-Smirnov tests Bonferroni-corrected across methods and\
-    \ properties, those authors found the number of sibling isoforms far less important than transcript length\
-    \ or exon count for every method except a naive read-proportioning baseline. \n"
+  claim: 'How far a transcript''s estimate missed the known count was tested against its structural properties,
+    and the number of sibling isoforms came out behind two of them. For each method and each simulated tissue,
+    the 2,000 transcripts whose estimates fell furthest from the known counts were taken as a foreground set,
+    and the distribution of a structural property across that set was tested against its distribution across
+    all transcripts by Kolmogorov-Smirnov, with the p values Bonferroni-corrected for the number of methods
+    and of properties examined; in the realistic simulated data, transcript length and exon count were associated
+    with error far more strongly than the count of other isoforms at a transcript''s own gene, and only for
+    one method, the naive read-proportioning approach, did that sibling count itself show a strong association.
+
+    '
   topic: what an inclusion rule costs downstream
   source:
     doc_id: PMC8145802
@@ -10398,23 +10432,44 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L58,L59
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC8145802#L58,L59
+    lines: L34,L58,L59
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8145802#L34,L58,L59
     quote: the number of sibling isoforms (other isoforms of the same gene) is far less relevant than the length
       or number of exons
   confidence: high
-  note: "tier: method benchmark against simulated ground truth. Truth: simulated mouse hippocampus and liver\
-    \ data built to carry polymorphisms, intron signal and non-uniform coverage, scored against the Ensembl\
-    \ GRCm38 annotation (L112). The 2000-transcript foreground is defined in the body at L58, which this record\
-    \ now cites in place of the figure legend at L60; the legend's own wording that isoform number is considerably\
-    \ less important stays uncited, and L59 carries the same finding in the body. This contradicts CAT-346\
-    \ directly, and the two sets of authors share nobody. The simulated truth, however, is not third-party\
-    \ to this paper: the reads were produced with the BEERS simulator in modified form, and that simulator's\
-    \ reference entry at L132 carries Grant and Lahens, two of the names on this paper; the procedure itself\
-    \ is the one from an earlier study of theirs, cited at L94 and listed at L120. CAT-348 and CAT-388 rest\
-    \ on the same truth. The accompanying figure legend (L64) adds that accuracy did not progressively decrease\
-    \ with isoform number for any method but the baseline, the exception being single-isoform genes. Chapter\
-    \ 1 records other results from this paper as FND-239 and FND-240 on different lines. \n"
+  note: 'tier: method benchmark against simulated ground truth. Truth: simulated mouse hippocampus and liver
+    data built to carry polymorphisms, intron signal and non-uniform coverage, scored against the Ensembl GRCm38
+    annotation (L112). The 2000-transcript foreground is defined in the body at L58, which this record cites
+    in place of the figure legend at L60; the legend''s own wording that isoform number is considerably less
+    important stays uncited, and L59 carries the same finding in the body. L34 is now cited as well, because
+    it is the line that lists the seven compared methods and expands NRP as a naive read proportioning approach;
+    L108, which calls it a baseline, is CAT-481''s anchor and CAT-388 describes it the same way. Rewritten
+    2026-12-05. The claim and this note previously opened by positioning this result against CAT-346, as a
+    second benchmark that reached the opposite conclusion and that contradicted that record directly. Both
+    are withdrawn, because the two do not measure one quantity. CAT-346 takes the transcript as its unit, grouping
+    each transcript by the isoform count of the gene it belongs to, and reports accuracy falling from group
+    to group; the test here asks instead how far each structural property separates the worst-estimated transcripts
+    from all the rest and finds length and exon count to separate them better than sibling number does. CAT-353
+    and CAT-391 bear on the same question on units of their own, and the units must not be pooled. The claim
+    says only that sibling number ranked behind length and exon count, which is what the body supports; the
+    fuller ranking that puts length and sequence entropy at the top is in the Fig. 5 legend at L60 alone, and
+    hexamer entropy and compression complexity are named on L59 as tested without any body statement of where
+    they placed. No chapter sentence may state a count of results on this question; CAT-346''s note records
+    the same bar and the rulings report sets out why. The claim scopes the finding to the realistic simulated
+    arm, and that scoping is this project''s reading of a sentence the paper leaves unscoped: L58 defines the
+    foreground set in the realistic data, the sentence immediately before the finding on L59 names that arm,
+    and the Fig. 5 legend at L60 scopes its own version of the statement to it; but L59 also reports an idealized-arm
+    comparison for length and exon count, so the figure covers both arms and the finding sentence itself names
+    neither. The simulated truth is not third-party to this paper: the reads were produced with the BEERS simulator
+    in modified form, and that simulator''s reference entry at L132 carries Grant and Lahens, two of the names
+    on this paper; the procedure itself is the one from an earlier study of theirs, cited at L94 and listed
+    at L120. CAT-348 and CAT-388 rest on the same truth, and CAT-481 carries that provenance as a claim. The
+    recorded bylines of this paper and of CAT-346''s have no name in common. The accompanying figure legend
+    (L64) adds that accuracy did not progressively decrease with isoform number for any method but the baseline,
+    the exception being single-isoform genes. Chapter 1 records other results from this paper as FND-239 and
+    FND-240 on different lines.
+
+    '
 - id: CAT-348
   claim: 'How little it can take to move a gene''s expression between its isoforms was measured on real data:
     at one highly expressed two-isoform gene only two reads were unambiguous between the isoforms, and the
@@ -11758,14 +11813,14 @@ claims:
 
     '
 - id: CAT-391
-  claim: A third benchmark of whether a gene's isoform count degrades its own quantification found the effect
-    close to absent rather than reversed. Sorting genes into bins by how many transcript isoforms each had
-    annotated and scoring the surveyed quantifiers against a 30-million-read synthetic dataset by Spearman
-    correlation, those authors found single-isoform genes the least accurately quantified by most of the methods,
-    Scripture excepted, which they read as a consequence of such genes being the ones that yield single-exon
-    transcripts, 621 of 1,322 or about 47 per cent; above that bin the number of isoforms at a locus made little
-    difference, the largest gap between bins running from under 0.01 for Sailfish to about 0.09 for rSeq, with
-    seven of the methods under 0.01.
+  claim: 'Sorted into bins by how many transcript isoforms each gene had annotated, and scored against a 30-million-read
+    synthetic dataset by Spearman correlation, the surveyed quantifiers were least accurate on single-isoform
+    genes for most of the methods, Scripture excepted, which those authors read as a consequence of single-isoform
+    genes being the ones that yield single-exon transcripts, 621 of 1,322 or about 47 per cent; above that
+    bin the number of isoforms at a locus made little difference, the largest gap between bins running from
+    under 0.01 for Sailfish to about 0.09 for rSeq, with seven of the methods under 0.01.
+
+    '
   topic: what an inclusion rule costs downstream
   source:
     doc_id: PMC4511015
@@ -11785,28 +11840,38 @@ claims:
       abundance estimation
   confidence: high
   note: 'tier: method benchmark against simulated ground truth, with the structural property varied rather
-    than the annotation. This is the third result on whether a gene''s isoform count worsens its own quantification,
-    and it was found by following the study CAT-346''s own discussion names; the record is written from this
-    paper''s own lines, not from that paper''s account of it, and the two accounts differ. CAT-346 reports
-    the result as no clear trend; what these authors state is a small effect with one exception at the single-isoform
-    end, which is the opposite end of the range from where CAT-346 finds its loss. The unit also differs: here
-    genes are binned by their own annotated isoform count, while CAT-346 bins transcripts by their gene''s
-    count, so the chapter cannot pool them. The bins were restricted to mid-range expression on purpose, because
-    these authors expected any structural effect to be small beside the expression effect, so the comparison
-    is not over the whole expression range. The accuracy figures are Spearman coefficients between estimate
-    and simulated truth, with no external truth anywhere in the design. Two readings of L55 that a chapter
-    sentence should not get wrong. The phrase carrying the negative result, the complexity of the locus, is
-    these authors'' own and bundles exons per transcript together with transcripts per gene, as their discussion
-    at L71 spells out; this record takes it as the isoform-count result because L55 sits in the paragraph reporting
-    the transcripts-per-gene bins and in no other. And the sentence straight after it names seven methods as
-    the most robust across every structural feature tested, which is a different statement from the seven whose
-    isoform-count bins differ by less than 0.01, even though both counts are seven. The 621 of 1,322 and the
-    per-method gaps are on L55 and the binning, the read depth and the correlation metric on L53. Metadata
-    taken from this document''s meta.json; the orchestrator should run resolve_metadata.py over this record
-    so the author list and journal carry the same provenance as the rest of the file.'
-  figure_idea: Accuracy against how many isoforms a gene has annotated, one line per method, set beside the
-    same axes from the study that did find a slope, which shows that the two disagree on the direction and
-    not only on the size.
+    than the annotation. This record was found by following the study CAT-346''s own discussion names, and
+    it is written from this paper''s own lines rather than from that paper''s account of it, the two accounts
+    differing. CAT-346 reports the result as no clear trend; what these authors state is a small effect with
+    one exception at the single-isoform end, which is the opposite end of the range from where CAT-346 finds
+    its loss. The unit also differs: here genes are binned by their own annotated isoform count, while CAT-346
+    bins transcripts by their gene''s count, so the chapter cannot pool them. Amended 2026-12-05: the claim
+    opened by calling this a third benchmark that found the effect close to absent rather than reversed, and
+    this note opened by calling it the third result on the question. Both counted results and both are withdrawn.
+    No chapter sentence may state a count of results on whether a gene''s isoform count degrades its own quantification,
+    and no two of CAT-346, CAT-347, CAT-353 and this record may be pooled, their units differing; CAT-346''s
+    note records that bar. The figure idea was rewritten in the same pass, because it had asked for this record''s
+    bins to be drawn beside the other study''s on shared axes, which is the pooling the paragraph above forbids.
+    The bins were restricted to mid-range expression on purpose, because these authors expected any structural
+    effect to be small beside the expression effect, so the comparison is not over the whole expression range.
+    The accuracy figures are Spearman coefficients between estimate and simulated truth, with no external truth
+    anywhere in the design. Two readings of L55 that a chapter sentence should not get wrong. The phrase carrying
+    the negative result, the complexity of the locus, is these authors'' own and bundles exons per transcript
+    together with transcripts per gene, as their discussion at L71 spells out; this record takes it as the
+    isoform-count result because L55 sits in the paragraph reporting the transcripts-per-gene bins and in no
+    other. And the sentence straight after it names seven methods as the most robust across every structural
+    feature tested, which is a different statement from the seven whose isoform-count bins differ by less than
+    0.01, even though both counts are seven. The 621 of 1,322 and the per-method gaps are on L55 and the binning,
+    the read depth and the correlation metric on L53. Metadata taken from this document''s meta.json; the orchestrator
+    should run resolve_metadata.py over this record so the author list and journal carry the same provenance
+    as the rest of the file.
+
+    '
+  figure_idea: 'Spearman accuracy against the number of isoforms annotated at a gene, one line per method,
+    with the single-isoform bin set apart from the rest, so that it reads as the one group standing out and
+    not as a slope running across the others.
+
+    '
 - id: CAT-392
   claim: Which annotation looks best depends on which ground truth is asked, and the question survives restricting
     the comparison to the genes all three annotations share. On those genes the Ensembl annotation and the
@@ -14694,15 +14759,18 @@ claims:
       the GRCm38 build
   confidence: high
   note: 'tier: scope of the ground truth behind a method benchmark. Written so that CAT-388 and CAT-347 can
-    be read without taking their species and annotation from a note. It matters because the chapter sets CAT-347
-    against CAT-346, which is simulated human data scored against a GENCODE release: naming the species and
-    the release inside the claims is what stops a reader taking two separate simulations, in different species
-    and against different annotations, for two readings of a single quantity. The sample counts in this claim
-    belong to the quantification arm only; L33 sets out a larger and unequal split of the same tissues for
-    the differential-expression arm, which this claim does not cover. Shared line declared: L33 is also cited
-    by CAT-481 in this block. Offsets were computed, not assumed: each record''s stored quote was located in
-    the fetched text of the shared lines by script. Neither record''s quote is on L33 at all - CAT-481''s is
-    on L132 and this one''s on L94 - so the two cannot overlap.
+    be read without taking their species and annotation from a note. It matters because the data behind CAT-346
+    is a human simulation scored against a GENCODE release while this one is a mouse simulation scored against
+    an Ensembl release: naming the species and the release inside the claims is what stops a reader taking
+    two separate simulations, in different species and against different annotations, for two readings of a
+    single quantity. The sample counts in this claim belong to the quantification arm only; L33 sets out a
+    larger and unequal split of the same tissues for the differential-expression arm, which this claim does
+    not cover. The chapter may state no count of results on the isoform-count question and may not pool the
+    two simulations; CAT-346''s note records that bar and this note''s earlier wording, amended 2026-12-05,
+    said the chapter sets CAT-347 against CAT-346 and so took that comparison as given. Shared line declared:
+    L33 is also cited by CAT-481 in this block. Offsets were computed, not assumed: each record''s stored quote
+    was located in the fetched text of the shared lines by script. Neither record''s quote is on L33 at all
+    - CAT-481''s is on L132 and this one''s on L94 - so the two cannot overlap.
 
     '
 - id: CAT-483
@@ -15516,13 +15584,25 @@ claims:
     validation outcome without saying that part of the gene set was chosen on the ground that the pipelines
     already agreed. L233 is the section heading that fixes this as the manatee experiment, L235 the two genes
     and the reason for them, L236 the six and the reason for those. None of the three lines is cited by any
-    record in the file. A discrepancy a later pass must rule on, and the reason this claim counts no total:
-    the audit reports these two as two of the seven genes in that validation, and the arithmetic on these lines
-    does not give seven. L235 and L236 describe two genes plus six, while L143, which CAT-326 cites, speaks
-    of seven genes with twenty-two primers against twenty-six predicted transcripts. The lines read here do
-    not say whether the two sets are the same experiment counted differently or two different selections, so
-    this record relates them in no way and states no total. Whether genes chosen because the pipelines agreed
-    should count towards a validation rate is a question for the chapter and not a statement in the paper.
+    other record in the file. Ruled 2026-12-05, which is what this note previously left to a later pass: the
+    discrepancy stands unresolved in the source, and no record may relate the two sets. These lines give two
+    genes plus six; L143, which CAT-326 cites, gives seven genes with twenty-two primers against twenty-six
+    predicted transcripts; and nothing in the body states that the two are one selection counted two ways.
+    What the ruling pass searched: this whole methods section, L233 to L243, which ends where the reporting
+    summary begins at L244; the document for each of the eight symbols and for the two spelled-out names, all
+    eight of each, with each pattern carrying its own capitalisation instead of relying on a case-insensitive
+    flag; the document for the words seven and eight and for the counts as digits; and the document for the
+    word manatee, whose hits outside this section are L54, L63, L126 to L134, L142, L201 and L203, none of
+    them giving a gene count. Outside L235 and L236 the eight names appear only in reference entries, TNFAIP3
+    at L334, PTX3 at L339, Secreted phosphoprotein 1 at L335 and Granzyme K at L336, so no body line outside
+    those two gives any of the eight. The count is stated only at L143 and in the Fig. 5l legend at L137, both
+    as seven and never as a digit, so the legend reconciles nothing and a caption could not anchor it in any
+    case. A reconciliation, if one exists, would sit in Supplementary Data 17, the primer list referred to
+    at L240, or Supplementary Data 18, the per-amplicon statistics referred to at L243, and the corpus holds
+    neither. So this record states no total and draws no connection whatever between the two selections, and
+    CAT-326''s claim carries only the counts on its own cited lines. Whether genes chosen because the pipelines
+    agreed should count towards a validation rate is a question for the chapter and not a statement in the
+    paper.
 
     '
 - id: CAT-502
@@ -16192,9 +16272,13 @@ leads:
     '
 - note: 'CAT-047 states that a comprehensive annotation ''degrades'' isoform-level quantification. The cited
     line (PMC12047247 L32) says it ''may instead hinder'' accurate isoform-level quantification and offers
-    no citation and no measurement for the claim. The measurements found in this pass split: CAT-341 to CAT-343
-    and CAT-351 support a cost, CAT-349, CAT-355 and CAT-357 find the larger or extended annotation more accurate,
-    and CAT-347 and CAT-353 find isoform count not to be the operative variable.
+    no citation and no measurement for the claim. The measurements found in this pass do not line up as sides
+    of one question, and this lead no longer sorts them into any, because the digest now reaches leads and
+    a writer reading a sorted list will write it as a score. What each one measured, and on what unit, is in
+    its own record: CAT-341 to CAT-343 and CAT-351 on what a surplus of models costs; CAT-349, CAT-355 and
+    CAT-357 on how a larger or extended annotation performed; CAT-347, CAT-353, CAT-346 and CAT-391 on whether
+    a gene''s isoform count is the operative variable, which four records bin on different units, so no chapter
+    sentence may state a count of results on that question. Read the records, not this list.
 
     '
   why: 'The chapter''s closing argument currently rests on one hedged sentence in a review whose second author
