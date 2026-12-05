@@ -143,3 +143,76 @@ authors' own account", attached to the paper's own citation.
   years for one project's first-pass manual annotation of the human genome. The
   section is about curation, so the near-miss should be read and either used or
   the absence narrowed.
+
+# CORRECTIONS. This file overstated the reviews it summarised
+
+A research agent sent to establish the gaps compared this file against `R2.md`
+and reported that **`R2.md` is considerably more careful than this synthesis,
+and that the dispatch written from this synthesis repeated its overstatements.**
+Seven, each verified at the documents. Anyone working from the sections above
+must read these first.
+
+1. **"A laboratory on the older build cannot see the newer reference set at
+   all" is mine, not the reviewer's.** The older build's annotation was
+   refreshed in March 2022 and carries markup for the representative
+   transcripts, including ones mapped from an early version of the joint set,
+   and a published comparison exists. What that laboratory does not get is a set
+   **generated** on its build. The narrower bound is now a record, corroborated
+   from the accrediting body.
+2. **"An updatable copy only for output carrying no claim" is wrong.** Tumour
+   profiling *is* a claim: the regulator calls it one and assesses it as a
+   probable benefit.
+3. **"Junctions matching the frozen annotation are filtered out" is my
+   compression.** The document says a database of known transcripts and never
+   names it; a within-document search with the case spelled out finds no other
+   mention, so that database cannot be identified with either release the
+   document does name.
+4. **I called the device cleared. It is a premarket approval.**
+5. **The 71 per cent figure is contradicted inside its own paper**, body against
+   the legend of the same figure, 71 and 19 against 45 and 13. The non-clinical
+   figures agree between the two, which is a reason to suspect the legend and
+   not a finding. **This needs a ruling before any chapter sentence uses either
+   number**, and the supplementary file has not been read.
+6. **"Under ten per cent prioritising that the annotation never changes" is not
+   a clinical figure.** It is across all respondents, pooled over two questions,
+   and about a transcript sequence. The 6 per cent is also all respondents and a
+   different question.
+7. **One release date in the review is the reviewer's, not the source's.** The
+   document names the release and nowhere dates it.
+
+**And this synthesis dropped the strongest fact in the set.** The device aligns
+both DNA and RNA to **hg19**. A device approved in August 2024 is annotated on
+the build the two reference projects have said they will not maintain their
+joint clinical set on, while the accrediting body says a transitioning
+laboratory may have to carry both builds indefinitely. That is the chapter's
+thesis in regulated practice with every half anchored, and the juxtaposition is
+the book's own.
+
+## The device finding is weaker than this file claimed, and bounded
+
+The subtraction is real, but the annotation is only one of two subtrahends: a
+junction present in non-tumour material is removed whether or not it is
+annotated. There is an allow-list bypass and a read-support threshold. And **the
+device's entire splice output is one targeted variant in one gene**, which the
+regulator's own benefit assessment places in tumour profiling rather than among
+the companion-diagnostic claims.
+
+So "a real transcript missing from the frozen release becomes a reported somatic
+variant" is this project's inference, with four intervening steps, and in this
+device it cannot be worth more than that one variant. It is recorded as a note
+marked as the project's reading. **The chapter may argue it in the book's voice.
+It may not cite the document for it.**
+
+## The lesson, which this project has now recorded three times in one day
+
+A summary written to brief other agents compressed a careful report into
+stronger claims, and those claims were then dispatched as instructions and
+reported upward as findings. The reviewer had been right; the summariser was
+not. The same thing happened earlier today when a brief told a writer that the
+records "now say" a comparison was first-authored by an annotator, when the
+notes had been narrowed to the opposite that morning.
+
+**A synthesis is not evidence. When a dispatch rests on one, the agent should be
+pointed at the underlying report and told the synthesis may have overstated it.**
+Both agents that caught this did so by reading the primary report against the
+summary, which is why both briefs now name the report as well as the plan.
