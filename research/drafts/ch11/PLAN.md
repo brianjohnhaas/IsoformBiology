@@ -10,9 +10,11 @@ specifies what to write; it does not pre-write it. No arithmetic in this file is
 evidence — the records' own numbers are, and a writer that recomputes rather
 than trusting a line here is doing the right thing.
 
-*Per-section budgets and traps are filled in below from a whole read of every
-record's note, one reader per writer block. Sections marked PENDING are not yet
-budgeted.*
+*Per-section budgets and traps below come from a whole read of every record's
+note — one reader per writer block, and the worked-case block read twice by
+independent readers. Every section is budgeted; every number in this file that
+could be derived is derived by script, and the invariant list at the end says
+which.*
 
 ---
 
@@ -97,8 +99,8 @@ the claim and paid about 970 words for it.
 So: **state the claim once, where its consequence is drawn, and carry a
 dependence only where something follows from it.** `MATRIX.md` found 53 real
 overlaps among 65 candidate pairs; it also lists in full the ones it judged
-inconsequential, and that list is as useful as its findings. Six overlaps carry
-a consequence and have their own records. Each gets exactly one home:
+inconsequential, and that list is as useful as its findings. Twelve overlaps carry a consequence in this
+chapter and each has its own home below. Each gets exactly one home:
 
 | what follows | records | its one home | what the prose may say |
 |---|---|---|---|
@@ -116,8 +118,14 @@ a consequence and have their own records. Each gets exactly one home:
 | two cell-line panels at that gene are one download analysed twice | PRO-044 to 047, 286, 287, 309, 399, 400 | `sec-rps24-cancer` | the shared accession is claim-level on both sides; "not two independent samplings" is the book's own step |
 
 **Twelve kept dependences, twelve homes, no home used twice for the same
-consequence.** Five of the twelve need a promotion before the sentence the plan
-wants is available, and each is listed under *Promotion requests* below.
+consequence.** The review summary ranked six as consequential; reading the
+records added six more, four of them inside the worked case. **Five of the
+twelve cannot be written as the plan wants until something is promoted**: the
+shared dataset behind the leader study's control (PRO-226), the single-laboratory
+anchor at the worked gene (note-only on PRO-317), the author positions behind
+PRO-218 and PRO-389, the compared tool's name (PRO-392), and PRO-386's
+co-author count, which needs a claim edit rather than a promotion. All five are
+in *Promotion requests* below.
 
 Everything else in `MATRIX.md` is route-only: the writer reads it and writes no
 sentence about it.
@@ -145,8 +153,8 @@ Thirty-six sections. Four identifiers are load-bearing outside this chapter and
 
 `sec-rps24-naming`, `sec-rps24-regulation`, `sec-rps24-consequence` and
 `sec-rps24-cancer` are linked only from within chapter 11 and are kept anyway.
-Every other identifier is new and none collides with the 163 already defined
-book-wide.
+The other **28** identifiers are new, and a scripted intersection against the
+163 already defined book-wide returns no collision.
 
 All headings pass `scripts/check_headings`: no first person, no banned
 vocabulary, no em dash, one Wh- opener against a cap of two, no first word
@@ -673,7 +681,7 @@ exact reading PRO-115 exists to block. PRO-114's numeric thresholds and its
 129-isoform count are note-only, and the 129 is the number *considered*, not the
 number classified.
 
-**`sec-functional-evidence` — "Standards, not estimates, of how much differs"**
+**`sec-functional-evidence` — "The standard decides how much differs"**
 Argues: how widespread isoform divergence is has several answers, and each is a
 different standard rather than a different estimate of one quantity.
 Records: PRO-111, 136, 150 to 157. STATE 10.
@@ -795,7 +803,7 @@ the five-fold figure is this project's arithmetic and may not be attributed.
 PRO-344's 94 per cent sits on 22 malignant cancers in the results and 25 in the
 abstract; the honest sentence states the discrepancy as the finding.
 
-**`sec-rna-against-protein` — "Per isoform, the two levels agree weakly"**
+**`sec-rna-against-protein` — "The two levels agree weakly per isoform"**
 Argues: measured per isoform rather than per gene, transcript abundance and
 protein abundance agree weakly, and part of that is the measurement and part is
 arithmetic.
@@ -892,16 +900,19 @@ Records: PRO-052, 053, 054, 055, 285, 291, 292, 293, 294, 295. STATE 9; FOLD 1
 Budget **520**: 4 one-sentence, 2 sentence-plus-scope, 3 collapsing into two
 short paragraphs, plus ~100 for the own-voice refusal to tabulate, naming its
 reasons and its search.
-Trap: **the a-and-b swap is real and my brief's version of it is right, but the
-support is thinner than I said.** It is derivable only from PRO-291 plus
+Trap: **the a-and-b swap is real and my brief's version of it is right** —
+three readers derived it independently from the claims and all three agree —
+**but the support is thinner than I said, and the ranking I gave is unsupported.**
+No record and no lead ranks the reasons for refusing one table, so the chapter
+asserts no "strongest" and simply lists the anchored ones. It is derivable only from PRO-291 plus
 PRO-052, with PRO-296 corroborating the direction; PRO-296 carries **no letters
 at all**, so "a marks the fewer-lysine form" is note-only and the prose must
 present it as the book's derivation. The exon-count column is **mouse**, so
 nothing licenses "the seven-exon human transcript". And the letters-to-counts
 half rests on one preprint sentence from the very Supplementary Discussion
 paragraph that PRO-292 impeaches — the chapter is citing a self-contradictory
-paragraph for its mapping and should say so. **A reason stronger than the one my
-brief called strongest**, assembled from five claims: in human the one-lysine
+paragraph for its mapping and should say so. **One further anchored reason**, assembled from five claims
+and offered without a ranking: in human the one-lysine
 difference is produced by the 3-base-pair exon and in mouse by the
 18-nucleotide one, and the scheme that gives an isoform the same designation in
 both species is the scheme that excludes the 3-base-pair exon. Different exons,
@@ -912,7 +923,7 @@ Finally, the refusal's currently published reason — that settling it would tak
 the annotated sequences — is contradicted by a lead that is database-only, so
 that sentence is **deleted rather than re-cited**.
 
-**`sec-rps24-regulation` — "Tissue proportions, and what is held in place"**
+**`sec-rps24-regulation` — "Tissue proportions and what holds them"**
 Argues: which combination a tissue uses differs by tissue and by tumour type,
 the brain proportions match between mouse and human, and this gene's splicing
 alone can sort single cells into their tissue compartment.
@@ -970,6 +981,18 @@ legends only. "Largely confined to microglia" is false of the body and must be
 scoped to within brain. **The Uniacke cluster's one statement goes here**, where
 the stability, viability, translation and position records sit together and
 independence actually decides the reading.
+**And the trap none of us saw until two readers split this block:** four records
+here name an end only as "the long form" or "the short form", and **no claim in
+this section resolves which end that is.** One source's long *transcript* yields
+the shorter *protein* (PRO-048), so the two readings invert each other, and
+PRO-049's "short form lost stability" against PRO-308's "long form protected"
+comes out opposite depending on which you take. The records that pin an end to
+an exon or a name — PRO-055, PRO-285, PRO-296 — are all in the sections above.
+So the attractive sentence, *the same end that protects cells under hypoxia is
+the one that rises in diseased brain*, **is not available in either direction**:
+the strands appear to name opposite ends, but that is precisely the mapping the
+project has decided not to assert. `sec-rps24-naming` must establish the labels
+before this section is read, and LEAD 0 is routed here as well as there.
 
 **`sec-rps24-cancer` — "A proposed readout of KRAS inhibition"**
 Argues: the junctions' prevalence across cancer cell lines is stratified by
@@ -1054,15 +1077,18 @@ decided here.
 | W11 | 6 | 66 | 50 | 3,265 |
 | **total** | **36** | **334** | **290** | **21,670** |
 
-**290 STATE, 43 FOLD, 1 ROUTE-ONLY**, verified per section by script. That the chapter has exactly **one** route-only
-record is the finding: the byline and provenance records almost all earn a
-clause rather than disappearing, because the dependence rule puts each kept
-consequence into the prose once. Only one record in 334 is read and not used.
+**290 STATE, 43 FOLD, 1 ROUTE-ONLY**, verified per section by script. Almost no record is read and then unused: the
+byline and provenance records nearly all earn a clause, because the dependence
+rule puts each kept consequence into the prose once. **But this is the figure
+least robust to who reads it.** The worked-case block was read twice by
+independent readers, and the second read classed three records as route-only
+that the first gave sentences to. So treat the route-only count as one reader's
+judgement, not a property of the file.
 
 **21,670 words is about 65 words per record.** The block rows above are the sums
 of their sections' budgets and were recomputed from the section entries rather
 than carried over: an earlier draft of this table had the last row 30 words
-wrong and had not carried two of my own reroutes into the budgets they changed. The brief offered 35 to 38 for
+wrong and had not carried two of my own reroutes into the budgets they changed. The brief offered 34.7 to 69.9 (measured across all ten written chapters; the orchestrator's brief quoted the two tightest as the range) for
 calibration. That figure is drawn from two of the book's ten finished chapters;
 measured across all ten, words per record runs from 35.4 to 71.2 — chapter 7 at
 35.4 and chapter 9 at 38.5 are the bottom of the range, chapter 1 at 71.2 and
@@ -1107,42 +1133,113 @@ the lever is not prose discipline but merging sections, because the connective
 tissue and the denominator bookkeeping are what the length is made of. I have
 not taken that lever, because the brief says size follows the material.
 
-**Against the instruction to leave out minutia:** the clearest candidates are
-the method-bookkeeping chains in `sec-footprint-assignment` (1,550) and
-`sec-digest-reach` (1,600), which together are 15 per cent of the chapter and
-are about what the assays can reach rather than about isoforms. They are also
-the strongest support the chapter has for clause 3 of its argument, which is why
-I have budgeted them in full and flagged the tension rather than resolving it.
+**21,670 carries about ten per cent of reader variance, and is a ceiling rather
+than a recommendation.** The one block read twice came back at 3,230 from one
+reader and about 2,995 from two others working from the same records, with the
+largest single section at 945 against 800 and 16 STATE records against 12. So
+the figure is good to about one significant figure in the thousands and no
+further; I report it as four digits only because every component is four digits,
+and a plan that rounded would hide which section the rounding came from.
+ The readers' STATE test was "can
+this be written from its record without breaking a note", not "does the chapter
+need it". So the figure is the cost of *stating* 290 of 334 records, and the
+author has a decision the plan should not make silently. Tagging each section
+CORE — it carries one of the four argument clauses, or another chapter depends
+on it — against SUPPORT:
+
+| | sections | words |
+|---|---|---|
+| **CORE** | `sec-what-changes`, `sec-utr-only`, `sec-leader-sets-protein`, `sec-tail-genomewide`, `sec-tail-reporter`, `sec-is-it-translated`, `sec-two-routes-agree`, `sec-sceptical-pole`, `sec-digest-reach`, `sec-interactome`, `sec-functional-evidence`, `sec-how-much-protein`, `sec-rna-against-protein`, `sec-rps24`, `sec-rps24-naming`, `sec-rps24-consequence`, `sec-protein-gap` | **10,310** |
+| **SUPPORT** | the other 19 | **11,360** |
+
+So the chapter's argument sits in **10,310 words over 169 records, 61 per
+record**, and the supporting sections cost **11,360 over 165, 69 per record**.
+Neither half is near the brief's 34.7 to 69.9 (measured across all ten written chapters; the orchestrator's brief quoted the two tightest as the range), and the two halves cost almost the
+same per record — 61 against 69 — so the length is not concentrated in the
+supporting material and cutting the support would not bring the rest down to
+the calibration. The decision is how much of the chapter to write, not how
+tightly to write it.
+
+**My own view, offered as a view.** The support sections I would cut first are
+the two method chains, `sec-footprint-assignment` (1,550) and `sec-digest-reach`
+(1,600), which together are 15 per cent of the chapter and are about what the
+assays can reach rather than about isoforms. They are also the strongest support
+the chapter has for clause 3 of its argument, which is the tension; `sec-digest-reach`
+is CORE above for that reason and `sec-footprint-assignment` is not. Cutting
+them to a third of their budget would cost the chapter its answer to *why* the
+protein-level rate is low, and would leave clause 3 asserted rather than shown.
+That is the trade, and it belongs to the author.
 
 ---
 
-## Headings, as a set
+## The outline: heading levels and chapter order
 
-Checked as a whole against `check_style.check_headings` on a scratch file: no
-failures. One Wh- opener against a cap of two; no first word used more than
-twice (`Isoform`, `Leader` and `One` twice each, articles exempt); none over 50
-characters; no first person, banned vocabulary or em dash; the only digits are
-in two gene symbols, which `STYLE.md` allows.
+The hierarchy is load-bearing, not decoration. `sec-utr-only` and
+`sec-is-it-translated` are H2 parents whose H3 children hold the records other
+chapters cite through the parent, so **flattening this outline breaks two
+inbound links**.
 
-Four headings were changed from my first set because a reader showed the
+- **H2** `sec-what-changes` — "Isoform differences land at the protein's ends"
+  - H3 `sec-one-codon` — "Ragged codons and tandem acceptors"
+  - H3 `sec-alt-disorder` — "Alternative segments are predicted disordered"
+  - H3 `sec-frameshift-tails` — "An alternative tail and what it costs"
+- **H2** `sec-utr-only` — "Differences that touch no amino acid"
+  - H3 `sec-leader-sets-protein` — "Leader length sets which start codon is used"
+  - H3 `sec-start-codon-context` — "The measured strength of a start codon's context"
+  - H3 `sec-leader-efficiency` — "Leader features track translation efficiency"
+  - H3 `sec-tail-against-leader` — "One system where the tail outweighed the leader"
+  - H3 `sec-tail-genomewide` — "The tail choice does little genome-wide"
+  - H3 `sec-tail-reporter` — "Reporters and endogenous loci disagree"
+  - H3 `sec-tail-endogenous` — "Edits at the locus point both ways"
+  - H3 `sec-tail-stress` — "Stress shifts the tail choice in some systems"
+  - H3 `sec-tail-scaffold` — "A tail can set a protein's location or partners"
+- **H2** `sec-is-it-translated` — "Deep proteomics detects alternative junctions"
+  - H3 `sec-two-routes-agree` — "Agreement between the two routes"
+  - H3 `sec-sceptical-pole` — "The sceptical case and whose it is"
+  - H3 `sec-footprint-assignment` — "Assigning a footprint to one isoform"
+  - H3 `sec-unannotated-frames` — "Frames the annotation does not hold"
+  - H3 `sec-digest-reach` — "The enzyme decides which junctions are visible"
+  - H3 `sec-search-database` — "Sample-specific search databases buy little"
+- **H2** `sec-interactome` — "Isoform pairs against paralogs and strangers"
+  - H3 `sec-negative-regulators` — "Negative regulators are a threshold, not a test"
+  - H3 `sec-functional-evidence` — "The standard decides how much differs"
+  - H3 `sec-domain-loss` — "Domain loss as the mechanism under test"
+  - H3 `sec-predicted-structures` — "A confidence score cannot stand alone"
+  - H3 `sec-isoform-localisation` — "Localisation differs across a selected panel"
+- **H2** `sec-how-much-protein` — "One isoform's share of a gene's protein output"
+  - H3 `sec-rna-against-protein` — "The two levels agree weakly per isoform"
+- **H2** `sec-protein-gap` — "Where this chapter leaves the protein question"
+- **H2** `sec-rps24` — "RPS24: one codon at the end of a ribosomal protein"
+  - H3 `sec-rps24-naming` — "Conflicting names for the same molecules"
+  - H3 `sec-rps24-regulation` — "Tissue proportions and what holds them"
+  - H3 `sec-rps24-consequence` — "Consequences under hypoxia and in the brain"
+  - H3 `sec-rps24-cancer` — "A proposed readout of KRAS inhibition"
+- **H2** `sec-cltc-microexon` — "CLTC: a microexon that truncates the protein"
+
+Checked as a whole against the real `check_style.check_headings`, on headings
+extracted from **this file** rather than from a scratch copy: no failures. One
+Wh- opener against a cap of two; no first word used more than twice; longest
+heading exactly 50 characters and none over; no first person, banned vocabulary
+or em dash. One heading carries digits — a gene symbol, which `STYLE.md` allows.
+
+Nine headings changed from my first set. Five because a reader showed the
 heading asserted more than its records fund, and a heading is a claim that gets
 checked like any sentence:
 
-- `sec-what-changes` was "Mechanism sets which part of the protein changes" —
-  the mechanism half is one group's single analysis, so the heading now states
-  the corroborated half.
-- `sec-predicted-structures` was "Predicted structures do not decide function" —
-  that wording was withdrawn from the record; the line warns against the score
-  as a *single* criterion.
-- `sec-isoform-localisation` was "Localisation differs, and no signal predicts
-  it" — the second clause is a failure of the annotation, not a demonstration
-  about signals.
-- `sec-leader-efficiency` was "The leader mostly sets how much, not which" —
-  nothing in that section measures protein.
+- `sec-what-changes`: the mechanism half is one group's single analysis, so the
+  heading now states the corroborated half.
+- `sec-predicted-structures`: "do not decide function" is wording the record
+  withdrew; the line warns against the score as a *single* criterion.
+- `sec-isoform-localisation`: "no signal predicts it" is a failure of the
+  annotation, not a result about signals.
+- `sec-leader-efficiency`: nothing in that section measures protein.
+- `sec-functional-evidence`: "Few genes have a study" is contradicted by its own
+  record — a third have none, so most have one.
 
-Two more were changed because the routing moved: `sec-tail-endogenous` and
-`sec-tail-scaffold`, the second because at one of its genes neither the amount
-nor the location changed and the tail still mattered.
+Two because they picked one side of a pair whose own trap says the two must
+travel together (`sec-interactome`, `sec-domain-loss`); one because the records
+moved (`sec-tail-endogenous`); and one because `STYLE.md` bans the comma-tail
+form by example and the gate cannot see it (`sec-rps24-regulation`).
 
 ---
 
@@ -1230,45 +1327,95 @@ the stub's own plausibility. Where a row says CUT, the text being cut is named
 and its measured length given, so the writer can measure it rather than inherit
 an estimate.
 
+**The nineteen CUT spans below were measured by script** against the stub with
+whitespace normalised; their total is **523 words**, not the 475 an earlier
+draft of this table estimated. The LIFT rows' figures are **approximate** —
+they are spans a writer will re-cut, so an exact count of the current wording
+would be false precision; where I did measure one it is marked. No total is
+given for the lift side, because the rows do not partition the chapter.
+
 | stub text | words | verdict | why |
 |---|---|---|---|
-| opening bridge, "@sec-ends established where isoform differences sit…" through "…or the transcript yields no protein at all" | 110 | **LIFT** | framing, no citation; the three-answer frame still matches the records |
-| "Across 35,082 pairs… 70 per cent… Splicing inside the 5' UTR accounted for 9 per cent" | 60 | **LIFT, edit** | PRO-001, PRO-002 hold. Edit so the comparison is not readable as every isoform against every other; the unit and release are on an uncited line and may not be supplied |
-| "Differences at the other end… 72 per cent involved a shift in reading frame… The two ends of a protein are reached by different routes." | 45 | **LIFT** | PRO-003 holds |
-| the ragged-codon paragraph, "A third mechanism operates between the two ends…" through "@sec-psi gives what that metric does measure." | 110 | **LIFT, edit, move** | PRO-004 holds; moves to `sec-one-codon`, and must not sit beside the tandem-acceptor percentages without denominators |
-| "Running the same comparison on a proteome predicted from long reads… showed similar trends" | 65 | **CUT 65, rewrite** | reads as corroboration and is not. PRO-005's own cited line calls the comparator "our" analysis; PRO-397 and PRO-386 replace it |
-| "An isoform pair can differ in no amino acid whatsoever. This is the common case, and the regulatory consequences are real but smaller and less consistent than the literature's enthusiasm suggests." | 31 | **CUT 31** | "the common case" has no record. The second clause is the book's judgement and must be earned by the sections below it, not asserted in the intro |
-| the five-prime leader paragraph, "Start-site choice changes the length…" through "…which leaves a substantial remainder unexplained" | 95 | **LIFT, move** | PRO-014 to PRO-016 hold; moves to `sec-leader-efficiency`. Must not say "protein" — the measurement is ribosome loading |
-| "One result undercuts the premise of this section…" through "…without altering a single base of coding sequence" | 90 | **LIFT, edit** | PRO-010 to PRO-012 hold. Attribute the sliding mechanism rather than asserting it (PRO-246) |
+| opening bridge, through "…or the transcript yields no protein at all" | 73 *(measured)* | **LIFT** | framing, no citation; the three-answer frame still matches |
+| "Across 35,082 pairs… 70 per cent… 9 per cent" | 60 | **LIFT, edit** | PRO-001, PRO-002 hold. Edit so it is not readable as every isoform against every other; the unit and release are on an uncited line |
+| "Differences at the other end… 72 per cent… different routes." | 45 | **LIFT** | PRO-003 holds |
+| the ragged-codon paragraph through "@sec-psi gives what that metric does measure." | 110 | **LIFT, edit, move** | PRO-004 holds; moves to `sec-one-codon`, away from the tandem-acceptor percentages |
+| "Running the same comparison on a proteome predicted from long reads…" | **52** | **CUT** | reads as corroboration and is not; PRO-005's line says "our" analysis |
+| "An isoform pair can differ in no amino acid whatsoever… enthusiasm suggests." | **31** | **CUT** | "the common case" has no record; the judgement must be earned below, not asserted here |
+| the five-prime leader paragraph | 95 | **LIFT, move** | PRO-014 to 016 hold; moves to `sec-leader-efficiency`. Must not say "protein" |
+| "Sequence features inside the leaders explained over half the variance…" | **20** | **CUT** | that is the training figure; PRO-224's held-out 45 per cent is the honest one, and the live chapter has already made this mistake |
+| "One result undercuts the premise of this section…" | 90 | **LIFT, edit** | PRO-010 to 012 hold; attribute the sliding mechanism rather than asserting it |
 | the VHL paragraph | 55 | **LIFT** | PRO-013 holds |
-| "Measured genome-wide in one mouse cell line… 32 per cent repression of stability against only 4 per cent of translation" | 85 | **LIFT, edit** | PRO-021 holds, and this is the figure chapter 13 cites at `@sec-utr-only`. Add that the influence is implied from the range of tails, not measured element by element |
-| the PTEN paragraph | 90 | **LIFT, edit, move** | PRO-023, PRO-024 hold; moves to `sec-tail-endogenous`. "Carrying the longest tails… were the stable ones" overstates: the two larger size classes are statistically indistinguishable |
-| the arsenic paragraph | 120 | **LIFT, move** | PRO-025 to PRO-027 hold; moves to `sec-tail-stress` |
-| "The summary is therefore conditional, and rests on few systems." through "…it mattered a great deal." | 55 | **CUT 55, rewrite** | "rests on few systems" is now false: the file adds SERPINA1, Cebpg, CD47, BIRC3, p53 and an influenza model |
-| the ORQAS paragraph, "Ribosome footprints assigned to individual isoforms…" through "…@sec-rps24 is a microexon case" | 120 | **LIFT, edit** | PRO-030 to PRO-032 hold. "In human and mouse" must be narrowed: the human side is glia and glioma alone |
-| "A routine proteomics run reads only a fraction… a million peptides from 17,717 protein groups and covered a median of about 80 per cent" | 75 | **LIFT** | PRO-033, PRO-034 hold, and both figures are already taken from one line |
-| "about 80 per cent of single-residue variants were seen in protein but only about 20 per cent of the junctions expected from splicing" | 40 | **LIFT, edit** | PRO-035 holds; add that the denominator counts skipped and included forms alike |
-| "Restricted to genes expressed highly enough to be read end to end, detection… rose to about 64 per cent" | 30 | **CUT 30, rewrite** | "read end to end" describes a sequencing depth the line does not report; the line selects on proteomic coverage at a stated transcript-abundance floor |
-| "In those well-covered genes, alternative junctions were detected about as often as constitutive ones" + "On that reading the low overall rate measures the assay" | 75 | **LIFT, edit** | PRO-036 and PRO-037 hold and this is what chapter 13 cites. But "An alternative isoform is harder to find only because it is scarcer" overstates: PRO-200's arithmetic and PRO-216's decay are also causes, so **cut the word "only"** |
-| callout "Why some variants never appear in protein" | 79 | **CUT 79, rewrite** | gives one mechanism where PRO-038 gives two, the first being membrane protein families whose peptides those authors had already called unsuited to the method. And PRO-196 forbids reading non-detection as instability |
-| "The RPS24 gene contributes a protein… three very short exons of 3, 18 and 22 base pairs… changes the last few amino acids" | 70 | **LIFT** | PRO-040, PRO-041 hold |
-| "The exon of 22 base pairs carries a stop codon… keeps a proline, a lysine and a glutamate that the other lacks" | 45 | **LIFT** | PRO-048 holds |
-| "Lysine is a plausible place for this to matter… raise ubiquitination and acetylation as possibilities and do not demonstrate either" | 40 | **LIFT, edit** | PRO-051 holds, but PRO-302 shows the proposal is four years older and from the same laboratory, so it must not read as newly raised |
-| "Where the protein sits gives a second reason for interest. It lies beside the channel through which messenger RNA enters the ribosome." | 25 | **CUT 25, rewrite** | not a structural claim. PRO-304 to PRO-306 trace it to proximity proteomics; PRO-303 is the record to use instead |
-| the naming subsection | 162 | **LIFT, edit** | PRO-052 to PRO-055 hold. PRO-294 is the sharper reason for the refusal and should lead it; PRO-292 and PRO-291 add two more |
-| "Two independent lines of evidence say this is held in place." | 10 | **CUT 10, verify** | the word "independent" needs checking against the two sources' bylines before it is kept |
-| "The increase was confirmed at the protein level in human post-mortem brain from Alzheimer's, Parkinson's and Huntington's disease" | 30 | **CUT 30, rewrite** | this is PRO-060, the abstract's stronger version. PRO-283 is the qualified results line and PRO-284 says the denominator for one of the three cannot be settled |
-| "Most of the arithmetically possible combinations are never built. Eight could be made from three optional exons; three were found." | 22 | **CUT 22, rewrite** | the eight-and-three count belongs to PRO-045's ten-line fragment-analysis arm, not to the 135 lines of PRO-044 beside it. This is the review's "correct figures attached to the wrong comparison arm" |
-| the KRAS paragraph and the fragment-analysis sentence | 70 | **LIFT, edit** | PRO-046, PRO-047 hold |
-| "mutations in it are linked to Diamond-Blackfan anaemia" | 15 | **LIFT, edit** | PRO-061 holds; it is that paper's introduction resting on two earlier references, not a result of the work |
-| callout "Both RPS24 sources need re-checking" | 73 | **CUT 73, rewrite** | says the neurodegeneration work is preprint-only in this corpus. PRO-281 and PRO-282 record that journal versions of **both** are held |
-| closing section | 142 | **LIFT in part, rewrite** | the three-things-on-firmer-ground paragraph survives with PRO-036's condition restored; the closing complaint is now partly measured by PRO-341 to PRO-343 and partly answered in chapter 12, so it must point rather than ask |
-| draft callout | 85 | **CUT 85** | the chapter is no longer a first draft unreviewed by a second reader |
+| "Measured genome-wide in one mouse cell line… 32 per cent… 4 per cent" | 85 | **LIFT, edit** | PRO-021 holds and chapter 13 cites it here. Add that the influence is *implied* from the range of tails |
+| the PTEN paragraph | 90 | **LIFT, edit, move** | PRO-023, 024 hold; moves to `sec-tail-endogenous`. The two larger size classes are statistically indistinguishable |
+| the arsenic paragraph | 120 | **LIFT, move** | PRO-025 to 027 hold; moves to `sec-tail-stress` |
+| "The summary is therefore conditional, and rests on few systems…" | **38** | **CUT** | "few systems" is now false: six more systems are in the file |
+| the ORQAS paragraph | 120 | **LIFT, edit** | PRO-030 to 032 hold; "in human and mouse" narrows to glia and glioma on the human side |
+| "A routine proteomics run reads only a fraction… 17,717 protein groups… 80 per cent" | 75 | **LIFT** | PRO-033, 034 hold, both figures already from one line |
+| "about 80 per cent of single-residue variants… only about 20 per cent of the junctions" | 40 | **LIFT, edit** | PRO-035 holds; add that the denominator counts skipped and included forms alike |
+| "Restricted to genes expressed highly enough to be read end to end…" | **24** | **CUT** | "read end to end" describes a sequencing depth the line does not report |
+| "In those well-covered genes… On that reading the low overall rate measures the assay" | 75 | **LIFT, edit** | PRO-036, 037 hold and chapter 13 cites this. **Cut the word "only"** from "harder to find only because it is scarcer" |
+| callout "Why some variants never appear in protein" | **78** | **CUT** | gives one mechanism where PRO-038 gives two; PRO-196 forbids reading non-detection as instability |
+| "The RPS24 gene contributes a protein… three very short exons of 3, 18 and 22 base pairs" | 70 | **LIFT, edit** | PRO-040 holds; the lengths disagree between three sources and the prose must say so |
+| "They sit at the end of the coding sequence, so including or excluding them changes the last few amino acids…" | **26** | **CUT** | **PRO-041's line gives whereabouts in the gene only.** Recite to PRO-048 or PRO-285. Three readers found this independently and my own brief repeated it |
+| "The exon of 22 base pairs carries a stop codon… a proline, a lysine and a glutamate" | 45 | **LIFT** | PRO-048 holds |
+| "Lysine is a plausible place for this to matter… do not demonstrate either" | 40 | **LIFT, edit** | PRO-051 holds, but PRO-302 shows the proposal is four years older and from the same laboratory |
+| "Where the protein sits gives a second reason… beside the channel through which messenger RNA enters the ribosome." | **23** | **CUT** | not a structural claim; PRO-304 replaces it, PRO-062 only as an attributed suggestion |
+| the naming subsection, less the two rows below | 125 | **LIFT, edit** | PRO-052 to 055 hold; PRO-294, PRO-292 and PRO-291 supply the anchored reasons |
+| "Part of the problem is not editorial, since the reference databases number this gene's exons differently…" | **23** | **CUT** | PRO-054 is **one** database and **some** exons, and its sharper half — one transcript numbered differently between species — is missing |
+| "Settling it would take the annotated transcript and protein sequences rather than the papers." | **14** | **CUT** | the only thing that would settle it is database-only and uncitable, so this reason cannot be given |
+| "and the third across blood and the solid organs" | **9** | **CUT** | heart is a solid organ and leads in the same record; the phrase fights its own sentence |
+| "Two independent lines of evidence say this is held in place." | **11** | **CUT** | "independent" unchecked, and 2.8 against 1.2 per cent differ by over twofold, which "nearly identical" hides |
+| "the two genes behind that result are RPS24 and ATP5F1C" | **10** | **CUT** | the second gene is named in no claim in **either** chapter; a clean promotion request, since both stored quotes carry it |
+| "One of the three forms is largely confined to microglia and rises with age…" | **23** | **CUT** | false of the body — that form leads in blood and several organs — so the scope is *within brain* |
+| "The increase was confirmed at the protein level in human post-mortem brain from Alzheimer's, Parkinson's and Huntington's disease" | **27** | **CUT** | PRO-060 is the abstract's stronger version; PRO-283 is the qualified results line and PRO-284 says one denominator cannot be settled |
+| "which makes the splice choice consequential and not merely correlated" | **10** | **CUT** | the exact clause struck from PRO-050's claim: it is over-expression with splicing never perturbed |
+| "Most of the arithmetically possible combinations are never built. Eight could be made…; three were found" | **21** | **CUT** | the eight-and-three count is the ten-line fragment arm, not the 135 lines beside it |
+| the KRAS paragraph and the fragment-analysis sentence | 70 | **LIFT, edit** | PRO-046 holds; PRO-047 is a capability those authors claim, not something the paper reports doing |
+| "mutations in it are linked to Diamond-Blackfan anaemia" | 15 | **LIFT, edit** | PRO-061 holds as that paper's introduction on two references, not as a result |
+| callout "Both RPS24 sources need re-checking" | **72** | **CUT** | says the neurodegeneration work is preprint-only; journal versions of **both** are held, abstract-only |
+| closing section | 142 | **LIFT in part** | the firmer-ground paragraph survives with PRO-036's condition restored; the closing complaint is now partly measured and partly answered in chapter 12, so it points rather than asks |
+| draft callout | **11** | **CUT** | no longer a first draft unreviewed by a second reader |
 
-**Totals.** Of 2,669 measured words, about **1,315 lift** (some with edits) and
-about **475 are named cuts**, leaving roughly 880 words of lifted-with-edit text
-whose length will move. Nothing is budgeted against text that does not exist:
-every CUT above names the sentence and gives its measured length.
+**Per section: what the writer writes from scratch and what it inherits.**
+
+| section | from the stub | verdict |
+|---|---|---|
+| `sec-what-changes` | 215 words of the partition | **LIFT with edits** |
+| `sec-one-codon` | 110 (the ragged-codon paragraph) | **LIFT with edits**, rest WRITE |
+| `sec-alt-disorder`, `sec-frameshift-tails` | nothing | **WRITE** |
+| `sec-utr-only`, `sec-leader-sets-protein` | 145 | **LIFT with edits** |
+| `sec-start-codon-context` | nothing | **WRITE** |
+| `sec-leader-efficiency` | 95 | **LIFT with edits** |
+| `sec-tail-genomewide` | 85 | **LIFT with edits** |
+| `sec-tail-endogenous` | 90 (PTEN) | **LIFT with edits** |
+| `sec-tail-stress` | 120 (arsenic) | **LIFT** |
+| `sec-tail-against-leader`, `sec-tail-reporter`, `sec-tail-scaffold` | nothing | **WRITE** |
+| `sec-is-it-translated` | 310 | **LIFT with edits** |
+| `sec-two-routes-agree`, `sec-sceptical-pole` | nothing | **WRITE** |
+| `sec-footprint-assignment`, `sec-unannotated-frames`, `sec-digest-reach`, `sec-search-database` | nothing | **WRITE** |
+| all six of block 8 and block 9 | nothing | **WRITE** |
+| `sec-how-much-protein`, `sec-rna-against-protein` | nothing | **WRITE** |
+| `sec-rps24` | 70 | **LIFT with edits** |
+| `sec-rps24-naming` | 125 | **LIFT with edits** |
+| `sec-rps24-regulation` | 145 | **LIFT with edits** |
+| `sec-rps24-consequence` | 85 | **LIFT with edits** |
+| `sec-rps24-cancer` | 85 | **LIFT with edits** |
+| `sec-cltc-microexon` | nothing | **WRITE** |
+| `sec-protein-gap` | 142 | **LIFT in part** |
+
+**Twenty-one of the thirty-six sections are written from nothing**, counted off
+the table above. Four of the chapter's eleven blocks — 6, 7, 8 and 9, the
+assignment, digest, divergence and structure material — have no stub text at
+all.
+
+**What is measured and what is not.** Of the stub's 2,669 words, **523 are
+named cuts, each measured**. The rest lifts, most of it with edits. I give no
+breakdown of the lift side, because the rows above overlap and re-cutting them
+is the writer's job. What matters for the brief's rule is the cut side, and
+**every CUT row names its sentence and gives its measured length**, so no
+section is budgeted against text that does not exist.
+
 
 ---
 
@@ -1300,26 +1447,36 @@ first; the first four each block a sentence the plan asks for.**
    with no claim behind it in either chapter.
 7. **PRO-217's tissue scope.** Note-only, and it is the only tissue scope that
    record has.
-8. **PRO-173's denominator**, PRO-183's two scope facts, **PRO-366's two
+8. **The five a kept dependence needs before its sentence is available.** The
+   shared dataset behind the leader study's control (note-only on PRO-226, and
+   the one relation in the chapter that is a shared *dataset* between papers
+   with no shared authors); the single-laboratory anchor at the worked gene
+   (note-only on PRO-317, and without it the hypoxia evidence cannot be
+   described as to independence at all); the author positions behind PRO-218
+   and PRO-389, without which the prose gets three shared names and no
+   positions; the compared tool's name on PRO-392, which is the only link to
+   the arm that names it; and PRO-386's co-author count, which is a claim edit
+   rather than a promotion.
+9. **PRO-173's denominator**, PRO-183's two scope facts, **PRO-366's two
    line-end qualifiers**, **PRO-229's three filters**, PRO-241's limit on the
    intracellular form, PRO-274's reporter construction, PRO-204's cell line,
    PRO-171's provenance of the protein abundances, PRO-170's mismatched brain
    sub-regions, PRO-216's denominator, and the author positions behind PRO-218
    and PRO-389.
-9. **Two verify-or-amend requests on claims, not promotions.** PRO-386's claim
+10. **Two verify-or-amend requests on claims, not promotions.** PRO-386's claim
    says the group shares "its last author, and two further co-authors" while its
    own note says the documents bear **one** — the claim needs editing, not
    working around. PRO-150's claim prints 1,127 studies "comprising" 903 and
    272, which sum to 1,175. PRO-374's claim says these acceptors are "used
    alternatively" where the note says the abstract's word is *functional*, so
    the prose can use neither.
-10. **One figure caption is wrong in the records.** PRO-383's `figure_idea` asks
+11. **One figure caption is wrong in the records.** PRO-383's `figure_idea` asks
     for "the half of the events that leave a protein", which flips the
     percentages in exactly the way its own note forbids. Chapter 9 found the
     same defect; any figure pass must read each idea against its own note.
 
-**Absences that no promotion can produce**, because no line anchors a negative
-about the whole literature. Each is either written in the book's own voice with
+**Seven absences that no promotion can produce**, because no line anchors a
+negative about the whole literature. Each is either written in the book's own voice with
 the search named, or not written: no study partitions isoform differences three
 ways over a current release; no second-laboratory repeat of the chapter's
 mechanism-to-region partition; no per-isoform protein quantification across many
@@ -1371,9 +1528,9 @@ Listed because the next planner should not inherit it.
 - I said a shared byline included "the earlier paper's last author" and
   "several authors". Only two names are citable; the rest, including the
   last-author position, is note-only.
-- Four routings were wrong: PRO-398, PRO-257, PRO-157 and PRO-309 all belong in
-  a different section from the one I assigned, three of them by their own file
-  headings. PRO-286 and PRO-111 moved too.
+- **Eleven records moved** after the readers checked them: PRO-023, 111, 157,
+  257, 267, 268, 269, 272, 286, 309 and 398. Four were wrong by their own file
+  headings; the rest split a paper or a dependence across two writers.
 - Four section glosses licensed false sentences: `sec-what-changes` on the
   mechanism half, `sec-utr-only` on a gene where the start codon is deleted
   rather than skipped, `sec-functional-evidence` on a record that counts
@@ -1404,6 +1561,17 @@ Listed because the next planner should not inherit it.
   PRO-267 and PRO-269, and the records it bears on are PRO-266 to PRO-269.
 - **LEAD 23 states a correlation of 0.4 where the record states 0.58** — 0.4 is
   a superseded preprint revision's figure, on a line no record cites.
+- **LEAD 62 is wrong twice**: it says one paper was read as a bioRxiv abstract
+  only, when five records read its journal full text and the sixth has been
+  re-anchored onto the same document. **LEAD 6 is superseded** by the record
+  that became the primary for the attribution it reports at second hand.
+  **LEAD 63 and LEAD 15 both say of themselves that they are closed**, and
+  LEAD 63's stated reason is now wrong, because it frames two records as
+  reaching opposite conclusions — the framing deleted from one of them.
+  **LEAD 49 is wrong on its premise**: it attributes to a line a reference mark
+  that two records record as absent. **LEAD 2 is superseded**, its content now
+  being a claim in more detail. **LEAD 4 says two documents were not read; both
+  were**, and nine records rest on them.
 - **LEAD 1 is stale on both halves**: journal versions of both sources are held.
   **LEAD 8 is now false**: it says the chapter's only isoform-specific stability
   result is one gene's hypoxia work, and three frameshift records are also
@@ -1419,7 +1587,7 @@ Listed because the next planner should not inherit it.
   the gate enforces it; it does not. I enforced it by hand and every heading
   passes, but a planner trusting the brief would have believed a check was
   running that is not.
-- **"About 35 to 38 words per record" is two chapters, not the book.** Across
+- **"About 34.7 to 69.9 (measured across all ten written chapters; the orchestrator's brief quoted the two tightest as the range) words per record" is two chapters, not the book.** Across
   all ten finished chapters the figure runs 35.4 to 71.2. Offered as
   calibration, it reads as a target, and it is the bottom of the range.
 
@@ -1469,8 +1637,13 @@ chapter is committed. Chapter 9's defect 9 is the reason: a writer's own
 shingling check passed against the review files while the document that would
 have caught it had been added by a later research pass.
 
-**It does not draw a figure.** Three figures exist with dark variants and each
-stays in a surviving section. Many records carry a `figure_idea` and none is
+**It does not draw a figure, and one existing figure needs a check it has not
+had.** Two readers flagged that the RPS24 figure's caption promises the protein
+terminus each documented exon combination produces — which is the combined
+mapping `sec-rps24-naming` refuses to assert, and which LEAD 0 and PRO-294
+forbid. So the figure may publish what the prose declines. It must be redrawn
+per paper or per species, in each paper's own labels, or re-captioned, before
+the chapter ships. The other two figures stay as they are. Many records carry a `figure_idea` and none is
 commissioned here — one of them, PRO-383's, asks for the arithmetic flip its own
 record's note forbids, which is the same defect chapter 9 found in a record
 created by the pass meant to enforce the bar.

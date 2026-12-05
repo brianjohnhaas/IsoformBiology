@@ -186,6 +186,36 @@ That is the right response to a misaddressed instruction. A block file is one
 agent's work, and a second agent editing it produces exactly the silent
 overwrite the guard exists to prevent.
 
+### The words-per-record range, measured, because I gave planners a false one
+
+I told planners "this book's finished chapters run about 35 to 38 words per
+record" as calibration. **That is the two tightest chapters of ten, presented as
+the norm.** Measured across all ten written chapters:
+
+| chapter | words per record |
+|---|---:|
+| neuro, Mendelian | 34.7 |
+| catalogues | 37.0 |
+| plants, fungi, other | 40.5 |
+| technology arc | 41.8 |
+| animals | 46.0 |
+| proteoforms, drugs | 46.0 |
+| single-cell, spatial | 48.1 |
+| long reads | 51.8 |
+| cancer | 64.2 |
+| foundations | 69.9 |
+
+**The range is 34.7 to 69.9 and the shape is not a norm with outliers** — it is
+spread evenly across the whole span. A planner that took my figure literally
+would have under-budgeted by up to half, and one of them said so and checked.
+
+So: a density figure is a diagnostic, never a target. **What determines the
+number is how many of a chapter's records state a measured quantity that needs
+its denominator in the sentence, against how many are a single clause of scope
+or method.** A chapter whose records are mostly one-clause bounds runs lean; one
+whose records each carry a figure, a denominator and a caveat runs heavy. Count
+that split before quoting any density at all.
+
 ### What `check_style.py` actually enforces, because I have mis-stated it
 
 I told several planners it caps headings at 50 characters. **It does not.** It

@@ -94,3 +94,9 @@ Four reviewers also reported catching and correcting their own earlier errors
 before handing back — a flag the source cut against, a "cannot check" an
 abstracts grep refuted, a no-shared-authors claim an intersection disproved.
 That is the pass working as intended.
+
+## SCOPE, added 2026-12-05 by a planner that checked
+
+**Everything in this file is established for 355 records, not the 366 the file now holds.** The remaining 11 were added by later corrections and promotion passes and have **never been read against their sources by a block reviewer**. Each verifies byte-exact and each was written from lines its own pass dumped and read, which is not the same as a second reader checking the claim against the source.
+
+That matters most where those late records carry an argument. In chapter 10 seven of them are byline comparisons on which the chapter's whole dependence case rests.

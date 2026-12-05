@@ -99,3 +99,9 @@ instructions. In at least three cases the truncated view produced a finding that
 reading the line whole then destroyed, and in one case replaced with a better
 finding about a methods line rather than a figure caption. **Every one was caught
 by the agent that made it**, which is what makes these reports usable.
+
+## SCOPE, added 2026-12-05 by a planner that checked
+
+**Everything in this file is established for 316 records, not the 334 the file now holds.** The remaining 18 were added by later corrections and promotion passes and have **never been read against their sources by a block reviewer**. Each verifies byte-exact and each was written from lines its own pass dumped and read, which is not the same as a second reader checking the claim against the source.
+
+That matters most where those late records carry an argument. In chapter 10 seven of them are byline comparisons on which the chapter's whole dependence case rests.
