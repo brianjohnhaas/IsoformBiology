@@ -181,7 +181,28 @@ claims about the evidence. Have it write to a file. One agent over 120,000
 words will thin out, so consider one per part. Verify every finding against the
 records before applying anything.
 
-## Two things the user should decide
+## The two decisions the user made, 2026-12-04
+
+Both were put to the user and both were answered, so neither is open any longer.
+
+- **Chapters 2 and 3 are to be deepened**, rather than holding chapters 9 to 11
+  down to make the proportions work. "Across the tree of life" is the book's
+  centre by the user's own instruction, and chapter 2 at 7,539 words is
+  currently its shortest deepened chapter. This is a research pass and then a
+  writing pass on both, and it is the largest remaining piece of work in the
+  book. It is not yet started and it is not blocking anything else.
+- **The word-count target is raised to 145,000 to 160,000**, rather than
+  selecting records to stay near 115,000. `CONTRIBUTING.md` now carries the
+  arithmetic.
+
+**And one instruction that qualifies the second.** Text must be meaningful and
+purposeful; the raised target is not permission to add words. The failure it
+names is a record written up because it exists rather than because something in
+the chapter depends on it. Chapter 8 was edited on exactly that test after it
+was written, by an editor whose only job was to find what carried no argument.
+Every chapter from here gets the same pass.
+
+## Superseded: what the user was asked
 
 - **Chapter 2 is the book's centre by the user's own instruction, and it is its
   shortest deepened chapter at 7,539 words.** Chapter 1 at 18,729 nearly equals

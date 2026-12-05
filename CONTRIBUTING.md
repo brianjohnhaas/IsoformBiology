@@ -24,10 +24,32 @@ traced to the lines it came from.
 
 **Depth is set by the subject, and the book is sized like a book.** A specialist
 scientific book of this kind runs 70,000 to 85,000 words, which is the figure
-this file carried while the book stood at about 59,000. It is now about 67,000
-with six chapters still to deepen, and **the target has been raised to 105,000
-to 115,000 because the evidence set the length rather than the other way
-round.**
+this file carried while the book stood at about 59,000. That became 105,000 to
+115,000, and on 2026-12-04 the author raised it again, to **145,000 to 160,000**,
+because the evidence set the length rather than the other way round.
+
+The same decision settled the proportions question. Chapters 2 and 3, "Across
+the tree of life", are **to be deepened** rather than held where they are, so the
+part of the book the author calls its centre stops being its shortest deepened
+part. That is a research pass and a writing pass on both, and it is the single
+largest remaining piece of work in the book.
+
+**The arithmetic behind 145,000 to 160,000**, so a later maintainer can disagree
+with it on the merits. The book stands at about 108,000 with chapter 8 written.
+Chapters 9, 10 and 11 hold 989 reviewed records between them and, at the
+measured rate, add 28,000 to 34,000. Chapter 13 restates the home chapters'
+figures and roughly trebles to about 3,000. Deepening chapters 2 and 3 to the
+depth their subject asks for adds about 10,000 more. The total lands near
+150,000, with the range carrying the uncertainty in the per-record rate.
+
+**What the raised target does not license.** It is not permission to add text.
+The author's instruction on 2026-12-04 was that text must be meaningful and
+purposeful, and the failure it names is a record written up because it exists
+rather than because something in the chapter depends on it. A target that cannot
+be hit without padding is the wrong target; so is a chapter that reaches a
+target by reporting every record it holds. Chapter 8 was written at 13,357 words
+from 226 records and then edited down on exactly this test, by asking an editor
+whose only job was to find what carried no argument.
 
 The reasoning, so that a later maintainer can disagree with it on the merits.
 The deepening pass turns reviewed claim records into prose at a measured rate of
@@ -54,17 +76,21 @@ Working targets, not gates:
 
 | Unit | Now | Target |
 |---|---|---|
-| Whole book | about 67,000 words | 105,000 to 115,000 |
+| Whole book | about 108,000 words | 145,000 to 160,000 |
 | Chapter, not yet deepened | 1,680 to 2,550 words | 8,000 to 11,000 |
 | Section | 150 to 350 words | 600 to 750 |
-| Claim records | 1,957 | roughly 2,600 |
+| Claim records | 2,916 | roughly 3,200 |
 
-Six chapters are now at or past the per-chapter target: 12 at 5,669 words, 5 at
-6,634, 2 at 7,539, 4 at 9,546, 6 at 10,070 and 3 at 12,906. Chapters 2, 3 and 6
-are a deliberate exception to it. "Across the tree of life" is the part of the
-book most worth growing, so depth there is limited by the evidence rather than
-by a word count, and the selection criterion is how well a case is evidenced
-rather than how many cases are covered.
+Eight chapters are now at or past the per-chapter target: 12 at 6,300 words, 5 at
+6,634, 2 at 7,539, 4 at 9,662, 6 at 10,465, 3 at 12,906, 7 at 13,446 and 8 at
+about 13,000. Chapter 1 sits well past it at 18,729.
+
+Chapters 2 and 3 are the ones that now break the pattern, and not in the
+direction this file intended. "Across the tree of life" is the part of the book
+most worth growing, and chapter 2 is the shortest deepened chapter in it.
+Deepening both is the decision recorded above. Depth there is limited by the
+evidence rather than by a word count, and the selection criterion is how well a
+case is evidenced rather than how many cases are covered.
 
 **The per-record rate is now measured rather than estimated.** Chapter 4 went
 from 1,708 words to 9,546 from 231 reviewed records, which is **41 words of prose
