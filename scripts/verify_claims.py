@@ -259,7 +259,7 @@ def main() -> int:
         else sorted((ROOT / "research").glob("*.yml"))
     )
 
-    total = problems = 0
+    total = problems = patches = 0
     seen_ids: dict[str, str] = {}
 
     for path in targets:
@@ -277,6 +277,30 @@ def main() -> int:
 
             ev = c.get("evidence") or {}
             src = c.get("source") or {}
+
+            # A PATCH: a record carrying neither source nor evidence, which a
+            # corrections or promotion pass writes when it changes only a note.
+            # merge_blocks.py applies its named keys and leaves the rest, so the
+            # record in the research file keeps its source, quote and anchor and
+            # there is nothing here to verify.
+            #
+            # This block exists because its absence pushed an agent toward the
+            # dangerous form. The patch form is the SAFE one, since it cannot
+            # overwrite a field it does not carry, but it made this script
+            # report one problem per patch, so a pass with thirty note-only
+            # amendments either accepted thirty false failures or sent thirty
+            # whole records instead. The second is what nearly destroyed six
+            # records on chapter 8, and merge_blocks.py's docstring says so. A
+            # verifier that penalises the safe form is a verifier that causes
+            # the accident it cannot see.
+            if not src and not ev:
+                if not c.get("id"):
+                    print(f"  [X] <no id>\n        a patch with no id")
+                    problems += 1
+                else:
+                    patches += 1
+                continue
+
             quote = norm(str(ev.get("quote", "")))
             lines = str(ev.get("lines", ""))
             doc_id = str(src.get("doc_id", ""))
@@ -335,7 +359,10 @@ def main() -> int:
                 for f in fails:
                     print(f"        {f}")
 
-    print(f"\n{total} claims checked, {problems} with problems.")
+    checked = total - patches
+    print(f"\n{checked} claims checked, {problems} with problems."
+          + (f" {patches} note-only patch(es) carried no source or evidence "
+             f"and were skipped." if patches else ""))
     if problems:
         print("Fix or drop every flagged claim. A claim that fails here is not citable.")
 

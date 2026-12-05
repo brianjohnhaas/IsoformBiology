@@ -96,6 +96,13 @@ def main() -> int:
             # exactly what this script was about to do to six records on the
             # chapter 8 promotion pass. So patch the named keys and leave the
             # rest, and say which it was in the report.
+            # A patch is the SAFE form for a note-only amendment and should be
+            # the default for one: it cannot overwrite a field it does not
+            # carry. verify_claims.py now recognises one and skips it rather
+            # than reporting a missing quote, which it used to, and that false
+            # failure is why a promotion pass sent thirty whole records instead
+            # of thirty patches on 2026-12-05. Wholesale replacement is what
+            # nearly destroyed six records on chapter 8.
             patch = not (c.get("source") or c.get("evidence"))
             if cid in by_id:
                 old = base["claims"][by_id[cid]]
