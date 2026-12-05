@@ -241,3 +241,37 @@ moved its over-claims to the most prominent line on the page.
 This is the second heading defect in this chapter. The other was a heading
 sitting inline in a paragraph, which rendered 437 words as prose with no section
 of their own.
+
+# Two more corrections, and the first is the same error I was fixing
+
+## The animal end of the three-way result is hedged too
+
+My trap said the retention-against-skipping contrast is "reversed in the 13
+animals", and warned in the same breath that calling plants the retention end
+overstates them. **The animal half is no better supported.** The record's line
+reads "much more frequent, sometimes in greater numbers", and the plan's own trap
+says a writer wanting the stronger form has no record for it.
+
+So I corrected one end of the result while overstating the other, one clause
+over. The writer wrote the hedged form. **The three-way shape of the finding is
+real; the word "reversed" is mine, not the paper's.**
+
+## Not writing the mirror is not the same as saying it was declined
+
+My trap said the keystone survey "explicitly declines the intron-retention
+mirror". That refusal is recorded in a boundary ruling of mine and in the plan.
+**It is in no claim.**
+
+The writer drew the right distinction: because no record anchors the mirror, the
+chapter does not write the mirror. But **the chapter also may not write that the
+authors declined it**, because that is a statement about what a paper says and
+needs its own anchored claim.
+
+**The rule: an absent claim licenses silence, never a sentence about the
+absence.** "No record supports X" tells you not to write X. It does not give you
+"the authors did not find X", "the authors declined X", or "X remains untested",
+each of which is a new assertion about the literature needing its own evidence.
+
+This is the subtlest version of the defect every review of this book has found,
+and it is the one most likely to survive a gate: the sentence is cautious in
+tone and unsupported in fact.
