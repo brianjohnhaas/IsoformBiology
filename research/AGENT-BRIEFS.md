@@ -52,6 +52,19 @@ else writes the book prose from your records and will never see the source text.
   institutional claim is about the block and the "same people" step is this
   project's reading, not the document's.
 
+### The research notes are organised by topic, not by id range
+
+`research/reviews/notes-ch*.md` has one section per research agent, and each
+agent worked a subject rather than a block of ids. So a section spans the file:
+on chapter 10 one covers VAR-012 to VAR-219, another VAR-027 to VAR-327, another
+VAR-033 to VAR-452. **Read the whole file and verify whatever touches your
+records.** Do not expect a section to match your block, and if a dispatch hands
+you one, check that it does before working through it.
+
+Two reviewers on 2026-12-05 were handed the wrong section each. Both said so in
+their first paragraph, reviewed their own block, and verified the named section
+anyway. That is the right response, and it is the reason the error cost nothing.
+
 ### If you rewrite a claim, word-diff it against the previous text
 
 No gate can see a dropped word in a claim, and none ever will. A claim is this
