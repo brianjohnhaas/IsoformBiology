@@ -128,7 +128,7 @@ Anyone writing "the catalogue excludes them because they were shown to mislead
 software" must carry both facts.
 
 ### Two sources the chapter reads as agreeing actually overlap
-**CAT-365 to CAT-368 are GENCODE assessing GENCODE**, and that paper's first
+**CAT-366 to CAT-368 are GENCODE assessing GENCODE (CAT-365 was dropped on 2026-12-05 as a duplicate of CAT-133, and CAT-367 never existed)**, and that paper's first
 author **co-authored the review the chapter's closing argument rests on.** The
 chapter currently reads as though two independent sources agree about the
 trade-off.
