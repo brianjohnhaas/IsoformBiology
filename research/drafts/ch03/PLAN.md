@@ -59,7 +59,18 @@ alternative splicing in their own words, and one of them states the disanalogy:
 the DNA is only cut and capped, not rejoined. In one diplomonad a heat-shock
 gene is assembled from two open reading frames 777 kilobases apart.
 
-**Four. More isoforms means more regulation.** This is the assumption the
+**Four. More isoforms means more protein variety.** (This assumption was
+stated as "more isoforms means more regulation" in the first version of this
+plan. A writer found that wrong at the records: one of the two answering
+records states that the re-annotation **confirmed that environmental cues
+regulate it**, so that fungus is not a counterexample to regulation at all.
+Both answering records refute **proteome expansion**, in their authors' own
+words: "an inefficient way to vary a proteome", and "a route to transcript
+turnover rather than to proteome expansion". The ciliate half does not answer
+the regulation question either, because the chapter declines to pick between
+the regulatory and the error readings. The assumption as now named is the one
+the chapter tests and refutes, and it is the more interesting claim.) This is
+the assumption the
 chapter already tests best, and the answer is no twice over. The intron-richest
 fungus has nearly every expressed gene alternatively spliced and its own
 authors call that an inefficient way to vary a proteome; what the retained

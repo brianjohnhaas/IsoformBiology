@@ -39,11 +39,17 @@ def prose_words(text: str) -> int:
         if in_code:
             continue
         if in_caption:
-            if ")" in ln:
+            # A caption ends at the "](target)" that closes the image syntax,
+            # not at any stray ")" in its own prose.
+            if "](" in ln:
                 in_caption = False
             continue
         if CAPTION.match(ln):
-            if ln.count("(") > ln.count(")"):
+            # A caption that does not close on its own line continues onto the
+            # next ones. Testing paren balance misses the common case where the
+            # opening line holds no paren at all, which silently counted a
+            # multi-line caption's 2nd and later lines as body prose.
+            if "](" not in ln:
                 in_caption = True
             continue
         if DIVFENCE.match(ln) or TABLEROW.match(ln) or ATTRS.match(ln):
