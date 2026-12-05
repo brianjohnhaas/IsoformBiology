@@ -1,5 +1,30 @@
 # Contributing
 
+## Run the seven checks CI runs, before pushing
+
+CI runs exactly these, in this order, and the bibliography check comes before
+the render, so a stale bibliography stops the book from building at all:
+
+    python3 scripts/check_overlap.py
+    python3 scripts/check_claim_echo.py
+    python3 scripts/build_bib.py --check
+    python3 scripts/check_citations.py
+    python3 scripts/check_figures.py
+    python3 scripts/check_style.py
+    python3 scripts/check_accounting.py
+
+**`references.bib` is derived from `research/*.yml` and must never be edited by
+hand.** Seven builds failed on 2026-12-05 because a merge changed the records
+and left the bibliography behind. `merge_blocks.py` now rebuilds it as part of
+the write that invalidates it, so the usual way to get a stale bibliography is
+to edit a record's `source` without going through that tool. If you do, run
+`python3 scripts/build_bib.py` and commit the result.
+
+The local-only checks are not in CI and are worth running on anything you
+touch: `verify_claims.py` (every stored quote against its source, slow because
+it reads the corpus), `check_claim_digits.py`, `check_stale_notes.py`,
+`check_review_leak.py`, `check_external_overlap.py`, `check_copyedit.py`.
+
 ## The one rule that matters most
 
 **Nobody writes book prose while looking at source prose.**
