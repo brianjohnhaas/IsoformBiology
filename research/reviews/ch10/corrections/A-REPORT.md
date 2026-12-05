@@ -1,7 +1,7 @@
 # Corrections to VAR-001..036, and what still needs a decision
 
 Block A of chapter 10. Patch file: `research/reviews/ch10/corrections/A.yml` —
-**30 whole records, 6 note-only patches, 1 new record, 3 leads**. Nothing in
+**30 whole records, 6 note-only patches, 1 new record, 2 leads**. Nothing in
 `research/` outside `research/reviews/ch10/corrections/` was written.
 
 Patches (note only): VAR-011, VAR-014, VAR-016, VAR-020, VAR-021, VAR-030.
@@ -86,7 +86,7 @@ correct, so I left it: a twelve-record metadata fix for one pass to do at once.
 
 VAR-281's note says those two "cite the medRxiv preprint doi
 10.1101/2023.02.24.23286431 under the same bibkey". They do not, and did not
-before this pass: both carry the published AJHG DOI. VAL-281 is outside my block.
+before this pass: both carry the published AJHG DOI. VAR-281 is outside my block.
 
 ### 6. `PMC9842386` L67's pairing is declared on neither record, and the other side is not mine
 
@@ -96,9 +96,16 @@ left that observation out of VAR-015's note and put it here, because if whoever
 owns VAR-124 adds the declaration, a note of mine complaining of its absence
 would go stale on merge.
 
-Same for the other four one-sided pairs: **VAR-423, VAR-424 and VAR-382 declare
-only by description** ("the chapter's existing record on this document"), not by
-id, and **VAR-170 and VAR-282 not at all.** All five are outside my block.
+Same for the other one-sided pairs: **VAR-423, VAR-424 and VAR-382 declare only
+by description** ("the chapter's existing record on this document"), not by id,
+and **VAR-170 and VAR-282 not at all.** All five are outside my block.
+
+**Two further pairs exist because of this pass**, and their other side is also
+not mine: widening VAR-009 to L22 pairs it with **VAR-168**, and widening
+VAR-012 to L18 pairs it with **VAR-175**. I declared both on my side and checked
+the offsets (VAR-168's quote sits at 1578 on L22, VAR-009's on L26; VAR-175's at
+1324 on L18, VAR-012's on L27). A dry run over all five block files in this
+directory confirms those two are the only anchors my widening created.
 
 ### 7. VAR-103 asserts an independence inference inside a claim
 
@@ -192,9 +199,11 @@ Everything else was tiered from lines I opened and read whole.
 
 ## Notes: 7 of 36 before, 37 of 37 after, with each caveat's kind marked
 
-15 records carry an explicit `kind 1` / `kind 2` / `kind 3` label. No sibling
-corrections file in this directory marks kinds at all, so there was no house form
-to follow; I used the bare words so the labels are greppable.
+**18 of the 37 records carry an explicit `kind 1` / `kind 2` / `kind 3`
+label** — every note that holds a caveat beyond its tier and the facts behind
+it. The other 19 carry a tier plus anchored facts and have no caveat to label.
+No sibling corrections file in this directory marks kinds at all, so there was
+no house form to follow; I used the bare words so the labels are greppable.
 
 - **Kind 1, a missing fact — anchored, not left in a note.** The byline overlap
   (promoted to VAR-037). The single-company affiliation behind VAR-025 and
@@ -251,14 +260,47 @@ to follow; I used the bare words so the labels are greppable.
 - **VAR-004, VAR-006, VAR-007, VAR-008 and VAR-024 keep the GTEx preprint DOI**,
   as `ALLOCATION.md` requires. The published version is held only as an abstract
   (doc 18761881, verified from its own metadata), so no figure in those five can
-  be re-checked against published text. Lead 3 records it.
+  be re-checked against published text. **I drafted a lead for this and then
+  dropped it**: the base file's own `leads` section already records doc 18761881
+  in more detail, including that `PMC7737656` is not in the corpus, so appending
+  mine would have merged a duplicate. Two leads ship, not three.
 - **No DOI was re-pointed on any record that kept its source.** The one DOI that
   changed is VAR-029's, because its source was replaced wholesale (decision 2).
 - **The duplicated author entries on VAR-027 and VAR-028** — decision 4.
-- **`check_claim_digits` reports one hit, VAR-006, "not on the cited lines: 8".**
-  That is the `8` of "GTEx v8", a release label and not a measurement.
+- **The inherited byline typos.** The GTEx author field carries `Gaamzon, E. R.`
+  and `Segrc, A. V.`; I read `bio_f292f4666c1a` L2 whole and both misspellings
+  are in the document's own byline, so the records copy their source faithfully.
+  They will reach `references.bib`. Fixing them means overriding a source, which
+  is not a corrections-pass call, and it would have to be done on all ten GTEx
+  records at once.
+- **`ALLOCATION.md`'s regeneration snippet cannot see four of this block's
+  preprint records.** It filters on a `bio_` doc_id prefix, and VAR-020/VAR-021
+  are `PMC11581093` while VAR-027/VAR-028 are `med_0ed2036e6c0d`, so none of the
+  four appears in its "read in one version, cited as another" list. The records
+  are right and the snippet is narrow; it is a change to `ALLOCATION.md`, which
+  is outside this directory.
+- **VAR-007 still opens "GTEx v8's own reading".** `ALLOCATION.md` says prose
+  must not describe a preprint-only source as published, and that phrasing reads
+  as the consortium's published paper. It is accurate to the document, the
+  record declares `preprint: true`, and the claim is a statement about what the
+  consortium says, so I did not reword it; it is a question for the prose
+  reviewer rather than a defect in the record.
+- **VAR-005's topic still reads `KEYSTONE - ...`.** I removed the "early and
+  influential" judgement from its claim and the "keystone" judgement from
+  VAR-010's, so the editorial marker in this topic is now the only place that
+  assessment survives. Topics are the file's own routing labels rather than
+  claims, and other records may be keyed to it, so I left it and flag it as a
+  decision.
+- **The review's two "cannot check" items are still unchecked.** Whether the
+  isoTWAS heritability-mediation estimator is the same as VAR-003's would need
+  the two methods sections read side by side, and VAR-364's byline is outside my
+  block. Neither bears on a claim of mine.
+- **`check_claim_digits` reports three hits, VAR-006, VAR-007 and VAR-008, each
+  "not on the cited lines: 8".** In all three that is the `8` of "GTEx v8", a
+  release label and not a measurement. The other GTEx records escape the check
+  only because a bare 8 happens to appear on their cited lines.
 
-## Four facts I re-read rather than take from the review
+## Six facts I re-read rather than take from the review
 
 The shingle check catches copied wording, not restated facts, so each of these
 was opened:
@@ -281,9 +323,34 @@ classes' overlap to supplementary figures this corpus does not hold. The claim's
 absence is therefore **scoped to the cited line** ("gave on that line no
 figure"), not asserted of the whole paper, which is what the earlier draft did.
 
-For VAR-013 the claim now names the training panel exactly as the line does,
-GEUVADIS. My earlier draft called it "an external lymphoblastoid panel"; the word
-lymphoblastoid came from memory, and the line says nothing about tissue.
+Two claim errors of my own, caught the same way and fixed:
+
+- **VAR-013** named "an external lymphoblastoid panel" and then "a
+  summary-statistic transcriptome-wide association test". Neither word is on
+  L41: the line names GEUVADIS and S-PrediXcan and says nothing about tissue.
+  Both now follow the line, and the tier string with them.
+- **VAR-003** asserted that the source never says what its plus-or-minus term
+  is. That was false, and came of reading only the abstract line. A case-spelled
+  within-document grep returns `standard error` on a dozen lines of
+  `PMC7276299`, and **L24** says these authors obtain the standard error of
+  every quantity they report by jackknifing over blocks of SNPs. L24 is now
+  cited and the claim states it. This is the defect this pass was most at risk
+  of: a confident absence, stated from one line of a 250-line paper.
+
+Two more claim scopings in the same vein:
+
+- **VAR-024** no longer prints the 0.82. `bio_f292f4666c1a` L112 puts a
+  reference marker straight after that figure, so it may be a result the
+  consortium is citing rather than measuring, and I could not settle which from
+  the reference list. The claim keeps the -0.05, which carries no marker and
+  points at this paper's own supplementary figure, and the note says why the
+  other figure is absent.
+- **VAR-032** now attaches the 514 samples to the subtype centroids and names
+  the separate 304 behind the risk model, both from L16. The earlier draft
+  attached 514 to the whole test, which L16 does not support.
+- **VAR-023** says the lead variants are *enriched* near the site, which is the
+  line's own statistical verb; an intermediate draft of mine had weakened it to
+  "falling near".
 
 ## Self-checks
 
@@ -295,14 +362,15 @@ all 355 stored quotes in the research file, and `A.md`, `SUMMARY.md` and
 
 The first run found **325 shingles that were not already this project's own
 prose** — overwhelmingly reviewer paraphrase, in about twenty notes, plus eight
-claims carrying source-line wording. I reworked all of it over six passes. **The
-residue is 92 shingles, in three categories, all of them legitimate:**
+claims carrying source-line wording. I reworked all of it over seven passes; the
+last pass caught one more, VAR-003's claim having picked up six words of L24.
+**The residue is 89 shingles, in three categories, all of them legitimate:**
 
 | residue | spans | fields |
 |---|---|---|
 | a source document's own title, in `source.title` | 83 | VAR-027, VAR-028, VAR-029, VAR-034, VAR-035, VAR-036 |
 | an author-name list in byline order | 5 | VAR-014 note, VAR-037 claim |
-| a run of record ids | 4 | VAR-037 note, lead 3 |
+| a run of record ids | 1 | VAR-037 note |
 
 No remaining shingle is a sentence from a paper or from a reviewer.
 `check_claim_echo.py` separately caught three claims of mine reusing eight words
@@ -328,10 +396,11 @@ finding rests on the truncated read.
 |---|---|
 | `verify_claims.py` | 31 claims checked, 0 problems; 6 patches skipped |
 | `check_claim_echo.py` | 37 checked, 0 reusing a quote at 8 words |
-| `check_claim_digits.py` | 26 checked, 1 hit (VAR-006, the "v8" label) |
+| `check_claim_digits.py` | 26 checked, 3 hits (VAR-006, VAR-007, VAR-008 — each the "8" of the release label "GTEx v8") |
 | `check_stale_notes.py` on the block | 0 |
 | `merge_blocks.py --dry-run` | 1 added, 36 replaced, 356 total, 0 problems |
 | `check_stale_notes.py` on a scratch merge | 3, all pre-existing and outside this block (VAR-272, VAR-314, VAR-449); identical to the base file's own 3 |
+| `merge_blocks.py --dry-run` with all five block files | 9 added, 234 replaced, 364 total, **0 problems, no duplicate id** — so VAR-037 collides with nothing a sibling adds |
 
 The merge was rehearsed on copies of both files in the scratch directory, so
 `A.yml` carries no `.merged` marker and the real merge will not be refused.
@@ -380,3 +449,49 @@ legitimate-residue category:
   previous claim — VAR-025.
 
 None is a sentence from a paper.
+
+## Every record changed, and the lines opened first
+
+| record | form | fields changed | lines read before changing it |
+|---|---|---|---|
+| VAR-001 | whole | `claim,note` | PMC9842386 L40,L41 |
+| VAR-002 | whole | `anchor,claim,lines,note` | PMC9842386 L40,L41 |
+| VAR-003 | whole | `anchor,claim,lines,note` | PMC7276299 L10,L24 + grep |
+| VAR-004 | whole | `claim,note` | bio_f292f4666c1a L128-L134 + grep |
+| VAR-005 | whole | `claim,note` | 59002764 L1 + meta; PMC5182069 absent |
+| VAR-006 | whole | `anchor,claim,lines,note` | bio_f292f4666c1a L128,L130,L131 |
+| VAR-007 | whole | `claim,note,topic` | bio_f292f4666c1a L131,L132 |
+| VAR-008 | whole | `anchor,claim,lines,note` | bio_f292f4666c1a L132,L134,L152 |
+| VAR-009 | whole | `anchor,claim,lines,note` | PMC9470536 L9,L22,L26,L41 |
+| VAR-010 | whole | `claim,note` | PMC9470536 L9,L41; L3,L6 byline |
+| VAR-011 | patch | `note` | PMC9470536 L29 |
+| VAR-012 | whole | `anchor,claim,lines,note` | PMC7851174 L18,L27; L3 byline |
+| VAR-013 | whole | `claim,note` | PMC5742080 L41,L2 + meta |
+| VAR-014 | patch | `note` | med_c1a89028787d L2,L3,L38 |
+| VAR-015 | whole | `claim,note,topic` | PMC9842386 L19,L63,L64,L67 |
+| VAR-016 | patch | `note` | PMC12060498 L20,L50,L74 |
+| VAR-017 | whole | `claim,note` | PMC12060498 L27 |
+| VAR-018 | whole | `claim,note` | PMC12060498 L39,L55 |
+| VAR-019 | whole | `anchor,claim,lines,note` | PMC12660940 L23,L54,L89 |
+| VAR-020 | patch | `note` | PMC11581093 L10,L25; PMC12449480 L36 |
+| VAR-021 | patch | `note` | PMC11581093 L10 |
+| VAR-022 | whole | `claim,note` | PMC12060498 L29 |
+| VAR-023 | whole | `claim,note` | PMC7338057 L25 |
+| VAR-024 | whole | `claim,note` | bio_f292f4666c1a L112 + ref grep |
+| VAR-025 | whole | `anchor,claim,lines,note` | PMC8059334 L3,L4,L50,L51 |
+| VAR-026 | whole | `claim,note` | PMC8059334 L50 |
+| VAR-027 | whole | `claim,note,title` | med_0ed2036e6c0d L2,L15,L18; 165536344 meta |
+| VAR-028 | whole | `note,title` | med_0ed2036e6c0d L2,L55; 165536344 meta |
+| VAR-029 | whole | `anchor,claim,confidence,lines,note,quote,source,text_access` | 17046753 L1 + meta; PMC8960934 L34,L36,L77 |
+| VAR-030 | patch | `note` | PMC8960934 L19 |
+| VAR-031 | whole | `claim,note` | PMC4006732 L3,L10,L13,L15 |
+| VAR-032 | whole | `anchor,claim,lines,note` | PMC4546262 L3,L4,L14,L16,L20,L26 |
+| VAR-033 | whole | `claim,note` | PMC12170858 L3,L4,L17 |
+| VAR-034 | whole | `anchor,claim,lines,note` | PMC12076812 L1,L24 |
+| VAR-035 | whole | `claim,note` | PMC12076812 L21 |
+| VAR-036 | whole | `claim,note` | PMC12076812 L25 + grep |
+| VAR-037 | new | `all` | med_c1a89028787d L2,L3; PMC9470536 L3,L6 |
+
+Every line in the right-hand column was opened with `paperclip cat --lines N-N`
+and read whole. Greps noted there were case-spelled within-document greps, never
+`-i`, and nothing was piped through a truncating command (one slip, disclosed above).

@@ -75,8 +75,8 @@ claims:
 - id: VAR-003
   claim: 'Applying mediated expression score regression to 42 traits and GTEx cis-eQTL data from 48 tissues,
     only 11 per cent of heritability, reported as 11 plus or minus 2 per cent and averaged over the traits,
-    was mediated by assayed gene expression levels; the source does not say whether that plus-or-minus
-    term is a standard error or an interval.
+    was mediated by assayed gene expression levels, the error term being a standard error these authors
+    compute by a jackknife over SNP blocks.
 
     '
   topic: fraction of complex-trait heritability mediated by assayed gene expression (MESC)
@@ -91,8 +91,8 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L10
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC7276299#L10
+    lines: L10,L24
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7276299#L10,L24
     quote: 'Averaging across traits, only 11±2% of heritability was mediated by assayed gene expression
       levels
 
@@ -104,11 +104,14 @@ claims:
 
     '
   note: 'tier: trait-wide estimate of expression-mediated heritability by a newly introduced estimator.
-    Both qualifiers that used to sit here as rules for the prose - that the figure is an average and not
-    a per-trait value, and that the plus-or-minus term is unnamed - are now inside the claim sentence,
-    which is SCHEMA''s remedy for a kind 2 note: the reading that would test two such estimates for overlap
-    is no longer available to a reader of the claim. The expression side is bulk-tissue cis-eQTL summary
-    statistics from one resource, which bounds what ''assayed'' covers.'
+    Both qualifiers that used to sit here as rules for the prose are now inside the claim, which is SCHEMA''s
+    remedy for a kind 2 note: that the figure is a mean over the traits and not a per-trait value, and
+    what the error term actually is. On the second, an earlier draft of this correction had the claim
+    assert that the source never names that term. It was false, and it came of reading only the abstract
+    line: a case-spelled within-document grep returns standard error on a dozen lines, and L24 says these
+    authors jackknife over blocks of SNPs for the standard errors of every quantity they report. L24 is
+    now cited and the claim states it. The expression side is bulk-tissue cis-eQTL summary statistics
+    from one resource, which bounds what ''assayed'' covers.'
 - id: VAR-004
   claim: 'Over 5,385 GWAS associations spread across 1,167 loci, taken from LD blocks treated as approximately
     independent and spanning 87 complex traits, GTEx v8 put 43 per cent of them as colocalizing with a
@@ -451,11 +454,10 @@ claims:
     this record is implicitly contrasted with, Diego Garrido-Martin and Roderic Guigo, which I read at
     PMC7851174 L3 and bio_f292f4666c1a L2.'
 - id: VAR-013
-  claim: 'A summary-statistic transcriptome-wide association test of rheumatoid arthritis, run on intron-excision
-    phenotypes predicted by models fitted to GEUVADIS data, named 18 putative disease genes once the extended
-    MHC region was excluded, 13 of which the same test run on predicted gene expression levels did not
-    name, although those authors report that neither set came out enriched for any functional category
-    overall.
+  claim: 'An S-PrediXcan association test of rheumatoid arthritis, run on intron-excision phenotypes predicted
+    by models fitted to GEUVADIS data, named 18 putative disease genes once the extended MHC region was
+    excluded, 13 of which the same test run on predicted gene expression levels did not name, although
+    those authors report that neither set came out enriched for any functional category overall.
 
     '
   topic: splicing-based versus expression-based TWAS in rheumatoid arthritis (LeafCutter)
@@ -478,9 +480,9 @@ claims:
 
       '
   confidence: high
-  note: 'tier: summary-statistic association test on phenotypes predicted from an external training panel.
-    Three things the earlier claim left out sit on the cited line and are now in it. The gene count is
-    a count taken after the extended MHC region was removed, a qualifier the record''s own audit quote
+  note: 'tier: S-PrediXcan association test on splicing phenotypes predicted from a separately fitted
+    model. Three things the earlier claim left out sit on the cited line and are now in it. The gene count
+    is a count taken after the extended MHC region was removed, a qualifier the record''s own audit quote
     already carried while its claim did not. Its splicing phenotypes came out of models fitted to a dataset
     the line names, GEUVADIS, and not to the arthritis cohort; the line names that dataset and says nothing
     about which tissue it came from, so the claim names it and stops there. And these authors report a
@@ -553,8 +555,8 @@ claims:
     from the same reads. The comparison this record rests on is anchored in the methods rather than asserted:
     the gene-level figures were obtained by adding up each gene''s isoform read counts and scaling them
     within the sample, with the same calling procedure then run on the result, which is what makes the
-    share undetected at gene level interpretable at all. The cohort is immortalised cell lines from healthy
-    donors of one ancestry, so nothing here is a tissue measurement.'
+    share undetected at gene level interpretable at all. kind 1, a fact about the cohort: these are immortalised
+    cell lines from healthy donors of one ancestry, so nothing here is a measurement made in tissue.'
 - id: VAR-017
   claim: 'Within the B-cell isoform QTL set, 1,135 variants had significantly different effect sizes on
     different isoforms of the same gene, between them hitting 661 isoforms in 254 genes, and 153 pushed
@@ -624,11 +626,11 @@ claims:
 - id: VAR-019
   claim: 'Mapping isoform-to-gene expression ratios rather than isoform abundances in 2,622 Framingham
     whole-blood samples yielded over 1.1 million common cis associations across 4,971 genes, a fifth of
-    which had no significant association with overall gene expression, plus 1,870 sentinel trans associations
-    for 1,084 isoforms in 590 genes - so isoform-ratio QTLs act at a distance as well as locally - those
-    1,870 being the most significant trans association per chromosome for each isoform, drawn from over
-    130,000 in all, and 72 per cent of the 11,425 sentinel cis associations replicated in a second cohort
-    of 2,005 women.
+    those associations having no significant link to overall gene expression, plus 1,870 sentinel trans
+    associations for 1,084 isoforms in 590 genes - so isoform-ratio QTLs act at a distance as well as
+    locally - those 1,870 being the most significant trans association per chromosome for each isoform,
+    drawn from over 130,000 in all, and 72 per cent of the 11,425 sentinel cis associations replicated
+    in a second cohort of 2,005 women.
 
     '
   topic: isoform-ratio QTLs in whole blood, including trans effects
@@ -721,7 +723,7 @@ claims:
   claim: 'Poly(A) site choice is itself a mappable molecular phenotype: three-prime-end sequencing of
     nuclear RNA from lymphoblastoid lines identified 602 polyadenylation QTLs in 479 genes at a 10 per
     cent false discovery rate, against 443 in 353 genes in the total messenger RNA fraction of the same
-    panel, with the lead variants falling near whichever poly(A) site their genotype tracks most closely,
+    panel, with the lead variants enriched near whichever poly(A) site their genotype tracks most closely,
     and near the three-prime end of the gene body.
 
     '
@@ -746,15 +748,16 @@ claims:
   note: 'tier: transcriptome-wide mapping of a third molecular phenotype in a named panel. What the source
     puts near a lead variant is the site that variant correlates with best, a weaker statement than the
     earlier claim''s wording about sites whose usage the variant changed; that is now corrected. Both
-    fraction counts are in the claim so that they cannot be added: VAR-382 records that part of the nuclear
-    set is specific to that fraction, and it is the record that gives the panel size and the de novo site
-    calling. Shares the L25 anchor with VAR-382, whose quote sits on L19; offsets checked. The author
-    link to VAR-005 and VAR-013 is a name-string match across bylines, not a shared affiliation block.'
+    fraction counts are in the claim so that they cannot be added - kind 2, a rule for the prose, fixed
+    inside the claim: VAR-382 records that part of the nuclear set is specific to that fraction, and it
+    is the record that gives the panel size and the de novo site calling. Shares the L25 anchor with VAR-382,
+    whose quote sits on L19; offsets checked. The author link to VAR-005 and VAR-013 is a name-string
+    match across bylines, not a shared affiliation block.'
 - id: VAR-024
   claim: 'Gene-level allelic expression is a good proxy for expression QTLs but a poor one for splicing
-    QTLs: in GTEx v8 expression-QTL effect size tracked allelic expression at a median correlation of
-    0.82, while allelic imbalance in splicing-QTL heterozygotes gave a median Spearman correlation of
-    -0.05, and the consortium concluded that gene-level allelic expression data does not strongly reflect
+    QTLs: in GTEx v8, where allelic expression tracks expression-QTL effect size strongly, individuals
+    heterozygous for a splicing QTL showed drastically less allelic imbalance, a median Spearman correlation
+    of -0.05, and the consortium concluded that gene-level allelic expression data does not strongly reflect
     cis genetic variation in splicing.
 
     '
@@ -787,10 +790,12 @@ claims:
   confidence: high
   note: 'tier: within-cohort comparison of allelic expression against two QTL classes. Claim restated
     2026-11-23 to remove an 8-word span shared with its own audit quote; content unchanged. Restated again
-    2026-12-05 to put the two median correlations into the claim rather than describe one of them as essentially
-    nil, which left a reader nothing to check. The two correlations are not the same quantity - one is
-    effect size against allelic expression, the other allelic imbalance in heterozygotes - and the claim
-    now says so.'
+    2026-12-05 to put the splicing-side correlation into the claim rather than describe it as essentially
+    nil, which left a reader nothing to check. The expression-side figure on the same line is deliberately
+    not in the claim: the line prints a reference marker straight after it, so it may be a result this
+    consortium is citing rather than one it measured, and I could not settle which from the reference
+    list. The splicing-side figure carries no such marker and points at this paper''s own supplementary
+    figure. kind 1, a fact about the line that a writer cannot see from the claim.'
 - id: VAR-025
   claim: 'Modelling RNA evidence as one evidence point in the Sherloc classification framework, a clinical
     laboratory - the single affiliation on the paper - set an upper bound of 5,200 on how many of its
@@ -1036,10 +1041,10 @@ claims:
     judgement: that those repeated names make this record and the atlas records dependent.'
 - id: VAR-032
   claim: 'Expression-based tumour subtyping is not aspirational in breast cancer: the 50-gene PAM50 signature
-    was retrained from scratch on a counting platform, on 514 formalin-fixed paraffin-embedded tumour
-    samples, then cleared by the FDA, CE marked and issued for decentralised use in clinical laboratories
-    as a recurrence-risk and intrinsic-subtype test - in a study whose first affiliation is the company
-    that makes the platform.
+    was retrained from scratch on a counting platform, its subtype centroids fitted on 514 formalin-fixed
+    paraffin-embedded tumour samples and its recurrence-risk model on a further 304, then cleared by the
+    FDA, CE marked and issued for decentralised use in clinical laboratories as a recurrence-risk and
+    intrinsic-subtype test - in a study whose first affiliation is the company that makes the platform.
 
     '
   topic: expression-based subtyping as a deployed clinical assay (PAM50/Prosigna)
@@ -1267,10 +1272,3 @@ leads:
     either, since the review is only passing them along.
   why: Tissue coverage is the quantitative form of VAR-029's argument, and the only source for it in this
     block is a review that cites someone else for both halves.
-- note: The published version of the GTEx atlas behind VAR-004, VAR-006, VAR-007, VAR-008 and VAR-024
-    is in this corpus as abstract-only document 18761881, Science 2020, doi 10.1126/science.aaz1776. I
-    confirmed the record's metadata directly. Its body is not held under that identifier, so every figure
-    in those five records has to stay on the preprint lines, which is what ALLOCATION.md requires. The
-    consequence for the prose is that this work can no longer be called unpublished.
-  why: Five records in this block carry a preprint DOI, and a prose pass told that no journal version
-    exists would get the publication status of the chapter's most-cited resource wrong.
