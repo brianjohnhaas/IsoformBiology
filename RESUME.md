@@ -17,7 +17,7 @@ needs to be rebuilt from a session transcript.
 | 8 single-cell, spatial | 282 | yes, 3 blocks + 5 prose | yes | 13,564 words |
 | **9 catalogues** | **495** | **yes: 6 blocks, note audit, promotion, 4 reviews, 2 gap passes** | **yes** | **18,398 words, revised** |
 | **10 variants, QTL** | **366** | **yes, 7 blocks, corrected, digits closed** | **no** | **2,010 words (old)** |
-| **11 transcript to protein** | **325** | **yes: 7 blocks + overlap matrix, corrected** | **no** | **2,548 words (old)** |
+| **11 transcript to protein** | **334** | **yes: 7 blocks + matrix, corrected, promoted** | **no** | **2,548 words (old)** |
 | 12 proteoforms, drugs | 137 | yes, incl. BRAF block | yes | 6,300 words |
 | 13 accounting | — | — | — | 837 words (old) |
 
@@ -220,7 +220,23 @@ Three things specific to this chapter:
 - **The oldest block declares no tier at all**, exactly as chapter 9's did, and
   its notes are nearly absent.
 
-### 4. Chapter 11's promotion pass, then its writers
+### 4. Chapter 9 wants a second promotion pass, for three facts
+
+Three promotable kind-1 facts were named by chapter 9's own promotion report as
+not attempted, and the orchestrator then mistakenly put them in chapter 11's
+brief, where that pass correctly found nothing matching them and sent them back.
+They are in `research/09-catalogs.yml` and they are still promotable:
+
+- that the two rules a classifier beat were earlier published practice **rather
+  than tools entered by their developers**, where one record's claim stops at
+  "taken from the prior literature";
+- that **nothing in a paper's body reconciles seven genes against two plus
+  six**, which without it reads as the book mis-adding;
+- that a novel-discovery threshold was **calibrated by withholding one
+  chromosome's annotation** and treating it as truth, so the dial currently
+  reads as simply given.
+
+### 5. Chapter 11's writers
 
 **All 325 records are read against their sources and corrected**, across seven
 id blocks plus a cross-block overlap matrix, and all 325 quotes verify

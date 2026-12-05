@@ -20,12 +20,20 @@ percentages side by side without their denominators.**
 
 ### Two numbers already in the chapter have incompatible denominators
 The chapter states, from PRO-034, that about 80 per cent of single-residue
-variants were seen in protein. **PRO-355 reports about 2 per cent of exome and
-about 7 per cent of mRNA variants detected in protein across 29 paired
-tissues.** Those are not contradictory findings: one is all called variants
-across many tissues, the other is variants expected from RNA in deeply covered
-genes of six cell lines. **A sentence putting them together without the
-denominators will read as an error.**
+variants were seen in protein. PRO-355 reports about 2 per cent of exome and
+about 7 per cent of mRNA variants detected in protein.
+
+**CORRECTED 2026-12-05. This section said those rates are "across 29 paired
+tissues" and called them "all called variants across many tissues". Both halves
+are the wrong reading.** The source generated its exome, RNA-seq and
+deep-proteomics data **for one tissue**, and PRO-396 now anchors that with both
+denominators. So the contrast is not many tissues against six cell lines: it is
+one tissue against six cell lines, which makes the two numbers less comparable
+rather than more.
+
+The instruction stands and its grounds are narrower than they were: **a sentence
+putting these together without their denominators will read as an error**, and
+the denominator on one side is a single tissue. Cite PRO-396 for it.
 
 ### The abundance question the chapter ends on, answered as far as it can be
 **PRO-341**: one isoform runs from 54.7 to 60.6 per cent of its gene's total
