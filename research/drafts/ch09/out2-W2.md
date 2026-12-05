@@ -52,14 +52,15 @@ from 79,431 at v76 to 89,374 at v109 [@page2025annotations]. Set beside
 difference of definition.
 
 That recount also tabulated Ensembl v109 by the biotype of the transcript
-itself: protein-coding at 89,374 models, lncRNA at 56,103, retained intron at
-34,074, protein-coding CDS not defined at 26,471 and nonsense-mediated decay at
-21,347 [@page2025annotations]. The line naming them says nothing about the kind
-of gene at which any of them is annotated [@page2025annotations].
+itself. Its five largest categories were protein-coding at 89,374 models,
+lncRNA at 56,103, retained intron at 34,074, protein-coding CDS not defined at
+26,471 and nonsense-mediated decay at 21,347 [@page2025annotations]. The line
+naming them says nothing about the kind of gene at which any of them is
+annotated [@page2025annotations].
 
-The two multi-release series it can anchor also run on different counters, one
-on GENCODE versions and one on Ensembl releases, so it does not join them
-[@jalali2016gencode; @page2025annotations]. One study that retrieved the
+The two multi-release series this chapter can anchor also run on different
+counters, one on GENCODE versions and one on Ensembl releases, so it does not
+join them [@jalali2016gencode; @page2025annotations]. One study that retrieved the
 annotation reported 87,814 protein-coding
 transcripts over 19,988 human protein-coding genes at GENCODE V40
 [@tung2022texmst].
@@ -79,8 +80,8 @@ lost models too [@page2025annotations]. At the gene level the series is not
 even monotonic: annotations rose by 1,792 in 2015 and fell by 2,505 in 2016
 [@page2025annotations]. Of the gene bodies present in both the 2019 and 2021
 releases, 149 were absent from 2023, which those authors read as a drop or an
-identifier change [@page2025annotations]. That count admits every gene body
-whatever its biotype [@page2025annotations]. The 2014 and 2015 annotations were
+identifier change [@page2025annotations]. That figure counts gene bodies of
+every biotype [@page2025annotations]. The 2014 and 2015 annotations were
 recounted with their alternative contigs excluded, so the early endpoint is
 these authors' figure [@page2025annotations].
 
@@ -127,8 +128,8 @@ Ninety new protein-coding genes were annotated and 30 existing ones deleted,
 while 89 were promoted into the biotype and 63 demoted out of it
 [@frankish2023gencode]. Counted on those sampled Ensembl releases, 89
 protein-coding gene bodies carried in both 2019 and 2021 were absent from the
-2023 one, a count that admits a gene body only while its biotype is
-protein-coding [@page2025annotations]. RefSeq's pipeline-generated model
+2023 one, a count that admits only gene bodies labelled protein-coding
+[@page2025annotations]. RefSeq's pipeline-generated model
 records, with accessions beginning X, can be deleted at any time after manual
 review, while its separately maintained known subset is not governed that way
 [@pruitt2012refseq].
@@ -146,7 +147,7 @@ took 100 per cent of the gene's expression in putamen [@page2025annotations].
 It was not the primary isoform in four other tissues where it was detected
 [@page2025annotations]. The expression half of that work is a reanalysis of the
 nanopore GTEx material of @sec-gtex-long-read, 88 samples narrowed to 58 in
-nine tissues [@page2025annotations]. So that result and the survey are one
+nine tissues [@page2025annotations]. So that work and the GTEx survey are one
 dataset met twice, not two lines of evidence.
 
 ## GENCODE against RefSeq: two policies {#sec-gencode-refseq}
@@ -158,12 +159,12 @@ another [@zerbino2020annotating]. Having both, they write, does research a
 service, because each gives the other something to be checked against
 [@zerbino2020annotating]. That names a
 function rather than a decision, and only one of the two parties is speaking.
-The same review names machinery built to contain it. The two
-annotations are regularly compared, and the comparison ships as a product, the
-Consensus Coding Sequence annotation [@zerbino2020annotating]. The HUGO Gene
-Nomenclature Committee carries the job of handing both one agreed name and
-symbol per gene, to mitigate the confusion two different reference annotations
-could create [@zerbino2020annotating]. Writing jointly, the two projects
+Two further statements sit in the same review. The two annotations are
+regularly compared, and the comparison ships as a product, the Consensus Coding
+Sequence annotation [@zerbino2020annotating]. The HUGO Gene Nomenclature
+Committee carries the job of handing both one agreed name and symbol per gene,
+to mitigate the confusion two reference annotations could create
+[@zerbino2020annotating]. Writing jointly, the two projects
 describe their past dealings as an effort to bring their annotations into line
 [@morales2022mane]. The reconciliation projects are in @sec-conventions and the
 convergence in @sec-readthrough. One side calls the duplication useful, and both
@@ -178,7 +179,7 @@ included. Basic takes only the protein-coding transcripts judged full length,
 which in that study meant a complete CDS [@frankish2015gencoderefseq].
 Ensembl's later account keeps one Basic transcript per locus at every other
 biotype [@dyer2024ensembl]. The wider RefSeq set here is not the curated
-catalogue: RefSeq NXR holds the hand-curated NM and NR entries plus the
+catalogue: RefSeq NXR holds the hand-curated NM and NR entries plus
 automatically predicted XM and XR models at protein-coding genes
 [@frankish2015gencoderefseq].
 
@@ -197,7 +198,8 @@ Annotation Release 106 were MODEL records from its annotation pipeline
 for its known subset in @sec-admission-rules count different subsets.
 
 That paper's methods make the released GENCODE set a merge of the HAVANA
-group's manual annotation with Ensembl's automated pipeline
+group's manual annotation with Ensembl's automated pipeline, and its reference
+entries for that catalogue carry three names from its own byline
 [@frankish2015gencoderefseq]. No line of it makes its authors those parties.
 The step from printed names to one party is this chapter's. This comparison of
 the two policies is a score one of them awarded

@@ -1,8 +1,8 @@
 ## MANE names one transcript per gene {#sec-mane}
 
-Clinical reporting had no agreed default transcript, and the groups that built
-MANE name that absence, in reporting and in browser display, as their reason
-[@morales2022mane]. Their rule is one transcript
+The two groups that built MANE name their reason for it: no agreed standard for
+clinical reporting or for browser display [@morales2022mane]. Their rule is one
+transcript
 per human protein-coding gene, with identical exon sequence in the
 Ensembl/GENCODE and RefSeq copies, so either accession stands for the other
 [@morales2022mane]. The gap being closed was measured once, on transcripts
@@ -29,34 +29,35 @@ loci where pathogenic or likely pathogenic variants fall on exons the Select
 transcript does not contain, and it had been released for 55 genes
 [@morales2022mane]. It was built backwards from the archive, starting from
 every pathogenic or likely pathogenic variant in the ClinVar 20200513 release
-whatever its review status [@morales2022mane]. Its builders looked only at variants already
-labelled in open resources, and call the set unfinished because some
+whatever its review status [@morales2022mane]. Its builders looked only at exonic variants
+already labelled in open resources, and call the set unfinished because some
 laboratories keep theirs private [@morales2022mane]. GENCODE says later that
 one transcript frequently fails to carry everything functionally and clinically
 important in a gene, and counts 64 such transcripts so far
 [@mudge2024gencode]. The first count is of genes, the second of transcripts, so
 the pair is no curve.
 
-Coverage passed 99 per cent by MANE version 1.3, at 19,288 transcripts, having
-stood at 97 per cent at v0.95 in June 2021, the most recent release at that
-paper's writing [@dyer2024ensembl; @morales2022mane]. The figures published in
-between are counted in three units, genes, summary-file records and
-transcripts, and against two counters [@tung2022texmst; @frankish2023gencode].
-So they are no series, and the lowest of them, from a tutorial that also
-recommends the set, is a self-report [@hunt2021vep].
+Coverage reached 97 per cent of human protein-coding genes at MANE v0.95 in
+June 2021, the most recent release at that paper's writing [@morales2022mane].
+It passed 99 per cent by version 1.3, at 19,288 transcripts [@dyer2024ensembl].
+The figures in between are not points on that curve: 78 per cent at Ensembl
+release 104, 19,062 Select records in the v1.0 summary file, 99.1 per cent of
+genes at that same v1.0 [@hunt2021vep; @tung2022texmst; @frankish2023gencode].
+Three units and two counters are not one series, and the lowest figure comes
+from a tutorial that also recommends the set, which makes it a self-report
+[@hunt2021vep].
 
-The set has stopped being protein-coding only. Ensembl's 2025 report still
-defines MANE as one representative transcript per protein-coding gene, and
-records that certain clinically important non-coding RNAs now have Select
-transcripts, the first in version 1.4 [@dyer2024ensembl]. Its 2026 report
-counts 50 disease-linked non-coding genes at that version, which is genes of
-that kind and not non-coding Select transcripts [@yates2025ensembl]. Those
-authors expected to finalise Select in early 2022 and to keep extending Plus
-Clinical [@morales2022mane], a policy rather than a measured rate.
+The set has also stopped being protein-coding only. Non-coding RNAs judged
+clinically important now have Select transcripts of their own, the first of
+them in version 1.4 [@dyer2024ensembl], and 50 disease-linked non-coding genes sit in the set at
+that version, which counts genes of that kind and not non-coding Select
+transcripts [@yates2025ensembl]. Those authors expected to finalise Select in
+early 2022 and to keep extending Plus Clinical [@morales2022mane], a policy
+rather than a measured rate.
 
 Picking one transcript per locus is not a claim that a gene's biology reduces
-to it, those authors write, and they put diversity across tissue and
-development outside the set's scope [@morales2022mane]. The paper is the collaboration
+to it, those authors write. They put diversity across tissue and development
+outside the set's scope [@morales2022mane]. The paper is the collaboration
 writing about itself, by the two bodies its title calls the set's owners
 [@morales2022mane]. So the 14 per cent was measured by the two pipelines whose
 choices had diverged.
@@ -65,17 +66,18 @@ choices had diverged.
 
 MANE's authors call it the third attempt at one problem. CCDS matched coding
 regions rather than whole transcripts, and Locus Reference Genomic covered only
-a limited set of clinical genes, with HGVS now recommending MANE transcripts in
-its guidelines [@morales2022mane]. That group says it began the first in 2005
-and the second in 2008, stopped expanding the second while leaving its data
-available, and recommends its own newer set instead [@morales2022mane].
+a limited set of clinical genes [@morales2022mane]. The HGVS guidelines now
+recommend MANE transcripts instead [@morales2022mane]. That group says it began the first in 2005
+and the second in 2008, that its leaders stopped expanding the second while
+keeping its data available, and that it recommends its own newer set instead
+[@morales2022mane].
 
 CCDS is a set of coding regions rather than a selection among isoforms. A
 coding region enters it only where the NCBI and Ensembl annotations give
 identical CDS coordinates [@pujar2017ccds]. Curators from the collaborating
 groups settle the rest by voting, so marginal agreement is negotiated.
-Human CCDS Release 20 held 32,524 identifiers across 18,892 genes, about 1.7
-coding regions per gene by this book's division [@pujar2017ccds]. On stability
+Human CCDS Release 20 held 32,524 identifiers across 18,892 genes, about 1.7 per
+gene by this book's division [@pujar2017ccds]. On stability
 it offers only a comparison: revisions and withdrawals were commoner early than
 lately [@pujar2017ccds].
 
@@ -92,16 +94,16 @@ set [@srikanth2026crispri]. Adding GENCODE Primary, GENCODE Basic or the
 functionally protein-coding subset to that starting point contributes roughly
 20,000 transcripts apiece, a figure stated in transcripts although the
 comparison counts start sites [@srikanth2026crispri]. The view also decides how
-crowded the genome looks: about 17 per cent of protein-coding genes have
+crowded the genome looks. About 17 per cent of protein-coding genes have
 another protein-coding gene's start site within a kilobase, against about 10
 per cent under MANE Select alone [@srikanth2026crispri].
 
-Two defensible one-per-gene rules still disagree on a seventh of genes. Of the
-transcripts in a set naming the GENCODE 39 transcript with the highest average
-FANTOM5 CAGE read count per protein-coding gene, 85.7 per cent carry the
+Two defensible one-per-gene rules still disagree on a seventh of genes. Take the
+set naming, per protein-coding gene, the GENCODE 39 transcript with the highest
+average FANTOM5 CAGE read count. Of its transcripts, 85.7 per cent carry the
 Ensembl Canonical tag in GENCODE release 48 [@srikanth2026crispri]. The
 remaining 14.3 per cent is this book's subtraction, across two releases. A
-fifth convention moved instead of disagreeing: of 267 mismatches between MANE
+fifth convention moved instead of disagreeing. Of 267 mismatches between MANE
 Select protein translations and UniProt canonical isoforms, most had been
 updated by UniProt to match GENCODE [@frankish2023gencode].
 
@@ -118,8 +120,8 @@ proteomics evidence was left out, because the yardstick would have settled it
 in advance [@pozo2022appris].
 
 ![Four ways of choosing one transcript, scored against the isoform proteomics
-finds dominant. The scoring was run by the authors of the published result that
-had already placed the top-scoring rule
+finds dominant. The scoring was run by the group whose own earlier published
+result had already placed the top-scoring rule
 first.](../figures/representative-transcript.svg){#fig-representative width=100%}
 
 APPRIS reaches a representative transcript from the protein, not from
@@ -129,7 +131,7 @@ isoforms agree with MANE Select for over 97 per cent of coding genes, and not
 independently, since they are an input to MANE Select curation
 [@rodriguez2021appris].
 
-What that benchmark cannot be is an outside assessment. Its introduction
+That benchmark is not an outside assessment. Its introduction
 recalls, in the first person, its authors' own earlier finding, in which APPRIS
 principal isoforms predicted a gene's main protein isoform best
 [@pozo2022appris]. Three of the five names on its byline are printed
@@ -156,8 +158,8 @@ not additive.
 
 The choice costs something at the bench. Among essential genes in one
 group's tiling datasets, 1 to 2.5 per cent depending on cell line showed no
-knockdown from the MANE Select start site, where guides against an alternative
-start site did deplete them. Essential genes may not represent the rest of the
+knockdown from the MANE Select start site. Guides against an alternative start
+site did deplete them. Essential genes may not represent the rest of the
 genome, those authors add [@srikanth2026crispri].
 
 ## ClinVar falls inside the principal transcript {#sec-clinical-coverage}
@@ -167,7 +169,7 @@ The coding exons of APPRIS principal transcripts hold 99.03 per cent of the
 April 2021, mapped against GENCODE v37 [@pozo2022clinicalreference]. The misses
 are mostly not what a report would act on. Coding nucleotides lying wholly
 outside a principal transcript are 2.43 per cent of the GENCODE v37 coding
-total but take 1.6 per cent of ClinVar variants, and 0.37 per cent of
+total. They take 1.6 per cent of ClinVar variants, and 0.37 per cent of the
 pathogenic ones [@pozo2022clinicalreference].
 
 MANE Select does the same job on the same archive. Of the 33,736 pathogenic
@@ -183,16 +185,17 @@ Forty-seven of the 67 were judged to act on the alternative protein, 0.139 per
 cent of that total. The longest coding sequence missed 143 variants in 60
 genes, reported as 0.411 per cent and three times as many despite covering more
 nucleotides [@pozo2022clinicalreference]. That gap was tested, not merely
-reported: those authors put it at p below 0.00001 on a two-tailed Fisher exact
+reported. Those authors put it at p below 0.00001 on a two-tailed Fisher exact
 test, the longest coding sequence against both curated rules rather than one
-against the other [@pozo2022clinicalreference]. Across ClinVar as a whole the
-longest coding sequence misses 535 pathogenic variants. The two arms do not
+against the other [@pozo2022clinicalreference]. Across ClinVar as a whole it
+misses 535 pathogenic variants. The two arms do not
 share a denominator: the APPRIS arm bore out 48 variants over 30 alternative
-transcripts, 0.138 per cent of 34,833 [@pozo2022clinicalreference].
+transcripts, 0.138 per cent of the 34,833 with PubMed support
+[@pozo2022clinicalreference].
 
-That validation was reading and not experiment. Seven of 76 such variants were
-struck out as unmentioned by the paper cited for them
-[@pozo2022clinicalreference]. ClinVar attaches no pathogenicity label
+That validation was reading and not experiment. Seven of the 76 PubMed-supported variants
+outside a principal transcript were struck out as unmentioned by the paper
+cited for them [@pozo2022clinicalreference]. ClinVar attaches no pathogenicity label
 of its own, and these authors reclassified nothing under ACMG criteria, naming
 the submitter rather than the transcript as the limit on their own result
 [@pozo2022clinicalreference]. Classification itself is the business of
@@ -200,8 +203,8 @@ the submitter rather than the transcript as the limit on their own result
 
 The figures belong to the group that built one of the two sets, its own
 introduction says plainly [@pozo2022clinicalreference]. It closes by
-recommending both sets for clinical interpretation, and says both were
-developed alongside the GENCODE Consortium [@pozo2022clinicalreference].
+recommending both sets, and says both were developed alongside the GENCODE
+Consortium [@pozo2022clinicalreference].
 @sec-mane carries the other side of that relation.
 
 The cost runs the other way too. Set against brain RNA-seq, 89 of 292 neonatal
@@ -211,7 +214,7 @@ primary transcript, across 147 regions and 15,713 bases
 already-reported pathogenic variants there. One report shows the same
 dependence in a single patient. A de novo CDKL5 change falls in an intron of
 the canonical NM_003159 transcript and in the coding part of exon 17 of the
-alternative NM_001323289.1, a transcript that reached RefSeq in April 2016 but
+alternative NM_001323289.1. That transcript reached RefSeq in April 2016 but
 not the testing laboratory's pipeline [@schoch2020alttranscripts]. A research
 re-analysis missed it too, its Ensembl build lacking the match, and the archive
 holds two further individuals with variants in that stretch

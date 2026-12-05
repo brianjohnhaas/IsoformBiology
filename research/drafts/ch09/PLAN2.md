@@ -116,9 +116,9 @@ In order of how much it changes.
    novel-fraction census rather than after it, and gains the measurement half of
    its own argument (`prose/A.md` E and C1).
 3. **Three settled findings are allowed to stand before their qualifications**:
-   the curated-rules-against-convenience-heuristics comparison in `sec-appris`,
-   which is not circular because the longest and most-expressed transcripts are
-   not inputs to curation; what the EGASP shortfall bought, before the
+   the curated-rules-against-convenience-heuristics comparison in `sec-appris`
+   (**but see the CORRECTION below: the non-circularity licence is false and no
+   writer may assert it**); what the EGASP shortfall bought, before the
    circularity of the exercise; and the convergence beside the disagreement
    (`coverage/R2.md` §4.5, `coverage/R1.md` §2.2).
 4. **Eight new sections carry 89 new records** on four subjects the chapter had
@@ -800,9 +800,20 @@ person by the people who built them, and they are also what
 
 **Argues.** Scored against the isoform proteomics finds dominant, the two
 curated rules reach about 96.1 and 94.6 per cent against 86.4 for the longest
-isoform and 70.1 for the most expressed. **That comparison is not circular**,
-because neither convenience heuristic is an input to curation, and it is the
-chapter's strongest settled finding. What is circular is the agreement between
+isoform and 70.1 for the most expressed. **CORRECTED 2026-12-05: do not write
+that the comparison is not circular.** That licence came from the
+orchestrator's brief, this plan repeated it, and CAT-140 — routed to `sec-mane`
+in this same writer's block — contradicts it: the Ensembl side of the curated
+pipeline combines transcript expression and CDS length into its composite score,
+so **both** convenience heuristics' quantities are inputs to one of the two
+curated rules under test.
+
+The writer of this block found that, wrote no non-circularity assertion, and
+gave the better reading of the instruction: the first draft's defect was
+qualifying the result, so the fix is to stop qualifying rather than to add a
+sentence about the evidence that no record supports. **State the finding plainly
+and unhedged, and let each circularity go where a record puts it.** It is still
+the chapter's strongest settled finding. What is circular is the agreement between
 the two curated rules themselves, since the principal isoforms are an input to
 the other's selection — and the benchmark was written by the authors of one of
 the four rules, whose byline shares three names with the report of the catalogue
