@@ -16,7 +16,7 @@ needs to be rebuilt from a session transcript.
 | 7 neuro, Mendelian | 388 | yes, 6 blocks | yes | 13,446 words |
 | 8 single-cell, spatial | 282 | yes, 3 blocks + 5 prose | yes | 13,082 words |
 | **9 catalogues** | **407** | **yes, 6 blocks + note audit + promotion** | **yes** | **1,944 words (old)** |
-| 10 variants, QTL | 355 | no | no | 2,010 words (old) |
+| **10 variants, QTL** | **355** | **yes, 7 blocks** | **no** | **2,010 words (old)** |
 | 11 transcript to protein | 316 | no | no | 2,548 words (old) |
 | 12 proteoforms, drugs | 137 | yes, incl. BRAF block | yes | 6,300 words |
 | 13 accounting | — | — | — | 831 words (old) |
@@ -172,20 +172,50 @@ facts the caption ruling left homeless, and a third study on the isoform-count
 question that must become a claim before any sentence calls that question
 settled.
 
-### 3. Chapters 10 and 11
+### 3. Chapter 10's corrections, then its promotion pass
 
-671 merged records, none reviewed. Same shape as chapter 9: six blocks of
-reviewers, then corrections, then promotion, then writing. `check_claim_digits.py`
-is now trustworthy and worth running over both files first, since it is cheap
-and finds the off-anchor figures a reviewer would otherwise hunt by hand.
+**All 355 records are read against their sources**, seven blocks, 132 defects.
+`research/reviews/ch10/SUMMARY.md` is the file to read first.
 
-### 4. Chapters 2 and 3, the author's own priority
+**The arithmetic is clean and that is the finding.** Every number in every claim
+sits on a cited line with the right denominator, units, cohort and arm, with two
+exceptions in 355. So the 132 defects are almost entirely sentences about the
+evidence, and chapter 10 is the worst of the five chapters where that has held.
+
+Order of work, which chapters 8 and 9 settled: corrections first, because a
+claim that disagrees with its own note makes a careful writer produce a defect
+by obeying it. Then the note audit and the promotion pass, before any writer.
+
+Three things specific to this chapter:
+
+- **Two notes deny something true**, which is the direction nobody checks. One
+  says an author overlap must not be assumed where the record's own resolved
+  author field shares four names including the first author. One calls its
+  record the sharpest bound on every colocalisation fraction the chapter prints,
+  where the cited line says the limitation is not inherent to the method.
+- **Five notes across two works say no journal version was located** and both
+  are in the corpus; a third record's published version gives a different count.
+  Do not act on this with a blanket DOI update: one stored quote carries
+  thousands separators the published version drops, so it needs re-slicing or
+  verification fails.
+- **The oldest block declares no tier at all**, exactly as chapter 9's did, and
+  its notes are nearly absent.
+
+### 4. Chapter 11
+
+316 merged records, none reviewed. Same shape: seven blocks of reviewers, then
+corrections, then the note audit, then promotion, then writing.
+`check_claim_digits.py` is now trustworthy and worth running over the file
+first, since it is cheap and finds the off-anchor figures a reviewer would
+otherwise hunt by hand.
+
+### 5. Chapters 2 and 3, the author's own priority
 
 The largest remaining piece of work, and the one the author chose on 2026-12-04.
 Not started. A research pass then a writing pass on both, to the depth the
 subject asks for rather than to a word count.
 
-### 5. Superseded: finish chapter 8's prose
+### 6. Superseded: finish chapter 8's prose
 
 Inputs are built and committed in `research/drafts/ch08/`: `routes.json`,
 `SECTION-MAP.md` with all seventeen sections and their fixed headings,
