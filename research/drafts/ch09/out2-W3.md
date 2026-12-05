@@ -1,14 +1,13 @@
 ## A third catalogue changes the disagreement {#sec-three-catalogues}
 
-Counted across three references rather than two, the human coding-gene total
-resolves differently. One group merged Ensembl/GENCODE, RefSeq and UniProtKB
+One group merged Ensembl/GENCODE, RefSeq and UniProtKB
 over gene sets contemporary with GENCODE v45
 [@maquedano2025codingcatalogues]. That merge holds 21,871 coding genes, 19,268
 of them called coding by all three, with 2,603, almost 12 per cent, carrying a
 different status in at least one [@maquedano2025codingcatalogues]. Read from
 one of the three instead, the count runs between 19,950 and 20,485
-[@maquedano2025codingcatalogues]. Three sets of inclusion rules give three
-answers, and no single number for how many coding genes the human genome has.
+[@maquedano2025codingcatalogues]. There is no single number for how many coding
+genes the human genome has.
 
 Part of the dispute is not about evidence. UniProtKB is built on proteins
 rather than genes, which that group reports as the most obvious source of
@@ -30,47 +29,46 @@ fallen by 178 [@maquedano2025codingcatalogues].
 
 ## Readthrough genes carry a quarter of the gap {#sec-readthrough}
 
-The disagreement is concentrated rather than spread. That group looked up why
-each of the 2,603 genes went uncalled wherever it did, and its most common
-explanations are readthrough genes, 669 of them, and genes carrying a
-pseudogene annotation or tag, 484 [@maquedano2025codingcatalogues]. It gives
-the two leading proportions itself.
-Readthrough genes, every transcript of them a readthrough transcript, are 25.7
-per cent of the genes the three sets do not agree on
-[@maquedano2025codingcatalogues]. Another 18.6 per cent carry a pseudogene
-annotation somewhere among the other two. Three quarters of the genes unique to
+The disagreement is concentrated rather than spread. That group's most common
+explanations for the 2,603 are readthrough genes, 669 of them, and genes
+carrying a pseudogene annotation or tag, 484
+[@maquedano2025codingcatalogues]. It prints the two leading proportions as
+well. Readthrough
+genes, every transcript of them a readthrough transcript, are 25.7 per cent of
+the disputed set, and 18.6 per cent carry a pseudogene annotation somewhere
+among the other two [@maquedano2025codingcatalogues]. Three quarters of the
+genes unique to
 Ensembl/GENCODE are readthrough [@maquedano2025codingcatalogues].
 
 The largest category may not survive long. That group reports an intention on
 the Ensembl/GENCODE curators' part to move readthrough genes out of the coding
-class, after which a good many three-way disputes will stop existing, it says
-[@maquedano2025codingcatalogues]. That is a plan and not a release, with no
-date and no count attached.
+class [@maquedano2025codingcatalogues]. A good many three-way disputes will then
+stop existing, it says. That is a plan and not a release, with no date and no
+count attached.
 
 The disagreement is also closing, in a comparison built to show it. That group
 redid its 2018-against-2025 comparison with immunoglobulin and T-cell receptor
 gene fragments and readthrough genes held out of both ends
 [@maquedano2025codingcatalogues]. On that restricted comparison agreement
 covers 249 genes more, and 717 fewer genes fall outside the three-way
-intersection, 32.3 per cent fewer disagreements
-[@maquedano2025codingcatalogues]. The two categories held out are among the
-largest it lists. Ensembl/GENCODE is left holding just 112 coding genes that
-RefSeq and UniProtKB do not both also call coding, which that group offers as a
-demonstration that the MANE and GIFTS collaborations have worked
+intersection [@maquedano2025codingcatalogues]. The two categories held out are
+among the largest it lists. That group offers the result as a demonstration
+that the MANE and GIFTS collaborations have worked
 [@maquedano2025codingcatalogues]. The full merge of @sec-three-catalogues runs
 the other way, with both categories in it.
 
-One headline figure travels with neither condition nor scale: 99.5 per cent of
-the coding genes Ensembl/GENCODE annotates agree with the other two databases,
-with no denominator printed and no statement of which of the two merges it was
-computed on [@maquedano2025codingcatalogues]. And the recount is
-not independent of the catalogue that figure belongs to. Its byline gives a
+The paper's headline figure has 99.5 per cent of the coding genes
+Ensembl/GENCODE annotates agreeing with the other two databases
+[@maquedano2025codingcatalogues]. It prints no denominator, and no statement of
+which of the two merges it was computed on
+[@maquedano2025codingcatalogues]. And the recount is not independent of that
+catalogue. Its byline gives a
 single address, the Bioinformatics Unit of the Spanish National Cancer Research
 Centre in Madrid [@maquedano2025codingcatalogues]. The annotation project's own
 status paper places that centre inside GENCODE, evaluating mass-spectrometry
-evidence for annotated and proposed proteins. It also lists that unit among its
-affiliations and carries two of the recount's three byline names
-[@mudge2024gencode]. Reading the repeated names as the same people is this
+evidence for annotated and proposed proteins [@mudge2024gencode]. It lists that
+unit among its affiliations, and carries two of the recount's three byline
+names [@mudge2024gencode]. Reading the repeated names as the same people is this
 book's step. The recount also takes each gene's representative from APPRIS
 principal transcripts, which the same line says feed how MANE Select
 transcripts get chosen [@maquedano2025codingcatalogues]. It therefore scores
@@ -84,8 +82,9 @@ first annotated 80,981,575 variant calls against RefSeq release 57 of January
 [@mccarthy2014transcriptchoice]. The calls come from 276 whole genomes weighted
 towards disease [@mccarthy2014transcriptchoice]. Ensembl offered 208,677
 transcripts against RefSeq's 105,258, a factor of about two by this book's own
-division of the two release totals, and the annotator used 115,901 of the one
-and 41,501 of the other [@mccarthy2014transcriptchoice]. The two annotations
+division of those two release totals [@mccarthy2014transcriptchoice]. The
+annotator used 115,901 of the one and 41,501 of the other
+[@mccarthy2014transcriptchoice]. The two annotations
 matched on 85 per cent of calls overall, and on only 44 per cent of putative
 loss-of-function variants [@mccarthy2014transcriptchoice]. Those authors call
 that figure a matching rate and an overall agreement rate, got from one program
@@ -147,10 +146,9 @@ captured against.
 
 What laboratories use has been measured, by one of the two annotation projects
 itself. Its survey was fielded in 2018 and drew 788 responses from 32
-countries, 40 per cent of them from the United States and 19 per cent from the
-United Kingdom [@morales2021primarytranscripts]. Some questions were optional,
-and not every respondent answered every one [@morales2021primarytranscripts].
-One question about where a respondent works splits the results, and 285 of
+countries [@morales2021primarytranscripts]. The United States supplied 40 per
+cent of them and the United Kingdom 19, and some of its questions were optional
+[@morales2021primarytranscripts]. One question about where a respondent works splits the results, and 285 of
 them, 36 per cent, chose clinical diagnostics or clinical research
 [@morales2021primarytranscripts]. Its authors say they used the survey's
 recommendations to guide their collaborative work with the other project on the
@@ -160,11 +158,11 @@ measurement and the standard it fed are not independent.
 Asked which reference sequences they use to report variants, clinical
 respondents answered 73 per cent for RefSeq against 24 per cent for Ensembl and
 GENCODE [@morales2021primarytranscripts]. Another 27 per cent reported Locus
-Reference Genomic sequences as well, against 4 per cent of the non-clinical
+Reference Genomic sequences too, against 4 per cent of non-clinical
 respondents [@morales2021primarytranscripts]. On the genome build the same
-paper gives two answers for the same respondents: its results text puts the
-clinical group at 71 per cent for GRCh37, the legend of the figure meant to
-show that result at 45 [@morales2021primarytranscripts].
+paper gives two answers for the same respondents. Its results text puts the
+clinical group at 71 per cent for GRCh37, and the legend of the figure meant to
+show that result puts them at 45 [@morales2021primarytranscripts].
 
 What the two groups want from a single transcript differs. Clinical respondents
 went for the one spanning the greatest number of clinically relevant variants,
@@ -177,15 +175,15 @@ one known [@morales2021primarytranscripts].
 
 The assumption the survey was built on points away from one of its results. Its
 authors wrote down that laboratories reporting through accredited pipelines
-need results consistent from one patient to the next, since an update would
-oblige them to re-accredit a pipeline and re-map accumulated in-house data
-[@morales2021primarytranscripts]. Asked for the single most important property
-of a transcript's sequence, 48 per cent of all respondents chose that it match
-the reference assembly [@morales2021primarytranscripts]. Fewer than 10 per
-cent, pooled across the two questions that asked it, put any priority on the
-sequence never changing [@morales2021primarytranscripts]. That figure is across
+need results consistent from one patient to the next
+[@morales2021primarytranscripts]. An update would oblige them to re-accredit a
+pipeline and to re-map accumulated in-house data
+[@morales2021primarytranscripts]. Asked what matters most about a transcript's
+sequence, fewer than 10 per cent of all respondents, pooled across the two
+questions that asked it, put any priority on its never changing
+[@morales2021primarytranscripts]. That figure is across
 all respondents and about a sequence, while the assumption is about accredited
 laboratories, so the contrast is not squarely drawn. In discussion the same
-authors give 6 per cent, from a different question, for the option never to
-update, and read that as a community which will tolerate change
+authors put the option never to update at 6 per cent, from a different
+question, and read that as a community which will tolerate change
 [@morales2021primarytranscripts].

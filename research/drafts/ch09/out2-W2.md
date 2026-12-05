@@ -51,21 +51,21 @@ from 79,431 at v76 to 89,374 at v109 [@page2025annotations]. Set beside
 167,599, the 89,374 reads as a disagreement about annotation size, and is a
 difference of definition.
 
-That recount also tabulated Ensembl v109 by the biotype of the transcript
-itself. Its five largest categories were protein-coding at 89,374 models,
-lncRNA at 56,103, retained intron at 34,074, protein-coding CDS not defined at
-26,471 and nonsense-mediated decay at 21,347 [@page2025annotations]. The line
-naming them says nothing about the kind of gene at which any of them is
-annotated [@page2025annotations].
-
-The two multi-release series this chapter can anchor also run on different
-counters, one on GENCODE versions and one on Ensembl releases, so it does not
-join them [@jalali2016gencode; @page2025annotations]. One study that retrieved the
-annotation reported 87,814 protein-coding
+The two series also run on different counters, one on GENCODE release numbers
+and one on Ensembl release numbers, so this chapter does not join them into one
+curve. One study that retrieved the annotation reported 87,814 protein-coding
 transcripts over 19,988 human protein-coding genes at GENCODE V40
 [@tung2022texmst].
 
-Those tables' rules sit in their captions. One report's Table 1 excludes
+The ten-release recount also tabulated Ensembl v109 by the biotype of the
+transcript itself. Its five largest categories were protein-coding at 89,374
+models, lncRNA at 56,103, retained intron at 34,074, protein-coding CDS not
+defined at 26,471 and nonsense-mediated decay at 21,347 [@page2025annotations].
+The line naming them says nothing about the kind of gene at which any of them
+is annotated [@page2025annotations].
+
+GENCODE's release tables state their rules in their captions. One report's
+Table 1 excludes
 readthrough loci spanning more than one protein-coding gene
 [@mudge2024gencode]. It prints no transcript count for the pseudogene, small
 RNA and IG/TR biotypes [@mudge2024gencode]. The release 41 table states the
@@ -81,7 +81,7 @@ even monotonic: annotations rose by 1,792 in 2015 and fell by 2,505 in 2016
 [@page2025annotations]. Of the gene bodies present in both the 2019 and 2021
 releases, 149 were absent from 2023, which those authors read as a drop or an
 identifier change [@page2025annotations]. That figure counts gene bodies of
-every biotype [@page2025annotations]. The 2014 and 2015 annotations were
+every biotype. The 2014 and 2015 annotations were
 recounted with their alternative contigs excluded, so the early endpoint is
 these authors' figure [@page2025annotations].
 
@@ -152,7 +152,7 @@ dataset met twice, not two lines of evidence.
 
 ## GENCODE against RefSeq: two policies {#sec-gencode-refseq}
 
-One side of the two-annotation arrangement has said in print what it is for.
+One side of the two-annotation arrangement has said in print what it does.
 Three authors at the European Bioinformatics Institute, reviewing human genome
 annotation, record that GENCODE and RefSeq annotate human genes alongside one
 another [@zerbino2020annotating]. Having both, they write, does research a
@@ -166,14 +166,15 @@ Committee carries the job of handing both one agreed name and symbol per gene,
 to mitigate the confusion two reference annotations could create
 [@zerbino2020annotating]. Writing jointly, the two projects
 describe their past dealings as an effort to bring their annotations into line
-[@morales2022mane]. The reconciliation projects are in @sec-conventions and the
-convergence in @sec-readthrough. One side calls the duplication useful, and both
-have built to reduce it.
+[@morales2022mane]. The reconciliation projects are in @sec-conventions and how
+far the catalogues have closed in @sec-readthrough. One side calls the
+duplication useful; neither side has left it alone.
 
-A few written rules separate the two. RefSeq extends transcripts sharing a
-locus's first and last exon to one start and end site; GENCODE stops each model
-where its evidence stops and tags it start_not_found or end_not_found
-[@frankish2015gencoderefseq]. Comprehensive takes every transcript at a
+A published comparison of the two annotations sets out the few written rules
+that separate them [@frankish2015gencoderefseq]. RefSeq extends transcripts
+sharing a locus's first and last exon to one start and end site; GENCODE stops
+each model where its evidence stops and tags it start_not_found or
+end_not_found [@frankish2015gencoderefseq]. Comprehensive takes every transcript at a
 protein-coding gene, the NMD, retained_intron and processed_transcript biotypes
 included. Basic takes only the protein-coding transcripts judged full length,
 which in that study meant a complete CDS [@frankish2015gencoderefseq].
@@ -186,9 +187,9 @@ automatically predicted XM and XR models at protein-coding genes
 At protein-coding loci on GRCh38, GENCODE v21's comprehensive set comes out
 more than three times the RefSeq NXR figure, and Basic at roughly half of it
 [@frankish2015gencoderefseq]. One line of that paper reads those ratios as
-whole-set sizes and another as counts of what each set holds alone, and nothing
-in it settles which [@frankish2015gencoderefseq]. Neither of the two ratios
-chains into the other. The comprehensive surplus included
+whole-set sizes and another as counts of what each set holds alone
+[@frankish2015gencoderefseq]. Neither of the two ratios chains into the other.
+The comprehensive surplus included
 retained-intron and processed-transcript models carrying no coding sequence,
 and such labels usually rest on truncated RNA evidence
 [@frankish2015gencoderefseq]. Curation is not the dividing line either: about
@@ -202,8 +203,10 @@ group's manual annotation with Ensembl's automated pipeline, and its reference
 entries for that catalogue carry three names from its own byline
 [@frankish2015gencoderefseq]. No line of it makes its authors those parties.
 The step from printed names to one party is this chapter's. This comparison of
-the two policies is a score one of them awarded
-itself. The exome arm was captured with a kit designed against RefSeq and two
-other resources, and one of the two projects' own pipeline placed the variants
-on the assembly [@frankish2015gencoderefseq]. Both cohorts are
-European-ancestry, which @sec-ancestry returns to [@frankish2015gencoderefseq].
+the two policies is a score one of the two projects awarded itself. That
+paper's exome-only variant set was captured with a kit designed against RefSeq
+and two other resources, and one of the two projects' own pipeline placed the
+variants on the assembly [@frankish2015gencoderefseq]. Its two variant cohorts
+are European-ancestry, which @sec-ancestry returns to
+[@frankish2015gencoderefseq]. The variant results themselves are in
+@sec-variant-annotation.

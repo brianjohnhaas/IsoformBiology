@@ -3,44 +3,44 @@
 Chapter 5 reads quantification as apportioning rather than counting
 (@sec-quantification). What the catalogue adds to that is a ceiling. A 2024
 assessment of long-read isoform-detection methods scored precision and
-sensitivity on reads from a simulator those benchmarkers wrote themselves, run
-on the *Caenorhabditis elegans* genome, with the completeness of the reference
-annotation one of five settings they varied [@su2024assessment]. All seven
-methods that accept a reference annotation performed better as that
-completeness rose, and one tool's precision swung more with it than any
-other's. On nanopore data the sensitivity ranking crossed over at about 40 per
-cent completeness. That makes it a ceiling on detecting isoforms rather than on
-quantifying them. Discovery buys part of that completeness back. On spike-ins from
-whose annotation entries had been struck, it recovered abundances for the
-missing isoforms and cut the overall estimation error [@chen2023context]. More
-sensitive discovery raised the number of false positive transcripts. Extending
-a reference that way did not degrade the quantification of transcripts already
-in it, but the two arms of that test differ [@chen2023context]. Those authors
-say their results suggest steadiness rather than closeness to the truth, with
-repeated analyses of one dataset agreeing better with each other inside the
-tool's own pipeline. Quantification-only tools given those annotations returned
-less error on the annotated set. Both results were read as a preprint, and the
-entries were struck on purpose, so what is priced is filling a deliberate gap.
+sensitivity on reads from a simulator those authors built themselves
+[@su2024assessment]. Those reads were simulated on the *Caenorhabditis
+elegans* genome, with the completeness of the reference annotation one of five
+settings they varied. All seven methods that accept a reference annotation
+performed better as that completeness rose. One tool's precision swung more
+with it than any other's. On nanopore data the sensitivity ranking crossed
+over at about 40 per cent completeness. That makes it a ceiling on detecting
+isoforms rather than on quantifying them. Discovery buys part of that
+completeness back. On spike-ins from whose annotation entries had been struck,
+it recovered abundances for the missing isoforms and cut the overall
+estimation error [@chen2023context]. More sensitive discovery raised the
+number of false positive transcripts. Extending a reference that way did not
+degrade the quantification of transcripts already in it, but the two arms of
+that test differ [@chen2023context]. Those authors say their results suggest
+steadiness rather than closeness to the truth, with repeated analyses of one
+dataset agreeing better with each other inside the tool's own pipeline.
+Quantification-only tools given those annotations returned less error on the
+annotated set. Both results were read as a preprint, and the entries were
+struck on purpose, so what is priced is filling a deliberate gap.
 
-On simulated data, given an annotation the LRGASP exercise (@sec-lrgasp)
-calls inaccurate, a
-short-read quantifier returned a mean normalised root-mean-square error 2.74
-times that of the
-long-read-based tools, and 3.27 times its own error under an accurate
-annotation [@pardopalacios2024lrgasp]. What was done to that annotation is
-stated neither there nor in the simulation methods. So the factors are a
-direction and not a penalty. Nor are the two factors one comparison: the
-long-read results arrived as submitted datasets, while the short-read
-comparator was the authors' own control [@pardopalacios2024lrgasp]. Mouse
-short-read libraries were quantified against the full RefSeq annotation of
-about 160,000 transcripts and against an 11,970-transcript curated
-sample-specific set [@tardaguila2018sqanti]. The most-expressed transcript was
-the same for 3,976 genes and a different one for 1,433. That smaller
-reference is the filtered set @sec-filtering returns to, and the reporting
-authors built it with their own tool [@tardaguila2018sqanti]. Applying that
-tool's machine-learning and intra-priming filters to their mouse neural
-transcript set removed 4134 novel transcripts, leaving what they describe as
-their final data set: 9626 known transcripts and 2344 novel ones.
+On simulated data, given an annotation the LRGASP exercise (@sec-lrgasp) calls
+inaccurate, a short-read quantifier returned a mean normalised
+root-mean-square error 2.74 times that of the long-read-based tools, and 3.27
+times its own error under an accurate annotation [@pardopalacios2024lrgasp].
+What was done to that annotation is stated neither there nor in the simulation
+methods. So the factors are a direction and not a penalty. Nor are the two
+factors one comparison: the long-read results arrived as submitted datasets,
+while the short-read comparator was the authors' own control
+[@pardopalacios2024lrgasp]. Mouse short-read libraries were quantified against
+the full RefSeq annotation of about 160,000 transcripts and against an
+11,970-transcript curated sample-specific set [@tardaguila2018sqanti]. The
+most-expressed transcript was the same for 3,976 genes and a different one for
+1,433. That smaller reference is the filtered set @sec-filtering returns to,
+and the reporting authors built it with their own tool
+[@tardaguila2018sqanti]. Applying that tool's machine-learning and
+intra-priming filters to their mouse neural transcript set removed 4134 novel
+transcripts. What they describe as their final data set held 9626 known
+transcripts and 2344 novel ones.
 
 ## Novel means absent from one chosen reference {#sec-what-novel-means}
 
@@ -55,10 +55,10 @@ is its unit of evidence [@zheng2026isopedia]. Its authors name the circularity
 plainly: novelty defined against an evolving annotation is circular, because a
 transcript can be called novel purely for not yet having been curated into a
 release [@zheng2026isopedia]. The measurement behind that argument scores one
-individual's assemblies twice, unchanged. Against GENCODE V49 its PacBio
+individual's assemblies twice, unchanged. Against GENCODE V49 the PacBio
 assemblies came out 26.7 per cent novel, and against RefSeq Release 110 the
-same set came out 42.86 per cent, so swapping the reference release moved that
-figure by 16 percentage points [@zheng2026isopedia]. Scored against the
+same set came out 42.86 per cent [@zheng2026isopedia]. Swapping the reference
+release moved that figure by 16 percentage points. Scored against the
 population of 1,007 datasets instead, the novel fraction fell to between 1.98
 and 4.84 per cent across the three sequencing platforms [@zheng2026isopedia].
 Those authors put that at a 9.41- to 13.48-fold reduction against GENCODE V49
@@ -67,11 +67,10 @@ two references [@zheng2026isopedia]. Both figures come from assemblies that
 StringTie built with GENCODE V49 as its guide, so the comparison is not
 reference-free [@zheng2026isopedia]. That run gave 33,920, 25,061 and 31,426
 transcripts from the three platforms, only 8,010 of them shared by all three
-and 8,767 supported by at least two [@zheng2026isopedia]. By this book's own
-division the shared set is under a third of any one platform's output, and
-under a quarter of the largest. So the catalogue made from one person's RNA is
-partly a property of the instrument that read it. These are preprint figures,
-and the population index is those authors' own.
+[@zheng2026isopedia]. By this book's own division that shared set is under a
+third of any one platform's output and under a quarter of the largest. So a
+catalogue of one person's RNA is partly a property of the instrument. These
+are preprint figures, and the population index is those authors' own.
 
 Of GENCODE's 280,000 transcript records 77.92 per cent were re-observed in
 those datasets, and of RefSeq's 201,189 records 70.88 per cent
@@ -79,12 +78,11 @@ those datasets, and of RefSeq's 201,189 records 70.88 per cent
 per cent of GENCODE and 30.55 per cent of RefSeq [@zheng2026isopedia]. Those
 authors also report the published range, between 20 and 70 per cent of
 transcripts in RNA sequencing studies labelled novel, which they attribute to
-incomplete annotations [@zheng2026isopedia]. That preprint gives the spread
-twice and in two forms, the second as up to 26 to 70 per cent with three
-citations attached, which makes plain that both summarise what other groups
-have reported rather than anything measured in that work
-[@zheng2026isopedia]. A novel count with no reference named is not a result but
-half of one.
+incomplete annotations [@zheng2026isopedia]. It gives that spread twice, the
+second time as up to 26 to 70 per cent with three citations attached
+[@zheng2026isopedia]. Both forms are a survey of other groups' reported
+figures rather than a measurement of its own. A novel count with no reference
+named is not a result but half of one.
 
 ## The ENCODE4 long-read collection {#sec-encode4}
 
