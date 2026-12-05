@@ -210,3 +210,45 @@ quantity moves and cannot say that the direct demonstration is missing.
 
 **This is the clearest remaining case for a short passage in the author's own
 voice**, and it is a decision rather than a task.
+
+## 15. A section's `Argues` asserts what its own `Trap` forbids
+
+The entry for `sec-second-platform` opened its rationale with "Nothing in this
+literature has been replicated". **The same entry's `Trap` forbids exactly that
+sentence**, because it is an absence over the whole literature and no line
+anchors it.
+
+The writer wrote the scoped version — every reproduction figure in the section
+is a second look rather than a repeat of the work, which is a statement about
+the figures the section prints — and requested the wider one. Corrected in
+place.
+
+This is the third self-contradiction found inside one plan entry or between two
+of its lines: a dependence marked cut in one place and keep in another, an
+`Argues` whose arithmetic its own `Changes` line corrects, and now an `Argues`
+its own `Trap` forbids. **A plan with a rationale line and a trap line can
+disagree with itself, and the trap is the one to trust**, because it was written
+from the record's own limits.
+
+## 16. I relayed a reviewer's estimate as a measurement
+
+My brief told a writer the pair of sections it was merging was "about 740 words
+of per-study rates serving a one-sentence conclusion". That 740 is a reviewer's
+estimate. **The plan measures the pair at 840 and budgets the merge at 520.**
+The writer budgeted from the plan, which was right.
+
+Small in itself, and the same failure as the others: a figure that passed
+through a summary came out of it looking like a measurement. The writer had no
+way to tell which it was except by checking.
+
+## 17. A cut in one place removed a qualification in another, and a writer noticed
+
+One record's note had become a sentence in the book's voice, and the counterweight
+that sat beside it — five shared author names — is now route-only under the
+plan's byline cuts. **So keeping the first sentence would have strengthened a
+result while removing its qualification.** The writer deleted both, and said so,
+although the plan's entry named only one of the two edits.
+
+That is the kind of second-order consequence a plan cannot enumerate, and it is
+an argument for the writers continuing to read their records rather than
+executing an edit list.

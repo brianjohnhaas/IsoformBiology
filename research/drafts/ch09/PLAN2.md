@@ -1457,7 +1457,7 @@ and were not reached, so three facts a reader wants stay unavailable.
 
 ### 32. `sec-second-platform` — Second platforms and second donors — REVISED
 
-**Argues.** **Nothing in this literature has been replicated. What it has are
+**Argues.** ****CORRECTED 2026-12-05: this line opened "Nothing in this literature has been replicated", which this entry's own Trap forbids as a sentence the records can carry.** It is an absence over the whole literature and no line anchors it. The writer wrote the scoped version, that every reproduction figure here is a second look rather than a repeat of the work, and requested the wider one. Every reproduction figure in this section is a second look and not a repeat. What it has are
 second looks at the same material**: another donor, another protocol run on the
 same RNA, another platform over the same samples, or a bigger short-read cohort.
 Where a study reports by structural class the rate falls as the structure gets
