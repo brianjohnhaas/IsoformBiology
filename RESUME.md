@@ -223,7 +223,16 @@ Every chapter from here gets the same pass.
 - Four chapter 1 figures are specified but not drawn, in `ch01/FIGURES-TODO.md`
   in a session scratchpad, each needing a light and a dark variant and a
   manifest entry.
-- `scripts/check_claim_digits.py` is written but its matching is unsound: it
-  matches by substring, so "27" passes on "127", and it ignores a corpus read's
-  return code, so a throttled read comes back empty and reports every number
-  missing. Fix both before trusting it, and cache lines per document.
+- `scripts/check_claim_digits.py` is fixed and can be trusted, 2026-12-04.
+  Matching is now on digit boundaries, so "27" no longer passes on "127",
+  "1,270" or "0.27"; there is a twelve-case test of the matcher in the session
+  log. A failed read is told apart from a finding, and **the test is the
+  `L<n>:` label, not the return code**: on a document that does not exist
+  `paperclip cat` exits zero and prints only a timing line, which is why
+  checking the return code alone catches nothing. Lines are cached per
+  document, and the clipboard documents are readable at last, because `fetch`
+  went down the `cat --lines` path that answers "Document not found" on them.
+  That last one mattered: the four PDFs behind the BRAF case live there, so
+  chapter 12 was the one chapter this check could not look at. A claim naming
+  its own source's year is no longer flagged, which is the one year SCHEMA
+  allows inside a claim.

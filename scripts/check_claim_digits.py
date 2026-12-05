@@ -20,6 +20,14 @@ it reads the paperclip corpus, which CI does not have.
     python3 scripts/check_claim_digits.py research/09-catalogs.yml
     python3 scripts/check_claim_digits.py --ids CAT-279,CAT-280
 
+Both of this check's original defects are fixed. It matched by substring, so
+"27" passed on "127", "1,270" and "0.27"; it now requires digit boundaries. And
+it ignored the corpus read's return code, so a throttled read came back empty
+and every number in the claim was reported missing; `verify_claims.fetch` now
+raises on a non-zero exit and this check reports an empty read separately from a
+finding. Lines are cached per document, which on chapter 7 removed about two
+thirds of the reads.
+
 What it does NOT do. It does not decide whether a number is right. A number the
 claim derives (a percentage the book computes, a sum, a ratio) is expected to be
 absent from the source, and so is a number written in words where the source
@@ -74,6 +82,28 @@ def variants(tok: str) -> set[str]:
     return {v for v in out if v}
 
 
+def present(tok: str, hay: str) -> bool:
+    """Is this number in the text, as a number rather than as a substring?
+
+    The first version of this check asked `v in hay`, which is why it was never
+    trusted: "27" is inside "127", "1,270" and "0.27", so a figure the source
+    does not carry passed whenever a longer number happened to contain its
+    digits. Chapter 9's reviewer hit the mirror image of it and said so, that a
+    substring test "cannot see whether a number means what the claim says it
+    means" and that one of its passes was a coincidence.
+
+    So each spelling has to sit on digit boundaries. A digit, a comma or a full
+    stop on either side means we are looking at part of a different number, and
+    a comma or stop only counts as a boundary when no digit follows it, so that
+    "50" in "50, and" matches while "50" in "50,123" does not.
+    """
+    for v in variants(tok):
+        pat = r"(?<![\d.,])" + re.escape(v) + r"(?![\d])(?![.,]\d)"
+        if re.search(pat, hay):
+            return True
+    return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="*")
@@ -95,8 +125,14 @@ def main() -> int:
             doc_id, lines = src.get("doc_id"), ev.get("lines")
             if not doc_id or not lines:
                 continue
+            # A claim may name its own source's year: "the 2024 report" dates
+            # the paper rather than quoting a figure out of it, so the year will
+            # not be on the cited lines and reporting it is noise. SCHEMA now
+            # allows exactly this year and forbids any other inside a claim, so
+            # a year that is NOT source.year stays in and should be flagged.
+            own_year = str(src.get("year") or "")
             toks = {t for t in TOKEN.findall(c.get("claim") or "")
-                    if t not in SKIP}
+                    if t not in SKIP and t != own_year}
             if not toks:
                 continue
             total += 1
@@ -106,8 +142,12 @@ def main() -> int:
                 findings.append((c["id"], f"CANNOT READ {doc_id} {lines}: {exc}", []))
                 continue
             hay = norm(text)
-            missing = sorted(t for t in toks
-                             if not any(v in hay for v in variants(t)))
+            if not hay:
+                findings.append((c["id"],
+                                 f"EMPTY READ {doc_id} {lines}: cited lines "
+                                 f"returned nothing; not a finding", []))
+                continue
+            missing = sorted(t for t in toks if not present(t, hay))
             if missing:
                 flagged += 1
                 findings.append((c["id"], f"{doc_id} {lines}", missing))

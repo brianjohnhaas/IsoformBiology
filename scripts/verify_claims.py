@@ -72,6 +72,49 @@ def corpus_root(doc_id: str) -> str:
 CLIPBOARD_ROOT = "/clipboard/braf"
 
 
+_CLIP_DOC_CACHE: dict[str, dict[int, str]] = {}
+
+
+def _clipboard_line(doc_id: str, n: int) -> str:
+    """One labelled line of a clipboard document.
+
+    `cat --lines N-N` answers "Document not found" on a clipboard document while
+    working on a corpus one, and the difference is silent, so anything built on
+    `--lines` has to special-case these. Bare `cat` with no flags returns the
+    whole document with its `L<n>:` labels intact, which is the documented
+    reader for them, so the document is read once and split by label.
+
+    This is why `check_claim_digits.py` could not see the clipboard documents at
+    all: it reads through `fetch`, and `fetch` went down the `--lines` path. The
+    four PDFs that settled the BRAF mechanism live here, so the chapter resting
+    on them was the one chapter the digit check could not look at.
+    """
+    if doc_id not in _CLIP_DOC_CACHE:
+        res = subprocess.run(
+            ["paperclip", "cat",
+             f"{CLIPBOARD_ROOT}/{doc_id}/content.lines"],
+            capture_output=True, text=True, timeout=180,
+        )
+        if res.returncode != 0 or not LABEL.search(res.stdout):
+            raise RuntimeError(
+                f"could not read clipboard document {doc_id}: "
+                f"{norm(res.stderr or res.stdout)[:120]!r}")
+        by_label: dict[int, str] = {}
+        current = None
+        for line in res.stdout.splitlines():
+            m = re.match(r"^L(\d+):(.*)$", line)
+            if m:
+                current = int(m.group(1))
+                by_label[current] = m.group(2)
+            elif current is not None:
+                by_label[current] += " " + line
+        _CLIP_DOC_CACHE[doc_id] = by_label
+    doc = _CLIP_DOC_CACHE[doc_id]
+    text = doc.get(n, "")
+    _LINE_CACHE[(doc_id, n)] = text
+    return text
+
+
 def clipboard_quote(doc_id: str, lines: str, quote: str) -> tuple[bool, str]:
     """Is `quote` in this clipboard document, and on which line label."""
     res = subprocess.run(
@@ -127,16 +170,63 @@ def fetch(doc_id: str, lines: str) -> str:
     nums = sorted({n for x in nums for n in (x - 1, x, x + 1)})
     chunks = []
     for n in [x - off for x in nums if x - off >= 1]:
-        # A single --lines N returns a section index on some documents, so always
-        # request a range, even a degenerate one.
-        res = subprocess.run(
-            ["paperclip", "cat",
-             f"{corpus_root(doc_id)}/{doc_id}/content.lines",
-             "--lines", f"{n}-{n}"],
-            capture_output=True, text=True, timeout=120,
-        )
-        chunks.append(res.stdout)
+        chunks.append(_read_line(doc_id, n))
     return norm(" ".join(chunks))
+
+
+_LINE_CACHE: dict[tuple[str, int], str] = {}
+
+# A real read carries this. A failed one does not, and exits zero anyway.
+LABEL = re.compile(r"^L\d+:", re.M)
+
+
+def _read_line(doc_id: str, n: int) -> str:
+    """One line of one document, cached, with a failed read raised not swallowed.
+
+    Two things this gets right that the inline version did not.
+
+    It tells a failed read from an empty line. The old code appended whatever
+    came back, so a failed read looked exactly like a line that does not contain
+    the quote: `verify_claims.py` reported a perfectly good claim as a mismatch
+    and `check_claim_digits.py` reported every number in it as absent from its
+    source. A read failure is an infrastructure problem and has to be told apart
+    from a finding, so it raises.
+
+    The return code is not the test, and this is the part worth knowing. On a
+    document that does not exist, `paperclip cat` **exits zero** and prints only
+    a timing line like `[54ms]`. Checking `returncode` alone therefore catches
+    nothing, which is how the defect survived being "fixed" once already. A real
+    read always carries an `L<number>:` label, so the label is the test, and the
+    return code is checked as well for the throttled case.
+
+    And it caches. A chapter's records cite the same paragraph from several
+    records, and each line was being fetched once per record: on chapter 7 that
+    was about three reads per claim over 388 claims, most of them repeats.
+    """
+    key = (doc_id, n)
+    if key in _LINE_CACHE:
+        return _LINE_CACHE[key]
+    if doc_id.startswith("usr_"):
+        return _clipboard_line(doc_id, n)
+    # A single --lines N returns a section index on some documents, so always
+    # request a range, even a degenerate one.
+    res = subprocess.run(
+        ["paperclip", "cat",
+         f"{corpus_root(doc_id)}/{doc_id}/content.lines",
+         "--lines", f"{n}-{n}"],
+        capture_output=True, text=True, timeout=120,
+    )
+    if res.returncode != 0:
+        raise RuntimeError(
+            f"paperclip cat exited {res.returncode} for {doc_id} line {n}: "
+            f"{norm(res.stderr or res.stdout)[:200]}")
+    if not LABEL.search(res.stdout):
+        raise RuntimeError(
+            f"no L<n>: label in the read of {doc_id} line {n}; the document or "
+            f"the line is not there, or the read was throttled. Output was: "
+            f"{norm(res.stdout)[:120]!r}")
+    _LINE_CACHE[key] = res.stdout
+    return res.stdout
 
 
 def main() -> int:
