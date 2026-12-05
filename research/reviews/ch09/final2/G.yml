@@ -1,0 +1,540 @@
+claims:
+- id: CAT-133
+  claim: 'Restricting GENCODE to its reduced Basic set cuts its disagreement with RefSeq substantially. Annotating
+    the variants throughout with one tool, Ensembl VEP version 76, 29,376 of the 1000 Genomes variants mapping
+    to both sets, 3.1 per cent, received different consequence calls under GENCODE Comprehensive than under
+    RefSeq NXR, against 9,974, 1.1 per cent, under GENCODE Basic, with the exome figures 22,499, 1.7 per cent,
+    and 11,147, 0.9 per cent. The methods for that analysis name no geneset release: under their own heading
+    they put the mapping of the variants to GRCh38, the annotation tool and the filtering scripts on Ensembl
+    release 76 and name only the two flags that select the genesets. The releases the paper does print sit
+    elsewhere and do not agree with each other: a separate methods heading gives GENCODE v21 and RefSeq Annotation
+    Release 106 for the comparison of the two annotations'' transcripts, while the introduction frames the
+    study as GENCODE v21 against RefSeq Release 67.
+
+    '
+  topic: catalogues against each other
+  source:
+    doc_id: PMC4502323
+    title: Comparison of GENCODE and RefSeq gene annotation and the impact of reference geneset on variant
+      effect prediction
+    authors: Frankish, A.; Uszczynska, B.; Ritchie, G. R.; Gonzalez, J. M.; Pervouchine, D.; Petryszak, R.;
+      Mudge, J. M.; Fonseca, N.; Brazma, A.; Guigo, R.; Harrow, J.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/1471-2164-16-S8-S2
+    bibkey: frankish2015gencoderefseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L20,L41,L56,L57,L61,L62,L63
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4502323#L20,L41,L56,L57,L61,L62,L63
+    quote: '29,376 (3.1%) of variants in common had different calls when using GENCODE Comprehensive and RefSeq
+      NXR
+
+      '
+  confidence: high
+  note: 'Amended 2026-12-05 by the final pass, which dropped a duplicate of this record and moved what that
+    record carried here. The duplicate quoted the other half of one sentence on L41 of this document, its span
+    running from 268 to 336 characters into that line against this record''s 130 to 233, and its claim stated
+    the same comparison across both variant sets and both GENCODE sets, with two of the four absolute counts
+    missing, so the non-overlap of the quotes did not make it a second finding. The two variant sets are set
+    out on the methods line L62, now cited: the genome-and-exome arm is the European super-population of the
+    1000 Genomes Project''s phase 1 release and the exome-only arm is the ESP''s last release, which that paper
+    labels ESP6500, and their cohort sizes are claimed at CAT-472. That the exome arm''s capture library was
+    designed against RefSeq annotation, one of the two catalogues under test, is those authors'' statement
+    on L39 and is claimed at CAT-410 together with their own definitions of a concordant, a discordant and
+    a unique call. The four genesets are defined on the cited methods line, and the composition of RefSeq NXR
+    is claimed at CAT-409 from body prose rather than from that paper''s Table 1, so nothing here rests on
+    a table row. Every percentage in the claim has its own denominator: for the pair it belongs to, the variants
+    that both of those sets annotate at a transcript. The four are therefore not subtractable and no chapter
+    sentence may pool them. The counts are the discordant class only. Those authors keep variants that just
+    one set annotates in a separate class, and on the cited line they call that class the larger source of
+    difference between the two sets'' consequence predictions; that finding is claimed at CAT-134, and a sentence
+    that reads these percentages as the whole disagreement between the catalogues would be wrong. On independence:
+    the byline and the printed addresses are claimed at CAT-407, the first-person recommendation drawn from
+    this same comparison at CAT-408, the paper''s own account of how the GENCODE set under test is produced
+    at CAT-411, and the authorship overlap with the review that frames the chapter''s question at CAT-498.
+    The document does name the parties that produce the annotation under test: its introduction says the GENCODE
+    consortium was set up to produce a reference annotation for ENCODE and that the set combines the HAVANA
+    group''s manual annotation with Ensembl''s computational annotation, and its methods describe that merge
+    as what the released set is, which is claimed at CAT-411. What no line states is that this paper''s authors
+    are those parties. The contributions paragraph at L67 assigns only the tasks of this study, and the acknowledgement
+    at L87 lists the grants that supported the work without tying any of them to producing the annotation;
+    that negative is scoped to the lines read on this pass plus a case-explicit within-document grep for HAVANA,
+    consortium, funding, grant, acknowledgement and contribution. So reading the comparison as the annotation''s
+    own producers scoring it is this project''s inference, for the book to state in its own voice rather than
+    behind this citation. One sentence of the earlier note was wrong and is withdrawn: the cited methods line
+    L57 names two releases and restricts the comparison to the main chromosomes of GRCh38, but it does not
+    name the annotation tool or its version, which are on L63, now cited. Amended again 2026-12-05 by a second
+    pass, which read the methods through in order and took the release pair out of the claim. The order is
+    this. A heading at L56, now cited, for the comparison of the two annotations'' gene and transcript annotation,
+    under which L57 gives GENCODE v21 out of an Ensembl 77 database and RefSeq Annotation Release 106 as that
+    same database import carries it, holds the work to the main chromosomes of GRCh38 and defines the four
+    genesets. Then a heading for the expression analysis, under which that analysis takes its models from GENCODE
+    v19 and a RefSeq set on the earlier assembly and projects the result onto release 21. Then a heading at
+    L61, now cited, for the variant analysis, under which L62 places the variants on GRCh38 at Ensembl release
+    76 and L63 runs the annotation tool and the filtering scripts on that same release, naming only the two
+    flags that pick the genesets. So L57''s pair governs the transcript comparison and the geneset definitions,
+    and nothing under L61 says which release of either geneset the variant run read. A release grep over the
+    whole fetched text, the supplementary file list at L68 to L85 included, finds release numbers on seven
+    lines only: L17, L18 and L20 in the introduction, L57, L60, L62 and L63 in the methods, and one reference
+    entry. The two under L61 are the only ones in the variant section and neither is a geneset release, so
+    the nearest the document comes is its introduction at L20, now cited, which frames the study as GENCODE
+    v21 against RefSeq Release 67 - a RefSeq label the methods never use again, L18 and L57 both giving Annotation
+    Release 106 instead, and nothing reconciles the two numberings. The claim therefore says what the variant
+    methods omit and prints both RefSeq labels rather than choosing one. Which GENCODE shipped inside a given
+    Ensembl release is not in this document and is not inferred. CAT-134 carries the same negative for its
+    own figures off the same methods lines. CAT-135 and CAT-368 were checked and left as they were: their figures
+    are the transcript and translation counts of the section L57 does govern, so their release pair is attributed
+    correctly, and the earlier report was wrong to list them beside this record. tier: head-to-head variant
+    consequence calling under two reference genesets. Topic: this record is filed under catalogues against
+    each other. The dropped record was filed under annotation-dependence of a reported result, a topic string
+    CAT-366 still carries but without these figures, so a writer working that topic has to take the figures
+    from here. Shared anchors, with every sharing record''s quote located in its own cited lines by this pass
+    rather than read off its note. On L41 this record''s quote runs from 130 to 233 characters in and CAT-134''s
+    is not in that line at all, sitting on L40 from 272. On L57 only CAT-108''s quote is actually in the line,
+    from 1114; the quotes of CAT-134, CAT-135, CAT-368 and CAT-409 are on L40, L33, L33 and L23 respectively.
+    On L62 none of this record''s quote, CAT-134''s or CAT-472''s is in the line, CAT-472''s being on L39 from
+    358. On L63 neither this record''s quote nor CAT-134''s is in the line. The two heading lines L56 and L61,
+    added on 2026-12-05, are cited by this record and CAT-134 alone, and neither record''s quote is in either
+    of them. CAT-368''s note asked this record for a reciprocal declaration; it is given here, and that note
+    is amended to say so.'
+- id: CAT-134
+  claim: 'Most of the difference between the two catalogues is which variants get annotated at all rather than
+    which annotation they get: of the 1.36 million 1000 Genomes variants mapping to GENCODE Comprehensive or
+    RefSeq NXR, 68 per cent mapped to both, while 82 per cent of the 1.1 million mapping to GENCODE Basic or
+    RefSeq NXR were common to both, and on exome data the shared fractions were 93 per cent of 1.4 million
+    and 98 per cent of 1.33 million. No geneset release belongs to these counts: the methods under the paper''s
+    own heading for the variant analysis give Ensembl release 76 for the variants'' mapping to GRCh38, for
+    the annotation tool and for the filtering scripts, and no release for either geneset. The release pair
+    those methods do print, GENCODE v21 against RefSeq Annotation Release 106, is given for the comparison
+    of the two annotations'' transcripts, and the paper''s introduction numbers the RefSeq side differently
+    again, as Release 67.
+
+    '
+  topic: catalogues against each other
+  source:
+    doc_id: PMC4502323
+    title: Comparison of GENCODE and RefSeq gene annotation and the impact of reference geneset on variant
+      effect prediction
+    authors: Frankish, A.; Uszczynska, B.; Ritchie, G. R.; Gonzalez, J. M.; Pervouchine, D.; Petryszak, R.;
+      Mudge, J. M.; Fonseca, N.; Brazma, A.; Guigo, R.; Harrow, J.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/1471-2164-16-S8-S2
+    bibkey: frankish2015gencoderefseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L20,L40,L41,L56,L57,L61,L62,L63
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4502323#L20,L40,L41,L56,L57,L61,L62,L63
+    quote: 'GENCODE Comprehensive and RefSeq NXR share 68% of 1.36 million 1KG variants that map to at least
+      one geneset
+
+      '
+  confidence: high
+  note: 'Lines widened 2026-12-04: the comparison the claim makes - that more of the gap between the two catalogues
+    comes from variants only one of them annotates at all than from the two giving different answers - is those
+    authors'' own statement on L41, which this record did not cite; the cited line held only the shared fractions.
+    CAT-133 cites L41 for the discordance counts and quotes a different span. The denominators differ between
+    the two comparisons because each is the union of the pair being compared, so 1.36 million and 1.1 million
+    are not the same set of variants and the two percentages are not directly subtractable. Amended 2026-12-05:
+    the claim used to open by attributing GENCODE v21 and RefSeq Annotation Release 106 in Ensembl 77 to these
+    counts. Those releases are on L57, which stands under the heading at L56 for the comparison of the two
+    annotations'' gene and transcript annotation; the variant analysis has a heading of its own at L61, and
+    the two methods lines beneath it put the variant mapping, the annotation tool and the filtering scripts
+    on Ensembl release 76 (L62, L63) while naming only the flags that pick the two genesets. The claim now
+    gives that pair only where the paper does, for its transcript comparison, and adds the differently numbered
+    RefSeq release its introduction frames the study with at L20. L20, L56, L61, L62 and L63 are now cited
+    so a reader can check both at the lines, and citing L62 also puts the 1000 Genomes Project behind the 1000
+    in this claim, which no line this record cited before carried. Which GENCODE a given Ensembl release shipped
+    is outside this document and is not inferred here. CAT-133 states the same negative for the discordance
+    figures of the same analysis. tier: head-to-head variant coverage under two reference genesets. On independence:
+    nothing on this record''s cited lines says who the authors are. The document does name the two sources
+    the annotation it tests is built from, the HAVANA group and Ensembl, and calls their merge the released
+    set, which is claimed at CAT-411, but no line in it identifies its own authors with either of them: the
+    contributions paragraph divides up only the jobs of this study and the acknowledgement names the grants
+    and the fellowship that paid for the work and ties none of them to making the annotation. The byline and
+    addresses are claimed at CAT-407, the two reference entries this paper gives for the catalogue, which print
+    three of its own byline names, at CAT-498, and the name overlap with GENCODE''s own later report at CAT-412.
+    So reading this comparison as the annotation''s own producers scoring it is this project''s inference,
+    for the book to state in its own voice rather than behind this citation. Shared anchors, offsets recomputed
+    on this pass: this record''s quote is on L40 from 272 characters in; on L41 CAT-133''s runs from 130 to
+    233 and this record''s is not in that line; on L57 only CAT-108''s quote is in the line, from 1114; on
+    L62 none of this record''s quote, CAT-133''s or CAT-472''s is in the line, CAT-472''s being on L39 from
+    358; and on L63, L56 and L61 neither this record''s quote nor CAT-133''s is in the line, those two records
+    being the only ones that cite L56 and L61.'
+- id: CAT-135
+  note: 'Re-settled 2026-12-04 by the contradictions pass, against the lines rather than against the earlier
+    note. A softening recorded on this note had held that the cited line''s sense of a transcript belonging
+    to one geneset alone could not be settled, on the grounds that the Figure 2 legend glosses the word as
+    non-redundant, and the claim was then flagged for asserting a reading its own note forbade. The methods
+    settle it: L58, now cited, defines the calculation as a pairwise comparison between genesets of what each
+    holds in common with the other and what belongs to it alone, matching transcripts on intron or exon coordinates
+    and translations on CDS exon coordinates. The legend''s methods line settles it on its own, and the argument
+    rests there rather than on the legend. The legend is in any case not evidence the other way: its non-redundant
+    gloss is attached to the translation and exon panels, where it is a rule for collapsing duplicates within
+    a set before the two sets are intersected. So the softening set a caption against the body, when SCHEMA.md
+    does not even allow a caption as the sole anchor for a fact, and the claim was right. The claim now carries
+    the matching unit so the reading cannot be mistaken. On either reading these ratios say nothing about either
+    set''s total size, and no record in this file carries a total for GENCODE Basic; the absolute counts are
+    in that paper''s Additional files 3 and 4 and in Figure 2, so only the ratios are citable, and because
+    the comparison is pairwise, the two ratios rest on different RefSeq figures and must not be chained, which
+    the claim now says. CAT-368 of this file states the same two ratios from L33 as a comparison of whole-set
+    sizes, which the L58 definition does not support; its quote is the opening of L33 and does not overlap
+    this record''s, and the conflict is reported rather than settled here. Release attribution checked 2026-12-05
+    and left standing: the pair the claim names, GENCODE v21 and RefSeq Annotation Release 106 taken from its
+    Ensembl 77 import, is given on L57 under the heading for the comparison of the two annotations'' gene and
+    transcript annotation, which is the section these transcript and translation counts come from. The earlier
+    report listed this record with CAT-133 and CAT-134 as carrying the same misattribution, and that was wrong:
+    those two take their figures from the variant analysis, whose methods state no geneset release. tier: head-to-head
+    set composition under two reference genesets. On independence: nothing on this record''s cited lines says
+    who the authors are. The document names the HAVANA group and Ensembl as the parties whose merge is the
+    released GENCODE set, claimed at CAT-411, but no line in it says these authors are those parties; the contributions
+    paragraph divides up only the jobs of this study and the acknowledgement names the grants and the fellowship
+    that paid for the work and ties none of them to making the annotation. The byline is claimed at CAT-407,
+    the reference entries this paper gives for the catalogue at CAT-498, and the name overlap with GENCODE''s
+    own later report at CAT-412. Reading the comparison as its own producers scoring it is this project''s
+    inference, for the book to state in its own voice rather than behind this citation.
+
+    '
+- id: CAT-368
+  claim: 'The set sizes reported in the comparison of GENCODE against RefSeq gene annotation were set by inclusion
+    rules rather than by biology: at protein-coding loci on GRCh38, GENCODE v21''s comprehensive set held more
+    than three times as many transcript structures as the full RefSeq set including its automated models, while
+    GENCODE Basic held roughly half the number in that RefSeq set, and the comprehensive set''s surplus included
+    retained-intron and processed-transcript models that carry no coding sequence.
+
+    '
+  topic: how a catalogue defines what it includes
+  source:
+    doc_id: PMC4502323
+    title: Comparison of GENCODE and RefSeq gene annotation and the impact of reference geneset on variant
+      effect prediction
+    authors: Frankish, A.; Uszczynska, B.; Ritchie, G. R.; Gonzalez, J. M.; Pervouchine, D.; Petryszak, R.;
+      Mudge, J. M.; Fonseca, N.; Brazma, A.; Guigo, R.; Harrow, J.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/1471-2164-16-S8-S2
+    bibkey: frankish2015gencoderefseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L31,L33,L57
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4502323#L31,L33,L57
+    quote: The GENCODE Comprehensive geneset contains more than three times as many unique transcripts as RefSeq
+      NXR
+  confidence: high
+  note: 'tier: a head-to-head comparison''s own statement of what the two sets it compares include. The absolute
+    transcript counts are in that paper''s Additional file 3 Table S1 rather than the text, so only the ratios
+    are quotable; the biotype reason is on L31 and L48. Releases are on L57: GENCODE v21 and RefSeq Annotation
+    Release 106, given there under the heading for the comparison of the two annotations'' gene and transcript
+    annotation, which is the section these counts come from, so they are the right releases for them. The two
+    sets share more than 32,000 translations. Checked 2026-12-04 by offsets, against the lines rather than
+    the other records'' notes. This record''s quote is the opening 105 characters of L33. It shares L33 with
+    CAT-135, whose quote starts at offset 119 of the same sentence, fourteen characters further on, and states
+    the GENCODE Basic side of the comparison rather than the comprehensive side; it shares L31 with CAT-177,
+    which quotes, from 545 characters into that line, the explanation of why translations fall short of transcripts;
+    and it shares the methods line L57 with CAT-108, which quotes from 1114 characters in, and with CAT-133
+    and CAT-134, which take their findings from L40 and L41. None of those spans overlaps this record''s, and
+    all five findings differ. CAT-177 declares this record, and CAT-133 does too as of 2026-12-05; CAT-108,
+    CAT-134 and CAT-135 do not, and are reported for the reciprocal. Antecedent repaired 2026-12-05. The claim
+    opened with those numbers, whose antecedent was the record dropped on that pass as a duplicate of CAT-133,
+    and it now names the comparison; the discordance figures are at CAT-133. CAT-135''s note records a conflict
+    with this record over whether the ratios on the cited results line can be read as sizes of whole sets rather
+    than of what each set holds alone, and that conflict is reported there and is not settled here. Amended
+    2026-12-05 by a second pass. The claim opened by calling these the set sizes underlying that paper''s variant
+    annotation, which tied them to an analysis whose own methods name no geneset release; the opener now attributes
+    them to the comparison of the two annotations, which is where the counts and their releases both come from.
+    The earlier report listed this record among those tying L57''s releases to the discordance counts, and
+    that was wrong: this record carries no discordance figure. The tier string also used to call the paper
+    the catalogue speaking. No line in it identifies its authors with the parties that make the annotation
+    under test: it names the HAVANA group and Ensembl as the parties whose merge is the released set, claimed
+    at CAT-411, while the contributions paragraph divides up only the jobs of this study and the acknowledgement
+    names the grants and the fellowship that paid for the work and ties none of them to making the annotation.
+    The byline is claimed at CAT-407, the reference entries this paper gives for the catalogue at CAT-498,
+    and the name overlap with GENCODE''s own later report at CAT-412; reading the comparison as a score awarded
+    by the annotation''s own makers is this project''s inference, for the book to state in its own voice.'
+- id: CAT-108
+  note: 'Corrected 2026-12-04: the earlier claim read as a general definition of the basic tag, and the reconciliation
+    with CAT-107 - where Ensembl''s own 2025 account has Basic keeping a representative model at loci of every
+    other biotype, lncRNAs among them - lived only in this note, which the writers'' digest does not show.
+    Both the study''s protein-coding-only scope and the limit on what the definition covers are now in the
+    claim, and L23, which states that scope a second time, is now cited. Operational definition used by the
+    comparison recorded in CAT-133 to CAT-135, and the reason those numbers mean what they mean. It is not
+    evidence that GENCODE Basic excluded non-coding loci in 2015: the same line and L23 scope all four genesets
+    in that study to protein-coding loci by design, excluding lncRNA, pseudogene, IG and TR loci outright,
+    so Basic''s treatment of non-coding genes is simply out of that study''s frame. tier: definition used by
+    a comparison''s own methods. On independence: nothing on this record''s cited lines says who the authors
+    are. Narrowed 2026-12-05, after reading the document''s own account of who makes the annotation. It names
+    the HAVANA group and Ensembl as the parties whose merge is the released GENCODE set, which is claimed at
+    CAT-411, but no line in it identifies its own authors with either of them: the contributions paragraph
+    divides up only the jobs of this study, the acknowledgement names the grants and the fellowship that paid
+    for the work and ties none of them to making the annotation, and every first-person sentence in the document
+    is about this study''s analysis. This note used to call those authors the annotation''s own annotators
+    and to name four of them as appearing on the catalogue''s annotation papers, neither of which its cited
+    lines carry, and the second of which is not uniformly true of the documents that do carry bylines: CAT-498
+    records the two reference entries this paper gives for the catalogue, which print three of its own byline
+    names and stop at the first ten names of each, so nothing can be read out of them about a name they do
+    not reach, and CAT-412 records GENCODE''s own later report, which prints three of them but not Harrow.
+    The step from an identically printed name to one person, and from that to having built the annotation,
+    is this project''s reading, for the book to state in its own voice rather than behind this citation. Amended
+    on 2026-12-04 by the promotion pass: shares
+
+    the L23 anchor with CAT-409, which carries that line''s definitions of the two RefSeq sets while this
+
+    record''s quote is the GENCODE Basic definition on L57, so the spans do not overlap and the findings
+
+    differ. The byline itself is claimed at CAT-407.'
+- id: CAT-366
+  note: 'tier: a head-to-head comparison''s own statement of the trade-off between the two genesets it tested.
+    The same line reports that one researcher may want a large set of plausible functional variants while another
+    needs a lower false-positive rate, which is the chapter''s argument stated by that comparison''s authors
+    nine years earlier than the review the chapter cites for it. It also reports that their dominant-expression
+    analysis found GENCODE Basic enriched for highly expressed transcripts, and that expression-based tissue-specific
+    filtering was not yet reliable enough to use.
+
+    Antecedent repaired 2026-12-05. The claim opened with the same authors, whose antecedent was the record
+    dropped on that pass as a duplicate of CAT-133, so the comparison is now named in the claim itself; the
+    discordance figures it reported are at CAT-133. The closing phrase was also moved off the paper''s own
+    wording, which it reproduced for eight consecutive words; that second change goes beyond what the worklist
+    asked for and can be reverted without touching the repair.
+
+    Narrowed 2026-12-05. The tier string called those authors the sets'' producers and the sentence above called
+    them the catalogue''s own curators, and no line of that document supports either: it names the HAVANA group
+    and Ensembl as the parties whose merge is the released set, which is claimed at CAT-411, while its contributions
+    paragraph divides up only the jobs of this study and its acknowledgement names the grants and the fellowship
+    that paid for the work and ties none of them to making the annotation. The byline is claimed at CAT-407,
+    the reference entries this paper gives for the catalogue at CAT-498, and the name overlap with GENCODE''s
+    own later report at CAT-412. Reading the trade-off as the producers'' own concession is this project''s
+    inference, for the book to state in its own voice rather than behind this citation.
+
+    '
+- id: CAT-177
+  claim: 'The retained-intron and processed-transcript labels in GENCODE are, by the account of the comparison
+    that sets GENCODE beside RefSeq, often a statement about the evidence rather than about the molecule: these
+    models usually rest on truncated RNA evidence, so a coding sequence cannot be assigned confidently, and
+    the transcript is labelled as carrying no translation. The remaining gap between transcript and translation
+    counts in the Comprehensive set comes from splicing confined to the untranslated regions, where the protein
+    does not change at all.'
+  topic: 'biotypes as decisions: why a transcript gets a non-coding label'
+  source:
+    doc_id: PMC4502323
+    title: Comparison of GENCODE and RefSeq gene annotation and the impact of reference geneset on variant
+      effect prediction
+    authors: Frankish, A.; Uszczynska, B.; Ritchie, G. R.; Gonzalez, J. M.; Pervouchine, D.; Petryszak, R.;
+      Mudge, J. M.; Fonseca, N.; Brazma, A.; Guigo, R.; Harrow, J.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/1471-2164-16-S8-S2
+    bibkey: frankish2015gencoderefseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L31
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4502323#L31
+    quote: those classed as 'retained introns' or 'processed transcripts' (which are typically based on truncated
+      RNA evidence, such that a CDS cannot be annotated with confidence
+  confidence: high
+  note: 'tier: a head-to-head comparison''s explanation of the evidential reason behind two of GENCODE''s transcript
+    labels. Narrowed 2026-12-05: the claim read this as the project''s own account of its own labels and the
+    tier string called the paper a reference project speaking, and no line of that document makes its authors
+    the annotation''s producers. It names the HAVANA group and Ensembl as the parties whose merge is the released
+    set, claimed at CAT-411; its contributions paragraph divides up only the jobs of this study and its acknowledgement
+    names the grants and the fellowship that paid for the work and ties none of them to making the annotation.
+    The byline is claimed at CAT-407, the reference entries this paper gives for the catalogue at CAT-498,
+    and the name overlap with GENCODE''s own later report at CAT-412, so the dependence between this record
+    and the other GENCODE policy records here is this project''s reading rather than the document''s. This
+    is the mechanism a reader needs before any count of retained-intron transcripts can be interpreted, since
+    it means the label does not assert that the intron is biologically retained. Shares the cited line PMC4502323
+    L31 with CAT-368 of this file. Offsets recomputed 2026-12-05 by locating each record''s stored quote in
+    the fetched lines: this record''s sits on L31 from 545 characters in, while CAT-368''s is not in L31 at
+    all, standing at the very start of L33, so the two cannot overlap and the findings differ. CAT-368 has
+    declared the pair from its own side since 2026-12-04. The sentence previously here said it had not, and
+    placed its quote elsewhere in L31; both were wrong.'
+- id: CAT-216
+  claim: 'A comparison of GENCODE against RefSeq for variant effect prediction found roughly 30 per cent of
+    loss-of-function variant calls in conflict between the two transcript sets. The earlier study''s 44 per
+    cent, which the same line quotes, is a rate of agreement and not of conflict, so the two figures are not
+    the single series the source treats them as. The pattern underneath was consistent: coding-sequence variants
+    agreed in more than 90 per cent of cases under every condition tested, while non-coding and untranslated-region
+    variants were discordant in up to 56 per cent. Those authors attribute the difference from the earlier
+    figure to the change of tool, from Annovar to VEP, or to both genesets having moved since.'
+  topic: 'cost of a policy: the same measurement with a different tool'
+  source:
+    doc_id: PMC4502323
+    title: Comparison of GENCODE and RefSeq gene annotation and the impact of reference geneset on variant
+      effect prediction
+    authors: Frankish, A.; Uszczynska, B.; Ritchie, G. R.; Gonzalez, J. M.; Pervouchine, D.; Petryszak, R.;
+      Mudge, J. M.; Fonseca, N.; Brazma, A.; Guigo, R.; Harrow, J.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/1471-2164-16-S8-S2
+    bibkey: frankish2015gencoderefseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L45
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4502323#L45
+    quote: approximately 30% of LoF variant calls are in conflict
+  confidence: high
+  note: 'tier: a second measurement of the same quantity under different tooling, recorded as a disagreement
+    rather than smoothed into the first. Watch the polarity, which the source itself gets wrong when it sets
+    its own figure against the earlier one as a single series: the like-for-like pair is 56 against 30 per
+    cent disagreement, not 44 against 30. The 56 is a complement neither paper prints, so this claim no longer
+    states it, and a reader must not confuse it with the up-to-56-per-cent discordance on the same line, which
+    belongs to the non-coding and untranslated-region class and is a different quantity that happens to round
+    to the same number. CAT-131 is the firsthand source for the 44 and carries the same warning. Amended 2026-12-05.
+    The claim opened by calling this a second attempt at the same measurement, an ordinal over results, and
+    asserting a change of tool and later releases that the cited line offers only as two possible explanations;
+    the opener now says what the measurement was and the attribution of the difference stays where that line
+    puts it, with those authors. The releases are a second correction. This note used to say the comparison
+    pits GENCODE v21 against RefSeq Annotation Release 106 using Ensembl VEP version 76. The tool and version
+    are right and are on that paper''s L63, but the release pair is given on its L57 for the comparison of
+    the two annotations'' transcripts, and the methods under its own heading for the variant analysis name
+    no geneset release at all; CAT-133 and CAT-134 now carry that negative with the methods lines cited. On
+    independence: no line of that document identifies its authors with the parties that make the annotation
+    under test, so the byline is claimed at CAT-407, the reference entries it gives for the catalogue at CAT-498,
+    and the name overlap with GENCODE''s own later report at CAT-412, and reading the comparison as not independent
+    of one of the two genesets is this project''s inference for the book to state in its own voice. What the
+    paper does state outright is that the exome dataset used in part of the analysis was captured against RefSeq
+    transcripts. Ruled 2026-12-04 by the rulings pass, which opened the line and compared quote offsets in
+    it rather than reading the records: on PMC4502323 L45 this record''s quote sits at offset 622 inside CAT-367''s,
+    which starts at 594 and only prefixes it with the authors'' own attribution, and both claims give the same
+    30 per cent and the same reconciliation with the earlier study. CAT-367 is dropped and this record survives,
+    in chapter 9, because it also carries the class-dependence figures from the same line. One point CAT-367
+    raised and this note now carries, checked against the lines rather than taken from that record: the 30
+    per cent is a non-concordance figure, and the results text at L44 works with discordant and geneset-unique
+    calls together under that word while the Figure 4 legend at L46 is where the paper spells the definition
+    out, so the 30 per cent and the earlier study''s 44 per cent agreement are not two sides of one hundred,
+    and neither may be derived from the other by subtraction in any chapter sentence. The abstract at L11 puts
+    the same quantity at no more than roughly 30 per cent of the loss-of-function class.'
+  figure_idea: Two measurements of loss-of-function discordance between the same two annotations, 56 and 30
+    per cent, drawn on one axis with the tool and release labelled on each, and the polarity stated on the
+    axis so the pair cannot be misread.
+- id: CAT-407
+  claim: 'The comparison that sets GENCODE beside RefSeq carries eleven personal names, headed by Adam Frankish
+
+    and including Jonathan M Mudge, Roderic Guigo and Jennifer Harrow, with four addresses printed under them:
+    the Wellcome Trust Sanger Institute, the Centre for Genomic Regulation in Barcelona, the European Bioinformatics
+    Institute, and a bioengineering and bioinformatics faculty at Moscow State University. The paper declares
+    no competing interests.
+
+    '
+  topic: catalogues against each other
+  source:
+    doc_id: PMC4502323
+    title: Comparison of GENCODE and RefSeq gene annotation and the impact of reference geneset on variant
+      effect prediction
+    authors: Frankish, A.; Uszczynska, B.; Ritchie, G. R.; Gonzalez, J. M.; Pervouchine, D.; Petryszak, R.;
+      Mudge, J. M.; Fonseca, N.; Brazma, A.; Guigo, R.; Harrow, J.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/1471-2164-16-S8-S2
+    bibkey: frankish2015gencoderefseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L4,L5,L6,L7,L65
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4502323#L3,L4,L5,L6,L7,L65
+    quote: 'Wellcome Trust Sanger Institute, Wellcome Trust Genome Campus, Hinxton, Cambridge, CB10 1SA, UK
+
+      '
+  confidence: high
+  note: 'tier: the document''s own byline, address block and competing-interests declaration, cited so that
+    a chapter sentence about who ran this comparison rests on lines. Promoted from the notes of CAT-108, CAT-133,
+    CAT-134 and CAT-135, each of which stated the relation flatly while none of their claims named a party.
+    Three of these printed names appear again on the byline recorded at CAT-412, which is GENCODE''s own report:
+    Adam Frankish, Jonathan M Mudge and Roderic Guigo, computed from the byline strings. Jennifer Harrow is
+    not among them, and neither is Barbara Uszczynska, whose surname is printed as Uszczynska-Ratajczak there,
+    so whether either worked on the later report is a relation this pass could not establish. The step from
+    an identical printed name to the same person is this project''s reading. The declaration is printed as
+    No competeing interests, with that spelling, and is recorded as a fact about the document and not as a
+    charge against it. Amended twice on 2026-12-05. First, CAT-133''s note stopped saying those authors built
+    GENCODE and began naming this record, CAT-408, CAT-411 and CAT-498 and calling that reading this project''s
+    inference. Then a second pass did the same for the other three: CAT-108, CAT-134 and CAT-135 now say that
+    nothing on their cited lines names a party, that the document names the HAVANA group and Ensembl as the
+    producers without making its authors those parties, and that the step to the own-work reading is this project''s.
+    CAT-366, CAT-368, CAT-177 and CAT-216 were narrowed the same way. The claim here was corrected on that
+    pass too: it counted three printed addresses where the document prints four, the fourth being a bioengineering
+    and bioinformatics faculty at Moscow State University on L7, which is now cited.
+
+    '
+- id: CAT-131
+  note: 'The variant total is at L35 and the two release identifiers at L37, both inside the cited comma list;
+    the tool is ANNOVAR version 2013Feb21, also at L37. The variants come from 276 whole genomes in one clinical
+    sequencing project, so the match rates are over that cohort''s variant spectrum. tier: head-to-head annotation
+    of one variant set under two reference transcript sets. Independent of both catalogues: these authors built
+    neither RefSeq nor Ensembl, which distinguishes this from CAT-130. Amended 2026-12-05: the clause used
+    to run on through CAT-133 to CAT-135, whose notes then said flatly that their authors built GENCODE. Those
+    three now say instead that no line of their document makes its authors the annotation''s producers and
+    that the own-work reading is this project''s inference, so the contrast with them is this project''s reading
+    too and belongs in the book''s own voice. Ruled 2026-12-04 by the rulings pass, which opened the line and
+    compared quote offsets in it rather than reading the records: three records anchored on PMC4062061 L53
+    and their quotes overlapped pairwise: this one at offset 197, CAT-214 and CAT-362 both at 276, so CAT-214''s
+    and CAT-362''s were byte-identical and each overlapped this one by 52 characters. The worklist listed two
+    of those three pairs and not the third. CAT-362 is dropped, its claim content being wholly inside this
+    one, and this record keeps the headline figures: the 85 per cent overall and the 44 per cent for the loss-of-function
+    class, with the exonic 83 per cent of 590,893 from L54. CAT-214 survives re-sliced to the class-ordering
+    sentence later in the same line and now states no agreement percentage, so the two no longer overlap. This
+    record is now the firsthand home of the 44 per cent figure CAT-216 cites at second hand, so the two caveats
+    that lived on CAT-214''s note move here, both re-read from the lines. The denominators are not the same:
+    the 85 per cent is of all 80,981,575 variants for which either transcript set produced an annotation, as
+    L35 states, while the 44 per cent is of the putative loss-of-function class as this paper defines it at
+    L46, which is not cited here and which bundles frameshift insertions and deletions, stop-gain, stop-loss
+    and, because Annovar gives no splicing subcategories, every splicing variant. And the polarity: 44 per
+    cent here is a rate of agreement, whereas the roughly 30 per cent CAT-216 reports from a later comparison
+    of the same quantity is a rate of non-concordance, so the chapter must not set the two in one series. It
+    shares L37 with CAT-112, which quotes the Ensembl release''s transcript totals from offset 378 of L38 while
+    this record''s quote is on L53, so those spans are disjoint too. A third qualifier moves here from CAT-362,
+    which also goes: neither transcript set is a standard in this design. What L53 and L54 measure is how far
+    two annotations agree with each other, so the figures bound reproducibility and not accuracy, and no sentence
+    may read the 44 per cent as an error rate for either set.'
+- id: CAT-472
+  note: 'PROMOTED 2026-12-04 from CAT-216''s note, which records that the paper states the capture point and
+    that the line carrying it goes uncited there. Both lines are cited here. The cohort ancestry is a further
+    scope fact that neither a note nor a claim records, and it bears on how this chapter''s loss-of-function
+    comparison can be read beside the ancestry results at CAT-265 to CAT-272. That the capture favours RefSeq
+    where the authorship pulls the other way, as CAT-445 and this record''s siblings show, is the book''s own
+    juxtaposition to make in its own voice. tier: the methods statement of what the compared data were captured
+    against, and of the cohorts'' ancestry. Shared anchor declared 2026-12-05: CAT-133''s lines were widened
+    to the methods line L62 on that pass, for the two variant call sets and the 1000 Genomes release behind
+    its figures, while this record''s quote is on L39, so the two quotes sit in different lines of the pair
+    and the findings differ. Second declaration added 2026-12-05: CAT-134''s lines were widened to L62 as well
+    on that pass, for the variant methods that name no geneset release, so three records now cite L62. The
+    quotes of CAT-133 and CAT-134 are not in that line at all, while this record''s is on L39 from 358 characters
+    in, so no two of the three can overlap and the findings differ.
+
+    '
+- id: CAT-162
+  note: 'tier: a side-by-side statement of two catalogues'' representation rules, made by a paper that compares
+    those two catalogues. The clause calling the difference editorial rather than technical was this record''s
+    own framing and has been dropped from the claim: the cited line states the two rules and says nothing about
+    the motive behind either. Narrowed 2026-12-05: this note named the first, seventh and last authors as GENCODE
+    and HAVANA staff, which no line of the document says, and CAT-411''s note already records that the authors
+    being HAVANA or Ensembl staff is nowhere in it. The byline and addresses are claimed at CAT-407, the reference
+    entries this paper gives for the catalogue at CAT-498, and the name overlap with GENCODE''s own later report
+    at CAT-412; reading the comparison as not independent of GENCODE is this project''s inference, for the
+    book to state in its own voice. The releases at L57 of the same paper, GENCODE v21 and RefSeq Annotation
+    Release 106, are given there for that paper''s own transcript comparison; the cited line states the two
+    projects'' representation rules without tying them to a release.'
+- id: CAT-163
+  note: 'tier: the published definition of two named annotation subsets. The two cited lines are rows of the
+    paper''s own table of geneset definitions rather than running prose, so the definitions are stated tersely;
+    the existing leads of research/09-catalogs.yml record that GENCODE Basic had been found defined in prose
+    only, at PMC11701607 L122; this record supplies a published definition of both Basic and Comprehensive
+    side by side, and CAT-051 of that file is the GENCODE Primary record, not a Basic definition. The same
+    authorship question as CAT-162, narrowed the same way on 2026-12-05: no line of that document makes its
+    authors the annotation''s producers, so a chapter sentence about independence has to rest on the byline
+    at CAT-407, the reference entries at CAT-498 and the name overlap at CAT-412, and say in the book''s own
+    voice that the step is the book''s.'
+- id: CAT-208
+  note: 'tier: a third party''s tabulation of another project''s own curation-status codes for one named annotation
+    release. Denominator is transcripts within protein-coding genes in that release. Reported about RefSeq
+    by a paper that sets RefSeq against GENCODE, which is worth stating because the tabulation is not neutral,
+    although the status codes themselves are RefSeq''s. Narrowed 2026-12-05: that the reporting authors are
+    GENCODE''s is nowhere in that document, so the byline is claimed at CAT-407, the reference entries it gives
+    for the catalogue at CAT-498 and the name overlap with GENCODE''s own later report at CAT-412, and the
+    step to the own-work reading is this project''s. Compare CAT-164, where RefSeq reports 92.5 per cent curated
+    status for human protein-coding transcripts in release 49 of its known subset only; the two figures are
+    not in conflict because they count different subsets, and the chapter must say so if it uses both.'

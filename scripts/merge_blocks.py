@@ -82,6 +82,22 @@ def main() -> int:
     by_id = {c["id"]: i for i, c in enumerate(base["claims"])}
     added, replaced, problems = [], [], 0
 
+    # A block already applied is a loaded gun. Chapter 9 accumulated eleven
+    # block files over two days, and later passes corrected records that earlier
+    # blocks also carry, so re-merging an old block silently reverts the newer
+    # work. Two such files were identified by hand on 2026-12-05; nothing
+    # stopped either from being merged again. A successful merge now leaves a
+    # marker beside each block, and a marked block is refused.
+    stale = [bp for bp in block_paths
+             if bp.with_suffix(bp.suffix + ".merged").exists()]
+    if stale and "--force" not in sys.argv:
+        print("REFUSING: these blocks were already merged, and re-merging one "
+              "reverts whatever a later pass changed in the same records:")
+        for bp in stale:
+            print(f"    {bp}")
+        print("  Pass --force only if you mean to reapply them.")
+        return 1
+
     for bp in block_paths:
         block = yaml.safe_load(bp.read_text()) or {}
         if not isinstance(block, dict) or not (block.get("claims") or block.get("leads")):
@@ -184,6 +200,10 @@ def main() -> int:
         return 0
     base_path.write_text(dump(base, width))
     print(f"wrote {base_path}")
+    for bp in block_paths:
+        marker = bp.with_suffix(bp.suffix + ".merged")
+        marker.write_text(f"merged into {base_path.name}\n")
+    print(f"marked {len(block_paths)} block(s) as merged")
     return 0
 
 

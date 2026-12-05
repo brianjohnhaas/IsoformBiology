@@ -128,7 +128,7 @@ Anyone writing "the catalogue excludes them because they were shown to mislead
 software" must carry both facts.
 
 ### Two sources the chapter reads as agreeing actually overlap
-**CAT-366 to CAT-368 are GENCODE assessing GENCODE (CAT-365 was dropped on 2026-12-05 as a duplicate of CAT-133, and CAT-367 never existed)**, and that paper's first
+**CAT-366 to CAT-368 were recorded as GENCODE assessing GENCODE, and that reading was withdrawn on 2026-12-05: nothing in that document says its authors are the parties it names as the annotation's producers (CAT-365 was dropped on 2026-12-05 as a duplicate of CAT-133, and CAT-367 never existed)**, and that paper's first
 author **co-authored the review the chapter's closing argument rests on.** The
 chapter currently reads as though two independent sources agree about the
 trade-off.
@@ -205,8 +205,11 @@ basic set against 0.44 for the full release.
 ### A polarity trap in the clinical figures
 **CAT-214 reports 44 per cent agreement** and **CAT-216 about 30 per cent in
 conflict.** **The like-for-like pair is 56 against 30 per cent disagreement**, and
-both records carry the warning. CAT-216 is also **that geneset's own authors
-comparing their own geneset.** **CAT-215 is the control**: swapping the tool
+both records carry the warning. CAT-216 was also recorded as **that geneset's
+own authors comparing their own geneset**, and that reading was withdrawn on
+2026-12-05: nothing in that document says its authors are the parties it names
+as the annotation's producers, which was verified against the contributions
+statement, the acknowledgement and a case-explicit grep. **CAT-215 is the control**: swapping the tool
 instead of the transcript set gives 65 per cent.
 
 ### Two figures that look contradictory and are not
