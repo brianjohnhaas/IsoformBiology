@@ -64,6 +64,19 @@ cross-references them. **Chapter 3 carries it as the explanation of its own
 headline fact; chapter 2 carries it as the reason its lineage distribution has
 the shape it does.** Neither needs to re-establish it.
 
+**QUALIFIED 2026-12-05, and the ruling above states it too symmetrically.** A
+research pass found that the keystone paper **refuses to run its own
+architecture argument in the other direction**: it relates exon skipping to
+intron length and explicitly declines the intron-retention mirror. So the
+mechanism is available to chapter 2 as the reason skipping varies, and is **not**
+available in the symmetrical form that would also explain retention.
+
+That refusal is now a record, and the research pass judged it the single most
+useful item in its block for a writer — a statement about the limits of the
+evidence, which is the thing every reviewer of this book finds missing. **Chapter
+3 may therefore not inherit the mirror image from chapter 2**, and must establish
+its own side or say it cannot.
+
 ## What this ruling does not decide
 
 **Whether plant organelles are in scope** for chapter 3. Its reviewer is right

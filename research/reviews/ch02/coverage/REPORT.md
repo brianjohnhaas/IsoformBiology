@@ -86,10 +86,31 @@ interior.
    retention exceeds exon skipping in all but one of 65 species**, which its
    authors say challenges the view of animal transcriptomes as skipping-dominated
    and attribute to older methods missing lowly-expressed retained introns; and
-   **frame-preserving enrichment is an animal-specific trait**, present in
-   sponges and *Trichoplax*, absent in plants and other eukaryotes. That yields a
-   two-step model where frame preservation predates the bilaterian frequency
-   rise. **This is the evolutionary version of the chapter's own closing
+   **frame-preserving enrichment is an animal-specific trait**, in 20 of 23
+   animal species, with one named non-animal exception. That yields a two-step
+   model where frame preservation predates the bilaterian frequency rise.
+
+   **CORRECTED 2026-12-05, and the first error is the orchestrator's own.** This
+   sentence read "present in sponges and *Trichoplax*, absent in plants and other
+   eukaryotes". The reviewer's own outline says "present in sponges and
+   *Trichoplax* **when restricted to highly alternative exons**", and its
+   hand-back said "among highly alternative exons". **The orchestrator dropped
+   that scope qualifier while transcribing**, which is exactly the defect class
+   this project exists to catch, committed in the act of recording a report about
+   it.
+
+   **And the claim is wrong even with the qualifier.** The research pass that
+   went to the document found that the line listing species with a significant
+   whole-transcriptome frame bias gives vertebrates, most bilaterians, the
+   ctenophore and two cnidarians. **The placozoan is in neither that list nor the
+   sponge subset — silence, not a negative** — and the one place it is named is
+   as an exception, with the sponges, to a different and higher-constraint test.
+   The reviewer's outline did not contain this error; it entered between the
+   outline and the report.
+
+   **"Absent in plants and other eukaryotes" also has a named exception**, one
+   ciliate, with a p-value on the line. A record now exists for the exception so
+   that the animal-specific claim is written against it rather than over it. **This is the evolutionary version of the chapter's own closing
    argument.** A second paper puts sponge alternative splicing under 32 per cent
    of transcripts with intron retention dominant and skipping least common, "more
    akin to yeast than to other animals" — which contradicts the chapter's

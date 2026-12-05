@@ -1,0 +1,391 @@
+claims:
+- id: CAT-638
+  claim: 'Of the two filters that classifier was scored against, one is credited by name to an earlier
+    publication, and that publication''s reference entry in the same document lists four authors, surnamed
+    Rogers, Thomas, Reddy and Ben-Hur. Not one of those four surnames occurs anywhere on the nineteen-name
+    author line the paper prints for itself.
+
+    '
+  topic: transcript filtering
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in
+      full-length transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco,
+      H.; Ferrell, M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez,
+      J.; Tress, M.; Mortazavi, A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L18,L55,L162
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L3,L18,L55,L162
+    quote: Rogers MF , Thomas J , Reddy AS , Ben-Hur A . 2012 SpliceGrapher
+  confidence: high
+  note: 'tier: two author lists printed in one document, compared name by name. Promoted 2026-12-05 for
+    the filtering section, from the half of CAT-311''s note and of CAT-484''s note that neither claim
+    carried. WHAT THIS DOES AND DOES NOT LICENSE, which is a rule for the prose and so kind 2 under SCHEMA,
+    resting on the kind-3 ruling stated below. CAT-484''s claim already carries that both comparators
+    come from earlier publications; what no claim carried is any relation between those comparators and
+    their authors. L18 is where the paper gives this filter its name and credits it to a publication,
+    so the claim''s first clause rests on L18 and not on L55, which names both comparators and cites neither.
+    This record supplies the one such relation the document prints: the four names in the reference entry
+    for the named tool are disjoint from the nineteen on this paper''s own line. It does NOT say that
+    the tool was not configured, tuned or entered by its developers. CAT-484''s note had already ruled
+    that step this project''s reading, and reading the document again confirms the ruling rather than
+    overturning it: the tool is named on L18, in the Figure 4 legend at L51, on L55 and in this reference
+    entry at L162 and nowhere else in this document''s corpus text, and the methods line that describes
+    the classifier''s own evaluation, L97, says nothing about how either comparator was run. One line
+    of this same document shows why absence from an author line settles nothing about involvement: L44
+    credits a personal communication, about the behaviour of the pipeline that produced the transcripts,
+    to a person whose name is on no author line here; the line gives the name and no affiliation for it,
+    and the surname was tested against L3 by the same script. So the step from these two printed lists
+    to a statement about who entered what is kind 3 under SCHEMA and belongs to the chapter in its own
+    voice. THE OTHER COMPARATOR IS NOT COVERED. L55 names it as a non-canonical splice junction filter
+    and cites nobody for it; L54 attributes the practice of discarding transcripts with non-canonical
+    splicing to a 2013 paper by one group and L77 attributes the same practice to a different 2013 paper
+    by another, so the lines do not agree on whose practice it is and no author list can be tied to it.
+    That disagreement between L54 and L77 is a separate finding for a records pass and is not in this
+    claim. The count of nineteen and the disjointness were both derived by script from the fetched text
+    of L3, not read off by eye; surname matching was case-insensitive and substring-wise, so it would
+    have caught a name embedded in a longer one. SHARED LINES DECLARED, with offsets computed in the fetched
+    text rather than assumed. L3 is also cited by CAT-486, whose quote is the tail of that author line,
+    starting at character 243 of 351. L18 is also cited by CAT-308, whose span begins at character 1898
+    of 2318, and by CAT-484, whose own quote is not on L18 but on L55; the name this record follows sits
+    at character 1000 of L18. L55 is also cited by CAT-310, CAT-311 and CAT-484, whose spans on it begin
+    at characters 477, 1197 and 1672 of 2408. This record''s own quote is on L162, at character 4 of 241,
+    so it overlaps no span on any of the three shared lines, and each of these records states a different
+    finding. The mirror of this record on the consortium side is CAT-490, which has the developers invited
+    to submit and seven cited tools'' developers on the author line; a chapter sentence setting the two
+    comparisons side by side should cite both.
+
+    '
+- id: CAT-639
+  claim: 'That tool''s novel-discovery rate arrives with a default the tool works out for itself and with
+    a published test of whether the rate reads as it is said to. For a given analysis the default is set
+    from an estimate of how large a fraction of transcripts the annotation in use is missing, a step the
+    results paragraph states and refers to the methods, and one a user may override for more sensitive
+    discovery. Whether the rate means what it claims was then tested by discovering transcripts against
+    a human annotation with chromosome 1 left out of it and scoring the calls on that chromosome against
+    the annotation that had been held back, over all the samples of the one sequencing series it works
+    from. The authors report that precision observed at different settings of the rate bears it out, and
+    that a single setting held precision roughly steady from sample to sample where a read-count or gene-proportion
+    cut-off did not.
+
+    '
+  topic: transcript filtering
+  source:
+    doc_id: bio_b55d14c66e9f
+    title: Context-Aware Transcript Quantification from Long Read RNA-Seq data with Bambu
+    authors: Chen, Y.; Sim, A.; Wan, Y. K.; Yeo, K.; Lee, J. J. X.; Ling, M. H.; Love, M. I.; Göke, J.
+    journal: Nature Methods
+    year: 2023
+    doi: 10.1038/s41592-023-01908-w
+    bibkey: chen2023context
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L36,L169
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_b55d14c66e9f#L36,L169
+    quote: we provide the human genome annotations without chromosome 1 during transcript discovery, using
+      annotations from chromosome 1 as ground truth to estimate the precision
+  confidence: high
+  note: 'tier: a method paper''s own calibration check on its own threshold, plus its statement of how
+    that threshold''s default is set. Read as a bioRxiv preprint; the journal version is cited in source.doi.
+    Promoted 2026-12-05 from CAT-319''s note and lead 81, so that the dial does not reach the page as
+    simply given. ONE CORRECTION TO THE REQUEST. Lead 81, the resume and the dispatch all say the threshold
+    was CALIBRATED by withholding one chromosome''s annotation. L36 does not say that, and CAT-319''s
+    own note has the right word: the withholding is a check, introduced on L36 as an evaluation and reported
+    as confirming that the rate is well calibrated. What L36 gives as the mechanism behind the default
+    value is a different thing, the tool''s estimate of the fraction of transcripts missing from the annotation,
+    and it is in this claim for that reason. A chapter sentence saying the dial was calibrated on a held-back
+    chromosome would be wrong about this paper. THREE CHROMOSOME 1 EXERCISES IN THIS DOCUMENT MUST NOT
+    BE MERGED, a rule for the prose and so kind 2 under SCHEMA, and only the second is this record''s;
+    two of the three also hold back that chromosome''s annotation, so what separates them is what each
+    measures rather than whether anything was withheld. L32 with L168 is the underlying classifier, trained
+    on read classes from the other chromosomes and tested on chromosome 1 and the spike-in chromosome
+    against baseline statistics. L36 with L169 is where the rate''s own interpretability is measured.
+    L38 with L170 holds back a random half of the chromosome 1 annotation instead and is the benchmark
+    against three named tools. L30, L32, L36, L38, L168, L169 and L170 were all opened whole here; L170
+    is cited by no record in the file and is not cited here. TAKE THE DIRECTION OF THE THRESHOLD FROM
+    THE METHODS AND NOT FROM THE FIGURE LEGEND, a rule for the prose and so kind 2 under SCHEMA. Both
+    wordings, recorded without a verdict on either: the methods line L169 measures the precision of the
+    chromosome 1 read classes BELOW the varying thresholds, while L30, the Figure 2 legend, has one sentence
+    covering its panels d, e and f together and describes the read classes ABOVE the threshold. Those
+    three panels are this rate, read count and gene proportion in turn, and for the two count-like parameters
+    above is the passing side while for this rate below is, so one sentence cannot be right for all three;
+    which of the two wordings is the loose one is not something either line settles. L30 is a caption,
+    is not cited here, and is the sole line on which several of this figure''s details sit. That the check
+    inherits the very assumption the rate is read under, since a held-back annotation is treated as the
+    standard, is this project''s reading and is kind 3; the chapter already states that circularity in
+    its own voice and should keep it there. No other record in the file cites L36 or L169, so there is
+    no shared anchor. The author overlap between this tool''s paper and the consortium benchmark is CAT-496
+    and CAT-319''s note, and nothing here adds to it.
+
+    '
+- id: CAT-484
+  note: 'tier: a filter scored against two rules drawn from earlier publications rather than against tools
+    entered by their developers. Written for CAT-311, whose six figures are the widest winning margin
+    available to the filtering section and whose note carried the whole shape of the contest. L18 is the
+    introduction line that names the published tool as a splice-junction-quality filter and attributes
+    it to its own authors, L54 the paragraph citing the three earlier approaches, and L55 the paragraph
+    reporting the contest. Shared lines declared: L55 is also cited by CAT-310 and CAT-311, L54 by CAT-312
+    and L18 by CAT-308. Offsets were computed, not assumed: each record''s stored quote was located in
+    the fetched text of the shared lines by script. On L55 the three spans run in the order CAT-310, CAT-311,
+    then this record''s, which is the last of them and overlaps neither. CAT-312''s span is on L54 and
+    CAT-308''s on L18, both far from this record''s. What the document supports is that the two comparators
+    come from earlier publications and that the model which beats them belongs to the evaluating group.
+    That no outside party configured or tuned either of them for this contest is stated nowhere this pass
+    read, and is this project''s reading. The paper''s own explanation of the margin is already in CAT-311''s
+    note.
+
+    PROMOTED IN PART 2026-12-05, third promotion pass. The half of this note that the document supports,
+    the two printed author lists and their disjointness, is now CAT-638, which a writer can cite. Shared
+    lines declared: CAT-638 cites L3, L18, L55 and L162, so it joins CAT-308 and this record on L18 and
+    CAT-310, CAT-311 and this record on L55; its own quote is on L162 and overlaps no span on either.
+    The other half stays exactly as this note had it: that no outside party configured, tuned or entered
+    either comparator is this project''s reading, and it is kind 3 under SCHEMA, so it may be stated in
+    the book''s own voice or not at all and no later pass should be sent at it as a promotion. The search
+    behind that ruling was widened rather than taken on trust: the named tool appears at L18, in the Figure
+    4 legend at L51, at L55 and in the reference entry at L162 and nowhere else in this document''s corpus
+    text, each pattern spelled with its own capitalisation; L59, L60, L77, L78, L97 and L99 were opened
+    whole and none of them says who ran either comparator. L44, also opened, credits a personal communication
+    from someone on no author line, which is why absence from an author line cannot be read as absence
+    of involvement. One further finding for a records pass, not acted on here: L54 and L77 both list three
+    earlier ways of discarding artefacts and they cite different papers for them, so the attribution of
+    the non-canonical-splicing practice is not stable within this document.
+
+    '
+- id: CAT-311
+  note: 'tier: a filter scored twice over, once against a label set its authors built and fixed before
+    the measurement and once against the outcome of an assay run afterwards. The first half is an area-under-curve
+    figure computed on the one fifth of that constructed label set which training never saw, so a standard
+    did exist beforehand; the second half, the 82.41 per cent together with the F1 and false-discovery
+    figures, is scored on PCR outcomes, which is the kind of standard this pass ruled is not a prior ground
+    truth at CAT-205, CAT-312, CAT-324 and CAT-328. The record keeps a known-standard reading only for
+    the part that has one. The PCR set is the stratified 67-transcript sample of CAT-327. Shares line
+    L55 with CAT-310, non-overlapping spans. The winning method is the evaluating authors'' own and the
+    two it beats are earlier published practice rather than tools entered by their developers, which is
+    the comparison shape this project''s reviewers have flagged elsewhere. The paper''s own explanation
+    of the margin is that the simpler rules keep transcripts whose junctions are all canonical and which
+    still fail to amplify.
+
+    PROMOTED IN PART 2026-12-05, third promotion pass. The sentence in this note about the two beaten
+    rules being earlier published practice rather than tools entered by their developers is now split.
+    Its first half is already in CAT-484''s claim. Its second half, the developers, is kind 3 and was
+    declined; what could be promoted is the printed-name relation, and that is CAT-638, on L3, L55 and
+    L162 of this same document. So a writer carrying the winning margin from this record may cite CAT-484
+    for where the two rules come from and CAT-638 for the author lines, and must put any statement about
+    who entered or tuned them in the book''s own voice. Shared line declared: CAT-638 cites L3, L55 and
+    L162, so it joins CAT-310, CAT-484 and this record on L55; its quote is on L162 and overlaps no span
+    there, and the three spans on L55 begin at characters 477 for CAT-310, 1197 for this record and 1672
+    for CAT-484, of 2408.
+
+    '
+- id: CAT-319
+  note: 'tier: description of a published filtering rule. Read as a bioRxiv preprint; the journal version
+    is cited in source.doi. The assumption is the chapter''s own subject: a threshold calibrated against
+    the completeness of the annotation cannot be used to argue that the annotation is incomplete. The
+    calibration was checked by withholding chromosome 1''s annotation and using it as truth. The tool
+    is the authors'' own and at least four of them are authors of the consortium benchmark. Ying Chen,
+    Yuk Kei Wan and Jonathan Göke appear on both author lines character for character. Andre Sim is the
+    fourth, written with a middle initial on the consortium side. Whether Joseph Jing Xian Lee and the
+    consortium''s Joseph Lee are one person, which would make five, cannot be settled from the two lists.
+    Claim restated 2026-11-23 to remove an 8-word span shared with its own audit quote; content unchanged.
+
+    PROMOTED 2026-12-05, third promotion pass, with one correction. The calibration sentence in this note
+    is now CAT-639, on L36 and L169, so a writer can cite it. The correction is to the word used elsewhere
+    for it rather than to this note: lead 81, the resume and the dispatch for that pass all call the threshold
+    CALIBRATED by withholding chromosome 1''s annotation, and L36 presents the withholding as a check
+    that confirms the rate is well calibrated. This note''s own word, checked, is the right one. The mechanism
+    behind the default value is separate and is also on L36: the tool estimates what fraction of transcripts
+    the annotation is missing. CAT-639 carries both and keeps apart the three chromosome 1 exercises this
+    document runs.
+
+    '
+- id: CAT-326
+  note: 'tier: description of a published selection rule. Florida manatee, with PacBio sequencing of the
+    amplicons. Neither cited line names the tissue, so this record does not. Line L142, cited as well,
+    states that this challenge had fewer submissions and that the goal was deliberately not to compare
+    pipelines but to assess whether the data could return accurate isoform annotation, so no tool ranking
+    follows from it. Rewritten 2026-12-05. The five-and-two split in this claim is L143''s own, and it
+    is the whole of what this record says about how the set was divided. The methods paragraphs describe
+    a different division: L235 gives two genes chosen because one clear isoform had been called consistently
+    across pipelines, L236 six more chosen from a conserved-gene database for a role in immunity and for
+    varying in predicted isoform number, and two plus six is not seven. Nothing in the body reconciles
+    the two counts. An earlier version of this note said the L235 pair were two of the seven and were
+    taken as positive controls; both were withdrawn, the first because the arithmetic does not support
+    it and the second because the paper writes only that the pair was selected to validate the approach.
+    Neither phrase is in the document. Where each entered the record was not fully traced: the wording
+    that reached the note is the wording in the corrections block that wrote it, and a reviewer''s report
+    had separately reported the same relation as real. What a ruling pass searched before withdrawing
+    them: the whole of this methods section, L233 to L243, which ends where the reporting summary begins
+    at L244; the document for all eight symbols and all eight spelled-out names, each pattern carrying
+    its own capitalisation instead of relying on a case-insensitive flag; the document for the words seven
+    and eight and for the counts written as digits; and the document for the word manatee, which returned
+    L54, L63, L126 to L134, L142, L201, L203 and L233 to L243, none of which outside L143 states a gene
+    count. Outside L235 and L236 the eight names occur only in reference entries, TNFAIP3 at L334, PTX3
+    at L339, Secreted phosphoprotein 1 at L335 and Granzyme K at L336; no body line outside those two
+    gives any of the eight. The count itself is stated only at L143 and in the Fig. 5l legend at L137,
+    both as seven, and nowhere as a digit. Where a reconciliation would sit if one exists is Supplementary
+    Data 17, the primer list referred to at L240, and Supplementary Data 18, the per-amplicon statistics
+    referred to at L243; the corpus holds neither. The methods division is a claim of its own at CAT-501,
+    which relates it to this record''s seven in no way. One further trap for a writer: the two genes in
+    this claim are the ones with many predicted models and more variability, while the two in CAT-501
+    are the ones with a single consistently called isoform, so the two pairs are described in opposite
+    terms and must not be merged. The claim also no longer calls this the most hand-picked of the three
+    validation samples, which ranked three experiments on a line that says nothing about the other two.
+
+    NOT PROMOTABLE, ruled again 2026-12-05 by the third promotion pass, which was dispatched at the sentence
+    in this note saying nothing in the body reconciles the two counts. Two reasons, and the first is the
+    standing ruling rather than this pass''s judgement. The second rulings pass settled this in research/reviews/ch09/rulings2/REPORT.md,
+    sections 4 and 5, and the ruling it recorded on CAT-501''s note is that NO RECORD MAY RELATE THE TWO
+    SETS; a record whose whole content is the two passages set against each other would do exactly that,
+    so this pass did not write one and will not override another pass''s ruling. The second reason is
+    independent: the non-reconciliation is an absence stated of the document rather than of any line,
+    so there is no span to quote and nothing to anchor, which makes it kind 3 under SCHEMA, with the merging
+    bar attached to it kind 2. The searches recorded above were not re-run. What that pass did re-read
+    whole was L137, L142, L143 and L233 to L244, and the counts in this note hold at those lines. A LINE-SCOPED
+    FORM DOES EXIST and would be kind 1 if the ruling were ever relaxed: L143 gives the count and names
+    none of the seven, while L235 and L236 name the genes and give no total, which is why no reading of
+    the two can be reconciled. The orchestrator owns that decision, not a promotion pass. Meanwhile both
+    printed counts are already claims, this one and CAT-501, so the chapter may set them side by side
+    under one citation and say in its own voice that the paper accounts for the difference nowhere, as
+    it already does in the paragraph immediately before for a set of class sizes that do not sum to their
+    stated total. See the lead this pass added for the full disposition.
+
+    '
+- id: CAT-501
+  note: 'tier: the selection rule behind a validation gene set. Written for CAT-326, whose claim gives
+    the validation outcome without saying that part of the gene set was chosen on the ground that the
+    pipelines already agreed. L233 is the section heading that fixes this as the manatee experiment, L235
+    the two genes and the reason for them, L236 the six and the reason for those. None of the three lines
+    is cited by any other record in the file. Ruled 2026-12-05, which is what this note previously left
+    to a later pass: the discrepancy stands unresolved in the source, and no record may relate the two
+    sets. These lines give two genes plus six; L143, which CAT-326 cites, gives seven genes with twenty-two
+    primers against twenty-six predicted transcripts; and nothing in the body states that the two are
+    one selection counted two ways. What the ruling pass searched: this whole methods section, L233 to
+    L243, which ends where the reporting summary begins at L244; the document for each of the eight symbols
+    and for the two spelled-out names, all eight of each, with each pattern carrying its own capitalisation
+    instead of relying on a case-insensitive flag; the document for the words seven and eight and for
+    the counts as digits; and the document for the word manatee, whose hits outside this section are L54,
+    L63, L126 to L134, L142, L201 and L203, none of them giving a gene count. Outside L235 and L236 the
+    eight names appear only in reference entries, TNFAIP3 at L334, PTX3 at L339, Secreted phosphoprotein
+    1 at L335 and Granzyme K at L336, so no body line outside those two gives any of the eight. The count
+    is stated only at L143 and in the Fig. 5l legend at L137, both as seven and never as a digit, so the
+    legend reconciles nothing and a caption could not anchor it in any case. A reconciliation, if one
+    exists, would sit in Supplementary Data 17, the primer list referred to at L240, or Supplementary
+    Data 18, the per-amplicon statistics referred to at L243, and the corpus holds neither. So this record
+    states no total and draws no connection whatever between the two selections, and CAT-326''s claim
+    carries only the counts on its own cited lines. Whether genes chosen because the pipelines agreed
+    should count towards a validation rate is a question for the chapter and not a statement in the paper.
+
+    NOT PROMOTABLE, ruled again 2026-12-05 by the third promotion pass. The dispatch named the non-reconciliation
+    of the seven against the two plus six as a promotable kind-1 fact. It is not one, on two grounds.
+    The ruling recorded in this note, that no record may relate the two sets, is the first and is decisive:
+    it comes from research/reviews/ch09/rulings2/REPORT.md sections 4 and 5, where the relation to L235
+    and L236 is reported as one that cannot be established, and a promotion pass does not relax another
+    pass''s ruling. The second is that the absence of a reconciliation is stated on no line and no span
+    can be quoted for it, which is the same reason lead 80 gives for the two scoped absences there, making
+    it kind 3. The pass re-read L137, L142, L143 and L233 to L244 whole and re-counted from those lines:
+    L235 names two genes and L236 names six, eight names across the two, against seven at L143 and seven
+    in the Fig. 5l legend at L137; no line prints a total and none prints eight, so any sum remains the
+    book''s own. One line-scoped fact sits under the ruling and would be kind 1 without it, recorded here
+    so nobody has to re-derive it: L143 gives its count and names none of the seven, while L235 and L236
+    name their genes and give no total. The ruling in this note stands unchanged and this record still
+    states no total. See the lead this pass added.
+
+    '
+- id: CAT-486
+  note: 'tier: authorship overlap between a filter study and the benchmark whose data and recommendation
+    the chapter reads it against. This closes the gap the note audit found. CAT-328''s note points at
+    CAT-337 for an overlap of three authors, but the claim on CAT-337 concerns the successor classifier
+    in PMC11093726, whereas CAT-328 rests on this earlier paper, so nothing citable carried the overlap;
+    the five-author overlap recorded on CAT-337 is a different relation between different papers. The
+    author lines are at L3 of both documents, this one and PMC11543605; the quoted span is the tail of
+    this paper''s line and omits Pardo-Palacios, who appears earlier on it. The intersection was taken
+    by hand, name by name: Pardo-Palacios is written Francisco Jose here and Francisco J. on the consortium
+    line. No other name on either line matched, including surnames that look close, and the step from
+    a matching name string to the same person is this project''s reading rather than either document''s.
+    CAT-308 to CAT-312, CAT-327, CAT-328 and CAT-332 all rest on this paper and may cite this record for
+    the overlap.
+
+    Shared line declared 2026-12-05: L3 of this document is also cited by CAT-638, for the disjointness
+    between this author line and the four names in the reference entry at L162 for the tool the classifier
+    was scored against. That record''s quote is on L162, so it cannot overlap the tail of L3 quoted here,
+    and the two findings differ.
+
+    '
+- id: CAT-310
+  note: 'tier: description of a published filtering rule. The structural information defining the two
+    sets was withheld from the classifier, but the labels still encode the proposition that resembling
+    the reference is evidence of being real. The record previously read the authors'' hedge as a refusal
+    to call the sets a truth set; they hedge the construction and then rely on it, and both statements
+    sit on the cited line. Siblings CAT-311 and CAT-312 take other spans of lines L55 and L54. The filter
+    is the authors'' own.
+
+    Shared line declared 2026-12-05: CAT-638, added by the third promotion pass, cites L3, L55 and L162
+    of this document, so it joins CAT-311, CAT-484 and this record on L55. Its quote is on L162, so it
+    overlaps no span on L55; the spans on L55 begin at characters 477 for this record, 1197 for CAT-311
+    and 1672 for CAT-484, of 2408, and the offsets were computed in the fetched text rather than assumed.
+    CAT-638 states which of the two filters set against the classifier is an existing piece of software
+    and that its four cited authors are absent from this paper''s own author line.
+
+    '
+- id: CAT-308
+  note: 'tier: measurement of agreement between methods with no ground truth. 2.2 million PacBio reads
+    of insert from mouse neural and oligodendrocyte progenitor cells, two biological replicates each.
+    The authors of this comparison went on to build the filter recorded in CAT-309 to CAT-312 and took
+    ToFU, the middle of the three outputs, as their own starting point, so the comparison is not an independent
+    one.
+
+    Shared line declared 2026-12-05: CAT-638, added by the third promotion pass, cites L3, L18, L55 and
+    L162 of this document, so it joins CAT-484 and this record on L18. This record''s span on L18 begins
+    at character 1898 of 2318 and CAT-638''s quote is on L162, so the two cannot overlap; CAT-638 rests
+    on L18 for the sentence that gives the comparator filter its name and credits it to an earlier publication,
+    which sits at character 1000 of that line, and it states that the four authors in that publication''s
+    reference entry are absent from this paper''s own author line.
+
+    '
+leads:
+- note: 'Disposition from the third promotion pass, 2026-12-05, on the request that the non-reconciliation
+    of PMC11543605''s seven manatee genes against its two plus six be promoted. NOT PROMOTED, for two
+    reasons. The first is a standing ruling and not this pass''s judgement: research/reviews/ch09/rulings2/REPORT.md,
+    sections 4 and 5, settled the discrepancy as unresolved in the source and recorded on CAT-501''s note
+    that no record may relate the two sets, which is what a record built out of the two passages would
+    do. A promotion pass does not relax another pass''s ruling, so the question of whether to relax it
+    belongs to the orchestrator. The second reason holds independently: the non-reconciliation is an absence
+    stated of the document and not of any line, so there is no span to quote and nothing to anchor, which
+    is the reason lead 80 gives for the two scoped absences there and the reason a rule for the prose
+    cannot become a claim either. The dispatch called it document-scoped and therefore promotable; being
+    able to read a whole document does not create a line that says what the document omits. The dispatch
+    also placed it among the kind-1 items the second promotion pass left unattempted, and it is not there:
+    that pass listed five such items under request 19 and this is not one of them. It comes instead from
+    the section of REQUESTS.md headed as the rulings the writers asked for and did not make, which is
+    a fair description of it. WHAT IS AVAILABLE IF THE RULING IS EVER RELAXED, so that a later pass need
+    not re-derive it: a line-scoped record, kind 1, saying that L143 gives the count and names none of
+    the seven while L235 and L236 name the genes and give no total. That is the shape a promotable version
+    would take, and it is the reason the two statements cannot be reconciled by reading. What this pass
+    re-read whole: L137, L142, L143 and L233 to L244. Re-counted from those lines rather than from either
+    record''s note: L143 says seven and the Fig. 5l legend at L137 says seven; L235 names two genes and
+    L236 names six, which is eight names across the two methods lines; neither methods line gives a total,
+    no line in the document prints eight, and L137 is a caption and could not anchor a count in any case.
+    The exhaustive searches behind the absence are recorded on CAT-326''s and CAT-501''s notes and in
+    sections 4 and 5 of that rulings report, and were not re-run here. Meanwhile both printed counts are
+    already claims, CAT-326 for the seven and CAT-501 for the two and the six, both on body lines, so
+    a chapter sentence may set them side by side under one citation and then say in the book''s own voice
+    that the paper accounts for the difference nowhere. The chapter already owns a step of exactly this
+    kind in the paragraph immediately before, where four class sizes that do not sum to their stated total
+    of 67 are flagged as the book''s own arithmetic.
+
+    '
+  why: 'The chapter prints the two counts against each other already and a reader may take the mismatch
+    for the book''s error, so the book has to say whose mismatch it is; this records that the sentence
+    must be written as the book''s own and not carried by a citation, names the ruling that stands in
+    the way of a record, and says what a promotable version would look like if that ruling is lifted.
+
+    '

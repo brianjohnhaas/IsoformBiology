@@ -1,0 +1,1166 @@
+area: animals
+researcher: agent-ch02-gaps-tree
+date: '2026-12-05'
+corpus: paperclip 0.9.8
+claims:
+- id: ANM-036
+  claim: In a survey of 65 eukaryotic transcriptomes, bilaterian animals skipped exons more often than non-bilaterian
+    animals, unicellular holozoans and other opisthokonts, and vertebrates more often again than the rest of the
+    bilaterians (p = 1.0e-03); taken as one group the non-bilaterians were not significantly above the unicellular
+    holozoans, but compared clade by clade the cnidarians and the ctenophore Mnemiopsis leidyi sat above them while
+    the sponges and the placozoan Trichoplax adhaerens sat below.
+  topic: Exon-skipping frequency by animal lineage
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L27,L32
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L27,L32
+    quote: bilaterian animals have significantly higher FES,sp than non-bilaterians, unicellular holozoans, and
+      other opisthokonts
+  confidence: high
+  note: 'tier: comparative RNA-seq survey of exon-skipping and intron-retention rates across 65 eukaryotic genomes,
+    with no perturbation of any isoform. Caveats are SCHEMA note kind 1, missing facts that are in the paper and
+    could be promoted: the group-level comparisons are one-sided Kolmogorov-Smirnov tests on pooled per-species
+    frequencies, the bilaterian-versus-everything p values are given only as p < 1.0e-76, and the clade-by-clade
+    directions for cnidarians, the ctenophore, the poriferans and T. adhaerens are stated in this line against the
+    unicellular holozoans as the comparison group. One further kind 1 fact: the authors generated new RNA-seq for
+    T. adhaerens themselves (L27), so the placozoan point is their own data rather than a reanalysis. The unicellular
+    holozoans are chapter 3''s subject under research/reviews/BOUNDARY-ch02-ch03.md and appear here only as the
+    outgroup that makes the animal comparison readable. The 65-species denominator in the claim is read from L27,
+    which this record cites alongside L32; ANM-037 cites L27 for the same denominator, so the two share that line
+    while quoting L32 and L28 respectively, with no overlap between the quoted spans.'
+  figure_idea: A single axis of exon-skipping frequency with one row per animal clade in phylogenetic order, showing
+    that the rise is concentrated at two nodes rather than graded along the tree, and with the unicellular outgroup
+    marked as a reference line rather than as a data row.
+- id: ANM-037
+  claim: Across the same 65 species intron retention was the commoner event in every species but one, which the
+    authors say runs against the received picture of animal transcriptomes as dominated by exon skipping; they offer
+    as a possible reason that retained introns sit in weakly expressed transcripts and so went undetected, particularly
+    in the earlier studies built on expressed sequence tags.
+  topic: Intron retention against exon skipping across the survey
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L27,L28
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L27,L28
+    quote: IR frequencies exceeded ES in all but one species
+  confidence: high
+  note: 'tier: comparative RNA-seq survey across 65 eukaryotic genomes; the per-species rates are means over 100
+    coverage-normalised subsets of exons or introns (L28). Caveats are SCHEMA note kind 1: the one exception is
+    not named anywhere in the text, appearing only in the paper''s Fig. 2b, so no record here names it; and the
+    denominator is 65 eukaryotes, not 65 animals, of which only 23 animal species carried enough skipping events
+    for the frame analysis in ANM-038. The challenge to the received picture and the detection explanation are both
+    the authors'' own reading, the second explicitly offered as a possibility. The 65-species denominator is read
+    from L27, cited here alongside L28; L28 itself names no species count. ANM-036 cites L27 for the same denominator,
+    so the two share that line while quoting L32 and L28 respectively, with no overlap between the quoted spans.'
+- id: ANM-038
+  claim: In that survey the share of exons whose length is divisible by three, and which can therefore be dropped
+    without shifting the reading frame, was greater among skipped exons than among unskipped ones in 20 of the 23
+    animal species with enough events to test, and skipped exons were at least half frame-preserving in 15 of those
+    23.
+  topic: Frame preservation in skipped exons across animals
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L37
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L37
+    quote: the fraction of 3n divisible exons was higher in ES-positive exons than in ES-negative ones for 20 out
+      of 23 animal species
+  confidence: high
+  note: 'tier: comparative frame-divisibility test (Fisher''s exact) on skipped against unskipped exons within each
+    genome. SCHEMA note kind 1: the 23 animal species are only those whose exon counts cleared the paper''s own
+    floor of ten in each category, a restriction set out in its Fig. 3 legend at L38, not every animal in the 65-species
+    survey, and I re-counted both ordinals from L37 itself rather than from any report. This record shares its cited
+    line L37 with ANM-039; the two quote non-overlapping spans of that line and state different findings, the sponge
+    result being ANM-039''s.'
+- id: ANM-039
+  claim: 'In two sponges the frame-preserving signal appears only once the most frequently skipped exons are looked
+    at on their own: in the demosponge Amphimedon queenslandica the frame-preserving share rose from 43.2 per cent
+    of unskipped exons to 73.1 per cent of the highly alternative skipped ones (p = 2.55e-3), and in Sycon ciliatum
+    the shift was milder (p = 0.022).'
+  topic: Frame preservation in sponges
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L37
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L37
+    quote: the 3n fraction of ES-negative exons of the sponge Amphimedon queenslandica is 43.2%, but increases to
+      73.1% in highly alternative ES-positive ones
+  confidence: high
+  note: 'tier: comparative frame-divisibility test within one genome, restricted to the subset of exons skipped
+    at 30 to 70 per cent. SCHEMA note kind 1: that subset definition is what makes the result true, because L37
+    lists the species with a significant whole-transcriptome frame bias and neither sponge is among them, naming
+    the sponges instead among the non-bilaterians whose increase appears only in this subset, which is why the claim
+    is scoped to the highly alternative exons; the Sycon ciliatum figure is reported at this line with its supporting
+    panel in the paper''s Additional file. Shares its cited line L37 with ANM-038 on non-overlapping spans. Species
+    overlap to declare: this same sponge species is the subject of ANM-046 to ANM-048 from a different group, so
+    those records are not an independent sample of sponges but a second measurement on one species.'
+- id: ANM-040
+  claim: 'The authors read the result as a trait of animals specifically: the selective pressure to leave the reading
+    frame intact when an exon is skipped shows up across animals, including ones whose overall skipping rate is
+    low and lineages such as Caenorhabditis elegans and Drosophila melanogaster whose intron-exon architecture has
+    been secondarily simplified.'
+  topic: Frame preservation as an animal signature
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L89
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L89
+    quote: the pressure to maintain ORFs in the event of ES seems an animal-specific trait
+  confidence: high
+  note: 'tier: authors'' interpretation of their own 65-genome comparison. SCHEMA note kind 1: the measurement under
+    this interpretation is ANM-038, and the bound on it is ANM-041, where one ciliate shows the same bias, which
+    the phrase animal-specific does not accommodate; the two low-skipping and secondarily-simplified examples are
+    named at this line. Shares its cited line L89 with ANM-042, which quotes a non-overlapping span and states the
+    ordering hypothesis rather than the trait.'
+- id: ANM-041
+  claim: 'The bound on that reading is a single protist: among the non-animals only the ciliate Tetrahymena thermophila
+    showed a frame-preserving bias like the animals'' (p = 2.18e-5), while unicellular holozoans and land plants
+    showed none and three species, one ichthyosporean and two plants, were enriched the other way.'
+  topic: The non-animal bound on the frame-preservation signature
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L39
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L39
+    quote: Only the ciliate Tetrahymena thermophila exhibited a 3n bias akin to that of animals
+  confidence: high
+  note: 'tier: comparative frame-divisibility test across the non-animal half of the same 65-genome survey. SCHEMA
+    note kind 1: the three species enriched against frame preservation are named at L39 as Sphaeroforma arctica,
+    Vitis vinifera and Physcomitrella patens, which I counted from that line as three. Non-animal eukaryotes are
+    chapter 3''s territory under research/reviews/BOUNDARY-ch02-ch03.md; this record exists only so that chapter
+    2''s animal-specific sentence in ANM-040 is written against its own exception rather than around it, and chapter
+    2 should cross-reference rather than develop the ciliate.'
+- id: ANM-042
+  claim: The order of events the authors propose is that the frame-preserving bias was already in place in the last
+    common ancestor of animals before skipping frequency rose in the bilaterians, and they state it as conceivable
+    rather than as shown.
+  topic: The proposed two-step order of events
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L89
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L89
+    quote: it is conceivable that a protein isoform-enabling 3n bias already existed in the Urmetazoa, before the
+      major increase in ES frequency occurred in bilaterians
+  confidence: high
+  note: 'tier: hypothesis the authors state on top of their own comparative measurements and a reconstruction of
+    ancestral intron densities and lengths. SCHEMA note kind 1: the hedging is the paper''s own, at this line and
+    in the following sentence that begins If so, so the hedge belongs inside the claim sentence and is there; the
+    ancestral values it rests on come from projecting a gene-architecture classifier onto reconstructed genomes
+    at L79 to L81, not from any ancestral transcriptome. Shares its cited line L89 with ANM-040 on a non-overlapping
+    span.'
+- id: ANM-043
+  claim: A 65-species survey closes on two separate axes. Quantitatively, living animals carry the highest exon-skipping
+    frequencies of any eukaryotes, which its authors attribute to increases accumulating first in the ancestral
+    animal and above all in the ancestral bilaterian, inferred by projecting a gene-architecture classifier onto
+    reconstructed ancestral intron densities and lengths. Qualitatively, skipping in the earliest animals acquired
+    its bias towards lengths that leave the reading frame intact.
+  topic: The authors' closing two-axis argument
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L84,L88,L93
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L84,L88,L93
+    quote: extant animals exhibit the highest ES frequencies among eukaryotes as a consequence of cumulative ES
+      enrichments in the Urmetazoa and, above all, the Urbilateria
+  confidence: high
+  note: 'tier: authors'' conclusion drawn from their own 65-genome survey plus a projection of a trained classifier
+    onto reconstructed ancestral genomes. SCHEMA note kind 1: the projection is set out at L88, which this record
+    cites alongside the conclusion at L93, and the classifier behind it was trained on 24 eukaryotes with an area
+    under the ROC curve of 0.752 (L77); the ancestral intron densities it consumes are taken from two earlier comparative-genomics
+    papers listed in the paper''s Table 1 at L51 to L66, not estimated here, and the ancestral intron lengths come
+    from phylogenetically independent contrasts among living species (L67). SCHEMA note kind 3, this project''s
+    reading: one of those two earlier sources is credited in Table 1 to this paper''s own first author, so the ancestral
+    densities for the holozoan nodes are not independent of this group. This is the evolutionary counterpart of
+    the distinction chapter 2 already ends on, between a change in the proportions of event types and that change
+    being what produced the biology.'
+- id: ANM-044
+  claim: Across the eukaryotes in that survey the exons that were skipped were generally shorter than those that
+    were not and sat between longer introns, the pattern expected when splice sites are recognised across the exon
+    rather than across the intron; the ratio of intron to exon length tracked species-level architecture most closely
+    in bilaterians, and three species, a brown alga, a charophyte and a chlorarachniophyte, had their skipped exons
+    between short introns instead.
+  topic: Gene architecture and the lineage distribution
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L43,L47,L74
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L43,L47,L74
+    quote: ES-positive exons are widely associated with longer flanking introns, both upstream and downstream
+  confidence: high
+  note: 'tier: within-species association between gene architecture and event mode, measured across 65 genomes with
+    no perturbation. SCHEMA note kind 3, this project''s reading rather than the paper''s: the causal direction
+    is the authors'' suggestion, phrased at L47 as architectures that may have driven the increases, so the claim
+    states the association and attributes the direction. Kind 1 facts: the exon-definition model itself is cited
+    by these authors to earlier work and not established here; the three exceptions are named at L48 as Ectocarpus
+    siliculosus, Klebsormidium netis and Bigelowiella natans, which I counted from that line as three and all of
+    which are non-animals; the 65-genome comparison set is stated at L43 and the summary of the association at L74,
+    both of which this record cites alongside L47. The mirror-image expectation for intron retention does not hold,
+    which is ANM-071, and no chapter sentence should state the mechanism symmetrically for the two event types.
+    research/reviews/BOUNDARY-ch02-ch03.md puts the establishment of intron definition against exon definition in
+    chapters 1 and 11 and leaves chapter 2 only with why its distribution across lineages takes the shape it does,
+    so chapter 2 should cross-reference those chapters rather than re-derive the mechanism.'
+- id: ANM-045
+  claim: The authors of a 65-species splicing survey name thin sampling of the early-branching animals, the sponges,
+    cnidarians, placozoans and ctenophores, as the first of three reasons the timing of the shift to exon-skipping-rich
+    transcriptomes had been unresolvable.
+  topic: Taxon sampling stated as a limitation
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L22,L23
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L22,L23
+    quote: First, the sampling of early-branching species—poriferans, cnidarians, placozoans, and ctenophores—is
+      scarce.
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation in their field''s sampling, in the introduction of
+    a paper that then addressed it. SCHEMA note kind 1: the other two reasons given at L22 are the absence of a
+    comprehensive RNA-seq comparison and scattered increases in skipping elsewhere among the eukaryotes; the 65-species
+    scope is stated at L23, which this record cites alongside L22. This is the source the chapter needs in order
+    to apply to species the discipline it already applies to assays and laboratories; the method-side companion
+    is ANM-064 and ANM-065.'
+- id: ANM-046
+  claim: In the demosponge Amphimedon queenslandica fewer than 32 per cent of the transcripts a developmental transcriptome
+    detected were produced by any form of alternative splicing, and intron retention accounted for 45 per cent of
+    the splicing events and 57.1 per cent of the alternatively spliced transcripts.
+  topic: Alternative splicing prevalence in a sponge
+  source:
+    doc_id: PMC4432959
+    title: Deep developmental transcriptome sequencing uncovers numerous new genes and enhances gene annotation
+      in the sponge Amphimedon queenslandica
+    authors: Fernandez-Valverde, S. L.; Calcino, A. D.; Degnan, B. M.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/s12864-015-1588-z
+    bibkey: fernandezvalverde2015amphimedon
+  evidence:
+    text_access: full_text
+    lines: L84
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4432959#L84
+    quote: with less than 32% of the total transcripts detected in this study being generated by some form of AS
+  confidence: high
+  note: 'tier: conservative census from assembled transcripts, which counted an event only where at least three
+    of the assembled transcripts carried it (L83, L95). Caveats are SCHEMA note kind 1: the denominator is transcripts
+    detected in this study''s four developmental stages, so it is neither a share of genes nor a share of the genome''s
+    transcripts, and the paper''s own abstract states the same result over alternatively spliced genes at L8, which
+    is a different denominator; this is one species of one genus, and the same species is Grau-Bove''s sponge in
+    ANM-039, so the two are not independent samples of sponges.'
+- id: ANM-047
+  claim: 'Exon skipping was marginal in Amphimedon queenslandica: 513 skipping events spread over 500 transcripts,
+    which is 1.8 per cent of that study''s alternative-splicing events and 1.0 per cent of all the transcripts it
+    detected.'
+  topic: Exon skipping in a sponge
+  source:
+    doc_id: PMC4432959
+    title: Deep developmental transcriptome sequencing uncovers numerous new genes and enhances gene annotation
+      in the sponge Amphimedon queenslandica
+    authors: Fernandez-Valverde, S. L.; Calcino, A. D.; Degnan, B. M.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/s12864-015-1588-z
+    bibkey: fernandezvalverde2015amphimedon
+  evidence:
+    text_access: full_text
+    lines: L92
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4432959#L92
+    quote: ExSk | Exon skipping | 513 | 500 | 1.8% | 3.3% | 1.0%
+  confidence: high
+  note: 'tier: conservative census from assembled transcripts. SCHEMA note kind 1: these figures are a row of the
+    paper''s Table 3, a data table rather than a figure legend, and the body corroborates them only qualitatively
+    at L103; an event was counted only where at least three assembled transcripts carried it. A second kind 1 fact,
+    readable from the same table and promotable to its own claim: the abstract at L8 calls exon skipping the least
+    common mode, while rows L93 and L94 of the same table put intronic-start and intronic-end events lower at 0.5
+    per cent of events each. One SCHEMA note kind 2 rule follows and cannot become a claim: the chapter should give
+    the figures rather than repeat the words least common. The intron-retention share this result should be read
+    against is in ANM-046, from L84, and is deliberately not restated here so that this record''s figures all sit
+    on the line it cites.'
+- id: ANM-048
+  claim: 'The authors of the Amphimedon queenslandica census place their result by comparison rather than by phylogeny:
+    the amount and the mix of alternative splicing they found in that sponge resembles yeast more than it resembles
+    other animals, and they tie the scarcity of exon skipping to the sponge''s small introns, reading both the larger
+    introns and the frequent skipping as features that arrived later in animal evolution, after this lineage diverged.'
+  topic: The authors' placement of the sponge result
+  source:
+    doc_id: PMC4432959
+    title: Deep developmental transcriptome sequencing uncovers numerous new genes and enhances gene annotation
+      in the sponge Amphimedon queenslandica
+    authors: Fernandez-Valverde, S. L.; Calcino, A. D.; Degnan, B. M.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/s12864-015-1588-z
+    bibkey: fernandezvalverde2015amphimedon
+  evidence:
+    text_access: full_text
+    lines: L103
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4432959#L103
+    quote: the level and modes of alternative splicing in Amphimedon is more akin to those found in yeast than in
+      other animals
+  confidence: high
+  note: 'tier: authors'' interpretation of their own census against published values for other species. SCHEMA note
+    kind 1: the comparator half of this sentence, that skipping usually leads the mix in bilaterians, is attributed
+    by these authors to earlier work at L103 and was not measured here, so the chapter must take that half from
+    ANM-036 and ANM-037 instead; the intron-size-to-skipping correlation they invoke is likewise cited rather than
+    measured. Independence to declare: this group and Grau-Bove''s are different, so the sponge-against-other-animals
+    contrast does not rest on one laboratory, but it does rest on one sponge species measured twice.'
+- id: ANM-049
+  claim: In the squid Doryteuthis pealeii, 57,108 sites in nervous-system transcripts were found to be recoded by
+    adenosine-to-inosine editing, affecting most of the proteins examined, with the pattern varying between tissues
+    and concentrating in genes of neuronal and cytoskeletal function.
+  topic: Prevalence of recoding in a coleoid nervous system
+  source:
+    doc_id: PMC4384741
+    title: The majority of transcripts in the squid nervous system are extensively recoded by A-to-I RNA editing
+    authors: Alon, S.; Garrett, S. C.; Levanon, E. Y.; Olson, S.; Graveley, B. R.; Rosenthal, J. J. C.; Eisenberg,
+      E.
+    journal: eLife
+    year: 2015
+    doi: 10.7554/eLife.05198
+    bibkey: alon2015squidrecoding
+  evidence:
+    text_access: full_text
+    lines: L11
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4384741#L11
+    quote: We identify 57,108 recoding sites in the nervous system, affecting the majority of the proteins studied.
+  confidence: high
+  note: 'tier: transcriptome-wide recoding census in one species, with the authors describing extensive validation
+    of the called sites. SCHEMA note kind 1: the denominator behind most of the proteins examined is not stated
+    in this line, so it cannot be turned into a proportion of the proteome, and the tissue dependence is asserted
+    here without a figure. A kind 2 rule that follows and cannot become a claim: no chapter sentence should compute
+    a proteome-wide percentage from this count. Non-independence to declare, and it is stronger than a byline overlap:
+    ANM-052''s paper reuses this study''s own sequencing data for this squid, naming the accession at its L57, and
+    the two bylines share the full name strings Joshua J C Rosenthal and Eli Eisenberg while both list the Raymond
+    and Beverly Sackler School of Physics and Astronomy at Tel Aviv University in their affiliation blocks (this
+    paper L9, ANM-052''s L4). SCHEMA note kind 3: treating a shared name string plus a shared affiliation block
+    as the same people is this project''s inference; neither document maps an author to an affiliation.'
+- id: ANM-050
+  claim: Across the coleoid cephalopods tens of thousands of RNA editing sites are evolutionarily conserved, editing
+    concentrates in the nervous system and in molecules that bear on excitability and neuronal shape, and the genomic
+    sequence around those sites is conserved tightly enough to depress the number of mutations and polymorphisms
+    in the surrounding protein-coding DNA, which the authors present as a trade-off between keeping a transcriptome
+    flexible and letting a genome evolve.
+  topic: Conserved recoding and its genomic cost in coleoids
+  source:
+    doc_id: '51140398'
+    title: Trade-off between Transcriptome Plasticity and Genome Evolution in Cephalopods
+    authors: RESOLVE_FROM_DOI
+    journal: RESOLVE_FROM_DOI
+    year: 2017
+    doi: 10.1016/j.cell.2017.03.025
+    bibkey: cephalopods2017transcriptomeplasticity
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/51140398#L1
+    quote: This trade-off between genome evolution and transcriptome plasticity highlights the importance of RNA
+      recoding as a strategy for diversifying proteins
+  confidence: high
+  note: 'tier: comparative editing survey across coleoid species, held in this corpus as an abstract only. SCHEMA
+    note kind 1: the abstract gives no site count beyond tens of thousands and names no species, so neither is recorded
+    here, and nothing about which coleoids or how many can be stated from it. A second kind 1 point: the abstract-only
+    meta.json carries no author list and no journal name, so both fields are the literal RESOLVE_FROM_DOI and the
+    bibkey is title-derived, per SCHEMA.'
+- id: ANM-051
+  claim: 'One group accounts for the excess of protein-changing edits in coleoids as a by-product rather than an
+    adaptation: raising editing activity lets a lineage tolerate genomic G-to-A changes that would otherwise be
+    harmful, those sites must then stay heavily edited, and from this the authors conclude that most protein-changing
+    editing in coleoids is not adaptive, as in animals whose editing activity is far lower.'
+  topic: The nonadaptive account of coleoid recoding
+  source:
+    doc_id: PMC6881472
+    title: The preponderance of nonsynonymous A-to-I RNA editing in coleoids is nonadaptive
+    authors: Jiang, D.; Zhang, J.
+    journal: Nature Communications
+    year: 2019
+    doi: 10.1038/s41467-019-13275-2
+    bibkey: jiang2019coleoidnonadaptive
+  evidence:
+    text_access: full_text
+    lines: L5
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6881472#L5
+    quote: Our evidence for this explanation suggests that the prevalent nonsynonymous editing in coleoids is generally
+      nonadaptive, as in species with much lower editing activities.
+  confidence: high
+  note: 'tier: reanalysis of previously published neural transcriptomes and editing-site lists for six mollusc species,
+    four of them coleoids, with no new sequencing; the orthologue set analysed is the 3,587 genes present in all
+    six species with at least one editing site in at least one coleoid, and ancestral states were inferred by maximum
+    likelihood (L44, L45, read whole). SCHEMA note kind 1: the paper''s abstract at L5 introduces this as an alternative,
+    nonadaptive explanation that the authors propose, so it is a model with supporting evidence rather than a measurement,
+    and the claim says propose for that reason; the transcriptomes and site lists come from the study behind ANM-050
+    (L44), which the authors also quote and argue against directly at L39. Directly contradicted by ANM-052; ANM-053
+    records how the two engage, and ANM-073 the within-mollusc comparison both rest on.'
+- id: ANM-052
+  claim: A second group, using a model it calls deliberately conservative, puts between 11 and 41 per cent of strongly
+    edited coleoid sites, across the eight evolutionary paths it analysed, as sites where being editable is preferable
+    to either base being fixed; it states its overall finding separately again, as selection for proteome diversification
+    acting on a large share of those coleoid sites that are both shared between species and strongly recoded.
+  topic: The adaptive estimate for coleoid recoding
+  source:
+    doc_id: PMC8382921
+    title: Adaptive Proteome Diversification by Nonsynonymous A-to-I RNA Editing in Coleoid Cephalopods
+    authors: Shoshan, Y.; Liscovitch-Brauer, N.; Rosenthal, J. J. C.; Eisenberg, E.
+    journal: Molecular Biology and Evolution
+    year: 2021
+    doi: 10.1093/molbev/msab154
+    bibkey: shoshan2021adaptiverecoding
+  evidence:
+    text_access: full_text
+    lines: L6,L47
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8382921#L6,L47
+    quote: ranging from 11% to 41% for the eight evolutionary paths analyzed
+  confidence: high
+  note: 'tier: model-based estimate from reanalysed and partly newly generated coleoid editomes, with confidence
+    intervals in the paper''s supplementary table S8. SCHEMA note kind 1 and the reason this claim states two things
+    separately: the 11-to-41 per cent at L47 is a share of every strongly edited site that the model classes as
+    recoding-preferring, while the abstract''s claim at L6, which this record also cites, concerns only those strongly
+    recoded sites that species share, a different set; the authors say at L97 that the true value is likely higher
+    because their model under-estimates the expected mutations. A second kind 1 fact: the study covers eight species
+    of which six are coleoids, with data for six species reused from earlier work and two, Sepioloidea lineolata
+    and Euprymna scolopes, newly sequenced here (L57, L58, L64). A SCHEMA note kind 2 rule that cannot become a
+    claim: the eight evolutionary paths and the eight species are two different counts and no chapter sentence should
+    equate them. Contradicts ANM-051.'
+- id: ANM-053
+  claim: 'The two accounts of coleoid recoding engage each other directly rather than disagreeing by accident: the
+    2021 paper adopts the 2019 paper''s method for sorting edited sites into restorative and diversifying, states
+    that its own extended analysis reproduces the finding that restorative sites are both commoner and more heavily
+    edited, and rejects the conclusion drawn from that finding rather than the finding itself.'
+  topic: How the two coleoid editing papers engage
+  source:
+    doc_id: PMC8382921
+    title: Adaptive Proteome Diversification by Nonsynonymous A-to-I RNA Editing in Coleoid Cephalopods
+    authors: Shoshan, Y.; Liscovitch-Brauer, N.; Rosenthal, J. J. C.; Eisenberg, E.
+    journal: Molecular Biology and Evolution
+    year: 2021
+    doi: 10.1093/molbev/msab154
+    bibkey: shoshan2021adaptiverecoding
+  evidence:
+    text_access: full_text
+    lines: L28,L71
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8382921#L28,L71
+    quote: We find similar results in our extended analysis.
+  confidence: high
+  note: 'tier: methodological comparison between two analyses of overlapping coleoid editing data. SCHEMA note kind
+    1: the adoption of the method is stated in the later paper''s Materials and Methods at L71, which this record
+    cites alongside the result at L28, and L28 is where it says its extended analysis found similar results. The
+    two data sets overlap but are not the same: ANM-051''s paper reanalyses six previously published mollusc transcriptomes,
+    while this one covers eight species, six of them reused and two newly sequenced (L57). SCHEMA note kind 3, this
+    project''s own caution: the acknowledgements at L104 thank a "Jiang Zhang", and the document does not say whether
+    that string is one person or the two authors of ANM-051''s paper, so nothing here treats it as either. Non-independence
+    of the adaptive side from the prevalence survey is declared on ANM-049.'
+- id: ANM-054
+  claim: In the true bug Coridius chinensis, the first editome reported from the hemipteran order, protein-changing
+    edits were over-represented, as they are in flies and bees, while recoding sites shared across different insect
+    orders were very rare.
+  topic: Recoding in an early-diverging insect
+  source:
+    doc_id: PMC10937787
+    title: The first A-to-I RNA editome of hemipteran species Coridius chinensis reveals overrepresented recoding
+      and prevalent intron editing in early-diverging insects
+    authors: Duan, Y.; Ma, L.; Liu, J.; Liu, X.; Song, F.; Tian, L.; Cai, W.; Li, H.
+    journal: Cellular and Molecular Life Sciences
+    year: 2024
+    doi: 10.1007/s00018-024-05175-6
+    bibkey: duan2024hemipteraneditome
+  evidence:
+    text_access: full_text
+    lines: L10
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10937787#L10
+    quote: Overrepresentation of nonsynonymous editing was observed, but conserved recoding across different orders
+      was very rare.
+  confidence: high
+  note: 'tier: chromosome-level genome plus RNA-seq editome in one species, with DNA sequenced from the same individuals,
+    so called sites are separated from genomic variants. SCHEMA note kind 1: the material is ten head RNA-seq libraries
+    from this one species (L8), and the only site count the abstract gives is thousands of high-confidence sites,
+    so no number is recorded here; the orders compared are Hemiptera against Diptera and Hymenoptera, named in the
+    paper''s introduction at L25.'
+- id: ANM-055
+  claim: The authors of that hemipteran editome read the rarity of recoding conserved across insect orders as extensive
+    protein-changing editing having been gained more than once inside the insects rather than inherited from their
+    common ancestor.
+  topic: Independent gains of extensive recoding in insects
+  source:
+    doc_id: PMC10937787
+    title: The first A-to-I RNA editome of hemipteran species Coridius chinensis reveals overrepresented recoding
+      and prevalent intron editing in early-diverging insects
+    authors: Duan, Y.; Ma, L.; Liu, J.; Liu, X.; Song, F.; Tian, L.; Cai, W.; Li, H.
+    journal: Cellular and Molecular Life Sciences
+    year: 2024
+    doi: 10.1007/s00018-024-05175-6
+    bibkey: duan2024hemipteraneditome
+  evidence:
+    text_access: full_text
+    lines: L12
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10937787#L12
+    quote: indicates independent origin of beneficial recoding during insect evolution
+  confidence: high
+  note: 'tier: authors'' inference from one new species set beside published editomes from two other insect orders.
+    SCHEMA note kind 3, this project''s own judgement about the evidence: a single species cannot demonstrate independent
+    origins on its own, and the paper''s own introduction at L25 frames exactly this as the open question, so the
+    chapter should attribute the inference rather than state it. Kind 1 fact that supports the inference is the
+    rarity of cross-order conserved recoding in ANM-054.'
+- id: ANM-056
+  claim: Spliced-leader usage has been mapped onto nematode phylogeny. Surveying five nematode species beyond Caenorhabditis
+    elegans, representing three of the phylum's five major clades, the authors placed operons as older than the
+    SL2-like leaders that resolve them in C. elegans, and the SL2-like leaders as an invention of the rhabditine
+    lineage.
+  topic: Spliced-leader usage mapped onto nematode phylogeny
+  source:
+    doc_id: PMC1657053
+    title: Operon Conservation and the Evolution of trans-Splicing in the Phylum Nematoda
+    authors: Guiliano, D. B.; Blaxter, M. L.
+    journal: PLoS Genetics
+    year: 2006
+    doi: 10.1371/journal.pgen.0020198
+    bibkey: guiliano2006operonconservation
+  evidence:
+    text_access: full_text
+    lines: L6
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC1657053#L6
+    quote: operons evolved before SL2-like spliced leaders, which are an evolutionary invention of the rhabditine
+      lineage.
+  confidence: high
+  note: 'tier: comparative sequence and expression survey across five nematode species beyond C. elegans, with the
+    result stated as what the mapping suggests. SCHEMA note kind 1: the five species are named in this abstract
+    line as Pristionchus pacificus, Nippostrongylus brasiliensis, Strongyloides ratti, Brugia malayi and Ascaris
+    suum, and I counted them from that line as five; the clade coverage is three of five. The companion detail,
+    which leaders the other suborders use, is ANM-057. Partly superseded by ANM-058, which finds SL2-type leaders
+    outside the Rhabditina.'
+- id: ANM-057
+  claim: Spelling that map out, the same authors propose by parsimony that SL2-like spliced leaders occur nowhere
+    outside the Rhabditina, the clade that holds C. elegans, and resolve polycistronic messages there, while in
+    two other suborders operonic transcripts are resolved by SL1 or SL1-like leaders instead.
+  topic: Which leaders resolve operons in which nematode clade
+  source:
+    doc_id: PMC1657053
+    title: Operon Conservation and the Evolution of trans-Splicing in the Phylum Nematoda
+    authors: Guiliano, D. B.; Blaxter, M. L.
+    journal: PLoS Genetics
+    year: 2006
+    doi: 10.1371/journal.pgen.0020198
+    bibkey: guiliano2006operonconservation
+  evidence:
+    text_access: full_text
+    lines: L50
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC1657053#L50
+    quote: SL2-like SLs arose in and are confined to the Rhabditina, the group that includes C. elegans
+  confidence: high
+  note: 'tier: parsimony-based reconstruction over the same five-species survey, introduced at L50 as an outline
+    the authors can propose assuming a minimum number of gains. SCHEMA note kind 1, read from L50 whole: the two
+    other suborders are Tylenchina and Spirurina; in Spirurina the variant leaders are described as very similar
+    to SL1, rare, and most operonic transcripts there use canonical SL1, whereas in Tylenchina the SL1-like leaders
+    diverge further in sequence and canonical SL1 is reported as possibly taking no part in resolving operons there,
+    or being missing from those species altogether; the authors read the difference between clades as independent
+    divergence from an ancestor in which, they suggest, operons were resolved by SL1. The confinement half of this
+    claim is what ANM-058 overturns, from a group whose byline does not overlap this one''s at all.'
+- id: ANM-058
+  claim: The confinement of SL2-type leaders to the Rhabditina did not hold. A transcriptome-wide survey of the
+    nematode Trichinella spiralis, far from C. elegans and carrying fifteen spliced leaders of its own, picked out
+    a subset used specifically to resolve polycistronic messages, the first SL2-type leaders reported outside the
+    Rhabditina, and those leaders carry the stem-loop motif that C. elegans needs in order to use an SL2 at all.
+  topic: SL2-type trans-splicing outside the Rhabditina
+  source:
+    doc_id: PMC7668243
+    title: Resolution of polycistronic RNA by SL2 trans-splicing is a widely conserved nematode trait
+    authors: Wenzel, M.; Johnston, C.; Müller, B.; Pettitt, J.; Connolly, B.
+    journal: RNA
+    year: 2020
+    doi: 10.1261/rna.076414.120
+    bibkey: wenzel2020sl2conserved
+  evidence:
+    text_access: full_text
+    lines: L6
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7668243#L6
+    quote: the first examples of SL2-type spliced leaders outside of Rhabditina
+  confidence: high
+  note: 'tier: transcriptome-wide survey of trans-splicing events in one species, with a motif comparison against
+    the C. elegans requirement. SCHEMA note kind 1: the fifteen-leader repertoire of this species, stated at the
+    same line, is what made the comparison possible there and may be why it was found here first; the required motif
+    is stem-loop 3, named in the paper''s discussion at L48. Independence to declare: the bylines of ANM-056, ANM-057
+    (Guiliano and Blaxter) and this record (Wenzel, Johnston, Muller, Pettitt and Connolly) share no name string
+    at all, so the revision comes from a different group. The uncertainty the same paper leaves open is ANM-059.'
+- id: ANM-059
+  claim: The authors who found SL2-type leaders in Trichinella spiralis stop short of claiming a single origin for
+    them. The shared motif leaves open, they say, an origin for SL2-type processing either before the phylum arose
+    or early within it, but they cannot rule out independent origins in the two clades, and they name the question
+    as open, having found candidate leaders in one further clade, none in another, and no molecular information
+    at all for a third.
+  topic: What the nematode trans-splicing evidence leaves open
+  source:
+    doc_id: PMC7668243
+    title: Resolution of polycistronic RNA by SL2 trans-splicing is a widely conserved nematode trait
+    authors: Wenzel, M.; Johnston, C.; Müller, B.; Pettitt, J.; Connolly, B.
+    journal: RNA
+    year: 2020
+    doi: 10.1261/rna.076414.120
+    bibkey: wenzel2020sl2conserved
+  evidence:
+    text_access: full_text
+    lines: L49
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7668243#L49
+    quote: we cannot exclude the possibility that the sequence conservation we observe is due to convergent evolution
+  confidence: high
+  note: 'tier: the authors'' own statement of what their evidence does and does not settle. SCHEMA note kind 1:
+    the clades are named at L49 as two Clade IV species with putative SL2-type leaders, no credible candidates in
+    Spirurina, and no molecular information for Enoplia; the authors state their own preference as thinking the
+    convergence scenario less likely, which the claim keeps as a preference. Cross-reference, not a claim to make
+    here: research/reviews/BOUNDARY-ch02-ch03.md gives chapter 3 the cross-eukaryote generalisation that spliced-leader
+    trans-splicing spans at least three eukaryotic supergroups; checked on 2026-12-05, chapter 3''s own research
+    file carries no record for it, and the sibling block at research/reviews/ch03/gaps/ did not add one, so the
+    cross-reference has nothing to point at yet.'
+- id: ANM-060
+  claim: 'Operon prevalence differs several-fold inside the nematode phylum: about 4 per cent of Trichinella spiralis
+    genes were identified as operonic against 15 per cent in C. elegans, although the operonic genes of both encode
+    basic cellular functions and are enriched for expression in the germline.'
+  topic: How far the C. elegans operon picture travels
+  source:
+    doc_id: PMC7668243
+    title: Resolution of polycistronic RNA by SL2 trans-splicing is a widely conserved nematode trait
+    authors: Wenzel, M.; Johnston, C.; Müller, B.; Pettitt, J.; Connolly, B.
+    journal: RNA
+    year: 2020
+    doi: 10.1261/rna.076414.120
+    bibkey: wenzel2020sl2conserved
+  evidence:
+    text_access: full_text
+    lines: L51
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7668243#L51
+    quote: the proportion of T. spiralis genes we identify as operonic (∼4%) is lower than in C. elegans (15%)
+  confidence: high
+  note: 'tier: genome-wide operon prediction in one species set against a published figure for another. SCHEMA note
+    kind 1, with L38 and L51 both read whole: the 15 per cent for C. elegans is cited by these authors to earlier
+    work and was not measured here; they call their operon survey likely incomplete at L38 and separately report
+    that between five and 15 operons in each annotation set had lost an upstream gene to the fragmented genome assembly,
+    so the two statements sit next to each other rather than one causing the other; and the same discussion line
+    reports that synteny between the two species'' operons is poor, with extensive reorganisation since they diverged,
+    so the shared functional pattern is not a shared gene arrangement.'
+- id: ANM-061
+  claim: Of 157 Drosophila genes carrying exons that depend on the eMIC domain, 19 had a mouse orthologue carrying
+    an exon regulated by the mammalian counterpart of that domain, and in only four of those did the exon sit in
+    the same position, which the authors read as a programme almost entirely re-targeted since its origin in the
+    bilaterian ancestors.
+  topic: Re-wired targets of one ancient splicing regulator
+  source:
+    doc_id: PMC8797185
+    title: Parallel evolution of a splicing program controlling neuronal excitability in flies and mammals
+    authors: Torres-Méndez, A.; Pop, S.; Bonnal, S.; Almudi, I.; Avola, A.; Roberts, R. J. V.; Paolantoni, C.; Alcaina-Caro,
+      A.; Martín-Anduaga, A.; Haussmann, I. U.; Morin, V.; Casares, F.; Soller, M.; Kadener, S.; Roignant, J.-Y.;
+      Prieto-Godino, L.; Irimia, M.
+    journal: Science Advances
+    year: 2022
+    doi: 10.1126/sciadv.abk0445
+    bibkey: torresmendez2022parallelsplicing
+  evidence:
+    text_access: full_text
+    lines: L64
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8797185#L64
+    quote: only four exons were in the same position as in the fly orthologous gene
+  confidence: high
+  note: 'tier: cross-species comparison of regulated exon sets, each defined by loss of function of the regulator
+    in its own species. SCHEMA note kind 1: the paper''s abstract at L17 states the comparison as "no overlap of
+    eMIC-regulated exons between flies and mice", which its own results contradict with these four, so the chapter
+    must use the counts; that string is quoted here on purpose, since the point of the note is which wording not
+    to carry forward; the four genes are named at L64, and the authors say that of the four, only the Endophilin
+    B exon turned up in every other insect genome in their set, and they read that as favouring convergence over
+    common ancestry for the three that do not; four minus one is this project''s arithmetic on their sentence. A
+    SCHEMA note kind 2 rule that cannot become a claim: no chapter sentence should state the overlap as zero.'
+  figure_idea: A funnel from 157 fly genes to 19 with a regulated mouse orthologue to 4 at matching exon positions,
+    with the one exon identifiable across other insects marked, so the reader sees how much attrition sits between
+    a conserved regulator and a conserved target.
+- id: ANM-062
+  claim: 'The eMIC domain of Srrm234 is a principal regulator of neural splicing in Drosophila rather than a marginal
+    one: of the 303 neural-enriched exons that carried enough reads to score, 92 depended on it, about a third,
+    and a further 36 were sensitive to it; its authors describe the domain, in their own words, as "a master regulator
+    of neural-specific splicing in Drosophila".'
+  topic: How much neural splicing one domain controls in flies
+  source:
+    doc_id: PMC8797185
+    title: Parallel evolution of a splicing program controlling neuronal excitability in flies and mammals
+    authors: Torres-Méndez, A.; Pop, S.; Bonnal, S.; Almudi, I.; Avola, A.; Roberts, R. J. V.; Paolantoni, C.; Alcaina-Caro,
+      A.; Martín-Anduaga, A.; Haussmann, I. U.; Morin, V.; Casares, F.; Soller, M.; Kadener, S.; Roignant, J.-Y.;
+      Prieto-Godino, L.; Irimia, M.
+    journal: Science Advances
+    year: 2022
+    doi: 10.1126/sciadv.abk0445
+    bibkey: torresmendez2022parallelsplicing
+  evidence:
+    text_access: full_text
+    lines: L23,L46
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8797185#L23,L46
+    quote: up to one-third of all neural-enriched exons genome-wide are regulated by the eMIC domain
+  confidence: high
+  note: 'tier: genome-wide splicing profile after loss of function of one protein domain in one species, set against
+    a tissue atlas assembled from published datasets. SCHEMA note kind 1 and the reason this claim is worded as
+    it is: the paper''s own phrase up to one-third refers to the 92 dependent exons alone, which is 30 per cent
+    of 303, and adding the 36 sensitive exons would give 128 of 303, a proportion the paper does not state; I re-counted
+    92, 36 and 303 from L46 rather than carrying them from any report. A kind 2 rule that follows: no chapter sentence
+    should add the two classes and call the result a third.'
+- id: ANM-063
+  claim: From the fly-against-mouse comparison of one microexon programme, its authors conclude that an ancient
+    post-transcriptional programme can be re-targeted independently in different phyla, acting on different parts
+    of the cell in each, while still being switched on in the same cell type.
+  topic: What the re-wiring result is taken to mean
+  source:
+    doc_id: PMC8797185
+    title: Parallel evolution of a splicing program controlling neuronal excitability in flies and mammals
+    authors: Torres-Méndez, A.; Pop, S.; Bonnal, S.; Almudi, I.; Avola, A.; Roberts, R. J. V.; Paolantoni, C.; Alcaina-Caro,
+      A.; Martín-Anduaga, A.; Haussmann, I. U.; Morin, V.; Casares, F.; Soller, M.; Kadener, S.; Roignant, J.-Y.;
+      Prieto-Godino, L.; Irimia, M.
+    journal: Science Advances
+    year: 2022
+    doi: 10.1126/sciadv.abk0445
+    bibkey: torresmendez2022parallelsplicing
+  evidence:
+    text_access: full_text
+    lines: L17
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8797185#L17
+    quote: ancient posttranscriptional programs can evolve independently in different phyla to affect distinct cellular
+      modules while maintaining cell-type specificity
+  confidence: high
+  note: 'tier: authors'' interpretation of their own fly loss-of-function experiments together with the fly-mouse
+    comparison in ANM-061. SCHEMA note kind 1: the other generalisation at this same abstract line, that the programme
+    is restricted to neurons by processing of the eMIC domain in nonvertebrate bilaterians, is not established by
+    this paper, whose results are in Drosophila, and its cross-bilaterian part is cited to earlier work at L72,
+    so no record here carries it. SCHEMA note kind 3, this project''s judgement and not any source''s: that this
+    sentence is the thesis chapter 2 could be organised around, which the chapter must own in its own voice if it
+    says it. Non-independence to declare, also kind 3 in its final step: the last name string of this byline and
+    of the byline behind ANM-036 to ANM-045 and ANM-071 to ANM-072 is the same, Manuel Irimia, and both affiliation
+    blocks list the Centre for Genomic Regulation at the Barcelona Institute of Science and Technology, spelled
+    in Catalan in one and English in the other (this paper L4, the other''s L7), and both list a Universitat de
+    Barcelona genetics, microbiology and statistics department. Reading that as one person and one laboratory is
+    this project''s inference; neither document maps an author to an affiliation line.'
+- id: ANM-064
+  claim: A benchmark of long-read transcriptome reconstruction drew on data from 17 animal species spanning seven
+    animal phyla, a set assembled to span deep evolutionary divergence and made up mostly of non-model species.
+  topic: How many animal species carry long-read isoform data
+  source:
+    doc_id: bio_06005ced71a3
+    title: An evaluation of clustering and assembly strategies from Iso-Seq data in the absence of reference genomes
+      in non-model animals
+    authors: Eleftheriadi, K.; Vázquez-Valls, M.; Fernández, R.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.18.677004
+    bibkey: eleftheriadi2025isoseqclustering
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L9
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_06005ced71a3#L9
+    quote: comprises 17 species across 7 animal phyla
+  confidence: high
+  note: 'tier: method benchmark on a previously published multi-species dataset, read here as a preprint, so preprint:
+    true on the source. SCHEMA note kind 1: the seven phyla are named only in the paper''s Figure 1 caption at L10,
+    so this record does not name them; the paired short-read and long-read sequencing is described at L11 and L12;
+    the authors say at L13 that most of these species are undersampled and poorly characterised genomically and
+    transcriptomically, and the one species in the set with a curated reference genome, used for the splice-junction
+    comparison, is Caenorhabditis elegans at L24. Companion to ANM-065, which gives the method dependence, and to
+    ANM-045, which is the taxon-sampling statement from the biology side. ANM-065 cites this record''s line L9 as
+    well, for the species count inside its claim, so the two share that line while quoting L9 and L28 respectively,
+    with no overlap between the quoted spans.'
+- id: ANM-065
+  claim: 'How long-read data are assembled changes how complete the resulting transcriptome is: across those 17
+    animal species, clustering at 99 per cent identity reached single-copy-orthologue completeness scores matched
+    only by a short-read assembly, while the two consensus-building methods recovered fewer such orthologues, which
+    the authors attribute to those methods collapsing transcript diversity.'
+  topic: Assembly strategy and transcriptome completeness
+  source:
+    doc_id: bio_06005ced71a3
+    title: An evaluation of clustering and assembly strategies from Iso-Seq data in the absence of reference genomes
+      in non-model animals
+    authors: Eleftheriadi, K.; Vázquez-Valls, M.; Fernández, R.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.18.677004
+    bibkey: eleftheriadi2025isoseqclustering
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L1,L9,L28
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_06005ced71a3#L1,L9,L28
+    quote: CD-HIT at 99% similarity consistently outperformed other long-read methods, with BUSCO scores rivaled
+      only by Trinity
+  confidence: high
+  note: 'tier: method assessment against completeness, read-mapping and splice-junction criteria rather than against
+    a per-species ground truth; read as a preprint, so preprint: true. SCHEMA note kind 3, this project''s inference
+    and not the paper''s: that non-model isoform counts are therefore partly artefacts is not something this paper
+    claims, and if the chapter says it the chapter owns it. Kind 1 facts: the metric is BUSCO completeness, complete
+    plus fragmented single-copy orthologues from metazoa_odb10, defined in the Figure 3 legend at L29, and the record
+    cites the abstract at L1 for the single-copy-orthologue wording alongside the result at L28; the Trinity comparison
+    is not independent of the mapping test because Trinity was built from the same short reads used for mapping,
+    which the authors say at L32. This record is about completeness of recovery, which is what was measured, and
+    not about isoform counts, which were not. It cites L9 for the 17-species count in its claim, a line it shares
+    with ANM-064; the two quote L28 and L9 respectively, with no overlap between the quoted spans.'
+- id: ANM-066
+  claim: Comparing organ transcriptomes across vertebrate species, the splicing patterns of matching organs had
+    drifted apart within six million years far enough that they group by which species an organ came from rather
+    than by which organ it is.
+  topic: Splicing profiles group by species, not organ
+  source:
+    doc_id: '83896468'
+    title: The Evolutionary Landscape of Alternative Splicing in Vertebrate Species
+    authors: RESOLVE_FROM_DOI
+    journal: RESOLVE_FROM_DOI
+    year: 2012
+    doi: 10.1126/science.1230612
+    bibkey: vertebrates2012splicinglandscape
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/83896468#L1
+    quote: organs diverged such that they are more strongly related to the identity of a species than they are to
+      organ type
+  confidence: high
+  note: 'tier: comparative organ-transcriptome survey across vertebrate species, held in this corpus as an abstract
+    only. SCHEMA note kind 1: the abstract names neither the species nor the number of organs, so neither can be
+    recorded, and the six-million-year figure is the abstract''s own; authors and journal are RESOLVE_FROM_DOI because
+    the abstract-only meta.json carries neither, and the bibkey is title-derived. The trade-off conclusion in this
+    claim is contested at the document by ANM-074, which is why the claim attributes it to these authors rather
+    than stating it. Shares its cited line L1 with ANM-067 and ANM-068, all three quoting non-overlapping spans
+    of the single abstract line, as SCHEMA allows. Bookkeeping fact worth the chapter knowing: lead 5 of research/02-animals.yml
+    reports a title lookup for this paper returning nothing, then hedges about whether the corpus holds the finding
+    at all; a grep of the abstracts source on the title returns it immediately, which is what makes this record
+    possible.'
+- id: ANM-067
+  claim: Over roughly 350 million years of vertebrate evolution the complexity of alternative splicing differed
+    significantly between lineages, and was highest in the primates.
+  topic: Splicing complexity differs between vertebrate lineages
+  source:
+    doc_id: '83896468'
+    title: The Evolutionary Landscape of Alternative Splicing in Vertebrate Species
+    authors: RESOLVE_FROM_DOI
+    journal: RESOLVE_FROM_DOI
+    year: 2012
+    doi: 10.1126/science.1230612
+    bibkey: vertebrates2012splicinglandscape
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/83896468#L1
+    quote: we observed significant differences in alternative splicing complexity between vertebrate lineages, with
+      the highest complexity in primates
+  confidence: high
+  note: 'tier: comparative organ-transcriptome survey, abstract only in this corpus. SCHEMA note kind 1: complexity
+    is not defined in the abstract and the lineages are not enumerated, so neither can be stated; the 350-million
+    year span carries the abstract''s own approximation sign. Shares its cited line L1 with ANM-066 and ANM-068
+    on non-overlapping spans.'
+- id: ANM-068
+  claim: Most of the species-specific splicing patterns they found were driven by sequence changes in the gene itself
+    rather than by changes in the regulators acting on it, although a subset of the most pronounced changes was
+    predicted to remodel interactions involving regulators.
+  topic: Species-specific splicing is mostly cis-directed
+  source:
+    doc_id: '83896468'
+    title: The Evolutionary Landscape of Alternative Splicing in Vertebrate Species
+    authors: RESOLVE_FROM_DOI
+    journal: RESOLVE_FROM_DOI
+    year: 2012
+    doi: 10.1126/science.1230612
+    bibkey: vertebrates2012splicinglandscape
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/83896468#L1
+    quote: Most vertebrate species-specific splicing patterns are cis-directed.
+  confidence: high
+  note: 'tier: comparative organ-transcriptome survey, abstract only in this corpus. SCHEMA note kind 1: the remodelling
+    half is stated in the abstract as predicted, not measured, which the claim keeps; no proportion is given for
+    either half. Shares its cited line L1 with ANM-066 and ANM-067 on non-overlapping spans.'
+- id: ANM-069
+  claim: Across nine tissues taken from four mammal species and a bird, each sequenced in biological triplicate,
+    which genes a tissue expresses was largely conserved, while how those genes are spliced was well conserved in
+    only some tissues and was often confined to a single lineage.
+  topic: Expression conserved, splicing often lineage-specific
+  source:
+    doc_id: '83896466'
+    title: Evolutionary Dynamics of Gene and Isoform Regulation in Mammalian Tissues
+    authors: RESOLVE_FROM_DOI
+    journal: RESOLVE_FROM_DOI
+    year: 2012
+    doi: 10.1126/science.1228186
+    bibkey: mammals2012isoformregulation
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/83896466#L1
+    quote: while tissue-specific gene expression programs are largely conserved, alternative splicing is well conserved
+      in only a subset of tissues and is frequently lineage-specific
+  confidence: high
+  note: 'tier: deep multi-tissue, multi-species RNA-seq comparison, held in this corpus as an abstract only. SCHEMA
+    note kind 1: the four mammals and the one bird are not named in the abstract and neither are the nine tissues,
+    so none can be stated; which subset of tissues kept splicing conserved is likewise unstated. Authors and journal
+    are RESOLVE_FROM_DOI and the bibkey is title-derived. Shares its cited line L1 with ANM-070 on a non-overlapping
+    span. This is the second of the two surveys lead 5 of research/02-animals.yml treated as possibly absent.'
+- id: ANM-070
+  claim: The alternative exons that were widely conserved across those species carried binding signatures for the
+    MBNL, PTB, RBFOX, STAR and TIA families, which the authors take as evidence that those families were already
+    acting as splicing regulators in the common ancestor of mammals.
+  topic: Ancestral mammalian splicing regulators
+  source:
+    doc_id: '83896466'
+    title: Evolutionary Dynamics of Gene and Isoform Regulation in Mammalian Tissues
+    authors: RESOLVE_FROM_DOI
+    journal: RESOLVE_FROM_DOI
+    year: 2012
+    doi: 10.1126/science.1228186
+    bibkey: mammals2012isoformregulation
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/83896466#L1
+    quote: widely conserved alternative exons had signatures of binding by MBNL, PTB, RBFOX, STAR, and TIA family
+      splicing factors
+  confidence: high
+  note: 'tier: sequence-signature analysis over conserved alternative exons in the same multi-species comparison,
+    abstract only in this corpus. SCHEMA note kind 1: binding signature here means a motif enrichment, not a binding
+    measurement, and the abstract gives no count of conserved exons; the ancestral-regulator reading is the authors''
+    inference, which the claim attributes. Shares its cited line L1 with ANM-069 on a non-overlapping span.'
+- id: ANM-071
+  claim: The mirror image of that architectural story does not hold for intron retention. Retained introns were
+    shorter than constitutively removed ones in the chordates and in several algae, yet that did not hold for the
+    other animals generally, nor for unicellular holozoans, fungi or the other protists that also retain introns
+    often, and the authors conclude that whether retention dominates a genome is not set by any straightforward
+    relation to intron length and density but varies from lineage to lineage.
+  topic: Why the architecture argument is not symmetrical
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L68
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L68
+    quote: the dominance of IR in a given genome does not seem to be determined by a straightforward relationship
+      between intron length and density
+  confidence: high
+  note: 'tier: within-species association between gene architecture and intron retention across the same 65 genomes.
+    SCHEMA note kind 1, from L68 read whole: the taxa in which retained introns were the shorter ones are named
+    there as vertebrates and the tunicate Ciona intestinalis, the ichthyosporean Sphaeroforma arctica, Vitis vinifera
+    and five unicellular algae, and the paper states the intron-definition model as a proposal of earlier work rather
+    than as its own result. A SCHEMA note kind 2 rule that cannot become a claim: no chapter sentence should present
+    intron definition and exon definition as two halves of one symmetrical architectural law, because this line
+    is the paper''s own refusal of that reading. Bounds ANM-044.'
+- id: ANM-072
+  claim: 'The explanation offered for the retention-heavy picture is itself measured, not merely proposed: within
+    the introns that were retained, higher retention went with lower transcript expression in 28 of the 37 species
+    where the correlation reached significance.'
+  topic: Retained introns sit in weakly expressed transcripts
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L72
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L72
+    quote: recovered a widespread correlation between high IR rates (rIR,in) and lower expression levels in 28 out
+      37 species where the relationship was significant
+  confidence: high
+  note: 'tier: within-species rank correlation between retention rate and transcript expression, species by species,
+    across the same survey. SCHEMA note kind 1: the denominator is the 37 species in which the relationship was
+    significant, not all 65, and the source''s own phrasing at L72 omits a word in "28 out 37", which the stored
+    quote reproduces byte-exactly; the authors offer two non-exclusive readings of the association at the same line,
+    degradation of retained transcripts and splicing errors falling on genes whose mis-splicing costs least, and
+    do not choose between them. This is the measured form of the detection argument that ANM-037 records as a possibility,
+    and the two should be read together.'
+- id: ANM-073
+  claim: 'The comparison both sides of the coleoid editing dispute rest on is internal to the molluscs: of six mollusc
+    species whose neural transcriptomes were analysed, protein-changing editing is widespread in the four coleoids,
+    while the two species outside that group carry far fewer edited sites of any kind.'
+  topic: The within-mollusc comparison behind the recoding claims
+  source:
+    doc_id: PMC6881472
+    title: The preponderance of nonsynonymous A-to-I RNA editing in coleoids is nonadaptive
+    authors: Jiang, D.; Zhang, J.
+    journal: Nature Communications
+    year: 2019
+    doi: 10.1038/s41467-019-13275-2
+    bibkey: jiang2019coleoidnonadaptive
+  evidence:
+    text_access: full_text
+    lines: L17
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6881472#L17
+    quote: the four coleoids have widespread coding A-to-G editing in neural tissues, whereas the two outgroups
+      have substantially fewer editing sites
+  confidence: high
+  note: 'tier: restatement by one group of the species structure of a dataset published by another, used as the
+    outgroup contrast for its own reanalysis. SCHEMA note kind 1: these authors attribute the editing-site difference
+    itself to the study behind ANM-050, so the chapter should cite that study for the prevalence and this record
+    for the structure of the comparison; the orthologue set is the 3,587 genes present in all six species (L45).
+    SCHEMA note kind 3, this project''s reading across two documents and not a statement either makes: ANM-052''s
+    methods at L57 name six previously published species, four of them coleoids plus Aplysia californica and Nautilus
+    pompilius, which matches this set, so the two outgroups here are most likely those two; neither paper says so
+    in the lines read.'
+- id: ANM-074
+  claim: The flanking-sequence argument behind the trade-off claim is itself disputed. The group that reads coleoid
+    recoding as nonadaptive argues that conserved sequence around editing sites shared between species follows from
+    the requirements a site has to meet in each species before it can be edited at all, so the conservation is expected
+    whether or not selection acted on it, and they call the conclusion drawn from it erroneous.
+  topic: The trade-off conclusion is contested
+  source:
+    doc_id: PMC6881472
+    title: The preponderance of nonsynonymous A-to-I RNA editing in coleoids is nonadaptive
+    authors: Jiang, D.; Zhang, J.
+    journal: Nature Communications
+    year: 2019
+    doi: 10.1038/s41467-019-13275-2
+    bibkey: jiang2019coleoidnonadaptive
+  evidence:
+    text_access: full_text
+    lines: L39
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6881472#L39
+    quote: We believe that the observation prompting Liscovitch-Brauer et al.’s[27] erroneous conclusion is caused
+      by an ascertainment bias.
+  confidence: high
+  note: 'tier: argument from the structure of the detection method, not a new measurement. SCHEMA note kind 1, from
+    L39 read whole: the quoted sentence names the study behind ANM-050 and calls its conclusion erroneous; the bias
+    they propose is that a site edited in several species must by definition satisfy the flanking sequence and secondary
+    structure requirements in each of them, so shared sites will show more similar flanking sequence than randomly
+    chosen ones regardless of constraint, and the same bias applies to the comparison of within-species polymorphism;
+    they also report a separate result at the same line: at sites edited in the coleoid common ancestor, a protein-changing
+    edit was likelier than a silent one to have given way to the corresponding genomic base, which they read as
+    the substitution being preferred over the edit even where the edit helps. A SCHEMA note kind 2 rule that cannot
+    become a claim: no chapter sentence should present ANM-050''s trade-off as an established result. SCHEMA note
+    kind 1 about the corpus rather than the biology: ANM-050''s paper is held here as an abstract only, so whatever
+    reply its authors made cannot be read from this corpus.'
+leads:
+- note: 'The figure usually quoted for how much of the Caenorhabditis elegans transcriptome is trans-spliced, around
+    70 per cent, is not anchored by this pass. PMC1657053 L10, read whole, says only that the majority of C. elegans
+    messages carry SL1 at their 5'' ends, and that sentence carries no reference of its own, so it is an unsupported
+    assertion in a primary paper''s introduction rather than a citable measurement. A pattern grep of PMC1657053
+    and PMC7668243 for 70%, 60%, 15%, 17% and "majority of" returned five lines, each of which was then read whole:
+    the only "majority of" on L50 is about B. malayi operons being novel gene aggregations, and nothing in either
+    document gives a proportion of trans-spliced messages for C. elegans. A genome-wide spliced-leader mapping paper
+    would be the primary.'
+  why: The chapter needs one number for how general trans-splicing is in a nematode, and the coverage report states
+    the 70 per cent figure without a source.
+- note: Spliced-leader trans-splicing across animal phyla beyond the nematodes is summarised at PMC1657053 L9, read
+    whole, which reports proportions of messages trans-spliced running from 100 per cent in trypanosomatids to under
+    20 per cent in platyhelminths, and lists trypanosomatid protozoa, cnidaria, urochordates, rotifers, nematodes
+    and platyhelminthes as carrying spliced leaders. Every clause of that sentence is cited by those authors to
+    earlier reports, numbered 1 to 12 in their list, so it is their introduction and not their result, and no claim
+    was written from it. Those primaries would have to be read.
+  why: This is the sentence that would stop a reader of chapter 2 taking trans-splicing for a nematode curiosity,
+    and it is a handful of documents away from being citable.
+- note: 'The coleoid-against-non-coleoid comparison turned out to be anchorable after all and is now ANM-073: four
+    coleoids with widespread protein-changing editing against two mollusc outgroups with substantially fewer editing
+    sites. What is still not anchored is any measurement of editing in a nautilus or an Aplysia in its own right:
+    ANM-052''s methods at L57 name Nautilus pompilius and Aplysia californica among the species whose data it reused,
+    but no record here reports a figure for either. PMC9068888 (Albertin and colleagues) was returned by the cephalopod
+    search and not opened; no line of it was read, so the line labels a search snippet offered for it are not recorded
+    here.'
+  why: A control inside the phylum is what stops the recoding story being an assertion that coleoids are unusual,
+    and the chapter can now make it qualitatively but not quantitatively.
+- note: 'PMC12534046 (de la Fuente et al. 2025, eLife), the comparison spanning 1,494 species, was deliberately
+    left unused, and this pass did not open it. The chapter 2 coverage pass rejected it at OUTLINE.md:66 on two
+    grounds, and a later pass must check both at the document rather than take them from here or from that outline:
+    that the ratio it reports is derived from annotation files instead of from reads, and that the only animal groupings
+    it uses are mammals, birds, fish and arthropods. If either holds, anything built on it is partly a statement
+    about how thoroughly each clade has been annotated, and the claim sentence would have to say which of the two
+    it is measuring.'
+  why: It is the most inviting source in this territory and the likeliest to be picked up by a pass that has not
+    read the rejection.
+- note: 'Not searched by this pass, and therefore not absent: zebrafish, amphioxus, lamprey, tunicates, echinoderms,
+    molluscs outside the cephalopods, annelids, rotifers, tardigrades and most of Lophotrochozoa. The coverage report
+    lists the same set as unsearched, so the gap is now recorded twice and closed nowhere.'
+  why: The chapter's missing animal tree is missing most in the lineages nobody has yet queried, and a second pass
+    should start from this list rather than re-deriving it.
+- note: PMC7085901, on thermosensitive Dmrt1 alternative splicing in the painted turtle, is held in full text and
+    remains unread. Lead 33 of research/02-animals.yml located it and set it aside because the brief of the day
+    wanted a human case; the words that lead uses for it, "which would be a correlative temperature-dependent case
+    and was not read", are quoted here so a later pass can find the lead by searching for them. It is the only non-mammalian
+    vertebrate isoform case this project has found and discarded.
+  why: A vertebrate that is not a mammal, with an environmental variable driving the ratio, is exactly what the
+    chapter has none of.
+- note: 'Bookkeeping on chapter 2''s id space, checked by loading research/02-animals.yml rather than by grep, and
+    with every lead ordinal below taken from that load''s own index rather than from a line number in a dump. The
+    file holds 125 claims under four prefixes, ANM 33 records to ANM-035, DSC 28 to DSC-028, CEL 28 to CEL-028 and
+    SWI 36 to SWI-037. Three numbers are absent, not two: ANM-010 and ANM-011, which lead 4 of that file records
+    as re-anchored and lead 12 as retirable in favour of DSC-001 to DSC-004, while lead 3 continues to name both
+    among the records it affects, and SWI-001, which no lead mentions and which the chapter 2 coverage report does
+    not count. New ids in this block therefore start at ANM-036, above the highest ANM in use, and none of the three
+    gaps is refilled.'
+  why: A later pass that renumbers from a grep will reuse ANM-010, ANM-011 or SWI-001 and collide with whatever
+    the leads still point at.
+- note: The one species in which intron retention did not exceed exon skipping, in the 65-species survey behind
+    ANM-037, is not named anywhere in that paper's text; it appears only in its Fig. 2b. A reader who wants it has
+    to go to the figure or the supplement, and per SCHEMA a figure cannot be the sole anchor for the fact, so no
+    record here names it.
+  why: The exception is the most quotable detail in the finding and the one a writer is most likely to invent.
