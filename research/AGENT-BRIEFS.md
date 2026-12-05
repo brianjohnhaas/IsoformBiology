@@ -186,6 +186,42 @@ That is the right response to a misaddressed instruction. A block file is one
 agent's work, and a second agent editing it produces exactly the silent
 overwrite the guard exists to prevent.
 
+### What `check_style.py` actually enforces, because I have mis-stated it
+
+I told several planners it caps headings at 50 characters. **It does not.** It
+has no heading-length rule at all. What it does enforce on headings is the
+Wh-opener budget (two per chapter) and the repeated-first-word budget (three,
+articles excepted). And I **omitted the em-dash ban, which it does enforce.**
+
+So a brief of mine invented one constraint and dropped a real one. Both plans
+written from it carry the phantom rule; both happen to satisfy it anyway, so
+nothing is broken, but the text is wrong where someone will read it next.
+
+**On running prose it enforces**: mean sentence length under 19 words; no
+sentence over 45 or under 7; no four consecutive sentences within two words of
+each other; no em dashes; no first person; and a banned-vocabulary list. Read
+the file rather than a brief.
+
+### A contradiction between two chapters was two different quantities
+
+A planner reported that chapter 2 and chapter 10 cite one source to opposite
+effect: chapter 2 says trait loci acting through splicing were "as often"
+explained by decay-driven expression as by isoform usage, while a chapter 10
+record gives a 77-against-23 split.
+
+**They do not conflict.** The record's own claim says the two variant classes
+"were found in similar numbers" — which is chapter 2's "as often" — and then
+gives 77 against 23 as the share of **colocalisations with post-transcriptional
+expression QTLs**, a different denominator. One record carries both facts.
+
+**But the risk the planner spotted is real**, and the fix is not reconciliation.
+Chapter 2's sentence states its half with no denominator, so a reader meeting
+both would reasonably think they conflict. **The repair is a scope clause in
+chapter 2, not a change to either number.** This is the same shape as a defect
+found three times today: an apparent contradiction that is two measurements of
+different things, where the cure is the missing denominator rather than a
+choice between them.
+
 ### The tier lives inside the note, not in a top-level key
 
 Every chapter stores a record's strength-of-evidence tier as a `tier: ` sentence
