@@ -29,6 +29,29 @@ else writes the book prose from your records and will never see the source text.
 3. The chapter's existing research file. Do not re-record what is there.
 4. Run `paperclip skill` before your first paperclip command.
 
+### Three quirks found on 2026-12-04 that contradict what this file used to say
+
+- **A case-insensitive within-document grep can return a clean-looking false
+  negative.** `paperclip grep -niE "polyaseqtrap"` reported no matches for a
+  token present on two lines of that document, while `-nE
+  "polyAseqTrap|PolyAseqTrap"` found both. This file called a within-document
+  grep the reliable kind. It is reliable only with the case spelled out, so
+  write the alternation rather than trusting `-i`.
+- **`sql ... title ILIKE` does not reach abstract-only PubMed records.** It
+  missed two tool papers outright that `search -s abstracts` found immediately.
+  SQL is the route that works for PMC documents and preprints, not for the
+  abstract-only literature, which is most of the pre-2000 material and a good
+  deal of the methods literature.
+- **Author affiliations are in `content.lines`, usually from about L4, after
+  the byline at L3.** Nothing said so, and it is what makes an institutional
+  check possible at all: a shared surname with different initials resolved to
+  two different people on one pass, and a shared affiliation block turned a
+  weak name-string match into a strong relation on another. What is *not* there
+  in any document checked is a mapping from an individual author to an
+  individual affiliation line, or a designated corresponding author, so an
+  institutional claim is about the block and the "same people" step is this
+  project's reading, not the document's.
+
 ### If you are applying corrections, check your own output for contamination
 
 Writing a fix from a reviewer's "source says" sentence carries the paper's words,
