@@ -15,7 +15,7 @@ needs to be rebuilt from a session transcript.
 | 6 cancer | 163 | yes | yes | 10,465 words |
 | 7 neuro, Mendelian | 388 | yes, 6 blocks | yes | 13,446 words |
 | 8 single-cell, spatial | 282 | yes, 3 blocks + 5 prose | yes | 13,082 words |
-| **9 catalogues** | **314** | **yes, 6 blocks + note audit** | **yes** | **1,944 words (old)** |
+| **9 catalogues** | **407** | **yes, 6 blocks + note audit + promotion** | **yes** | **1,944 words (old)** |
 | 10 variants, QTL | 355 | no | no | 2,010 words (old) |
 | 11 transcript to protein | 316 | no | no | 2,548 words (old) |
 | 12 proteoforms, drugs | 137 | yes, incl. BRAF block | yes | 6,300 words |
@@ -114,7 +114,12 @@ proportion problem the editor named.
 
 ### 2. Chapter 9's prose, which is where the real work is
 
-**The records are done: 314 claims, all corrected, all tiered, all verifying.**
+**The records are done: 407 claims, all corrected, all tiered, all verifying,
+and the promotion pass is finished.** That is the thing chapter 8 proved has to
+happen before the writers, and it has. 93 new records and 46 amendments turned
+the independence findings into claims a writer may cite: the ratio of hidden
+dependences to claims stating their own went from 31-against-1 to roughly
+31-against-45.
 Seven duplicates were dropped after their quotes were found to overlap, three
 new records were written, and three auditors read every note before any writer
 was dispatched. `research/reviews/ch09/NOTE-AUDIT-SUMMARY.md` is the file to
@@ -128,10 +133,21 @@ figure, it is the thesis. In one range there are 31 hidden dependences against
 exactly one claim that states a dependence of its own, and the chapter's three
 set-piece comparisons are each a party scoring itself.
 
-**So the promotion pass comes before the writers, and it is larger than chapter
-8's was.** Fifteen claims across the three ranges also disagree with their own
-notes, which means a careful writer produces a defect by obeying the claim;
-those are claim edits and come first of all.
+**Three claim-level rulings remain, and the writers wait on them**, because a
+writer obeys the claim:
+
+- One claim opens by saying a study "reached the opposite conclusion" to
+  another. With the third study now recorded, the four records bearing on that
+  question do not measure the same quantity on the same unit, and the settled
+  position is that no sentence may state a count of results on it. An assertion
+  of opposition is a count of two.
+- Two records rest on one line of one paper and state the same two findings with
+  non-overlapping quotes, which looks like an undeclared duplicate pair.
+- One record's "two of the seven" does not match its lines, which give two genes
+  plus six on one passage and a differently counted set of seven elsewhere, with
+  nothing saying whether they are one experiment counted twice.
+
+The thirteen claims that disagreed with their own notes are **fixed**.
 
 Two things the audit found that no promotion pass can fix, and which
 `research/SCHEMA.md` now explains: a note holding a *rule for the prose* can
