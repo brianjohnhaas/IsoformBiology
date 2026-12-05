@@ -190,10 +190,20 @@ the whole list.
 `@misc`, the prose must not describe them as published, and every number taken
 from one needs re-checking against the peer-reviewed version.
 
-Two of those have a published version the corpus does not hold:
-`cummings2016musclernaseq` appeared in Science Translational Medicine in 2017,
-and `glinos2021transcriptome` in Nature in 2022. Preprint-only in this corpus
-does not mean unpublished.
+**Two of those were described here as having a published version the corpus
+does not hold, and the corpus holds both.** `cummings2016musclernaseq` is held
+as abstract-only doc `50091604`, Science Translational Medicine 2017, at the
+DOI the records cite; `glinos2021transcriptome`'s Nature 2022 version is doc
+`175536821`, which was used on 2026-12-05 to split that bibkey in two. So
+preprint-only in this corpus did not mean unpublished, and in these two cases it
+did not even mean the published version was missing.
+
+**Why the earlier statement was wrong is worth keeping.** A chapter 11 reviewer
+reported all three of its block's journal versions absent on the strength of
+`sql`, which cannot reach abstract-only records, then found all three with
+`grep --source abstracts` and reversed itself. The original entries here were
+almost certainly made the same way. **A search that cannot see abstract-only
+records is not evidence that a published version does not exist.**
 
 `aguet2019gtex` deserves separate notice. GTEx v8 is here only as the 2019
 preprint, and chapter 10 rests a large share of its argument on it: VAR-004,
@@ -237,21 +247,32 @@ implies the other 43 are clean. So the list is now regenerated rather than
 appended to, and anyone who adds a preprint-read record should re-run the
 snippet rather than edit the names.
 
-Five of those carried no `preprint: true` flag until
-2026-11-22, so the list regenerates only with the check below rather than from
-the flag alone:
+This is the snippet that produced the list above:
 
 ```
 python3 - <<'EOF'
-import yaml, pathlib, re
-for p in sorted(pathlib.Path('research').glob('*.yml')):
-    for c in (yaml.safe_load(p.read_text()).get('claims') or []):
-        s = c['source']
-        if str(s['doc_id']).startswith('bio_') and not re.match(
-                r'10\.(1101|64898)/', s.get('doi') or ''):
-            print(s['bibkey'], s.get('preprint'), p.name)
+import yaml, glob
+SERVERS = {'biorxiv', 'medrxiv', 'arxiv', 'ssrn', 'research square',
+           'preprints.org'}
+keys = set()
+for f in sorted(glob.glob('research/*.yml')):
+    for r in (yaml.safe_load(open(f)) or {}).get('claims', []):
+        s = r.get('source') or {}
+        j = str(s.get('journal') or '').strip()
+        if s.get('preprint') and j and j.lower() not in SERVERS:
+            keys.add(s['bibkey'])
+for k in sorted(keys):
+    print(k)
 EOF
-``` `betz2024mycorrhizal` left this list on 2026-11-22: its
+```
+
+**An earlier snippet here filtered on `doc_id.startswith('bio_')` and therefore
+could not see a preprint hosted anywhere else.** A chapter 11 reviewer found
+that it misses PMC-hosted preprints entirely, including one with seven records
+in a single block. That is why the hand-kept list had drifted so far: the check
+meant to catch drift had a narrower reach than the thing it was checking. The
+snippet above keys on the `preprint` flag and the journal name instead, which is
+what the records actually carry. `betz2024mycorrhizal` left this list on 2026-11-22: its
 Nature Communications version turned out to be in the corpus as `PMC11333574`,
 a `lookup title` missed it because the published title differs from the
 preprint's, and both its records were re-anchored on the published text. This is a provenance defect no gate can see: `verify_claims.py` checks a

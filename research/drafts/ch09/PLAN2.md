@@ -13,8 +13,16 @@ and a report disagree, the report won, and the disagreements are listed in
 
 **Nothing in `coverage/R2.md` may be copied.** That file holds verbatim
 quotation from papers and from a device approval, on purpose. Every `Argues`
-and `Trap` line below was written from the claim records, and the finished
-plan was shingled at six words against both `R1.md` and `R2.md`.
+and `Trap` line below was written from the claim records, and the finished plan
+was shingled at six words against all five review files. **No six-word span of
+this plan appears inside any source quotation in `R2.md`.** What remains is
+overlap with the reviewers' own analytic prose, with the chapter's existing
+sentences and with the records — most of it in the `Changes` paragraphs.
+
+**So: `Argues` and `Trap` are for the writer. `Changes` is editorial rationale
+and is not prose to lift.** A `Changes` paragraph says what to do and which
+review asked for it; its wording is the reviewer's as often as it is this
+plan's, and none of it belongs in the chapter.
 
 ---
 
@@ -68,10 +76,10 @@ chapter rests on are not independent of the things compared: a group scoring its
 own product, a benchmark whose winning annotation ships inside the
 benchmarkers' own software, a cohort drawn from the panels its novelty is
 measured against, a recount finding one annotation the most consistent of three
-that was made by a group contributing to it. The consequence is that the field
-has no arbitration, which is why the closing choice between a reference per use
-and one maximally labelled set cannot be settled on the evidence this chapter
-read. That claim is made once, in `sec-what-a-reference-is-for`, and is
+that was made by a group contributing to it. The consequence is that no body of
+any kind arbitrates between them, which is why the closing choice between a
+reference per use and one maximally labelled set cannot be settled on the
+evidence this chapter read. That claim is made once, in `sec-what-a-reference-is-for`, and is
 instantiated only where a consequence follows.
 
 **What the chapter now says about the duplication, and what it will not say.**
@@ -653,10 +661,11 @@ CAT-133's four variant classes are not subtractable.
 annotation projects: of 285 clinical respondents 73 per cent reported using
 RefSeq against 24 per cent for the other project, and 27 per cent used frozen
 locus reference sequences as well, against 4 per cent of non-clinical
-respondents. The two communities want different transcripts — clinical
-respondents the one spanning the most clinically relevant variants, non-clinical
-the most abundant — and 77 per cent of all respondents would rather not use a
-single transcript for interpretation at all. **And the survey's own stated
+respondents. Asked what a single transcript should be, the two groups wanted
+different things: clinical respondents the one spanning the most clinically
+relevant variants, non-clinical respondents the most abundant. And 77 per cent of
+all respondents preferred not to interpret against just one transcript unless it
+were the only one known. **And the survey's own stated
 assumption was the opposite of what it found**: its authors wrote down that
 accredited laboratories would need results to stay consistent, and fewer than
 one respondent in ten put any priority on a transcript sequence never changing.
@@ -728,10 +737,11 @@ exists, so report the policy and not the behaviour.
 ### 15. `sec-conventions` — CCDS and Ensembl Canonical beside MANE — REVISED
 
 **Argues.** Six published conventions name a default transcript or coding region
-by six different rules. What moves a catalogue's size sevenfold is not the
-choice between one-per-gene conventions, which are interchangeable on size, but
-the choice between any convention and the comprehensive set — and that is why
-two defensible one-per-gene rules disagreeing on a seventh of genes matters.
+by six different rules. The sevenfold difference in size is not between those
+rules, which come out the same size as each other, but between taking any of
+them and taking the comprehensive set. Which is exactly why it matters that two
+defensible rules, both picking one transcript, pick a different one at a seventh
+of genes.
 
 **Records (10).** CAT-101, CAT-103 to CAT-106, CAT-109, CAT-129, CAT-136,
 CAT-150, CAT-426.
@@ -1015,9 +1025,11 @@ a within-category figure and not the gene-level ceiling. CAT-450 runs against th
 obvious reading and must be written as it stands: the denser-evidence mechanism
 is the organisers' own candidate explanation, and the comparison they report
 found no overall accuracy difference between the hand-placed and the randomly
-drawn regions. The exercise between this one and the long-read exercise is absent
-from the chapter and its primary paper is in the corpus unread
-(`coverage/R2.md` §3.10); that is a research request, not a revision item.
+drawn regions. The exercise that ran between this one and the long-read one is
+absent from the chapter, and the corpus holds its primary paper without anyone
+having read it (`coverage/R2.md` §3.10). With it the chapter would have three
+measured assessments spanning twenty years instead of two. A research request,
+not a revision item.
 
 ### 22. `sec-curation-audit` — Hand curation does not scale — REVISED
 
@@ -1110,9 +1122,10 @@ gene-level one, so size is not the variable the field hoped it was. The obvious
 suspect, a gene carrying many annotated isoforms, has been tested in designs
 whose units do not convert into one another — one bins transcripts by their
 gene's isoform count and finds accuracy falling, another bins genes by their own
-count and finds the loss at the single-isoform end — **so the two are not a wash:
-they disagree, at opposite ends of two different axes.** The one place both have
-a reading is the single-isoform end, and they point opposite ways.
+count and finds its loss at the bottom of the range — **so the two do not cancel
+out. They contradict each other, and they do it on axes that are not the same
+axis**, at the one point where both have anything to say: the gene with a single
+annotated isoform.
 
 **Records (17).** CAT-346 to CAT-350, CAT-352 to CAT-354, CAT-388, CAT-389,
 CAT-391, CAT-481, CAT-482, CAT-493, CAT-494, CAT-503, **CAT-518**.
@@ -1188,9 +1201,10 @@ comparative is a withdrawn error recorded in two notes.
 **Argues.** Allowing discovery buys back the isoforms a supplied annotation
 lacks at the price of false ones, which is the trade every pipeline is actually
 making. Quantification accuracy also rose with the completeness of the supplied
-annotation in one assessment — **on simulated nematode reads from a simulator the
-benchmarkers wrote, with annotation completeness as one of five dials they
-turned, scoring isoform detection rather than quantification.**
+annotation in one assessment — **on reads simulated for a nematode genome by a
+program those benchmarkers built themselves, completeness being one of five
+settings they varied, and scoring isoform detection rather than
+quantification.**
 
 **Records (8).** CAT-303, CAT-320, CAT-331, CAT-332, CAT-357, CAT-491, CAT-496,
 **CAT-509**.
@@ -1234,8 +1248,9 @@ against another, and rescoring against a thousand long-read transcriptomes
 instead of a reference release cuts the apparent fraction by an order of
 magnitude. **And the catalogue is partly a property of the instrument too**:
 three platforms on one person's RNA gave 33,920, 25,061 and 31,426 transcripts
-with 8,010 shared by all three, which is under a third of any one platform's
-output and under a quarter of two of the three.
+and only 8,010 that all three of them found, so no platform contributed as much
+as a third of its own output to the shared set, and two of the three contributed
+less than a quarter.
 
 **Records (9).** CAT-031 to CAT-033, CAT-273 to CAT-276, CAT-468, **CAT-515**.
 
@@ -1372,9 +1387,9 @@ and were not reached, so three facts a reader wants stay unavailable.
 
 ### 32. `sec-second-platform` — Second platforms and second donors — REVISED
 
-**Argues.** **There is no replication in this literature, only second
-measurements on the same material**: a second donor, a second protocol on the
-same RNA, a second platform on the same samples, or a larger short-read cohort.
+**Argues.** **Nothing in this literature has been replicated. What it has are
+second looks at the same material**: another donor, another protocol run on the
+same RNA, another platform over the same samples, or a bigger short-read cohort.
 Where a study reports by structural class the rate falls as the structure gets
 further from the annotation, which two resources show — one reporting 89, 62 and
 41 per cent across three classes of one experiment at one cut-off, the other
@@ -1467,8 +1482,8 @@ was right and the narrow form is what to write.
 depth, and the nearly tenfold difference in novelty between two of them is one
 laboratory's two species with four candidate explanations and no measurement.
 About a fifth of the loci in one reference went undetected across nineteen
-tissues, which is the complement of a novel fraction and the strongest non-human
-fact in the chapter.
+tissues, which counts the annotation's unsupported half rather than the
+transcriptome's new half, and is the firmest non-human figure the chapter holds.
 
 **Records (12).** CAT-049, CAT-256 to CAT-260, CAT-335, CAT-336, CAT-447,
 CAT-461, CAT-473, **CAT-510**.
@@ -1795,7 +1810,7 @@ from the panels its novelty is measured against, a classifier trained on labels
 taken from the annotation it extends, a recount finding one of three catalogues
 the most consistent that was made by a group contributing to it. Of the chapter's
 head-to-head comparisons of two reference annotations, one has an address block
-naming neither project. **So the field has no arbitration**, which is why the
+naming neither project. **So nothing in this field arbitrates**, which is why the
 closing choice cannot be settled on the evidence read here.
 
 **Records (7).** CAT-046, CAT-047, CAT-277, CAT-386, CAT-387, CAT-443, CAT-492.
@@ -2258,5 +2273,20 @@ which is replaced by CAT-518 and 5.9 whose two extremes stay.
   outside this chapter**, at `chapters/99-glossary.qmd:115`. The four cut
   identifiers are referenced from three sections inside this chapter, and each
   pointer repair is named in the section that holds it.
-- This plan was shingled at six words against `coverage/R1.md` and
-  `coverage/R2.md`, and the residue inspected.
+- The plan's own word arithmetic was re-derived from the section table by script:
+  47 rows, 17,080 words, 16,910 in section bodies, and the ten writer blocks
+  summing to the figures in the writer table. 30 REVISED, 8 NEW, 4 UNCHANGED, 4
+  CUT, 1 MOVED.
+- **Shingled at six words against all five review files**, three times, with the
+  residue inspected each time and the plan rewritten where a reviewer's
+  formulation had been carried into an `Argues` or a `Trap` line. **Zero
+  six-word spans of this plan appear inside any source quotation in `R2.md`**,
+  checked against that file's section 3 by script. Nineteen reviewer
+  formulations were rewritten, among them the device's cost, the tree-of-life
+  judgement, the byline rule, the EGASP finding, the surplus asymmetry, the
+  conventions claim and the simulated-assessment scope. The residue left,
+  deliberately: record ids and numbers with the nouns they count; the chapter's
+  own existing sentences, which the plan has to name in order to cut or keep
+  them; the prohibitions in the traps, which are rulings and are better left
+  close to the words the review used; and the `Changes` paragraphs, which are
+  rationale rather than prose, as the note at the head of this plan says.

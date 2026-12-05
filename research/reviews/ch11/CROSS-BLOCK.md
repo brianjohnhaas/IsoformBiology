@@ -86,3 +86,59 @@ call published work published; the other found four more missing entirely.
 The list is now generated from the records rather than kept by hand, because a
 hand list of fifteen against a real 58 is worse than none: it implies the other
 43 are clean.
+
+
+# CORRECTION: the contradiction in section 4 is not one
+
+A later reviewer held both sides and established that **PRO-045 and PRO-288 do
+not contradict each other.** They are tissue and assay stratification:
+
+- PRO-045 is the fragment-analysis arm, ten lung lines, where the form is
+  consistently absent.
+- PRO-044 is **the same paper's** RNA-seq arm, 135 lines, where it is present in
+  exactly one.
+- PRO-288 is prostate tumour cDNA, where it is a major amplicon.
+- PRO-287 is breast cancer lines, where it is absent.
+
+So the records are right and the earlier framing of a file-internal
+contradiction was wrong. **What survives is narrower and still worth fixing:**
+PRO-045's claim carries neither its tissue, nor which arm of its paper it comes
+from, nor its own paper's other result. A chapter sentence written from PRO-045
+alone would therefore deny something another record measures, not because the
+records disagree but because one of them is unscoped.
+
+PRO-287's note declares the stratification properly and is the model to copy.
+PRO-288's note names only PRO-287, not the two records on the lung paper.
+
+## A second real duplicate, and this one is byte-identical
+
+**PRO-158 and PRO-385 cite the same document and the same line with a
+byte-identical quote span, and state the same two findings.** Undeclared on both
+sides, and in different blocks.
+
+It is worse than the first duplicate because **PRO-385's own wording calls the
+paper "An earlier and independent examination".** A chapter citing both would
+present one paper as two assessments, one of them labelled independent.
+
+## The label swap, written down so a corrections pass cannot reverse it
+
+Three records touch a gene whose isoform labels changed between the 1994 naming
+and the current one, and one record already has them backwards. Established by
+two reviewers independently, from two documents read whole plus the 1994
+abstract:
+
+- seven exons = the newer `b` = the older `a` = the three-lysine form
+- six exons = the newer `a` = the older `b` = the two-lysine form
+- five exons = `c` in both = the PKE form
+
+**The `a` and `b` labels swap between the two schemes; `c` is stable.** Anything
+reading the newer `a` as the 1994 `a`, or as the lysine-poorer form, has it
+backwards. This is recorded here because it is the one ordering in this
+literature that cannot be safely inferred, and because a corrections agent
+working from one document would reintroduce the error.
+
+## One more for the matrix pass
+
+A benchmark offered as a neutral third-party comparison thanks, in its
+acknowledgements, the second author of the rival tool it compares against, for
+advice on running one of the compared tools. Readable on the line, so promotable.

@@ -42,7 +42,7 @@ not here.
 | PRO-285 | qualifier lost | note forbids a derivable statement |
 | PRO-286 | ok | |
 | PRO-287 | ok | |
-| PRO-288 | ok | note fact from uncited L33; sample provenance missing |
+| PRO-288 | ok | note fact from uncited L33; sample provenance missing; cross-paper relation half-declared |
 | PRO-289 | ok | |
 | PRO-290 | qualifier lost | |
 | PRO-291 | ok | note misnames the duplicate line; cross-block sharers undeclared |
@@ -673,7 +673,7 @@ inside a claim rather than a note and is the reason for that record's verdict.
 
 ## What I concluded and then reversed
 
-Nine, which is the part of this report I would most want checked.
+Ten, which is the part of this report I would most want checked.
 
 1. **The tiers.** I took the dispatch at its word and began planning to write 46 tier
    strings. Grepping first showed 45 already present inside `note:`. Nothing was
@@ -712,8 +712,94 @@ Nine, which is the part of this report I would most want checked.
    of the failure mode the brief warns about, which is why I checked before moving
    anything.
 8. **The preprint count.** I wrote 11 flagged records and the listing gives 10.
-9. **My own method.** I wrote that no corpus read in this pass was truncated. Four were,
+9. **The L242 pair count.** I wrote "nine cross-block pairs undeclared", having counted
+   only the pairs that cross block boundaries. Six records on one line make 15 pairs and
+   12 are undeclared, the extra three being PRO-053/054/055 among themselves. Corrected
+   in the table and the body.
+10. **My own method.** I wrote that no corpus read in this pass was truncated. Four were,
    through `cut` and `head`, and one statement in my first draft (that 36357199 is a
    near-identical abstract) rested on 200 characters. I re-read whole every line a stated
    fact depends on and disclosed the slip at the top of this report rather than leaving
    the claim standing.
+
+---
+
+## Addendum: the three cross-block items the coordinator forwarded
+
+### 1. PRO-288 against PRO-045 — not a contradiction, but neither record says so
+
+I verified both sides. The 18 base pair exon is reported absent, present-once and
+major in three different materials, and each statement is arm-scoped or tissue-scoped in
+its source while only one record carries the scope.
+
+```
+PRO-045 rests on: PMC12207440 L20, the fragment-analysis arm in TEN lung cancer cell
+  lines: "Although eight AS isoforms could theoretically arise from different microexon
+  combinations, only three were detected in lung cancer cell lines. The 18 bp microexon
+  was consistently absent, as indicated by the lack of peaks corresponding to positions
+  3, 4, 7, and 8."
+PRO-044 rests on: PMC12207440 L17, the RNA-seq arm of the SAME paper in 135 NSCLC
+  lines: "the ex4:18bp junction, previously reported as muscle-specific, was detected in
+  only one cell line (NCI-H2106)."
+PRO-288 rests on: PMC7025504 L32, 96 prostate cDNA samples: "a less abundant extra-long
+  (XL) amplicon (includes not only the 22 bp cassette exon but also an 18 bp cassette
+  exon) that was detected in HEK293 (Supplemental Fig. S5) was a major amplicon in the
+  tumor samples."
+PRO-287 rests on: PMC12686416 L34, 51 CCLE breast cancer cell lines: "The ex4:18 bp
+  junction was not detected, and when RNA-seq profiles were visualized, the 18-bp exon
+  showed no expression."
+```
+
+So nothing is in conflict: the exon is absent in breast cancer cell lines, absent from
+ten lung lines by fragment analysis, present in one of 135 lung lines by RNA-seq, and a
+major product in prostate tumour cDNA. It is a tissue-and-assay stratification, not a
+dispute, and the chapter should present it that way.
+
+What is missing is the declaring. **PRO-287's note does this well** and is the model: it
+names PRO-288 and PRO-044, says "the usage of this exon differs by tissue rather than
+being in dispute", and tells the chapter not to present the exon as either generally used
+or generally absent. **PRO-288's note names only PRO-287**, not PRO-044 or PRO-045, so
+my side of the relationship is half-declared. And PRO-045's claim as recorded — "Most of
+the arithmetically possible combinations are never used. Eight could be built from three
+optional exons; three were found" — carries neither the tissue (lung cancer cell lines)
+nor the arm (fragment analysis, ten lines) nor the fact that its own paper's other arm
+found the exon once. That record is not mine to verdict, but a chapter sentence built on
+it would read as a general absence and would contradict PRO-288, which measures the same
+form as a major product. The two arms of one paper being reported in two records that do
+not name each other is the independence defect the briefs say the book's reviewers find
+most of.
+
+### 2. The L242 declaration
+
+Corrected above: 15 pairs, 3 declared, 12 undeclared, spans all disjoint.
+
+### 3. The label swap, stated so a correction pass cannot take it backwards
+
+Block A found a record with this ordering reversed, so here is the direction as the
+source states it, from the whole of `bio_ea2f2a326e66` L242 plus L41, both read whole.
+
+L242: "The original study of mouse *Rps24* that found the three main isoforms studied
+here used Roman numerals to label the 7 exons in order as, I through VII. These
+transcripts containing 7, 6, or 5 exons were designated as S24b, S24a, and S24c,
+respectively (we named these as *Rps24a*, *Rps24b*, and *Rps24c*, respectively)."
+
+L41: "transcript isoforms named as *Rps24a, Rps24b, and Rps24c* encode protein isoforms
+S24-3K, S24-2K, and S24-PKE, respectively".
+
+| exons | 1994 mouse scheme (Xu) | 2025/26 scheme (magadi) | protein |
+|---|---|---|---|
+| 7 | **S24b** | **Rps24a** | S24-3K |
+| 6 | **S24a** | **Rps24b** | S24-2K |
+| 5 | S24c | Rps24c | S24-PKE |
+
+**a and b are swapped; c means the same thing in both.** The letter `a` denotes the
+seven-exon, three-lysine transcript in the new scheme and the six-exon, two-lysine one in
+the old. PRO-291's claim states this correctly and PRO-296's note states its consequence
+correctly: in 1994 the letter `a` marks the form with fewer terminal lysines, in the new
+scheme the form with more. The 1994 abstract is the independent check and agrees — doc
+120739376 L1: "one of these cDNA clones (termed S24a) lacks the entire exon V sequence
+(18 nt), and the deduced amino acid sequence is missing a C-terminal lysine residue
+encoded by the other cDNA (S24b)."
+
+Anything that reads `Rps24a` as the 1994 `S24a`, or as the lysine-poorer form, has it
+backwards.

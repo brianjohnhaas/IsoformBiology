@@ -611,13 +611,16 @@ and diffed it against the set of `L<n>:` labels in my dump files:
 **none cited but never opened.**
 
 **Six-word shingle check, run.** I shingled this report at six words against
-all 117 dump files. **120 matching shingles**, every one of them inside a span
-this report presents as a quotation, or a document title, or a DOI, or the table
-row quoted in order to show that it is a table row. No source sentence appears
-here as my own prose. I then shortened the longest verbatim stretches, because
-AGENT-BRIEFS warns that a corrections agent writing from a reviewer's "source
-says" line carries the paper's words into a record — so most "source says" lines
-here are my own words plus the line number, by design.
+all 117 dump files. A first draft returned 120 matching shingles; I rewrote the
+longest verbatim stretches into my own words, because AGENT-BRIEFS warns that a
+corrections agent writing from a reviewer's "source says" line carries the
+paper's words into a record. **The delivered version returns 71 matches, 57 of
+them distinct, and its longest contiguous verbatim run is 23 words**, which is
+the reference-list entry quoted in finding 1 to establish the revision order.
+Every remaining match is a document title, a DOI, a span this report presents as
+a quotation, or the table row quoted in order to show that it is a table row.
+No source sentence appears here as my own prose, and most "source says" lines
+are my own words plus the line number, by design.
 
 **I truncated corpus output three times and must disclose it.** I piped
 `paperclip skill` through `head -120`; and I read two `paperclip grep` listings
