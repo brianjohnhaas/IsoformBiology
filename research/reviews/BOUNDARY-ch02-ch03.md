@@ -84,3 +84,53 @@ that the chapter's silence reads as a claim, and that a prior pass called the
 spliceosomal-against-self-splicing boundary "a deliberate editorial decision
 rather than a research one". That decision is still open and it is the author's.
 Two sentences of stated scope are the minimum either way.
+
+# CORRECTIONS: three errors in this ruling, found by the planner working from it
+
+## 1. The supergroup sentence cannot be made at all
+
+This ruling gave chapter 3 the statement that spliced-leader trans-splicing
+"occurs in at least three eukaryotic supergroups and may be ancestral". **No
+record assigns a lineage to a supergroup**, and the planner traced the sentence
+to a secondary citing one paper whose primary says "many phylogenetically
+unrelated eukaryotes" and **does not count supergroups**.
+
+A research pass separately found the ancestral half is **disputed in this
+corpus**, with one paper stating a punctate distribution, frequent independent
+origin and no known loss.
+
+**So the statement enters only as one record against another, and neither prose
+nor heading may count supergroups.** I assigned a sentence the evidence cannot
+carry, and then reported it as a finding.
+
+## 2. Chapter 2 has no nematode section to reciprocate the pointer
+
+The ruling says chapter 2's nematode section cross-references chapter 3's
+generalisation. **Chapter 2 has no nematode section.** Its two trans-splicing
+records exist, written by a later research pass, but its prose has not been
+rebuilt, so the pointer has nothing to attach to.
+
+I wrote a cross-reference instruction against prose that does not exist. **The
+reciprocal pointer is owed when chapter 2 is rebuilt, and until then chapter 3's
+section stands alone and should not point at a section that is not there.**
+
+## 3. Chapter 3 was assigned a subject whose records are in chapter 2
+
+The ruling gives unicellular holozoans to chapter 3. **Chapter 3's research file
+holds one such record; chapter 2's holds three.** So the subject is assigned to
+the chapter with least of it.
+
+The ownership is still right — they are not animals — but the ruling should have
+said that closing it **needs a research pass**, not that chapter 3 could write
+it from what it has. Its planner has placed the one-sentence division of labour
+and budgeted nothing for the subject, which is the correct response to the gap.
+
+## What these three have in common
+
+Each is a boundary ruling written from two coverage reports rather than from the
+records, and each failed in the same direction: **it assigned a sentence,
+a pointer or a subject on the strength of a report's summary, where the records
+would have shown the sentence unmakeable, the pointer unattachable and the
+subject filed elsewhere.**
+
+A ruling about who owns what has to be checked against the files that hold it.
