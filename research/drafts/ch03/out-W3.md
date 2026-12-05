@@ -53,8 +53,8 @@ out.
 
 ### The leader turns up in unrelated lineages {#sec-sl-distribution}
 
-The same arrangement turns up well away from the trypanosomatids, one lineage
-at a time. A survey of hundreds of full-length cDNAs covered fifteen species,
+The same arrangement turns up outside the trypanosomatids, one lineage at a
+time. A survey of hundreds of full-length cDNAs covered fifteen species,
 representing all the major dinoflagellate orders
 [@splicedleader2007dinoflagellates]. Nuclear-encoded messages in every one
 carried an identical 22-nucleotide leader [@splicedleader2007dinoflagellates].
@@ -88,11 +88,11 @@ That search and the others like it were not taxonomically systematic, so the
 known instances may reflect where people have looked as much as any difference
 in biology [@roy2017cryptomonads]. Two published readings of that distribution
 disagree. Comparing published spliced-leader RNAs from several
-eukaryotic groups, a 2017 analysis found their shared secondary structures too
+eukaryotic groups, a 2017 analysis judged their shared secondary structures too
 similar to have arisen repeatedly [@earlyorigin2017splicedleader]. It favoured
 an origin no later than the common ancestor of all living eukaryotes, followed
 by loss in most lineages [@earlyorigin2017splicedleader]. A review of
-recurrent genomic evolution reads the same evidence the other way. Those
+recurrent genomic evolution reaches the opposite conclusion. Those
 authors call the distribution across protists and animals highly punctate
 [@maeso2012recurrentevolution]. They say the phylogenetic evidence they cite
 suggests frequent origin from ancestors lacking the mechanism, and that no
@@ -100,7 +100,7 @@ case of loss in any lineage is known [@maeso2012recurrentevolution]. Their
 model is a ratchet: the 5' untranslated regions decay once the mechanism is in
 place, which makes reversal very unlikely [@maeso2012recurrentevolution]. They
 add that secondary loss is hard to prove with current data and detection
-methods [@maeso2012recurrentevolution]. The citable fact here is the
+methods [@maeso2012recurrentevolution]. What the literature supports here is the
 disagreement, not either side of it.
 
 ### Introns with no conventional boundaries {#sec-euglena-code}
@@ -115,7 +115,10 @@ requirements, were knocked in at an endogenous locus
 [@nomura2025euglenaintrons]. Every resulting line accumulated the host
 transcript and formed storage granules to the same extent as the wild type
 [@nomura2025euglenaintrons]. The readout was transcript accumulation and
-granule formation, not splicing efficiency, at the one locus tested.
+granule formation rather than splicing efficiency, at the one locus tested
+[@nomura2025euglenaintrons]. Those authors take it as showing the synthetic
+sequences are as spliceable as natural nonconventional introns
+[@nomura2025euglenaintrons].
 
 The same paper bounds its own rules twice. They came from one subset, the
 introns those authors call nonslidable, which left out the 69.1 per cent of

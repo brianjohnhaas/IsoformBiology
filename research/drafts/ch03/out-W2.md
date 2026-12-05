@@ -4,13 +4,13 @@ An exitron is an alternatively spliced internal region of a protein-coding exon.
 It carries every canonical core splicing signal, and yet no stop codon, because
 the sequence is itself coding [@marquez2015exitrons]. The group that named the
 class had found it in the plant data first, in the Arabidopsis retained-intron
-survey of @sec-plants, where the subfamily was called cryptic introns
+survey discussed in @sec-plants, where the subfamily was called cryptic introns
 [@marquez2015exitrons].
 
 That survey put 1,289 of the retained introns it detected inside annotated
-coding exons, 14.1 per cent of all retained introns. Of those 1,289, 602 are
-spliced out in frame [@marquez2012arabidopsis]. Those authors give the in-frame
-set the potential to remove a stretch of amino acids from a full-length protein
+coding exons, 14.1 per cent of them. Of those 1,289, 602 are spliced out in
+frame [@marquez2012arabidopsis]. Those authors give the in-frame
+set the potential to remove amino acids from a full-length protein
 [@marquez2012arabidopsis].
 
 What splicing one of them does is arithmetic. A length that is a multiple of
@@ -25,13 +25,14 @@ Multiples of three account for 45.8 per cent of Arabidopsis exitrons, against
 the one third expected without selection [@marquez2015exitrons]. In the same
 genome they account for 31.7 per cent of retained introns and 33.1 per cent of
 constitutive introns. For exons the figure is 46.3 per cent, which those authors
-read as a pressure on exitrons to keep the frame similar to the pressure on
-exons [@marquez2015exitrons]. Nor is the class confined to the plants. That
-paper reports 1,002 exitrons in Arabidopsis and 923 in human
-[@marquez2015exitrons].
+read as a similar pressure on exitrons to keep the frame
+[@marquez2015exitrons]. Nor is the class confined to the plants. That
+paper reports exitrons in human as well as in Arabidopsis, and reads their
+splicing as a conserved strategy for increasing proteome plasticity in plants
+and animals alike [@marquez2015exitrons].
 
 An isoform made this way is not made by choosing exons. The choice sits inside
-an exon the annotation shows as whole.
+an exon that the annotation shows as one unbroken block.
 
 ### A message spliced without the spliceosome {#sec-not-the-spliceosome}
 
@@ -59,7 +60,8 @@ Ire1 nuclease in budding yeast [@niwa2004ire1substrates]. That is a statement
 about one species, and about what those screens could detect.
 
 If an isoform means a product of spliceosomal splicing, this product is not one.
-The definition has to be about the outcome rather than about the machine. Two
+What the case tells a reader is that the definition has to be about the outcome
+rather than about the machine. Two
 human pathogens run the same arrangement at a stress-response gene; see
 @sec-fungal-pathogens.
 
@@ -82,9 +84,10 @@ exactly one site and so yield two versions [@swart2013oxytricha].
 
 A second group uses the same analogy in its own voice, on a ciliate in a second
 class. The largest gene families in that species arise from duplicated germline
-loci, and those authors write that processing several germline loci in
-alternative ways is a process in the DNA analogous to splicing exons
-alternatively in messenger RNA [@maureralcala2018chilodonellagermline]. Which of
+loci [@maureralcala2018chilodonellagermline]. Processing several germline loci
+in alternative ways, those authors write, is a process in the DNA analogous to
+splicing exons alternatively in messenger RNA
+[@maureralcala2018chilodonellagermline]. Which of
 alternative processing and repeated duplication drives the expansion they cannot
 tell, because their germline genome data are incomplete
 [@maureralcala2018chilodonellagermline]. Of the germline loci their mapped

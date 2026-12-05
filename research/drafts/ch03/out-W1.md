@@ -1,9 +1,9 @@
 Two kinds of statement get made about isoforms outside the animals. One is a
 percentage, saying that some fraction of some organism's genes is alternatively
 spliced. The other names a gene, changes which isoform the organism can make,
-and reports what happened to the organism. They are not equally secure, and
-this chapter leans on the second kind. Where it gives a percentage it says
-which assay produced the number.
+and reports what happened to the organism. They are not equally secure, and this
+chapter leans on the second kind. Where it gives a percentage it says which
+assay produced the number.
 
 The animals are the previous chapter's subject, and everything that is not an
 animal is this one's. Of this chapter's 150 sources, 41 were read as abstracts
@@ -15,14 +15,14 @@ the sentences are not written. See the hand-back. -->
 
 The reason to distrust the percentages was stated by the people who first tried
 the comparison. Detected splicing scales with how deeply a transcriptome has
-been sampled. Library construction and sequence quality differ between
-projects. Those authors therefore concluded that it was impractical to state
-the exact level of alternative splicing even in the organisms they had tested
-themselves [@kim2006eukaryotes]. Their cleanest demonstration is a pair of
-rodents. Mouse and rat separated around 23 million years ago. The mouse
-transcriptome was much the better sampled of the two, and it yielded
-significantly more alternative splicing, a gap that tracks sequencing effort
-rather than biology [@kim2006eukaryotes].
+been sampled. Library construction and sequence quality differ between projects.
+Those authors therefore concluded that it was impractical to state the exact
+level of alternative splicing even in the organisms they had tested themselves
+[@kim2006eukaryotes]. Their cleanest demonstration is a pair of rodents. Mouse
+and rat separated around 23 million years ago. The mouse transcriptome was much
+the better sampled of the two, and it yielded significantly more alternative
+splicing, a gap that tracks sequencing effort rather than biology
+[@kim2006eukaryotes].
 
 Their fix for it is crude and deliberate. Keep only genes with at least ten
 sequenced transcripts, draw ten of those at random, and count the splicing
@@ -37,8 +37,8 @@ ten transcripts per locus, because the chance of finding an alternative event
 keeps rising with depth while the gain per added transcript shrinks
 [@grutzmann2013fungal].
 
-The unit of counting moves the answer too. Scoring a gene as spliced or not is
-a different measurement from counting events per gene, and the gap between them
+The unit of counting moves the answer too. Scoring a gene as spliced or not is a
+different measurement from counting events per gene, and the gap between them
 widens across lineages. By one uniform index *Plasmodium falciparum* has 3 per
 cent of its well-sampled genes spliced, at an average of 0.09 events per gene.
 Human has 88 per cent and 5.35 events [@chen2014complexity]. That is a
@@ -48,11 +48,11 @@ What survives all of this is the comparison made inside one study by one
 method. The broadest such comparison covers 1,494 species. It reports splicing
 as minimal in prokaryotes and single-celled eukaryotes, highest in mammals and
 birds, and no more than moderate in plants, despite wide variation in plant
-genome composition [@delafuente2025treeoflife]. Three features of it matter for
-the rest of this chapter. Its metric is an annotation statistic rather than a
-transcript measurement. It is the summed length of every annotated coding
-sequence, divided by the footprint of those sequences on the genome, and it
-rises when the same DNA is reused across several annotated isoforms
+genome composition [@delafuente2025treeoflife]. Three features of it matter
+for the rest of this chapter. Its metric is an annotation statistic rather
+than a transcript measurement. It is the summed length of every annotated
+coding sequence, divided by the footprint of those sequences on the genome,
+and it rises when the same DNA is reused across several annotated isoforms
 [@delafuente2025treeoflife]. More than half the headline species count is
 prokaryotic and was sampled rather than surveyed, 400 archaeal and 400
 bacterial genomes picked at random [@delafuente2025treeoflife]. Whole-genome
@@ -68,14 +68,14 @@ chapter. Fungal and single-celled eukaryotic genomes in that reference set are
 not annotated through the RNA-seq-driven pipeline, and carry few or no
 alternative isoforms on record. Those authors say plainly that the absence of
 annotation is not evidence that the organisms do not splice
-[@delafuente2025treeoflife]. Their own audit found one significant bias, and it
-points upward: better-evidenced annotation yields higher splicing estimates, so
-a normalised figure is reported beside the raw one [@delafuente2025treeoflife].
-One relationship in the same work is not a confounder at all. Splicing is
-highest neither in the most gene-dense genomes nor in the most spacious, but in
-those where about half the sequence is intergenic. Plant genomes have pushed
-well past that point without gaining isoforms for it
-[@delafuente2025treeoflife].
+[@delafuente2025treeoflife]. Their own audit found one significant bias, and
+it points upward: better-evidenced annotation yields higher splicing
+estimates, so a normalised figure is reported beside the raw one
+[@delafuente2025treeoflife]. One relationship in the same work is not a
+confounder at all. Splicing is highest neither in the most gene-dense genomes
+nor in the most spacious, but in those where about half the sequence is
+intergenic. Plant genomes have pushed well past that point without gaining
+isoforms for it [@delafuente2025treeoflife].
 
 ## Intron length tracks the event-class contrast {#sec-class-balance}
 
@@ -120,19 +120,20 @@ mechanism sits in @sec-kinetic.
 
 For plants the same authors propose more than a middle position. Plant introns
 run to a wide range of lengths, with plenty on either side of 200 base pairs in
-individual species, and both event classes occur in quantity
-[@mcguire2008crosskingdom]. On that reading both recognition modes play
-significant parts in plant splice-site choice [@mcguire2008crosskingdom]. In
-one deep Arabidopsis survey intron retention was the commonest single class, at
-roughly two fifths of everything the transcript assembly detected
-[@marquez2012arabidopsis]. Two qualifications sit against reading that as a
-share of plant RNA. Most retained introns there were supported by far fewer
-reads than the junction that removes them, about 73 per cent at a retention
-ratio below 1 [@marquez2012arabidopsis]. Counting events therefore overstates
-how much retained-intron RNA a plant cell holds. Which mode comes out on top
-also depends on the tissues sampled and on how the plants were grown
-[@li2021maize]. Those authors attach that qualifier in an introduction citing
-four earlier papers [@li2021maize].
+individual species [@mcguire2008crosskingdom]. Retained introns and cassette
+exons both occur there in quantity [@mcguire2008crosskingdom]. On that reading
+both recognition modes play significant parts in plant splice-site choice
+[@mcguire2008crosskingdom]. In one deep Arabidopsis survey intron retention was
+the commonest single class, at roughly two fifths of everything the transcript
+assembly detected [@marquez2012arabidopsis]. Two qualifications sit against
+reading that as a share of plant RNA. Most retained introns there were
+supported by far fewer reads than the junction that removes them
+[@marquez2012arabidopsis]. About 73 per cent sat at a retention ratio below 1
+[@marquez2012arabidopsis]. Counting events therefore overstates how much
+retained-intron RNA a plant cell holds. Which mode comes out on top also
+depends on the tissues sampled and on how the plants were grown [@li2021maize].
+Those authors attach that qualifier in an introduction citing four earlier
+papers [@li2021maize].
 
 ## Annotation reaches animals and flowering plants {#sec-no-annotation}
 
@@ -141,16 +142,16 @@ where annotation has reached. How thin that coverage is sits in
 @sec-outside-human, together with what a public pipeline requires of an
 assembly. What the available tools return is in @sec-prediction-tools.
 
-The one benchmark a reader could inherit a tool ranking from covers six
-taxonomic groups and twenty-one species [@freedman2025treeannotation]. They are
-birds and mammals, dipterans and lepidopterans, rosids and monocots
-[@freedman2025treeannotation]. Those six groups are animals and flowering
-plants. In the monocots the liftover methods performed inconsistently
-[@freedman2025treeannotation]. There the method combining RNA and protein
-evidence typically scored highest on proteome completeness, with the RNA
-assemblers close behind [@freedman2025treeannotation]. In two of the four
-monocot species the other liftover tool outperformed the one that led in every
-vertebrate but the dog [@freedman2025treeannotation].
+The tool ranking there was measured on six taxonomic groups and twenty-one
+species [@freedman2025treeannotation]. They are birds and mammals, dipterans
+and lepidopterans, rosids and monocots [@freedman2025treeannotation]. Those six
+groups are animals and flowering plants. In the monocots the liftover methods
+performed inconsistently [@freedman2025treeannotation]. There the method
+combining RNA and protein evidence typically scored highest on proteome
+completeness, with the RNA assemblers close behind
+[@freedman2025treeannotation]. In two of the four monocot species the other
+liftover tool outperformed the one that led in every vertebrate but the dog
+[@freedman2025treeannotation].
 
 The classes automatic annotation leaves to a curator are the classes this
 chapter is about. One review names the transcripts it finds challenging: short,

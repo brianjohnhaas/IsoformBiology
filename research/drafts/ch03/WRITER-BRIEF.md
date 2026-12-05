@@ -180,3 +180,40 @@ in flax. What the records support is narrower, that a 2014 review holds the
 transient-assay objection against both negatives. **Write whose objection it
 is.** The writer did, and that is the difference between a sentence the book can
 defend and one it cannot.
+
+# Two rulings from the W4 block, which bind every writer
+
+## A cut priced by line range may over-count, and the named text wins
+
+The plan priced one named cut at 103 words. Measured, the quoted passages are
+**82**. The plan's line ranges swallowed neighbouring sentences it protects
+elsewhere: one range included ten words of a sentence the plan keeps, another
+the seven-word closing sentence, and a "27-word photoperiod sentence" is twelve.
+**So a budget built that way can be unreachable without cutting protected text.**
+
+Two writers have now found this independently. The rule: **cut the text the entry
+quotes, not the words the budget implies.** Report the gap and leave the
+difference. A budget is a prediction; the quoted passage is the instruction.
+
+## The book may state what its own corpus holds, in its own voice
+
+A writer asked to promote a note saying the most-quoted plant-against-animal
+contrast has no primary in this book's corpus. **Granted, in book voice**, and
+the reasoning generalises:
+
+An absence about the whole literature can never be a claim, because no line
+anchors a negative about everything. **But a statement about what this book
+holds is not a claim about the literature at all.** It is the book describing
+its own evidence, which it can do without a citation, because the reader can
+check it against the bibliography.
+
+So the permitted form names the corpus and not the world: **"no primary for that
+figure is in this book's corpus"**, never "no primary exists". Where a candidate
+was sought and could not be retrieved, say that too; it is the difference
+between a gap and a judgement.
+
+**Why this one mattered enough to rule on.** Without it the chapter quotes a
+figure it has privately decided is unsupported, and describes the citation habit
+that carries it while withholding the finding. That is the exact defect every
+reviewer of this book has found: prose that is true about the biology and
+misleading about the evidence.
