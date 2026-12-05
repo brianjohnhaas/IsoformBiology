@@ -18,10 +18,9 @@ could count as novel. GffCompare then scored the same assembly against the
 Ensembl release 105 that had guided it [@lee2024ccrcclongread]. It put 28.32
 per cent in its exact-intron-chain-match class, so the known fraction moves by
 eight percentage points with the classifier alone [@lee2024ccrcclongread]. One
-study publishes the spread between its own samples. A breast cancer resource
-scored 30 samples by SQANTI against GENCODE v30 [@veiga2022breast]. Its novel
-share runs from 17 to 55 per cent between individual samples, averaging 37 per
-cent [@veiga2022breast].
+study publishes the spread between its own samples: a breast cancer resource
+scored 30 samples by SQANTI against GENCODE v30, and its novel share runs from
+17 to 55 per cent between them, averaging 37 per cent [@veiga2022breast].
 
 The most recent of the four is a 2026 brain platform, read here as a preprint.
 An Oxford Nanopore cDNA workflow was run on ten post-mortem samples of frontal
@@ -87,12 +86,11 @@ of ageing [@aguzzoliheberle2024cortex].
 
 ## Second platforms and second donors {#sec-second-platform}
 
-Every reproduction figure in this chapter is a second look and not a repeat of
-the work. The second look is another donor, another protocol on the same RNA,
-another platform over the same samples, or a bigger short-read cohort. None of
-them is a second laboratory building the catalogue again. Where a study
-reports by structural class, the rate falls as the structure gets further from
-the annotation.
+Every reproduction figure here is a second look and not a repeat of the work.
+The second look is another donor, another protocol on the same RNA, or another
+platform over the same samples. None of them is a second laboratory building
+the catalogue again. Where a study reports by structural class, the rate falls
+as the structure gets further from the annotation.
 
 The TRAILS immune atlas catalogued 159,369 isoforms across 29 human immune
 cell subsets of peripheral blood [@inamo2024trails]. Of those isoforms, 78 per
@@ -103,8 +101,8 @@ isoform set, not over the smaller subset a second donor's reads validated
 publish their own ceiling. A single sample from a second individual reproduced
 85.0 per cent of the isoforms expressed in PBMC. It reproduced 30.6 per cent
 of the catalogued isoforms across all cell types [@inamo2024trails]. The
-denominators differ, which is why the resource ships an exploratory and a
-validated set.
+denominators differ, one matching cell type against the whole atlas. That gap
+is why the resource ships as both an exploratory and a validated set.
 
 A cardiac long-read atlas, read here as a preprint, sequenced six human left
 ventricles on PacBio HiFi [@ye2026heartisoforms]. Its collapsed models,
@@ -119,23 +117,23 @@ Some 1,405 novel isoforms were readmitted partly for having been detected in
 at least two of the six donors. That criterion may have raised the rates
 reported for the novel classes, by a modest amount [@ye2026heartisoforms]. The
 same 48,232 isoforms become 32,703 entries, 32 per cent fewer, if the counting
-unit is the intron chain and not the isoform [@ye2026heartisoforms].
+unit is the intron chain and not the isoform, because the rest of that
+diversity is alternative 5' and 3' ends [@ye2026heartisoforms].
 
-PCR-cDNA Nanopore reads mapped 26,834 novel isoforms in the renal carcinoma
-specimens of @sec-novel-fraction. Of them, 10,645, under 40 per cent, were
-also found by direct-RNA sequencing of the same specimens and of a renal
-carcinoma cell line [@lee2024ccrcclongread]. The two protocols differ on
-exactly the property the test turns on. Full-length transcripts were a median
-25.95 per cent of aligned PCR-cDNA reads and 7.6 per cent of aligned
-direct-RNA reads, so that fraction is a floor [@lee2024ccrcclongread]. A
-cortex Iso-Seq catalogue called 11,913 of its 32,745 full-length transcripts
-of annotated genes novel against GENCODE v31 [@leung2021cortex]. Of those,
-53.78 per cent came back when a subset of the same samples was sequenced on
-Nanopore [@leung2021cortex]. Matched short reads corroborated 99.4 per cent of
-that catalogue's unique human splice junctions, a far weaker event than a
-whole transcript model reappearing [@leung2021cortex]. The corroborating
-datasets are small, three human short-read samples and two human Nanopore ones
-[@leung2021cortex].
+In the renal carcinoma specimens of @sec-novel-fraction, 10,645 of 26,834
+novel isoforms, under 40 per cent, were also found by direct-RNA sequencing of
+the same specimens and of a cell line [@lee2024ccrcclongread]. The two
+protocols differ on exactly the property the test turns on. Full-length
+transcripts were a median 25.95 per cent of aligned PCR-cDNA reads and 7.6 per
+cent of aligned direct-RNA reads [@lee2024ccrcclongread]. That fraction is
+therefore a floor and not a reading of what is real. A cortex Iso-Seq
+catalogue called 11,913 of its 32,745 full-length transcripts of annotated
+genes novel against GENCODE v31 [@leung2021cortex]. Of those, 53.78 per cent
+came back when a subset of the same samples was sequenced on Nanopore
+[@leung2021cortex]. Matched short reads corroborated 99.4 per cent of that
+catalogue's unique human splice junctions, far above that transcript figure
+[@leung2021cortex]. The corroborating datasets are small, three human
+short-read samples and two human Nanopore ones [@leung2021cortex].
 
 Short reads were run on 29 of the same 30 breast samples of
 @sec-novel-fraction. Above 0.5 FPKM they detected 89 per cent of that

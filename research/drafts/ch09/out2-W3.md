@@ -1,8 +1,8 @@
 ## A third catalogue changes the disagreement {#sec-three-catalogues}
 
 Counted against a third reference, the disagreement changes shape. One group
-merged Ensembl/GENCODE, RefSeq and UniProtKB over gene sets contemporary with
-GENCODE v45
+merged Ensembl/GENCODE, RefSeq and UniProtKB, starting on one side from the
+20,444 coding genes of the Ensembl 111 and GENCODE v45 release
 [@maquedano2025codingcatalogues]. That merge holds 21,871 coding genes, 19,268
 of them called coding by all three, with 2,603, almost 12 per cent, carrying a
 different status in at least one [@maquedano2025codingcatalogues]. Read from
@@ -14,8 +14,8 @@ Part of the dispute is not about evidence. UniProtKB is built on proteins
 rather than genes, which that group reports as the most obvious source of
 discrepancy in its merge [@maquedano2025codingcatalogues]. Some genes carry
 several UniProtKB entries, while one entry can stand for several genes whose
-protein sequences are identical [@maquedano2025codingcatalogues]. A sixth of the 2,603 is a
-single technicality. UniProtKB holds whole immunoglobulin sequences as
+protein sequences are identical [@maquedano2025codingcatalogues]. A sixth of
+the disagreement is a single technicality. UniProtKB holds whole immunoglobulin sequences as
 representatives, which neither of the other two can annotate, while RefSeq
 labels the individual fragments other rather than coding
 [@maquedano2025codingcatalogues].
@@ -29,23 +29,21 @@ fallen by 178 [@maquedano2025codingcatalogues].
 
 ## Readthrough genes carry a quarter of the gap {#sec-readthrough}
 
-The disagreement is concentrated rather than spread. That group's most common
-explanations for the 2,603 disputed genes are readthrough genes, 669 of them,
-and genes
-carrying a pseudogene annotation or tag, 484
-[@maquedano2025codingcatalogues]. It prints the two leading proportions as
-well. Readthrough
-genes, every transcript of them a readthrough transcript, are 25.7 per cent of
-the disputed set, and 18.6 per cent carry a pseudogene annotation somewhere
-among the other two [@maquedano2025codingcatalogues]. Three quarters of the
+The disagreement is concentrated rather than spread. Readthrough genes, 669 of
+them, genes carrying a pseudogene annotation or tag, 484, and immunoglobulin or
+T-cell receptor gene fragments, 429, head that group's most common explanations
+for the 2,603 disputed genes [@maquedano2025codingcatalogues]. It prints the
+two leading proportions as well. Readthrough genes, every transcript of them a
+readthrough transcript, are 25.7 per cent of the disputed set
+[@maquedano2025codingcatalogues]. Another 18.6 per cent carry a pseudogene
+annotation somewhere among the other two [@maquedano2025codingcatalogues]. Three quarters of the
 genes unique to
 Ensembl/GENCODE are readthrough [@maquedano2025codingcatalogues].
 
 The largest category may not survive long. That group reports an intention on
 the Ensembl/GENCODE curators' part to move readthrough genes out of the coding
-class [@maquedano2025codingcatalogues]. A good many three-way disputes will then
-stop existing, it says. That is a plan and not a release, with no date and no
-count attached.
+class [@maquedano2025codingcatalogues]. A good many three-way disputes will
+then stop existing, it says.
 
 The disagreement is also closing, in a comparison built to show it. With
 immunoglobulin and T-cell receptor gene fragments and readthrough genes held
@@ -54,11 +52,11 @@ covering 249 genes more and 717 fewer genes falling outside the three-way
 intersection [@maquedano2025codingcatalogues]. The two categories held out are
 among the largest it lists. That group offers the result as a demonstration
 that the MANE and GIFTS collaborations have worked
-[@maquedano2025codingcatalogues]. The full merge of @sec-three-catalogues runs
-the other way, with both categories in it.
+[@maquedano2025codingcatalogues]. On the full merge of @sec-three-catalogues,
+with both categories still in it, the number all three agree on fell.
 
 The recount crediting those collaborations is not independent of
-Ensembl/GENCODE. Its byline gives a single address, the Bioinformatics Unit of
+Ensembl/GENCODE. Its byline gives one address, the Bioinformatics Unit of
 the Spanish National Cancer Research Centre in Madrid
 [@maquedano2025codingcatalogues]. The annotation project's own status paper
 places that centre inside GENCODE, evaluating mass-spectrometry evidence for
@@ -66,8 +64,9 @@ annotated and proposed proteins [@mudge2024gencode]. It lists that unit among
 its affiliations, and carries two of the recount's three authors on its byline
 [@mudge2024gencode]. Reading the repeated names as the same people is this
 book's step. The recount also takes each gene's representative from APPRIS
-principal transcripts, which the same line says feed how MANE Select
-transcripts get chosen [@maquedano2025codingcatalogues]. It therefore scores
+principal transcripts when scoring variant ratios, and the same line says those
+feed how MANE Select transcripts get chosen
+[@maquedano2025codingcatalogues]. It therefore scores
 partly through a resource that feeds what it measures. Its headline figure for
 that catalogue has 99.5 per cent of the coding genes Ensembl/GENCODE annotates
 agreeing with the other two databases [@maquedano2025codingcatalogues]. That
@@ -99,7 +98,8 @@ gained or lost stop codons [@mccarthy2014transcriptchoice]. Software is the
 other free parameter, and swapping it instead is the control. Two programs on
 one Ensembl set matched exactly on 86.5 per cent of the 637,841 variants either
 called exonic, and on 65 per cent of loss-of-function calls
-[@mccarthy2014transcriptchoice]. Those authors call the program effect the
+[@mccarthy2014transcriptchoice]. Splicing variants were the category that
+disagreed most [@mccarthy2014transcriptchoice]. Those authors call the program effect the
 smaller of the two [@mccarthy2014transcriptchoice]. That comparison was written
 from a single university, over three addresses all of them departments or
 centres of it [@mccarthy2014transcriptchoice]. Among the places where this
@@ -127,9 +127,10 @@ between the two sets [@frankish2015gencoderefseq]. Coding-sequence variants
 agreed in more than 90 per cent of cases under every condition tested, while
 non-coding and untranslated-region variants were discordant in up to 56 per
 cent [@frankish2015gencoderefseq]. Two reconciliation projects, which
-@sec-conventions dates, have been pushing the two sets' coding sequences
-together for years. That is part of why the coding-sequence class behaves best,
-and it can explain no part of the conflict. The 30 per cent is a rate of
+@sec-conventions dates, have been pushing the two sets together at the coding
+and representative-transcript layer for years. That may be part of why the
+coding-sequence class behaves best, and it can explain no part of the
+conflict. The 30 per cent is a rate of
 conflict and the 44 per cent a rate of agreement, which that paper's own line
 nonetheless sets in one series. Those authors put the difference down to the
 change of program, from Annovar to VEP, or to both genesets having moved
@@ -147,38 +148,39 @@ captured against.
 
 What laboratories use has been measured, by one of the two annotation projects
 itself. Its survey was fielded in 2018 and drew 788 responses from 32
-countries [@morales2021primarytranscripts]. The United States supplied 40 per
-cent of them, and some of its questions were optional
-[@morales2021primarytranscripts]. One question about where a respondent works splits the results, and 285 of
-them, 36 per cent, chose clinical diagnostics or clinical research
+countries, 40 per cent of them from the United States
+[@morales2021primarytranscripts]. Some of its questions were optional, so not
+every respondent answered every one [@morales2021primarytranscripts]. One
+question about where a respondent works splits the results, and 285
+respondents, 36 per cent, chose clinical diagnostics or clinical research
 [@morales2021primarytranscripts]. Its authors say they used the survey's
 recommendations to guide their collaborative work with the other project on the
-joint one-transcript-per-gene set [@morales2021primarytranscripts], so the
-measurement and the standard it fed are not independent.
+joint one-transcript-per-gene set [@morales2021primarytranscripts]. The
+measurement and the standard it fed are not independent of each other.
 
 Asked which reference sequences they use to report variants, clinical
 respondents reported using RefSeq at 73 per cent, against 24 per cent for
-Ensembl and GENCODE [@morales2021primarytranscripts]. Another 27 per cent reported Locus
-Reference Genomic sequences too, against 4 per cent of non-clinical
-respondents [@morales2021primarytranscripts]. On the genome build the same
+Ensembl and GENCODE [@morales2021primarytranscripts]. And 27 per cent reported
+Locus Reference Genomic sequences as well, against 4 per cent of the
+non-clinical respondents [@morales2021primarytranscripts]. On the genome build the same
 paper gives two answers for the same respondents. Its results text puts the
 clinical group at 71 per cent for GRCh37, and the legend of the figure meant to
 show that result puts them at 45 [@morales2021primarytranscripts].
 
-What the two groups want from a single transcript differs. Clinical respondents
-went for the one spanning the greatest number of clinically relevant variants,
-at 64 per cent [@morales2021primarytranscripts]. The non-clinical group
-preferred the more abundant transcript, at 75 and 68 per cent across two
-framings of a trade-off question [@morales2021primarytranscripts]. Neither
-group wanted to be held to one transcript, 77 per cent of all respondents
-preferring not to interpret against a single transcript unless it were the only
-one known [@morales2021primarytranscripts].
+What the two groups want from a single transcript differs. Offered a wider
+choice, clinical respondents went for the one spanning the greatest number of
+clinically relevant variants, at 64 per cent
+[@morales2021primarytranscripts]. Offered a trade-off instead, the non-clinical
+group preferred the more abundant transcript, at 75 and 68 per cent across two
+framings of the question [@morales2021primarytranscripts]. Of all respondents,
+77 per cent preferred not to interpret against a single transcript unless it
+were the only one known [@morales2021primarytranscripts].
 
 The assumption the survey was built on points away from one of its results. Its
 authors wrote down that laboratories reporting through accredited pipelines
 need results consistent from one patient to the next
-[@morales2021primarytranscripts]. An update would oblige them to re-accredit a
-pipeline and to re-map accumulated in-house data
+[@morales2021primarytranscripts]. An update, they assumed, would oblige them
+to re-accredit a pipeline and to re-map accumulated in-house data
 [@morales2021primarytranscripts]. Asked what matters most about a transcript's
 sequence, fewer than 10 per cent of all respondents, pooled across the two
 questions that asked it, put any priority on its never changing
@@ -186,5 +188,5 @@ questions that asked it, put any priority on its never changing
 all respondents and about a sequence, while the assumption is about accredited
 laboratories, so the contrast is not squarely drawn. In discussion the same
 authors put the option never to update at 6 per cent, from a different
-question, and read that as a community which will tolerate change
-[@morales2021primarytranscripts].
+question [@morales2021primarytranscripts]. They read that as a community which
+will tolerate change [@morales2021primarytranscripts].

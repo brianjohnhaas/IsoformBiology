@@ -1,69 +1,71 @@
 ## Pipelines report different novel isoforms {#sec-tool-disagreement}
 
-Hand the same reads to several pipelines and they return different catalogues.
-The 2024 assessment of isoform-detection methods in @sec-quant-vs-id scored
-twelve methods on sixteen synthetic spike-in datasets taken as ground truth.
-The eleven that could be sorted by structural category disagreed by about two
-orders of magnitude in isoform count [@su2024assessment]. The same PacBio
-reads from one mouse neural sample gave about 90,000, 13,000 and 16,000
-transcripts under the TAPIS, IDP and ToFU pipelines [@tardaguila2018sqanti].
-The filter that same paper goes on to build is @sec-filtering. How an isoform
-is called from reads is @sec-identification.
+Hand the same reads to several pipelines and they return different
+catalogues. The 2024 assessment of isoform-detection methods in
+@sec-quant-vs-id scored twelve methods on sixteen synthetic spike-in
+datasets taken as ground truth. The eleven that could be sorted by
+structural category disagreed by about two orders of magnitude in isoform
+count [@su2024assessment]. The same PacBio reads from one mouse neural
+sample gave about 90,000, 13,000 and 16,000 transcripts under the TAPIS, IDP
+and ToFU pipelines [@tardaguila2018sqanti]. The filter that same paper goes
+on to build is @sec-filtering. How an isoform is called from reads is
+@sec-identification.
 
 Transcript numbers differed by up to tenfold between submissions in each of
 the consortium's three challenges. Little overlap was found between what any
 two pipelines identified in the reference-guided and de novo challenges.
 Across all 47 submissions on one human cell line, the commonest class of
-intron chain was the one a single pipeline found [@pardopalacios2024lrgasp]. A
-pipeline there is a submission, a pairing of library preparation with
+intron chain was the one a single pipeline found [@pardopalacios2024lrgasp].
+A pipeline there is a submission, a pairing of library preparation with
 sequencing platform rather than a tool. So a structure only one of them
 reported may have come from that same tool on other data. Taken one
-preparation-and-platform combination at a time, many chains were found by all
-the pipelines [@pardopalacios2024lrgasp]. Overlap was higher for genes and for
-splice junctions than for whole intron chains. Long-read coverage of the
-reported models ran from above 98 per cent for five tools down to 45 per cent
-for StringTie2 [@pardopalacios2024lrgasp]. The exercise invited the tool
-developers to submit, and seven cited tools have a developer on its author
-line. The scoring arrangement that offsets this is in @sec-lrgasp.
+preparation-and-platform combination at a time, many chains were found by
+all the pipelines [@pardopalacios2024lrgasp]. Overlap was higher for genes
+and for splice junctions than for whole intron chains. Long-read coverage of
+the reported models ran from above 98 per cent for five tools down to 45 per
+cent for StringTie2 [@pardopalacios2024lrgasp]. The exercise invited the
+tool developers to submit, and seven cited tools have a developer on its
+author line. The scoring arrangement that offsets this is in @sec-lrgasp.
 
 Non-overlap is not the same quantity as error. The same assessment's authors
 measured pairwise overlap, then returned to the alignments in a browser. Two
 guided methods appear there to return true positives that are not the same
 ones [@su2024assessment]. Of the outputs that did line up closely, those
 authors doubt whether the shared novel-in-catalog calls are real. Platforms
-disagree in much the same shape. Over seven human lines, long and short reads
-named the same major isoform for an average of 13,481 genes per line and a
-different one for 7,389 [@chen2025sgnexbenchmark]. Their abundance estimates
-agreed closely at genes with few annotated alternatives, and less closely as
-that number rose. At 13 discordant, highly expressed genes in one breast
-cancer line, digital PCR made the long-read-specific major isoform the most
-abundant every time [@chen2025sgnexbenchmark]. Those 13 had been shortlisted
-by the authors. That benchmark shares four names with the consortium's author
-line, and its first and last authors wrote one compared quantifier's paper.
+disagree in much the same shape. Over seven human lines, long and short
+reads named the same major isoform for an average of 13,481 genes per line
+and a different one for 7,389 [@chen2025sgnexbenchmark]. Their abundance
+estimates agreed closely at genes with few annotated alternatives, and less
+closely as that number rose. At 13 discordant, highly expressed genes in one
+breast cancer line, digital PCR made the long-read-specific major isoform
+the most abundant every time [@chen2025sgnexbenchmark]. Those 13 had been
+shortlisted by the authors. That benchmark shares four names with the
+consortium's author line, and its first and last authors wrote one compared
+quantifier's paper.
 
 ## SQANTI filters as an inclusion rule {#sec-filtering}
 
 Why a filter is wanted at all belongs to @sec-artifacts and
-@sec-internal-priming. For a catalogue, it is an admission rule with published
-costs. Applied to a 16,104-transcript mouse neural PacBio transcriptome, a
-combined machine-learning and intra-priming filter removed 4,134 novel
-transcripts, leaving 11,970. The novel-not-in-catalog share of the
-transcriptome fell from 14 to 2 per cent [@tardaguila2018sqanti].
+@sec-internal-priming. For a catalogue, it is an admission rule with
+published costs. Applied to a 16,104-transcript mouse neural PacBio
+transcriptome, a combined machine-learning and intra-priming filter removed
+4,134 novel transcripts, leaving 11,970. The novel-not-in-catalog share of
+the transcriptome fell from 14 to 2 per cent [@tardaguila2018sqanti].
 
 The classifier's training labels came out of the annotation it was built to
 extend. Full splice matches were the positive set, novel-not-in-catalog
 transcripts with a non-canonical junction the negative one. On one line the
 authors call that a best guess at which transcripts are real, and also their
-ground truth [@tardaguila2018sqanti]. Two accuracies follow, and they are not
-two readings of one number. The classifier reached an area under the curve of
-99.54 per cent on a held-out fifth of its own label set. On a separate
-PCR-assayed set withheld from training it reached 82.41 per cent
+ground truth [@tardaguila2018sqanti]. Two accuracies follow, and they are
+not two readings of one number. The classifier reached an area under the
+curve of 99.54 per cent on a held-out fifth of its own label set. On a
+separate PCR-assayed set withheld from training it reached 82.41 per cent
 [@tardaguila2018sqanti]. It beat the two rules compared with it, both drawn
 from the earlier literature, the winner being the evaluating group's own. Of
-597 novel non-canonical junctions, 543 did have supporting Illumina reads, and
-16 transcripts whose junctions were canonical throughout failed to amplify
-[@tardaguila2018sqanti]. Those short reads are not independent of the long
-reads they check, one cDNA preparation having built both libraries
+597 novel non-canonical junctions, 543 did have supporting Illumina reads,
+and 16 transcripts whose junctions were canonical throughout failed to
+amplify [@tardaguila2018sqanti]. Those short reads are not independent of
+the long reads they check, one cDNA preparation having built both libraries
 [@tardaguila2018sqanti].
 
 The successor tool reports the cost in whole loci, excluding genes whose
@@ -88,10 +90,10 @@ benchmarks on were generated by the consortium itself, and five of its eight
 authors are on the consortium's author line [@paniagua2025evidencedriven].
 Further overlaps are noted in @sec-lrgasp and @sec-quant-vs-id.
 
-One tool makes the dial explicit and states what makes it readable. Its novel
-discovery rate is the fraction of unannotated transcripts among all scoring at
-least as high, so 0.1 means at least 90 per cent of those are annotated
-[@chen2023context]. Treated as a ceiling on that rate, the figure
+One tool makes the dial explicit and states what makes it readable. Its
+novel discovery rate is the fraction of unannotated transcripts among all
+scoring at least as high, so 0.1 means at least 90 per cent of those are
+annotated [@chen2023context]. Treated as a ceiling on that rate, the figure
 holds only if reference annotations are assumed complete. That paper is a
 preprint, and the circularity it names is this section's. A threshold
 calibrated on an annotation's completeness cannot show that annotation to be
@@ -99,91 +101,94 @@ incomplete.
 
 ## Novel isoforms taken to PCR {#sec-validation}
 
-The assays behind this chapter's novel-isoform rates chose their targets. The
-consortium calls its own selection semi-systematic. Isoforms were binned by
-detection frequency across pipelines and preparations, and the selection then
-favoured isoforms above 10 TPM and those carrying distinguishable sequence
-[@pardopalacios2024lrgasp]. The human experiment rests on 178 target regions
-from three prioritised comparison groups [@pardopalacios2024lrgasp]. Abundance
-then correlated with validation rate in each of the two groups for which a
-correlation is given. So the rates in @sec-lrgasp cannot be carried to all
-reported novel isoforms. In the third group every isoform found frequently on
-both platforms validated, though the consortium says its small sample limits
-general conclusions [@pardopalacios2024lrgasp].
+The assays behind this chapter's novel-isoform rates chose their targets.
+The consortium calls its own selection semi-systematic. Isoforms were binned
+by detection frequency across pipelines and preparations, and the selection
+then favoured isoforms above 10 TPM and those carrying distinguishable
+sequence [@pardopalacios2024lrgasp]. The human experiment rests on 178
+target regions from three prioritised comparison groups
+[@pardopalacios2024lrgasp]. Abundance then correlated with validation rate
+in each of the two groups for which a correlation is given. So the rates in
+@sec-lrgasp cannot be carried to all reported novel isoforms. In the third
+group every isoform found frequently on both platforms validated, though the
+consortium says its small sample limits general conclusions
+[@pardopalacios2024lrgasp].
 
 A second experiment stratified rather than prioritised. Its 67 transcripts
 were chosen to span the structural categories, so the sample's class
 proportions bear no relation to the transcriptome's. Validation fell with
-structural novelty across it, all 23 full splice matches amplifying against 8
-of 12 novel-in-catalog, 1 of 3 fusions and 6 of 30 novel-not-in-catalog
-[@tardaguila2018sqanti]. Those four class sizes add to 68, against the stated
-total of 67, by this book's own arithmetic. Nine more amplified under
-oligo(dT) priming but not with random hexamers at a raised temperature, which
-those authors read as possible artefacts.
+structural novelty across it, all 23 full splice matches amplifying against
+8 of 12 novel-in-catalog, 1 of 3 fusions and 6 of 30 novel-not-in-catalog
+[@tardaguila2018sqanti]. Those four class sizes add to 68, against the
+stated total of 67, by this book's own arithmetic. Nine more amplified under
+oligo(dT) priming but not with random hexamers at a raised temperature,
+which those authors read as possible artefacts.
 
-The validation with no reference annotation names its selection openly: seven
-immune-pathway genes picked by eye. Every isoform validated at the five genes
-carrying few predicted models, and about half of the targets at the two with
-many [@pardopalacios2024lrgasp]. The methods describe that gene set as
-assembled in two steps, two genes picked because one isoform had been called
-consistently and six picked for immunity and for varying isoform number
-[@pardopalacios2024lrgasp]. The paper gives seven in the one account and two
-plus six in the other, and its two pairs of genes are described in opposite
-terms, for agreement and for variation. A set assembled partly because the
+The validation with no reference annotation names its selection openly:
+seven immune-pathway genes picked by eye. Every isoform validated at the
+five genes carrying few predicted models, and about half of the targets at
+the two with many [@pardopalacios2024lrgasp]. The methods describe the set
+as built in two steps, two genes picked because one isoform had been called
+consistently and six from a conserved-gene database
+[@pardopalacios2024lrgasp]. The paper's two accounts of that set do not give
+the same number of genes, and its two pairs are described in opposite terms,
+for agreement and for variation. A set assembled partly because the
 pipelines already agreed is a weak place to read a rate.
 
 ## What a reference annotation is for {#sec-what-a-reference-is-for}
 
-A Perspective written jointly by annotators and benchmarkers warns that depth
-alone could inflate reference sets by millions of models, which turns the
-question from whether novel transcripts are real into what a reference
+A Perspective written jointly by annotators and benchmarkers warns that
+depth alone could inflate reference sets by millions of models, which turns
+the question from whether novel transcripts are real into what a reference
 annotation is for [@monzo2025challenges]. Its three authors are not outside
 observers. One is the last-named author of the release paper cited here for
 that project's totals, and two are on the long-read assessment's author line
 [@monzo2025challenges], which are @sec-gencode and @sec-curation-audit. The
 question therefore arrives from inside the projects whose rules this chapter
-has been reading.
+reads.
 
 No single annotation serves every use, those authors argue. A comprehensive
-set helps transcript identification and gene-level read assignment, while for
-isoform-level work they expect it to hurt, citing no measurement for that cost
-[@monzo2025challenges]. What was measured sits in @sec-which-annotation and
-@sec-reads-astray, and in @sec-surplus-models the arm that answers this is the
-designed over-annotation test rather than the larger arm, which prices
-transcription an annotation lacks. Where a locus carries coding sequences in
-several frames, one variant can be called synonymous, non-synonymous or
-loss-of-function according to what is annotated there. Deep intronic variants,
-over 100 base pairs from the nearest boundary, may be missed by routine
-pipelines, and they suggest that annotating rarely used splice sites may bring
-out a possible role for them [@monzo2025challenges].
+set helps transcript identification and gene-level read assignment, while
+for isoform-level work they expect it to hurt, citing no measurement for
+that cost [@monzo2025challenges]. What was measured sits in
+@sec-which-annotation and @sec-reads-astray, and in @sec-surplus-models the
+arm that answers this is its over-annotation test, not the larger arm
+pricing transcription an annotation lacks. Where a locus carries coding
+sequences in several frames, one variant can be called synonymous,
+non-synonymous or loss-of-function according to what is annotated there.
+Deep intronic variants, over 100 base pairs from the nearest boundary, may
+be missed by routine pipelines, and they suggest that annotating rarely used
+splice sites may bring out a possible role for them [@monzo2025challenges].
 
 Their own answer is inclusion rather than a reference per use: they propose
 that annotation should aim to capture every transcript structure, coding
 sequence, start and polyadenylation site, haplotype-specifically across a
-pangenome, and then be labelled so users can subset it [@monzo2025challenges].
-They argue against exclusion because it assumes a knowledge of which
-transcripts are real that the field lacks, and because it is not future-proof
-[@monzo2025challenges]. @sec-gencode-refseq names one more overlap between
-these authors and the evidence.
+pangenome, and then be labelled so users can subset it
+[@monzo2025challenges]. They argue against exclusion because it assumes a
+knowledge of which transcripts are real that the field lacks, and because it
+is not future-proof [@monzo2025challenges]. @sec-gencode-refseq names one
+more overlap between these authors and the evidence.
 
-Choosing between those answers would take evidence standing outside both, and
-this chapter has not read any. Most of the comparisons it rests on are not
-independent of what they compare. A group scores its own product
-(@sec-gencode-refseq), and a benchmark's winning annotation ships as the
-default of the toolkit that benchmark ran in (@sec-reads-astray). A cohort is
-drawn from donors who also sit in the reference genome it is read against
-(@sec-ancestry). A classifier is trained on labels taken from the annotation
-it was built to extend (@sec-filtering), and a recount agrees with the
-catalogue its own authors contribute to (@sec-readthrough). Of this chapter's
-head-to-head comparisons of two reference annotations, one has an address
-block naming neither project (@sec-variant-annotation), and one is all there
-is. So no body arbitrates, and the choice between a reference per use and one
-maximally labelled set cannot be settled on the evidence read here.
+Choosing between those answers would take evidence standing outside both,
+and this chapter has not read any. Most of the comparisons it rests on are
+not independent of what they compare. A group scores its own product
+(@sec-gencode-refseq), and a benchmark's winner is the annotation that ships
+as its toolkit's default (@sec-reads-astray). A cohort is drawn from donors
+who also sit in the reference genome and the panels it is read against
+(@sec-ancestry). A classifier takes its labels from the annotation it was
+meant to extend (@sec-filtering), and a recount agrees with the catalogue
+its own authors contribute to (@sec-readthrough). Of this chapter's
+head-to-head comparisons of two reference annotations, one and only one has
+an address block naming neither project (@sec-variant-annotation). That one
+compares two transcript sets for variant calling, which is no arbitration of
+what a reference is for. Nothing else read here arbitrates it either, which
+is why the choice between a reference per use and one maximally labelled set
+cannot be settled on this evidence.
 
 A reference per use means deciding in advance what each use will need, and
 every rule read in this chapter was written that way. That is why its counts
 came out as policy and not as measurement. Labelling does not escape the
-problem, but it leaves the rule where it can be seen and argued with. Most of
-the tree of life has no catalogue to argue with (@sec-outside-human). For the
-species that have one, what a reference annotation is for is to carry its own
-rule in the open.
+problem, but it leaves the rule where it can be seen and argued with. Most
+of the tree of life has no catalogue to argue with (@sec-outside-human). For
+the species that have one, what a reference annotation is for is to carry
+its own rule in the open.

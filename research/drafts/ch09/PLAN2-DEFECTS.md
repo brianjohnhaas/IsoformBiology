@@ -175,3 +175,38 @@ that the denominator moves and cannot say that the direct demonstration is
 missing. **If the book says it, the sentence must name the search and belongs to
 the author.** That is now the third such absence in this chapter, and they are
 the clearest case for a short author's-voice passage rather than more records.
+
+## 13. The cross-writer pointer resolves, checked rather than assumed
+
+One writer wrote "Two reconciliation projects, which `@sec-conventions` dates"
+and printed no date itself, because those records belong to another writer and
+it could not verify the pointer would land. **It lands**: that section states
+the first began in 2005 and names the lineage. No repair needed at assembly.
+
+That writer was right to hedge rather than print a date it could not source, and
+right to flag it. This is the second time today a writer has declined to assert
+something true because the evidence sat in another agent's block, which is the
+correct failure direction and costs one check to resolve.
+
+## 14. Literature-scoped absences: now three, and they belong to the author
+
+Collected because three separate writers have independently hit the same wall:
+
+- No study rescored one catalogue against a series of successive releases of one
+  annotation, which would be the cleanest demonstration that the denominator
+  moves.
+- No second-laboratory reproduction of a catalogue was found.
+- No second round of one benchmark and no outside re-analysis of its submissions
+  exists.
+
+**None can become a claim.** A record's claim is anchored to a line, and no line
+anchors a negative about the whole literature. The brief's rule sends each to
+`PROMOTION REQUESTS`, and the promotion pass correctly cannot act on them.
+
+So each is either written in the book's own voice **with the search named**, or
+not written. Three writers have each said what their passage loses without it,
+and in every case the loss is the same shape: the section can establish that a
+quantity moves and cannot say that the direct demonstration is missing.
+
+**This is the clearest remaining case for a short passage in the author's own
+voice**, and it is a decision rather than a task.
