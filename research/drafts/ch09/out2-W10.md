@@ -122,7 +122,9 @@ structural novelty across it, all 23 full splice matches amplifying against
 [@tardaguila2018sqanti]. Nine more amplified under oligo(dT) priming but not
 with random hexamers at a raised temperature, which those authors read as
 possible artefacts [@tardaguila2018sqanti]. Those four class sizes add to
-68, against the stated total of 67, by this book's own arithmetic.
+68, against the stated total of 67, by this book's own arithmetic. The two
+experiments are not independent, their author lines meeting at three names
+[@tardaguila2018sqanti].
 
 The validation with no reference annotation names its selection openly:
 seven immune-pathway genes picked by eye. Every isoform validated at the

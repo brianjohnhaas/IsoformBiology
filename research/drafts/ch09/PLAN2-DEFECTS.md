@@ -287,3 +287,59 @@ nowhere.
 **Also for assembly:** two different papers are each described as "the
 assessment" in one writer's block, one of them inheriting the phrase from a
 record's own wording. The plan's naming fix covered only the first.
+
+## 20. RULED: the scope of a corpus absence, and why the narrow term is not just safer
+
+A writer found two sentences two apart using two different scope terms for one
+absence: "the reading behind this chapter" and "this book's corpus". It asked
+which to use.
+
+**The narrow one, in both places.** Not because it is cautious but because the
+wide one is closer to false. The fact the writer could not cite is that one
+directly relevant review is held in abstract only and a second is not held at
+all — so **the corpus was never searched in the way "this book's corpus"
+implies.** Two scope terms two sentences apart would also invite a reader to
+think the difference is meaningful.
+
+This is the fourth literature-or-corpus-scoped absence in this chapter and the
+first where the wide form is not merely unanchorable but wrong.
+
+## 21. RULED: a trap told a writer to discard the reason a record exists
+
+The plan's trap for one section says a record gives a figure two scopes and the
+prose should state one. **The record states both, and was promoted for exactly
+that.** Collapsing to one would discard the reason it exists.
+
+The writer kept both, labelled as two scopes of one paper, and noted that no
+review had named the sentence so its PATCH discipline left it alone. Both calls
+are right. **The trap is the error, not the prose.**
+
+## 22. Three more places a record or a trap bounded the plan
+
+- **The plan's rationale would have pooled two studies' figures**, which that
+  section's own trap forbids, and called them "the only two designs" when a
+  record in the writer's next section also varies annotation content. The writer
+  wrote the tenfold figure inside one design, flagged as the book's arithmetic,
+  with the self-assessment caveat in the same sentence.
+- **The plan's claim was stronger than its record.** It said two designs
+  contradict each other at the gene with a single annotated isoform; that
+  record's lowest band runs from one isoform to five, so the single-isoform gene
+  sits inside the band it scores best. The writer printed the band and wrote
+  that the two designs bin different things, so it is not a tie between two
+  answers to one question.
+- **A pointer the plan ordered had no host sentence**, because its only host was
+  a sentence the dependence table cuts. The reverse index records the pointer as
+  added and the table records the cut; both cannot hold. The writer cut the
+  sentence and added no pointer, which is right.
+
+## 23. The figure ideas are unspent, and one of them is known bad
+
+Eleven records across one writer's four sections carry a `figure_idea` and none
+is drawn; the chapter's only figure is the representative-transcript one. That
+is a standing choice rather than a defect, but it is worth recording that
+**one of those figure ideas asks for the pooling its own record's note
+forbids** — the same defect found in chapter 9's records earlier today, in a
+record created by the pass meant to enforce the bar.
+
+Any future figure pass on this chapter must read each `figure_idea` against its
+own record's note before drawing it.
