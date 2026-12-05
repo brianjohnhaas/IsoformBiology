@@ -116,12 +116,14 @@ events over 1,286 genes, 5.2 per cent of the gene set [@xiong2012tetrahymena].
 Intron retention was the largest class, and 172 of those genes were spliced
 differently in only one life-cycle stage [@xiong2012tetrahymena].
 
-What that retention means is disputed, in the same organism. On one reading it
-is regulation with a safety net. *Paramecium*'s tiny introns are under
+What that retention means is disputed, in the same organism. The coupling
+itself is not in question. *Paramecium*'s tiny introns are under
 selection to put a stop codon in frame if they are left in
 [@translational2008intronsplicing]. Knocking down both UPF1 genes showed that
 the decay pathway removes a substantial part of the unspliced fraction
-[@translational2008intronsplicing]. On the other reading it is error. A test
+[@translational2008intronsplicing]. Whether that coupling is regulation or a
+way of absorbing splicing that is not very accurate is the open question, and
+the second study answers it the second way. A test
 built on the premise that mis-splicing costs more in highly expressed and
 intron-rich genes concluded that 92 to 98 per cent of the splice variants seen
 at median expression in *Paramecium* are mistakes [@saudemont2017missplicing].
