@@ -6,8 +6,8 @@ chapter leans on the second kind. Where it gives a percentage it says which
 assay produced the number.
 
 The animals are the previous chapter's subject, and everything that is not an
-animal is this one's. Of this chapter's 150 sources, 41 were read as abstracts
-rather than as full text.
+animal is this one's. Of this chapter's 150 sources, 41 carry at least one
+record read from an abstract rather than from full text.
 
 <!-- ORGANELLE SCOPE: the two sentences the boundary ruling calls the minimum
 belong here. The decision is the author's and was not given to this writer, so
@@ -88,25 +88,24 @@ was 14 fungi and 9 protists, 13 multicellular animals and 6 plants
 difference in intron processing. Alternative splicing those authors reserve for
 variation they take to be regulated, and they state that what is observed
 combines programmed events with splicing errors [@mcguire2008crosskingdom].
-Every figure here is a figure about splice variation.
+Every figure from that survey is a figure about splice variation.
 
-At the two ends of that sample the result runs in opposite directions. Retained
-introns outnumbered cassette exons in every one of the 23 fungi and protists
-examined [@mcguire2008crosskingdom]. Cassette exons occurred much more
-frequently in the 13 multicellular animals, and sometimes in greater numbers
-there than retained introns [@mcguire2008crosskingdom]. The plants sat between,
-with more cassette exons than the fungi and more retained introns than the
-animals [@mcguire2008crosskingdom]. That bounds the categorical version, which
-a fungal survey's introduction states citing earlier work: cassette exons
-predominate in animals, intron retention is the more frequent class in other
-taxa [@grutzmann2013fungal]. The five event names are defined in
-@sec-event-classes.
+At one end of that sample the contrast is exceptionless. Retained introns
+outnumbered cassette exons in every one of the 23 fungi and protists examined
+[@mcguire2008crosskingdom]. Cassette exons occurred much more frequently in the
+13 multicellular animals, and sometimes in greater numbers there than retained
+introns [@mcguire2008crosskingdom]. The plants sat between, with more cassette
+exons than the fungi and more retained introns than the animals
+[@mcguire2008crosskingdom]. That bounds the categorical version, which a fungal
+survey's introduction states citing earlier work: cassette exons predominate in
+animals, intron retention is the more frequent class in other taxa
+[@grutzmann2013fungal]. The five event names are defined in @sec-event-classes.
 
 A structural quantity goes with that contrast. The share of an organism's
 constitutive introns above 200 base pairs tracked its cassette-exon fraction
 across the organisms surveyed, with an R-squared of 0.73 in a single fit
-[@mcguire2008crosskingdom]. The same relationship held inside each of the four
-kingdoms separately, which those authors offer as a phylogenetic control
+[@mcguire2008crosskingdom]. Those authors report the same relationship inside
+each of the four kingdoms separately, and offer that as a phylogenetic control
 [@mcguire2008crosskingdom]. The explanation attached to that correlation is
 explicitly a proposal. Those authors take their results to be most simply
 accounted for by organisms differing in what proportion of their splice
@@ -123,44 +122,47 @@ run to a wide range of lengths, with plenty on either side of 200 base pairs in
 individual species [@mcguire2008crosskingdom]. Retained introns and cassette
 exons both occur there in quantity [@mcguire2008crosskingdom]. On that reading
 both recognition modes play significant parts in plant splice-site choice
-[@mcguire2008crosskingdom]. In one deep Arabidopsis survey intron retention was
-the commonest single class, at roughly two fifths of everything the transcript
+[@mcguire2008crosskingdom]. In one Arabidopsis survey intron retention was the
+commonest single class, at roughly two fifths of everything the transcript
 assembly detected [@marquez2012arabidopsis]. Two qualifications sit against
 reading that as a share of plant RNA. Most retained introns there were
 supported by far fewer reads than the junction that removes them
-[@marquez2012arabidopsis]. About 73 per cent sat at a retention ratio below 1
-[@marquez2012arabidopsis]. Counting events therefore overstates how much
-retained-intron RNA a plant cell holds. Which mode comes out on top also
-depends on the tissues sampled and on how the plants were grown [@li2021maize].
-Those authors attach that qualifier in an introduction citing four earlier
-papers [@li2021maize].
+[@marquez2012arabidopsis]. About 73 per cent of them sat at a retention ratio
+below 1 [@marquez2012arabidopsis]. Counting events therefore overstates how
+much retained-intron RNA a plant cell holds [@marquez2012arabidopsis]. Which mode comes out on top also
+depends on the tissues sampled and on how the plants were grown, a condition
+attached by the people who state the plant pattern [@li2021maize].
 
 ## Annotation reaches animals and flowering plants {#sec-no-annotation}
 
 Most of the lineages in this chapter have no isoform count, and the reason is
 where annotation has reached. How thin that coverage is sits in
 @sec-outside-human, together with what a public pipeline requires of an
-assembly. What the available tools return is in @sec-prediction-tools.
+assembly. @sec-prediction-tools sets out what the available tools return, which
+for most of them is coding genes and nothing else
+[@freedman2025treeannotation].
 
-The tool ranking there was measured on six taxonomic groups and twenty-one
-species [@freedman2025treeannotation]. They are birds and mammals, dipterans
-and lepidopterans, rosids and monocots [@freedman2025treeannotation]. Those six
+The benchmark that graded them reaches six taxonomic groups and twenty-one
+species
+[@freedman2025treeannotation]. They are birds and mammals, dipterans and
+lepidopterans, rosids and monocots [@freedman2025treeannotation]. Those six
 groups are animals and flowering plants. In the monocots the liftover methods
 performed inconsistently [@freedman2025treeannotation]. There the method
 combining RNA and protein evidence typically scored highest on proteome
 completeness, with the RNA assemblers close behind
 [@freedman2025treeannotation]. In two of the four monocot species the other
-liftover tool outperformed the one that led in every vertebrate but the dog
-[@freedman2025treeannotation].
+liftover tool outperformed, on that measure, the one that led in every
+vertebrate but the dog [@freedman2025treeannotation].
 
-The classes automatic annotation leaves to a curator are the classes this
-chapter is about. One review names the transcripts it finds challenging: short,
+One review names the transcript classes that still need a human curator: short,
 intronless, antisense or chimeric ones, pseudogenes, and any transcript poorly
-conserved between species [@guigo2023biodiversity]. Its proposal for annotating
-the rest of the tree is explicitly a sampling design, one somebody could devise
-rather than one anybody has built [@guigo2023biodiversity]. At the top sit
-long-read whole-body single-cell atlases, one species from each of about 300
-eukaryotic classes [@guigo2023biodiversity]. At the base sit short reads alone,
-one species per some 200,000 genera [@guigo2023biodiversity]. A coding-only
-annotation cannot represent a choice of first or last exon. Spliced-leader
-addition and poly(A)-site choice are exactly such choices.
+conserved between species [@guigo2023biodiversity]. It argues the point rather
+than measuring it. Those are, one for one, the classes this chapter is about.
+That review's proposal for annotating the rest of the tree is explicitly a
+sampling design, a hierarchy of four tiers somebody could devise
+[@guigo2023biodiversity]. At the top sit long-read whole-body single-cell
+atlases, one species from each of about 300 eukaryotic classes
+[@guigo2023biodiversity]. At the base sit short reads alone, one species per
+some 200,000 genera [@guigo2023biodiversity]. A coding-only annotation cannot
+represent a choice of first or last exon. Spliced-leader addition and
+poly(A)-site choice are exactly such choices.

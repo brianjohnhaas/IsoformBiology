@@ -36,7 +36,7 @@ elegans, Drosophila, Ciona, chicken, mouse, rat and human, so exactly one is a
 plant and none is a fungus or a protist, which bounds how far the result
 reaches toward the lineages this chapter is about [@kim2006eukaryotes].
 
-### One organism, two numbers, one method
+### One organism, two numbers, one method {#sec-one-organism}
 
 Re-measuring old species with one uniform method does not merely tidy a
 ranking. The fungal survey's own random-sampling estimate for *Cryptococcus
@@ -52,7 +52,7 @@ since this fungus is among the better-covered species in that survey
 figure can survive for years as the only one available, and then move fourfold
 when somebody recounts it.
 
-### The comparisons that survive
+### The comparisons that survive {#sec-comparisons}
 
 Two things are being measured in all of this, and they move separately. How
 much alternative splicing a lineage does is one quantity. Which classes of

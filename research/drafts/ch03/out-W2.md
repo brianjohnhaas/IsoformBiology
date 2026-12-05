@@ -7,10 +7,10 @@ class had found it in the plant data first, in the Arabidopsis retained-intron
 survey discussed in @sec-plants, where the subfamily was called cryptic introns
 [@marquez2015exitrons].
 
-That survey put 1,289 of the retained introns it detected inside annotated
+In that survey 1,289 of the retained introns detected lie inside annotated
 coding exons, 14.1 per cent of them. Of those 1,289, 602 are spliced out in
-frame [@marquez2012arabidopsis]. Those authors give the in-frame
-set the potential to remove amino acids from a full-length protein
+frame [@marquez2012arabidopsis]. Those authors read the in-frame set as
+having the potential to remove amino acids from a full-length protein
 [@marquez2012arabidopsis].
 
 What splicing one of them does is arithmetic. A length that is a multiple of

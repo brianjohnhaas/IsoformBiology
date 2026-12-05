@@ -51,67 +51,71 @@ look like the mechanism of differentiation [@dillon2015leishmania].
 The mechanism is not confined to trypanosomes, as @sec-sl-distribution sets
 out.
 
-### The leader turns up in unrelated lineages {#sec-sl-distribution}
+### The leader turns up beyond the trypanosomes {#sec-sl-distribution}
 
-The same arrangement turns up outside the trypanosomatids, one lineage at a
-time. A survey of hundreds of full-length cDNAs covered fifteen species,
+Spliced-leader addition turns up outside the trypanosomes, one lineage at a
+time. A survey sequenced hundreds of full-length cDNAs from fifteen species,
 representing all the major dinoflagellate orders
-[@splicedleader2007dinoflagellates]. Nuclear-encoded messages in every one
-carried an identical 22-nucleotide leader [@splicedleader2007dinoflagellates].
-That assay reports presence per species, not a fraction of transcripts. In one
-coral endosymbiont the dinoflagellate-specific leader sat on essentially every
-clone of a cap-selective library of full-length cDNAs
-[@dinosl2013symbiodiniumkawagutii]. That construction preselects complete 5'
-ends, so the library is the denominator.
+[@splicedleader2007dinoflagellates]. Those cDNAs carried an identical
+22-nucleotide leader on nuclear-encoded messages, in every one of the
+fifteen [@splicedleader2007dinoflagellates]. That assay reports presence per
+species, not a fraction of transcripts. In one coral endosymbiont the
+dinoflagellate-specific leader sat on essentially every clone of a
+cap-selective library of full-length cDNAs
+[@dinosl2013symbiodiniumkawagutii]. The denominator there is the clones of
+that library, not the transcripts of the species.
 
 Euglenids came earlier, and they came with a complication. A short leader on
 cytoplasmic messenger RNAs proved absent from the nuclear gene it sat on
 [@shortleader1991euglena]. Those authors proposed trans-splicing, and
 concluded that *Euglena* runs it widely alongside a cis-splicing mechanism
-[@shortleader1991euglena]. A cryptomonad later broke a coupling treated until
-then as part of the mechanism, since its transcripts showed no apparent
-polycistronic transcription [@roy2017cryptomonads].
+[@shortleader1991euglena]. A cryptomonad later broke a coupling treated
+until then as part of the mechanism, since its transcripts showed no
+apparent polycistronic transcription [@roy2017cryptomonads].
 
 Mapping leader-containing reads to that cryptomonad's genome put
-trans-splicing at about 20.9 per cent of its genes [@roy2017cryptomonads]. The
-author calls that likely to be an underestimate, and names three grounds
-[@roy2017cryptomonads]. They are the little RNA sequencing available, possible
-misannotation of gene 5' ends, and genes trans-spliced only under some
-conditions [@roy2017cryptomonads]. The proteome question of
-@sec-sl-trans-splicing gets the same answer there. Alternative acceptor sites
-inside predicted coding sequence were rare, 181 genes of the 3,601 with a
-well-supported site [@roy2017cryptomonads]. Proteome diversification, he
-concludes, does not appear to apply in cryptomonads [@roy2017cryptomonads].
+trans-splicing at about 20.9 per cent of its genes [@roy2017cryptomonads].
+The author calls that likely to be an underestimate, and names three grounds
+[@roy2017cryptomonads]. They are the little RNA sequencing available,
+possible misannotation of gene 5' ends, and genes trans-spliced only under
+some conditions [@roy2017cryptomonads]. The proteome question of
+@sec-sl-trans-splicing gets the same answer there. Alternative acceptor
+sites inside predicted coding sequence were rare, 181 genes of the 3,601
+with a well-supported site [@roy2017cryptomonads]. Proteome diversification,
+he concludes, does not appear to apply in cryptomonads
+[@roy2017cryptomonads].
 
-The author of the newest entry raised the problem with such a list himself.
-That search and the others like it were not taxonomically systematic, so the
-known instances may reflect where people have looked as much as any difference
-in biology [@roy2017cryptomonads]. Two published readings of that distribution
-disagree. Comparing published spliced-leader RNAs from several
-eukaryotic groups, a 2017 analysis judged their shared secondary structures too
-similar to have arisen repeatedly [@earlyorigin2017splicedleader]. It favoured
-an origin no later than the common ancestor of all living eukaryotes, followed
-by loss in most lineages [@earlyorigin2017splicedleader]. A review of
-recurrent genomic evolution reaches the opposite conclusion. Those
-authors call the distribution across protists and animals highly punctate
-[@maeso2012recurrentevolution]. They say the phylogenetic evidence they cite
-suggests frequent origin from ancestors lacking the mechanism, and that no
-case of loss in any lineage is known [@maeso2012recurrentevolution]. Their
-model is a ratchet: the 5' untranslated regions decay once the mechanism is in
-place, which makes reversal very unlikely [@maeso2012recurrentevolution]. They
-add that secondary loss is hard to prove with current data and detection
-methods [@maeso2012recurrentevolution]. What the literature supports here is the
-disagreement, not either side of it.
+The author of the cryptomonad report raised the problem with such a list
+himself. That search and the others like it were not taxonomically
+systematic, so the known instances may reflect where people have looked as
+much as any difference in biology [@roy2017cryptomonads]. Two published
+readings of that distribution disagree. Comparing published spliced-leader
+RNAs from several eukaryotic groups, a 2017 analysis judged their shared
+secondary structures too similar to have arisen repeatedly
+[@earlyorigin2017splicedleader]. It favoured an origin no later than the
+common ancestor of all living eukaryotes, followed by loss in most lineages
+[@earlyorigin2017splicedleader]. A review of recurrent genomic evolution
+reaches the opposite conclusion. Those authors call the distribution across
+protists and animals highly punctate [@maeso2012recurrentevolution]. They
+say the phylogenetic evidence they cite suggests frequent origin from
+ancestors lacking the mechanism, and that no case of loss in any lineage is
+known [@maeso2012recurrentevolution]. Their model is a ratchet: the 5'
+untranslated regions decay once the mechanism is in place, which makes
+reversal very unlikely [@maeso2012recurrentevolution]. They add that
+secondary loss is hard to prove with current data and detection methods
+[@maeso2012recurrentevolution]. What can be stated here is the disagreement,
+not either side of it.
 
 ### Introns with no conventional boundaries {#sec-euglena-code}
 
 A 2025 genome-scale study of *Euglena* goes further than coexistence. Its
-authors report that the organism uses introns without conventional boundaries
-codominantly with introns that have them [@nomura2025euglenaintrons]. They
-call that codominance unique among eukaryotes [@nomura2025euglenaintrons].
-They then built the deduced code from scratch. Five cassettes of fully
-artificial 50-base-pair sequence, designed only to satisfy the deduced
-requirements, were knocked in at an endogenous locus
+authors report that the organism uses introns without conventional
+boundaries codominantly with introns that have them
+[@nomura2025euglenaintrons]. They call that codominance unique among
+eukaryotes [@nomura2025euglenaintrons]. They then deduced structural rules
+for that class, and built the code from scratch [@nomura2025euglenaintrons].
+Five cassettes of fully artificial 50-base-pair sequence, designed only to
+satisfy those requirements, were knocked in at an endogenous locus
 [@nomura2025euglenaintrons]. Every resulting line accumulated the host
 transcript and formed storage granules to the same extent as the wild type
 [@nomura2025euglenaintrons]. The readout was transcript accumulation and
@@ -120,8 +124,9 @@ granule formation rather than splicing efficiency, at the one locus tested
 sequences are as spliceable as natural nonconventional introns
 [@nomura2025euglenaintrons].
 
-The same paper bounds its own rules twice. They came from one subset, the
+The same paper bounds those rules twice. They came from one subset, the
 introns those authors call nonslidable, which left out the 69.1 per cent of
-annotated nonconventional introns that are slidable [@nomura2025euglenaintrons].
-The pattern that resulted is found in 61.2 per cent of all annotated
-nonconventional introns of that genome [@nomura2025euglenaintrons].
+annotated nonconventional introns that are slidable
+[@nomura2025euglenaintrons]. The pattern that resulted is found in 61.2 per
+cent of all annotated nonconventional introns of that genome
+[@nomura2025euglenaintrons].

@@ -217,3 +217,27 @@ figure it has privately decided is unsupported, and describes the citation habit
 that carries it while withholding the finding. That is the exact defect every
 reviewer of this book has found: prose that is true about the biology and
 misleading about the evidence.
+
+# A heading is prose, and the plan gave one a word the records withhold
+
+The plan titled a section "The leader turns up in unrelated lineages". **No claim
+in the chapter states that the lineages are unrelated.** The phrase "many
+phylogenetically unrelated eukaryotes" is in a record's note, where it is
+reported as the wording of a primary the book reads only through a citing paper.
+
+The writer kept the plan's heading as given, wrote the prose neutrally, and
+flagged that **the heading was now the exposed sentence, not the prose.** That
+was the right division of labour: a writer should not silently retitle a section
+the plan named, and should say when the title claims more than the body may.
+
+**Retitled to "The leader turns up beyond the trypanosomes."** That is what the
+records carry, it is what the section actually argues, and it costs nothing.
+
+**The general rule: a heading is subject to every rule the prose is subject to.**
+It is read first, quoted in a table of contents, and no reader treats it as
+shorthand. A chapter whose body is careful and whose headings are not has simply
+moved its over-claims to the most prominent line on the page.
+
+This is the second heading defect in this chapter. The other was a heading
+sitting inline in a paragraph, which rendered 437 words as prose with no section
+of their own.
