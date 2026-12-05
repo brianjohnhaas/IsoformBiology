@@ -99,6 +99,42 @@ def main() -> int:
         print("  Pass --force only if you mean to reapply them.")
         return 1
 
+    # Two blocks writing the same field of the same record is order-dependent,
+    # and a patch replaces a field wholesale, so the earlier write vanishes with
+    # nothing printed. On chapter 11 that was thirty records: six corrections
+    # passes ran in parallel and a seventh, the cross-block matrix, patched a
+    # note on thirty records that a block pass had also rewritten. The agent
+    # that noticed found two of the thirty and said merge order mattered; it
+    # mattered thirty times.
+    #
+    # It is only safe when the later value SUBSUMES the earlier one (the later
+    # pass read the earlier block and built on it) or the later entry is a whole
+    # record, which is an explicit supersession. Anything else loses work
+    # silently, so it stops the merge.
+    written: dict[tuple[str, str], tuple[str, object, bool]] = {}
+    for bp in block_paths:
+        peek = yaml.safe_load(bp.read_text()) or {}
+        for c in (peek.get("claims") or []):
+            cid = c.get("id")
+            whole = bool(c.get("source") or c.get("evidence"))
+            for field, val in c.items():
+                if field == "id":
+                    continue
+                key = (cid, field)
+                if key in written:
+                    who, prev, _ = written[key]
+                    subsumes = (isinstance(prev, str) and isinstance(val, str)
+                                and " ".join(prev.split()) in " ".join(val.split()))
+                    if not (subsumes or whole):
+                        print(f"\nREFUSING: {cid}.{field} is written by {who} and "
+                              f"again by {bp.name}, and the second neither contains\n"
+                              f"  the first nor replaces the whole record. The first "
+                              f"write would be lost with nothing printed.\n"
+                              f"  Merge them by hand, or reorder so the pass that "
+                              f"built on the other runs last.")
+                        return 1
+                written[key] = (bp.name, val, whole)
+
     for bp in block_paths:
         block = yaml.safe_load(bp.read_text()) or {}
         if not isinstance(block, dict) or not (block.get("claims") or block.get("leads")):
