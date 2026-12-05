@@ -17,7 +17,7 @@ needs to be rebuilt from a session transcript.
 | 8 single-cell, spatial | 282 | yes, 3 blocks + 5 prose | yes | 13,564 words |
 | **9 catalogues** | **495** | **yes: 6 blocks, note audit, promotion, 4 reviews, 2 gap passes** | **yes** | **18,398 words, revised** |
 | **10 variants, QTL** | **366** | **yes, 7 blocks, corrected, digits closed** | **no** | **2,010 words (old)** |
-| **11 transcript to protein** | **316** | **yes: 7 blocks + overlap matrix; corrections out** | **no** | **2,548 words (old)** |
+| **11 transcript to protein** | **325** | **yes: 7 blocks + overlap matrix, corrected** | **no** | **2,548 words (old)** |
 | 12 proteoforms, drugs | 137 | yes, incl. BRAF block | yes | 6,300 words |
 | 13 accounting | — | — | — | 837 words (old) |
 
@@ -220,7 +220,36 @@ Three things specific to this chapter:
 - **The oldest block declares no tier at all**, exactly as chapter 9's did, and
   its notes are nearly absent.
 
-### 4. Chapter 11
+### 4. Chapter 11's promotion pass, then its writers
+
+**All 325 records are read against their sources and corrected**, across seven
+id blocks plus a cross-block overlap matrix, and all 325 quotes verify
+byte-exact. 253 records were replaced, which is 80 per cent of the file.
+
+**No claim figure in the file was wrong.** Every reviewer checked and every
+reviewer reported the same, which is the sixth chapter where that holds.
+
+What the corrections established, and what is left:
+
+- **The eighth pass paid for itself.** Seven reviewers on seven id blocks cannot
+  see a relationship with a side in each of two blocks. The matrix found 65
+  document pairs sharing an author name rebuilt byline-first, of which 53 are
+  real, 36 were undeclared, and **exactly one pair in the file had been declared
+  from both sides**. Chapter 13 and any future chapter get this pass by default.
+- **Two illegitimate overlaps were resolved rather than declared.** One pair
+  shared a byte-identical quote span and one had a quote that was a strict
+  prefix of the other's, both stating the same finding, so a cross-declaration
+  would have blessed a double count.
+- **Promotions are the next pass.** Several agents named kind-1 facts that now
+  sit in notes on documents their records do not cite, each with its lines. Two
+  stand out: a tonsil-only scope for two percentages a note had read as spanning
+  29 tissues, and a shared analysis pipeline behind a comparison the chapter
+  treats as outside.
+- **Two hand edits `merge_blocks.py` cannot do**: a `leads` entry naming the
+  wrong id range for a preprint, and a second naming three records as an earlier
+  preprint revision's. The tool can only append leads.
+
+### 5. Chapter 11's older siblings
 
 316 merged records, none reviewed. Same shape: seven blocks of reviewers, then
 corrections, then the note audit, then promotion, then writing.
