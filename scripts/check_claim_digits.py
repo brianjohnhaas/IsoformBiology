@@ -92,13 +92,21 @@ def present(tok: str, hay: str) -> bool:
     substring test "cannot see whether a number means what the claim says it
     means" and that one of its passes was a coincidence.
 
-    So each spelling has to sit on digit boundaries. A digit, a comma or a full
-    stop on either side means we are looking at part of a different number, and
-    a comma or stop only counts as a boundary when no digit follows it, so that
-    "50" in "50, and" matches while "50" in "50,123" does not.
+    So each spelling has to sit on digit boundaries. A digit on either side means
+    we are looking at part of a different number. A comma or full stop counts as
+    a boundary only when it is part of a number itself, which is to say when a
+    digit sits on its far side: that rejects the "27" inside "0.27" and inside
+    "1,270" while accepting "50" in "50, and".
+
+    The far-side test is the part that needed a second pass. Rejecting any
+    preceding comma or stop outright also rejected a figure after a version
+    string, so the check could not see the 39 in "v.39" and reported it missing
+    from a line that plainly carries it. That was found by a corrections agent
+    on 2026-12-04, on the same day this boundary test was written.
     """
     for v in variants(tok):
-        pat = r"(?<![\d.,])" + re.escape(v) + r"(?![\d])(?![.,]\d)"
+        pat = (r"(?<!\d)(?<!\d[.,])" + re.escape(v)
+               + r"(?!\d)(?![.,]\d)")
         if re.search(pat, hay):
             return True
     return False

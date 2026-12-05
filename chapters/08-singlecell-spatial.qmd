@@ -290,17 +290,17 @@ intron usage within that cell type, and @sec-isoform-only takes up the general
 case.
 
 The pattern is not confined to lymphocytes. In the Smart-seq3 reference sample
-of @sec-ptprc, both CD14-positive and FCGR3A-positive monocytes used a short
-isoform of TIMP1, while the other annotated cell types were dominated by the
-full-length isoform [@hagemannjensen2020smartseq3]. That is a difference in
-usage, not a measured ability to tell the cell types apart. In kidney nuclei,
-another preprint found 78 genes, from a set of 120, changing which transcript
-made up more than half the gene's output between two kidney cell types. A
-change in the translated peptide was predicted, not measured, for 72 per cent
-of those. EVA1A comes closer to a clean separation. A transcription start
-region derived from an L2b transposable element initiated about 99 per cent of
-that gene's transcription in proximal tubule cells, and about 19 per cent in
-distal convoluted tubule principal cells [@fu2025tsrdetector].
+of @sec-ptprc, reported as a preprint, both CD14-positive and FCGR3A-positive
+monocytes used a short isoform of TIMP1, while the other annotated cell types
+were dominated by the full-length isoform [@hagemannjensen2020smartseq3]. That
+is a difference in usage, not a measured ability to tell the cell types apart.
+In kidney nuclei, another preprint found 78 genes, from a set of 120, changing
+which transcript made up more than half the gene's output between two kidney
+cell types. A change in the translated peptide was predicted, not measured, for
+72 per cent of those. EVA1A comes closer to a clean separation. A transcription
+start region derived from an L2b transposable element initiated about 99 per
+cent of that gene's transcription in proximal tubule cells, and about 19 per
+cent in distal convoluted tubule principal cells [@fu2025tsrdetector].
 
 Whether such differences classify cells better than gene counts do is a
 separate question, and one group's test does not favour the isoforms. A
@@ -500,19 +500,20 @@ published tissue-level catalogues instead [@moon2024polyasite].
 
 Reading the cleavage site off the read itself is the direct route, and a rare
 one. Fewer than 15 per cent of read-2 alignments in that benchmark's single-end
-datasets carried a soft-clipped poly(A) stretch. An artefact pushes site counts
-the other way. One benchmarking group identifies internal priming as the source
-of most intronic reads in these libraries, and as a source of spurious sites,
-false intronic polyadenylation above all. In it an oligo-dT primer anneals to
-an A-rich stretch inside an RNA or cDNA rather than to the poly(A) tail. The
-defence is to drop a called site that has an A-rich stretch downstream, and
-those authors, writing in a preprint, warn that removing such sites too
-aggressively discards real ones [@zhao2024guidelines]. In one study's intronic
-quality control, a peak was discarded when seven consecutive adenines lay
-between 1 and 200 nucleotides downstream of its 3' edge [@qiang2024lymphoid].
-On 10x Chromium 3' libraries, polyApipe flagged about a fifth of its own peaks
-as mispriming products, and those authors kept them because the flagged peaks
-intersected annotated sites [@chamberlin2024avidity].
+datasets carried a soft-clipped poly(A) stretch [@bi2026benchmarking]. An
+artefact pushes site counts the other way. One benchmarking group identifies
+internal priming as the source of most intronic reads in these libraries, and
+as a source of spurious sites, false intronic polyadenylation above all. In it
+an oligo-dT primer anneals to an A-rich stretch inside an RNA or cDNA rather
+than to the poly(A) tail. The defence is to drop a called site that has an
+A-rich stretch downstream, and those authors, writing in a preprint, warn that
+removing such sites too aggressively discards real ones [@zhao2024guidelines].
+In one study's intronic quality control, a peak was discarded when seven
+consecutive adenines lay between 1 and 200 nucleotides downstream of its 3'
+edge [@qiang2024lymphoid]. On 10x Chromium 3' libraries, polyApipe flagged
+about a fifth of its own peaks as mispriming products, and those authors kept
+them because the flagged peaks intersected annotated sites
+[@chamberlin2024avidity].
 
 Put one input through several of these tools and the outputs barely overlap.
 Across 25 real 3'-tag datasets, and after pooling calls lying within 24
@@ -572,10 +573,11 @@ transferred onto 10x Visium spots, where the spatial events were then called
 
 ## Does one cell use one isoform or several {#sec-bimodality}
 
-A bulk inclusion level of one half is compatible with two very different
-populations of cells. Every cell may sit at one half, or half the cells may sit
-at nothing and half at everything. Bulk assays return the same number either
-way.
+A bulk inclusion level of one half is compatible with very different
+populations of cells. Every cell may sit at one half. Half the cells may sit at
+nothing and half at everything. Or the cells may spread evenly across the whole
+range with no preferred ratio. Bulk assays return the same number for all
+three.
 
 ![Three illustrative populations of cells, each with the same population mean.
 A bulk assay returns one number for all three, which is why the question had to
@@ -674,8 +676,7 @@ type matters as well, and one gene shows it. Single-cell RT-PCR on newborn
 mouse hippocampal cells found every neuron carrying both last-exon isoforms of
 Cdc42, at a median inclusion of 42.8 per cent. Cells scored as astrocytes sat
 at a median of 4.5 per cent [@yap2016polarizing]. Across the results above the
-per-cell answer depends on the gene rather than on the platform, and each is
-bounded by how many molecules of that gene the measurement recovered.
+per-cell answer depends on which gene is asked about.
 
 Persistence would make a per-cell choice more than a sampling coincidence.
 Imaging of one gene showed an active transcription site dominated by one
@@ -769,11 +770,12 @@ brain section reproduced the direction of the single-cell regional splicing
 difference for 85 per cent of 40 region-specific exons
 [@joglekar2021spatially]. Those exons were isolated from the single-cell PacBio
 data with no multiple-testing correction and then pulled from the spatial data,
-which is Oxford Nanopore on one Visium section. The unit there is a spot, and
-its labels are anchor transfer from a single-cell reference
-[@joglekar2021spatially]. Direction is what that check compares, and the size
-of each difference is left open. Where a count rests on barcoded spots, what
-one spot contains bounds it, and @sec-spatial-resolution gives the figures.
+which is Oxford Nanopore on one Visium section of P8 mouse brain. The unit
+there is a spot, and its labels are anchor transfer from a P7 single-cell
+reference [@joglekar2021spatially]. Direction is what that check compares, and
+the size of each difference is left open. Where a count rests on barcoded
+spots, what one spot contains bounds it, and @sec-spatial-resolution gives the
+figures.
 
 How many genes a section varies in depends on the test applied to it. A model
 built for sparse isoform counts reanalysed two published long-read spatial
@@ -826,15 +828,17 @@ on a maize embryonic shoot split a cluster that gene-level clustering of the
 same spots had treated as one. The embryonic vein cluster divided in two, along
 isoforms of a cell-wall gene and an auxin transporter gene
 [@kong2026profiling]. Human tumour sections have been measured this way as
-well. The framework above mapped spatial transcript usage across human glioma
-samples, in a long-read cohort and a short-read one of IDH wild-type
-glioblastoma, both published datasets and neither sharing an author with that
-framework's own byline [@su2025splisosm]. Its methods report more long-read
-samples than its results analyse, and the lines read do not say which went. A
-spatial poly(A) atlas adds a named case, a subtype-specific poly(A) site in
-TSPAN8 in cancer-epithelial-enriched spots of triple-negative breast cancer,
-reproduced by single-cell transcriptomics of the same tumour type
-[@jiang2025spatialapa].
+well. The framework above, in the same preprint, mapped spatial transcript
+usage across 24 human glioma samples, finding 306 spatially variably processed
+genes in 11 long-read samples and 2,828 in 13 short-read ones
+[@su2025splisosm]. The long-read cohort and the 13 IDH wild-type glioblastoma
+Visium samples of the short-read arm are both published datasets, and neither
+shares an author with that framework's own byline. Its methods say 13 long-read
+samples were obtained where its results analyse 11, and the source does not say
+which two went [@su2025splisosm]. A spatial poly(A) atlas, also a preprint,
+adds a named case, a subtype-specific poly(A) site in TSPAN8 in
+cancer-epithelial-enriched spots of triple-negative breast cancer, reproduced
+by single-cell transcriptomics of the same tumour type [@jiang2025spatialapa].
 
 Imaging reaches the question another way, and @sec-imaging gives what a probe
 panel can resolve. Roughly 1,400 genes showed spatially dependent isoform use
@@ -878,26 +882,29 @@ capture area. Its authors state that the 55-micrometre spot diameter and
 45-micrometre inter-spot gaps left structures of fewer than ten cells
 unresolved [@kong2026profiling].
 
-Attaching a cell type to a spatial isoform is a modelling step. Cell types
-were assigned to segmented Stereo-seq cells by robust cell type decomposition
+Attaching a cell type to a spatial isoform is a modelling step. Cell types were
+assigned to segmented Stereo-seq cells by robust cell type decomposition
 against a single-cell reference, keeping only the cells it called singlets.
 Those authors say that costs statistical power for the smaller types such as
 astrocytes and oligodendrocytes [@michielsen2026spatial]. The same
 decomposition was applied to three long-read Visium HD sections. It left 27.1,
 55.5 and 29.3 per cent of segmented cells or 8-micrometre bins with no
-cell-type call at all [@michielsen2026spatial]. Those authors attribute that
-to the low read depth of long-read input. In the heart experiment the route
-was longer. Stereoscope was trained on a heart single-cell reference, and a
+cell-type call at all [@michielsen2026spatial]. Those authors attribute that to
+the low read depth of long-read input. In the heart experiment the route was
+longer. Stereoscope was trained on a heart single-cell reference, and a
 proportion per Visium spot per reference cell type was inferred. Those spot
 labels were then transferred to the long-read measurements
 [@boileau2022fulllength]. Each of the cell-type attributions above passes
 through a model fitted to measurements made per gene. So does a spatial poly(A)
-atlas, which deconvolutes spots from single-cell RNA-seq to assign its events
-to cell types [@jiang2025spatialapa], and so does the olfactory bulb slice,
-whose spots were deconvoluted with SPOTlight on gene-level scores
-[@lebrigand2023spatial]. No deconvolution method among this chapter's sources
-has been applied to isoform measurements rather than gene ones, and the
-long-read Visium HD decomposition above is the nearest the chapter comes.
+atlas reported in a preprint, which deconvolutes spots from single-cell RNA-seq
+to assign its events to cell types [@jiang2025spatialapa], and so does the
+olfactory bulb slice, whose spots were deconvoluted with SPOTlight on
+gene-level scores [@lebrigand2023spatial]. No deconvolution method among this
+chapter's sources has been applied to isoform measurements rather than gene
+ones, and a preprint benchmark of 11 such methods, eight of them spatial,
+tested none on isoforms across 66 synthetic and two application datasets
+[@sangaram2024spotless]. The long-read Visium HD decomposition above is the
+nearest the chapter comes.
 
 Composition changing across a section is the obvious alternative to an isoform
 programme. Isoform values were permuted only within a cell type, rather than
@@ -1009,14 +1016,14 @@ The sorting signal is not always a 3' UTR. In the follicle-cell layer of the
 Drosophila egg chamber, the apical localisation signal of one transcript sits
 in an alternatively spliced coding exon [@hornebadovinac2008dynein]. A
 developmental switch from apically localised to unlocalised transcripts of the
-same gene runs alongside it, read with a probe that reports where a class of
-transcript sits rather than one isoform [@hornebadovinac2008dynein].
-Nuclear against cytoplasmic residence has been measured as an isoform property,
-then moved. Antisense oligonucleotides blocking excision of two introns of the
-TUG1 transcript cut its cytoplasmic molecule count about 2.4-fold in U-2 OS
-cells and raised its nuclear count about 1.8-fold, counted molecule by molecule
-by two-colour single-molecule hybridisation, with a similar shift in HeLa cells
-[@dumbovic2021nuclear].
+same gene runs alongside it, between oogenic stages 2 to 4 and later stages,
+read with a probe that reports where a class of transcript sits rather than one
+isoform [@hornebadovinac2008dynein]. Nuclear against cytoplasmic residence has
+been measured as an isoform property, then moved. Antisense oligonucleotides
+blocking excision of two introns of the TUG1 transcript cut its cytoplasmic
+molecule count about 2.4-fold in U-2 OS cells and raised its nuclear count
+about 1.8-fold, counted molecule by molecule by two-colour single-molecule
+hybridisation, with a similar shift in HeLa cells [@dumbovic2021nuclear].
 
 Compartment preference by isoform has also been measured where it is not
 localisation proper. Human embryonic stem cells and neural progenitors from
@@ -1089,7 +1096,7 @@ the annotation calls constitutive scored only 67 per cent included on average
 [@fu2025longcell]. A step that reassigns reads by an isoform-attribution table
 computed inside each UMI cluster, and only then collapses them to a consensus
 read, raised that to 92 per cent. The figure is measured after the whole step,
-and nothing in the lines read separates the reassignment from the collapse. The
+and nothing in the source separates the reassignment from the collapse. The
 expected answer there is the annotation's own. Prefixing that step to the
 isoform quantifier IsoQuant raised its per-cell correlation with a simulated
 truth by 13.7 per cent, on the step's own authors' assessment.
@@ -1141,16 +1148,16 @@ Chemistries differ in what they reach, and @sec-sc-chemistry compares them.
 
 A simulation benchmark put five quantifiers on 271 mouse embryonic stem cells
 sequenced at over seven million reads per cell. Restricted to isoforms that
-read as zero in fewer than a fifth of cells, four of the tools tracked the true
-abundance closely by rank correlation, in two bands that neither dataset spans
-on its own [@westoby2018simulation]. The same restriction had a more variable
-effect on the normalised root-mean-square error. On a different measure, even
-the best tool got only 83 per cent of the isoforms it called expressed right
-[@westoby2018simulation]. One Ensembl reference, built by RSEM, served both the
-simulation and the quantifiers, so no unannotated isoform can appear in either
-the truth or the answer. Those authors add that a simulation never reproduces
-every feature of real data and that no ground truth exists for real single-cell
-data [@westoby2018simulation].
+read as zero in fewer than a fifth of cells, the agreement of four of the tools
+with the true abundance was reported as a rank correlation, 0.992 to 0.996 on
+one dataset and 0.977 to 0.989 on the other [@westoby2018simulation]. The same
+restriction had a more variable effect on the normalised root-mean-square
+error. On a different measure, even the best tool got only 83 per cent of the
+isoforms it called expressed right [@westoby2018simulation]. One Ensembl 89
+reference, built by RSEM, served both the simulation and the quantifiers, so no
+unannotated isoform can appear in either the truth or the answer. Those authors
+add that a simulation never reproduces every feature of real data and that no
+ground truth exists for real single-cell data [@westoby2018simulation].
 
 A later simulation modelled dropout and quantification error explicitly. It
 took genes with exactly four detected isoforms in human embryonic stem cells,
@@ -1183,8 +1190,8 @@ chapter. Eighteen experiments ran the same purified cells and perturbations as
 both bulk and single-cell RNA-seq in the same laboratories. All six of the
 fourteen differential gene expression methods that first summed each
 replicate's cells into a pseudobulk agreed better with the bulk answer than any
-method testing cells individually [@squair2021confronting]. Both results are
-gene level, and nothing in the mechanism turns on the feature being a gene. A
+method testing cells individually [@squair2021confronting]. That result is gene
+level, and nothing in the mechanism turns on the feature being a gene. A
 per-cell isoform comparison without replicate structure inherits the warning.
 
 Cell number sets a floor on gene-level precision as well. In one preprint
@@ -1261,10 +1268,10 @@ thousand reads per cell for CD45RA, against the 15,000 the authors call typical
 Whether 3'-end data reaches internal splicing is disputed, and
 @sec-sc-chemistry holds the measurements on the other side. A
 combinatorial-indexing assay, itself 3'-biased, measured no decay of recall
-toward the 3' end. Among junctions detected in at least 95 of 190 donors in
-bulk, recall was 71.4 per cent within 500 bases of the 3' terminus and 80.2 per
-cent for junctions 50 to 100 kilobases upstream. Against the whole confident
-bulk junction set, that same assay recovers 14.4 per cent
+with distance from the 3' end. Among junctions detected in at least 95 of 190
+donors in bulk, recall was 71.4 per cent within 500 bases of the 3' terminus
+and 80.2 per cent for junctions 50 to 100 kilobases upstream. Against the whole
+confident bulk junction set, that same assay recovers 14.4 per cent
 [@saferali2026framework]. Those recall figures are reported in a preprint. Any
 claim about 3'-end protocols has to name the chemistry it means.
 

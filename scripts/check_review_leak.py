@@ -49,6 +49,26 @@ Expect false positives of two kinds, and read every hit rather than trusting the
 count: this project's own tier strings, which reviewers quote back, and spans
 that were already in the record before the review. Both are fine. What is not
 fine is a span that entered the record in the corrections pass.
+
+**--base must name the PRE-MERGE file, and a stale --base makes this check
+report zero for the wrong reason.** The strict mode subtracts whatever the
+record already held in the file --base names. Once a corrections block has been
+merged into the research file, passing that research file as --base subtracts the
+corrections themselves, so every leak is exempted as prior wording and the check
+comes back clean. A corrections agent hit this on 2026-12-04: it ran clean
+immediately after a sibling merge landed its own block, having run dirty before.
+Use `git show HEAD:research/<area>.yml` as --base, or keep a copy of the base
+file before merging. A zero from this check means nothing unless you can say
+which file --base was and that it predates the corrections.
+
+**And this check is not a substitute for the pass checking itself.** The
+corrections agents on 2026-12-04 each shingled their own changed fields at six
+words against the lines they had read, their records' own stored quotes, and the
+review reports, before handing back. One found 147 eight-word spans shared with
+the reports on its first build, took three restatement passes to reach 21
+six-word spans, and left only author-name lists, a record-id run and four
+coefficient values. This check would have reported far less than that, because
+it looks at eight-word spans against one report at a time.
 """
 from __future__ import annotations
 

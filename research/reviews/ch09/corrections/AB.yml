@@ -167,7 +167,7 @@ claims:
   claim: 'Before reporting their survey the ENCODE4 authors name the assumption it is set against: that
     genomics and medical genetics need consider only a single representative transcript per gene, or at
     most a few, with the MANE project cited as the instance of it, in a paragraph that introduces transcript
-    structure diversity as a challenge for basic and preclinical biology.
+    structure diversity as something that makes both basic research and preclinical work harder.
 
     '
   topic: ENCODE4 long-read RNA-seq
@@ -198,9 +198,8 @@ claims:
   confidence: high
   note: 'tier: a catalogue project''s own framing, read from its introduction. Narrowed 2026-12-04: the
     earlier claim said these authors framed their work as a direct challenge to single-representative-transcript
-    resources, which is a fair reading of the paper as a whole but is not what the cited line says. The
-    line states the assumption, attributes it and names MANE; it does not say the project set out to refute
-    it.'
+    resources, which reads the paper as a whole rather than the line it cites. The line states the assumption,
+    attributes it and names MANE; it does not say the project set out to refute it.'
 - id: CAT-007
   claim: 'GENCODE''s human and mouse annotation was originally produced by human curators working locus
     by locus along each chromosome, and only became project-based after that first full pass was finished.
@@ -420,8 +419,8 @@ claims:
     appear in any of them - about 21.7 per cent - kept their annotation in every version, and the paper
     neither defines consistency further nor decomposes the remainder: it reports an average of 2,160 transcript
     deletions per release with 11,410 in the largest single update, while its own first release held 87,852
-    models, so by subtraction most of the inconsistent remainder is accounted for by later addition rather
-    than by reassignment or deletion.
+    models, so on the reading that consistency requires presence in every version, 163,762 of the models
+    counted here by subtraction were annotated after the first release and could never have qualified.
 
     '
   topic: GENCODE / Ensembl annotation
@@ -488,7 +487,8 @@ claims:
     two groups'' separately designed pipelines picked the identical transcript - same coding sequence,
     same exon structure, same ends - for 14 per cent of protein-coding genes, while for 73 per cent the
     two choices differed only in untranslated regions, for 11 per cent they differed in the coding sequence,
-    and the remaining 2 per cent were other cases such as a transcript missing from one source.
+    and the last 2 per cent fell into other situations, among them a gene whose counterpart transcript
+    was absent from one of the two sources.
 
     '
   topic: MANE
@@ -508,8 +508,8 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L16
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC9007741#L16
+    lines: L15,L16
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9007741#L15,L16
     quote: 'we determined that the Ensembl/GENCODE and RefSeq selections were identical for only 14% of
       protein-coding genes
 
@@ -632,11 +632,12 @@ claims:
     loci need a second transcript.'
 - id: CAT-020
   claim: 'Scored against long-read GTEx expression a representative transcript is usually, but not always,
-    the most expressed one: of 18,083 genes matched between MANE and the GTEx V9 data by gene identifier,
+    the most expressed one: of the 18,083 genes that MANE and the GTEx V9 data share by gene identifier,
     16,398 could also be matched at the transcript level, 13,245 MANE Select transcripts were the top-ranked
-    protein-coding transcript and 3,153 differed from it, while the 1,685 genes with no transcript-level
-    match arise because the GTEx quantification used GENCODE V26 rather than the release MANE was taken
-    from.
+    protein-coding transcript and 3,153 differed from it, while 1,685 genes could not be matched at the
+    transcript level at all, which those authors put down either to those transcripts not being expressed
+    in the tissues V9 covers or to identifiers having changed between the GENCODE V26 annotation the GTEx
+    quantification used and the later release MANE was taken from.
 
     '
   topic: MANE
@@ -660,10 +661,11 @@ claims:
   confidence: medium
   note: 'tier: a third-party ranking of a curated representative set against one project''s long-read
     expression data. Corrected 2026-12-04: the earlier claim closed with a hedge about transcript-identifier
-    mismatch that the single cited line did not support. The release mismatch is those authors'' own explanation,
-    on the two lines now cited, and the number for genuine disagreement about which isoform is highest
-    is the 3,153, not the difference between the matched-gene count and the agreeing count. CAT-144 and
-    CAT-148 cite L38 and L32 of this paper for the rest of the decomposition.'
+    mismatch that the single cited line did not support. The release mismatch is one of the two reasons
+    those authors give on the lines now cited, which is why the claim gives both and asserts neither,
+    and the number for genuine disagreement about which isoform is highest is the 3,153, not the difference
+    between the matched-gene count and the agreeing count. CAT-144 and CAT-148 cite L38 and L32 of this
+    paper for the rest of the decomposition.'
 - id: CAT-021
   claim: 'APPRIS is the annotation-side counterpart to MANE and reaches a principal isoform from protein
     evidence rather than from expression: it scores protein structure and function features together with
@@ -930,9 +932,10 @@ claims:
     calls, in one human cell line. The cited line gives no denominator for either rate, and the following
     line acknowledges that the validation set is a small sample, which those authors say limits general
     conclusions about platform-preferential isoforms. CAT-324 records that validation rate tracked abundance,
-    so these rates must not be read as applying to all novel isoforms reported. CAT-328''s validation
-    fraction is a different experiment in a different species, not a recount of this one. Shares the L139
-    anchor with CAT-027 and CAT-324: non-overlapping quotes, different findings.'
+    so these rates must not be read as applying to all novel isoforms reported. CAT-328''s own note says
+    its validation fraction comes from another experiment in another species under a different selection
+    rule, so it is not a recount of this one. Shares the L139 anchor with CAT-027 and CAT-324: non-overlapping
+    quotes, different findings.'
 - id: CAT-029
   claim: 'Without a reference annotation, tool choice swamped biology: de novo submissions on the same
     mouse sample reported between roughly 20,000 and 150,000 transcripts, and on the manatee sample between
@@ -1179,9 +1182,10 @@ claims:
     claim gives both, and the gap between them is what the resource''s exploratory and validated sets
     are for. Shares L22 with CAT-035: non-overlapping quotes, different findings.'
 - id: CAT-038
-  claim: 'The GTEx long-read survey rests on 88 Nanopore libraries of GTEx tissues and cell lines, and
-    the abstract of the published version gives that figure and no count of the tissues or donors behind
-    it, so the breadth of the panel cannot be read from the version of record''s abstract alone.
+  claim: 'The GTEx long-read survey rests on 88 samples of GTEx tissues and cell lines sequenced on the
+    Oxford Nanopore platform, and the abstract of the published version gives that figure and no count
+    of the tissues or donors behind it, so the breadth of the panel cannot be read from the version of
+    record''s abstract alone.
 
     '
   topic: cross-tissue isoform atlases
@@ -1213,11 +1217,12 @@ claims:
     as abstract-only document 175536821 under the same DOI, its abstract gives a substantially lower count
     of unannotated transcripts for annotated genes, and that count is recorded with this anchor at CAT-221
     while the preprint''s exact figure is at CAT-222; the preprint''s figure must not appear under this
-    DOI. No full text of the published version is held - reading the pmcid its meta.json names returns
-    nothing - so text_access is abstract_only and preprint: true has been dropped, because the lines now
-    read are the published record''s. Shares the L1 anchor with CAT-221 and CAT-223, which quote non-overlapping
-    spans of a one-line abstract-only record and state different findings. As corrected this record carries
-    the panel and not the count, so that CAT-221 remains the single home of the published figure.'
+    DOI. Its meta.json declares text_access abstract_only and names a pmcid; a read of that pmcid returned
+    nothing, so no full text of the published version was reachable by direct read, which is why text_access
+    here is abstract_only and preprint: true has been dropped - the lines now read are the published record''s.
+    Shares the L1 anchor with CAT-221 and CAT-223, which quote non-overlapping spans of a one-line abstract-only
+    record and state different findings. As corrected this record carries the panel and not the count,
+    so that CAT-221 remains the single home of the published figure.'
 - id: CAT-039
   claim: 'In the preprint of that survey 127,478 transcripts were quantified across 27,461 genes, with
     77 per cent of them carrying intron chains that matched nothing in GENCODE v26, and intron retention
@@ -1309,8 +1314,8 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L36-L43
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC10614308#L36-L43
+    lines: L36,L42,L43
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10614308#L36,L42,L43
     quote: 'CHESS 3 contains 19,839 protein-coding genes with a total of 99,202 transcripts, approximately
       5 transcripts per gene.
 
@@ -1433,9 +1438,10 @@ claims:
 - id: CAT-047
   claim: 'The same authors argue that no single annotation serves every use: a comprehensive set helps
     transcript identification and gene-level read assignment, while for isoform-level work they expect
-    it to hurt - over-dispersing counts between structurally similar isoforms, or assigning reads to isoforms
-    the sample does not express - and they recommend a minimal reference there instead. They offer this
-    as reasoning in a Perspective, and cite no measurement for the isoform-level cost.
+    it to hurt - spreading one gene''s counts over isoforms that differ only slightly in structure, or
+    giving reads to isoforms the sample does not express - and they suggest a minimal reference may do
+    better there. They offer this as reasoning in a Perspective, and cite no measurement for the isoform-level
+    cost.
 
     '
   topic: what cataloging changed
@@ -1460,11 +1466,12 @@ claims:
   confidence: high
   note: 'tier: a Perspective''s reasoning about conflicting requirements, with no measurement of its own.
     Corrected 2026-12-04: the earlier claim asserted the isoform-level cost as an established result and
-    called the one-right-annotation goal incoherent. The cited line states that cost as a possibility
-    and the preceding line says only that different users'' needs may appear incompatible, so both have
-    been softened to what the source says; the lines now cited carry the article type and the conflicting-requirements
-    framing. The anchored measurements of what surplus annotation actually costs are elsewhere in this
-    file: this record is the argument, not the evidence.'
+    called the one-right-annotation goal incoherent. The cited line states that cost as a possibility,
+    and the preceding line goes no further than saying that what different analyses need from an annotation
+    can look mutually exclusive, so both have been softened to what the source will support; the lines
+    now cited carry the article type and the conflicting-requirements framing. The anchored measurements
+    of what surplus annotation actually costs are elsewhere in this file: this record is the argument,
+    not the evidence.'
 - id: CAT-049
   claim: 'Non-human catalogs show the same story with a lower starting point: one multiplexed Nanopore
     run over 32 bovine tissues yielded 31,824 loci bearing 99,044 transcript isoforms, of which only 21
@@ -1495,17 +1502,17 @@ claims:
   confidence: high
   note: 'Claim restated 2026-11-23 to remove an 8-word span shared with its own audit quote; content unchanged.
     tier: a catalogue''s own count of what one multiplexed run recovered against a reference annotation,
-    in a non-model species. Both percentages are transcript-level - exact matches to a reference transcript,
-    and novel isoforms of reference genes - so neither is comparable with a novel-loci percentage from
-    another study, which is the trap the chicken comparison sets. The same abstract reports that transcription
-    was not detected at a substantial fraction of reference loci despite the tissue panel, which bounds
-    how complete the catalogue is.'
+    in a non-model species. Both percentages are transcript-level - one counts transcripts whose structure
+    the reference already held, the other new isoforms at genes it already held - so neither is comparable
+    with a novel-loci percentage from another study, which is the trap the chicken comparison sets. The
+    same abstract reports that transcription was not detected at a substantial fraction of reference loci
+    despite the tissue panel, which bounds how complete the catalogue is.'
 - id: CAT-051
   claim: 'GENCODE''s answer to isoform overload is a filtered view rather than a smaller catalogue: GENCODE
     Primary takes every MANE Select and MANE Plus Clinical transcript plus a minimal computationally selected
-    remainder, considers only full-length protein-coding transcripts for inclusion, averages two transcripts
-    per protein-coding gene in its first human release, and is to become the default annotation view in
-    the UCSC and Ensembl browsers.
+    remainder, for now considers only full-length protein-coding transcripts for inclusion, averages two
+    transcripts per protein-coding gene in its first human release, and is to be the annotation the UCSC
+    and Ensembl browsers show by default.
 
     '
   topic: GENCODE / Ensembl annotation
@@ -1535,19 +1542,20 @@ claims:
       '
   confidence: high
   note: 'tier: a resource''s own description of a subset it has just released, by its own staff. Three
-    corrections of 2026-12-04, all on the cited line. The membership rule is now in the claim: Primary
-    at present considers only full-length protein-coding transcripts, so partial-CDS and non-coding models
-    are excluded by construction rather than merely not selected. The browser default is stated on that
-    line as forthcoming, not as accomplished. And the clause saying the full comprehensive set stays available
-    has been dropped, because the line does not say it. Shares the L122 anchor with CAT-052, which takes
-    the MANE Plus Clinical count from a different span: non-overlapping quotes, different findings.'
+    corrections of 2026-12-04, all on the cited line. The membership rule is now in the claim, with the
+    source''s own for-now qualifier: while it holds, models with a partial coding sequence and models
+    that are not coding at all are kept out by the rule itself rather than simply passed over. The browser
+    default is stated on that line as forthcoming, not as accomplished. And the clause saying the full
+    comprehensive set stays available has been dropped, because the line does not say it. Shares the L122
+    anchor with CAT-052, which takes the MANE Plus Clinical count from a different span: non-overlapping
+    quotes, different findings.'
   figure_idea: 'One gene drawn once, with four brackets beside it marking which of its transcripts fall
     into MANE Select, GENCODE Primary, GENCODE Basic and the comprehensive set - nested scopes over one
     locus rather than four catalogs.
 
     '
 - id: CAT-052
-  claim: 'GENCODE states that a single transcript will often not capture everything functionally and clinically
+  claim: 'GENCODE states that one transcript frequently fails to carry everything functionally and clinically
     important in a gene, and reports that 64 MANE Plus Clinical transcripts had been annotated by the
     time of this report, so the set of loci officially needing more than one reference transcript grows
     as pathogenic variants accumulate.
@@ -1582,8 +1590,8 @@ claims:
   note: 'tier: a resource''s own statement of a limitation of one-transcript-per-gene, carrying its collaborator''s
     release count. Two corrections of 2026-12-04. The cited line attaches no release to the count, dating
     it only as so far, so the release number the earlier claim supplied from the paper''s context is gone
-    - which matters in a chapter arguing that a count without its release is not a number. And the growth
-    statement is gone with it: the figure it was compared against is a count of genes in a different paper
+    - which matters in a chapter arguing that a count without its release is not a number. And the quantified
+    growth is gone with it: the figure it was compared against is a count of genes in a different paper
     (CAT-018), not an earlier count of transcripts, so the earlier claim subtracted a gene count from
     a transcript count. Shares the L122 anchor with CAT-051: non-overlapping quotes, different findings.'
 - id: CAT-053
@@ -1625,7 +1633,7 @@ claims:
 - id: CAT-102
   claim: 'An Ensembl Variant Effect Predictor tutorial reported, for Ensembl release 104 of May 2021,
     MANE Select coverage of 78 per cent of human protein-coding genes and MANE Plus Clinical transcripts
-    for 55 genes, naming LAMA3 and SCN2A among the genes that need a second transcript.
+    at 55 genes, naming LAMA3 and SCN2A among the genes that need a second transcript.
 
     '
   topic: MANE growth
@@ -1693,13 +1701,13 @@ claims:
       '
   confidence: high
   note: 'Corrected 2026-12-04: the earlier claim said the two groups had independently annotated identical
-    coordinates, and independence is not on the cited line. L14, now cited, describes expert curators
-    from the collaborating groups reviewing flagged identifiers and resolving protein-annotation differences
-    by vote, and offers concordance across two groups with different methods and policies - not two independent
-    votes - as the reason the resource is trustworthy. tier: statement of a resource''s own inclusion
-    rule. The rule is agreement between two annotation groups, so CCDS is by construction a lower bound
-    on either group''s coding annotation rather than a selection among isoforms. Authors span NCBI, EMBL-EBI,
-    HGNC and MGI, which is to say the groups whose agreement is being measured.'
+    coordinates, and independence is not on the cited line. L14, now cited, says curators drawn from the
+    member groups review flagged identifiers together and settle differences in protein annotation by
+    voting, and it offers agreement between two groups working to different methods and policies - not
+    two independent votes - as the reason the resource can be relied on. tier: statement of a resource''s
+    own inclusion rule. The rule is agreement between two annotation groups, so CCDS is by construction
+    a lower bound on either group''s coding annotation rather than a selection among isoforms. Authors
+    span NCBI, EMBL-EBI, HGNC and MGI, which is to say the groups whose agreement is being measured.'
 - id: CAT-104
   claim: 'CCDS is a set of coding regions rather than one transcript per gene: human CCDS Release 20 held
     32,524 CCDS identifiers across 18,892 genes, which by division is about 1.7 coding regions per gene,
@@ -1776,8 +1784,8 @@ claims:
       '
   confidence: high
   note: 'Corrected 2026-12-04: the earlier claim read as a general definition of the basic tag, and the
-    reconciliation with CAT-107 - where Ensembl''s 2025 description has Basic carrying one transcript
-    per locus for every other biotype, lncRNAs included - lived only in this note, which the writers''
+    reconciliation with CAT-107 - where Ensembl''s own 2025 account has Basic keeping a representative
+    model at loci of every other biotype, lncRNAs among them - lived only in this note, which the writers''
     digest does not show. Both the study''s protein-coding-only scope and the limit on what the definition
     covers are now in the claim, and L23, which states that scope a second time, is now cited. Operational
     definition used by the comparison recorded in CAT-133 to CAT-135, and the reason those numbers mean
@@ -1788,14 +1796,12 @@ claims:
     own annotators: Frankish, Mudge, Guigo and Harrow all appear on GENCODE''s annotation papers.'
 - id: CAT-109
   claim: 'An outside group that had to choose CRISPRi targets put six transcript conventions on one GENCODE
-    release and found them widely separated in size: counting unique transcription start sites against
-    the transcripts of protein-coding genes in GENCODE release 48 of May 2025, which that paper calls
-    the Comprehensive set, MANE Select and Ensembl Canonical - one transcript per gene each - amount to
-    less than a seventh of it, while adding GENCODE Primary, GENCODE Basic or the functionally protein-coding
+    release and found them widely separated in size: counting unique transcription start sites over every
+    transcript that GENCODE release 48 of May 2025 assigns to a protein-coding gene, which that paper
+    calls the Comprehensive set, MANE Select and Ensembl Canonical - one transcript per gene each - amount
+    to less than a seventh of it, while adding GENCODE Primary, GENCODE Basic or the functionally protein-coding
     subset contributes roughly 20,000 transcripts apiece, a figure the source states in transcripts although
-    the comparison is of start sites. The distributed GENCODE Comprehensive annotation also holds lncRNA,
-    pseudogene, small RNA and IG/TR transcripts, so this denominator is narrower than the name and the
-    ratio against the whole annotation would be smaller still.
+    the comparison is of start sites, so the denominator is narrower than the name of the set suggests.
 
     '
   topic: single-transcript conventions
@@ -1819,15 +1825,17 @@ claims:
   confidence: high
   note: 'Corrected 2026-12-04: the restriction of that paper''s comprehensive set to transcripts of protein-coding
     genes was stated only in this note, so a writer taking the one-seventh ratio from the claim would
-    have attached it to the whole distributed annotation. Both the definition and its consequence for
-    the ratio are now in the claim; at GENCODE 47 the lncRNA transcripts alone outnumber those at protein-coding
-    genes (CAT-116). Exact per-set counts are in that paper''s UpSet plot (Figure 6C), so only the ratio
-    and the approximate increments are citable and the figure is not reproduced. The unit is unique transcription
-    start sites of transcripts of protein-coding genes, not transcripts of all genes. tier: third-party
-    tabulation of published annotation subsets. These authors built none of the six sets, which is unusual
-    for this chapter.'
+    have attached it to the whole distributed annotation. Both the definition is now in the claim. What
+    is not in the claim, because it is not on this line, is the comparison with the annotation GENCODE
+    distributes, which also carries non-coding and IG/TR transcripts: CAT-116 shows that at GENCODE 47
+    the transcripts at lncRNA genes outnumber those at protein-coding genes, so a ratio against the whole
+    distributed set would be smaller again. Exact per-set counts are in that paper''s UpSet plot (Figure
+    6C), so only the ratio and the approximate increments are citable and the figure is not reproduced.
+    The unit is unique transcription start sites of transcripts of protein-coding genes, not transcripts
+    of all genes. tier: third-party tabulation of published annotation subsets. These authors built none
+    of the six sets, which is unusual for this chapter.'
 - id: CAT-112
-  claim: 'Catalogue size is not a small effect even before any selection is applied: a 2014 comparison
+  claim: 'Catalogue size is not a small effect even before any selection is applied: one published comparison
     worked from RefSeq release 57 of January 2013, holding 105,258 human transcripts of which 41,501 were
     used in its annotations, against Ensembl version 69 of October 2012, holding 208,677 transcripts of
     which 115,901 were used, so by division the two default sets differed in size by a factor of about
@@ -1857,12 +1865,13 @@ claims:
   note: 'Narrowed 2026-12-04: the earlier claim said the two sets differed by a factor of two at the same
     point in time, and the two releases are three months apart; in a chapter arguing that a count without
     its release is not a number, that phrase is the kind the chapter should not inherit. Both release
-    dates are on the cited lines and the factor is right; only the phrase was wrong. The larger counts
-    are of all transcripts in each release as distributed; the smaller ones are the subsets the annotation
-    tool actually used for the variants in that study, which is a different denominator. The factor of
-    two is my division and the claim says so. tier: method report of the reference sets a comparison was
-    run on. These authors built neither set, which is what makes the pair usable; see CAT-131 for what
-    they measured with it.'
+    dates are on the cited lines and the factor is right. The claim''s opening reference to the comparison''s
+    own year has gone too: it matched source.year and so was permitted, but it is not on the cited lines
+    and the citation carries it. The larger counts are of all transcripts in each release as distributed;
+    the smaller ones are the subsets the annotation tool actually used for the variants in that study,
+    which is a different denominator. The factor of two is my division and the claim says so. tier: method
+    report of the reference sets a comparison was run on. These authors built neither set, which is what
+    makes the pair usable; see CAT-131 for what they measured with it.'
 - id: CAT-113
   claim: 'Annotation growth is a net figure rather than a tally of additions: counting the same way across
     ten sampled Ensembl releases, one per year, RNA isoform annotations rose from 194,305 in Ensembl v76
@@ -1946,12 +1955,101 @@ claims:
     biotype are the cleanest available demonstration that a biotype is an editorial judgement that can
     be revisited. Per-release values exist only in Figure 1d. tier: re-tabulation of ten published annotation
     releases by a third party.'
+- id: CAT-115
+  claim: 'GENCODE''s own release report for human GENCODE 35 tabulated, by gene functional biotype so
+    that every transcript at a protein-coding gene is counted whatever its own biotype, 154,580 transcripts
+    across 19,954 protein-coding genes, which by division is about 7.7 per gene, alongside 48,684 lncRNA
+    transcripts at 17,957 lncRNA genes, 18,664 pseudogene transcripts, 7,569 small RNA transcripts and
+    666 IG/TR transcripts, which by addition is 230,163 transcripts in all; the report gives no calendar
+    date for the release.
+
+    '
+  topic: the annotation growth curve
+  source:
+    doc_id: PMC7778937
+    title: GENCODE 2021
+    authors: Frankish, A.; Diekhans, M.; Jungreis, I.; Lagarde, J.; Loveland, J. E.; Mudge, J. M.; Sisu,
+      C.; Wright, J. C.; Armstrong, J.; Barnes, I.; Berry, A.; Bignell, A.; Boix, C.; Carbonell Sala,
+      S.; Cunningham, F.; Di Domenico, T.; Donaldson, S.; Fiddes, I. T.; García Girón, C.; Gonzalez, J.
+      M.; Grego, T.; Hardy, M.; Hourlier, T.; Howe, K. L.; Hunt, T.; Izuogu, O. G.; Johnson, R.; Martin,
+      F. J.; Martínez, L.; Mohanan, S.; Muir, P.; Navarro, F. C. P.; Parker, A.; Pei, B.; Pozo, F.; Riera,
+      F. C.; Ruffier, M.; Schmitt, B. M.; Stapleton, E.; Suner, M. M.; Sycheva, I.; Uszczynska-Ratajczak,
+      B.; Wolf, M. Y.; Xu, J.; Yang, Y. T.; Yates, A.; Zerbino, D.; Zhang, Y.; Choudhary, J. S.; Gerstein,
+      M.; Guigó, R.; Hubbard, T. J. P.; Kellis, M.; Paten, B.; Tress, M. L.; Flicek, P.
+    journal: Nucleic Acids Research
+    year: 2021
+    doi: 10.1093/nar/gkaa1087
+    bibkey: frankish2021gencode
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L85-L88
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7778937#L85-L88
+    quote: 'Total numbers of genes and transcripts in the GENCODE 35 (Human) and GENCODE M25 (Mouse) releases
+      by gene functional biotype
+
+      '
+  confidence: high
+  note: 'The 7.7 and the 230,163 are my arithmetic on the tabulated counts and the claim says so. This
+    table''s caption, unlike the GENCODE 41 and GENCODE 47 captions (CAT-117, CAT-146), says nothing about
+    excluding readthrough loci, so a GENCODE 35 total and a GENCODE 41 total are not stated to be computed
+    on the same rule and should not be plotted as one series without saying so. The 2023 report places
+    releases 35 to 41 after June 2020 but gives no date for 35 itself. tier: resource''s own release statistics.
+    The cited range covers the table caption and both human rows. Flagged 2026-12-04 for the caption ruling:
+    the counting convention this claim states - that the table is organised by gene functional biotype,
+    so a transcript at a protein-coding gene is counted there whatever its own biotype - is stated in
+    the table caption and nowhere in this paper''s body prose, and the caption is also this record''s
+    quote. research/SCHEMA.md no longer allows a caption to be the sole anchor for a fact. The tabulated
+    counts themselves are table rows, not a caption. Left as it stands, like CAT-117, pending the orchestrator''s
+    ruling.'
+- id: CAT-116
+  claim: 'Two and a half years of GENCODE releases moved the protein-coding and the lncRNA annotations
+    by completely different amounts: between GENCODE 41 of April 2022 and GENCODE 47 of October 2024,
+    transcripts at human protein-coding genes went from 167,599 to 170,270 over 19,370 then 19,433 genes,
+    a difference of 63 genes by subtraction, while transcripts at lncRNA genes went from 54,291 to 191,106
+    over 19,095 then 35,934 genes.
+
+    '
+  topic: the annotation growth curve
+  source:
+    doc_id: PMC11701607
+    title: 'GENCODE 2025: reference gene annotation for human and mouse'
+    authors: Mudge, J. M.; Carbonell-Sala, S.; Diekhans, M.; Martinez, J. G.; Hunt, T.; Jungreis, I.;
+      Loveland, J. E.; Arnan, C.; Barnes, I.; Bennett, R.; Berry, A.; Bignell, A.; Cerdán-Vélez, D.; Cochran,
+      K.; Cortés, L. T.; Davidson, C.; Donaldson, S.; Dursun, C.; Fatima, R.; Hardy, M.; Hebbar, P.; Hollis,
+      Z.; James, B. T.; Jiang, Y.; Johnson, R.; Kaur, G.; Kay, M.; Mangan, R. J.; Maquedano, M.; Gómez,
+      L. M.; Mathlouthi, N.; Merritt, R.; Ni, P.; Palumbo, E.; Perteghella, T.; Pozo, F.; Raj, S.; Sisu,
+      C.; Steed, E.; Sumathipala, D.; Suner, M. M.; Uszczynska-Ratajczak, B.; Wass, E.; Yang, Y. T.; Zhang,
+      D.; Finn, R. D.; Gerstein, M.; Guigó, R.; Hubbard, T. J. P.; Kellis, M.; Kundaje, A.; Paten, B.;
+      Tress, M. L.; Birney, E.; Martin, F. J.; Frankish, A.
+    journal: Nucleic Acids Research
+    year: 2025
+    doi: 10.1093/nar/gkae1078
+    bibkey: mudge2024gencode
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L84-L89
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11701607#L84-L89
+    quote: 'Transcripts | 170 270 | 191 106
+
+      '
+  confidence: high
+  note: 'Per-gene figures of 8.65 for GENCODE 41 and 8.76 for GENCODE 47 are my division of these counts
+    and are not stated in the source, so they are not in the claim. This table gives transcript counts
+    only for the protein-coding and lncRNA biotypes, printing a slash for pseudogene, small RNA and IG/TR
+    transcripts, so a whole-annotation total cannot be computed from it; CAT-146 supplies the GENCODE
+    41 total from the earlier report instead. The two release dates are in the table caption. One of them
+    is also in this paper''s body prose, at L129, which gives the current human and mouse releases with
+    that month; the earlier release''s month is caption-only, and a within-document grep finds it nowhere
+    else. Flagged 2026-12-04 for the caption ruling research/SCHEMA.md now requires, like CAT-117 and
+    CAT-115; no claim here has been rewritten. tier: resource''s own release statistics, with the 2022
+    release restated in the 2024 report.'
 - id: CAT-117
   claim: 'GENCODE''s release tables state their own counting rules, and not in the body text: the caption
-    of Table 1 in the 2025 report excludes readthrough loci spanning more than one protein-coding gene
-    from the counts and declares that a pseudogene or small RNA gene contains a single transcript model
-    by definition, while the table itself prints no transcript count at all for the pseudogene, small
-    RNA and IG/TR biotypes.
+    of its Table 1 excludes readthrough loci spanning more than one protein-coding gene from the counts
+    and declares that a pseudogene or small RNA gene contains a single transcript model by definition,
+    while the table itself prints no transcript count at all for the pseudogene, small RNA and IG/TR biotypes.
 
     '
   topic: catalogue counts are policy outputs
@@ -1988,11 +2086,10 @@ claims:
     body prose - a within-document grep finds the word only in the unrelated sense of stop-codon readthrough
     - so this record rests on a caption, which research/SCHEMA.md now forbids as a sole anchor. It is
     left in place because the rule is exact at the word level and CAT-116''s counts depend on it, but
-    it needs the caption ruling. This is the inclusion rule behind CAT-116''s numbers and the reason a
-    small RNA gene count equals its transcript count in both GENCODE tables. The same rule is stated in
-    the GENCODE 2023 caption (CAT-146) but not in the GENCODE 2021 caption (CAT-115). Note also that this
-    2024 caption says counts are separated into gene and transcript functional biotypes while the 2021
-    and 2023 captions say by gene functional biotype, yet the GENCODE 41 row is numerically identical
+    it needs the caption ruling. This is the inclusion rule behind CAT-116''s numbers. The same rule is
+    stated in the GENCODE 2023 caption (CAT-146) but not in the GENCODE 2021 caption (CAT-115). Note also
+    that this 2024 caption says counts are separated into gene and transcript functional biotypes while
+    the 2021 and 2023 captions say by gene functional biotype, yet the GENCODE 41 row is numerically identical
     between the 2023 and the 2024 report, so the wording changed and the numbers did not. tier: resource''s
     own statement of a counting rule.'
 - id: CAT-122
@@ -2024,12 +2121,10 @@ claims:
     the download date in body prose, instead of from the Figure 3 legend at L27. research/SCHEMA.md does
     not allow a caption to be the sole anchor for a fact, and this was one of the records the file was
     inconsistent about. GENCODE v37 is named on L22 and again on L124; nothing is taken from the figure.
-    The ClinVar VCF version is stated only in that paper''s Figure 3 legend at L27, which is why the anchor
-    is a comma list; nothing is reproduced from the figure itself and the quote is from the body line.
-    GENCODE v37 is named at L22, which the cited comma list includes. The 99.03 per cent is before any
-    manual curation of the misses. tier: retrospective mapping of a variant archive onto published reference
-    transcript sets. Not independent: these authors build APPRIS, one of the two sets they evaluate, and
-    the same group''s PMC9486585 is already cited as CAT-023 and PMC8728124 as CAT-021 and CAT-022.'
+    The 99.03 per cent is before any manual curation of the misses. tier: retrospective mapping of a variant
+    archive onto published reference transcript sets. Not independent: these authors build APPRIS, one
+    of the two sets they evaluate, and the same group''s PMC9486585 is already cited as CAT-023 and PMC8728124
+    as CAT-021 and CAT-022.'
 - id: CAT-126
   claim: 'Agreement between the two curated rules is worth more than either alone: across the 2,985 genes
     where APPRIS principal and MANE Select name the same transcript and which carry PubMed-supported pathogenic
@@ -2061,20 +2156,19 @@ claims:
     pathogenic total as its denominator rather than the 31,291 of this subset. That is backwards. Thirteen
     of 31,291 is 0.0415 per cent, which is what the paper rounds to 0.042, while the two larger totals
     in the same paper give 0.039 and 0.037; the subset total is the denominator. The claim was and is
-    correct. The 0.042 per cent is the paper''s figure and its denominator is the PubMed-supported pathogenic
-    total rather than the 31,291 of this subset. tier: manual curation of the misses of two competing
-    selection rules over the subset where they agree. Not independent: CAT-140 records that APPRIS concordance
-    is a scoring component of the Ensembl pipeline that nominates MANE Select, and CAT-022 already records
-    that APPRIS principal isoforms are an input to MANE Select curation, so the agreement subset is not
-    two independent votes. Those authors build APPRIS.'
+    correct. tier: manual curation of the misses of two competing selection rules over the subset where
+    they agree. Not independent: CAT-140 records that APPRIS concordance is a scoring component of the
+    Ensembl pipeline that nominates MANE Select, and CAT-022 already records that APPRIS principal isoforms
+    are an input to MANE Select curation, so the agreement subset is not two independent votes. Those
+    authors build APPRIS.'
 - id: CAT-129
   claim: 'Which transcript set you use changes how crowded the genome looks: against the GENCODE comprehensive
     set at GENCODE release 48 of May 2025, about 17 per cent of protein-coding genes have at least one
     transcription start site within a kilobase of a start site belonging to a different protein-coding
     gene, and restricting to MANE Select annotations alone brings that to about 10 per cent. Those authors
-    counted only the two orientations in which two separate protein-coding genes have adjacent start sites,
-    so lncRNA and pseudogene neighbours are excluded by design and both figures are a floor for genomic
-    crowding rather than a measure of it.
+    counted only the two orientations in which the adjacent start sites belong to two different protein-coding
+    genes, so neighbouring lncRNA and pseudogene start sites were excluded by design and both figures
+    count protein-coding crowding only.
 
     '
   topic: catalogue counts are policy outputs
@@ -2139,17 +2233,17 @@ claims:
       '
   confidence: high
   note: 'Narrowed 2026-12-04: the earlier claim called these the two resources a clinician was most likely
-    to consult, which is a shade stronger than the cited line, where those authors say they chose two
-    representative resources because they reflect data used in the clinical community, give orthogonal
-    views and had broad enough gene coverage to be informative. The denominator is not stated on this
-    line: 2,945 plus 1,779 is 4,724 by addition, while the same paper''s L17 puts the manually curated
-    clinically relevant gene set at 3,803, so do not assert either as the denominator. The 7.1 and 19.3
-    per cent do not sum to 37.7, because the line says genes could differ in one or both resources, so
-    quote them as attributed and not as a partition. The MANE release is not named on this line; the paper''s
-    results are reported for MANE v0.95. tier: resource authors'' comparison of their own new standard
-    against the conventions it was built to replace. Not independent: MANE''s own authors built MANE and
-    chose the two resources to compare it against, and they read the divergence as affirming their collaboration''s
-    aims.'
+    to consult, which is a shade stronger than the cited line, where those authors say they picked two
+    resources as representative because each reflects what the clinical community works with, because
+    the two show users different kinds of view, and because both covered enough genes for the comparison
+    to mean anything. The denominator is not stated on this line: 2,945 plus 1,779 is 4,724 by addition,
+    while the same paper''s L17 puts the manually curated clinically relevant gene set at 3,803, so do
+    not assert either as the denominator. The 7.1 and 19.3 per cent do not sum to 37.7, because the line
+    says genes could differ in one or both resources, so quote them as attributed and not as a partition.
+    The MANE release is not named on this line; the paper''s results are reported for MANE v0.95. tier:
+    resource authors'' comparison of their own new standard against the conventions it was built to replace.
+    Not independent: MANE''s own authors built MANE and chose the two resources to compare it against,
+    and they read the divergence as affirming their collaboration''s aims.'
 - id: CAT-134
   claim: 'Most of the difference between the two catalogues is which variants get annotated at all rather
     than which annotation they get: comparing GENCODE v21 against RefSeq Annotation Release 106 in Ensembl
@@ -2180,14 +2274,14 @@ claims:
 
       '
   confidence: high
-  note: 'Lines widened 2026-12-04: the comparison the claim makes - that the larger source of difference
-    between consequence predictions is variants mapping to only one dataset - is those authors'' own statement
-    on L41, which this record did not cite; the cited line held only the shared fractions. CAT-133 cites
-    L41 for the discordance counts and quotes a different span. The denominators differ between the two
-    comparisons because each is the union of the pair being compared, so 1.36 million and 1.1 million
-    are not the same set of variants and the two percentages are not directly subtractable. Releases are
-    named on the cited methods line. tier: head-to-head variant coverage under two reference genesets.
-    Not independent: those authors built GENCODE.'
+  note: 'Lines widened 2026-12-04: the comparison the claim makes - that more of the gap between the two
+    catalogues comes from variants only one of them annotates at all than from the two giving different
+    answers - is those authors'' own statement on L41, which this record did not cite; the cited line
+    held only the shared fractions. CAT-133 cites L41 for the discordance counts and quotes a different
+    span. The denominators differ between the two comparisons because each is the union of the pair being
+    compared, so 1.36 million and 1.1 million are not the same set of variants and the two percentages
+    are not directly subtractable. Releases are named on the cited methods line. tier: head-to-head variant
+    coverage under two reference genesets. Not independent: those authors built GENCODE.'
 - id: CAT-135
   claim: 'A reduced GENCODE contributes fewer transcripts of its own than RefSeq does: comparing GENCODE
     v21 against RefSeq Annotation Release 106 in Ensembl 77, the transcripts found only in GENCODE Comprehensive
@@ -2221,12 +2315,11 @@ claims:
     in so many words, so the source is ambiguous and the note had resolved it more flatly than the source
     permits. The set-difference reading is still the likelier one, because it is the only one under which
     the magnitudes cohere and because each ratio is paired with a shared-translation figure, but a chapter
-    sentence should not rest on which reading is right. Unique here means found only in that set, not
-    non-redundant within it, so these ratios are of set differences and say nothing directly about either
-    set''s total size, and no record in this file carries a total for GENCODE Basic. The absolute counts
-    behind the ratios are in that paper''s Additional files 3 and 4 and in Figure 2, so only the ratios
-    are citable. tier: head-to-head set composition under two reference genesets. Not independent: those
-    authors built GENCODE.'
+    sentence should not rest on which reading is right. On either reading these ratios say nothing directly
+    about either set''s total size, and no record in this file carries a total for GENCODE Basic. The
+    absolute counts behind the ratios are in that paper''s Additional files 3 and 4 and in Figure 2, so
+    only the ratios are citable. tier: head-to-head set composition under two reference genesets. Not
+    independent: those authors built GENCODE.'
 - id: CAT-138
   claim: 'Release churn is not confined to models nobody uses: of 497 medically relevant genes that gained
     at least one isoform annotation between Ensembl v96 of April 2019 and v109 of February 2023 and were
@@ -2264,11 +2357,11 @@ claims:
     clearest available measure of what four years of annotation change does to anything built on the previous
     release, though the inference that a 2019-annotation quantification would have assigned those reads
     elsewhere is the book''s own and is not stated by those authors. The denominator is medically relevant
-    genes with at least one new isoform expressed in at least one tissue, not all genes. The same line
-    reports 184 of 452 genes, 40.7 per cent, for isoforms carrying new protein-coding sequence. The expression
-    data are the 88-sample GTEx long-read set reprocessed by those authors, of which 58 samples across
-    nine tissues were used. tier: quantification of newly annotated isoforms against an earlier release
-    of the same annotation.'
+    genes with at least one isoform annotated in that window and expression above the stated threshold,
+    not all genes. The same line reports 184 of 452 genes, 40.7 per cent, for isoforms carrying new protein-coding
+    sequence. The expression data are the 88-sample GTEx long-read set reprocessed by those authors, of
+    which 58 samples across nine tissues were used. tier: quantification of newly annotated isoforms against
+    an earlier release of the same annotation.'
 - id: CAT-141
   claim: 'At the gene level the same ten Ensembl releases do not grow monotonically: gene annotations
     went from 58,764 in v76 of August 2014 to 62,710 in v109 of February 2023, an increase of 3,946 or
@@ -2343,18 +2436,65 @@ claims:
     and whether they sit inside the 3,153 is not stated, so the two counts must not be added. Directly
     relevant to how the chapter reads CAT-020 and CAT-121: a representative transcript scored against
     a nine-tissue panel will look wrong for genes whose tissue is not in the panel, and those authors
-    attribute the 1,010 to tissue coverage rather than to the choice. The same line attributes 2,219 MANE
-    Select transcripts matching only the V9 set to differences in long-read sequencing results. The enrichment
-    in three named tissues is stated with citations to other work and no test statistic is given. tier:
-    resource authors'' own decomposition of their mismatch count.'
+    offer that as a possible reason rather than as a finding, which is why the claim now carries their
+    hedge and their competing explanation. The same line attributes 2,219 MANE Select transcripts matching
+    only the V9 set to differences in long-read sequencing results. The enrichment in three named tissues
+    is stated with citations to other work and no test statistic is given. tier: resource authors'' own
+    decomposition of their mismatch count.'
+- id: CAT-146
+  claim: 'GENCODE''s 2023 report tabulated human GENCODE 41 across all five gene biotypes, counting every
+    transcript at a gene of that biotype whatever the transcript''s own biotype: 167,599 transcripts at
+    19,370 protein-coding genes, 54,291 transcripts at 19,095 lncRNA genes, 19,737 pseudogene transcripts,
+    7,566 small RNA transcripts and 420 IG/TR transcripts, which by addition is 249,613 transcripts at
+    61,178 genes, with readthrough loci spanning more than one protein-coding gene excluded from the counts.
+
+    '
+  topic: the annotation growth curve
+  source:
+    doc_id: PMC9825462
+    title: 'GENCODE: reference annotation for the human and mouse genomes in 2023'
+    authors: Frankish, A.; Carbonell-Sala, S.; Diekhans, M.; Jungreis, I.; Loveland, J. E.; Mudge, J.
+      M.; Sisu, C.; Wright, J. C.; Arnan, C.; Barnes, I.; Banerjee, A.; Bennett, R.; Berry, A.; Bignell,
+      A.; Boix, C.; Calvet, F.; Cerdán-Vélez, D.; Cunningham, F.; Davidson, C.; Donaldson, S.; Dursun,
+      C.; Fatima, R.; Giorgetti, S.; Giron, C. G.; Gonzalez, J. M.; Hardy, M.; Harrison, P. W.; Hourlier,
+      T.; Hollis, Z.; Hunt, T.; James, B.; Jiang, Y.; Johnson, R.; Kay, M.; Lagarde, J.; Martin, F. J.;
+      Gómez, L. M.; Nair, S.; Ni, P.; Pozo, F.; Ramalingam, V.; Ruffier, M.; Schmitt, B. M.; Schreiber,
+      J. M.; Steed, E.; Suner, M. M.; Sumathipala, D.; Sycheva, I.; Uszczynska-Ratajczak, B.; Wass, E.;
+      Yang, Y. T.; Yates, A.; Zafrulla, Z.; Choudhary, J. S.; Gerstein, M.; Guigo, R.; Hubbard, T. J.
+      P.; Kellis, M.; Kundaje, A.; Paten, B.; Tress, M. L.; Flicek, P.
+    journal: Nucleic Acids Research
+    year: 2023
+    doi: 10.1093/nar/gkac1071
+    bibkey: frankish2023gencode
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L90-L93
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9825462#L90-L93
+    quote: 'Human | GENCODE 41 | Genes | 19370 | 19095 | 14737 | 7566 | 410
+
+      '
+  confidence: high
+  note: 'The two sums are my addition of the tabulated counts and the claim says so. This is the only
+    GENCODE release in the papers read for which a whole-annotation transcript total can be computed from
+    stated numbers under a stated inclusion rule: GENCODE 47''s table prints a slash for three biotypes
+    (CAT-116) and GENCODE 35''s caption carries no readthrough rule (CAT-115). The protein-coding gene
+    count fell from 19,954 at GENCODE 35 to 19,370 here, by subtraction a drop of 584, but the two tables
+    state different inclusion rules so that difference is partly a change of rule. No calendar date for
+    GENCODE 41 is given on these lines; the GENCODE 2025 report dates it to April 2022 (CAT-116). tier:
+    resource''s own release statistics. Flagged 2026-12-04 for the caption ruling: the readthrough exclusion
+    this claim ends on is stated in the table caption only. A within-document grep finds the word nowhere
+    else in this paper, so under research/SCHEMA.md''s amended rule the record rests on a caption for
+    that clause. The counts are table rows. Left as it stands, like CAT-117 and CAT-115, pending the ruling.'
 - id: CAT-148
-  claim: 'Which transcript is the expressed one is itself unstable between data releases, though not between
-    comparable ones: selecting one top-ranked protein-coding transcript per gene gave 19,591 genes in
-    GTEx V8 and 18,516 in GTEx V9, with 13,542 genes keeping the same top-ranked transcript, 4,974 assigned
-    a different one, and more than 80 per cent of the stable choices matching MANE Select. On the same
-    line those authors name differences in tissue types and in sequencing depth between the two releases,
-    and published reports of discrepancies between the Illumina and Oxford Nanopore platforms, and say
-    it is possible that part of the variation is a short-read against long-read effect.
+  claim: 'Which transcript is the expressed one is itself unstable between two releases of one project''s
+    data, and those releases are not otherwise alike: selecting one top-ranked protein-coding transcript
+    per gene gave 19,591 genes in GTEx V8 and 18,516 in GTEx V9, with 13,542 genes keeping the same top-ranked
+    transcript, 4,974 assigned a different one, and more than 80 per cent of the stable choices matching
+    MANE Select. Those authors name, in the same breath, differences in tissue types and in sequencing
+    depth between the two releases, and published reports of discrepancies between the Illumina and Oxford
+    Nanopore platforms, and go no further than calling it possible that some of the difference comes from
+    the switch between short-read and long-read sequencing.
 
     '
   topic: the cost of choosing one transcript
@@ -2381,10 +2521,8 @@ claims:
     tissue panel, which is most of what a chapter would want the comparison to control for; the panel
     sizes themselves are on L38 and are carried by CAT-144, not here. This bounds every claim in the chapter
     that scores a representative transcript against the expressed one, including CAT-020, CAT-121 and
-    CAT-023''s most-expressed heuristic: a quarter of genes change their top-ranked transcript between
-    two releases of the same project''s data. Those authors attribute the change to differences in tissue
-    panel and sequencing depth and to reported discrepancies between Illumina and Oxford Nanopore platforms,
-    and say it is possible that part of the variation is due to short-read against long-read sequencing,
-    which is a suggestion and not a measurement. The more-than-80-per-cent figure is given without a count.
-    tier: agreement rate of an expression-based selection rule with itself across two releases of one
-    project''s data.'
+    CAT-023''s most-expressed heuristic: the top-ranked transcript changes for a large minority of genes
+    between two releases of one project''s data that also differ in platform and tissue panel. Those attributions
+    are now in the claim itself, where the writers'' digest will show them. The more-than-80-per-cent
+    figure is given without a count. tier: agreement rate of an expression-based selection rule with itself
+    across two releases of one project''s data.'

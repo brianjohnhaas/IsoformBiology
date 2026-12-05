@@ -136,7 +136,13 @@ def main() -> int:
     anchors = collections.defaultdict(list)
     for c in base["claims"]:
         ev = c.get("evidence") or {}
-        key = (c.get("source", {}).get("doc_id"), str(ev.get("lines")))
+        # str() on both halves: an abstract-only record's doc_id is numeric and
+        # is written unquoted in four of this project's research files, so it
+        # loads as an int. Sorting the resulting dict blew up with "'<' not
+        # supported between instances of 'int' and 'str'" and took the whole
+        # merge down, in the shared-anchor report rather than in the merge, so
+        # the failure pointed nowhere near the cause.
+        key = (str(c.get("source", {}).get("doc_id")), str(ev.get("lines")))
         if all(key):
             anchors[key].append(c["id"])
     for (doc, lines), ids in sorted(anchors.items()):

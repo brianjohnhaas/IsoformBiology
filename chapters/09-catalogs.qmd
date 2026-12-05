@@ -144,8 +144,11 @@ transcript stable across a long-read panel that includes cell lines. Neither is
 wrong, and quoting either without its panel is.
 
 Other catalogues give the same shape at different scales. The GTEx long-read
-survey covered 88 samples on Nanopore and added just under 100,000 previously
-unannotated transcripts to already-annotated genes [@glinos2021transcriptome].
+survey covered 88 Oxford Nanopore samples of tissues and cell lines. Its
+peer-reviewed version reports just over 70,000 unannotated transcripts of
+already-annotated genes. That abstract names no detection threshold and no
+annotation release for the comparison. It gives no count of the tissues or
+donors either [@glinos2021transcriptome].
 In that dataset 127,478 transcripts were quantified across 27,461 genes, and 77
 per cent had intron chains matching nothing in the GENCODE release used. Intron
 retention was strongly enriched among the novel set [@glinos2021transcriptome].
@@ -188,11 +191,13 @@ alignments from 1,007 public human transcriptomes, 603 PacBio and 404 Nanopore,
 across 37 tissue contexts [@zheng2026isopedia].
 
 Changing the denominator changes the answer by more than an order of magnitude.
-One benchmark sample was re-scored against a population of long-read
-transcriptomes instead of against a reference annotation. Its apparent novel
-fraction fell from roughly 27 to 52 per cent down to 2 to 5 per cent, a
-reduction of up to 26-fold [@zheng2026isopedia]. The transcripts are the same in
-both scorings, and only the question changed.
+One individual's transcript assemblies were re-scored against a population of
+1,007 long-read datasets instead of against a reference release. The apparent
+novel fraction fell to between 1.98 and 4.84 per cent across three sequencing
+platforms. Those authors put that at a 9.41- to 13.48-fold reduction against one
+reference, and 10.44- to 26.04-fold against another [@zheng2026isopedia]. The
+two reductions differ because the references differ. The transcripts are the
+same in both scorings, and only the question changed.
 
 ## LRGASP: length for structure, depth for abundance {#sec-lrgasp}
 
@@ -240,10 +245,12 @@ judged only about 42,000, six per cent, to be functional gene loci
 
 The successor catalogue shows what an inclusion rule does to a number. By
 excluding anything judged non-functional, CHESS 3 lists 19,839 protein-coding
-genes with 99,202 transcripts, about five per gene, against roughly 110,000
-protein-coding transcripts in the contemporaneous GENCODE release
-[@varabyou2023chess3]. The gene counts agree, while the transcript counts
-diverge because the projects are answering different questions.
+genes with 99,202 transcripts, about five per gene, against 110,309
+protein-coding transcripts that its own authors count for the contemporaneous
+GENCODE release, on the primary chromosomes alone [@varabyou2023chess3]. The
+gene counts agree, while the transcript counts diverge because the projects are
+answering different questions. The comparison figure is also one project's
+recount of the other's release, not that release's own.
 
 A single right annotation is incoherent as a goal, because the uses conflict.
 Maximal transcript representation helps gene-level read assignment and

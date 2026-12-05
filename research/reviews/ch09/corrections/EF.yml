@@ -1,0 +1,2062 @@
+claims:
+- id: CAT-283
+  claim: "Four separate reference sets, not one, stood in for truth when the consortium scored transcript calls\
+    \ on human and mouse long reads: the Lexogen SIRV-Set 4 spike-in panel, which is SIRV-Set 3 plus fifteen\
+    \ new long spike-ins of 4 to 12 kb; the comprehensive GENCODE annotation at v.39 for human and v.M28 for\
+    \ mouse; a set of transcripts at undisclosed genes manually annotated by GENCODE from the consortium's\
+    \ own long reads; and simulated Nanopore and PacBio reads from NanoSim and IsoSeqSim. \n"
+  topic: benchmark ground truth
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.;
+      Hunt, T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol,
+      I.; Bostan, H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani,
+      S.; Herwig, R.; Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.;
+      Pertea, M.; Ritchie, M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes,
+      I.; Berry, A. E.; Capella-Gutierrez, S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral,
+      L.; Garcia-Reyero, N.; Götz, S.; Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.;
+      Menor, C.; Mestre-Tomás, J.; Mudge, J. M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.;
+      Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman, L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth,
+      I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.; Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold,
+      B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman, G. M.; Mortazavi, A.; Conesa, A.; Brooks, A.
+      N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L155
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L155
+    quote: 'Lexogen SIRV-Set 4 (ref. [36]) (SIRV-Set 3 plus 15 new long SIRVs with sizes ranging from 4 to
+      12 kb)
+
+      '
+  confidence: high
+  note: "tier: description of how a benchmark's reference sets were constructed. The same line records that\
+    \ GENCODE human v38 and vM27 were current when the data were released and that newer releases appeared\
+    \ after submissions closed. The limits the consortium states for each of the four sets are CAT-284 to CAT-286.\
+    \ The two release labels are written here exactly as the cited line writes them, with the stop, and scripts/check_claim_digits.py\
+    \ reports the 39 as absent for that reason alone: its boundary test refuses a figure whose preceding character\
+    \ is a full stop, so it cannot see a version string. The figure is on the line. SQANTI3, whose structural\
+    \ categories the consortium used to score the submitted transcript models in its reference-based challenge,\
+    \ was built by a group five of whom are authors of this paper: Pardo-Palacios, Kondratova, Mestre-Tomás,\
+    \ Tianyuan Liu and Conesa, by intersecting the two author lines name by name with accents folded (CAT-337).\
+    \ \n"
+  figure_idea: 'Four columns, one per ground-truth set, with rows for the properties a benchmark needs - known
+    abundances, novel structures present, real library-preparation artefacts, genome-scale complexity - marked
+    present or absent, so the reader sees that no column has all four.
+
+    '
+- id: CAT-288
+  claim: 'Tool disagreement is visible in the count of the spike-in panel itself: quantification tools reported
+    between 28 and 136 spike-in transcripts above zero TPM in the same SIRV-Set 4 data.
+
+    '
+  topic: benchmark ground truth
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.;
+      Hunt, T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol,
+      I.; Bostan, H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani,
+      S.; Herwig, R.; Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.;
+      Pertea, M.; Ritchie, M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes,
+      I.; Berry, A. E.; Capella-Gutierrez, S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral,
+      L.; Garcia-Reyero, N.; Götz, S.; Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.;
+      Menor, C.; Mestre-Tomás, J.; Mudge, J. M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.;
+      Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman, L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth,
+      I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.; Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold,
+      B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman, G. M.; Mortazavi, A.; Conesa, A.; Brooks, A.
+      N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L117
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L117
+    quote: 'tools exhibited substantial variation in quantifying SIRV transcripts with TPM > 0, ranging from
+      28 to 136
+
+      '
+  confidence: high
+  note: 'tier: method assessment against known ground truth. SIRV-Set 4 spiked into the human cell-line datasets
+    of the quantification challenge, across seven quantification tools and six protocol-platform combinations,
+    which the cited line gives as 143 submitted datasets. Chapter 5 cites this same line for the correlation
+    result (LR-102); this record takes a different span and a different finding. Several of the tools'' developers
+    are authors of the consortium paper, which lists tool developers among its submitters.  Shares line L117
+    with CAT-289, which quotes a different span of it and reports the detection percentages by control type
+    rather than the across-tool count range.
+
+    '
+- id: CAT-289
+  claim: 'Within one spike-in mix the two kinds of control behave differently: averaged over protocol-platform
+    combinations, the percentage of transcripts detected above zero TPM was 33.01 per cent for the ERCC controls
+    against 82.17 per cent for the regular spike-in variants and 69.75 per cent for the long ones, and the
+    consortium attributes the ERCC result to the low expression levels of many ERCC transcripts.
+
+    '
+  topic: benchmark ground truth
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.;
+      Hunt, T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol,
+      I.; Bostan, H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani,
+      S.; Herwig, R.; Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.;
+      Pertea, M.; Ritchie, M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes,
+      I.; Berry, A. E.; Capella-Gutierrez, S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral,
+      L.; Garcia-Reyero, N.; Götz, S.; Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.;
+      Menor, C.; Mestre-Tomás, J.; Mudge, J. M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.;
+      Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman, L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth,
+      I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.; Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold,
+      B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman, G. M.; Mortazavi, A.; Conesa, A.; Brooks, A.
+      N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L117,L121
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L117,L121
+    quote: 'ERCC transcripts with TPM > 0 (mean PET = 33.01%) compared to regular SIRV (mean PET = 82.17%)
+
+      '
+  confidence: high
+  note: 'tier: method assessment against known ground truth. SIRV-Set 4, which contains both ERCC and SIRV
+    components, in the human quantification-challenge datasets. The low-expression attribution is on L117 and
+    the per-protocol means on L121, which is the quoted line.  Shares line L117 with CAT-288, which quotes
+    a different span of it and reports the range of spike-in counts across tools rather than the detection
+    percentages by control type.
+
+    '
+- id: CAT-290
+  claim: 'The only fully manual gold standard in the consortium exercise covers 50 human and 50 mouse loci,
+    and the consortium gives as the reason the speed of a process in which every read is reviewed individually
+    and every transcript model built by hand.
+
+    '
+  topic: benchmark ground truth
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.;
+      Hunt, T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol,
+      I.; Bostan, H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani,
+      S.; Herwig, R.; Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.;
+      Pertea, M.; Ritchie, M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes,
+      I.; Berry, A. E.; Capella-Gutierrez, S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral,
+      L.; Garcia-Reyero, N.; Götz, S.; Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.;
+      Menor, C.; Mestre-Tomás, J.; Mudge, J. M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.;
+      Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman, L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth,
+      I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.; Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold,
+      B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman, G. M.; Mortazavi, A.; Conesa, A.; Brooks, A.
+      N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L206
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L206
+    quote: 'The speed of the process limits the number of loci that could be considered for the LRGASP project,
+      with 50 human and 50 mouse loci
+
+      '
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation. How the loci were chosen is CAT-291 and what
+    the annotation produced is CAT-292. This record shares the anchor PMC11543605 L206 with CAT-382 and the
+    two quotes overlap on the same sentence while stating the same finding, which makes them one piece of evidence
+    recorded twice rather than the legitimate shared-line case SCHEMA allows. The orchestrator should keep
+    one; CAT-382 carries the wider curation-cost context and this one the benchmark context.
+
+    '
+  figure_idea: 'A log-scale strip showing the size of each truth set used in one benchmark - 100 manually annotated
+    loci, 178 PCR targets, a 164-isoform synthetic panel, a simulated transcriptome, a whole GENCODE release
+    - so the reader sees that the most reliable sets are the smallest.
+
+    '
+- id: CAT-294
+  claim: The spliced synthetic spike-in standards called sequins are wholly artificial in sequence, bearing
+    no homology to natural reference genomes, and align instead to gene loci that sit on an artificial in silico
+    chromosome; the design paper states that combining multiple such standards across a range of concentrations
+    emulates alternative splicing and differential gene expression and supplies normalisation scaling factors.
+  topic: synthetic spike-in panels
+  source:
+    doc_id: '56025145'
+    title: Spliced synthetic genes as internal controls in RNA sequencing experiments
+    authors: Hardwick, S. A.; Chen, W. Y.; Wong, T.; Deveson, I. W.; Blackburn, J.; Andersen, S. B.; Nielsen,
+      L. K.; Mattick, J. S.; Mercer, T. R.
+    journal: Nature Methods
+    year: 2016
+    doi: 10.1038/nmeth.3958
+    bibkey: splicedsynthetic2016sequins
+    metadata_source: crossref
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/56025145#L1
+    quote: 'an entirely artificial sequence with no homology to natural reference genomes, but they align to
+      gene loci encoded on an artificial in silico chromosome
+
+      '
+  confidence: high
+  note: 'tier: description of a reference reagent''s design. Read as an abstract-only corpus record whose whole
+    abstract is the single line L1; the corpus record holds no author list or journal name, so both were filled
+    from Crossref afterwards and metadata_source records that; the bibkey stays title-derived. The abstract
+    gives no counts, which is why CAT-295 cites a later paper for the panel''s size. These standards are the
+    ground truth in CAT-296, CAT-297 and CAT-301, and this design paper is not those benchmarks'' own work.
+    Claim restated 2026-11-23 to remove an 8-word span shared with its own audit quote; content unchanged.
+
+    '
+- id: CAT-298
+  claim: 'The authorship of a benchmark can overlap the methods it ranks while its competing-interests statement
+    declares none: the author list of this long-read benchmark includes Smyth, Ritchie, Law and Chen, its own
+    reference list credits Smyth as an author of edgeR and of voom and Ritchie as an author of limma, and edgeR
+    and limma are two of the five differential transcript expression tools and two of the five differential
+    transcript usage tools it compares; the paper names edgeR and limma-voom among the best of the five for
+    differential expression, and its reference for FLAMES, one of the six isoform-detection tools compared,
+    is first-authored by one of its own co-authors.
+
+    '
+  topic: benchmarks outside the consortium
+  source:
+    doc_id: bio_5ad22e916d23
+    title: Benchmarking long-read RNA-sequencing analysis tools using in silico mixtures
+    authors: Dong, X.; Du, M. R. M.; Gouil, Q.; Tian, L.; Jabbari, J. S.; Bowden, R.; Baldoni, P. L.; Chen,
+      Y.; Smyth, G. K.; Amarasinghe, S. L.; Law, C. W.; Ritchie, M. E.
+    journal: bioRxiv
+    year: 2022
+    doi: 10.1101/2022.07.22.501076
+    bibkey: dong2022benchmarking
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L2,L13,L18,L103,L109,L124,L144,L147,L155,L177
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_5ad22e916d23#L2,L13,L18,L103,L109,L124,L144,L147,L155,L177
+    quote: 'The authors declare that they have no competing interests
+
+      '
+  confidence: high
+  note: "tier: authorship overlap between an evaluation and the methods it evaluates. Read as a bioRxiv preprint.\
+    \ Line L2 is the author list, L18 the count of six, five and five tools per analysis type, L13 the summary\
+    \ that picks three tools out of the five tried for differential expression as the best of them, L103 and\
+    \ L109 the methods lines that list the five tools used for each of the two analyses by name, L124 the competing-interests\
+    \ statement, L144 the edgeR reference, L147 the FLAMES reference, L155 the limma reference and L177 the\
+    \ voom reference. L103 and L109 were added to the anchor because without them the record's central arithmetic,\
+    \ that two of the five tools in each comparison carry an author's name, sat on lines the record did not\
+    \ cite. The point is that the ranking is not independent, not that it is wrong: in the isoform-detection\
+    \ comparison the winner, bambu, is not an author's tool. Two of this paper's authors, Du and Ritchie, are\
+    \ also authors of the consortium benchmark (CAT-281), so it is not independent of that exercise either.\
+    \ Chapter 1 owns the statistical behaviour of these estimators. \n"
+- id: CAT-299
+  claim: 'A second benchmark of long-read isoform detection answered the absence of truth in experimental data
+    by writing its own simulator, and then varied what a simulator can vary: read depth, isoforms per gene,
+    read completeness, sequencing error rate and the completeness of the reference annotation, with the simulations
+    generated on the Caenorhabditis elegans genome under six platform error models.
+
+    '
+  topic: benchmarks outside the consortium
+  source:
+    doc_id: PMC11087464
+    title: Comprehensive assessment of mRNA isoform detection methods for long-read sequencing data
+    authors: Su, Y.; Yu, Z.; Jin, S.; Ai, Z.; Yuan, R.; Chen, X.; Xue, Z.; Guo, Y.; Chen, D.; Liang, H.; Liu,
+      Z.; Liu, W.
+    journal: Nature Communications
+    year: 2024
+    doi: 10.1038/s41467-024-48117-3
+    bibkey: su2024assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L36,L38,L42
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11087464#L36,L38,L42
+    quote: 'To address the challenge of lacking a ground truth reference for evaluating the performance of
+      different methods using experimental long-read RNA-seq data, we developed YASIM
+
+      '
+  confidence: high
+  note: 'tier: description of how a benchmark''s ground truth was constructed. The simulator is the evaluating
+    authors'' own, so the truth set and the scoring both come from one group, and none of the tools compared
+    is theirs. The simulated genome is a nematode rather than a mammal; it is named at L38 and the six error
+    models at L42, both body text, and both were added to the anchor because the five varied parameters on
+    L36 are all that line carries. Chapter 5 records this paper''s depth result (LR-128) from a different line.
+
+    '
+- id: CAT-300
+  claim: "The experimental half of that benchmark rests on twenty-five long-read datasets, some taken from\
+    \ earlier publications and some produced in the authors' own laboratory, spanning human, mouse, Drosophila\
+    \ and Caenorhabditis elegans on nanopore and PacBio platforms; for these the authors state the ground truth\
+    \ is not known and so lay the methods' outputs alongside one another, each species judged against whichever\
+    \ annotation is most used for it, leaving mono-exonic transcripts out of the classification because they\
+    \ carry no splice junctions. \n"
+  topic: benchmarks outside the consortium
+  source:
+    doc_id: PMC11087464
+    title: Comprehensive assessment of mRNA isoform detection methods for long-read sequencing data
+    authors: Su, Y.; Yu, Z.; Jin, S.; Ai, Z.; Yuan, R.; Chen, X.; Xue, Z.; Guo, Y.; Chen, D.; Liang, H.; Liu,
+      Z.; Liu, W.
+    journal: Nature Communications
+    year: 2024
+    doi: 10.1038/s41467-024-48117-3
+    bibkey: su2024assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L58,L60
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11087464#L58,L60
+    quote: 'As the ground truth for the experimental data are not known, we compared the results of different
+      methods by aligning them side-by-side
+
+      '
+  confidence: high
+  note: "tier: practitioners' own statement of a limitation. The real-data part of this benchmark therefore\
+    \ measures agreement and composition rather than accuracy. None of the compared tools is the authors' own.\
+    \ Sibling CAT-302 takes a different span of line L60. L58, added to the anchor here, is where the number\
+    \ of datasets, their four species and where they came from all sit: the record previously called all twenty-five\
+    \ published, which only a figure caption supports, while the body says some were generated in-house. \n"
+- id: CAT-301
+  claim: "On the sixteen synthetic spike-in datasets used as ground truth, precision and sensitivity were scored\
+    \ for twelve methods, and the eleven whose output could be sorted into categories disagreed by about two\
+    \ orders of magnitude in how many isoforms they reported: one unguided method returned several thousand\
+    \ where the rest returned tens or hundreds, and another returned the fewest of all, on a panel whose exact\
+    \ content is known. \n"
+  topic: tool disagreement
+  source:
+    doc_id: PMC11087464
+    title: Comprehensive assessment of mRNA isoform detection methods for long-read sequencing data
+    authors: Su, Y.; Yu, Z.; Jin, S.; Ai, Z.; Yuan, R.; Chen, X.; Xue, Z.; Guo, Y.; Chen, D.; Liang, H.; Liu,
+      Z.; Liu, W.
+    journal: Nature Communications
+    year: 2024
+    doi: 10.1038/s41467-024-48117-3
+    bibkey: su2024assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L54,L56
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11087464#L54,L56
+    quote: 'FLAIR (unguided) detected several thousand isoforms, while other methods typically identified tens
+      or hundreds, with TAMA detecting the fewest number of isoforms
+
+      '
+  confidence: high
+  note: "tier: method assessment against known ground truth. Line L54, the first cited line, states that sixteen\
+    \ spike-in datasets were used and twelve methods scored, one tool having been excluded for computational\
+    \ cost; line L56, the quoted one, gives the comparison of counts and opens by setting one of the twelve\
+    \ aside because that method reports no strand, and the categories cannot be assigned without one, which\
+    \ is why the count spread covers eleven. The panel's own size is in CAT-295, from a different paper, and\
+    \ the spike-in version used here is not stated. None of the compared tools is the evaluating authors' own.\
+    \ \n"
+- id: CAT-302
+  claim: "The question behind tool disagreement is answered directly in one benchmark: after measuring pairwise\
+    \ overlap of detected isoforms with a Jaccard statistic at base-pair resolution, the authors went back\
+    \ to the alignments in a browser and write that two guided methods, Bambu and IsoQuant, appear to return\
+    \ true positives that are not the same ones, which they offer as the likely reason two tools they call\
+    \ commendable performers share so few calls; and of the outputs that did line up closely, which are a second\
+    \ tool together with a third in each of its two modes, they say they doubt whether the shared novel-in-catalog\
+    \ calls underlying that agreement are real. \n"
+  topic: tool disagreement
+  source:
+    doc_id: PMC11087464
+    title: Comprehensive assessment of mRNA isoform detection methods for long-read sequencing data
+    authors: Su, Y.; Yu, Z.; Jin, S.; Ai, Z.; Yuan, R.; Chen, X.; Xue, Z.; Guo, Y.; Chen, D.; Liang, H.; Liu,
+      Z.; Liu, W.
+    journal: Nature Communications
+    year: 2024
+    doi: 10.1038/s41467-024-48117-3
+    bibkey: su2024assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L60
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11087464#L60
+    quote: 'Bambu (guided) and IsoQuant (guided) yield different sets of true positive isoforms
+
+      '
+  confidence: high
+  note: 'tier: measurement of agreement between methods. Twenty-five experimental datasets across four species,
+    where the authors state there is no ground truth (CAT-300), with the true-positive judgement made by inspection
+    in a genome browser rather than by an orthogonal assay. Shares line L60 with CAT-300, non-overlapping spans.
+    None of the compared tools is the evaluating authors'' own. This is the record that bears on whether transcripts
+    one tool reports and another does not are false: here they are judged real and simply different.
+
+    '
+  figure_idea: 'Two tools'' isoform sets drawn as overlapping sets with the non-overlapping parts shaded by
+    what the source says about them - judged true, judged doubtful, unexamined - so the reader sees that a
+    small overlap is not the same as a high error rate.
+
+    '
+- id: CAT-303
+  claim: "Annotation quality sets the ceiling: across the seven methods in that benchmark that accept a reference\
+    \ annotation, every one performed better as the completeness of the annotation rose, with one tool's precision\
+    \ swinging more than any other's with how good the supplied reference was; in nanopore data the sensitivity\
+    \ ranking crossed over at about 40 per cent completeness, one tool highest above that level and another\
+    \ highest below it. \n"
+  topic: quantification against identification
+  source:
+    doc_id: PMC11087464
+    title: Comprehensive assessment of mRNA isoform detection methods for long-read sequencing data
+    authors: Su, Y.; Yu, Z.; Jin, S.; Ai, Z.; Yuan, R.; Chen, X.; Xue, Z.; Guo, Y.; Chen, D.; Liang, H.; Liu,
+      Z.; Liu, W.
+    journal: Nature Communications
+    year: 2024
+    doi: 10.1038/s41467-024-48117-3
+    bibkey: su2024assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L51
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11087464#L51
+    quote: 'we observed that all methods exhibited improved performance with the increased annotation completeness
+
+      '
+  confidence: high
+  note: 'tier: method assessment against a simulated ground truth with the reference annotation deliberately
+    degraded. The cited line reports improvement without naming which metrics improved, pointing instead at
+    two figure panels, so this record says performance rather than naming precision and sensitivity together
+    as it previously did. Simulated Caenorhabditis elegans data from the authors'' own simulator under six
+    platform error models. The line gives the 40 per cent crossover and the rankings but no effect sizes; those
+    are in the figures only. None of the compared tools is the evaluating authors'' own.
+
+    '
+- id: CAT-307
+  claim: 'How far a reported transcript model is covered by the long reads varied by tool rather than by data:
+    in the same human cell-line data, FLAMES, Iso_IB, IsoTools, LyRic and Mandalorion showed nearly complete
+    long-read coverage of their models, above 98 per cent for all transcripts, while FLAIR, Spectra, TALON,
+    IsoQuant, Bambu and StringTie2 reached roughly 90, 90, 85, 75, 60 and 45 per cent; the consortium suggests
+    the latter group uses different alignment strategies or additional information such as the reference annotation
+    or short reads to finalise transcript models.
+
+    '
+  topic: tool disagreement
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.;
+      Hunt, T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol,
+      I.; Bostan, H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani,
+      S.; Herwig, R.; Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.;
+      Pertea, M.; Ritchie, M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes,
+      I.; Berry, A. E.; Capella-Gutierrez, S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral,
+      L.; Garcia-Reyero, N.; Götz, S.; Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.;
+      Menor, C.; Mestre-Tomás, J.; Mudge, J. M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.;
+      Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman, L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth,
+      I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.; Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold,
+      B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman, G. M.; Mortazavi, A.; Conesa, A.; Brooks, A.
+      N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L104
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L104
+    quote: 'had lower coverage rates (~90, 90, 85, 75, 60 and 45%, respectively)
+
+      '
+  confidence: high
+  note: "tier: measurement of each method's output against the reads it was given. Coverage computed from the\
+    \ consortium's own read alignments against each submission's models. No sample is named on the line this\
+    \ record cites, and the opening of that section reports the same pattern holding in all three of the samples\
+    \ that challenge used, two human and one mouse, so nothing here may be scoped to one cell line. The consortium\
+    \ presents the interpretation as a suggestion, and the test was prompted by its finding that pipelines\
+    \ appeared highly guided by reference annotations. The measurement was made by the organisers on other\
+    \ groups' submissions, several of those groups being co-authors. \n"
+- id: CAT-309
+  claim: 'A transcript-level filter''s effect can be stated exactly: applied to a 16,104-transcript mouse neural
+    PacBio transcriptome, the combined machine-learning and intra-priming filters removed 4,134 novel transcripts,
+    2,462 of them novel-not-in-catalog and 1,281 novel-in-catalog, leaving a curated set of 11,970 models in
+    which 9,626, or 80.4 per cent, were in the known categories and 2,344, or 19.6 per cent, novel; the novel-not-in-catalog
+    share of the transcriptome fell from 14 to 2 per cent while full splice matches rose from 49 to 66 per
+    cent.
+
+    '
+  topic: transcript filtering
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in full-length
+      transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco, H.;
+      Ferrell, M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez, J.; Tress,
+      M.; Mortazavi, A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L35,L57,L72
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L35,L57,L72
+    quote: 'intra-priming filters removed 4134 novel transcripts (2462 NNC, 1281 NIC
+
+      '
+  confidence: high
+  note: 'tier: description of a published filtering rule and its measured effect. The 16,104 starting size
+    is on L35, the 11,970 total on L72, and the removals and shares on L57, the quoted line. L35 was added
+    to the anchor: the starting size was previously stated from a line the record did not cite. The consortium''s
+    recommendation to impose a transcript-level filter (existing record CAT-030) carries no number of its own;
+    this is one. The filter is the authors'' own.  Shares line L72 with CAT-332, which quotes a different span
+    of it: that record takes the most-expressed-transcript comparison and this one only the 11,970 curated
+    total.
+
+    '
+  figure_idea: 'One catalogue drawn twice, before and after a single filter, as stacked bars by transcript
+    class with absolute counts on the bars, so the reader sees that the catalogue shrank by about a quarter
+    while its novel fraction shrank by much more.
+
+    '
+- id: CAT-310
+  claim: "The filter's training labels came from the annotation it was meant to extend: full splice matches\
+    \ to the reference were taken as the positive set, 7,774 of them, and novel-not-in-catalog transcripts\
+    \ with at least one non-canonical junction as the negative set, 1,110 of them, with the descriptors that\
+    \ define those two classes kept out of the classifier's training inputs. On that one line the authors both\
+    \ describe the construction as a best guess at which transcripts are real and which are artefacts, and\
+    \ call those same two sets their ground truth. \n"
+  topic: transcript filtering
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in full-length
+      transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco, H.;
+      Ferrell, M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez, J.; Tress,
+      M.; Mortazavi, A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L55
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L55
+    quote: 'positive set Full Splice Match transcripts (n = 7774) and as the negative set Novel Not in Catalog
+      transcripts
+
+      '
+  confidence: high
+  note: 'tier: description of a published filtering rule. The structural information defining the two sets
+    was withheld from the classifier, but the labels still encode the proposition that resembling the reference
+    is evidence of being real. The record previously read the authors'' hedge as a refusal to call the sets
+    a truth set; they hedge the construction and then rely on it, and both statements sit on the cited line.
+    Siblings CAT-311 and CAT-312 take other spans of lines L55 and L54. The filter is the authors'' own.
+
+    '
+- id: CAT-311
+  claim: 'The gap between a filter''s apparent and its experimentally checked accuracy is measurable: the classifier
+    reached an area under the curve of 99.54 per cent on a held-out fifth of its own label set and 82.41 per
+    cent on the separate set of novel transcripts assayed by PCR, which had been excluded from training. Judged
+    against those PCR outcomes it also beat the two rules it was compared with, with an F1 score of 71.7 against
+    57.9 for discarding transcripts with a non-canonical junction and 41.1 for a splice-junction quality filter,
+    and a false discovery rate of 11 per cent against 53.3 and 58.8 per cent.
+
+    '
+  topic: transcript filtering
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in full-length
+      transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco, H.;
+      Ferrell, M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez, J.; Tress,
+      M.; Mortazavi, A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L55
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L55
+    quote: 'while the AUC for the set of NIC/NNC transcripts assayed by RT-PCR was 82.41%
+
+      '
+  confidence: high
+  note: "tier: a filter scored twice over, once against a label set its authors built and fixed before the\
+    \ measurement and once against the outcome of an assay run afterwards. The first half is an area-under-curve\
+    \ figure computed on the one fifth of that constructed label set which training never saw, so a standard\
+    \ did exist beforehand; the second half, the 82.41 per cent together with the F1 and false-discovery figures,\
+    \ is scored on PCR outcomes, which is the kind of standard this pass ruled is not a prior ground truth\
+    \ at CAT-312, CAT-323, CAT-324 and CAT-328. The record keeps a known-standard reading only for the part\
+    \ that has one. The PCR set is the stratified 67-transcript sample of CAT-327. Shares line L55 with CAT-310,\
+    \ non-overlapping spans. The winning method is the evaluating authors' own and the two it beats are earlier\
+    \ published practice rather than tools entered by their developers, which is the comparison shape this\
+    \ project's reviewers have flagged elsewhere. The paper's own explanation of the margin is that the simpler\
+    \ rules keep transcripts whose junctions are all canonical and which still fail to amplify. \n"
+- id: CAT-312
+  claim: 'Short-read support, the most commonly used filter for novel long-read transcripts, separates real
+    from artefactual junctions poorly in these data: 543 of 597 novel non-canonical junctions did have supporting
+    Illumina reads, while 148 of 67,610 junctions of known transcripts and 20 of 437 novel-in-catalog junctions
+    lacked coverage, and the authors report 16 transcripts with a full set of canonical junctions that failed
+    PCR validation.
+
+    '
+  topic: transcript filtering
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in full-length
+      transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco, H.;
+      Ferrell, M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez, J.; Tress,
+      M.; Mortazavi, A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L54
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L54
+    quote: 'most of the novel noncanonical junctions did have supporting Illumina reads (543 out of 597)
+
+      '
+  confidence: high
+  note: "tier: candidate filtering criteria compared against orthogonal short-read coverage and against PCR\
+    \ outcomes, nothing in it having been established as genuine or spurious before the measurement. No reference\
+    \ set enters the cited line at all: what it holds is a tally of how often each class of junction had Illumina\
+    \ coverage, together with sixteen transcripts whose junctions were canonical throughout and which the assay\
+    \ still did not return. Mouse neural PacBio transcriptome with matched Illumina libraries made from the\
+    \ same cDNA. The authors present this as the reason a composite filter is needed, and they then build one\
+    \ (CAT-310, CAT-311). \n"
+- id: CAT-315
+  claim: 'The individual rules in such a filter can be priced separately: between 62.5 and 82.1 per cent of
+    the single-exon models matched no known transcript, which is the reason given for discarding them wholesale,
+    and adding short-read junction coverage, a minimum long-read count and a requirement for a protein match
+    at over 85 per cent query coverage brought the novel-not-in-catalog share of the human cell-line transcriptomes
+    below 10 per cent, from a starting point at which most unfiltered unique junction chains carried at least
+    one splice site absent from the reference.
+
+    '
+  topic: transcript filtering
+  source:
+    doc_id: PMC12047274
+    title: Evaluation of strategies for evidence-driven genome annotation using long-read RNA-seq
+    authors: Paniagua, A.; Agustín-García, C.; Pardo-Palacios, F. J.; Brown, T.; De Maria, M.; Denslow, N.
+      D.; Mazzoni, C. J.; Conesa, A.
+    journal: Genome Research
+    year: 2025
+    doi: 10.1101/gr.279864.124
+    bibkey: paniagua2025evidencedriven
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L22
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12047274#L22
+    quote: 'between 62.5% and 82.1% of the obtained monoexons did not match any known transcript
+
+      '
+  confidence: high
+  note: "tier: description of a published filtering rule and its measured effect. Human WTC11 nanopore and\
+    \ PacBio reads from the consortium exercise, processed with IsoSeq3 for PacBio and FLAIR for nanopore.\
+    \ The authors read the fall in the novel share as an improvement in the reliability of the transcript models;\
+    \ a chapter sentence should note that the inference assumes most novel calls are artefacts, which is the\
+    \ proposition the consortium's own PCR validation (existing record CAT-028) bears on. The filter specification\
+    \ is CAT-316. For the protein requirement the cited line asks only for a BLAST hit above 85 per cent query\
+    \ coverage and never says against what; the only place this paper names a database, L75, states the same\
+    \ two thresholds for the protein sequences entering the AUGUSTUS training set and names manually reviewed\
+    \ mammalian UniProt entries. The two may be the same rule but the paper does not say so, so no chapter\
+    \ sentence should name the database from this record. The filter is applied, not built, by these authors,\
+    \ but it is the work of a group with which they share two authors (CAT-337). \n"
+- id: CAT-317
+  claim: 'The successor tool''s own paper reports that filtering removed a large number of transcript models
+    and excluded a substantial number of genes entirely, because none of their transcripts passed the criteria,
+    despite long reads mapping to those loci; a rescue step then re-incorporated 11,599 artefacts, 89 per cent
+    of them, of which 94.1 per cent were assigned to a reference transcript and 5.9 per cent to a novel long-read-defined
+    model, adding 2,884 new genes and leaving only 11 per cent of artefacts without a replacement.
+
+    '
+  topic: transcript filtering
+  source:
+    doc_id: PMC11093726
+    title: 'SQANTI3: curation of long-read transcriptomes for accurate identification of known and novel isoforms'
+    authors: Pardo-Palacios, F. J.; Arzalluz-Luque, A.; Kondratova, L.; Salguero, P.; Mestre-Tomás, J.; Amorín,
+      R.; Estevan-Morió, E.; Liu, T.; Nanni, A.; McIntyre, L.; Tseng, E.; Conesa, A.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02229-2
+    bibkey: pardopalacios2024sqanti3
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L29
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11093726#L29
+    quote: '11,599 artifacts (89%) were re-incorporated into the transcriptome, 94.1% of which were assigned
+      to a reference transcript
+
+      '
+  confidence: high
+  note: 'tier: description of a published filtering rule and its measured effect. Human WTC11 PacBio data from
+    the consortium exercise, processed with IsoSeq3. The authors read the rescue result as evidence that an
+    important fraction of detected artefacts are errors affecting correct detection of a transcript that is
+    really there, and report that rescued genes and transcripts had higher expression and higher APPRIS functional
+    scores than those that stayed excluded. The tool is the authors'' own and five of them are authors of the
+    consortium benchmark that recommends filtering: Pardo-Palacios, Kondratova, Mestre-Tomás, Tianyuan Liu
+    and Conesa, by intersecting the two author lines name by name with accents folded (CAT-337).
+
+    '
+  figure_idea: 'A filter drawn as a sieve with two outputs and a return path: models kept, models discarded,
+    and the fraction of discarded models that a rescue step matches back to an existing transcript, annotated
+    with how many whole loci disappear if the return path is not run.
+
+    '
+- id: CAT-318
+  claim: 'The filter was scored on a deliberately corrupted truth set: 39 falsely annotated spike-in-like models
+    were added to the reference and 26 true spike-in transcripts were removed from it while remaining present
+    in the RNA. Against that, the unfiltered IsoSeq3 reconstruction had almost perfect sensitivity at 94 per
+    cent and low precision at 32 per cent; both the machine-learning and the rules-based filters raised precision
+    and lowered sensitivity, the rescue step restored sensitivity without significantly affecting precision,
+    and the rules-based filter was less effective at removing the falsely annotated models.
+
+    '
+  topic: transcript filtering
+  source:
+    doc_id: PMC11093726
+    title: 'SQANTI3: curation of long-read transcriptomes for accurate identification of known and novel isoforms'
+    authors: Pardo-Palacios, F. J.; Arzalluz-Luque, A.; Kondratova, L.; Salguero, P.; Mestre-Tomás, J.; Amorín,
+      R.; Estevan-Morió, E.; Liu, T.; Nanni, A.; McIntyre, L.; Tseng, E.; Conesa, A.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02229-2
+    bibkey: pardopalacios2024sqanti3
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L30
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11093726#L30
+    quote: 'the initial IsoSeq3 reconstruction yielded almost perfect sensitivity (94%), precision was low
+      (32%)
+
+      '
+  confidence: high
+  note: "tier: method assessment against known ground truth. Spike-in transcripts in the consortium's human\
+    \ WTC11 PacBio dataset, with the spike-in annotation modified by the evaluating authors. This is the clearest\
+    \ statement in these sources of the filter trade-off: a filter buys precision with sensitivity. Both filters\
+    \ and the rescue step are the authors' own. On the cited line the F-score climbs at each stage of that\
+    \ one pipeline and peaks under the machine-learning variant of the filter. Only that pipeline's own stages\
+    \ are being compared, so nothing in it ranks this tool against any other, which an earlier version of this\
+    \ note said it did. \n"
+- id: CAT-319
+  claim: 'One tool turns the filter into a single interpretable dial and states the assumption that makes it
+    interpretable: its novel discovery rate is the fraction of unannotated transcripts among all transcripts
+    scoring at least as high, so a rate of 0.1 means at least 90 per cent of transcripts scoring that high
+    are annotated, and the authors say that reading it as the false discovery rate''s upper limit holds only
+    if reference annotations are assumed complete, noting that the same rate corresponds to different precision
+    across species or alternative annotations.'
+  topic: transcript filtering
+  source:
+    doc_id: bio_b55d14c66e9f
+    title: Context-Aware Transcript Quantification from Long Read RNA-Seq data with Bambu
+    authors: Chen, Y.; Sim, A.; Wan, Y. K.; Yeo, K.; Lee, J. J. X.; Ling, M. H.; Love, M. I.; Göke, J.
+    journal: Nature Methods
+    year: 2023
+    doi: 10.1038/s41592-023-01908-w
+    bibkey: chen2023context
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L35
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_b55d14c66e9f#L35
+    quote: 'an upper limit on the false discovery rate (or 1-precision) under the assumption that reference
+      annotations are complete
+
+      '
+  confidence: high
+  note: "tier: description of a published filtering rule. Read as a bioRxiv preprint; the journal version is\
+    \ cited in source.doi. The assumption is the chapter's own subject: a threshold calibrated against the\
+    \ completeness of the annotation cannot be used to argue that the annotation is incomplete. The calibration\
+    \ was checked by withholding chromosome 1's annotation and using it as truth. The tool is the authors'\
+    \ own and at least four of them are authors of the consortium benchmark. Ying Chen, Yuk Kei Wan and Jonathan\
+    \ Göke appear on both author lines character for character. Andre Sim is the fourth, written with a middle\
+    \ initial on the consortium side. Whether Joseph Jing Xian Lee and the consortium's Joseph Lee are one\
+    \ person, which would make five, cannot be settled from the two lists. Claim restated 2026-11-23 to remove\
+    \ an 8-word span shared with its own audit quote; content unchanged. \n"
+- id: CAT-320
+  claim: 'The same tool''s authors measured the two jobs against each other on spike-ins with part of the annotation
+    removed: allowing transcript discovery let abundance be estimated for the missing isoforms and reduced
+    the overall estimation error, while more sensitive discovery increased the number of false positive transcripts,
+    which the authors present as the reason to choose a threshold suited to the analysis.
+
+    '
+  topic: quantification against identification
+  source:
+    doc_id: bio_b55d14c66e9f
+    title: Context-Aware Transcript Quantification from Long Read RNA-Seq data with Bambu
+    authors: Chen, Y.; Sim, A.; Wan, Y. K.; Yeo, K.; Lee, J. J. X.; Ling, M. H.; Love, M. I.; Göke, J.
+    journal: Nature Methods
+    year: 2023
+    doi: 10.1038/s41592-023-01908-w
+    bibkey: chen2023context
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L43
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_b55d14c66e9f#L43
+    quote: 'More sensitive transcript discovery will increase the number of false positive transcripts, highlighting
+      the importance of choosing a threshold that is appropriate for the analysis
+
+      '
+  confidence: high
+  note: 'tier: method assessment against known ground truth. Synthetic spike-in RNAs with partially missing
+    annotations in nanopore data. This is a measured version of the trade-off the chapter currently takes from
+    a review (existing record CAT-047): a catalogue built for discovery is not neutral for quantification,
+    in either direction. Read as a bioRxiv preprint; the tool is the authors'' own. Shares line L43 with CAT-357,
+    which cites it for the setup of the same experiment and takes its own finding from L44: the two quote different
+    spans and state different findings, and this record owns the missing-isoform and estimation-error result
+    on L43.
+
+    '
+- id: CAT-322
+  claim: "The validation experiment on the human cell line rests on 178 target regions drawn from three prioritised\
+    \ comparison groups, with amplicons from 120 to 4,406 base pairs, a median of 488 and an interquartile\
+    \ range of 305 to 795; a target counted as validated if at least one amplicon read gave a gapless alignment\
+    \ to the expected target sequence at high identity, gapless being parenthesised on that line as under two\
+    \ bases, and the consortium reports that at least 60 per cent of targets gave a single band of the expected\
+    \ size. \n"
+  topic: orthogonal validation
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.;
+      Hunt, T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol,
+      I.; Bostan, H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani,
+      S.; Herwig, R.; Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.;
+      Pertea, M.; Ritchie, M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes,
+      I.; Berry, A. E.; Capella-Gutierrez, S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral,
+      L.; Garcia-Reyero, N.; Götz, S.; Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.;
+      Menor, C.; Mestre-Tomás, J.; Mudge, J. M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.;
+      Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman, L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth,
+      I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.; Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold,
+      B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman, G. M.; Mortazavi, A.; Conesa, A.; Brooks, A.
+      N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L136,L223
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L136,L223
+    quote: 'we designed primers for 178 target regions, in which the length of the amplified region ranged
+      from 120 to 4,406-bp long
+
+      '
+  confidence: high
+  note: "tier: description of a published selection rule. The three groups were annotated against novel by\
+    \ GENCODE, consistently detected by more than half the pipelines against rarely detected by one or two,\
+    \ and preferentially detected on one platform. Line L136 carries the targets and amplicon lengths and L223,\
+    \ cited as well, the validation criterion. The two places this paper puts a number on indel tolerance do\
+    \ not agree: the validation rule at L223 is parenthesised as under two bases, while the intron-chain comparison\
+    \ at L228, a different analysis, allows up to two. An earlier version of this claim carried the second\
+    \ figure for the first rule. A median amplicon of 488 base pairs spanning one distinguishing region is\
+    \ shorter than a transcript, so the criterion establishes a local structure rather than a full-length model;\
+    \ existing record CAT-027 gives the novel-isoform count in the same sample to set against 178. \n"
+- id: CAT-323
+  claim: 'The part of the validation with a stated random selection rule has the smallest groups: among randomly
+    selected isoforms, 26 annotated ones validated at 81 per cent and 41 novel ones confirmed by manual annotation
+    at 63 per cent, while of 9 models manual curation had rejected only two amplified, both later shown to
+    be mismapped over tandem repeats; the novel models that failed tended to be lower in abundance than those
+    that succeeded.
+
+    '
+  topic: orthogonal validation
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.;
+      Hunt, T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol,
+      I.; Bostan, H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani,
+      S.; Herwig, R.; Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.;
+      Pertea, M.; Ritchie, M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes,
+      I.; Berry, A. E.; Capella-Gutierrez, S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral,
+      L.; Garcia-Reyero, N.; Götz, S.; Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.;
+      Menor, C.; Mestre-Tomás, J.; Mudge, J. M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.;
+      Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman, L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth,
+      I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.; Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold,
+      B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman, G. M.; Mortazavi, A.; Conesa, A.; Brooks, A.
+      N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L138
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L138
+    quote: 'groups of randomly selected isoforms that were (1) annotated (GENCODE-known, n = 26); (2) novel
+      and confirmed through manual annotation (GENCODE-novel, n = 41)
+
+      '
+  confidence: medium
+  note: 'tier: prior manual-curation verdicts tested against an orthogonal PCR assay. The labels annotated,
+    manually confirmed novel and manually rejected were fixed before the assay, but nothing was known to be
+    real or artefactual beforehand: the PCR outcome is the standard, and it was generated by this measurement.
+    Shares the anchor PMC11543605 L138 with existing record CAT-205, which quotes a different span of it but
+    states the same three group sizes and the same three validation rates, so the two are one finding recorded
+    twice and the orchestrator should keep one of them. Human WTC11. The nine rejected models are the only
+    negative control in the validation design. The same line says 5 of 28 targets failed to validate despite
+    orthogonal support, which the authors attribute to suboptimal primers or PCR conditions; the line does
+    not relate that 28 to the group size of 26, and the two may count different things, so a chapter quoting
+    the 81 per cent should not also quote a denominator. The random selection stated here also sits beside
+    the semi-systematic prioritisation the methods describe for the validation experiment as a whole (CAT-321).
+
+    '
+- id: CAT-324
+  claim: 'The consortium reports that abundance correlated with validation rate in each of the two comparison
+    groups it gives the correlation for, the annotated-against-novel set and the consistently-against-rarely-detected
+    set.
+
+    '
+  topic: orthogonal validation
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.;
+      Hunt, T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol,
+      I.; Bostan, H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani,
+      S.; Herwig, R.; Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.;
+      Pertea, M.; Ritchie, M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes,
+      I.; Berry, A. E.; Capella-Gutierrez, S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral,
+      L.; Garcia-Reyero, N.; Götz, S.; Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.;
+      Menor, C.; Mestre-Tomás, J.; Mudge, J. M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.;
+      Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman, L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth,
+      I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.; Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold,
+      B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman, G. M.; Mortazavi, A.; Conesa, A.; Brooks, A.
+      N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L139
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L139
+    quote: 'Abundance correlated with validation rate (Fig. 5h), as found for the GENCODE validation set
+
+      '
+  confidence: high
+  note: "tier: abundance measured against whether an amplification succeeded, in a setting those same authors\
+    \ call one where the truth is not fully known, at L156, which CAT-286 already cites. No set of transcripts\
+    \ had been fixed as real or false beforehand, so what the line establishes is that how much of a transcript\
+    \ is present shifts the odds that an assay recovers it. Human WTC11. The consortium prioritised three comparison\
+    \ groups and the third, platform-preferential detection, is CAT-325; this record covers the two for which\
+    \ the abundance dependence is reported. Line L139 is also cited by existing records CAT-027 and CAT-028\
+    \ for the reproducibility counts and the validation rates; this record takes a different span and the abundance\
+    \ dependence, which neither of those states. Read together with the selection rule in CAT-321, which prioritised\
+    \ isoforms above 10 TPM, it is the reason the chapter should not generalise those rates to all reported\
+    \ novel isoforms. \n"
+- id: CAT-326
+  claim: 'The non-model validation used the most hand-picked sample of the three: seven immune-pathway genes
+    selected manually from a custom genome-browser track, with 22 primers designed to amplify 26 transcript
+    predictions and amplified regions from 78 to 2,633 base pairs; all isoforms validated at the five genes
+    that had few of them, and about half the targets validated at the two genes where many models were predicted
+    and participants varied most.
+
+    '
+  topic: orthogonal validation
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.;
+      Hunt, T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol,
+      I.; Bostan, H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani,
+      S.; Herwig, R.; Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.;
+      Pertea, M.; Ritchie, M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes,
+      I.; Berry, A. E.; Capella-Gutierrez, S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral,
+      L.; Garcia-Reyero, N.; Götz, S.; Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.;
+      Menor, C.; Mestre-Tomás, J.; Mudge, J. M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.;
+      Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman, L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth,
+      I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.; Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold,
+      B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman, G. M.; Mortazavi, A.; Conesa, A.; Brooks, A.
+      N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L142,L143
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L142,L143
+    quote: 'Seven genes related to immune pathways and their respective isoforms were manually selected based
+      on visualization on a custom UCSC Genome Browser track
+
+      '
+  confidence: high
+  note: "tier: description of a published selection rule. Florida manatee, with PacBio sequencing of the amplicons.\
+    \ Neither cited line names the tissue, so this record does not. L235, a methods line this record leaves\
+    \ out of its anchor, is where two of the seven are said to have been taken as positive controls on the\
+    \ grounds that the pipelines agreed on a single isoform for each. Line L142, cited as well, states that\
+    \ this challenge had fewer submissions and that the goal was deliberately not to compare pipelines but\
+    \ to assess whether the data could return accurate isoform annotation, so no tool ranking follows from\
+    \ it. \n"
+- id: CAT-327
+  claim: 'A second validation set was stratified by structure rather than drawn at random: 67 transcripts were
+    chosen to span the structural categories, 23 full splice matches of which three had non-canonical junctions,
+    12 novel-in-catalog, 30 novel-not-in-catalog of which 11 had at least one non-canonical junction, and three
+    fusions, so the category proportions of the validated sample bear no relation to their proportions in the
+    transcriptome.
+
+    '
+  topic: orthogonal validation
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in full-length
+      transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco, H.;
+      Ferrell, M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez, J.; Tress,
+      M.; Mortazavi, A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L49
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L49
+    quote: 'for a total of 67 mRNAs encompassing different SQANTI categories: 23 FSM (three with noncanonical
+      splice sites), 12 NIC
+
+      '
+  confidence: high
+  note: "tier: description of a published selection rule. Mouse neural and oligodendrocyte progenitor PacBio\
+    \ data. The design adds an axis the consortium experiment lacks: every one of the 67 was amplified from\
+    \ the oligo-dT cDNA that had been sequenced, and a subset was amplified again from fresh cDNA made with\
+    \ random hexamers at 42 and 50 degrees, specifically to expose reverse-transcription artefacts. On the\
+    \ cited line the second condition covers only the novel and fusion transcripts that had come up positive,\
+    \ together with four full splice matches, rather than the whole set of 67, which an earlier version of\
+    \ this note implied. \n"
+- id: CAT-328
+  claim: 'Validation rate fell with structural novelty in that stratified set: all 23 full splice matches amplified,
+    against 8 of 12 novel-in-catalog, 1 of 3 fusions and 6 of 30 novel-not-in-catalog transcripts. Nine further
+    novel-not-in-catalog transcripts did amplify from the oligo-dT cDNA that had been sequenced but were lost
+    when random hexamers and a higher reverse-transcription temperature were used, so of the thirty, six passed
+    the stricter condition and a further nine passed only the condition that had produced the sequenced library,
+    fifteen of thirty in all under that condition.
+
+    '
+  topic: orthogonal validation
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in full-length
+      transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco, H.;
+      Ferrell, M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez, J.; Tress,
+      M.; Mortazavi, A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L50
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L50
+    quote: 'Novel transcripts showed lower validation rates: 8/12 NIC, 1/3 Fusion, and 6/30 NNC
+
+      '
+  confidence: high
+  note: 'tier: structural categories from one pipeline''s output scored against the outcome of an RT-PCR assay
+    run for the purpose, with no transcript known to be real or artefactual beforehand. Mouse neural PacBio
+    transcriptome. The authors read the nine condition-dependent amplifications as possible retrotranscription
+    artefacts, and note elsewhere that short-read support would not have removed them (CAT-312). The consortium''s
+    50 per cent for the same structural class (existing record CAT-028) was measured on a human cell line,
+    with a different selection rule, and without a second cDNA condition, so the two rates differ in criterion
+    as well as in sample; the 15-of-30 arithmetic is this record''s own reading of the two counts on the cited
+    line. The two experiments are not independent of each other: this paper and the consortium paper share
+    three authors, including Pardo-Palacios and Conesa (CAT-337). In this experiment the transcripts validated
+    came from a pipeline the validating authors had chosen; in the consortium''s, from submissions by groups
+    many of whom are its co-authors.
+
+    '
+  figure_idea: 'Validation rate against transcript class for two experiments side by side, each bar annotated
+    with its own n, its selection rule and its amplification condition, so the heights cannot be compared without
+    seeing that one sample was prioritised for abundance and the other stratified by category.
+
+    '
+- id: CAT-329
+  claim: "Platform disagreement about which isoform of a gene is the most abundant is large and systematic:\
+    \ over the seven human lines that make up that resource, long-read and short-read RNA-seq picked the same\
+    \ major isoform for an average of 13,481 genes per cell line and a different one for 7,389, giving more\
+    \ than 28,000 major isoforms in all that are specific either to the short reads or to the long reads. A\
+    \ second and distinct measurement on the next line: agreement between the two technologies' abundance estimates\
+    \ for a transcript was tight at genes carrying only a handful of annotated alternatives, and grew looser\
+    \ as that number rose. \n"
+  topic: tool disagreement
+  source:
+    doc_id: PMC11978509
+    title: A systematic benchmark of Nanopore long-read RNA sequencing for transcript-level analysis in human
+      cell lines
+    authors: Chen, Y.; Davidson, N. M.; Wan, Y. K.; Yao, F.; Su, Y.; Gamaarachchi, H.; Sim, A.; Patel, H.;
+      Low, H. M.; Hendra, C.; Wratten, L.; Hakkaart, C.; Sawyer, C.; Iakovleva, V.; Lee, P. L.; Xin, L.; Ng,
+      H. E. V.; Loo, J. M.; Ong, X.; Ng, H. Q. A.; Wang, J.; Koh, W. Q. C.; Poon, S. Y. P.; Stanojevic, D.;
+      Tran, H. D.; Lim, K. H. E.; Toh, S. Y.; Ewels, P. A.; Ng, H. H.; Iyer, N. G.; Thiery, A.; Chng, W. J.;
+      Chen, L.; DasGupta, R.; Sikic, M.; Chan, Y. S.; Tan, B. O. P.; Wan, Y.; Tam, W. L.; Yu, Q.; Khor, C.
+      C.; Wüstefeld, T.; Lezhava, A.; Pratanwanich, P. N.; Love, M. I.; Goh, W. S. S.; Ng, S. B.; Oshlack,
+      A.; SG-NEx consortium; Iyer, N. G.; Yu, Q.; Göke, J.
+    journal: Nature Methods
+    year: 2025
+    doi: 10.1038/s41592-025-02623-4
+    bibkey: chen2025sgnexbenchmark
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L43,L58,L59
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11978509#L43,L58,L59
+    quote: 'resulting in more than 28,000 short-read-specific and long-read-specific major isoforms across
+      all cell lines
+
+      '
+  confidence: high
+  note: "tier: measurement of agreement between methods with no ground truth. Matched short-read and nanopore\
+    \ libraries from the same RNA extracts of seven cancer and stem cell lines, quantified against Ensembl\
+    \ release 91. The standard deviations the paper gives for the two counts are 2,021 and 523. The second\
+    \ sentence of the claim is on L59 and is about how closely the two technologies' expression estimates track\
+    \ each other, not about which transcript each names as the major one; an earlier version ran the two together\
+    \ in one sentence, which made it look as if the choice of major isoform had itself been scored against\
+    \ how many alternatives a gene has. The cohort is on L43, in the body; L43 and L59 were both added to the\
+    \ anchor. Four of this paper's authors, including its last author, are authors of the consortium benchmark,\
+    \ and the same group built one of the tools that benchmark compared, so this is not an independent measurement\
+    \ of the platforms the consortium assessed. Claim restated 2026-11-23 to remove an 8-word span shared with\
+    \ its own audit quote; content unchanged. \n"
+- id: CAT-332
+  claim: 'Changing the catalogue changes which transcript a gene''s expression is attributed to: quantifying
+    the same mouse short-read libraries against the full RefSeq annotation of about 160,000 transcripts and
+    against an 11,970-transcript curated sample-specific transcriptome gave the same most-expressed transcript
+    for 3,976 genes and a different one for 1,433, and in 996 of those the new call was a different transcript
+    already present in RefSeq rather than a novel model. In 470 of the discrepant genes the transcript favoured
+    by the sample-specific catalogue was a full splice match of a manually curated RefSeq transcript while
+    the transcript favoured by the full annotation was not manually curated, and in those genes the latter
+    had significantly worse minimum splice-junction and minimum mean exon coverage.
+
+    '
+  topic: quantification against identification
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in full-length
+      transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco, H.;
+      Ferrell, M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez, J.; Tress,
+      M.; Mortazavi, A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L72
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L72
+    quote: 'This was not the case for 1433 genes, and, in 996 of them, the PacBio-T MET was a different FSM
+      transcript present in RefSeq
+
+      '
+  confidence: high
+  note: 'tier: comparison of two catalogues on the same data, judged against curation status and read coverage
+    rather than against a truth set. Mouse neural and oligodendrocyte progenitor cells, Illumina reads quantified
+    with RSEM against each reference. On the cited line 57.2 per cent is printed next to n = 470 and those
+    genes are called the greater part of the discrepant set, which a denominator of 1,433 will not allow: 470
+    of 1,433 is under a third, and no figure near 822, the denominator 57.2 per cent implies, appears anywhere
+    in that paper. The count recurs twice more on the line and the percentage once, so this record carries
+    the count alone and states no share; a chapter must not call those 470 genes a majority. Direct experimental
+    confirmation by transcript-discriminating PCR covers one gene, Spcs2; for Dhrs7b and Bdkrb2 the line points
+    to supplemental figures showing the same kind of disagreement and the same outcome in which transcript
+    came out most expressed, and never states that either was amplified. The 470-gene figure rests on curation
+    status and coverage. The mechanism the authors propose is unannotated variability at 3-prime ends in the
+    global reference. They built the smaller catalogue their comparison favours.  Shares line L72 with CAT-309,
+    which quotes a different span of it and takes only the 11,970 curated total from it.
+
+    '
+- id: CAT-337
+  claim: "The software that supplied the structural categories by which the consortium benchmark scored the\
+    \ transcript models submitted to its reference-based challenge was written by a group overlapping that\
+    \ benchmark's own authorship: the tool's own paper describes it as the benchmark's evaluation engine, and\
+    \ five of its authors appear on the consortium paper, Pardo-Palacios, Kondratova, Mestre-Tomás, Tianyuan\
+    \ Liu and Conesa, two of whom appear again on the later study that reuses the consortium's data to evaluate\
+    \ annotation strategies. \n"
+  topic: benchmarks outside the consortium
+  source:
+    doc_id: PMC11093726
+    title: 'SQANTI3: curation of long-read transcriptomes for accurate identification of known and novel isoforms'
+    authors: Pardo-Palacios, F. J.; Arzalluz-Luque, A.; Kondratova, L.; Salguero, P.; Mestre-Tomás, J.; Amorín,
+      R.; Estevan-Morió, E.; Liu, T.; Nanni, A.; McIntyre, L.; Tseng, E.; Conesa, A.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02229-2
+    bibkey: pardopalacios2024sqanti3
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L17
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11093726#L3,L17
+    quote: 'Liudmyla Kondratova, Pedro Salguero, Jorge Mestre-Tomás, Rocío Amorín, Eva Estevan-Morió, Tianyuan
+      Liu, Adalena Nanni, Lauren McIntyre, Elizabeth Tseng, Ana Conesa
+
+      '
+  confidence: high
+  note: "tier: authorship overlap between an evaluation and the methods it evaluates. The author lines are\
+    \ at line L3 of each of the three documents: PMC11093726 for the tool, PMC11543605 for the consortium paper\
+    \ and PMC12047274 for the follow-up; the quoted span is from the tool's line and omits Pardo-Palacios,\
+    \ who appears earlier on it. The five names are the whole intersection of the tool's and the consortium's\
+    \ author lines, taken name by name with accents folded; an earlier version of this record said four. L17,\
+    \ where the tool's own paper calls itself the evaluation engine of that benchmark, was added to the anchor\
+    \ so the claim does not rest on an author list alone. Two bounds on what this record may be used for. The\
+    \ consortium's own methods put the tool's categories behind the evaluation of submitted models in the reference-based\
+    \ challenge; for the reference-free challenge the only place the corpus text ties the tool to the submissions\
+    \ is a figure caption, so this record does not cover it. And the consortium did not run that tool's filter\
+    \ on submissions: across the whole body of that paper, as this corpus carries it, the word turns up three\
+    \ times and never once on the submissions: once advising future annotators to apply a transcript-level\
+    \ filter, once describing what a genome-browser track could be filtered by, and once as an indel tolerance\
+    \ in the intron-chain comparison. An earlier version of this record said the software classified and filtered\
+    \ every model, and the filtering half is unsupported. The consortium states that evaluation was done by\
+    \ organisers who had not submitted predictions (existing record CAT-024), which addresses tool submission\
+    \ and not the evaluation framework. Within the reference-based challenge, then, the structural-category\
+    \ counts the chapter quotes all come out of one group's classifier; for the reference-free challenge no\
+    \ such statement is anchored here. \n"
+- id: CAT-341
+  claim: 'Reads from transcription an annotation does not contain do not simply go missing. When transcripts
+    classed as noise in the CHESS assemblies of GTEx were simulated alongside real ones and all of it quantified
+    against the fixed CHESS 2.2 catalogue, StringTie2, Salmon and kallisto each reported abundances for the
+    annotated transcripts averaging 20 per cent lower than the same methods gave on noise-free samples of the
+    same design.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC7849408
+    title: Effects of transcriptional noise on estimates of gene and transcript expression in RNA sequencing
+      experiments
+    authors: Varabyou, A.; Salzberg, S. L.; Pertea, M.
+    journal: Genome Research
+    year: 2021
+    doi: 10.1101/gr.266213.120
+    bibkey: varabyou2021noise
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L33,L71
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7849408#L33,L71
+    quote: we observed reported abundances to be, on average, 20% lower than the estimate in the absence of
+      noise
+  confidence: high
+  note: "tier: method benchmark against simulated ground truth. What varied is the data, not the catalogue:\
+    \ the annotation was held fixed at the CHESS 2.2 assembly-tailored human catalogue on GRCh38.12 primary\
+    \ chromosomes (L71), and noisy transcription was added to or withheld from the simulated reads. So this\
+    \ measures what transcription outside an annotation does to quantification against it, not what a larger\
+    \ annotation costs, and a chapter citing it for the latter would be overreading it. Truth: three hypothetical\
+    \ tissues of ten samples each, single-end 101 bp reads simulated with Polyester at a 0.4 per cent error\
+    \ rate (L67); the 20 per cent figure is plotted in that paper's Supplemental Fig. S6. The reason the authors\
+    \ give is hedged as a suspicion on the same line, and at L42 they report that the two alignment-free methods\
+    \ misallocated reads to annotated isoforms that were not expressed while StringTie2 instead assembled novel\
+    \ low-abundance models, so the mechanism is not the same for all three. This is the measurement CHESS 3\
+    \ cites when excluding non-functional transcripts (CAT-381), and its first author is CHESS 3's first author,\
+    \ so the policy and its evidence are not independent. A second stake this record previously left out: the\
+    \ entry for StringTie2 in that paper's reference list at L93 runs to six names, the last two of them Salzberg\
+    \ and Pertea, who are two of this paper's three authors. So the method that comes out of the comparison\
+    \ best is the authors' own. \n"
+  figure_idea: 'One locus quantified twice, once from reads drawn only from its annotated isoforms and once
+    with reads from unannotated transcription added, showing where the extra reads land and what happens to
+    the annotated isoforms'' estimates.
+
+    '
+- id: CAT-342
+  claim: 'The same benchmark shows the damage is method-specific rather than general: adding that unannotated
+    transcription to the simulated data raised kallisto''s false-positive transcript calls from a mean of 34,316
+    to over 51,000 (a false-positive rate of 12 to 18 per cent) and Salmon''s from 21,546 to 36,677 (8 to 13
+    per cent), while StringTie2 rose least, from 18,844 to 23,494 (7 to 8 per cent).
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC7849408
+    title: Effects of transcriptional noise on estimates of gene and transcript expression in RNA sequencing
+      experiments
+    authors: Varabyou, A.; Salzberg, S. L.; Pertea, M.
+    journal: Genome Research
+    year: 2021
+    doi: 10.1101/gr.266213.120
+    bibkey: varabyou2021noise
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L27
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7849408#L27
+    quote: but these had a much greater increase of ∼70% (μ = 36,677; FPR = 13%)
+  confidence: high
+  note: "tier: method benchmark against simulated ground truth. Denominator: transcripts reported as expressed\
+    \ per simulated sample, against the simulated truth, with the CHESS 2.2 annotation held fixed as in CAT-341;\
+    \ the rates are means over the thirty simulated samples and the per-arm rates are in the paper's Supplemental\
+    \ Figs. S7 and S8. Note that every method produced thousands of false-positive transcripts even with no\
+    \ noise at all, which is the figure a chapter arguing about inclusion rules should quote alongside the\
+    \ increase. StringTie2, the method with both the fewest false positives and the smallest increase, is the\
+    \ authors' own: its entry in that paper's reference list at L93 ends in Salzberg and Pertea, two of the\
+    \ three names on this paper. \n"
+- id: CAT-346
+  claim: 'Within a single annotation, quantification accuracy falls as a gene accumulates annotated isoforms:
+    scoring simulated reads against GENCODE v25, of whose 198,093 annotated transcripts 92,139 passed the expression
+    filter, with transcripts binned by their gene''s isoform count into groups of 1-5, 6-10, 11-15 and more
+    than 15, accuracy fell across those bins for the eight methods tested, the smallest loss being Cufflinks''
+    at 0.013 of R2 and 0.057 of mean absolute relative difference and the largest eXpress'' at 0.056 of R2.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC5547501
+    title: Evaluation and comparison of computational tools for RNA-seq isoform quantification
+    authors: Zhang, C.; Zhang, B.; Lin, L. L.; Zhao, S.
+    journal: BMC Genomics
+    year: 2017
+    doi: 10.1186/s12864-017-4002-1
+    bibkey: zhang2017isoformtools
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L31,L61
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5547501#L31,L61
+    quote: There was a solid trend that the quantification accuracy decreased as the number of isoforms increased
+  confidence: high
+  note: "tier: method benchmark against simulated ground truth. Truth: an RSEM simulation of fifty million\
+    \ paired-end reads drawn from the read distribution of the HBRR-C4 brain reference sample (L43), quantified\
+    \ by eight method configurations. This is a stratification within one annotation, not the same data quantified\
+    \ against a larger and a smaller transcript set, so it bears on the mechanism rather than on catalogue\
+    \ size directly. The eXpress figure for mean absolute relative difference is truncated in the corpus text,\
+    \ which reads 'MARDS increased by 0.', so only its R2 change can be quoted. These authors overlap with\
+    \ those of CAT-358 and CAT-359 (Zhang and Zhao), so the two results are not independent. At L85 these authors\
+    \ set their result against an earlier one from Kanitz and colleagues, in which accuracy had shown no clear\
+    \ downward trend with either count, and they put the disagreement down to that study's simulator picking\
+    \ its expressed transcripts at random so that short ones dominated. That third result sides against this\
+    \ record and with CAT-347, and no record in this file carries it, so it needs a claim of its own before\
+    \ any chapter sentence calls the isoform-count question settled. \n"
+  figure_idea: 'Accuracy on the vertical axis against the number of annotated isoforms per gene on the horizontal,
+    one line per quantifier, so the slope is the cost of annotation density and the spread between lines is
+    the cost of tool choice.
+
+    '
+- id: CAT-347
+  claim: "A second benchmark on the same question reached the opposite conclusion: testing which structural\
+    \ properties separated, for each method in each of two tissues, the 2000 transcripts furthest from the\
+    \ true counts from all the rest, with Kolmogorov-Smirnov tests Bonferroni-corrected across methods and\
+    \ properties, those authors found the number of sibling isoforms far less important than transcript length\
+    \ or exon count for every method except a naive read-proportioning baseline. \n"
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC8145802
+    title: Comparative evaluation of full-length isoform quantification from RNA-Seq
+    authors: Sarantopoulou, D.; Brooks, T. G.; Nayak, S.; Mrčela, A.; Lahens, N. F.; Grant, G. R.
+    journal: BMC Bioinformatics
+    year: 2021
+    doi: 10.1186/s12859-021-04198-1
+    bibkey: sarantopoulou2021comparative
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L58,L59
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8145802#L58,L59
+    quote: the number of sibling isoforms (other isoforms of the same gene) is far less relevant than the length
+      or number of exons
+  confidence: high
+  note: "tier: method benchmark against simulated ground truth. Truth: simulated mouse hippocampus and liver\
+    \ data built to carry polymorphisms, intron signal and non-uniform coverage, scored against the Ensembl\
+    \ GRCm38 annotation (L112). The 2000-transcript foreground is defined in the body at L58, which this record\
+    \ now cites in place of the figure legend at L60; the legend's own wording that isoform number is considerably\
+    \ less important stays uncited, and L59 carries the same finding in the body. This contradicts CAT-346\
+    \ directly, and the two sets of authors share nobody. The simulated truth, however, is not third-party\
+    \ to this paper: the reads were produced with the BEERS simulator in modified form, and that simulator's\
+    \ reference entry at L132 carries Grant and Lahens, two of the names on this paper; the procedure itself\
+    \ is the one from an earlier study of theirs, cited at L94 and listed at L120. CAT-348 and CAT-388 rest\
+    \ on the same truth. The accompanying figure legend (L64) adds that accuracy did not progressively decrease\
+    \ with isoform number for any method but the baseline, the exception being single-isoform genes. Chapter\
+    \ 1 records other results from this paper as FND-239 and FND-240 on different lines. \n"
+- id: CAT-348
+  claim: 'How little it can take to move a gene''s expression between its isoforms was measured on real data:
+    at one highly expressed two-isoform gene only two reads were unambiguous between the isoforms, and the
+    inclusion of a single read made kallisto and RSEM disagree by 137 counts against zero, a disagreement that
+    disappeared when that read was removed.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC8145802
+    title: Comparative evaluation of full-length isoform quantification from RNA-Seq
+    authors: Sarantopoulou, D.; Brooks, T. G.; Nayak, S.; Mrčela, A.; Lahens, N. F.; Grant, G. R.
+    journal: BMC Bioinformatics
+    year: 2021
+    doi: 10.1186/s12859-021-04198-1
+    bibkey: sarantopoulou2021comparative
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L88
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8145802#L88
+    quote: the inclusion of a single read causes kallisto and RSEM to disagree by 137 counts to 0
+  confidence: high
+  note: 'tier: worked example from real data rather than a distributional result. The authors present it as
+    an edge case they isolated, not as a typical magnitude, and the chapter should say so. It is the clearest
+    available illustration of why two near-identical models split a gene''s estimate. Two of this paper''s
+    authors, Grant and Lahens, wrote the simulator that defines the ground truth for the rest of its results,
+    which is recorded at CAT-347 and CAT-388; this particular example is from real data and so does not depend
+    on it.
+
+    '
+- id: CAT-349
+  claim: 'Where everything but the annotation is held constant, the larger annotation was the more accurate.
+    Quantifying the same RNA-seq data with Salmon against Araport11 (about 48,400 transcripts) and against
+    AtRTD2 (about 82,000) and scoring both against splicing ratios measured by high resolution RT-PCR for 127
+    alternative splicing events in 62 Arabidopsis genes, 762 data points in all, the smaller annotation gave
+    correlations of 0.374 Pearson and 0.565 Spearman against the larger one''s 0.722 and 0.804.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC5435985
+    title: A high quality Arabidopsis transcriptome for accurate transcript-level analysis of alternative splicing
+    authors: Zhang, R.; Calixto, C. P. G.; Marquez, Y.; Venhuizen, P.; Tzioutziou, N. A.; Guo, W.; Spensley,
+      M.; Entizne, J. C.; Lewandowska, D.; ten Have, S.; Frei dit Frey, N.; Hirt, H.; James, A. B.; Nimmo,
+      H. G.; Barta, A.; Kalyna, M.; Brown, J. W. S.
+    journal: Nucleic Acids Research
+    year: 2017
+    doi: 10.1093/nar/gkx267
+    bibkey: zhang2017atrtd2
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L62,L65
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5435985#L62,L65
+    quote: lower correlations of 0.374 (Pearson's) and 0.565 (Spearman's) were obtained with Araport11
+  confidence: high
+  note: "tier: transcript-level quantification benchmarked against RT-PCR measurements. The AtRTD2 figures\
+    \ are on L62; the Araport11 figures on L65. CAT-350 cites both of those lines as well, for the same four\
+    \ coefficients, and takes its own finding from L68 and L71. Held constant: the same reads, the same quantifier,\
+    \ the same events, the same experimental truth. Scope: Arabidopsis thaliana, recorded here as an annotation-policy\
+    \ case rather than as plant biology. AtRTD2 is the authors' own transcriptome, so the comparison is not\
+    \ neutral between the two annotations, and at L68 the same authors state that their correlations with AtRTD2\
+    \ came out below those they had obtained with AtRTD1, citing their earlier AtRTD1 publication for that\
+    \ comparison rather than running an AtRTD1 arm on these reads, which is recorded as CAT-389 and which stops\
+    \ this being read as larger annotations being better in general. AtRTD1 is only slightly the smaller of\
+    \ the two: that paper's own Table 1 at L51 gives it 74,216 transcripts over 33,625 genes against AtRTD2's\
+    \ 82,190 over 34,212, the AtRTD1 total footnoted at L58 as merged and non-redundant. The source writes\
+    \ the two annotation sizes as 'ca. 48.4k' and '~82k' transcripts rather than in full. The named mechanism\
+    \ is omission: at TRFL6 the intron-4-retention transcript is about 30 per cent of the gene's expressed\
+    \ isoforms and is absent from Araport11, and at RVE2 a premature-termination transcript making up about\
+    \ 80 per cent of expression at one time point is absent from both TAIR10 and Araport11. \n"
+  figure_idea: 'Two scatter plots of measured against estimated splicing ratio for the same events, one per
+    annotation, with the regression line and the correlation printed on each, so the cost of the missing models
+    is the scatter.
+
+    '
+- id: CAT-350
+  claim: "In the same benchmark, editing where transcripts start and end moved the result substantially, though\
+    \ by less than changing the annotation had and by much less on one of the two coefficients: padding every\
+    \ transcript out to the longest model at its locus raised agreement with RT-PCR on the same 127 events\
+    \ to 0.937 Pearson and 0.864 Spearman, up from the unpadded set's 0.722 and 0.804, which had themselves\
+    \ stood against the smaller annotation's 0.374 and 0.565; and at CRY2 the padding shifted one measured\
+    \ alternative-3' splice-site ratio by ten-fold relative to the unpadded AtRTD2 and to Araport11. \n"
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC5435985
+    title: A high quality Arabidopsis transcriptome for accurate transcript-level analysis of alternative splicing
+    authors: Zhang, R.; Calixto, C. P. G.; Marquez, Y.; Venhuizen, P.; Tzioutziou, N. A.; Guo, W.; Spensley,
+      M.; Entizne, J. C.; Lewandowska, D.; ten Have, S.; Frei dit Frey, N.; Hirt, H.; James, A. B.; Nimmo,
+      H. G.; Barta, A.; Kalyna, M.; Brown, J. W. S.
+    journal: Nucleic Acids Research
+    year: 2017
+    doi: 10.1093/nar/gkx267
+    bibkey: zhang2017atrtd2
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L62,L65,L68,L71
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5435985#L62,L65,L68,L71
+    quote: Spearman's rank correlation and Pearson's correlation coefficients 0.864 and 0.937, respectively
+  confidence: high
+  note: 'tier: transcript-level quantification benchmarked against RT-PCR measurements. The two coefficients
+    do not agree about how the padding compares with the annotation change. Working the two gains out: in Pearson
+    the padding is roughly three-fifths the size of the annotation change, in Spearman nearer a quarter. Lines
+    L62 and L65, which carry the annotation comparison, are also the anchor of CAT-349; that record owns the
+    annotation finding and this one the end-coordinate finding from L68 and L71. An earlier version of this
+    claim said padding moved the result almost as far as changing the annotation had, which is too strong in
+    Pearson and wrong in Spearman. Trimming instead of padding raised the Spearman correlation to 0.824 but
+    dropped the Pearson to 0.421 (L69), so the two coefficients disagree about trimming. The padding is an
+    edit to the annotation made by the authors of that annotation for this purpose.  Line L68 is also the anchor
+    of CAT-389, which quotes a different span of it for the comparison with the earlier transcriptome.
+
+    '
+- id: CAT-352
+  claim: "Choosing the larger of two human annotations also lowered accuracy in a splicing benchmark scored\
+    \ against RT-PCR: estimates made from Ensembl release 75 were less accurate for every method than those\
+    \ made from RefSeq, with the largest drop for the transcript-quantification-based method, and restricting\
+    \ Ensembl to its coding sequences lifted that method's accuracy significantly under either of the two quantifiers\
+    \ it was run with, the effect being largest in the empty-vector arm, without closing the gap to two rival\
+    \ methods under Ensembl. The two arms were not scored on identical event sets, the RefSeq arm on 60 validated\
+    \ events and the Ensembl arm on the 91 common to all approaches, with 64 left after the coding-only restriction.\
+    \ \n"
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC4536314
+    title: Leveraging transcript quantification for fast computation of alternative splicing profiles
+    authors: Alamancos, G. P.; Pagès, A.; Trincado, J. L.; Bellora, N.; Eyras, E.
+    journal: RNA
+    year: 2015
+    doi: 10.1261/rna.051557.115
+    bibkey: alamancos2015suppa
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L26,L28,L49
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4536314#L26,L28,L49
+    quote: we observed a general decrease of accuracy in all methods with a bigger drop in the performance
+      of SUPPA
+  confidence: high
+  note: 'tier: splicing-ratio estimates benchmarked against RT-PCR-validated events. Truth: 163 exon-skipping
+    events validated by RT-PCR in MDA-MB-231 cells under ESRP1 overexpression and empty vector, of which 60
+    were present in RefSeq and 91 common to all approaches under Ensembl (L26 and L28). Because the event sets
+    differ between arms, this is not a strictly matched comparison. Those authors attribute the drop to incomplete
+    transcript annotation in Ensembl rather than to its size, which is the opposite reading from the chapter''s.
+    SUPPA is the authors'' own tool and it is the method that suffered most. The per-method accuracy values
+    are in that paper''s Table 1 and supplemental figures.  Shares line L49 with CAT-354, which quotes a different
+    span of it for the two annotations'' gene and transcript counts; this record takes the event counts per
+    arm.
+
+    '
+- id: CAT-354
+  claim: 'The two annotations in that comparison differed by nearly three-fold: Ensembl release 75 on hg19
+    contributed 37,494 genes and 135,521 transcripts, yielding 66,577 splicing events, against 25,937 genes
+    and 48,566 transcripts for the RefSeq NM_ and NR_ set, yielding 16,714 events, after both were restricted
+    to autosomes and sex chromosomes.
+
+    '
+  topic: how a catalogue defines what it includes
+  source:
+    doc_id: PMC4536314
+    title: Leveraging transcript quantification for fast computation of alternative splicing profiles
+    authors: Alamancos, G. P.; Pagès, A.; Trincado, J. L.; Bellora, N.; Eyras, E.
+    journal: RNA
+    year: 2015
+    doi: 10.1261/rna.051557.115
+    bibkey: alamancos2015suppa
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L49
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4536314#L49
+    quote: 37,494 genes and 135,521 transcripts were obtained for the Ensembl annotation, while 25,937 genes
+      and 48,566 transcripts were obtained for the RefSeq annotation
+  confidence: high
+  note: 'tier: catalogue sizes as used in a benchmark. The inclusion rule is stated for RefSeq (manually curated
+    NM_ and NR_ transcripts only, so the automated XM_ models are excluded) and by release for Ensembl; the
+    event counts are what SUPPA derived from each.  Shares line L49 with CAT-352, which quotes a different
+    span of it for the accuracy comparison and the per-arm event counts.
+
+    '
+- id: CAT-355
+  claim: 'A gene-level benchmark against three independent ground truths also favoured the smaller annotation:
+    quantifying the SEQC reference RNA samples and scoring against TaqMan RT-PCR values for over 800 matched
+    genes, against the titration monotonicity built into the sample mixtures and against microarray measurements
+    of the same RNA, the conservative RefSeq models beat the more comprehensive Ensembl release 100, and the
+    normalisation method made no difference to the gap.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC8969366
+    title: Impact of gene annotation choice on the quantification of RNA-seq data
+    authors: Chisanga, D.; Liao, Y.; Shi, W.
+    journal: BMC Bioinformatics
+    year: 2022
+    doi: 10.1186/s12859-022-04644-8
+    bibkey: chisanga2022annotationchoice
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L12,L32
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8969366#L12,L32
+    quote: the use of RefSeq gene annotation models led to better quantification accuracy
+  confidence: high
+  note: 'tier: gene-level quantification benchmarked against RT-PCR, titration truth and microarray data. Annotations:
+    Ensembl release 100 of April 2020, RefSeq release 109.20200815 of August 2020, and an April 2015 RefSeq
+    annotation, all on GRCh38 (L31 to L34). This is gene-level quantification, so it bears on the chapter''s
+    claim that a maximal annotation helps gene-level read assignment, and contradicts it. The correlation coefficients
+    and mean squared errors themselves are in that paper''s Figs. 5 to 7 rather than in the text. The best-performing
+    annotation is the one built into the authors'' own Rsubread package (L34), which they note differs from
+    NCBI''s original by collapsing overlapping exons of the same gene. What this note previously left out is
+    that the mapping and counting software is theirs as well: the two reference entries at L110 and L111, for
+    featureCounts and for the Rsubread package, both read Liao, Smyth and Shi, and two of those three names
+    are on this paper. Every moving part of the comparison except the data is therefore the authors'' own.  Shares
+    line L32, which is the provenance of the Ensembl release, with CAT-360, CAT-361 and existing record CAT-218;
+    each cites it to identify the same release and takes its finding from other lines.
+
+    '
+- id: CAT-357
+  claim: "Extending a reference with transcripts discovered in the sample itself did not degrade the quantification\
+    \ of the transcripts already in it, but the two arms of that test measure different things. Inside the\
+    \ tool's own pipeline, what the authors say their results suggest is that discovery made the abundance\
+    \ estimates of already-annotated isoforms steadier rather than closer to the truth: repeated analyses of\
+    \ one dataset agreed better with each other, and that agreement rose with the novel-discovery-rate threshold.\
+    \ Handing the same extended annotations to quantification-only tools instead reduced their error on annotated\
+    \ transcripts. The experiment that set this up ran on synthetic spike-in RNAs from whose annotation entries\
+    \ had been struck on purpose, so the quantity it puts a number on is how much of a deliberate gap gets\
+    \ filled, not what it costs to hold models the sample does not contain, and on that same setup line the\
+    \ authors warn that the more sensitively a pipeline discovers, the more false transcripts it lets in. \n"
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: bio_b55d14c66e9f
+    title: Context-Aware Transcript Quantification from Long Read RNA-Seq data with Bambu
+    authors: Chen, Y.; Sim, A.; Wan, Y. K.; Yeo, K.; Lee, J. J. X.; Ling, M. H.; Love, M. I.; Göke, J.
+    journal: Nature Methods
+    year: 2023
+    doi: 10.1038/s41592-023-01908-w
+    bibkey: chen2023context
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L43,L44
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_b55d14c66e9f#L43,L44
+    quote: transcript discovery reduces the quantification error of annotated transcripts
+  confidence: high
+  note: "tier: method benchmark reported by the tool's own authors. The supporting measurements are in that\
+    \ paper's Figure 3f-g and Supplementary Figures 2 to 5, so no effect size is quotable from the text. The\
+    \ lines read were the bioRxiv preprint, which is why preprint is set even though the DOI is the journal\
+    \ version's. Chapter 5 records other results from this paper as LR-084 and LR-097. Read against CAT-341,\
+    \ the two results are compatible only because the added models here are ones the sample's own reads support.\
+    \ An earlier version of this claim merged the two arms and restated the tool's own reproducibility result\
+    \ as accuracy, and dropped both setup qualifiers. Line L44, which carries both results, opens by saying\
+    \ the results suggest rather than show and names no dataset, so the spike-in setup and the false-positive\
+    \ warning are attributed here to L43, where they are stated. L43 was added to the anchor for that; it is\
+    \ shared with CAT-320, which quotes a different span of it and owns the missing-isoform and estimation-error\
+    \ finding, while this record's own finding is on L44. \n"
+- id: CAT-358
+  claim: 'How much unique assignability an annotation costs has been measured across three human gene models
+    on the same reads: mapping the sixteen Human Body Map 2.0 tissue libraries at 75 base pairs to the transcriptome
+    alone left on average 6.9 per cent of reads multiply mapped under Ensembl against 1.4 per cent under RefGene
+    and 1.8 per cent under the UCSC models.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC4339237
+    title: A comprehensive evaluation of ensembl, RefSeq, and UCSC annotations in the context of RNA-seq read
+      mapping and gene quantification
+    authors: Zhao, S.; Zhang, B.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/s12864-015-1308-8
+    bibkey: zhao2015annotations
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L21,L23,L27
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4339237#L21,L23,L27
+    quote: an average of 6.9%, 1.4%, and 1.8% of reads were multiple-mapped reads in Ensembl, RefGene, and
+      UCSC gene models
+  confidence: high
+  note: "tier: read-mapping measurement across annotations on one dataset. The source gives no release or version\
+    \ for any of the three annotations, only that the GTF files were downloaded from the UCSC genome browser,\
+    \ which is on L97 with the 75-base read length, while L98 is where the genome build sits, written GRCH37.3\
+    \ in that paper, so the counts cannot be tied to a dated release. Those authors' stated reason, that a\
+    \ more comprehensive annotation annotates more genes and isoforms and so creates more ambiguity, is on\
+    \ the same line and is an explanation rather than a measurement. The anchor now cites L23, where the transcriptome-only\
+    \ counting mode is defined in the body and the 75-base read length given, in place of the figure legend\
+    \ at L24. \n"
+  figure_idea: 'Share of reads that are uniquely assignable on the vertical axis against the number of transcripts
+    in the annotation on the horizontal, one point per annotation, which is the chapter''s trade-off in one
+    panel.
+
+    '
+- id: CAT-359
+  claim: 'The same comparison measured how far gene-level estimates move with the annotation: of the 21,958
+    genes common to RefGene, Ensembl and UCSC, only 16.3 per cent received identical counts from RefGene and
+    Ensembl, 28.1 per cent differed by 5 per cent or more, and 2038 genes, 9.3 per cent of the common set,
+    differed by 50 per cent or more, with about 20 per cent of the common genes unexpressed in both.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC4339237
+    title: A comprehensive evaluation of ensembl, RefSeq, and UCSC annotations in the context of RNA-seq read
+      mapping and gene quantification
+    authors: Zhao, S.; Zhang, B.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/s12864-015-1308-8
+    bibkey: zhao2015annotations
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L39
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4339237#L39
+    quote: Identical counts were obtained for only 16.3% of genes. Approximately 28.1% of genes’ expression
+      levels differed by 5% or higher
+  confidence: high
+  note: 'tier: same reads quantified against two annotations, no external truth. The source writes ''9.3% of
+    genes (equivalent to 2038)'' just after the words ''among them'', which reads as 9.3 per cent of the 28.1
+    per cent subset, but 2038 is 9.3 per cent of 21,958 and would be a far larger share of that subset, so
+    the percentage belongs to the whole common set, and the matching UCSC comparison, further down that line,
+    states its own figure against every gene the sets have in common. An earlier version of this note opened
+    with a sentence fragment that had collided with the next sentence. There is no ground truth here: the two
+    sets of counts are compared with each other, so this bounds reproducibility rather than accuracy. The source
+    is internally inconsistent about the size of the common gene set, giving 21,958 on L8 and L39 and 21,598
+    on L37. Shares both authors with CAT-346''s source.  This record shares its only anchor, PMC4339237 L39,
+    with existing record CAT-217, and the two state the same figures from it: the 21,958 common genes, the
+    16.3 per cent identical, the 28.1 per cent differing by five per cent or more and the 2,038 differing by
+    fifty or more. Their quotes overlap on that sentence, so the two are one finding recorded twice rather
+    than the legitimate shared-line case SCHEMA allows, and the orchestrator should keep one; CAT-217 additionally
+    cites a second line.
+
+    '
+- id: CAT-360
+  claim: 'A larger annotation can also lose reads outright rather than merely spread them: counting fragments
+    to genes in the SEQC libraries, both the Ensembl release 100 and the August 2020 RefSeq annotations left
+    more fragments unassigned than the smaller April 2015 RefSeq set, both because fragments overlapped no
+    annotated exon and because they fell on exons shared between overlapping genes.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC8969366
+    title: Impact of gene annotation choice on the quantification of RNA-seq data
+    authors: Chisanga, D.; Liao, Y.; Shi, W.
+    journal: BMC Bioinformatics
+    year: 2022
+    doi: 10.1186/s12859-022-04644-8
+    bibkey: chisanga2022annotationchoice
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L32,L33,L34,L66
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8969366#L32,L33,L34,L66
+    quote: the use of Ensembl and RefSeq-NCBI annotations led to more fragments being unassigned due to the
+      assignment ambiguity
+  confidence: high
+  note: 'tier: read-assignment measurement across annotations on one dataset. The per-library percentages are
+    in that paper''s Additional file 1 Figs. S5 and S7, so the direction is quotable and the magnitudes are
+    not. The failure to overlap any gene is the surprising half, since the larger annotations contain more
+    genes; those authors read it as the smaller set covering more genuinely transcribed sequence. The whole
+    measurement rests on featureCounts'' assignment behaviour, and featureCounts and the Subread aligner are
+    the authors'' own: two entries in that paper''s reference list, L110 and L111, both read Liao, Smyth and
+    Shi, and two of those names are on this paper. This note previously recorded no stake at all.  Shares line
+    L32 with CAT-355, CAT-361 and existing record CAT-218, and lines L33 and L34 with CAT-218; those lines
+    are the provenance of the three annotation releases, and each record takes its finding elsewhere.
+
+    '
+- id: CAT-361
+  claim: 'Part of that ambiguity is traceable to one biotype: about 6 per cent of fragments were assigned to
+    pseudogenes under Ensembl release 100 against under 1 per cent under either RefSeq annotation, which those
+    authors attribute to the far larger number of pseudogenes Ensembl annotates.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC8969366
+    title: Impact of gene annotation choice on the quantification of RNA-seq data
+    authors: Chisanga, D.; Liao, Y.; Shi, W.
+    journal: BMC Bioinformatics
+    year: 2022
+    doi: 10.1186/s12859-022-04644-8
+    bibkey: chisanga2022annotationchoice
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L32,L68
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8969366#L32,L68
+    quote: significantly more fragments were assigned to pseudogenes in Ensembl
+  confidence: high
+  note: 'tier: read-assignment measurement across annotations on one dataset. The two percentages are embedded
+    in LaTeX markup in the corpus text, as ''$$\sim 6$$'' and ''$$<1$$'', which is why the audit quote stops
+    before them; both were read in place on L68. The supporting plot is that paper''s Additional file 1 Fig.
+    S12. This is a concrete example of an inclusion decision about a biotype changing where reads go. The counting
+    is done by the authors'' own tools: the entries for featureCounts and for the Rsubread package, at L110
+    and L111 of that paper''s reference list, both read Liao, Smyth and Shi, and two of those names are on
+    this paper. This note previously recorded no stake at all.  Shares line L32, the provenance of the Ensembl
+    release, with CAT-355, CAT-360 and existing record CAT-218.
+
+    '
+- id: CAT-367
+  claim: 'The two measurements of this effect disagree about its size and the later one says why: where the
+    earlier comparison found only 44 per cent of loss-of-function calls agreeing between RefSeq and Ensembl,
+    this study put the conflicting fraction at about 30 per cent, and attributes the difference to a different
+    annotation tool and to both genesets having changed substantially between the releases used.
+
+    '
+  topic: annotation-dependence of a reported result
+  source:
+    doc_id: PMC4502323
+    title: Comparison of GENCODE and RefSeq gene annotation and the impact of reference geneset on variant
+      effect prediction
+    authors: Frankish, A.; Uszczynska, B.; Ritchie, G. R.; Gonzalez, J. M.; Pervouchine, D.; Petryszak, R.;
+      Mudge, J. M.; Fonseca, N.; Brazma, A.; Guigo, R.; Harrow, J.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/1471-2164-16-S8-S2
+    bibkey: frankish2015gencoderefseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L45
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4502323#L45
+    quote: Our own observation is that approximately 30% of LoF variant calls are in conflict
+  confidence: high
+  note: 'tier: reconciliation of two measurements of the same quantity. The 30 per cent is non-concordance,
+    which these authors define to include both discordant and set-unique calls, so it is not the complement
+    of the earlier 44 per cent agreement; the chapter should not subtract one from the other. This record shares
+    the anchor PMC4502323 L45 with existing record CAT-216, whose quote is a substring of this one''s and whose
+    claim states the same two figures and the same reconciliation, so the two are one finding recorded twice
+    rather than the legitimate shared-line case SCHEMA allows; the orchestrator should keep one, and CAT-216
+    additionally carries the class-dependence figures. The same line reports that coding variants were over
+    90 per cent concordant in all conditions while non-coding and untranslated-region variants reached 56 per
+    cent discordance, so the headline number depends heavily on which variant class is counted.
+
+    '
+- id: CAT-369
+  claim: 'Restricting a clinical test to one transcript per gene has a measurable diagnostic cost: integrating
+    alternative transcripts for 292 neonatal epilepsy genes with RNA-seq data showed that 89 of them, 30 per
+    cent, carry coding sequence expressed in brain outside their primary transcript, across 147 regions and
+    15,713 bases that are non-coding in the primary transcripts those clinical tests analyse, with at least
+    five of those genes carrying already-reported pathogenic variants in such regions.
+
+    '
+  topic: annotation-dependence of a reported result
+  source:
+    doc_id: '37046564'
+    title: 'Pitfalls of clinical exome and gene panel testing: alternative transcripts'
+    authors: Bodian, D. L.; Kothiyal, P.; Hauser, N. S.
+    journal: Genetics in Medicine
+    year: 2019
+    doi: 10.1038/s41436-018-0319-7
+    bibkey: pitfalls2019alttranscripts
+    metadata_source: crossref
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/37046564#L1
+    quote: We found brain-expressed alternative coding regions in 89 (30%) of 292 neonatal epilepsy genes
+  confidence: high
+  note: "tier: measurement of what a restricted transcript set omits, against RNA-seq expression in the relevant\
+    \ tissue. Read as abstract only, so the panels compared, the RNA-seq source and the expression threshold\
+    \ are not recorded here. Re-analysing 44 patient genomes with alternative transcripts included recovered\
+    \ the pathogenic variant in the epilepsy case and added two variants of uncertain significance across 43\
+    \ controls, which is the same abstract's own bound on the false-positive cost of widening the set. Its\
+    \ doc_id is quoted here as a string: the research file carried it unquoted, so PyYAML read it as an integer\
+    \ and scripts/merge_blocks.py raised a TypeError when it sorted anchor keys. Chapter 7 owns diagnostic\
+    \ yield; what is recorded here is the dependence of the result on which transcripts the test annotates.\
+    \ \n"
+- id: CAT-379
+  claim: 'A second gate is length, with a threshold chosen from another catalogue''s distribution: any predicted
+    protein shorter than one-fifth of the longest protein at its locus was deemed non-functional and removed
+    unless independent evidence said otherwise, a cut-off those authors set by analysing protein lengths in
+    RefSeq.
+
+    '
+  topic: how a catalogue defines what it includes
+  source:
+    doc_id: PMC10614308
+    title: 'CHESS 3: an improved, comprehensive catalog of human genes and transcripts based on large-scale
+      expression data, phylogenetic analysis, and protein structure'
+    authors: Varabyou, A.; Sommer, M. J.; Erdogdu, B.; Shinder, I.; Minkin, I.; Chao, K. H.; Park, S.; Heinz,
+      J.; Pockrandt, C.; Shumate, A.; Rincon, N.; Puiu, D.; Steinegger, M.; Salzberg, S. L.; Pertea, M.
+    journal: Genome Biology
+    year: 2023
+    doi: 10.1186/s13059-023-03088-4
+    bibkey: varabyou2023chess3
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L44
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10614308#L44
+    quote: we chose a threshold of one-fifth the maximum length at a locus, and any protein shorter than that
+      was considered non-functional and removed
+  confidence: high
+  note: 'tier: catalogue''s own stated inclusion rule. The premise, that severely truncated proteins are highly
+    unlikely to be functional, is stated by those authors as an assumption on the same line, not as a result.
+    The catalogue ships the transcripts this rule removes as a separate set (L45), so the filter is reversible
+    by a user who disagrees with it. This record shares the anchor PMC10614308 L44 with existing record CAT-173,
+    whose quote is a longer version of this one''s and whose claim states the same threshold, the same provenance
+    and the same untested assumption, so the two are one finding recorded twice rather than the legitimate
+    shared-line case SCHEMA allows, and the orchestrator should keep one.
+
+    '
+- id: CAT-382
+  claim: 'What manual curation costs shows up as a limit on what can be checked: because expert annotation
+    reviews every read and builds every transcript model by hand, the manually curated gold standard for a
+    community long-read benchmark could cover only 50 human and 50 mouse loci, a ceiling set by the speed of
+    the process rather than by the data.
+
+    '
+  topic: who pays for annotation
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.;
+      Hunt, T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol,
+      I.; Bostan, H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani,
+      S.; Herwig, R.; Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.;
+      Pertea, M.; Ritchie, M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes,
+      I.; Berry, A. E.; Capella-Gutierrez, S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral,
+      L.; Garcia-Reyero, N.; Götz, S.; Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.;
+      Menor, C.; Mestre-Tomás, J.; Mudge, J. M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.;
+      Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman, L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth,
+      I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.; Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold,
+      B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman, G. M.; Mortazavi, A.; Conesa, A.; Brooks, A.
+      N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L206
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L206
+    quote: limits the number of loci that could be considered for the LRGASP project, with 50 human and 50
+      mouse loci being selected
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation. The same line claims very high sensitivity and
+    specificity for that manual process, which is the annotators'' own assessment and not a measurement against
+    an independent truth. This is the only quantitative consequence of curation cost found in this pass: no
+    person-year or cost-per-locus figure was located anywhere in the corpus. This record shares the anchor
+    PMC11543605 L206 with CAT-290 and the two quotes overlap on the same sentence while stating the same finding,
+    so they are one piece of evidence recorded twice rather than the legitimate shared-line case SCHEMA allows,
+    and the orchestrator should keep one.
+
+    '
+- id: CAT-386
+  claim: "Those authors also name a specific class of finding a minimal annotation forfeits: deep intronic\
+    \ variants, defined as those more than 100 base pairs from the nearest exon-intron boundary, may be missed\
+    \ altogether by the pipelines in routine use, or be found and then set aside as unimportant, and they suggest\
+    \ that an annotation reaching exons and splice sites that are used only rarely may bring out a possible\
+    \ functional role for variants that no annotation, or only a partial one, had covered. \n"
+  topic: annotation-dependence of a reported result
+  source:
+    doc_id: PMC12047247
+    title: Notable challenges posed by long-read sequencing for the study of transcriptional diversity and
+      genome annotation
+    authors: Monzó, C.; Frankish, A.; Conesa, A.
+    journal: Genome Research
+    year: 2025
+    doi: 10.1101/gr.279865.124
+    bibkey: monzo2025challenges
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L30
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12047247#L30
+    quote: may not be identified by standard variant annotation pipelines, or if identified may not be considered
+      significant
+  confidence: high
+  note: 'tier: review authors'' argument, with no count attached. The mechanism they go on to describe, a variant
+    shifting an exon''s inclusion rate and so the amount of functional transcript from a haploinsufficient
+    gene, is offered as a possibility, and the sentence that carries it is conditional throughout. An earlier
+    version of this claim turned the source''s double hedge into a capability, saying such annotation can reveal
+    that the variants matter, so the hedge is now in the claim where a reader can see it rather than only here.
+    Chapter 7 owns diagnostic yield; recorded here as the annotation-dependence of what a pipeline can see.
+
+    '
+- id: CAT-388
+  claim: "The controlled version of the question has been run with a known truth: removing from the annotation\
+    \ every isoform that was not expressed in the sample, so that the index held only real transcripts, improved\
+    \ accuracy marginally for the five methods that apportion ambiguous reads, Salmon, kallisto, RSEM, Cufflinks\
+    \ and a naive read-proportioning baseline, and sharply reduced it for HTSeq and featureCounts, which refuse\
+    \ to. \n"
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC8145802
+    title: Comparative evaluation of full-length isoform quantification from RNA-Seq
+    authors: Sarantopoulou, D.; Brooks, T. G.; Nayak, S.; Mrčela, A.; Lahens, N. F.; Grant, G. R.
+    journal: BMC Bioinformatics
+    year: 2021
+    doi: 10.1186/s12859-021-04198-1
+    bibkey: sarantopoulou2021comparative
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L66,L67
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8145802#L66,L67
+    quote: And removing the non-expressed isoforms has marginally increased accuracy for those methods
+  confidence: high
+  note: "tier: method benchmark against simulated ground truth, with the annotation varied and the data held\
+    \ constant. Truth: simulated mouse hippocampus and liver data carrying polymorphisms, intron signal and\
+    \ non-uniform coverage; accuracy is read off percentile plots of the absolute log fold change from the\
+    \ truth, so the word marginally is the authors' own and no effect size is given in the text. The setup\
+    \ is stated at L66: removing unexpressed isoforms shows how well a method handles them when they are present.\
+    \ Chapter 1 records the other arm of the same experiment, removal of the most-expressed isoform, as FND-239\
+    \ from L67 and L69. The annotation, Ensembl 75 on GRCm38, and the six third-party quantifiers are not these\
+    \ authors', but the truth and the seventh method are: the reads were produced with the BEERS simulator\
+    \ in modified form, and that simulator's reference entry at L132 carries Grant and Lahens, two of the names\
+    \ on this paper; the procedure is the one from an earlier study of theirs, cited at L94 and listed at L120;\
+    \ and the naive read-proportioning baseline is an implementation of their own (L34). An earlier version\
+    \ of this note presented this as the one comparison in the file with no stake anywhere. It cannot carry\
+    \ that, because of the stake just described. Whether some other record in the file is freer of stake was\
+    \ not settled in this pass and no ranking should be built on this note. The claim previously named four\
+    \ of the five apportioning methods, omitting the baseline. \n"
+  figure_idea: 'One axis for the four ambiguity-apportioning quantifiers and the two that refuse, showing which
+    way accuracy moves when unexpressed isoforms are taken out of the index: the two groups move in opposite
+    directions.
+
+    '
+- id: CAT-389
+  claim: "The group that built the larger of two plant transcriptomes reports it scoring below the one they\
+    \ had built before, and names a mechanism that is not size: the correlations they obtained with AtRTD2\
+    \ came out lower than those they had obtained with AtRTD1, for which they cite their earlier AtRTD1 publication\
+    \ rather than running an AtRTD1 arm on these reads, and they put the shortfall down to transcripts whose\
+    \ untranslated ends differ in length at either end, which their redundancy filters had let through on the\
+    \ strength of unique intron coordinates. \n"
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC5435985
+    title: A high quality Arabidopsis transcriptome for accurate transcript-level analysis of alternative splicing
+    authors: Zhang, R.; Calixto, C. P. G.; Marquez, Y.; Venhuizen, P.; Tzioutziou, N. A.; Guo, W.; Spensley,
+      M.; Entizne, J. C.; Lewandowska, D.; ten Have, S.; Frei dit Frey, N.; Hirt, H.; James, A. B.; Nimmo,
+      H. G.; Barta, A.; Kalyna, M.; Brown, J. W. S.
+    journal: Nucleic Acids Research
+    year: 2017
+    doi: 10.1093/nar/gkx267
+    bibkey: zhang2017atrtd2
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L68
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5435985#L68
+    quote: The correlations obtained with AtRTD2 were unexpectedly lower than those obtained with AtRTD1
+  confidence: high
+  note: "tier: unexpected result reported by the annotation's own authors. Nowhere in this paper is a correlation\
+    \ given for AtRTD1 at all, and the benchmark figure runs to four panels, one each for AtRTD2, for Araport11\
+    \ and for the trimmed and the padded versions of AtRTD2, so AtRTD1 has none (L63). The comparison is therefore\
+    \ a cross-reference by these authors to their own earlier publication rather than an arm run here alongside\
+    \ the rest, and what that earlier study measured it on was not checked in this pass; an earlier version\
+    \ of this claim implied such an arm existed. The two transcriptomes are also far closer in size than this\
+    \ note previously said: that paper's own Table 1 at L51 gives AtRTD1 74,216 transcripts, footnoted at L58\
+    \ as merged and non-redundant, over 33,625 genes, against AtRTD2's 82,190 over 34,212. What L45 gives as\
+    \ 33,673 is how many AtRTD1 transcripts ended up inside AtRTD2, which is not AtRTD1's own size, and the\
+    \ 33,625 in Table 1 is a gene count, not a transcript count. The explanation offered is the authors' own\
+    \ diagnosis, not a controlled test. CAT-350 also cites L68, for the event count stated there, and quotes\
+    \ a different span of it. Together with CAT-349 this says the operative variable was which models were\
+    \ present and how their ends were defined, not how many there were. \n"
