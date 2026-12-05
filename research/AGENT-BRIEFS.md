@@ -93,6 +93,27 @@ documents at `/fda/<id>/...`, trials at `/trials/`, proteins at `/proteins/`.
 A paper path on an FDA document gives "Document not found", which looks like
 the document is absent from the corpus and is not.
 
+### The tier lives inside the note, not in a top-level key
+
+Every chapter stores a record's strength-of-evidence tier as a `tier: ` sentence
+**inside the `note:` field**. There is no top-level `tier:` key anywhere in this
+book: chapters 9, 10 and 11 have 0, 0 and 0 of them, and 495, 366 and 253 tiers
+respectively.
+
+**On 2026-12-05 the orchestrator checked for the top-level key, found none, and
+told seven reviewers that chapter 11 declared no tier on any of its 316
+records.** Six were already working. Had they obeyed, they would have written
+fresh tiers over good ones at a rate of about 44 in every 46.
+
+The first reviewer to hand back had checked rather than believed, found all 46 of
+its records already tiered, judged them instead, and reported two that described
+the wrong experiment. That is the finding the bad instruction would have
+destroyed.
+
+**So: before writing a field a brief says is missing, look for it.** A brief's
+claim about the shape of the data is the orchestrator's reading, and the
+orchestrator reads with a script that can be pointed at the wrong key.
+
 ### Do not truncate a gate's output either
 
 The rule against piping a corpus read through `head` or `cut` has a second half

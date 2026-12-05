@@ -1,8 +1,25 @@
 # How chapter 11's review is dispatched, and the hole in how chapter 10's was
 
-316 records, **zero tiers declared on any of them**, 277 notes, 85 preprints
-(27 per cent, the highest share of any chapter). Seven reviewers over seven
-balanced id blocks, plus one pass whose only job is the cross-block matrix.
+316 records, 277 notes, 85 preprints (27 per cent, the highest share of any
+chapter). Seven reviewers over seven balanced id blocks, plus one pass whose
+only job is the cross-block matrix.
+
+**CORRECTION, and it was dispatched to seven agents before it was caught.** This
+note first said "zero tiers declared on any of them". That was wrong. **The tier
+lives inside the `note:` field as `tier: <description>`, which is how the whole
+book stores it** — 253 of chapter 11's 316 records carry one, as do all 366 of
+chapter 10's and all 495 of chapter 9's. The orchestrator checked for a
+top-level `tier:` key, found none, and told seven reviewers the field was empty.
+
+Only **63 of 316** genuinely lack a tier. The first reviewer to hand back
+established this by looking, found all 46 of its own records already tiered, and
+wrote the sentence that matters: *a reviewer who had written fresh ones would
+have overwritten 44 good ones.* All six running reviewers were sent a correction.
+
+So the tier job is to **judge the existing tier and report a wrong one as a
+defect**, and to write one only where there is none. That reviewer found two
+tiers describing the wrong experiment in its 46, which is a real finding the
+original instruction would have destroyed rather than surfaced.
 
 | block | ids | records |
 |---|---|---|
