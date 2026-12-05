@@ -41,6 +41,37 @@ detection, a unit error in the source's own abstract. Writing passes must read
 it, because it is usually the reason a number cannot be stated as simply as it
 looks.
 
+### A note holds one of three things, and only one of them can be promoted
+
+This distinction was missing until 2026-12-04, and its absence cost a writing
+pass. The project's standing remedy for a load-bearing note is "promote it to a
+claim with its own source and quote". That remedy applies to one of the three
+kinds below and not to the other two, and nothing said so.
+
+1. **A missing fact.** A species, a cohort, a release, a byline overlap, a
+   denominator. It is in the paper, so it can be read and anchored. **Promote
+   it.** This is what the remedy was written for, and most notes are this kind.
+2. **A rule for the prose.** "No chapter sentence should compute on this."
+   "The chapter must not line these two up as one series." "Do not read the
+   complement of this figure." A rule is not a fact about any paper, so there is
+   no line to anchor it to and **it can never become a claim**. A note auditor
+   found at least a dozen of these in one chapter and put it exactly right: a
+   rule that lives in a note is unwritable by construction. The prose does not
+   state a rule; it obeys one. What the record needs instead is for the claim
+   itself to be written so the forbidden reading is not available, which usually
+   means naming the unit or the denominator inside the claim sentence.
+3. **This project's own judgement.** "These two are probably not independent."
+   "The authors are being loose here." No source states it, so promoting it
+   would attribute the project's reasoning to a paper, which is the exact defect
+   that produced a false citation on this book. **Either the chapter states it in
+   the book's own voice and owns it, or the sentence is not written.** Saying it
+   in the book's voice is legitimate; smuggling it in behind a citation is not.
+
+So a note audit has to sort its findings into these three before anyone is
+dispatched to promote anything, because a promotion pass sent at kind 2 or kind
+3 will come back with nothing, or worse, with a claim that does not say what its
+source says.
+
 `preprint: true` on a source marks a document read as a preprint. Set it
 whenever the text read was a preprint, including when `doi` carries the journal
 version, which is the case the gates cannot see: `verify_claims.py` checks the
