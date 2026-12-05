@@ -1,0 +1,1200 @@
+claims:
+- id: VAR-001
+  claim: 'When a set of 220 genes was nominated as causal for a complex trait on non-expression grounds
+    - coding variants in the gene or in its Mendelian counterpart - colocalization of the GWAS signal
+    with a GTEx eQTL implicated only 18 of them: 8.2 per cent of the full nominated set, or 12.2 per cent
+    of the 147 that sit near a GWAS peak for the matching trait, which the authors note is not clearly
+    better than chance.
+
+    '
+  topic: eQTL-GWAS colocalization gap (gene-based test, coloc/JLIM/eCAVIAR)
+  source:
+    doc_id: PMC9842386
+    title: The missing link between genetic association and regulatory function
+    authors: Connally, N. J.; Nazeen, S.; Lee, D.; Shi, H.; Stamatoyannopoulos, J.; Chun, S.; Cotsapas,
+      C.; Cassa, C. A.; Sunyaev, S. R.
+    journal: eLife
+    year: 2022
+    doi: 10.7554/eLife.74970
+    bibkey: connally2022missing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L41
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9842386#L41
+    quote: 'Accounting for overlap, this represents only 18/220 putatively causative genes (8.2%) or 18/147
+      (12.2%) putatively causative genes near GWAS peaks
+
+      '
+  confidence: high
+  figure_idea: 'A funnel: all nominated causal genes, then those with a nearby GWAS peak, then those with
+    an eQTL in a relevant tissue, then those whose GWAS and eQTL signals actually colocalize. The collapse
+    happens at the last step, not the earlier ones.
+
+    '
+  note: 'tier: colocalisation audit of a gene set nominated on non-expression grounds against one expression-QTL
+    resource. Shares the L41 anchor with VAR-002, VAR-101 and VAR-102: that line is a whole results paragraph
+    and the four records quote spans that do not overlap, which I confirmed by computing each quote''s
+    offset in the line. VAR-102 is the record that forbids setting this proportion beside the colocalisation
+    percentages of VAR-004: one proportion counts genes that somebody nominated, the other counts trait
+    associations, and the two cannot sit in one series. Both denominators are now inside this claim sentence,
+    so a reader meets the mismatch without needing that other note.'
+- id: VAR-002
+  claim: 'The failure to link GWAS signals to expression is not a shortage of eQTLs: of the 147 nominated
+    genes lying no more than 1 Mb from a GWAS locus for that same trait, 134 - 91.1 per cent - carried
+    an eQTL somewhere among the tissues judged relevant to it, at a false discovery rate under 0.05, so
+    for the genes that could be tested for colocalization at all the gap is not one of missing eQTLs.
+
+    '
+  topic: eQTL availability versus colocalization
+  source:
+    doc_id: PMC9842386
+    title: The missing link between genetic association and regulatory function
+    authors: Connally, N. J.; Nazeen, S.; Lee, D.; Shi, H.; Stamatoyannopoulos, J.; Chun, S.; Cotsapas,
+      C.; Cassa, C. A.; Sunyaev, S. R.
+    journal: eLife
+    year: 2022
+    doi: 10.7554/eLife.74970
+    bibkey: connally2022missing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L40,L41
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9842386#L40,L41
+    quote: '134 (91.1%) of these genes had an eQTL in at least one relevant tissue at a false discovery
+      rate (FDR) of Q < 0.05
+
+      '
+  confidence: high
+  note: 'tier: availability check of expression QTLs for the gene set the audit went on to test. The proportion
+    belongs to the near-peak subset and not to the full nominated set, which is why the claim now names
+    the subset and the window that defines it; the line reports no eQTL status for the nominated genes
+    outside that window, so no figure for the full set can be computed from it. Shares the L41 anchor
+    with VAR-001, VAR-101 and VAR-102, each on a different span of that results paragraph, offsets checked.'
+- id: VAR-003
+  note: 'tier: trait-wide estimate of expression-mediated heritability by a newly introduced estimator.
+    The figure is an average over the traits analysed, not a per-trait value, and the plus-or-minus term
+    is printed on the cited line without being named as a standard error or an interval, so nothing downstream
+    should test two such estimates for overlap. The expression side is bulk-tissue cis-eQTL summary statistics
+    from one resource, which bounds what ''assayed'' covers.'
+- id: VAR-004
+  claim: 'Over 5,385 GWAS associations spread across 1,167 loci, taken from LD blocks treated as approximately
+    independent and spanning 87 complex traits, GTEx v8 put 43 per cent of them as colocalizing with a
+    cis-eQTL, 23 per cent with a cis-splicing QTL, and published no figure for how far those two sets
+    coincide, so neither their union nor the share of loci with no expression explanation follows from
+    the two proportions.
+
+    '
+  topic: GTEx v8 locus-level colocalization (enloc)
+  source:
+    doc_id: bio_f292f4666c1a
+    title: The GTEx Consortium atlas of genetic regulatory effects across human tissues
+    authors: Aguet, F.; Barbeira, A. N.; Bonazzola, R.; Brown, A.; Castel, S. E.; Jo, B.; Kasela, S.;
+      Kim-Hellmuth, S.; Liang, Y.; Oliva, M.; Parsana, P. E.; Flynn, E.; Fresard, L.; Gaamzon, E. R.;
+      Hamel, A. R.; He, Y.; Hormozdiari, F.; Mohammadi, P.; Muñoz-Aguirre, M.; Park, Y.; Saha, A.; Segrć,
+      A. V.; Strober, B. J.; Wen, X.; Wucher, V.; Das, S.; Garrido-Martín, D.; Gay, N. R.; Handsaker,
+      R. E.; Hoffman, P. J.; Kashin, S.; Kwong, A.; Li, X.; MacArthur, D.; Rouhana, J. M.; Stephens, M.;
+      Todres, E.; Viñuela, A.; Wang, G.; Zou, Y.; The GTEx Consortium; Brown, C. D.; Cox, N.; Dermitzakis,
+      E.; Engelhardt, B. E.; Getz, G.; Guigo, R.; Montgomery, S. B.; Stranger, B. E.; Im, H. K.; Battle,
+      A.; Ardlie, K. G.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2019
+    doi: 10.1101/787903
+    bibkey: aguet2019gtex
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L133
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_f292f4666c1a#L133
+    quote: 'Of the 5,385 GWAS loci, 43% and 23% were colocalized with a cis -eQTL and cis -sQTL, respectively
+
+      '
+  confidence: high
+  figure_idea: 'A bar of GWAS loci split into colocalized-with-a-cis-eQTL and not, with the sQTL-colocalized
+    proportion drawn as a second bar beside it rather than nested, since the published numbers do not
+    give the overlap.
+
+    '
+  note: 'tier: locus-level colocalisation of one QTL atlas against a panel of trait studies. The previous
+    version of this claim closed on a majority of loci having no expression explanation; the cited line
+    gives no union for the two colocalized sets, so that complement had no anchor and has been removed
+    rather than rephrased. VAR-008 carries the result from the same paper that the two colocalisation
+    events raise each other''s odds, so the two sets coincide more than chance would give and adding the
+    proportions would overcount, but that still does not supply it: a positive association between the
+    two events means adding the proportions would overcount. Calling this atlas the best-powered of its
+    kind was this project''s assessment and is not on the line.'
+- id: VAR-005
+  claim: 'In Yoruba lymphoblastoid cell lines, a 2016 survey of cis-acting genetic effects from chromatin
+    through to protein reported 2,893 splicing QTLs, most of them changing gene-level expression little
+    or not at all, and judged their aggregate contribution to complex traits roughly equal to that of
+    variants acting on expression levels.
+
+    '
+  topic: KEYSTONE - sQTLs with no gene-level signal contribute to traits on a par with eQTLs
+  source:
+    doc_id: '59002764'
+    title: RNA splicing is a primary link between genetic variation and disease
+    authors: Li, Y. I.; van de Geijn, B.; Raj, A.; Knowles, D. A.; Petti, A. A.; Golan, D.; Gilad, Y.;
+      Pritchard, J. K.
+    journal: Science
+    year: 2016
+    doi: 10.1126/science.aad9417
+    bibkey: li2016splicing
+    metadata_source: crossref
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/59002764#L1
+    quote: 'we also detected 2893 splicing QTLs, most of which have little or no effect on gene-level
+      expression
+
+      '
+  confidence: high
+  note: 'tier: mapping result read from the abstract only. Claim restated 2026-11-23 to remove an 8-word
+    span shared with its own audit quote; content unchanged. Restated again 2026-12-05 to drop a clause
+    calling this an early and influential statement of the chapter''s argument: the cited line bears on
+    neither how influential the paper was nor who got there first, so that was this project''s own assessment
+    placed where a reader would take it for part of the cited finding. Two provenance points a writer
+    cannot see. The document holds an abstract and nothing else, so the method by which these splicing
+    QTLs were called cannot be read anywhere in this corpus. And it prints no byline - its metadata runs
+    to title, DOI and publication year - so this record''s author list was resolved from the DOI instead
+    of read, which leaves any author overlap with VAR-023, or with VAR-013, resting on one record field
+    against another document''s byline rather than on two bylines agreeing. This project''s reading, for
+    the chapter to own in its own voice or not write: what this paper compares is how much these variants
+    contribute to complex traits in aggregate, and that is a different estimand from the share of trait
+    variance explained, so this record is not the facing side of VAR-015.'
+- id: VAR-006
+  claim: 'GWAS catalog variants in GTEx v8 were enriched for cis-eQTLs 1.46-fold and for cis-splicing
+    QTLs 1.86-fold, measured against the whole set of variants that had been tested for QTLs, the splicing
+    QTLs being the smaller annotation - 20 per cent of tested variants against 43 per cent - and the consortium
+    notes that this overlap test draws on neither the full genome-wide association statistics nor any
+    correction for LD contamination, its re-analysis against null variants matched for minor allele frequency,
+    for how far they lie from the transcription start site and for local linkage disequilibrium returning
+    1.43-fold and 1.52-fold instead.
+
+    '
+  topic: GWAS enrichment of eQTLs versus sQTLs (overlap enrichment)
+  source:
+    doc_id: bio_f292f4666c1a
+    title: The GTEx Consortium atlas of genetic regulatory effects across human tissues
+    authors: Aguet, F.; Barbeira, A. N.; Bonazzola, R.; Brown, A.; Castel, S. E.; Jo, B.; Kasela, S.;
+      Kim-Hellmuth, S.; Liang, Y.; Oliva, M.; Parsana, P. E.; Flynn, E.; Fresard, L.; Gaamzon, E. R.;
+      Hamel, A. R.; He, Y.; Hormozdiari, F.; Mohammadi, P.; Muñoz-Aguirre, M.; Park, Y.; Saha, A.; Segrć,
+      A. V.; Strober, B. J.; Wen, X.; Wucher, V.; Das, S.; Garrido-Martín, D.; Gay, N. R.; Handsaker,
+      R. E.; Hoffman, P. J.; Kashin, S.; Kwong, A.; Li, X.; MacArthur, D.; Rouhana, J. M.; Stephens, M.;
+      Todres, E.; Viñuela, A.; Wang, G.; Zou, Y.; The GTEx Consortium; Brown, C. D.; Cox, N.; Dermitzakis,
+      E.; Engelhardt, B. E.; Getz, G.; Guigo, R.; Montgomery, S. B.; Stranger, B. E.; Im, H. K.; Battle,
+      A.; Ardlie, K. G.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2019
+    doi: 10.1101/787903
+    bibkey: aguet2019gtex
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L128,L130,L131
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_f292f4666c1a#L128,L130,L131
+    quote: 'We observed a 1.46-fold enrichment for cis -eQTLs (63% vs 43%) and 1.86-fold enrichment for
+      cis -sQTLs (37% vs 20%)
+
+      '
+  confidence: high
+  note: 'tier: overlap enrichment of a variant catalogue against two QTL classes, with the authors'' own
+    matched re-analysis beside it. The containment runs the way the source asks it: the question is whether
+    trait-associated variants are enriched for QTLs, not whether QTLs are enriched for trait associations,
+    and the claim was reworded to stop reading the other way round. The two matched figures are now in
+    the claim so that the headline pair cannot be mistaken for the robust estimate.'
+- id: VAR-007
+  claim: 'GTEx v8''s own reading of its enrichment results cuts both ways: a joint analysis of the two
+    classes showed each contributing to complex trait variation independently of the other, which the
+    consortium takes as consistent with how little the two sets overlap, while the relative GWAS enrichments
+    of splicing and expression QTLs were similar and not significantly different under the robust QTLEnrich
+    and LD-score analyses, so it is the far larger number of expression QTLs discovered that it reads
+    as implying their greater aggregated contribution.
+
+    '
+  topic: COUNTERWEIGHT - aggregate eQTL contribution inferred from discovery volume, both classes contributing
+  source:
+    doc_id: bio_f292f4666c1a
+    title: The GTEx Consortium atlas of genetic regulatory effects across human tissues
+    authors: Aguet, F.; Barbeira, A. N.; Bonazzola, R.; Brown, A.; Castel, S. E.; Jo, B.; Kasela, S.;
+      Kim-Hellmuth, S.; Liang, Y.; Oliva, M.; Parsana, P. E.; Flynn, E.; Fresard, L.; Gaamzon, E. R.;
+      Hamel, A. R.; He, Y.; Hormozdiari, F.; Mohammadi, P.; Muñoz-Aguirre, M.; Park, Y.; Saha, A.; Segrć,
+      A. V.; Strober, B. J.; Wen, X.; Wucher, V.; Das, S.; Garrido-Martín, D.; Gay, N. R.; Handsaker,
+      R. E.; Hoffman, P. J.; Kashin, S.; Kwong, A.; Li, X.; MacArthur, D.; Rouhana, J. M.; Stephens, M.;
+      Todres, E.; Viñuela, A.; Wang, G.; Zou, Y.; The GTEx Consortium; Brown, C. D.; Cox, N.; Dermitzakis,
+      E.; Engelhardt, B. E.; Getz, G.; Guigo, R.; Montgomery, S. B.; Stranger, B. E.; Im, H. K.; Battle,
+      A.; Ardlie, K. G.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2019
+    doi: 10.1101/787903
+    bibkey: aguet2019gtex
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L132
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_f292f4666c1a#L132
+    quote: 'the larger number of cis -eQTLs discovered ( fig. 2a ) suggests a greater aggregated contribution
+      of cis -eQTLs
+
+      '
+  confidence: high
+  note: 'tier: the consortium''s own interpretation of its own enrichment results. Before this pass the
+    record held only the closing half of that sentence pair - the half that reads as this consortium weighing
+    against the splicing case - and left out the opening half, where the joint analysis finds each class
+    contributing independently of the other. Both halves are now in the claim. Nothing here measures relative
+    magnitude: the larger aggregated contribution is inferred from how many of each class turned up.'
+- id: VAR-008
+  claim: 'Where one gene carries both an expression QTL and a splicing QTL, GTEx v8 reports the two as
+    typically resting on distinct causal variants - but not as uninformative about one another: in the
+    same paper a colocalized cis-eQTL raises the odds that an independent cis-sQTL also colocalizes at
+    that locus, odds ratio 4.27, with 4.54 the other way round, which those authors read as one gene''s
+    several regulatory effects frequently feeding into the same trait association.
+
+    '
+  topic: distinct causal variants for eQTL and sQTL at one gene
+  source:
+    doc_id: bio_f292f4666c1a
+    title: The GTEx Consortium atlas of genetic regulatory effects across human tissues
+    authors: Aguet, F.; Barbeira, A. N.; Bonazzola, R.; Brown, A.; Castel, S. E.; Jo, B.; Kasela, S.;
+      Kim-Hellmuth, S.; Liang, Y.; Oliva, M.; Parsana, P. E.; Flynn, E.; Fresard, L.; Gaamzon, E. R.;
+      Hamel, A. R.; He, Y.; Hormozdiari, F.; Mohammadi, P.; Muñoz-Aguirre, M.; Park, Y.; Saha, A.; Segrć,
+      A. V.; Strober, B. J.; Wen, X.; Wucher, V.; Das, S.; Garrido-Martín, D.; Gay, N. R.; Handsaker,
+      R. E.; Hoffman, P. J.; Kashin, S.; Kwong, A.; Li, X.; MacArthur, D.; Rouhana, J. M.; Stephens, M.;
+      Todres, E.; Viñuela, A.; Wang, G.; Zou, Y.; The GTEx Consortium; Brown, C. D.; Cox, N.; Dermitzakis,
+      E.; Engelhardt, B. E.; Getz, G.; Guigo, R.; Montgomery, S. B.; Stranger, B. E.; Im, H. K.; Battle,
+      A.; Ardlie, K. G.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2019
+    doi: 10.1101/787903
+    bibkey: aguet2019gtex
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L134,L152
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_f292f4666c1a#L134,L152
+    quote: 'we highlight cis -eQTL and cis -sQTL effects on the same gene, typically driven by distinct
+      causal variants
+
+      '
+  confidence: high
+  note: 'tier: the consortium''s own discussion sentence read against its own results line. The previous
+    version closed by inferring that finding one class tells you little about the other at the same gene,
+    and the same paper contradicts that twice over. Its results line has each colocalisation raising the
+    other''s odds by better than fourfold. And the discussion sentence itself runs on to argue that different
+    variants and different functional perturbations at one gene can converge on similar physiology. Two
+    causal variants being distinct is not the same proposition as either one telling you nothing about
+    the other, and this paper asserts the first while denying the second. The odds ratios sit on L134
+    and the distinct-variants sentence on L152, which is why both lines are now cited.'
+- id: VAR-009
+  claim: 'In brain RNA-seq from 2,865 samples, contributed by 2,443 unrelated individuals of European
+    ancestry, two splicing-QTL mapping strategies together identified 12,794 genes carrying a cis-splicing
+    QTL; an expression-QTL analysis of the same data found an expression QTL for 9,389 of those genes,
+    and for 4,377 of the 9,389 the two signals were statistically incompatible - COLOC posterior probability
+    above 0.8 for two distinct causal variants - which together with the splicing-only genes puts roughly
+    61 per cent of the 12,794 genes outside the expression-QTL map.
+
+    '
+  topic: sQTL-eQTL distinctness in brain (THISTLE; COLOC PP3 > 0.8)
+  source:
+    doc_id: PMC9470536
+    title: Genetic control of RNA splicing and its distinct role in complex trait variation
+    authors: Qi, T.; Wu, Y.; Fang, H.; Zhang, F.; Liu, S.; Zeng, J.; Yang, J.
+    journal: Nature Genetics
+    year: 2022
+    doi: 10.1038/s41588-022-01154-4
+    bibkey: qi2022genetic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L9,L22,L26
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9470536#L9,L22,L26
+    quote: 'there were 4,377 genes for which the sQTL signal was distinct from the eQTL signal as indicated
+      by a COLOC PP3 value >0.8
+
+      '
+  confidence: high
+  figure_idea: 'A Venn of sGenes and eGenes in which the intersection is further split by whether the
+    two signals colocalize - making visible that overlap at the gene level is not overlap at the variant
+    level.
+
+    '
+  note: 'tier: transcriptome-wide mapping result in a named cohort. The unit of the 61 per cent is genes,
+    which is how the abstract and the results line both attach it; the discussion phrases the same figure
+    as a percentage of splicing QTLs, and the claim followed that looser phrasing until now. It matters
+    because this paper also reports over a million unique cis-splicing-QTL variants, so putting the proportion
+    on sQTLs invites a division none of its own counts can support. The sample figure counts samples and
+    not people, which is why both are now in the claim, as is the European-ancestry restriction. Shares
+    L9 with VAR-010 and L26 with VAR-170, and L22 with VAR-168; all four quotes sit on different lines
+    or different spans, offsets checked. VAR-170 sets out how that proportion is composed, and compares
+    the two splicing phenotypes at matched denominators.'
+- id: VAR-010
+  claim: 'Integrating the same brain splicing QTLs with GWAS for twelve brain-related traits implicated
+    244 genes through splicing, about 61 per cent of which the corresponding expression QTL data could
+    not have found.
+
+    '
+  topic: trait genes discoverable through sQTLs but not eQTLs
+  source:
+    doc_id: PMC9470536
+    title: Genetic control of RNA splicing and its distinct role in complex trait variation
+    authors: Qi, T.; Wu, Y.; Fang, H.; Zhang, F.; Liu, S.; Zeng, J.; Yang, J.
+    journal: Nature Genetics
+    year: 2022
+    doi: 10.1038/s41588-022-01154-4
+    bibkey: qi2022genetic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L9,L41
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9470536#L9,L41
+    quote: 'approximately 61% of the trait-associated genes identified through sQTLs could not be discovered
+      through eQTLs
+
+      '
+  confidence: high
+  note: 'tier: GWAS integration of one cohort''s splicing QTLs across twelve traits. The claim previously
+    called this the keystone modern demonstration that splicing variation carries disease risk expression
+    variation does not; the cited lines say nothing about where the study stands in its field, so that
+    was this project''s own assessment standing inside a sentence that carries a citation, and it is gone.
+    What does make the comparison meaningful is on the line: the expression QTLs were derived from the
+    same samples, which VAR-009 now states. Byline overlap, which is a fact in the documents and not an
+    inference: four names on this paper''s byline at PMC9470536 L3 - Yang Wu, Shouye Liu, Jian Zeng and
+    Jian Yang - also appear on the byline of VAR-014''s source at med_c1a89028787d L2, and the Institute
+    for Molecular Bioscience at the University of Queensland is in both affiliation blocks, PMC9470536
+    L6 and med_c1a89028787d L3. I read both bylines. VAR-037 records this with its own anchor. Shares
+    the L9 anchor with VAR-009, which quotes a different line of the pair.'
+- id: VAR-011
+  note: 'tier: within-cohort enrichment of two QTL classes against matched control variants. The enrichments
+    rest on one lead variant per splicing-QTL gene and per expression-QTL gene, set against a null resampled
+    from control variants matched for minor allele frequency and for how far they sit from the transcription
+    start site, so what is reported is enrichment over that matched null and not a raw positional frequency.
+    The cited line does not name the tissue or the cohort, so the claim is left unscoped rather than given
+    a scope the line cannot carry; the dataset is the European-ancestry brain panel of VAR-009, whose
+    own cited lines name it. Same byline overlap with VAR-014 as VAR-009 and VAR-010, recorded at VAR-037.'
+- id: VAR-012
+  claim: 'How separate splicing QTLs are from expression QTLs depends on how the question is asked: a
+    multivariate transcript-ratio analysis of the GTEx V7 release, 10,361 samples contributed by 620 donors
+    and run on the 48 tissues holding at least 70 of them, found 52 per cent of its splicing QTLs were
+    also expression QTLs for the same gene and tissue, yet the top splicing variant and the top expression
+    variant coincided in only 3 per cent of cases.
+
+    '
+  topic: sQTL/eQTL overlap - gene level versus variant level (sQTLseekeR2)
+  source:
+    doc_id: PMC7851174
+    title: Identification and analysis of splicing quantitative trait loci across multiple tissues in
+      the human genome
+    authors: Garrido-Martín, D.; Borsari, B.; Calvo, M.; Reverter, F.; Guigó, R.
+    journal: Nature Communications
+    year: 2021
+    doi: 10.1038/s41467-020-20578-2
+    bibkey: garridomartin2021identification
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L18,L27
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7851174#L18,L27
+    quote: 'We found that 52% of the identified sQTLs are also eQTLs for the same gene and tissue
+
+      '
+  confidence: high
+  note: 'tier: transcriptome-wide mapping result in a named cohort. The release and the cohort are on
+    L18 and were not anchored before, which is why that line is now cited with L27. Shares L27 with VAR-178
+    and L18 with VAR-175, in each case on a non-overlapping span of a whole paragraph, offsets checked.
+    VAR-178 is the record carrying these authors'' own account of why the overlap runs so high - their
+    splicing phenotype takes in transcript ends as well as splice junctions - and the overlap figure here
+    must not be used without it, or the chapter will present an artefact of how a phenotype was defined
+    as biology. Two names on this byline are also on the GTEx atlas byline this record is implicitly contrasted
+    with, Diego Garrido-Martin and Roderic Guigo, which I read at PMC7851174 L3 and bio_f292f4666c1a L2.'
+- id: VAR-013
+  claim: 'A summary-statistic transcriptome-wide association test of rheumatoid arthritis, run on intron-excision
+    phenotypes predicted from models trained on an external lymphoblastoid panel, named 18 putative disease
+    genes once the extended MHC region was excluded, 13 of which the same test run on predicted gene expression
+    levels did not name, although those authors report that neither set came out enriched for any functional
+    category overall.
+
+    '
+  topic: splicing-based versus expression-based TWAS in rheumatoid arthritis (LeafCutter)
+  source:
+    doc_id: PMC5742080
+    title: Annotation-free quantification of RNA splicing using LeafCutter
+    authors: Li, Y. I.; Knowles, D. A.; Humphrey, J.; Barbeira, A. N.; Dickinson, S. P.; Im, H. K.; Pritchard,
+      J. K.
+    journal: Nature Genetics
+    year: 2018
+    doi: 10.1038/s41588-017-0004-9
+    bibkey: li2017annotation
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L41
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5742080#L41
+    quote: 'identify 18 putative disease genes (excluding genes in the extended MHC region), of which
+      13 were not associated using gene expression level measurements
+
+      '
+  confidence: high
+  note: 'tier: summary-statistic association test on phenotypes predicted from an external training panel.
+    Three things the earlier claim left out sit on the cited line and are now in it. The gene count is
+    a count taken after the extended MHC region was removed, a qualifier the record''s own audit quote
+    already carried while its claim did not. Its splicing phenotypes came out of models fitted to a separate
+    published panel and not to the arthritis cohort, and the line names that panel without saying what
+    tissue it came from. And these authors report a negative of their own about functional categories.
+    The claim also described the result as locus-by-locus, which gets the design wrong: no locus was tested
+    here for a shared causal variant, the figures are counts of genes that came out associated, and that
+    phrase is gone. On the metadata, this document''s journal line and its corpus publication year both
+    read 2017 against the record''s 2018, which is the ordinary journal-issue case SCHEMA describes, and
+    the claim carries no year for it to disagree with. The author link to VAR-005 and VAR-023 holds between
+    name strings on two bylines, with no shared affiliation block behind it, and VAR-005''s byline was
+    itself resolved from a DOI instead of read.'
+- id: VAR-014
+  note: 'tier: variance partition in one cohort by QTL annotation class. Byline overlap, read from both
+    documents rather than inferred: four of the eight names on this preprint''s byline at med_c1a89028787d
+    L2 - Shouye Liu, Yang Wu, Jian Yang and Jian Zeng - also appear on the byline of the brain splicing
+    paper behind VAR-009, VAR-010 and VAR-011 at PMC9470536 L3, and both affiliation blocks list the Institute
+    for Molecular Bioscience at the University of Queensland, at med_c1a89028787d L3 and PMC9470536 L6.
+    VAR-037 records that with its own source and quote. So this record and that group are not independent
+    lines of evidence, and neither is this record an opposition to VAR-015, which is exactly what the
+    chapter-level disagreement in VAR-015''s earlier claim got wrong. One reading trap: taken per annotated
+    variant it is the splicing annotation that carries the higher share of the two, and because the claim
+    prints both annotation sizes alongside both shares a reader can work that out, so no chapter should
+    read the two heritability figures on their own as splicing mattering less.'
+- id: VAR-015
+  claim: 'The authors of the colocalization audit list splicing QTLs among the explanations their own
+    results rule out, on two grounds: that splicing QTLs have repeatedly been found to account for a smaller
+    share of phenotypic variance than expression QTLs, and that they cannot reach the many trait associations
+    lying in intergenic regions.
+
+    '
+  topic: grounds the colocalization audit gives for ruling out splicing QTLs as an explanation
+  source:
+    doc_id: PMC9842386
+    title: The missing link between genetic association and regulatory function
+    authors: Connally, N. J.; Nazeen, S.; Lee, D.; Shi, H.; Stamatoyannopoulos, J.; Chun, S.; Cotsapas,
+      C.; Cassa, C. A.; Sunyaev, S. R.
+    journal: eLife
+    year: 2022
+    doi: 10.7554/eLife.74970
+    bibkey: connally2022missing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L67
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9842386#L67
+    quote: 'Splice QTLs are consistently found to explain less phenotypic variance than eQTLs
+
+      '
+  confidence: high
+  note: 'tier: the authors'' own list of explanations their results exclude, argued rather than measured.
+    The claim previously opened by asserting that the literature does not agree on how much trait variance
+    splicing explains and closed by naming the original lymphoblastoid splicing-QTL study and the brain
+    splicing-QTL work as the opposite emphasis. Both are gone. The opening passed a verdict on a whole
+    literature, and no reading of this one document can test it. The closing put the parties on the wrong
+    sides of the table: VAR-014''s figures fall where this audit falls, and VAR-014 carries four of the
+    same names and one of the same institutes as the brain work the claim had cast as its opponent, which
+    I checked against both bylines and which VAR-037 now records. The other ground given in that same
+    table cell, the intergenic associations, was missing too and is now in the claim. This project''s
+    reading, for the chapter to own in its own voice: VAR-005 is the one record here pointing the other
+    way and it states aggregate contribution to complex traits, a different estimand from share of variance
+    explained, so what the file supports is two quantities being run together rather than two camps disagreeing.
+    On the anchor: the line cited here is a row inside the table body and not the table''s caption, and
+    these authors say a compatible thing in their own voice in the introduction and again where they draw
+    their conclusions, so nothing here rests on a caption alone. Shares the L67 anchor with VAR-124, which
+    quotes the trans-eQTL sentence of the same cell while this record quotes the splicing sentence; offsets
+    checked, and VAR-124''s note does not declare the pair.'
+- id: VAR-016
+  note: 'tier: transcriptome-wide mapping result in a named cohort, with the gene-level comparator built
+    from the same reads. The comparison this record rests on is anchored in the methods rather than asserted:
+    the gene-level figures were obtained by adding up each gene''s isoform read counts and scaling them
+    within the sample, with the same calling procedure then run on the result, which is what makes the
+    share undetected at gene level interpretable at all. The cohort is immortalised cell lines from healthy
+    donors of one ancestry, so nothing here is a tissue measurement.'
+- id: VAR-017
+  claim: 'Within the B-cell isoform QTL set, 1,135 variants had significantly different effect sizes on
+    different isoforms of the same gene, between them hitting 661 isoforms in 254 genes, and 153 pushed
+    two isoforms in opposite directions, hitting 75 isoforms in 22 genes - the configuration that cancels
+    out when isoform counts are summed into a gene total.
+
+    '
+  topic: differential and opposite-direction isoform QTLs
+  source:
+    doc_id: PMC12060498
+    title: Long-read sequencing reveals novel isoform-specific eQTLs and regulatory mechanisms of isoform
+      expression in human B cells
+    authors: Nagura, Y.; Shimada, M.; Kuribayashi, R.; Ikemoto, K.; Kiyose, H.; Igarashi, A.; Kaname,
+      T.; Unoki, M.; Fujimoto, A.
+    journal: Genome Biology
+    year: 2025
+    doi: 10.1186/s13059-025-03583-w
+    bibkey: nagura2025longread
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L27
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12060498#L27
+    quote: 'Among the ieQTLs, 1135 were identified as differential ieQTLs, and 153 exhibited opposite
+      effects
+
+      '
+  confidence: high
+  note: 'tier: within-cohort breakdown of the mapping result by effect pattern. The isoform and gene counts
+    are now in the claim because without them the variant counts read as touching a far wider part of
+    the transcriptome than they do.'
+- id: VAR-018
+  claim: 'Of 372 variants in the B-cell study that coincided with a published GWAS association, 242 were
+    found only by the isoform-level analysis - but the per-variant GWAS hit rate was 2.0 per cent for
+    the 12,094 isoform-only variants against 2.4 per cent for the 5,025 shared ones and 0.8 per cent for
+    the 1,325 gene-only ones, so the 242 reflects the much larger isoform-only pool rather than a higher
+    enrichment.
+
+    '
+  topic: GWAS-overlapping variants recovered only at isoform level (count versus rate)
+  source:
+    doc_id: PMC12060498
+    title: Long-read sequencing reveals novel isoform-specific eQTLs and regulatory mechanisms of isoform
+      expression in human B cells
+    authors: Nagura, Y.; Shimada, M.; Kuribayashi, R.; Ikemoto, K.; Kiyose, H.; Igarashi, A.; Kaname,
+      T.; Unoki, M.; Fujimoto, A.
+    journal: Genome Biology
+    year: 2025
+    doi: 10.1186/s13059-025-03583-w
+    bibkey: nagura2025longread
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L39,L55
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12060498#L39,L55
+    quote: 'Our investigation revealed 372 eQTLs are present in the GWAS results (Fig. 3C). Among these,
+      65.9% (n = 242) were exclusively identified within ieQTLs
+
+      '
+  confidence: high
+  note: 'tier: overlap of one cohort''s QTLs with published GWAS associations, by discovery class. The
+    three denominators are now in the claim, since the count-versus-rate point cannot be checked without
+    them. This project''s reading, and the chapter has to own it rather than hang it on these authors:
+    the correction is arithmetic over their own three rates, and both on this line and in their discussion
+    they press the opposite emphasis, presenting isoform-level mapping as a route to new disease mechanisms
+    and as a partial answer to the worry that GWAS signals go without regulatory explanations.'
+- id: VAR-019
+  claim: 'Mapping isoform-to-gene expression ratios rather than isoform abundances in 2,622 Framingham
+    whole-blood samples yielded over 1.1 million common cis associations across 4,971 genes, a fifth of
+    which had no significant association with overall gene expression, plus 1,870 sentinel trans associations
+    for 1,084 isoforms in 590 genes - so isoform-ratio QTLs act at a distance as well as locally - and
+    72 per cent of the 11,425 sentinel cis associations replicated in a second cohort of 2,005 women.
+
+    '
+  topic: isoform-ratio QTLs in whole blood, including trans effects
+  source:
+    doc_id: PMC12660940
+    title: Integrating whole genome and transcriptome sequencing to characterize the genetic architecture
+      of isoform variation
+    authors: Liu, C.; Joehanes, R.; Ma, J.; Xie, J.; Yang, J.; Wang, M.; Huan, T.; Hwang, S. J.; Wen,
+      J.; Sun, Q.; Demirkale, C. Y.; Heard-Costa, N. L.; Orchard, P.; Carson, A. P.; Haessler, J. W.;
+      Raffield, L. M.; Reiner, A. P.; Franceschini, N.; Auer, P. L.; Kooperberg, C.; Li, Y.; O’Connor,
+      G.; Murabito, J. M.; Munson, P.; Levy, D.
+    journal: Nature Communications
+    year: 2025
+    doi: 10.1038/s41467-025-64336-8
+    bibkey: liu2025integrating
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L23
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12660940#L23
+    quote: '20% of cis-irQTLs have no significant association with overall gene expression, indicating
+      isoform-specific regulation
+
+      '
+  confidence: high
+  note: 'tier: transcriptome-wide mapping result in a named cohort, with replication in a second. The
+    trans figure is a count of sentinels, which is the authors'' own selection out of a far larger set
+    of trans associations, so it must not be read as the number of trans effects found; the word sentinel
+    in the claim is carrying that, and the replication rate is now in the claim because it is the strongest
+    thing on the line.'
+- id: VAR-020
+  note: 'tier: isoform-level against gene-level association testing across six cancers, read from the
+    abstract. The lines read were the preprint''s (PMC11581093); the citation names the version of record.
+    The published version is in this corpus as PMC12449480 and is cited there by VAR-260 to VAR-263, so
+    this record stays on the preprint lines: the stored quote here spells both association counts with
+    comma separators that the published line leaves out, so shifting the anchor across without cutting
+    the quote afresh would break the byte-exact verifier. VAR-262 is the record holding the two mediated-heritability
+    estimates and their stated uncertainties behind this claim''s ratio, and no sentence should give that
+    ratio without them. A further qualifier is on this document''s own results line, which this record
+    does not cite: the source names a small number of outcomes for which it says gene-level expression
+    also explained a significant proportion, while printing gene-level p-values above the conventional
+    threshold for most of those same outcomes. That inconsistency is inside the source, it bears on VAR-262
+    rather than on the three figures here, and it is written up in the corrections report rather than
+    asserted in any claim.'
+- id: VAR-021
+  note: 'tier: named loci from the same analysis, read from the abstract. The lines read were the preprint''s
+    (PMC11581093); the citation names the version of record. Shares the L10 anchor with VAR-020, which
+    quotes the counts span of the same abstract paragraph while this record quotes the colocalisation
+    span; offsets checked and they do not overlap. The published version of this work is held as PMC12449480,
+    where the stored quote here matches byte for byte, and that document already carries VAR-260 through
+    VAR-263; re-pointing is therefore unnecessary and was not done, which also keeps this record on the
+    same lines as VAR-020.'
+- id: VAR-022
+  claim: 'Variants found only by isoform-level mapping in B cells were enriched not just at splice sites
+    but at intronic branchpoints and at promoters and super-enhancers, so the mechanisms behind an isoform
+    QTL span splice-signal disruption and transcription-initiation choice - though promoters are the weaker
+    signal of the two there, odds ratio 3.1 against 5.2 in the set found only at gene level.
+
+    '
+  topic: mechanism classes behind isoform QTLs (branchpoint, promoter, enhancer)
+  source:
+    doc_id: PMC12060498
+    title: Long-read sequencing reveals novel isoform-specific eQTLs and regulatory mechanisms of isoform
+      expression in human B cells
+    authors: Nagura, Y.; Shimada, M.; Kuribayashi, R.; Ikemoto, K.; Kiyose, H.; Igarashi, A.; Kaname,
+      T.; Unoki, M.; Fujimoto, A.
+    journal: Genome Biology
+    year: 2025
+    doi: 10.1186/s13059-025-03583-w
+    bibkey: nagura2025longread
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L29
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12060498#L29
+    quote: 'significant enrichments were observed in promoters, branchpoints within introns, and super
+      enhancers
+
+      '
+  confidence: high
+  note: 'tier: within-cohort functional enrichment of two QTL discovery classes. The promoter comparison
+    is now in the claim because, when that line sets the two discovery classes directly against each other,
+    promoters come out on the gene-level side; a chapter treating promoter enrichment as the mark of an
+    isoform QTL would have it backwards. The splice-site odds ratios on the same line run far above either
+    promoter figure.'
+- id: VAR-023
+  claim: 'Poly(A) site choice is itself a mappable molecular phenotype: three-prime-end sequencing of
+    nuclear RNA from lymphoblastoid lines identified 602 polyadenylation QTLs in 479 genes at a 10 per
+    cent false discovery rate, against 443 in 353 genes in the total messenger RNA fraction of the same
+    panel, with the lead variants falling near whichever poly(A) site their genotype tracks most closely,
+    and near the three-prime end of the gene body.
+
+    '
+  topic: alternative polyadenylation QTLs as a mechanism class
+  source:
+    doc_id: PMC7338057
+    title: Alternative polyadenylation mediates genetic regulation of gene expression
+    authors: Mittleman, B. E.; Pott, S.; Warland, S.; Zeng, T.; Mu, Z.; Kaur, M.; Gilad, Y.; Li, Y.
+    journal: eLife
+    year: 2020
+    doi: 10.7554/eLife.57492
+    bibkey: mittleman2020alternative
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L25
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7338057#L25
+    quote: 'we identified 602 nuclear apaQTLs in 479 genes at 10% FDR
+
+      '
+  confidence: high
+  note: 'tier: transcriptome-wide mapping of a third molecular phenotype in a named panel. What the source
+    puts near a lead variant is the site that variant correlates with best, a weaker statement than the
+    earlier claim''s wording about sites whose usage the variant changed; that is now corrected. Both
+    fraction counts are in the claim so that they cannot be added: VAR-382 records that part of the nuclear
+    set is specific to that fraction, and it is the record that gives the panel size and the de novo site
+    calling. Shares the L25 anchor with VAR-382, whose quote sits on L19; offsets checked. The author
+    link to VAR-005 and VAR-013 is a name-string match across bylines, not a shared affiliation block.'
+- id: VAR-024
+  claim: 'Gene-level allelic expression is a good proxy for expression QTLs but a poor one for splicing
+    QTLs: in GTEx v8 expression-QTL effect size tracked allelic expression at a median correlation of
+    0.82, while allelic imbalance in splicing-QTL heterozygotes gave a median Spearman correlation of
+    -0.05, and the consortium concluded that gene-level allelic expression data does not strongly reflect
+    cis genetic variation in splicing.
+
+    '
+  topic: what allele-specific expression does and does not capture
+  source:
+    doc_id: bio_f292f4666c1a
+    title: The GTEx Consortium atlas of genetic regulatory effects across human tissues
+    authors: Aguet, F.; Barbeira, A. N.; Bonazzola, R.; Brown, A.; Castel, S. E.; Jo, B.; Kasela, S.;
+      Kim-Hellmuth, S.; Liang, Y.; Oliva, M.; Parsana, P. E.; Flynn, E.; Fresard, L.; Gaamzon, E. R.;
+      Hamel, A. R.; He, Y.; Hormozdiari, F.; Mohammadi, P.; Muñoz-Aguirre, M.; Park, Y.; Saha, A.; Segrć,
+      A. V.; Strober, B. J.; Wen, X.; Wucher, V.; Das, S.; Garrido-Martín, D.; Gay, N. R.; Handsaker,
+      R. E.; Hoffman, P. J.; Kashin, S.; Kwong, A.; Li, X.; MacArthur, D.; Rouhana, J. M.; Stephens, M.;
+      Todres, E.; Viñuela, A.; Wang, G.; Zou, Y.; The GTEx Consortium; Brown, C. D.; Cox, N.; Dermitzakis,
+      E.; Engelhardt, B. E.; Getz, G.; Guigo, R.; Montgomery, S. B.; Stranger, B. E.; Im, H. K.; Battle,
+      A.; Ardlie, K. G.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2019
+    doi: 10.1101/787903
+    bibkey: aguet2019gtex
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L112
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_f292f4666c1a#L112
+    quote: 'allelic expression data captures primarily cis -eQTL effects and genetic splicing variation
+      in cis is not strongly reflected in gene-level AE data
+
+      '
+  confidence: high
+  note: 'tier: within-cohort comparison of allelic expression against two QTL classes. Claim restated
+    2026-11-23 to remove an 8-word span shared with its own audit quote; content unchanged. Restated again
+    2026-12-05 to put the two median correlations into the claim rather than describe one of them as essentially
+    nil, which left a reader nothing to check. The two correlations are not the same quantity - one is
+    effect size against allelic expression, the other allelic imbalance in heterozygotes - and the claim
+    now says so.'
+- id: VAR-025
+  claim: 'Modelling RNA evidence as one evidence point in the Sherloc classification framework, a clinical
+    laboratory - the single affiliation on the paper - set an upper bound of 5,200 on how many of its
+    16,965 unique splicing variants of uncertain significance, 31 per cent of them, might be classified
+    likely pathogenic or likely benign on that evidence, with 4,851 of those reclassifications, 93 per
+    cent, landing on the benign side against 389, or 7 per cent, on the pathogenic side. This describes
+    where variants sit relative to thresholds, not observed RNA results.
+
+    '
+  topic: projected VUS resolution from RNA evidence, and its direction
+  source:
+    doc_id: PMC8059334
+    title: Spectrum of splicing variants in disease genes and the ability of RNA analysis to reduce uncertainty
+      in clinical interpretation
+    authors: Truty, R.; Ouyang, K.; Rojahn, S.; Garcia, S.; Colavin, A.; Hamlington, B.; Freivogel, M.;
+      Nussbaum, R. L.; Nykamp, K.; Aradhya, S.
+    journal: The American Journal of Human Genetics
+    year: 2021
+    doi: 10.1016/j.ajhg.2021.03.006
+    bibkey: truty2021spectrum
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L4,L50
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8059334#L3,L4,L50
+    quote: '4,851, or 93%, of the reclassifications would result in LB classifications and the remaining
+      389, or 7%, would be LP classifications
+
+      '
+  confidence: high
+  figure_idea: 'A two-sided bar from a VUS pool: a small arm toward likely pathogenic, a much larger arm
+    toward likely benign, and a large unmoved remainder - the honest picture of what one point of RNA
+    evidence does to a VUS backlog.
+
+    '
+  note: 'tier: a clinical laboratory''s projection over its own variant pool under one named classification
+    framework. The source states the figure as an upper bound - up to that many could reach a classification
+    - and the claim had turned it into what would happen; it now carries the bound. The framework is named
+    on the line as Sherloc and the line does not map its one point onto an ACMG/AMP evidence strength,
+    so the previous wording about a supporting-strength point is gone. The byline and the one affiliation
+    are now cited because who projected this is part of the finding: every author is at the laboratory
+    whose variant pool is being projected over. This project''s arithmetic, not the paper''s: the benign
+    and pathogenic counts add up to more than the bound given a sentence earlier, so the paper disagrees
+    with itself there by a few dozen variants, and neither figure should be worked out from the other.
+    Shares the L50 anchor with VAR-026, on a different span of that paragraph; offsets checked.'
+- id: VAR-026
+  claim: 'For most splicing variants of uncertain significance, RNA evidence alone does not settle the
+    question: 69 per cent of the cohort''s unique splicing VUSs - 11,765 of 16,965 - would still fall
+    short of a classification because no other applicable evidence category existed to combine with the
+    RNA result.
+
+    '
+  topic: limit of RNA evidence as a single evidence line
+  source:
+    doc_id: PMC8059334
+    title: Spectrum of splicing variants in disease genes and the ability of RNA analysis to reduce uncertainty
+      in clinical interpretation
+    authors: Truty, R.; Ouyang, K.; Rojahn, S.; Garcia, S.; Colavin, A.; Hamlington, B.; Freivogel, M.;
+      Nussbaum, R. L.; Nykamp, K.; Aradhya, S.
+    journal: The American Journal of Human Genetics
+    year: 2021
+    doi: 10.1016/j.ajhg.2021.03.006
+    bibkey: truty2021spectrum
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L50
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8059334#L50
+    quote: 'evidence from RNA analysis would not be sufficient to reclassify most splicing VUSs (69%)
+      because of the absence of other types of applicable evidence
+
+      '
+  confidence: high
+  note: 'tier: the same laboratory''s statement of what its own projection cannot reach. The denominator
+    is now in the claim. Shares the L50 anchor with VAR-025, which quotes the reclassification-split span
+    of the same paragraph while this record quotes the insufficiency span; offsets checked and they do
+    not overlap. The two records are the two halves of one projection and neither is a second measurement
+    of the other.'
+- id: VAR-027
+  claim: 'The ACMG/AMP framework already asks whether a variant perturbs splicing and spreads that question
+    across six evidence codes - PVS1, PS3, PP3, BS3, BP4 and BP7 - but as of the ClinGen Sequence Variant
+    Interpretation splicing subgroup''s review there was no standardised approach to interpreting such
+    molecular information, which the subgroup says has contributed to the variation between different
+    expert panels'' specifications.
+
+    '
+  topic: status of RNA evidence in variant-interpretation guidelines
+  source:
+    doc_id: med_0ed2036e6c0d
+    title: 'Using the ACMG/AMP framework to capture evidence related to predicted and observed impact
+      on splicing: Recommendations from the ClinGen SVI Splicing Subgroup'
+    authors: Walker, L. C.; Hoya, M. d. l.; Wiggins, G. A.; Lindy, A.; Vincent, L. M.; Parsons, M. T.;
+      Canson, D. M.; Bis-Brewer, D.; Cass, A.; Tchourbanov, A.; Zimmermann, H.; Byrne, A. B.; Pesaran,
+      T.; Karam, R.; Harrison, S. M.; Spurdle, A. B.; Biesecker, L. G.; Harrison, S. M.; Tayoun, A. A.;
+      Berg, J. S.; Brenner, S. E.; Cutting, G. R.; Ellard, S.; Greenblatt, M. S.; Kang, P.; Karbassi,
+      I.; Karchin, R.; Mester, J.; O’Donnell-Luria, A.; Pesaran, T.; Plon, S. E.; Rehm, H. L.; Strande,
+      N. T.; Tavtigian, S. V.; Topper, S.
+    journal: The American Journal of Human Genetics
+    year: 2023
+    doi: 10.1016/j.ajhg.2023.06.002
+    bibkey: walker2023application
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L15,L18
+    anchor: https://paperclip.gxl.ai/citations/papers/med_0ed2036e6c0d#L15,L18
+    quote: 'guidelines recommend assessing whether gene variants could have an impact on natural RNA splicing,
+      there is no standardised approach to interpreting this molecular information
+
+      '
+  confidence: medium
+  note: 'tier: a guideline subgroup''s statement of the problem it was convened to solve. The lines read
+    were the preprint''s (med_0ed2036e6c0d); the citation names the version of record. The record carried
+    the preprint''s title against a DOI pointing at the published article, so it described two works at
+    once and the bibliography builder would have emitted a title not belonging to the DOI beside it; the
+    title is now the published one, read from the published record''s own metadata and byte-identical
+    to the string the nine sibling records on this document already carry. The claim previously said the
+    lack of guidance is why the panels diverged, where the source says it has contributed to the variation,
+    and that is now the wording. Shares the L15 anchor with VAR-282, whose quote sits on that line while
+    this record''s sits on L18; offsets checked. Not fixed here: the author field lists two names twice
+    each, which looks like a working-group expansion from the DOI record, and the same duplication is
+    on every sibling record of this work, so correcting it on two records would make the file inconsistent
+    rather than right.'
+- id: VAR-028
+  claim: 'A structural limitation of today''s clinical RNA assays, stated by the guideline subgroup itself,
+    is that RT-PCR and both targeted and whole-transcriptome RNA-seq read partial transcript sequences
+    - reporting which splicing events occurred rather than the complete exon structure of the resulting
+    mRNA - and comprehensive long-read data is still lacking for many disease-susceptibility genes.
+
+    '
+  topic: partial-transcript limitation of clinical RNA assays
+  source:
+    doc_id: med_0ed2036e6c0d
+    title: 'Using the ACMG/AMP framework to capture evidence related to predicted and observed impact
+      on splicing: Recommendations from the ClinGen SVI Splicing Subgroup'
+    authors: Walker, L. C.; Hoya, M. d. l.; Wiggins, G. A.; Lindy, A.; Vincent, L. M.; Parsons, M. T.;
+      Canson, D. M.; Bis-Brewer, D.; Cass, A.; Tchourbanov, A.; Zimmermann, H.; Byrne, A. B.; Pesaran,
+      T.; Karam, R.; Harrison, S. M.; Spurdle, A. B.; Biesecker, L. G.; Harrison, S. M.; Tayoun, A. A.;
+      Berg, J. S.; Brenner, S. E.; Cutting, G. R.; Ellard, S.; Greenblatt, M. S.; Kang, P.; Karbassi,
+      I.; Karchin, R.; Mester, J.; O’Donnell-Luria, A.; Pesaran, T.; Plon, S. E.; Rehm, H. L.; Strande,
+      N. T.; Tavtigian, S. V.; Topper, S.
+    journal: The American Journal of Human Genetics
+    year: 2023
+    doi: 10.1016/j.ajhg.2023.06.002
+    bibkey: walker2023application
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L55
+    anchor: https://paperclip.gxl.ai/citations/papers/med_0ed2036e6c0d#L55
+    quote: 'Comprehensive long-read RNA-seq data is currently lacking for many disease susceptibility
+      genes
+
+      '
+  confidence: medium
+  note: 'tier: practitioners'' own statement of a limitation. The lines read were the preprint''s (med_0ed2036e6c0d);
+    the citation names the version of record. The title was the preprint''s against a published DOI and
+    is now the published one, matching the sibling records on this document; the claim itself holds against
+    both versions. The same duplicated author entries as VAR-027 are left alone for the same reason.'
+- id: VAR-029
+  claim: 'Tissue choice is not a detail but a determinant of whether a clinical RNA assay can see the
+    defect at all: among the cases this transcriptome-directed diagnostic study solved with RNA-seq from
+    both whole blood and skin fibroblasts, blood failed to show the causative defect in half, while fibroblasts
+    failed in none, and those authors report fibroblasts expressing clinically relevant genes more highly
+    and more consistently than blood.
+
+    '
+  topic: tissue accessibility as a constraint on clinical transcriptomics
+  source:
+    doc_id: '17046753'
+    title: Transcriptome-directed analysis for Mendelian disease diagnosis overcomes limitations of conventional
+      genomic testing
+    authors: RESOLVE_FROM_DOI
+    journal: RESOLVE_FROM_DOI
+    year: 2021
+    doi: 10.1172/jci141500
+    bibkey: transcriptome2021directed
+    metadata_source: crossref
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/17046753#L1
+    quote: 'the causative defect was missed in blood in half the cases but none from fibroblasts
+
+      '
+  confidence: medium
+  note: 'tier: diagnostic cohort study comparing two tissues in the cases it solved, read from the abstract
+    only. Re-sourced 2026-12-05. This record used to cite a clinical-diagnostics review, which credited
+    the observation to another paper, naming its first author and a reference number; CONTRIBUTING.md
+    forbids resting a primary finding on a review, so that paper was located in this corpus as abstract-only
+    document 17046753 and read, and the claim is written from it. The primary is the stronger source:
+    it gives the comparison as a share of the cases it solved in which both tissues had been sequenced,
+    while the review''s gloss had narrowed it to splicing variants alone. Two limits of an abstract-only
+    record. How many solved cases had both tissues sequenced is nowhere in the abstract, so the share
+    has no retrievable denominator and no chapter sentence should compute on it. And the full text cannot
+    be retrieved in this corpus under the PMC identifier the metadata gives, so the method behind the
+    tissue comparison cannot be checked; a lead records that. authors and journal are RESOLVE_FROM_DOI
+    because this document''s metadata carries neither, and the bibkey is title-derived for the same reason.'
+- id: VAR-030
+  note: 'tier: a review''s statement of a mechanism, with its own hedge. Claim restated 2026-11-23 to
+    remove an 8-word span shared with its own audit quote; content unchanged. The document here is the
+    review VAR-029 used to cite, and on this line it hands its dose-response point to one of its own references,
+    so a reader following the citation arrives at the review and not at the work that measured anything.
+    Left as it stands: nonsense-mediated decay is background here rather than a primary finding, and the
+    claim preserves the two hedges the review itself uses.'
+- id: VAR-031
+  claim: 'Allele-specific expression can modify what a coding variant does, and those authors argue it
+    matters because it is common - earlier work cited here put allelic imbalance at 30 per cent or more
+    of genes in a given cell type - and because, measured with targeted deep sequencing in ten tissues
+    of one individual, allelic ratios varied across tissues more than gene expression levels did, which
+    they read as a sign that knowing a gene''s expression level may not be enough to tell how far a damaging
+    allele is exposed.
+
+    '
+  topic: allele-specific expression as a functional readout, and its tissue behaviour
+  source:
+    doc_id: PMC4006732
+    title: Allelic Expression of Deleterious Protein-Coding Variants across Human Tissues
+    authors: Kukurba, K. R.; Zhang, R.; Li, X.; Smith, K. S.; Knowles, D. A.; How Tan, M.; Piskol, R.;
+      Lek, M.; Snyder, M.; MacArthur, D. G.; Li, J. B.; Montgomery, S. B.
+    journal: PLoS Genetics
+    year: 2014
+    doi: 10.1371/journal.pgen.1004304
+    bibkey: kukurba2014allelic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L10,L13,L15
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4006732#L10,L13,L15
+    quote: 'allele specific expression (ASE) influences at least 30% of genes for any given cell type
+
+      '
+  confidence: high
+  note: 'tier: targeted allelic-expression measurement across ten tissues of one individual. These authors
+    offer the consequence as something their data point towards rather than as a result, and the claim
+    now does the same; before this pass it asserted the modifier effect flatly. The 30 per cent is not
+    theirs either - it comes from two papers they cite, which the claim states. Two names on this byline,
+    Daniel G. MacArthur and Stephen B. Montgomery, are also on the GTEx atlas byline behind VAR-004 and
+    VAR-024, which I read at PMC4006732 L3 and bio_f292f4666c1a L2, so this record is not independent
+    of those.'
+- id: VAR-032
+  claim: 'Expression-based tumour subtyping is not aspirational in breast cancer: the 50-gene PAM50 signature
+    was retrained from scratch on a counting platform, on 514 formalin-fixed paraffin-embedded tumour
+    samples, then cleared by the FDA, CE marked and issued for decentralised use in clinical laboratories
+    as a recurrence-risk and intrinsic-subtype test - in a study whose first affiliation is the company
+    that makes the platform.
+
+    '
+  topic: expression-based subtyping as a deployed clinical assay (PAM50/Prosigna)
+  source:
+    doc_id: PMC4546262
+    title: Development and verification of the PAM50-based Prosigna breast cancer gene signature assay
+    authors: Wallden, B.; Storhoff, J.; Nielsen, T.; Dowidar, N.; Schaper, C.; Ferree, S.; Liu, S.; Leung,
+      S.; Geiss, G.; Snider, J.; Vickery, T.; Davies, S. R.; Mardis, E. R.; Gnant, M.; Sestak, I.; Ellis,
+      M. J.; Perou, C. M.; Bernard, P. S.; Parker, J. S.
+    journal: BMC Medical Genomics
+    year: 2015
+    doi: 10.1186/s12920-015-0129-6
+    bibkey: wallden2015development
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L4,L14,L16,L20,L26
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4546262#L3,L4,L14,L16,L20,L26
+    quote: 'the FDA-cleared and CE marked Prosigna test provides an accurate estimate of the risk of distant
+      recurrence in hormone receptor positive breast cancer
+
+      '
+  confidence: high
+  note: 'tier: the platform maker''s own development and verification of its own assay. Two elements of
+    the claim were unverifiable at the old anchor, the formalin-fixed material and the retraining, and
+    both sit in this document on lines the record did not cite, so the anchor was widened rather than
+    the claim cut back. The results line counts the formalin-fixed samples the subtype centroids were
+    fitted on. The introduction line sets out building the classifier afresh on the new platform, instead
+    of carrying the old one across, as the study''s chief aim and as good practice - an intention, which
+    is why the results line is cited beside it for the fact that it was done. The byline and the first
+    affiliation are cited because what this is is a developer verifying its own product.'
+- id: VAR-033
+  claim: 'A 2025 validation of an integrated tumour DNA-plus-RNA exome assay describes RNA-seq as the
+    standard way to measure fusions and characterise tissue phenotype while stating in the same sentence
+    that its clinical adoption remains limited.
+
+    '
+  topic: honest statement of clinical adoption of tumour RNA-seq
+  source:
+    doc_id: PMC12170858
+    title: Clinical and analytical validation of a combined RNA and DNA exome assay across a large tumor
+      cohort
+    authors: Yudina, A.; Tazearslan, C.; Baisangurov, A.; Nuzhdina, E.; Lauziere, K.; Segodin, V.; Podsvirova,
+      S.; Starikov, S.; Chasse, M.; Shaposhnikov, K.; Kaneunyenye, L.; Klimchuk, O.; Kuzkina, N.; English,
+      N.; Khegai, G.; Sookiasian, D.; Shafranskaya, D.; Fernandez, D.; Lozinsky, Y.; Sobolev, A.; Abdou,
+      M.; Turova, P.; Chernyshov, K.; Efremov, A.; Andrewes, S.; Feinberg, A.; McKenna, B.; Brown, J.
+      H.; Love, A.; Curran, J.; Lennerz, J.; Bagaev, A.
+    journal: Communications Medicine
+    year: 2025
+    doi: 10.1038/s43856-025-00934-3
+    bibkey: yudina2025clinical
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L17
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12170858#L17
+    quote: 'While RNA-seq has become a standard approach for measuring fusions and characterizing tissue
+      phenotypes, its clinical adoption remains limited
+
+      '
+  confidence: high
+  note: 'tier: a company''s own clinical and analytical validation of its own assay, cited here for its
+    statement about the field. The claim previously opened by instructing the writer to state clinical
+    status carefully, which is a rule rather than anything the paper says; a rule cannot be written as
+    prose, so the opening is gone and the sentence states the finding. No figure for that limited adoption
+    appears anywhere on the line, and the claim asserts none. Every author is at one company, whose name
+    is the single affiliation on the byline, and the assay being validated is that company''s own.'
+- id: VAR-034
+  claim: 'In a 788-patient multicentre Chinese sarcoma cohort, adding targeted RNA fusion sequencing to
+    histopathology changed the pathological subtype for 11.9 per cent of patients, 94 of 788, and confirmed
+    or refined the diagnosis for a further 13.3 per cent, 105 of 788 - transcriptome evidence altering
+    the clinical label, not just annotating it.
+
+    '
+  topic: fusion-based subtyping changing clinical diagnosis
+  source:
+    doc_id: PMC12076812
+    title: 'Superiority of targeted RNA sequencing for fusion detection and subtype diagnosis in Chinese
+      sarcoma patients: a multicenter study'
+    authors: Jin, G.; Zhao, D.; Wang, B.; Liu, X.; Yang, Q.; Liu, Z.; Yang, Q.; Zhu, J.; Zhang, J.; Li,
+      W.; Wang, X.; Wang, C.; Ma, T.; Liu, J.
+    journal: Experimental Hematology & Oncology
+    year: 2025
+    doi: 10.1186/s40164-025-00663-2
+    bibkey: jin2025superiority
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L1,L24
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12076812#L1,L24
+    quote: 'Overall, 11.9%(94/788) of patients required pathological subtype alterations and 13.3%(105/788)
+      had diagnoses confirmed or refined by incorporating the RNA results
+
+      '
+  confidence: high
+  note: 'tier: clinical cohort reclassification against histopathology, with denominators. The cohort
+    is Chinese and the authors make that load-bearing on the cited line, where they compare one of their
+    reclassification rates against previously reported Western cohorts, so the title line is now cited
+    for it. Shares the L24 anchor with VAR-424, which quotes the subgroup span of the same paragraph while
+    this record quotes the whole-cohort span; offsets checked. VAR-424 is the record that splits this
+    aggregate by where the patient started, and the two subgroups differ by about a factor of two, so
+    the aggregate understates the effect on tumours that had no specific subtype and overstates it for
+    those that did.'
+- id: VAR-035
+  claim: 'Measured against DNA-based panels over the fusion targets and coverage regions the two share,
+    the RNA panel in that sarcoma cohort reached 93.5 per cent sensitivity and 98.8 per cent specificity;
+    the counts behind both rates sit in a supplementary table and not in the paper''s body.
+
+    '
+  topic: analytic performance of RNA versus DNA fusion detection
+  source:
+    doc_id: PMC12076812
+    title: 'Superiority of targeted RNA sequencing for fusion detection and subtype diagnosis in Chinese
+      sarcoma patients: a multicenter study'
+    authors: Jin, G.; Zhao, D.; Wang, B.; Liu, X.; Yang, Q.; Liu, Z.; Yang, Q.; Zhu, J.; Zhang, J.; Li,
+      W.; Wang, X.; Wang, C.; Ma, T.; Liu, J.
+    journal: Experimental Hematology & Oncology
+    year: 2025
+    doi: 10.1186/s40164-025-00663-2
+    bibkey: jin2025superiority
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L21
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12076812#L21
+    quote: 'RNA sequencing achieved a sensitivity of 93.5% and a specificity of 98.8%
+
+      '
+  confidence: high
+  note: 'tier: concordance measurement of one assay against another over shared targets. The claim used
+    to close by saying orthogonal testing showed several DNA-only calls to be non-functional, which rolled
+    two different outcomes into one. Among the re-tested DNA-only calls, some failed fluorescence in situ
+    hybridisation outright and so were confirmed by nothing at all; others passed it and then showed no
+    protein, and only that second group is what these authors call non-functional. The clause is dropped
+    rather than rewritten, because VAR-423 holds both outcomes with their counts and denominators and
+    says in terms that they are not one category. Shares the L21 anchor with VAR-423, on a different span
+    of the same results paragraph; offsets checked.'
+- id: VAR-036
+  note: 'tier: a performance figure the authors report without its denominator. The paper never says how
+    many of its specimens fell into the heavily degraded group, on the cited line or anywhere else readable
+    in the document, so the share cannot be turned back into a count and no chapter sentence should try.
+    The share is printed in the running text and not only in the supplementary figure the line points
+    at, so nothing here rests on a caption. These authors offer it as evidence that the assay is practical
+    on formalin-fixed material, which the claim attributes to them rather than asserting.'
+- id: VAR-037
+  claim: 'The blood heritability-partition preprint and the brain splicing-QTL paper are not independent
+    lines of evidence: four of the eight names on the preprint''s byline - Shouye Liu, Yang Wu, Jian Yang
+    and Jian Zeng - are also on the byline of the brain paper, and the Institute for Molecular Bioscience
+    at the University of Queensland appears in both affiliation blocks.
+
+    '
+  topic: byline and affiliation overlap between the two QTL-class heritability sources
+  source:
+    doc_id: med_c1a89028787d
+    title: Transcriptional and translational genetic control in blood contributes significantly to complex
+      trait heritability and polygenic prediction
+    authors: Liu, S.; Qian, X.; Wu, Y.; Zheng, Z.; Goddard, M. E.; Yang, J.; Visscher, P. M.; Zeng, J.
+    journal: medRxiv
+    year: 2025
+    doi: 10.1101/2025.05.24.25328265
+    bibkey: liu2025transcriptional
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L2,L3
+    anchor: https://paperclip.gxl.ai/citations/papers/med_c1a89028787d#L2,L3
+    quote: 'Shouye Liu, Xiaoyu Qian, Yang Wu, Zhili Zheng, Michael E. Goddard, Jian Yang, Peter M. Visscher,
+      Jian Zeng
+
+      '
+  confidence: high
+  note: 'tier: byline and affiliation comparison between two documents in this corpus. Written 2026-12-05
+    to give an evidence claim its own source and quote, rather than leaving it in the notes of VAR-009,
+    VAR-010, VAR-011, VAR-014 and VAR-015, where no writer working from the digest would see it. The quote
+    is this document''s own byline; the other side of the comparison is the byline at PMC9470536 L3 and
+    the affiliation at PMC9470536 L6, against this document''s affiliation at med_c1a89028787d L3. I read
+    all four lines whole. What the documents support is the overlap of name strings and the appearance
+    of one institute in both affiliation blocks. What they do not support, because no document checked
+    here maps an individual author to an individual affiliation line, is that any named person holds that
+    affiliation, so the claim says the institute is in both blocks and not that these four are at it.
+    Reading the overlap as the same people is this project''s reading rather than either document''s statement,
+    which is why the claim says the two works are not independent and stops there. The consequence is
+    recorded on VAR-015: the chapter-level disagreement that record used to assert had VAR-014 on the
+    wrong side of it.'
+leads:
+- note: 'The full text of the transcriptome-directed diagnosis paper now cited by VAR-029 is not retrievable
+    in this corpus: the abstract-only record 17046753 carries pmcid PMC7773386, and reads of /papers/PMC7773386/content.lines
+    return nothing, so the tissue comparison cannot be checked beyond the abstract. If the full text is
+    added, the denominator behind the half of solved cases missed in blood should be recorded.'
+  why: VAR-029 states a proportion whose denominator is unavailable, which is the one thing a chapter
+    sentence must not compute on.
+- note: The clinical-diagnostics review at PMC8960934 L36 prints rough percentages for how much of OMIM
+    each of two tissue choices covers, blood against muscle biopsy and fibroblast, and hands the second
+    of the two to a study it cites. Both should be read in the primaries before a chapter sentence uses
+    either, since the review is only passing them along.
+  why: Tissue coverage is the quantitative form of VAR-029's argument, and the only source for it in this
+    block is a review that cites someone else for both halves.
+- note: The published version of the GTEx atlas behind VAR-004, VAR-006, VAR-007, VAR-008 and VAR-024
+    is in this corpus as abstract-only document 18761881, Science 2020, doi 10.1126/science.aaz1776. I
+    confirmed the record's metadata directly. Its body is not held under that identifier, so every figure
+    in those five records has to stay on the preprint lines, which is what ALLOCATION.md requires. The
+    consequence for the prose is that this work can no longer be called unpublished.
+  why: Five records in this block carry a preprint DOI, and a prose pass told that no journal version
+    exists would get the publication status of the chapter's most-cited resource wrong.

@@ -1,0 +1,2198 @@
+claims:
+- id: VAR-281
+  note: 'PROVENANCE: this is the PUBLISHED version of the paper behind the existing VAR-027 and VAR-028, located
+    as abstract-only corpus doc 165536344 (American Journal of Human Genetics 110:1046-1067, 2023; PMID 37352859;
+    PMC10357475, whose full text is not in the corpus). VAR-027 and VAR-028 cite the medRxiv preprint doi 10.1101/2023.02.24.23286431
+    under the same bibkey; every record here carries the journal doi instead, per SCHEMA.md''s preprint rule,
+    Both of those records now read the journal doi under this bibkey, so the one-key-two-DOIs risk this note
+    used to warn of is spent; the residue is that they still carry the preprint''s title wording, giving one
+    bibkey two titles. CORRECTED 2026-12-05: the author field was NOT taken from the preprint''s L2, as this
+    note said. It is the Crossref record, as metadata_source says. It runs to 35 names and repeats two of them,
+    which is what a journal byline concatenated with a working-group roster looks like, where the preprint
+    byline at med_0ed2036e6c0d L2 has 16 names. The meta.json of 165536344 was read in full and has no authors
+    field and no journal field whatever. An overlap computed from this record''s author field is therefore
+    an overlap of Crossref rosters and must never be reported as a byline read in a document; doc 3715694 at
+    VAR-307 and VAR-310 is in the same position. the published title says ''related to'' where the preprint
+    says ''relevant to''. tier: expert-subgroup recommendation for an existing classification framework, not
+    a measurement
+
+    '
+- id: VAR-282
+  claim: 'The two abstracts of the splicing recommendations do not scope BP7 alike: the preprint abstract offers
+    that code for RNA showing no splicing impact in intronic and synonymous variants and also in missense variants
+    once an effect on protein function has been ruled out, while the published abstract names intronic and
+    synonymous variants and stops there.
+
+    '
+  topic: 'ClinGen SVI splicing recommendations: where the preprint abstract and the published abstract differ'
+  source:
+    doc_id: med_0ed2036e6c0d
+    title: 'Using the ACMG/AMP framework to capture evidence related to predicted and observed impact on splicing:
+      Recommendations from the ClinGen SVI Splicing Subgroup'
+    authors: Walker, L. C.; Hoya, M. d. l.; Wiggins, G. A.; Lindy, A.; Vincent, L. M.; Parsons, M. T.; Canson,
+      D. M.; Bis-Brewer, D.; Cass, A.; Tchourbanov, A.; Zimmermann, H.; Byrne, A. B.; Pesaran, T.; Karam, R.;
+      Harrison, S. M.; Spurdle, A. B.; Biesecker, L. G.; Harrison, S. M.; Tayoun, A. A.; Berg, J. S.; Brenner,
+      S. E.; Cutting, G. R.; Ellard, S.; Greenblatt, M. S.; Kang, P.; Karbassi, I.; Karchin, R.; Mester, J.;
+      O’Donnell-Luria, A.; Pesaran, T.; Plon, S. E.; Rehm, H. L.; Strande, N. T.; Tavtigian, S. V.; Topper,
+      S.
+    journal: The American Journal of Human Genetics
+    year: 2023
+    doi: 10.1016/j.ajhg.2023.06.002
+    bibkey: walker2023application
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L15
+    anchor: https://paperclip.gxl.ai/citations/papers/med_0ed2036e6c0d#L15
+    quote: for both intronic and synonymous variants, and for missense variants if protein functional impact
+      has been excluded
+  confidence: high
+  note: 'Lines read: this record''s quote is the preprint''s abstract (med_0ed2036e6c0d L15); the published
+    wording was read at 165536344 L1, cited in VAR-281. The dropped clause matters because a missense variant
+    with a normal RNA result is exactly the case the published recommendations say to record without applying
+    a code (VAR-290). tier: textual comparison of a preprint against its published abstract
+
+    '
+- id: VAR-283
+  claim: 'To stop a reader of a classification from mistaking predicted loss of function for observed loss
+    of function, the subgroup recommends that where PVS1 is applied to a canonical dinucleotide variant on
+    splicing assay data rather than on prediction alone, the code itself be annotated - PVS1_Strength (RNA)
+    - or, where the curation system cannot carry that annotation, that the reliance on assay data be stated
+    both in the explanation for the criterion and in the overall evidence summary; PS3 and BS3 are then applied
+    only for well-established assays measuring functional impact an RNA splicing assay does not directly capture.
+
+    '
+  topic: 'ClinGen SVI splicing recommendations: which observation supports which code'
+  source:
+    doc_id: med_0ed2036e6c0d
+    title: 'Using the ACMG/AMP framework to capture evidence related to predicted and observed impact on splicing:
+      Recommendations from the ClinGen SVI Splicing Subgroup'
+    authors: Walker, L. C.; Hoya, M. d. l.; Wiggins, G. A.; Lindy, A.; Vincent, L. M.; Parsons, M. T.; Canson,
+      D. M.; Bis-Brewer, D.; Cass, A.; Tchourbanov, A.; Zimmermann, H.; Byrne, A. B.; Pesaran, T.; Karam, R.;
+      Harrison, S. M.; Spurdle, A. B.; Biesecker, L. G.; Harrison, S. M.; Tayoun, A. A.; Berg, J. S.; Brenner,
+      S. E.; Cutting, G. R.; Ellard, S.; Greenblatt, M. S.; Kang, P.; Karbassi, I.; Karchin, R.; Mester, J.;
+      O’Donnell-Luria, A.; Pesaran, T.; Plon, S. E.; Rehm, H. L.; Strande, N. T.; Tavtigian, S. V.; Topper,
+      S.
+    journal: The American Journal of Human Genetics
+    year: 2023
+    doi: 10.1016/j.ajhg.2023.06.002
+    bibkey: walker2023application
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L68
+    anchor: https://paperclip.gxl.ai/citations/papers/med_0ed2036e6c0d#L68
+    quote: we recommend additional annotation to PVS1 application, such as PVS1_Strength (RNA)
+  confidence: high
+  note: 'Read as the preprint; the published abstract (VAR-281) states the PVS1_Strength repurposing and the
+    PS3/BS3 restriction but not the annotation mechanics. tier: expert-subgroup recommendation, not a measurement
+
+    '
+- id: VAR-285
+  claim: 'The controls are part of the recommendation, not of the protocol: the subgroup takes the conservative
+    position that a PVS1 or BP7 code resting on an experimental RNA result should be thought of as carrying
+    its full weight only where the RNA was patient germline material - fresh blood, cultured lymphocytes, lymphoblastoid
+    lines, or whichever tissue matters where a gene''s expression is tissue-restricted - and it states as a
+    requirement that any naturally occurring alternative splicing be established first in control samples of
+    the matching tissue, or a normal isoform can be read as a variant effect.
+
+    '
+  topic: 'ClinGen SVI splicing recommendations: controls and tissue conditions on full weight'
+  source:
+    doc_id: med_0ed2036e6c0d
+    title: 'Using the ACMG/AMP framework to capture evidence related to predicted and observed impact on splicing:
+      Recommendations from the ClinGen SVI Splicing Subgroup'
+    authors: Walker, L. C.; Hoya, M. d. l.; Wiggins, G. A.; Lindy, A.; Vincent, L. M.; Parsons, M. T.; Canson,
+      D. M.; Bis-Brewer, D.; Cass, A.; Tchourbanov, A.; Zimmermann, H.; Byrne, A. B.; Pesaran, T.; Karam, R.;
+      Harrison, S. M.; Spurdle, A. B.; Biesecker, L. G.; Harrison, S. M.; Tayoun, A. A.; Berg, J. S.; Brenner,
+      S. E.; Cutting, G. R.; Ellard, S.; Greenblatt, M. S.; Kang, P.; Karbassi, I.; Karchin, R.; Mester, J.;
+      O’Donnell-Luria, A.; Pesaran, T.; Plon, S. E.; Rehm, H. L.; Strande, N. T.; Tavtigian, S. V.; Topper,
+      S.
+    journal: The American Journal of Human Genetics
+    year: 2023
+    doi: 10.1016/j.ajhg.2023.06.002
+    bibkey: walker2023application
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L75
+    anchor: https://paperclip.gxl.ai/citations/papers/med_0ed2036e6c0d#L75
+    quote: naturally occurring alternative splicing events must be established using control samples from matching
+      tissue
+  confidence: high
+  note: 'Read as the preprint. Which tissue expresses which gene is chapter 7''s; what follows for the weight
+    of the code is this record. tier: expert-subgroup recommendation, not a measurement
+
+    '
+- id: VAR-289
+  note: 'Read as the preprint. CORRECTED 2026-12-05: this note used to send the reader to VAR-308 for a laboratory
+    applying the opposite rule, taking the weakest criterion rather than weighting. The eligibility audit is
+    what VAR-308 holds, and it is silent on the subject. The record that carries that rule is VAR-305, for
+    the same situation of one allele yielding several transcripts. tier: expert-subgroup recommendation, not
+    a measurement
+
+    '
+- id: VAR-291
+  claim: Evidence strength for a minigene splicing result has been derived rather than assigned, and the two
+    ends of the scale are where it can be derived. In the panel of that calibration that excludes canonical
+    splice-site dinucleotide variants, built from 83 benign or likely benign and 28 pathogenic or likely pathogenic
+    ClinVar-classified variants (111 in all), 27 of the 28 pathogenic variants expressed 80 per cent or more
+    predicted loss-of-function transcript, a likelihood ratio of 80.04 (confidence interval 11.39 to 562.24),
+    pathogenic strong, plus 4 points, while 76 of the 83 benign variants expressed 20 per cent or less, likelihood
+    ratio 0.02 (0.00 to 0.30), benign strong, minus 4 points; including the dinucleotide variants, which raises
+    the set to 249, moves neither strength, giving 78.00 (11.11 to 547.44) and 0.01 (0.00 to 0.05). Observed
+    and retrospective, against ClinVar classifications of October 2025.
+  topic: 'calibration: a likelihood ratio on an RNA observation'
+  source:
+    doc_id: PMC13753216
+    title: Evidence-based recommendations for application of construct-based splicing data in clinical variant
+      classification
+    authors: Canson, D. M.; Wiggins, G. A. R.; Velasco-Sampedro, E. A.; Pearson, J. F.; Walker, L. C.; Spurdle,
+      A. B.
+    journal: Genome Medicine
+    year: 2026
+    doi: 10.1186/s13073-026-01746-3
+    bibkey: canson2026constructassays
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L46,L123,L128,L131,L133,L135,L138,L139,L140
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13753216#L46,L123,L128,L131,L133,L135,L138,L139,L140
+    quote: 80 | 1 | 0.01 | 27 | 0.96 | 80.04 | 11.39 | 562.24 | Pathogenic_strong
+  confidence: high
+  note: 'The confidence level is not stated on the lines read; the tables label the columns only as confidence
+    interval. The categories are levels of PREDICTED loss-of-function transcript in a construct, not measured
+    protein loss. VAR-327 records how the reference sets were pruned, which matters here because the zero pathogenic
+    variants in the 20-per-cent-or-less cell follow in part from an outlier exclusion. Not independent of the
+    recommendations it calibrates: L. C. Walker, A. B. Spurdle, G. A. R. Wiggins and D. M. Canson are authors
+    of both this paper and the ClinGen subgroup recommendations at VAR-281 to VAR-290. Chapter 7 cites this
+    paper for its audit of massively parallel assays; the calibration into evidence strength is chapter 10''s.
+    tier: retrospective clinical calibration of assay results against ClinVar-classified reference variants
+    Amended 2026-12-05. L46 and L139 were added: the month and year of the ClinVar extraction named in the
+    claim sentence sit on L46, and the two reference-set subtotals in it sit on the table''s own total row
+    at L139, and neither was on a line this record cited. No gate caught that, because verify_claims.fetch
+    widens every cited line by one in each direction. Added in the same pass, replacing a bare name list: four
+    of the six names on this paper''s byline at PMC13753216 L3 - Canson, Wiggins, Walker and Spurdle - recur
+    on the recommendations byline at med_0ed2036e6c0d L2, and both documents'' affiliation blocks name QIMR
+    Berghofer and the University of Otago at Christchurch. Treating those four strings as the same four people
+    is this project''s reading, since neither document ties an author to an affiliation line; with the institutions
+    matching on both sides it is as strong as that reading gets anywhere in these two blocks. L123 is an anchor
+    this record holds in common with VAR-292: that paragraph states both the two strong categories and the
+    recommendation to apply no evidence in the two middle ones, the two records take different sentences of
+    it, and their findings are opposite halves of one result. Declared on both sides as of this pass; only
+    one side carried it before.
+
+    '
+  figure_idea: Four stacked bars, one per aberrant-fraction band, each split by reference classification, with
+    the derived likelihood ratio and its confidence interval drawn beside it on a log axis so the two wide
+    middle intervals are visible as the reason no evidence is given there.
+- id: VAR-292
+  note: 'Observed. Shares authors with the recommendations, as VAR-291 notes. Confidence level not stated on
+    the lines read. The partial-aberration band is exactly the class the subgroup called hardest to weight
+    (VAR-290), and the class the measurements at VAR-314 and VAR-317 fall into. tier: retrospective clinical
+    calibration of assay results against ClinVar-classified reference variants Declared 2026-12-05: L123 is
+    an anchor this record holds in common with VAR-291, on SCHEMA.md''s terms - different sentences of one
+    paragraph, and findings that are the two halves of one result. Only VAR-291''s side is newly written; neither
+    carried the declaration before. The four byline names shared with the recommendations are set out at VAR-291,
+    as this project''s reading of two bylines and not as either document''s statement.
+
+    '
+- id: VAR-293
+  claim: 'The same authors set out what a calibration of RNA evidence against database classifications has
+    to reckon with before it can be called clinical, for assays whose read-out does not say what kind of aberration
+    occurred: that a spliceogenic variant need not be pathogenic, that a non-spliceogenic one need not be benign,
+    that pathogenic and likely pathogenic ClinVar controls may themselves have been classified partly on splicing
+    data, which makes a retrospective calibration circular, and that likely benign ClinVar controls can reach
+    that class with no clinical data at all, on variant type or position and prediction alone.
+
+    '
+  topic: how well an assigned strength matches outcomes, and why the test can be circular
+  source:
+    doc_id: PMC13753216
+    title: Evidence-based recommendations for application of construct-based splicing data in clinical variant
+      classification
+    authors: Canson, D. M.; Wiggins, G. A. R.; Velasco-Sampedro, E. A.; Pearson, J. F.; Walker, L. C.; Spurdle,
+      A. B.
+    journal: Genome Medicine
+    year: 2026
+    doi: 10.1186/s13073-026-01746-3
+    bibkey: canson2026constructassays
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L159
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13753216#L159
+    quote: ClinVar P/LP controls may have included splicing data in their classification introducing circularity
+  confidence: high
+  note: 'CORRECTED 2026-12-05. Read in full, the cited paragraph introduces these four as what any clinical
+    calibration has to weigh, and it opens on multiplexed assays whose read-out does not say what kind of aberration
+    occurred. It is not written as a set of caveats these authors enter against their own minigene work, and
+    the claim and the tier both used to present it that way. The stronger reading is defensible - their calibration
+    is retrospective and they did run a circularity check (VAR-327) - but it is this project''s reading, so
+    the chapter owns it in its own voice or leaves it. The BP7 and BP4 codes named as the route to a likely
+    benign classification without clinical data are the codes the same group''s recommendations assign to RNA
+    evidence (VAR-284), which is the circle being described. tier: those authors'' own account of what a clinical
+    calibration of assay data has to weigh
+
+    '
+- id: VAR-295
+  claim: 'A multiplexed splicing reporter has been calibrated too, though not on the same scale and not into
+    the same codes: following the ClinGen Sequence Variant Interpretation working group''s scheme for turning
+    control assay results into an odds of pathogenicity, of 47 ClinVar control variants recovered from the
+    induced-pluripotent-stem-cell-derived cardiomyocyte assay 24 of 25 pathogenic or likely pathogenic variants
+    spliced abnormally and 21 of 22 benign or likely benign variants spliced normally, giving an odds of pathogenicity
+    of 21.1 for an abnormal result and 0.042 for a normal one, which clear that scheme''s thresholds of 18.7
+    and 0.053 for strong PS3 and strong BS3; the HEK293 version, with 58 controls, gave 26.13 and 0.032. Observed,
+    in SCN5A only.
+
+    '
+  topic: 'calibration: an odds of pathogenicity for a splicing reporter'
+  source:
+    doc_id: PMC11437130
+    title: 'ParSE-seq: a calibrated multiplexed assay to facilitate the clinical classification of putative
+      splice-altering variants'
+    authors: O’Neill, M. J.; Yang, T.; Laudeman, J.; Calandranis, M. E.; Harvey, M. L.; Solus, J. F.; Roden,
+      D. M.; Glazer, A. M.
+    journal: Nature Communications
+    year: 2024
+    doi: 10.1038/s41467-024-52474-4
+    bibkey: oneill2024parseseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L33
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11437130#L33
+    quote: the OddsPathPathogenic (strength of evidence of abnormal assay results) was 21.1 and the OddsPathBenign
+      (strength of evidence of normal assay results) was 0.042
+  confidence: high
+  note: 'Two limits stated on the same line: most of the pathogenic controls were canonical splice-site variants,
+    for want of annotated non-canonical pathogenic splice variants in this gene, so the calibration is anchored
+    on the class least in need of an assay; and this assay records its RNA evidence under PS3 and BS3, a different
+    code from the PVS1 and BP7 the ClinGen splicing subgroup recommends (VAR-281). tier: retrospective calibration
+    of a reporter assay against ClinVar-classified control variants CORRECTED 2026-12-05: this record used
+    to open by saying the reporter had been calibrated the same way as the construct calibration at VAR-291.
+    No line read supports the equation. What gets scored differs - a single odds for the whole assay here,
+    against a likelihood ratio for each of four bands of predicted loss-of-function transcript there - and
+    so does the criterion the evidence finally enters under, which is a point this note was already making
+    two sentences further on. Both land at a strong level, so there is no question of the two being incomparable;
+    it is simply that no line equates them. The paper at VAR-291 treats this calibration as another group''s
+    work that it is assessing, at its L147.
+
+    '
+- id: VAR-296
+  claim: 'One diagnostic laboratory has published what routine RNA testing did to its own classifications.
+    Of 202 suspected splice-altering variants referred to it between 2015 and 2023 and classified under the
+    ACMG/AMP criteria, whose version the lines read do not name, an effect on splicing was demonstrated for
+    63 per cent (128 of 202), and of the 177 variants that had been classified uncertain beforehand, 54 per
+    cent (96 of 177) were reclassified on the splicing result, with 48 per cent (85 of 177) upgraded to likely
+    pathogenic or pathogenic. Observed counts, not a projection.
+
+    '
+  topic: 'measured reclassification: counts, denominator and direction'
+  source:
+    doc_id: PMC12547740
+    title: Routine RNA-based analysis of potential splicing variants facilitates genomic diagnostics and reveals
+      limitations of in silico prediction tools
+    authors: Drost, M.; Dekker, J.; Ferraro, F.; Kasteleijn, E.; Verschuren, M.; Kroon, E.; Douben, H. C.;
+      Vogt, I.; van Unen, L.; Hoogeveen-Westerveld, M.; Elfferich, P.; Schot, R.; Calandrini, C.; Korpershoek,
+      E.; Sleutels, F.; Brüggenwirth, H. B.; Hollink, I. R.; Meerstein-Kessel, L.; Hoefsloot, L. H.; van Slegtenhorst,
+      M.; Wilke, M.; Weerts, M. J.; van Minkelen, R.; Wagner, A.; Bouman, A.; van Paassen, B. W.; Verheijen-Mancini,
+      G. M.; van de Laar, I. M.; Kievit, A. J.; Verhagen, J. M.; Stuurman, K. E.; Donker Kaat, L.; van Dooren,
+      M. F.; Wessels, M. W.; Oldenburg, R. A.; Zeidler, S.; van Dijk, T.; Barakat, T. S.; Verhoeven, V. J.;
+      van Bever, Y.; van Ierland, Y.; Bannink, N.; van Koningsbruggen, S.; Lakeman, P.; Leeuwen, L.; Verbeek,
+      N. E.; Sinnema, M.; Heijligers, M.; van Asperen, C. J.; Saris, J. J.; Nellist, M.; van Ham, T. J.
+    journal: Human Genetics and Genomics Advances
+    year: 2026
+    doi: 10.1016/j.xhgg.2025.100521
+    bibkey: drost2025routinerna
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L12,L23,L38
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12547740#L12,L23,L38
+    quote: Among the 177 variants initially classified as variants of uncertain significance (VUS), 54% (n
+      = 96/177) were reclassified based on pre-mRNA splicing analysis
+  confidence: high
+  note: 'The denominator is variants SELECTED for RNA testing because they were predicted spliceogenic, which
+    is why the direction is the opposite of the projection in VAR-025, whose denominator is every splicing
+    variant of uncertain significance in a laboratory''s database. The two figures must not be lined up. The
+    selection rule and its count are at VAR-297. Handed to this chapter in research/07-neuro-mendelian.yml''s
+    leads; chapter 7 cites the same paper for its prediction-tool benchmark at other lines. tier: cohort count
+    of classification changes in one diagnostic laboratory CORRECTED 2026-12-05, twice over. The claim used
+    to open by calling this the clearest observed counterpart to a modelled projection, running the other way,
+    and this note then forbade anyone to line the two up - so the comparison sat in the citable sentence and
+    the prohibition in the uncitable one. Under SCHEMA.md that comparison is this project''s judgement: the
+    chapter makes it in the book''s own voice and owns it, or it goes unwritten. It cannot live inside a sentence
+    carrying a citation. The counts were and remain exact. L38 was added because the study period named in
+    the claim is stated there and on no line this record cited; L38 also anchors VAR-297 and VAR-311, each
+    on a different sentence of that methods paragraph and a different finding, and all three records now declare
+    it. L23 is shared with VAR-298 on the same terms.
+
+    '
+  figure_idea: 'Two funnels side by side with their denominators drawn to scale: a projection over a whole
+    VUS database against an observed series of variants chosen for testing, so the opposite directions read
+    as different populations rather than a contradiction.'
+- id: VAR-297
+  note: 'Observed usage, not an effect size: this record says how often decay inhibition was used, not what
+    it changed. VAR-314 to VAR-317 are the measurements of what it changes. The same paper says at its L77
+    that exon trapping was performed in 23 cases, against the 37 on this line; the difference equals the 14
+    cases that also had patient RNA, but the paper does not state that reconciliation, so both figures are
+    recorded as they stand (see VAR-311). Which tissue to assay is chapter 7''s; the turnaround and the reporting
+    path are this chapter''s. tier: cohort description of assay practice in one diagnostic laboratory Declared
+    2026-12-05: L38 is an anchor this record holds in common with VAR-296, which takes the study period from
+    it, and with VAR-311, which takes the 202-variant total from it. That line is a whole methods paragraph,
+    the three records quote different sentences of it and state three different findings.
+
+    '
+- id: VAR-298
+  note: 'tier: practitioners'' account of their own reporting workflow Declared 2026-12-05: L23 is an anchor
+    this record holds in common with VAR-296, which takes from the same paragraph the framework the variants
+    were classified under. Different sentences, different findings; only VAR-296 carries counts.
+
+    '
+- id: VAR-299
+  note: 'Denominator is again variants selected for testing on position or prediction, not a whole VUS pool.
+    This paper cites the ClinGen splicing subgroup''s recommendations in its reference list (its L126) while
+    its own Table 2 lists PS3 as the code applied for almost every upgraded variant rather than the PVS1 (RNA)
+    code those recommendations ask for; the table rows were read at L59 to L99, where PVS1 itself appears in
+    only two of them, both nonsense variants whose RNA result decided the strength of that code rather than
+    entering under one of its own (read at L82, L86 and L103). The same cited line also carries a blood-expression
+    fraction for neurodevelopmental genes, which is chapter 7''s tissue-assayability material and is deliberately
+    not recorded here. tier: cohort count of classification changes in one diagnostic laboratory NOT A SECOND
+    LABORATORY, added 2026-12-05. This paper''s byline at PMC12954937 L3 and the byline of the eligibility
+    audit at VAR-308, at PMC12966700 L3, have two name strings in common, and each document gives one affiliation
+    line only, naming the same commercial laboratory in the same town. Treating the two strings as the same
+    two people is this project''s reading, since neither document ties an author to an affiliation line, but
+    a single shared affiliation on both sides is as strong as the corpus permits. So this series and VAR-308''s
+    funnel are not the separate experience of two laboratories, and VAR-308 cannot be used as an outside bound
+    on what this record found. One further name on the VanNoy byline, Zimmermann, also appears on the recommendations
+    byline at med_0ed2036e6c0d L2. Last, a note for the number gate: the count of upgraded variants is written
+    out as a word on the cited line rather than as a figure, which is why the gate reports that figure as absent.
+
+    '
+- id: VAR-300
+  note: 'Observed. The same line describes two missense variants with no splicing impact that remained uncertain
+    for want of protein-level evidence, without assigning them to either the inconclusive three or the five,
+    so this record does not place them. This is the measured counterpart of the modelled 69 per cent at VAR-026:
+    there the shortfall is projected across a database, here 5 of 38 variants actually failed for want of other
+    evidence and 3 for want of an interpretable RNA result. tier: cohort count of uninformative assay outcomes
+    in one diagnostic laboratory NOT A SECOND LABORATORY, added 2026-12-05: see VAR-299''s note. This paper''s
+    byline and the byline of VAR-308''s eligibility audit have two name strings in common, and each document
+    carries a single affiliation line naming the same commercial laboratory in the same town, so the two series
+    are not independent of each other and must not be counted as two laboratories'' experience.
+
+    '
+- id: VAR-301
+  note: 'Nine variants, so the counts are small. The code for the in-frame case is written PS4_PM on this line
+    while that paper''s own Table 2 row for the same individual lists PM4_PM (read at its L43); PM4 is the
+    in-frame code, so the text appears to carry a typographical error, and this record therefore names the
+    strength rather than the code. The DDX3X case is an instance of the downweighting the recommendations ask
+    for. tier: cohort count of classification changes under a named code scheme Declared 2026-12-05: L63 is
+    an anchor this record holds in common with VAR-302, which takes from L64 the downgrades and the overall
+    total while taking the class-5 and class-4 moves from L63. Different sentences, different findings; only
+    VAR-302 carried the declaration before.
+
+    '
+- id: VAR-302
+  claim: 'Movement in that series ran in both directions: with no clear aberrant splicing the variants in three
+    of the nine individuals went from uncertain to likely benign, class 2, while three went to class 5 and
+    one from class 3 to class 4, so seven of the nine variants were reclassified in all, leaving two unchanged,
+    one already class 5 and one held at class 3. Observed counts.
+
+    '
+  topic: 'measured reclassification: direction of movement'
+  source:
+    doc_id: PMC12120114
+    title: 'Cracking rare disorders: a new minimally invasive RNA-seq protocol'
+    authors: De Cock, L.; D’haenens, E.; Vantomme, L.; Backers, L.; Beyens, A.; Claes, K. B.; De Clercq, G.;
+      de Putter, R.; Kumps, C.; Schuermans, N.; Sourbron, J.; Syryn, H.; Tavernier, S.; Vanbelleghem, E.; Vanakker,
+      O.; Vandekerckhove, B.; Van Damme, T.; Callewaert, B.; Dheedene, A.; Vergult, S.; Menten, B.
+    journal: npj Genomic Medicine
+    year: 2025
+    doi: 10.1038/s41525-025-00502-7
+    bibkey: decock2025pbmc
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L63,L64
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12120114#L63,L64
+    quote: the variants detected in individuals 3, 8, and 9 were reclassified from VUS to likely benign (class
+      2)
+  confidence: high
+  note: 'Observed. The three-to-class-5, one-to-class-4 and two-unchanged counts are on L63, cited here and
+    quoted at VAR-301; the three downgrades and the total of seven are on L64. tier: cohort count of classification
+    changes under a named code scheme
+
+    '
+- id: VAR-303
+  claim: 'Minigenes alone moved a comparable share in a single-disease setting: assays on 36 prioritised GCK,
+    HNF1A and HNF4A variants from one monogenic-diabetes diagnostic database reclassified 23 of 31 variants
+    of uncertain significance (74 per cent) as likely pathogenic, giving a molecular diagnosis to 34 families
+    comprising 60 patients, while five variants that did produce splicing anomalies stayed uncertain because
+    the minigene result was unclear, showing residual full-length transcript and/or multiple transcripts. Observed
+    counts, classified under the generic ACMG/AMP criteria combined with the Australasian consortium''s recommendations
+    for interpreting RNA functional analysis.'
+  topic: 'measured reclassification: counts, denominator and direction'
+  source:
+    doc_id: PMC11919142
+    title: Evaluation in Monogenic Diabetes of the Impact of GCK, HNF1A, and HNF4A Variants on Splicing through
+      the Combined Use of In Silico Tools and Minigene Assays
+    authors: Bouvet, D.; Blondel, A.; de Sainte Agathe, J. M.; Leroy, G.; Saint-Martin, C.; Bellanné-Chantelot,
+      C.
+    journal: Human Mutation
+    year: 2023
+    doi: 10.1155/2023/6661013
+    bibkey: bouvet2023monogenic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L30,L43,L47
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11919142#L30,L43,L47
+    quote: the reclassification of 23/31 (74%) VUS, now considered as likely pathogenic
+  confidence: high
+  note: 'Construct-based rather than patient-RNA: all evidence here comes from a two-exon pCAS2 minigene, which
+    is the design the subgroup recommends discounting absent calibration (VAR-286). Five of 36 unclear results
+    is the ambiguity rate for this assay in this cohort. tier: cohort count of classification changes from
+    a construct-based assay CORRECTED 2026-12-05: this note used to call five of 36 unclear results the ambiguity
+    rate of this assay in this cohort, and that denominator is wrong. The five DID show splicing anomalies
+    and stayed uncertain because their minigene read-out could not be interpreted, so they belong inside the
+    33 of 36 with a demonstrated effect and inside the 31 variants of uncertain significance - not inside the
+    36 prioritised, three of which showed no splicing defect at all. L30 was added because the 36 named in
+    the claim is stated there, and on L28 and L11, and on no line this record cited. UNRECORDED SOURCE CONFLICT,
+    added in the same pass: this paper''s abstract at L11 gives the count of uncertain variants moved to likely
+    pathogenic as 24, while three places in the body - L47, L50 and L57 - give 23 of 31. The figure this record
+    follows is the body''s, repeated three times, and that is the right choice; the conflict is written down
+    so that whoever next reads the abstract does not take the record for wrong. L43 is an anchor held in common
+    with VAR-304, on a different sentence of the same paragraph and a different finding; neither side declared
+    it before.
+
+    '
+- id: VAR-304
+  note: 'The scheme named on L43 is the generic ACMG/AMP criteria plus the Australasian consortium''s recommendations;
+    the ClinGen splicing subgroup''s paper is not cited on the lines read, so this record says the codes differ
+    and not that the recommendations were disregarded. PS3 for RNA evidence also appears in the ParSE-seq calibration
+    (VAR-295) and in the targeted-RNA series at VAR-299, which does cite the subgroup. tier: practitioners''
+    statement of the code scheme they applied Declared 2026-12-05: L43 is an anchor this record holds in common
+    with VAR-303, which takes the reclassification counts from another sentence of the same paragraph. Different
+    findings; neither side declared it before. VAR-303 now also records that this paper''s abstract and body
+    give different reclassification counts.
+
+    '
+- id: VAR-307
+  note: 'Abstract-only corpus record 3715694, so nothing beyond the abstract may be asserted and the per-variant
+    denominator for the 75 per cent is not in it. CORRECTED 2026-12-05: this note used to say authors and journal
+    were left unresolved. They are resolved. The record carries a consortium author list, a journal and metadata_source:
+    crossref, and the journal, year and DOI all agree with the reference-list entry for this work in PMC11919142
+    at L145. What cannot be checked is the author list itself: the meta.json of this doc was read in full and
+    holds title, doi, pmid and pub_year with no authors field and no journal field, and the abstract names
+    the group collectively. That bears on independence, because the Crossref field includes four names that
+    are also on the splicing-recommendations byline, which would make the series at VAR-303 and VAR-304 dependent
+    on the scheme they classified under. Report that as a Crossref-roster overlap and never as a byline checked
+    in a document; VAR-281 is in the same position. VAR-310 quotes a different span of the same L1; the two
+    state different findings. This is the paper whose recommendations two other series here cite as the standard
+    they interpreted RNA data against. tier: cohort count of informative assays and classification changes
+    across a consortium
+
+    '
+- id: VAR-308
+  note: 'One laboratory, one study period. The individual criteria on the same line - 11.4 per cent putative
+    splicing variants, 68.2 per cent with sufficient blood expression, 83.0 per cent in loss-of-function genes
+    - are reported there too; the blood-expression fraction overlaps chapter 7''s tissue-assayability material
+    and the chapter should cross-reference rather than restate it. The 5 of 7 is too small a sample to carry
+    weight and is recorded only because the denominator is stated. tier: retrospective audit of a clinical
+    exome cohort against assay eligibility criteria NOT A SECOND LABORATORY, added 2026-12-05. This paper''s
+    byline at PMC12966700 L3 and the byline of the targeted-RNA series at VAR-299 and VAR-300, at PMC12954937
+    L3, have two name strings in common, and each document gives one affiliation line only, naming the same
+    commercial laboratory in the same town. Treating the two strings as the same two people is this project''s
+    reading, since neither document ties an author to an affiliation line. So this funnel is not an outside
+    bound on that series'' yield, and a sentence counting the two as two laboratories'' experience would be
+    wrong. A third name on this byline, Zimmermann, also appears on the recommendations byline at med_0ed2036e6c0d
+    L2.
+
+    '
+- id: VAR-309
+  claim: 'Where a classification matters most, the system had often not reached it: of 36 mutational events
+    in a 235-patient ataxia-telangiectasia cohort that the study''s own taxonomy rated probably or possibly
+    amenable to an oligonucleotide, only 22 per cent (8 of 36) had previously been classified pathogenic or
+    likely pathogenic in ClinVar as that study read it, 50 per cent (18 of 36) stood as likely benign, uncertain
+    or conflicting, and 28 per cent (10 of 36) were absent from ClinVar altogether, against about 17 per cent
+    absent among the events it did not rate amenable. Observed database status, not a reclassification.
+
+    '
+  topic: 'measured reclassification: the standing classification of the variants that matter'
+  source:
+    doc_id: PMC10371869
+    title: A framework for individualized splice-switching oligonucleotide therapy
+    authors: Kim, J.; Woo, S.; de Gusmao, C. M.; Zhao, B.; Chin, D. H.; DiDonato, R. L.; Nguyen, M. A.; Nakayama,
+      T.; Hu, C. A.; Soucy, A.; Kuniholm, A.; Thornton, J. K.; Riccardi, O.; Friedman, D. A.; El Achkar, C.
+      M.; Dash, Z.; Cornelissen, L.; Donado, C.; Faour, K. N. W.; Bush, L. W.; Suslovitch, V.; Lentucci, C.;
+      Park, P. J.; Lee, E. A.; Patterson, A.; Philippakis, A. A.; Margus, B.; Berde, C. B.; Yu, T. W.
+    journal: Nature
+    year: 2023
+    doi: 10.1038/s41586-023-06277-0
+    bibkey: kim2023asoframework
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L50
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10371869#L50
+    quote: Only 22% (8/36) of the ASO-amenable variants had been previously classified in ClinVar as pathogenic
+      or likely pathogenic
+  confidence: high
+  note: 'The denominator is mutational events, 36 of them representing 17 unique variants, so a recurrent variant
+    is counted more than once. Handed to this chapter in research/07-neuro-mendelian.yml''s leads; chapter
+    7 cites the same paper for the amenability framework at other lines. tier: cohort count of database classification
+    status for a defined variant class
+
+    '
+- id: VAR-310
+  note: 'Abstract-only record; shares the L1 anchor with VAR-307, as SCHEMA.md allows for a single-line abstract,
+    with a different quoted span and a different finding. Added 2026-12-05: the author list and journal on
+    this record came from Crossref, not from the document - its meta.json has neither field - so any overlap
+    computed from them is an overlap of rosters; VAR-307''s note sets out why that matters here. The same abstract
+    states that long amplicons gave an advantage over RNA sequencing for phasing splicing events, which is
+    why the phasing limit bears on read length as well as on heterozygosity. tier: cohort count of how often
+    phasing was required for interpretation
+
+    '
+- id: VAR-311
+  claim: 'The reasons a patient-RNA assay has to be abandoned are enumerable: in the 202-variant diagnostic
+    series, exon trapping was used in 23 cases because no tissue with sufficient detectable expression could
+    be obtained, the GTEx median transcripts-per-million being too low or too variable for genes such as ALK,
+    RYR1, MYH6, MYH8 and SLC6A1; because an RNA-sequencing finding needed independent support; or because the
+    effect was uncertain in tissue RNA, often for want of a heterozygous single-nucleotide polymorphism to
+    phase it.'
+  topic: how often an RNA result settles nothing
+  source:
+    doc_id: PMC12547740
+    title: Routine RNA-based analysis of potential splicing variants facilitates genomic diagnostics and reveals
+      limitations of in silico prediction tools
+    authors: Drost, M.; Dekker, J.; Ferraro, F.; Kasteleijn, E.; Verschuren, M.; Kroon, E.; Douben, H. C.;
+      Vogt, I.; van Unen, L.; Hoogeveen-Westerveld, M.; Elfferich, P.; Schot, R.; Calandrini, C.; Korpershoek,
+      E.; Sleutels, F.; Brüggenwirth, H. B.; Hollink, I. R.; Meerstein-Kessel, L.; Hoefsloot, L. H.; van Slegtenhorst,
+      M.; Wilke, M.; Weerts, M. J.; van Minkelen, R.; Wagner, A.; Bouman, A.; van Paassen, B. W.; Verheijen-Mancini,
+      G. M.; van de Laar, I. M.; Kievit, A. J.; Verhagen, J. M.; Stuurman, K. E.; Donker Kaat, L.; van Dooren,
+      M. F.; Wessels, M. W.; Oldenburg, R. A.; Zeidler, S.; van Dijk, T.; Barakat, T. S.; Verhoeven, V. J.;
+      van Bever, Y.; van Ierland, Y.; Bannink, N.; van Koningsbruggen, S.; Lakeman, P.; Leeuwen, L.; Verbeek,
+      N. E.; Sinnema, M.; Heijligers, M.; van Asperen, C. J.; Saris, J. J.; Nellist, M.; van Ham, T. J.
+    journal: Human Genetics and Genomics Advances
+    year: 2026
+    doi: 10.1016/j.xhgg.2025.100521
+    bibkey: drost2025routinerna
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L38,L77
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12547740#L38,L77
+    quote: when the effect on splicing was uncertain based on tissue RNA, often due to the lack of heterozygous
+      SNPs to phase effects on splicing
+  confidence: high
+  note: 'Observed reasons with a count, 23 of 202, but the three reasons are not separately counted on this
+    line, and the same paper gives 37 exon-trapping cases at its L38 (VAR-297); the difference equals the 14
+    cases that also had patient RNA, which the paper does not state. The phasing reason is the same limit measured
+    at VAR-310 from the other side. Which genes are expressed in which tissue is chapter 7''s; that a classification
+    then rests on a construct is this chapter''s. tier: practitioners'' account of why a patient-RNA assay
+    was replaced by a construct Amended 2026-12-05: L38 was added because the 202-variant total named in the
+    claim is stated there, and on L12, and on no line this record cited. L38 is therefore an anchor held in
+    common with VAR-297, which takes the decay-inhibition practice from the same paragraph, and with VAR-296,
+    which takes the study period from it; three different sentences, three different findings, declared on
+    all three.
+
+    '
+- id: VAR-312
+  claim: 'One laboratory states plainly that it applies no quantitative threshold: although thresholds for
+    abnormal splicing have been suggested within the ACMG criteria, that series set no criterion of its own
+    for how much abnormal splicing was required, judged each case on all available evidence, and upgraded several
+    variants to likely pathogenic on a small aberrant fraction - for one BLTP1 variant because complete loss
+    of function is not compatible with life, for a MIB1 variant showing about 50 per cent abnormal splicing
+    of the allele that carries it because the missense change itself was likely to perturb the protein, and
+    for seven NF1 variants on the strength of a recognisable phenotype.
+
+    '
+  topic: quantitative thresholds for an aberrant transcript fraction
+  source:
+    doc_id: PMC12547740
+    title: Routine RNA-based analysis of potential splicing variants facilitates genomic diagnostics and reveals
+      limitations of in silico prediction tools
+    authors: Drost, M.; Dekker, J.; Ferraro, F.; Kasteleijn, E.; Verschuren, M.; Kroon, E.; Douben, H. C.;
+      Vogt, I.; van Unen, L.; Hoogeveen-Westerveld, M.; Elfferich, P.; Schot, R.; Calandrini, C.; Korpershoek,
+      E.; Sleutels, F.; Brüggenwirth, H. B.; Hollink, I. R.; Meerstein-Kessel, L.; Hoefsloot, L. H.; van Slegtenhorst,
+      M.; Wilke, M.; Weerts, M. J.; van Minkelen, R.; Wagner, A.; Bouman, A.; van Paassen, B. W.; Verheijen-Mancini,
+      G. M.; van de Laar, I. M.; Kievit, A. J.; Verhagen, J. M.; Stuurman, K. E.; Donker Kaat, L.; van Dooren,
+      M. F.; Wessels, M. W.; Oldenburg, R. A.; Zeidler, S.; van Dijk, T.; Barakat, T. S.; Verhoeven, V. J.;
+      van Bever, Y.; van Ierland, Y.; Bannink, N.; van Koningsbruggen, S.; Lakeman, P.; Leeuwen, L.; Verbeek,
+      N. E.; Sinnema, M.; Heijligers, M.; van Asperen, C. J.; Saris, J. J.; Nellist, M.; van Ham, T. J.
+    journal: Human Genetics and Genomics Advances
+    year: 2026
+    doi: 10.1016/j.xhgg.2025.100521
+    bibkey: drost2025routinerna
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L79
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12547740#L79
+    quote: thresholds for abnormal splicing have been suggested in the context of ACMG criteria,[6] we did
+      not use specific criteria for levels of abnormal splicing
+  confidence: high
+  note: 'This is the direct counterweight to the derived 80 and 20 per cent bands at VAR-291: a diagnostic
+    laboratory publishing in the same period declining to use any threshold. Reported as that laboratory''s
+    practice, not as a recommendation. tier: practitioners'' own statement of a limitation and of their decision
+    rule
+
+    '
+- id: VAR-313
+  note: 'The 28 per cent is the authors'' report of their own previous study''s success rate, read here; the
+    primary was not read. Added 2026-12-05: that primary is their reference 12, and it is the same unread paper
+    behind the figures at VAR-324 and VAR-325, so those three records restate one dataset rather than standing
+    as three sources. With VAR-322 and VAR-323, five records in this block come from the one group whose eleven
+    names at PMC13129441 L3 share nothing with any other byline here. Observed. tier: cohort count of assay
+    failures in one laboratory''s construct series
+
+    '
+- id: VAR-314
+  claim: 'How much decay inhibition changes the number a threshold would be applied to has been measured: in
+    fibroblasts from a patient with the deep-intronic POLR3A c.1909+22G>A variant, targeted long-read sequencing
+    put partial retention of intron 14 at about 1.1 per cent of coverage at that locus against 0.4 per cent
+    in controls, and cycloheximide raised it to 7.0 per cent, a 6.4-fold enrichment; skipping of exon 14 from
+    the same variant went from 4.4 to 8.1 per cent of patient reads against about 0.4 per cent in controls.
+    Observed, one patient.'
+  topic: 'decay as the obstacle: what inhibition changes'
+  source:
+    doc_id: med_a4a241257e11
+    title: Targeted Long-Read sequencing provides functional validation of variants predicted to alter splicing
+    authors: Quartesan, I.; Manini, A.; Schnekenberg, R. P.; Facchini, S.; Curro, R.; Ghia, A.; Bertini, A.;
+      Polke, J.; Bugiardini, E.; Munot, P.; O’Driscoll, M.; Laurá, M.; Sleigh, J. N.; Reilly, M. M.; Houlden,
+      H.; Wood, N.; Cortese, A.
+    journal: medRxiv
+    year: 2026
+    doi: 10.64898/2026.03.02.26346984
+    bibkey: quartesan2026amplrs
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L1,L22,L23
+    anchor: https://paperclip.gxl.ai/citations/papers/med_a4a241257e11#L1,L22,L23
+    quote: the proportion of aberrant transcripts increased to 7.0%, representing a 6.4-fold enrichment compared
+      to the untreated state
+  confidence: high
+  note: 'Preprint; n = 1 for this variant, five patients in the series. Amended 2026-12-05: L1 was added, because
+    the claim says the specimen was fibroblasts and the abstract is where that is stated - neither L22 nor
+    L23 says it. L1 is therefore an anchor this record now holds in common with VAR-326, on SCHEMA.md''s terms:
+    different spans of a one-paragraph abstract, different findings, declared on both. A pathogenic variant
+    observed at 1 per cent of coverage untreated and 7 per cent treated sits far below either of the calibrated
+    bands at VAR-291 in both states, which is the point: the fraction an evidence scheme reads is a property
+    of the protocol as much as of the variant. tier: single-patient quantitative comparison of an assay with
+    and without decay inhibition
+
+    '
+  figure_idea: Paired points per variant, untreated against decay-inhibited aberrant fraction on a log axis,
+    with the calibrated 20 and 80 per cent evidence bands drawn as horizontal shading, so one variant crossing
+    no band and another already above both is visible at once.
+- id: VAR-318
+  note: 'The scope matters: four laboratories, one 2016 snapshot, and before any splicing-specific code scheme
+    existed. It is not a measurement of disagreement about RNA evidence, and the chapter should not present
+    it as one; VAR-321 is as close as this source comes. One author, S. Harrison, is also an author of the
+    splicing recommendations at VAR-281. tier: inter-laboratory concordance measurement from a shared database
+    snapshot THREE SHARED NAMES, NOT ONE: corrected 2026-12-05. This note used to report a single author, S.
+    Harrison, in common with the splicing recommendations. Set side by side, this paper''s byline at PMC5600649
+    L3 and the recommendations byline at med_0ed2036e6c0d L2 have three name strings in common - Harrison,
+    Pesaran and Vincent - and both documents'' affiliation blocks, at L4 to L8 and at L3 to L9, name Ambry
+    Genetics at Aliso Viejo and GeneDx at Gaithersburg. Treating the three strings as the same three people
+    is this project''s reading, since neither document ties an author to an affiliation line, and the institutional
+    point is about the blocks rather than about any individual. On that reading VAR-318 to VAR-321 fall three
+    names short of being an independent voice on VAR-281 to VAR-290, not one, and the chapter owns that in
+    its own voice rather than behind a citation. Whether the working-group roster in VAR-281''s Crossref author
+    field makes a fourth is left open here, because that field is not a byline read in any document (see VAR-281).
+
+    '
+- id: VAR-319
+  note: 'Observed. The 242 were a chosen subset of the 724, not a sample, and the authors say so, so the 87.2
+    per cent is a resolution rate among variants selected for reassessment rather than an estimate for all
+    differences. Added 2026-12-05: where the authors say it is L31 and L38, and this record cites neither,
+    so a reader following the anchor cannot check the point this note turns on. That is a missing fact of the
+    promotable kind and a later pass should anchor it. Smaller point from the same pass: the source offers
+    reassessment and internal data sharing as alternatives or as a pair, where this record''s claim reads as
+    though both applied every time. tier: inter-laboratory reconciliation measurement
+
+    '
+- id: VAR-320
+  note: 'The 7 partially reduced differences are on the following line, L43, which was read, and are a subset
+    of the 31 that remained discordant rather than an addition to them. Declared 2026-12-05: L42 is an anchor
+    this record now holds in common with VAR-321, which takes from the same paragraph the basis on which the
+    per-category shares were counted. Different spans, different findings. tier: inter-laboratory reconciliation
+    measurement
+
+    '
+- id: VAR-321
+  claim: 'The closest thing to a measurement of disagreement about functional evidence is in the same study,
+    and both of its percentages are shares of one subset: for the 100 resolved variants whose reason for initial
+    disagreement was documented, reassessment under the laboratories'' current criteria, which that paper aligns
+    with the 2015 ACMG/AMP guidelines, accounted for 36 per cent and the sharing of internal data for 33 per
+    cent. For the differences that persisted the laboratories had the same data in hand, shared internal data
+    included, and the authors put the majority of those differences down to how functional data (48 per cent)
+    and population data (45 per cent) were applied, counting the criteria each variant''s reassessment turned
+    on rather than one category per variant. Observed, over the 31 unresolved variants.
+
+    '
+  topic: 'reporting and policy: why laboratories differed'
+  source:
+    doc_id: PMC5600649
+    title: Clinical Laboratories Collaborate to Resolve Differences in Variant Interpretations Submitted to
+      ClinVar
+    authors: Harrison, S. M.; Dolinsky, J. S.; Knight Johnson, A. E.; Pesaran, T.; Azzariti, D. R.; Bale, S.;
+      Chao, E. C.; Das, S.; Vincent, L.; Rehm, H. L.
+    journal: Genetics in Medicine
+    year: 2017
+    doi: 10.1038/gim.2017.14
+    bibkey: harrison2017clinical
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L40,L42,L46,L47
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5600649#L40,L42,L46,L47
+    quote: persistent interpretation differences were due to differences in the application of functional data
+      (48%) and population data (45%)
+  confidence: high
+  note: 'Functional data here means every functional evidence type under PS3 and BS3, not RNA assays specifically,
+    and the paper does not separate them; this is the nearest anchored statement to two laboratories disagreeing
+    with the same evidence in hand. The 33-per-cent figure for differences whose resolution benefited from
+    sharing internal data is on L47, also cited. tier: inter-laboratory reconciliation measurement CORRECTED
+    2026-12-05 on both halves. The two percentages are shares of the 100 resolved variants whose reason for
+    initial disagreement was written down, a denominator stated on L40 and on neither of the two lines this
+    record used to cite; they are shares neither of the full set of resolved variants nor of all the documented
+    differences. And the claim used to say the persistent differences "came down to" the functional and population
+    figures, which reads as an exclusive attribution and invites a reader to add 48 and 45 into 93 per cent.
+    L42 shows the figures are shares of variants over evidence categories built from the unique criteria each
+    reassessment turned on, and that one variant can fall into more than one category. L40 and L42 were added
+    for those two reasons; L42 also anchors VAR-320, on a different sentence of the same paragraph, and both
+    records now declare it.
+
+    '
+- id: VAR-322
+  note: 'Observed state of ClinVar as those authors read it (VCV000422670.29). The downgrade rested on five
+    considerations read at the preceding line L115, one of which was that no aberrantly spliced transcript
+    was detected by RT-PCR in blood from two heterozygous probands. Declared 2026-12-05: L115 is now an anchor
+    this record holds in common with VAR-323, which takes the primer reanalysis from the same passage; different
+    spans, different findings. Added in the same pass: this paper also restates its own group''s reference
+    12 for the figures at VAR-313, VAR-324 and VAR-325, and VAR-323''s note sets out the five records in this
+    block that descend from that one group. BAP1 is a tumour-predisposition gene, so chapter 6 owns the gene;
+    this record is about the classification process and the assay that drove it. tier: database record of conflicting
+    submissions on one variant
+
+    '
+- id: VAR-323
+  claim: 'A design detail of the assay is among the reasons the two groups parted, but it is not the whole
+    of it: the downgrade rested on five grounds, of which only the last was the assay - an RT-PCR on two heterozygous
+    probands that showed nothing abnormal - and a second group then found that the forward primer in that RT-PCR
+    lay inside exon 9, which made skipping of exon 9 undetectable; with the forward primer moved into exon
+    8 that group saw a pattern consistent with exon 9 being skipped in heterozygotes, and proposed reinstating
+    a likely pathogenic classification while allowing that the aberration may be partial. The reporting authors
+    then add that any wild-type transcript left from the variant allele could be hidden behind transcript from
+    the unaffected one.
+
+    '
+  topic: measured disagreement between laboratories classifying the same variant
+  source:
+    doc_id: PMC13129441
+    title: 'When splicing is not all or none: GT>GC 5'' splice-site variants as a model for intermediate effects
+      and challenges in variant classification'
+    authors: Lin, J. H.; Wu, H.; Tang, X. Y.; Masson, E.; Stenson, P. D.; Phillips, A. D.; Cooper, D. N.; Férec,
+      C.; Liao, Z.; Zou, W. B.; Chen, J. M.
+    journal: Human Genetics and Genomics Advances
+    year: 2026
+    doi: 10.1016/j.xhgg.2026.100602
+    bibkey: lin2026splicing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L115,L117
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13129441#L115,L117
+    quote: the forward primer used by Goldberg et al. was located within exon 9, precluding detection of exon
+      9 skipping
+  confidence: high
+  note: 'This is the strongest case located in which two groups reached opposite classifications from RNA evidence
+    on one variant and the reason was identified. It is a reanalysis by a third group, reported by them; the
+    two primaries (their references 25 and 26) were not read. The masking of residual wild-type transcript
+    by the normal allele is the same phasing problem measured at VAR-310. tier: re-analysis identifying a methodological
+    cause of two groups'' opposite conclusions CORRECTED 2026-12-05. The claim used to say the cause of the
+    disagreement was a design detail of the assay rather than a difference of judgement. L115, now cited, sets
+    out five grounds for the downgrade - the families it was found in and their tumour types, the penetrance,
+    the allele frequency in one population, the prediction score, and the negative RT-PCR - and only the last
+    is the assay, the other four being judgements. Neither group says the primer placement caused the classification
+    difference. The claim also used to credit the second group with the masking observation; on L117 the acknowledgement
+    that the effect may be incomplete carries that group''s citation, while the masking sentence follows it
+    and reads as the reporting authors'' own assertion, so the two are now attributed separately. L115 also
+    anchors VAR-322, on a different sentence of the same passage, and both records now declare it. ONE UNREAD
+    PRIMARY BEHIND FIVE RECORDS: this paper restates its own group''s reference 12 for the figures at VAR-313,
+    VAR-324 and VAR-325, and this record and VAR-322 rest on the same paper''s handling of the BAP1 literature,
+    so five records in this block descend from one group - the eleven names at PMC13129441 L3, which share
+    nothing with any other byline here - and three of the five from a primary that none of them read.
+
+    '
+- id: VAR-324
+  note: 'The 80 per cent figure is from this group''s own earlier full-length gene-splicing assay, cited here
+    (their reference 12), and the ClinVar status is as they read it (VCV001987659.2). Added 2026-12-05: reference
+    12 was not read, and it is the same unread paper behind VAR-313 and VAR-325, so the three restate one dataset;
+    VAR-323''s note lists the five records in this block that come from that group. A variant retaining 80
+    per cent normal transcript would reach benign strong under the calibration at VAR-291 while carrying a
+    pathogenic classification in the database. tier: single-variant comparison of prediction, assay measurement
+    and database classification
+
+    '
+- id: VAR-325
+  claim: 'The all-or-none reading of a canonical splice-site variant has a measured grey zone: approximately
+    15 to 18 per cent of GT>GC (+2T>C) donor substitutions leave some residual wild-type transcript behind,
+    at levels that vary - 15.6 per cent, 7 of 45, among disease-associated variants and 18.4 per cent, 19 of
+    103, among variants assayed in a full-length gene-splicing assay - and the magnitudes differ sharply between
+    those two sets, the seven disease-associated ones reaching only trace amounts up to 15 per cent of normal.'
+  topic: quantitative thresholds for an aberrant transcript fraction
+  source:
+    doc_id: PMC13129441
+    title: 'When splicing is not all or none: GT>GC 5'' splice-site variants as a model for intermediate effects
+      and challenges in variant classification'
+    authors: Lin, J. H.; Wu, H.; Tang, X. Y.; Masson, E.; Stenson, P. D.; Phillips, A. D.; Cooper, D. N.; Férec,
+      C.; Liao, Z.; Zou, W. B.; Chen, J. M.
+    journal: Human Genetics and Genomics Advances
+    year: 2026
+    doi: 10.1016/j.xhgg.2026.100602
+    bibkey: lin2026splicing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L10,L45,L46
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13129441#L10,L45,L46
+    quote: approximately 15%–18% of such substitutions retain variable levels of residual wild-type (WT) transcript
+  confidence: high
+  note: 'Both fractions are this group''s own 2019 figures, restated here from their earlier study (their reference
+    12) at this paper''s L45, which was read; the primary was not. Scoped to GT>GC substitutions, not to canonical
+    splice-site variants generally. The lower magnitude in the disease-associated set is read by those authors
+    as clinical ascertainment bias, which they say on L46 - added to this record''s lines in the same pass,
+    because L45 does not carry it. Reference 12 was not read, and it is the same unread paper behind VAR-313
+    and VAR-324, so the three restate one dataset; VAR-323''s note lists the five records in this block that
+    come from that group. tier: review of one variant class against a quantitative functional readout
+
+    '
+- id: VAR-326
+  claim: 'Targeted amplicon-based long-read RNA sequencing of fibroblasts or blood from five patients with
+    neurological disorders validated all five candidate non-coding variants - one each in GDAP1, OPA1, POLR3A,
+    PYROXD1 and SPG11 - resolving exon skipping, intron retention, cryptic splice-site activation and pseudoexon
+    inclusion, and showing several abnormal isoforms arising from one variant in two of the genes. Observed,
+    five patients, preprint.
+
+    '
+  topic: 'long reads in classification: what a targeted assay validated'
+  source:
+    doc_id: med_a4a241257e11
+    title: Targeted Long-Read sequencing provides functional validation of variants predicted to alter splicing
+    authors: Quartesan, I.; Manini, A.; Schnekenberg, R. P.; Facchini, S.; Curro, R.; Ghia, A.; Bertini, A.;
+      Polke, J.; Bugiardini, E.; Munot, P.; O’Driscoll, M.; Laurá, M.; Sleigh, J. N.; Reilly, M. M.; Houlden,
+      H.; Wood, N.; Cortese, A.
+    journal: medRxiv
+    year: 2026
+    doi: 10.64898/2026.03.02.26346984
+    bibkey: quartesan2026amplrs
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/med_a4a241257e11#L1
+    quote: Amp-LRS validated all five candidate variants, including intronic and UTR variants in POLR3A, OPA1,
+      PYROXD1, GDAP1, and SPG11
+  confidence: high
+  note: 'Every one of the five was selected because a candidate variant was already predicted to alter splicing,
+    so the five-of-five validation rate is not a sensitivity. The existing VAR-028 records the subgroup''s
+    statement that comprehensive long-read data is still lacking for many disease-susceptibility genes; this
+    is a targeted amplicon assay on named genes, which is a different thing from comprehensive data and does
+    not contradict it. Whether a classification changed is not stated on this line. tier: case series of functional
+    validation by a full-length transcript assay CORRECTED 2026-12-05: the claim used to open by saying that
+    read length has begun to supply the complete transcript structure the recommendations call missing, and
+    this note then withdrew the framing two sentences later - assertion in the citable sentence, denial in
+    the uncitable one. The abstract read says nothing about what those recommendations call missing. VAR-028
+    records the subgroup''s statement that comprehensive long-read data is still lacking for many disease-susceptibility
+    genes; an amplicon assay aimed at five named genes is not comprehensive data, and it neither contradicts
+    that statement nor supplies what it asks for, so if the chapter wants the two beside each other it puts
+    them there in its own voice. This record shares the anchor med_a4a241257e11 L1 with VAR-314, which takes
+    the specimen type from the same abstract; different spans, different findings.
+
+    '
+- id: VAR-327
+  note: 'This is the record that qualifies VAR-291: the cell with no pathogenic variant at 20 per cent or less,
+    which is what drives the benign-strong likelihood ratio, had a pathogenic variant taken out of it on review.
+    CORRECTED 2026-12-05 as to how many and for which panel. Two outliers are named on the cited line, a synonymous
+    BRCA2 change and a PALB2 change at a donor +2 position. The PALB2 one sits at a canonical dinucleotide,
+    so it never belonged to the 111-variant panel, which leaves those positions out and is the panel whose
+    empty cell the benign-strong ratio comes from; for that panel one exclusion bears and not two. For the
+    249-variant panel, which keeps the dinucleotide variants and shows one pathogenic variant in the same cell,
+    both bear. The claim was right; this note''s gloss was not. The circularity check is explicit and was applied
+    only to variants outside the canonical dinucleotides. Watch one thing in the claim sentence: it holds two
+    unrelated 28s - the count of missense variants excluded from the sets, and the count of pathogenic reference
+    variants lying beyond the canonical dinucleotide positions. The cited lines carry both and both are right,
+    and a writer with only the record in front of them could take them for one figure. tier: practitioners''
+    account of how their calibration reference set was built
+
+    '
+- id: VAR-341
+  claim: 'The phenotype choice has a measurable cost: in simulations built on the genotypes of 87 Yoruban GEUVADIS
+    donors with four isoforms per gene, methods that sum or average isoform abundances into a gene total matched
+    part of the isoform-aware class for power, though not all of it, when only 10 per cent of the SNP-isoform
+    effects within a gene were negatively correlated, and power fell to nearly zero when 90 per cent were,
+    at a false discovery threshold of 10 per cent, because negatively correlated effects cancel on summation.
+
+    '
+  topic: phenotype choice - summing isoform abundances cancels opposite-direction effects (simulation)
+  source:
+    doc_id: PMC10890775
+    title: Accounting for isoform expression increases power to identify genetic regulation of gene expression
+    authors: LaPierre, N.; Pimentel, H.
+    journal: PLOS Computational Biology
+    year: 2024
+    doi: 10.1371/journal.pcbi.1011857
+    bibkey: lapierre2024isoformaware
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L41,L46,L50
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10890775#L41,L46,L50
+    quote: 'their power drops dramatically, reaching nearly zero when negpct = 0.9
+
+      '
+  confidence: high
+  note: 'tier: simulation study against a known generative model, with real genotypes. The simulation uses
+    GEUVADIS genotypes and kallisto-filtered isoform sets, not real expression; the matching real-data result
+    is VAR-369. negpct is the authors'' parameter for the percentage of within-gene cis-effect covariances
+    that are negative. No annotation release is named for the simulation; the real-data analyses used kallisto.
+    CORRECTED 2026-12-05: the cited line gives the summing methods power comparable to SOME of that class,
+    and this record used to drop the qualifier and measure them against the class entire. Added in the same
+    pass: at L16 these authors put themselves forward as proposers of the very family of methods this simulation
+    then ranks, so the ranking is a proposal assessed by its own proposers rather than an outside comparison,
+    and the generative model and its parameter are theirs too.
+
+    '
+  figure_idea: 'One axis of power, one axis of the fraction of within-gene effects that oppose each other,
+    with two curves: a gene-level summed test and an isoform-aware test. The gene-level curve should be drawn
+    collapsing to the floor while the other stays flat.
+
+    '
+- id: VAR-342
+  claim: 'How many genes come out of an isoform-aware scan depends on which test is used far more than on the
+    data: run on kallisto isoform abundances from the same 87 Yoruban GEUVADIS samples, procedures compared
+    returned between 1,294 and 9,364 genes with a cis association, the authors judging the 9,364 and the next-highest
+    4,500 to reflect inflated false discovery rather than extra signal, while summing the same isoform abundances
+    to a gene total gave 1,552 and gene-level read counting gave 1,718.
+
+    '
+  topic: honest bound - more associations is a property of the test, not only of the phenotype
+  source:
+    doc_id: PMC10890775
+    title: Accounting for isoform expression increases power to identify genetic regulation of gene expression
+    authors: LaPierre, N.; Pimentel, H.
+    journal: PLOS Computational Biology
+    year: 2024
+    doi: 10.1371/journal.pcbi.1011857
+    bibkey: lapierre2024isoformaware
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L56,L57
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10890775#L56,L57
+    quote: 'The Wilks-Bartlett approach identified 9364 eGenes, much more than the next-greatest approach (4500)
+
+      '
+  confidence: high
+  note: 'tier: method assessment on a public cohort with the methods'' own simulated calibration as the reference.
+    Cohort 87 Yoruban GEUVADIS lymphoblastoid cell lines; phenotype isoform abundance in normalised TPM from
+    kallisto with DESeq size factors; annotation release not stated in the lines read. The same lines record
+    that the original GEUVADIS publication called 501 genes in these samples with a different pipeline, so
+    none of these counts is comparable to a published GEUVADIS figure. The 1,294 figure is QTLtools-mean and
+    1,552 is QTLtools-sum. CORRECTED 2026-12-05: the word lymphoblastoid has been struck from the claim and
+    from this note, because the document does not contain it anywhere, checked with the case written out and
+    for the abbreviation. It is true of GEUVADIS and other records here state it from sources that do say it;
+    it is not on these lines. The annotation release is not named anywhere in this document either, not only
+    on the lines read. The authors'' own wording on the cited line hedges both high counts, so the judgement
+    is theirs but is offered as a likelihood and not as a finding.
+
+    '
+- id: VAR-343
+  claim: 'The cheapest way to get an isoform-level association list does not control error: of the procedures
+    compared, the one that calls a gene associated whenever any single isoform of it passes an isoform-level
+    permutation threshold carried an empirical false discovery rate of about 20 per cent in simulation even
+    after false-discovery correction, and the authors say anyone meaning to use that approach should know of
+    the bias.
+
+    '
+  topic: honest bound - multiple testing across isoforms of a gene
+  source:
+    doc_id: PMC10890775
+    title: Accounting for isoform expression increases power to identify genetic regulation of gene expression
+    authors: LaPierre, N.; Pimentel, H.
+    journal: PLOS Computational Biology
+    year: 2024
+    doi: 10.1371/journal.pcbi.1011857
+    bibkey: lapierre2024isoformaware
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L18,L49
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10890775#L18,L49
+    quote: 'First, min-qtltools-iso generally had an inflated FDR of around 20%.
+
+      '
+  confidence: high
+  note: 'tier: simulation study against a known generative model. The 20 per cent is an empirical false discovery
+    rate in simulation, not a measured error rate in any cohort. The same authors report in their abstract
+    that this is the approach that fails even with false-discovery correction applied. Second record on this
+    document after VAR-341; different lines and a different finding. CORRECTED 2026-12-05: the claim used to
+    close by saying that part of what isoform-level scans yield is the wider phenotype space rather than fresh
+    signal. On the cited lines the error-control result belongs to one named procedure, and no mechanism of
+    any kind is offered for it; both the widening to a whole class of scans and the explanation were this record''s
+    own. Neither is groundless - at L56, uncited here, the authors put two of their highest real-data counts
+    down to inflated error - but they are not on these lines and they are not the authors'', so the chapter
+    makes that generalisation in its own voice or not at all. Declared in the same pass: L18 is an anchor this
+    record holds in common with VAR-344, which takes the GTEx thyroid sample size from the same abstract paragraph;
+    different spans, different findings.
+
+    '
+- id: VAR-344
+  note: 'tier: method assessment on a public cohort. Cohort 494 European GTEx v8 thyroid samples, chosen by
+    the authors because thyroid had among the most eGenes of any v8 tissue; phenotype isoform abundance, inverse-normal
+    transformed after TMM normalisation at isoform level; annotation release not stated in the lines read,
+    and verified in this pass to be stated nowhere: the preprocessing section at L65 follows the GTEx v8 paper''s
+    supplement, lists three departures from it, and names no annotation version. Declared in the same pass:
+    L18 is an anchor this record holds in common with VAR-343, which takes the error-control finding from the
+    same abstract paragraph; different spans, different findings. These counts are not comparable with the
+    GTEx v8 published thyroid figure, which the authors state used a different pipeline, nor with the GEUVADIS
+    counts in VAR-342, which come from a cohort nearly six times smaller.
+
+    '
+- id: VAR-345
+  claim: 'Isoform ratios within a gene are not ordinary numbers: because they must sum to one they lie on a
+    simplex, and the two standard fixes both have known drawbacks, since the additive log-ratio transform gives
+    answers that depend on which isoform is arbitrarily chosen as the reference, and the centred log-ratio
+    transform produces vectors that sum to zero, whose estimated covariance matrices are therefore singular,
+    which these authors say hinders the use of the common multivariate tests.
+
+    '
+  topic: the compositional constraint - why a ratio phenotype needs a different test
+  source:
+    doc_id: bio_f6ef09f66e08
+    title: Differential Transcript Usage Analysis Incorporating Quantification Uncertainty Via Compositional
+      Measurement Error Regression Modeling
+    authors: Van Buren, S.; Rashid, N.
+    journal: bioRxiv
+    year: 2020
+    doi: 10.1101/2020.05.22.111450
+    bibkey: vanburen2020compdtu
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L23,L24
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_f6ef09f66e08#L23,L24
+    quote: 'where the choice of a particular transcript isoform as the reference is arbitrary in DTU analysis.
+
+      '
+  confidence: high
+  note: 'tier: statement of a statistical property with the authors'' own derivation. This is a property of
+    the phenotype, not a result from any cohort, so it carries no sample size. The document read is a bioRxiv
+    preprint and no journal version was located in the corpus; preprint: true is set and the DOI is the preprint''s.
+    The authors'' own remedy is the isometric log-ratio transform, whose limits are VAR-346. CORRECTED 2026-12-05
+    on two points. The claim used to say the singular covariance matrices cannot be fed to the standard multivariate
+    tests; the cited line''s verb is weaker than impossibility, and the difference matters because what these
+    authors offer is a different transform and not a different test. And the tier used to credit them with
+    deriving these properties. They derive none of it on the lines cited: the arbitrariness of the reference,
+    the failure of isometry, the singularity and its consequence for multivariate testing each carry a prior
+    citation on the line, as do the transforms themselves. In this area what belongs to these authors is the
+    remedy, not the diagnosis.
+
+    '
+- id: VAR-346
+  claim: 'The repair has its own blind spot: the isometric log-ratio coordinates that make isoform proportions
+    testable are undefined when a proportion is exactly zero and swing wildly when it is merely close to zero,
+    and the authors say proportions at or near zero arise frequently in differential-usage analysis, which
+    is why the method replaces any isoform below five per cent of its gene''s total with five per cent before
+    it can be run at all.
+
+    '
+  topic: the compositional constraint - zeros, and what is done about them
+  source:
+    doc_id: bio_f6ef09f66e08
+    title: Differential Transcript Usage Analysis Incorporating Quantification Uncertainty Via Compositional
+      Measurement Error Regression Modeling
+    authors: Van Buren, S.; Rashid, N.
+    journal: bioRxiv
+    year: 2020
+    doi: 10.1101/2020.05.22.111450
+    bibkey: vanburen2020compdtu
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L124,L125
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_f6ef09f66e08#L124,L125
+    quote: 'transformed coordinates are not defined for proportions that are exactly zero
+
+      '
+  confidence: high
+  note: 'tier: statement of a statistical property plus the authors'' own stated workaround. Second record
+    on this document after VAR-345, on different lines and a different point. The five per cent floor is the
+    authors'' own choice, described by them as motivated by non-parametric zero-replacement methods, not as
+    a validated threshold; any isoform-ratio phenotype has to make some such choice and the choice is rarely
+    reported. CORRECTED 2026-12-05: the cited line''s word is frequently, used twice and with no frequency
+    attached, and this record used to turn that into a majority statement about the common case. Nothing read
+    gives a rate. Added in the same pass: the two properties - no value at an exact zero, wild movement just
+    above one - are themselves attributed on that line to a prior paper rather than claimed by these authors;
+    what is theirs is the five per cent floor and the reason they give for it, on the following line.
+
+    '
+- id: VAR-347
+  claim: 'A ratio phenotype can break error control outright. In the arm of a GEUVADIS E-GEUV-1 simulation
+    where half of the genes had been given a real difference between the two conditions, one differential-transcript-usage
+    test run with bootstrap replicates reached a true false discovery rate of 0.464 - that is, 0.464 of its
+    significant calls fell on genes with no real difference - and the authors report that the inflation they
+    measured for a second such test worsens for genes whose transcripts share more of their exonic sequence.
+
+    '
+  topic: honest bound - a ratio-phenotype test whose true false discovery rate reached 0.464
+  source:
+    doc_id: bio_f6ef09f66e08
+    title: Differential Transcript Usage Analysis Incorporating Quantification Uncertainty Via Compositional
+      Measurement Error Regression Modeling
+    authors: Van Buren, S.; Rashid, N.
+    journal: bioRxiv
+    year: 2020
+    doi: 10.1101/2020.05.22.111450
+    bibkey: vanburen2020compdtu
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L55,L58,L60
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_f6ef09f66e08#L55,L58,L60
+    quote: 'have inflated and deflated True FDR values across all genes respectively, with the former having
+      an extremely inflated value of 0.464.
+
+      '
+  confidence: medium
+  note: 'tier: benchmark of competing methods reported by the authors of one of them, which is the independence
+    problem on this record. The figure is for RATs run with bootstrap replicates and is the authors'' own measurement.
+    The lines read do not state the eFDR threshold at which the 0.464 was read off, which the paper''s figure
+    caption gives as 0.05, so the claim states the value without the threshold. The second test is DRIMSeq
+    and its inflation is slight; the sequence-overlap dependence is the generalisable part, because it says
+    the error grows exactly where isoform quantification is hardest. This is a differential-usage comparison
+    between conditions, not a QTL scan, and must not be stated as a QTL false discovery rate. CORRECTED 2026-12-05,
+    and this was the heaviest defect on the record. The claim used to report the 0.464 against a null built
+    by permuting the condition labels. Both arms of that simulation permute those labels; what divides them
+    is whether a difference was then induced on top, and the quantity reported here is a true false discovery
+    rate, which the cited line defines by reference to genes that really do differ - so it exists only in the
+    arm where some do. For the null arm the same page reports type I error and false positive rates instead.
+    The figure was right and the arm was wrong. Where the panels are labelled with their change values, and
+    where the threshold the 0.464 was read off is given, is the figure-2 caption; since a caption cannot be
+    the sole anchor for a fact, the claim carries neither, and both are recorded in this file''s leads. The
+    ninefold ratio has gone from topic: for the same reason, needing that threshold to exist. "Widely used"
+    has gone from the claim, having no anchor anywhere in the document. Three qualifiers that ARE on cited
+    lines: this test discards almost every gene and its p-values are then set to one; its sharply reduced sensitivity
+    at the same threshold is laid by the authors at the door of its own reproducibility filter, which leaves
+    only the strongest results; and they give the 0.464 without accounting for it. Whether the filter is therefore
+    what produces the figure is no one''s statement in this document and is not asserted here.
+
+    '
+- id: VAR-348
+  claim: 'Testing full-length transcript usage can manufacture mechanisms that are not there: up to 60 per
+    cent of transcripts in the Ensembl annotation are truncated at one end on these authors'' own count, and
+    they cite an earlier study for a figure of between a quarter and a third of the exon-exon junctions seen
+    in RNA-seq being absent from transcript databases, so reads from an unannotated transcript can be reassigned
+    to an annotated one and a variant that in truth changes only promoter choice can come out associated with
+    inclusion of an internal exon that no read supports.
+
+    '
+  topic: phenotype choice - spurious coupling from incomplete annotation
+  source:
+    doc_id: PMC6349408
+    title: Genetic effects on promoter usage are highly context-specific and contribute to complex traits
+    authors: Alasoo, K.; Rodrigues, J.; Danesh, J.; Freitag, D. F.; Paul, D. S.; Gaffney, D. J.
+    journal: eLife
+    year: 2019
+    doi: 10.7554/eLife.41673
+    bibkey: alasoo2019promoter
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L16
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6349408#L16
+    quote: 'This can lead to individual genetic variants being spuriously associated with multiple transcriptional
+      changes.
+
+      '
+  confidence: high
+  note: 'tier: statement of a measurement limitation with the quantities the authors cite for it. The 60 per
+    cent truncation figure is the authors'' own analysis of Ensembl, reported in their supplementary figures
+    and stated on this line; the 25 to 35 per cent junction figure is attributed by them to Ongen and Dermitzakis,
+    so it is someone else''s number cited by them and must be presented that way. Both are about annotation
+    content, not about any cohort. CORRECTED 2026-12-05: the junction figure carries an inline citation to
+    an earlier study on the cited line, and this record used to fold it into the mechanism as if these authors
+    had measured it. The attribution now sits inside the claim sentence, where a reader can check it, rather
+    than only here. The claim has also been re-hedged to match the line, which states the chain with modal
+    verbs throughout and points at a schematic figure rather than at a measured instance; the authors do insist
+    the concern is not merely theoretical, and the two quantities are their reason for saying so. At L44, uncited
+    here, these same authors say their own event-level method reduces this problem only slightly, because it
+    still rests on the same quantifier - the record at VAR-351, and the bound on the dispute with VAR-371.
+
+    '
+- id: VAR-349
+  claim: 'Splitting transcripts into independent events rather than testing whole transcripts shows how much
+    of transcript usage is not splicing at all, and the splitting is these authors'' own: in up to 84 donors
+    of induced-pluripotent-stem-cell derived macrophages, over six conditions - three inflammatory stimuli,
+    a metabolic one, and the unstimulated arm that each of the two datasets carried - between 1,500 and 3,500
+    associations were detected at a 10 per cent false discovery rate depending on the condition and on the
+    quantification method together, and 55 per cent of those found by the event-level method the authors say
+    they developed affected promoter or three-prime end usage rather than internal exons.
+
+    '
+  topic: more isoform-aware mapping - event-level promoter, splicing and end usage in macrophages
+  source:
+    doc_id: PMC6349408
+    title: Genetic effects on promoter usage are highly context-specific and contribute to complex traits
+    authors: Alasoo, K.; Rodrigues, J.; Danesh, J.; Freitag, D. F.; Paul, D. S.; Gaffney, D. J.
+    journal: eLife
+    year: 2019
+    doi: 10.7554/eLife.41673
+    bibkey: alasoo2019promoter
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L19,L22,L25
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6349408#L19,L22,L25
+    quote: 'end usage QTLs constituted 55% of detected tuQTLs, exhibited distinct genetic architectures from
+      canonical expression or splicing QTLs
+
+      '
+  confidence: high
+  note: 'tier: method comparison on one cohort with four quantification strategies run side by side. Cohort
+    up to 84 individuals, iPSC-derived macrophages in naive, interferon-gamma, Salmonella, interferon-gamma
+    plus Salmonella and acetylated-LDL conditions, with the acetylated-LDL arm from 70 individuals; phenotypes
+    gene read counts, full-length Ensembl transcript usage, LeafCutter intron-excision ratios and txrevise
+    promoter, internal-exon and three-prime-end usage, all quantified with Salmon on Ensembl transcripts; the
+    lines read do not name the Ensembl release. Counts are per condition and at the level of independent events,
+    which can include several per gene, so they are not comparable with per-gene counts elsewhere in this file.
+    CORRECTED 2026-12-05 on three counts. The conditions number six, not five. The cited methods line lists
+    four stimuli, three of them inflammatory and one metabolic, and then says that each of the two datasets
+    also had an unstimulated arm of its own; the figure-2 legend enumerates all six. This record''s count of
+    five dropped the second of those control arms. The 1,500-to-3,500 range is attributed on the line jointly
+    to the condition and the quantification method, not to the condition by itself, which understated the very
+    method dependence this record exists to show. And the event-level method belongs to these authors, who
+    say so in the first person at L19 and again at L23, while no field on this record did; VAR-350 declared
+    it properly for its own finding. The 55 per cent is in part an artefact of how that taxonomy was built.
+    L23 describes lengthening truncated transcripts from a gene''s longest one, masking out of the end-of-gene
+    events any alternative exon that is neither the first nor the last, and it concedes that splicing close
+    to a gene''s ends may be missed for that reason. So where the boundary between end-of-gene events and internal
+    exons falls is partly a decision of the method, and the claim presents it as a fact about transcript usage.
+    Two further corrections to this note. The phenotypes did not all go through one quantifier: gene read counts
+    came from featureCounts and intron-excision ratios from a junction-read method, and only full-length transcript
+    usage and the event-level phenotype went through Salmon. And the Ensembl release IS stated in this document
+    - as Ensembl 87, at L55, L59 and L63, the only three lines that name a release - though not on the lines
+    this record cites. Declared in the same pass: L25 is shared with VAR-350 and L19 with VAR-354, in each
+    case on a different span and a different finding, and all three records now declare the pairs.
+
+    '
+- id: VAR-350
+  note: 'tier: practitioners'' own statement of a limitation in their own result. The same line offers two
+    further explanations the authors do not separate: some of the additional associations are independent causal
+    variants, and some could be real transcriptional coupling. Two things added 2026-12-05. Of the records
+    on this document, this was the only one whose note disclosed that the event-level method belongs to the
+    authors; VAR-349 and VAR-353 now carry the disclosure too. And L25 is an anchor this record holds in common
+    with VAR-349, which takes the per-condition association range from the same paragraph; different spans,
+    different findings, declared on both. This is the denominator problem in its plainest form, and it applies
+    to every comparison in this file that counts variant-isoform pairs against per-gene calls.
+
+    '
+- id: VAR-351
+  note: 'tier: practitioners'' own statement of a limitation. The authors say "occasionally" and give no frequency,
+    so no rate may be attached to this. They also state on the same line that event-level quantification only
+    reduces, and does not remove, the incomplete-annotation problem of VAR-348, because it still relies on
+    Salmon. CORRECTED 2026-12-05: this note used to assert that VAR-349 and VAR-350 sit on different lines
+    of this document. They do not - L25 carries both of VAR-350''s figures and VAR-349''s association range
+    - and that pair is legitimate but was undeclared; it is now declared on both. Third record on this document.
+
+    '
+- id: VAR-352
+  note: 'tier: enrichment analysis of one cohort''s own associations against eight genomic annotation tracks.
+    CORRECTED 2026-12-05: the body line this record cites calls these log enrichments without saying which
+    logarithm; the base is given in the figure-2 caption, and since a caption cannot be the sole anchor for
+    a fact, this note no longer asserts it and the claim says only log enrichment. They are fgwas model estimates
+    rather than odds ratios. The exact figures on the line are 2.76 with a 95 per cent interval of 2.59 to
+    2.95 for promoters and 3.60 with an interval of 3.43 to 3.76 for three-prime untranslated regions. The
+    splicing-factor track is eCLIP binding sites, so the contrast with the branchpoint and promoter enrichments
+    the chapter already carries from the B-cell study is a contrast of annotation tracks as much as of biology.
+    Added in the same pass: the three classes being contrasted here exist inside an event taxonomy the authors
+    built themselves, which VAR-349 now records, so what is compared is partly a product of the method that
+    found it.
+
+    '
+- id: VAR-353
+  claim: 'Gene-level mapping and transcript-level mapping of the same samples barely share their lead variants:
+    in the macrophage data only 11 to 25 per cent of the lead variants found on gene read counts were in linkage
+    disequilibrium above an r-squared of 0.8 with a lead variant found at transcript level, whichever transcript-level
+    method was used, while the two transcript-level methods agreed with each other more than 60 per cent of
+    the time.
+
+    '
+  topic: operational definition - what invisible at gene level means when measured on lead variants
+  source:
+    doc_id: PMC6349408
+    title: Genetic effects on promoter usage are highly context-specific and contribute to complex traits
+    authors: Alasoo, K.; Rodrigues, J.; Danesh, J.; Freitag, D. F.; Paul, D. S.; Gaffney, D. J.
+    journal: eLife
+    year: 2019
+    doi: 10.7554/eLife.41673
+    bibkey: alasoo2019promoter
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L27,L76
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6349408#L27,L76
+    quote: 'of the lead variants detected at the read count level replicated at the transcript level
+
+      '
+  confidence: high
+  note: 'tier: variant-level overlap measurement within one cohort. The criterion is linkage disequilibrium
+    r-squared above 0.8 between lead variants at a 1 per cent false discovery rate, irrespective of the replication
+    p-value, which is a different operational definition of overlap from the colocalisation posteriors and
+    the not-significant-at-the-same-threshold definitions used elsewhere in this file. Two things added 2026-12-05,
+    with L76 cited for the first. The authors say outright that their replication criterion takes no account
+    of which way the variant pushes, and they work an example in which a call reversed in direction still counts
+    as replicated; for a record whose whole subject is what invisible-at-gene-level means operationally, that
+    is the caveat that carries weight. Second, the method on the better-agreeing side of this comparison is
+    the authors'' own, which they state in the first person at L19 and L23 and which VAR-349 records, so the
+    above-60-per-cent figure compares their tool with an established one. Note also that the claim uses transcript
+    level in two senses: the lower range covers every transcript-level method on the cited line, while the
+    agreement figure is between two of them. The same line reports that about 50 per cent of intron-excision
+    associations were recovered by the two transcript-level methods, and that 44 per cent of internal-exon
+    associations but only about 20 per cent of promoter and end associations were in strong linkage with an
+    intron-excision association.
+
+    '
+- id: VAR-354
+  note: 'tier: cross-assay overlap measurement within one cohort, with the authors'' own caution. The linkage
+    threshold here is r-squared above 0.9, not the 0.8 of VAR-353. The authors state explicitly that larger
+    studies are needed to characterise the true extent of coordination between promoter accessibility and promoter
+    usage, so neither figure may be presented as the answer. The comparison class for the 10.2 per cent figure
+    on the same line is internal-exon and three-prime-end associations pooled. Added 2026-12-05: the promoter-usage
+    class is itself a product of an event taxonomy the authors built, which they state in the first person
+    on L19 - a line this record cites - and VAR-349 carries that disclosure in full. L19 is accordingly an
+    anchor this record holds in common with VAR-349; different spans, different findings, declared on both.
+
+    '
+- id: VAR-355
+  note: 'tier: description of a mapping design, read from the authors'' own methods. The phenotype is isoform
+    abundance, not an isoform ratio, so nothing here is comparable with the isoform-ratio figures the chapter
+    already carries. Only isoforms expressed in more than 20 per cent of a cell type''s donors were tested,
+    and only cell types with more than five cells per donor, so the tested set differs between cell types.
+    Significance was isoform-level permutation with a Beta approximation then a genome-wide false discovery
+    rate below 0.05. Added 2026-12-05: the negative binomial regression this claim names was run in a tool
+    the paper cites as its reference 37, and this preprint''s own reference list gives that tool''s five authors,
+    three of whose name strings recur on this preprint''s byline as read in its meta.json. Treating those strings
+    as the same three people is this project''s reading and not the document''s; VAR-356, which reports what
+    the model gained, carries the point in full. Read as a bioRxiv preprint; no journal version was found.
+    This document was named in this file''s existing leads as surfaced but not read.
+
+    '
+- id: VAR-356
+  note: 'tier: mapping result plus the authors'' own power analysis. The 2,016 is a count of isoforms pooled
+    across cell types, not of variants or of variant-isoform pairs, so it is not comparable with the variant
+    counts the chapter already carries from the B-cell and Framingham studies. The power finding is the cost
+    of this design stated by its own authors: with 129 donors the binding constraint was sequencing depth per
+    cell type, and they recommend fewer multiplexed donors or more coverage rather than more donors. NOT A
+    NEUTRAL SENSITIVITY TEST, added 2026-12-05. The model that gained 27.5 per cent runs inside a tool the
+    cited line names and cites as reference 37. This preprint''s own reference list gives that reference five
+    authors, and three of those name strings recur on this preprint''s byline, read in its meta.json. The gain
+    over the comparator is therefore published by people who are among the authors of the winning tool, and
+    the 2,016-and-1,562 headline is that tool''s output. Treating the three strings as the same three people
+    is this project''s reading: the reference-list entry gives initials only and no document maps an author
+    to an affiliation. VAR-347 is the record in this block that declares a comparison of this shape properly,
+    and it is the model followed here. Second record on this document; VAR-355 uses different lines. Declared
+    in the same pass: L27 is an anchor this record holds in common with VAR-358, which takes from it the gene
+    count its own percentage is a share of; different spans, different findings.
+
+    '
+- id: VAR-357
+  claim: 'In that lung data the test of whether an isoform-level association is anything new was run against
+    gene-level associations from the same cells but not from the same platform: the isoform associations were
+    read from PacBio long reads, while the gene-level ones came from a barcode-matched short-read dataset the
+    same group built from the same cDNA for a companion study. Only 31.7 per cent of genes with an isoform-level
+    association also had a gene-level one in that dataset, and of 466 isoform-level associations in the overlapping
+    set 250, or 53.6 per cent, shared a causal variant with the gene-level signal at a posterior above 0.7,
+    leaving 46.4 per cent that did not; of the 250 that did, 81.2 per cent were isoforms already annotated
+    in GENCODE v32 and 58.8 per cent were their gene''s most abundant isoform.
+
+    '
+  topic: isoform-level associations independent of gene expression, with the denominator
+  source:
+    doc_id: bio_8d0d37ad90b8
+    title: Single-cell full-length transcriptome of human lung reveals genetic effects on isoform regulation
+      beyond gene-level expression
+    authors: Li, B.; Luong, T.; Sisay, E.; Yin, J.; Zhang, Z. E.; Vaziripour, M.; Shin, J. H.; Zhao, Y.; Tran,
+      B.; Byun, J.; Li, Y.; Lee, C. H.; O’Neill, M.; Andresson, T.; Chang, Y. S.; Gazal, S.; Landi, M. T.;
+      Rothman, N.; Long, E.; Lan, Q.; Amos, C. I.; Zhou, A. X.; Zhang, T.; Lee, J. G.; Shi, J.; Mancuso, N.;
+      Xia, J.; Zhang, H.; Kim, E. Y.; Choi, J.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.03.27.714873
+    bibkey: li2026lungisoqtl
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L9,L33,L58,L62,L64
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_8d0d37ad90b8#L9,L33,L58,L62,L64
+    quote: 'However, 46.4% of the tested isoQTLs did not colocalize with eQTLs, suggesting genetic effects
+      independent from gene expression regulation.
+
+      '
+  confidence: high
+  note: 'tier: within-cohort comparison of two phenotypes on the same cDNA libraries. The comparison is the
+    cleanest of its kind in this file because the short-read gene-level data came from the same cDNA and the
+    same cell barcodes, so platform is held constant and only the phenotype differs. The 466 denominator is
+    the subset of isoform-level associations whose gene also had a gene-level association in the same cell
+    type, so the 53.6 and 46.4 per cent figures do not apply to the full 2,016. The 31.7 per cent is a gene-level
+    overlap and is a different quantity again. Third record on this document. CORRECTED 2026-12-05, and of
+    everything in this block this correction matters most. This note used to call the comparison the cleanest
+    of its kind in the file, on the ground that the gene-level short-read data came from one cDNA preparation
+    and one set of cell barcodes, "so platform is held constant and only the phenotype differs". The first
+    half of that is true and can be checked on the lines now cited: the library methods say the same cDNAs
+    went into the companion study''s short-read libraries, the cell-calling section says the barcode-matched
+    short-read set uses the same cDNA samples, and the introduction says the authors generated that set themselves.
+    The second half is false. Long reads against short reads is a difference of platform and of read length.
+    What is fixed here is the material - donors, cells, barcodes and cDNA - which is a great deal and is why
+    the comparison is worth having; what is not fixed is the thing the sentence claimed. So the confound VAR-377
+    names in the cattle study is present here too in a gentler form, and between them the two records used
+    to assert the opposite of that twice. Also undeclared until now: the gene-level set is not an outside resource.
+    The introduction and the methods both describe it in the first person, and the reference list gives it
+    as a 2026 preprint whose first-author surname is also the second surname on this paper''s byline. The first-person
+    description is the document''s; reading those two surnames as one person is this project''s reading. The
+    466 denominator is the subset of isoform-level associations whose gene also had a gene-level association
+    in the same cell type, so the 53.6 and 46.4 per cent do not apply to the full 2,016. The 31.7 per cent
+    is a gene-level overlap and a different quantity again. Third record on this document. tier: within-cohort
+    comparison of two phenotypes measured on one set of cDNA libraries by two platforms
+
+    '
+- id: VAR-358
+  claim: 'Cell-type resolution and a study-specific annotation both add associations a bulk map could not have:
+    41.1 per cent of the 1,562 lung genes with an isoform-level association were already known as splicing-QTL
+    genes in GTEx v8 lung, which had 515 samples, while 921 were not, and of those 921 some 54.7 per cent appeared
+    in only one cell type and 29.4 per cent concerned isoforms absent from the annotation; at the genes present
+    in both resources, 847 of 1,134 independent lead isoform-level variants had not been reported as GTEx splicing
+    QTLs, and 11.9 per cent of the 1,319 lead variants at the 921 new genes were rarer than 1 per cent in Europeans
+    against 7.7 per cent of the 1,334 lead variants at the genes that did replicate.
+
+    '
+  topic: what cell-type resolution and a custom annotation add over a bulk splicing-QTL map
+  source:
+    doc_id: bio_8d0d37ad90b8
+    title: Single-cell full-length transcriptome of human lung reveals genetic effects on isoform regulation
+      beyond gene-level expression
+    authors: Li, B.; Luong, T.; Sisay, E.; Yin, J.; Zhang, Z. E.; Vaziripour, M.; Shin, J. H.; Zhao, Y.; Tran,
+      B.; Byun, J.; Li, Y.; Lee, C. H.; O’Neill, M.; Andresson, T.; Chang, Y. S.; Gazal, S.; Landi, M. T.;
+      Rothman, N.; Long, E.; Lan, Q.; Amos, C. I.; Zhou, A. X.; Zhang, T.; Lee, J. G.; Shi, J.; Mancuso, N.;
+      Xia, J.; Zhang, H.; Kim, E. Y.; Choi, J.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.03.27.714873
+    bibkey: li2026lungisoqtl
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L27,L31
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_8d0d37ad90b8#L27,L31
+    quote: '41.1% of isoGenes were replicated at the gene level as sGenes in GTEx (v8) lung tissues (n = 515),
+      921 isoGenes were new
+
+      '
+  confidence: high
+  note: 'tier: cross-resource comparison, with ancestry as a stated confounder. This is not a clean phenotype
+    comparison: the reference is GTEx v8 lung splicing QTLs from bulk short reads in a cohort about 85 per
+    cent European, while the new cohort is East Asian, and the authors show the difference is partly allele
+    frequency, as the claim records. So cell type, read length, annotation, phenotype definition and ancestry
+    all differ at once and none of the five can be credited alone. Amended 2026-12-05: L27 was added, because
+    the 1,562 in the claim - the denominator under the 41.1 per cent - is stated there and not on L31, the
+    one line this record used to cite. L27 is accordingly an anchor shared with VAR-356; different spans, different
+    findings, declared on both. The model behind both counts belongs in part to this preprint''s own authors,
+    as VAR-356 now records. Fourth record on this document.
+
+    '
+- id: VAR-359
+  note: 'tier: description of a mapping design with both phenotypes present. The identical count for abundance
+    and ratio is the compositional point made by construction: every tested isoform contributes one abundance
+    and one ratio, and the ratios of a gene are not independent of each other. The cohort number differs by
+    step: 432 animals sampled, 422 with whole-genome sequencing, 400 with expression quantified, so any claim
+    must name which. The atlas arithmetic does not close: the two components on the cited line, 13,177 and
+    81,536, come to one more than the 94,712 total printed beside them. All three figures are on that line
+    and the discrepancy is the paper''s, so nothing built on this record should add the components and expect
+    the total. This is cattle blood, not a human tissue. Read as a bioRxiv preprint; no journal version found.
+    Named in this file''s existing leads as surfaced but not read. Declared from this side as of 2026-12-05:
+    L10 is an anchor this record holds in common with VAR-377, which takes from the same paragraph the sentence
+    splitting the eleven phenotypes between the two read types. Different spans, different findings; only VAR-377
+    carried the declaration before.
+
+    '
+- id: VAR-360
+  claim: 'That cattle cohort partitions the gene-level-invisible fraction by mechanism: 12,330 genes had a
+    gene-expression association, 71.79 per cent of those tested, and 4,751 had an isoform-abundance association,
+    55.76 per cent of those tested, of which 606, or 12.76 per cent, had no gene-expression association at
+    all, and the authors assign 63.7 per cent of those 606 to significance at a single isoform only, 15.2 per
+    cent to opposing effects across isoforms of the gene - adding that within that category 47.92 per cent
+    of the isoforms sat below their study''s 25 per cent isoform-ratio mark and so were weakly expressed -
+    14.4 per cent to separate independent signals on different isoforms and 2.8 per cent to dilution by a highly
+    expressed isoform the variant does not affect, four shares that do not account for the whole of the 606:
+    added up, on this record''s own arithmetic, they come to 96.1 per cent.
+
+    '
+  topic: configurations gene-level analysis cannot represent, with a denominator
+  source:
+    doc_id: bio_af830efd6f52
+    title: Long-read RNA-seq resolves isoform-level and context-specific regulatory architecture of complex
+      traits in cattle
+    authors: Zheng, W.; Zhang, Q.; He, J.; Zhu, X.; Gong, M.; Li, H.; Liu, L.; Li, J.; Ma, Z.; Han, B.; Zhang,
+      Y.; Lu, J.; Lin, B.; An, B.; Guo, Z.; Liu, Y.; Du, A.; Zhu, D.; Liu, X.; Li, J.; Lu, X.; Fang, L.; Sun,
+      D.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.06.04.730050
+    bibkey: zheng2026cattle
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L12
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_af830efd6f52#L12
+    quote: 'Of these, 63.7% showed significance only at the single-isoform level; 15.2% reflected opposing
+      effects across different isoforms
+
+      '
+  confidence: high
+  note: 'tier: mapping result with the authors'' own mechanistic partition of it. Two of the four categories
+    are configurations the chapter does not yet name: independent signals on different isoforms of one gene,
+    which dilute each other at the gene total, and a weak effect on a minor isoform swamped by an unaffected
+    dominant one. The partition is the authors'' own classification of their 606 genes, not an independently
+    validated assignment. The 12.76 per cent denominator is isoform-QTL genes, not all tested genes, and the
+    gene-expression phenotype was measured on short reads while the isoform-abundance phenotype was measured
+    on long reads, which is the confound recorded in VAR-372. Second record on this document. CORRECTED 2026-12-05
+    on three points. The claim used to open by calling this the only source found here that partitions the
+    invisible fraction by mechanism. That is this project''s statement about its own corpus search; no line
+    of this document can support or refute it, and it was sitting inside a sentence carrying a citation, so
+    the chapter owns it in its own voice or drops it. The claim also used to drop the qualifier the cited line
+    hangs on the opposing-effects category, that nearly half the isoforms in it are minor by the study''s own
+    ratio cut-off - load-bearing, because that category is what carries the chapter''s argument about effects
+    in opposite directions. And the four shares do not come to a whole, with no fifth category offered on the
+    line; the shortfall is the source''s, but a chapter treating the four as exhaustive would be out by nearly
+    four points, so the claim now says so and marks the addition as this record''s own. Last, the cross-reference
+    in this note was wrong: the short-read against long-read confound is recorded at VAR-377, not at VAR-372,
+    whose subject is specificity across lung cell types.
+
+    '
+- id: VAR-361
+  claim: 'In the same cattle data the two layers share very little at variant level: only 27 per cent of isoform-abundance
+    associations shared a causal variant with the gene-expression association for the same gene at a posterior
+    above 0.8, and only 18.8 per cent of isoform-ratio associations shared one with the conventional splicing
+    association, with event-resolved splicing associations between 10.7 and 22.4 per cent.
+
+    '
+  topic: isoform-level and gene-level associations as different maps, measured by shared causal variant
+  source:
+    doc_id: bio_af830efd6f52
+    title: Long-read RNA-seq resolves isoform-level and context-specific regulatory architecture of complex
+      traits in cattle
+    authors: Zheng, W.; Zhang, Q.; He, J.; Zhu, X.; Gong, M.; Li, H.; Liu, L.; Li, J.; Ma, Z.; Han, B.; Zhang,
+      Y.; Lu, J.; Lin, B.; An, B.; Guo, Z.; Liu, Y.; Du, A.; Zhu, D.; Liu, X.; Li, J.; Lu, X.; Fang, L.; Sun,
+      D.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.06.04.730050
+    bibkey: zheng2026cattle
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L14,L17
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_af830efd6f52#L14,L17
+    quote: 'However, only 27% of isoQTL colocalized with eQTL for the same gene (PP.H4 > 0.8), suggesting extensive
+      specific regulation across regulatory layers
+
+      '
+  confidence: high
+  note: 'tier: within-cohort comparison of phenotype layers by shared-causal-variant posterior. These are QTL-against-QTL
+    comparisons, not QTL-against-GWAS, so they measure whether two phenotypes are the same signal rather than
+    whether either explains a trait. The posterior threshold is 0.8, against the 0.7 used in the lung study
+    of VAR-357, so the two numbers are not interchangeable. Third record on this document. CORRECTED 2026-12-05:
+    the line behind the expression comparison says the colocalisation is for the same gene, and the line behind
+    the splicing comparison says no such thing of the isoform-ratio and event-splicing figures; this record
+    used to apply the phrase to both.
+
+    '
+- id: VAR-362
+  note: 'tier: heritability partition of one species'' traits against MAF-matched random variants. The comparison
+    set on the cited line mixes steady-state and interaction phenotypes, so no count of layers may be attached
+    to the per-variant ranking, and the authors'' own word is lower rather than lowest. This is the same shape
+    of result as the GTEx v8 reading the chapter already carries, reached in a different species with isoform-level
+    rather than junction-level phenotypes, so it is a replication of the structure of the argument and not
+    of the numbers. The per-variant figures on the line are given in scientific notation and are not percentages;
+    the percentages quoted are shares of heritability explained by each annotation. CORRECTED 2026-12-05, and
+    the review that prompted it was itself half wrong: this note used to attach a correction for the number
+    of QTLs to those shares. The cited results line does not mention one and neither do the heritability methods,
+    but the figure-8 caption at L32 does, in so many words. Since a caption cannot be the sole anchor for a
+    fact, that qualifier is recorded here as the caption''s and nothing in the claim leans on it. The comparison
+    against MAF-matched random variants, by contrast, is in the methods as well as in that caption. One more
+    thing to pass on: the results line describing the GWAS inputs and the methods list of traits do not read
+    alike, and this record''s phrase follows the methods; so the mismatch is one the paper carries internally.
+    Ninety cattle traits, not human traits. Fourth record on this document.
+
+    '
+- id: VAR-367
+  claim: 'One study reports both phenotypes on the same restricted sample and its isoform-level counts are
+    the smaller ones, though the two sets are not counted in one unit: in the 84 dendritic-cell donors assayed
+    in all three conditions, the authors counted 1,715, 1,755 and 2,108 gene-expression associations at rest,
+    in influenza and in interferon-beta against 717, 644 and 692 isoform-usage associations, the gene-expression
+    count rising with interferon-beta stimulation while the isoform-usage counts stayed flat across the three
+    conditions. Elsewhere in the same paper the first set is tallied gene by gene and the second isoform by
+    isoform, so no ratio between the two may be computed.
+
+    '
+  topic: honest bound - a study reporting fewer isoform-level than gene-level associations on one sample
+  source:
+    doc_id: PMC6280757
+    title: Genetic analysis of isoform usage in the human anti-viral response reveals influenza-specific regulation
+      of ERAP2 transcripts under balancing selection
+    authors: Ye, C. J.; Chen, J.; Villani, A. C.; Gate, R. E.; Subramaniam, M.; Bhangale, T.; Lee, M. N.; Raj,
+      T.; Raychowdhury, R.; Li, W.; Rogel, N.; Simmons, S.; Imboywa, S. H.; Chipendo, P. I.; McCabe, C.; Lee,
+      M. H.; Frohlich, I. Y.; Stranger, B. E.; De Jager, P. L.; Regev, A.; Behrens, T.; Hacohen, N.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.240390.118
+    bibkey: ye2018isoformusage
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L33
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6280757#L33
+    quote: 'but similar numbers of isoQTLs across conditions (baseline: 717, flu: 644, IFNB1: 692; permutation
+      FDR < 0.05)
+
+      '
+  confidence: high
+  note: 'tier: within-cohort comparison on one restricted sample. The authors'' phrase equally powered on this
+    line refers to comparing the three stimulation conditions with each other, not to comparing the two phenotypes,
+    so this record must not be presented as a matched-power test of isoform against gene mapping. The lines
+    read do not state the unit of either count, and elsewhere in the paper the isoform-level results are counted
+    per isoform while the gene-level ones are counted per gene, so no ratio between the two may be computed.
+    What survives is that the study reported the four sets of numbers side by side and the isoform-level ones
+    are smaller, which is the counterweight to every record in this file reporting more associations at isoform
+    level. Second record on this document. CORRECTED 2026-12-05: topic: used to call this an honest bound on
+    fewer isoform-level than gene-level associations at matched power - and the number gate reads topic: while
+    it does not read a note, so the reading this note prohibited was sitting in a field a writer may cite.
+    The authors'' phrase about equal power on the cited line is about setting the three stimulation conditions
+    against each other at a fixed donor count, not about setting the two phenotypes against each other. The
+    claim''s opening clause used to generalise from this one study and no longer does, and the mismatch of
+    units, which this note already recorded, now sits in the claim where a reader can check it. All eight figures
+    and every direction are right on the cited line.
+
+    '
+- id: VAR-368
+  claim: 'In those dendritic cells the two phenotypes also pointed at different kinds of sequence: lead variants
+    for isoform usage were spread across the whole gene body while gene-expression leads clustered at the start
+    and end of the gene, and against a background of gene-expression variants matched for allele frequency
+    and distance to the start site the isoform-usage leads were enriched three- to fourfold at splice sites
+    in all three conditions, about twofold at synonymous sites in the two conditions for which that figure
+    is given, and about twofold at missense sites in the two conditions for which that one is.
+
+    '
+  topic: isoform-level and gene-level associations fall in different sequence classes
+  source:
+    doc_id: PMC6280757
+    title: Genetic analysis of isoform usage in the human anti-viral response reveals influenza-specific regulation
+      of ERAP2 transcripts under balancing selection
+    authors: Ye, C. J.; Chen, J.; Villani, A. C.; Gate, R. E.; Subramaniam, M.; Bhangale, T.; Lee, M. N.; Raj,
+      T.; Raychowdhury, R.; Li, W.; Rogel, N.; Simmons, S.; Imboywa, S. H.; Chipendo, P. I.; McCabe, C.; Lee,
+      M. H.; Frohlich, I. Y.; Stranger, B. E.; De Jager, P. L.; Regev, A.; Behrens, T.; Hacohen, N.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.240390.118
+    bibkey: ye2018isoformusage
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L30
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6280757#L30
+    quote: 'leading SNPs for local isoQTLs were most enriched for splice sites (baseline: 3.7
+
+      '
+  confidence: high
+  note: 'tier: enrichment analysis of one cohort''s own associations against variant-consequence classes. The
+    audit quote is truncated before a multiplication sign so that it stays byte-exact in ASCII. The enrichment
+    is measured against a matched set of gene-expression variants rather than against all variants, so the
+    figures are relative to gene-expression QTLs and not absolute enrichments; this is a different baseline
+    from the enrichment figures the chapter already carries from GTEx and from the B-cell study, and the two
+    must not be set side by side. The per-condition figures on the line are 3.7, 3.0 and 4.0 for splice sites
+    at rest, in influenza and in interferon-beta. The authors also report that isoform-usage variants were
+    not enriched at myeloid transcription-factor binding sites, which is the negative half of the contrast.
+    Third record on this document. CORRECTED 2026-12-05: each of the two twofold figures on the cited line
+    covers two conditions only, and they are not the same two; this record used to give both as though they
+    held throughout.
+
+    '
+- id: VAR-369
+  note: 'tier: within-cohort decomposition of why one test found genes another did not. This is the independent
+    check the chapter''s opposite-direction argument needs, and it is independent in the right way: a different
+    cohort of 87 Yoruban GEUVADIS donors, short reads quantified by kallisto, and no byline name in common
+    with the B-cell long-read study the chapter cites - the two bylines were set against each other in this
+    pass, two names at PMC10890775 L3 against nine at PMC12060498 L3, with nothing in common. CORRECTED 2026-12-05:
+    the word lymphoblastoid has been struck from this note because the document does not contain it anywhere,
+    checked with the case written out and for the abbreviation; it is true of GEUVADIS and other records here
+    state it from sources that do say it. But it measures sign of effect estimate, not a tested difference
+    in direction, so the 88.3 per cent is a looser criterion than the 153 opposite-direction variants the chapter
+    already carries, and the 47.9 per cent figure is the comparable one. Denominators are multi-isoform genes
+    found by one test and by both, not all genes. Fifth record on this document.
+
+    '
+- id: VAR-370
+  note: 'tier: isoform-resolved genetic association at a named locus, with no isoform-specific perturbation.
+    The audit quote is truncated before a superscripted exponent so that it stays byte-exact in ASCII. The
+    effect sizes are percentage-point changes in usage, not fold changes, and the two isoforms are numbered
+    within the study''s own de novo assembly rather than in a public annotation. CORRECTED 2026-12-05, and
+    the correction reverses what this note used to say. It is true that the cited line reports a similar IRF7
+    total across the two stimulated conditions with a different dominant isoform in each. But that is a contrast
+    between conditions, and this note recast it as a statement about the variant, pronouncing the gene total
+    uninformative at this locus. The same line gives the variant in the claim as the strongest association
+    to the gene''s overall expression in both of those conditions, at p-values of the order of ten to the minus
+    forty-nine and ten to the minus twenty-five. So the gene total is in fact strongly informative about genotype
+    here, and a chapter that used this locus as a case gene-level analysis would miss would be stating the
+    opposite of the source. What the locus does show is that the total does not say which isoform moved. Fourth
+    record on this document. The distal association on the same line, and the claim that the variant acts in
+    trans on IRF7-regulated genes, is presented by the authors as a replication and extension of their own
+    earlier work, so the two results are not independent. That earlier work is cited on the line by a surname
+    this pass did not resolve to a person: the citation carries no initials and the byline holds two authors
+    of that surname, so what the dependence rests on is this paper''s own first-person account of having done
+    that earlier work, and that is enough.
+
+    '
+- id: VAR-371
+  claim: 'A third configuration appears when a variant hits a shared splice junction: the lung study identified
+    60 isoform-level associations lying in the first and the last two bases of an intron of an associated isoform,
+    which is its own definition of a conserved splice-junction site, and reports that 64.5 per cent of them
+    were associated with more than one isoform, against 11.3 per cent of its linkage-pruned isoform-level associations
+    overall, which it attributes to isoforms sharing the junction moving reciprocally.
+
+    '
+  topic: a further configuration - one variant, several isoforms moving reciprocally
+  source:
+    doc_id: bio_8d0d37ad90b8
+    title: Single-cell full-length transcriptome of human lung reveals genetic effects on isoform regulation
+      beyond gene-level expression
+    authors: Li, B.; Luong, T.; Sisay, E.; Yin, J.; Zhang, Z. E.; Vaziripour, M.; Shin, J. H.; Zhao, Y.; Tran,
+      B.; Byun, J.; Li, Y.; Lee, C. H.; O’Neill, M.; Andresson, T.; Chang, Y. S.; Gazal, S.; Landi, M. T.;
+      Rothman, N.; Long, E.; Lan, Q.; Amos, C. I.; Zhou, A. X.; Zhang, T.; Lee, J. G.; Shi, J.; Mancuso, N.;
+      Xia, J.; Zhang, H.; Kim, E. Y.; Choi, J.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.03.27.714873
+    bibkey: li2026lungisoqtl
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L35
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_8d0d37ad90b8#L35
+    quote: '64.5% of these sjs-isoQTLs were associated with more than one eIsoforms, a significant enrichment
+      compared to 11.3% LD-pruned isoQTLs
+
+      '
+  confidence: high
+  note: 'tier: within-cohort enrichment of a variant class against the rest of the same association set. The
+    two figures on the cited line do not reconcile: 64.5 per cent of 60 is not a whole number, so 60 cannot
+    be the denominator of the 64.5 per cent and the claim reports the two as the paper does rather than deriving
+    a count from them. The class is small, and the two-base window is the authors'' own definition of a splice
+    junction site using introns extracted from their own long-read reference, including novel introns, so the
+    class is not annotation-independent. The reciprocal interpretation is the authors'' explanation, not a
+    measured direction. Fifth record on this document. CORRECTED 2026-12-05: the window on the cited line is
+    the first and the last two bases of an intron, two bases at either end of it rather than the two terminal
+    bases this record used to name, and the line frames the class as conserved splice-junction sites, a qualifier
+    the claim dropped. The reciprocal reading is offered there as a possible explanation, not as a measured
+    direction.
+
+    '
+- id: VAR-372
+  claim: 'Isoform-level associations are far more cell-type-restricted than gene-level ones in the same tissue:
+    of 2,842 lead variant-isoform pairs across 33 lung cell types, 1,065, or 37.5 per cent, were confined to
+    a single cell type by both direction and size of effect, while in the barcode-matched short-read data 4,372
+    gene-level pairs were so confined, which those authors put at 19.4 per cent of that dataset''s own lead
+    pairs without giving their total, and one variant at NAPRT had opposite allelic effects in alveolar macrophages
+    and in multiciliated cells.
+
+    '
+  topic: a further configuration - the same variant acting in opposite directions in different cell types
+  source:
+    doc_id: bio_8d0d37ad90b8
+    title: Single-cell full-length transcriptome of human lung reveals genetic effects on isoform regulation
+      beyond gene-level expression
+    authors: Li, B.; Luong, T.; Sisay, E.; Yin, J.; Zhang, Z. E.; Vaziripour, M.; Shin, J. H.; Zhao, Y.; Tran,
+      B.; Byun, J.; Li, Y.; Lee, C. H.; O’Neill, M.; Andresson, T.; Chang, Y. S.; Gazal, S.; Landi, M. T.;
+      Rothman, N.; Long, E.; Lan, Q.; Amos, C. I.; Zhou, A. X.; Zhang, T.; Lee, J. G.; Shi, J.; Mancuso, N.;
+      Xia, J.; Zhang, H.; Kim, E. Y.; Choi, J.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.03.27.714873
+    bibkey: li2026lungisoqtl
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L28
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_8d0d37ad90b8#L28
+    quote: 'Of 2,842 lead isoQTL-eIsoform pairs from all cell types, 37.5% (1,065 pairs) were specific to one
+      cell type
+
+      '
+  confidence: high
+  note: 'tier: within-cohort specificity measurement after power harmonisation across cell types. The harmonisation
+    is by mash, which adjusts for differing power between cell types, so the figures are model-adjusted and
+    not raw overlaps. The units differ between the two numbers compared: lead variant-isoform pairs against
+    lead variant-gene pairs, which is part of why the isoform set is larger. The 4,372 is the count of cell-type-specific
+    gene-level pairs and not the denominator of the 19.4 per cent, which the cited line does not give, so the
+    gene-level total cannot be stated. The NAPRT example is a single illustration drawn from a supplementary
+    figure and carries no effect size in the lines read. Cell-type measurement as such belongs to chapter 8;
+    recorded here because it is a property of the genetic map. Sixth record on this document. CORRECTED 2026-12-05:
+    the cited line gives a percentage and a count for the gene-level pairs and neither a denominator nor the
+    word tested, while this record''s claim described them as a share of the gene-level pairs tested and this
+    note correctly said the total cannot be stated. The claim now says what the line says and nothing further.
+    Added in the same pass: the gene-level comparison set is this group''s own companion short-read dataset,
+    as VAR-357 now records.
+
+    '
+- id: VAR-373
+  note: 'tier: multi-tissue mapping result, read from the abstract only. CORRECTED 2026-12-05: this note used
+    to report both bibliographic fields unresolved. They are filled - a Crossref byline and a named journal,
+    with metadata_source recording where they came from - and only the title-derived bibkey is left over, which
+    leaves this record inconsistent with the author-derived bibkeys elsewhere in the file. The old wording
+    erred in the dangerous direction, since a reader would have concluded that no byline exists for this work
+    and skipped an independence check that is in fact available. pmid 33986536. Nothing beyond the abstract
+    may be asserted, in particular not the quantification method, the annotation release, the false-discovery
+    threshold or how the distinctness from expression QTLs was measured, because the abstract gives no denominator
+    for it. The 0.4 million is a count of variants, not of genes or of events, so it is not comparable with
+    the 602 polyadenylation QTLs in 479 genes the chapter already carries, which came from a single cell type
+    and a different assay.
+
+    '
+- id: VAR-374
+  note: 'tier: mapping result read from the abstract only. CORRECTED 2026-12-05: this note used to report both
+    bibliographic fields unresolved. They are filled - a Crossref byline and a named journal, with metadata_source
+    recording where they came from - and only the title-derived bibkey is left over. The old wording erred
+    in the dangerous direction, since a reader would have concluded that no byline exists and skipped an available
+    independence check. pmid 42816601. The cohort includes donors with and without Alzheimer''s disease and
+    the abstract does not give the split, the cell-type breakdown, the quantification method or the annotation
+    release, so none of those may be asserted. The 17.5 per cent is a share of trait loci, not of associations,
+    it does not resolve to a whole number of the 168 loci, and its complement is not an independence estimate;
+    the abstract also states these associations preferentially colocalise with protein rather than expression
+    associations, which is a claim about colocalisation and belongs to the agent holding that topic.
+
+    '
+- id: VAR-375
+  note: 'tier: mapping result read from the abstract only. CORRECTED 2026-12-05: this note used to report both
+    bibliographic fields unresolved. They are filled - a Crossref byline and a named journal, with metadata_source
+    recording where they came from - and only the title-derived bibkey is left over, leaving this record inconsistent
+    with the author-derived bibkeys elsewhere in the file. The old wording erred in the dangerous direction,
+    since a reader would have concluded that no byline exists and skipped an available independence check.
+    pmid 42392035. The abstract gives no quantification method, no annotation release and no false-discovery
+    threshold, so none may be asserted. The median separation and median r-squared are the sharpest numbers
+    located here for the point that gene-level overlap overstates agreement, and they belong beside the chapter''s
+    existing figure that lead splicing and lead expression variants are the same SNP in only 3 per cent of
+    cases, which was measured differently. The gastric cancer colocalisation and transcriptome-wide-association
+    results in the same abstract belong to other agents.
+
+    '
+- id: VAR-376
+  note: 'tier: mapping result read from the abstract only. preprint: true is set. CORRECTED 2026-12-05: this
+    note used to report both bibliographic fields unresolved. They are filled - a Crossref byline and a named
+    journal, with metadata_source recording where they came from - and only the title-derived bibkey is left
+    over. Here the old wording did real harm, because the check it would have waved a reader past is not idle.
+    The last surname in this record''s Crossref byline is also the last-author surname on the Geuvadis paper
+    that VAR-383, VAR-384 and VAR-385 rest on, read at PMC3918453 L3, and this cohort''s lines come from the
+    1000 Genomes and Geuvadis panels. But the Crossref field gives that author one initial, nothing in this
+    abstract-only record''s own metadata supplies a byline at all, and so what this project holds is a surname
+    with one initial beside it and no more than that. That is enough to make the chapter check before it calls
+    any of these records independent of the others, and nowhere near enough to assert a shared laboratory.
+    LEFT UNSETTLED, deliberately: the abstract never names the 317-sample dataset the comparison runs against,
+    so whether that comparison is against this group''s own cohort cannot be decided from the corpus at all.
+    That unresolvable question is the qualifier this record was missing. The comparison confounds read length
+    with phenotype, since the 105 are transcript-level and the short-read comparison set is gene-level, and
+    it also confounds sample size in the opposite direction from the usual argument: 60 samples found things
+    317 did not. The abstract reports that only 35 per cent of annotated and 7 per cent of unannotated transcripts
+    were expressed across individuals, which bounds how much of the transcriptome 60 samples can test at all.
+    The methylation associations in the same abstract are not this chapter''s subject.
+
+    '
+- id: VAR-377
+  note: 'tier: reading of a study''s own stated design. The design fact is the authors'' own; the inference
+    that it confounds read length with phenotype is this record''s reading of it and should be attributed as
+    such rather than to the authors, who describe their result as showing what short-read mapping misses. VAR-359
+    now declares the pair from its side as well. This record shares line L10 with VAR-359 and quotes a different,
+    non-overlapping sentence of it, because that line is where the split between the two read types is stated
+    in body text rather than in a figure legend. CORRECTED 2026-12-05, and the sentence corrected is the one
+    this file was likeliest to hand the chapter as a false statement about the evidence. This note used to
+    name the lung work of VAR-357 as the one study here that fixes the platform and varies only the phenotype,
+    on the strength of its shared cDNA and cell barcodes. The sharing is real and that preprint''s methods
+    say so. But the sentence undoes itself: in that study the isoform phenotype is read from PacBio long reads
+    and the gene phenotype from a short-read companion set, and long against short IS a change of platform.
+    What that study fixes is the material - donors, cells, barcodes, cDNA - which makes that study a gentler
+    instance of just the confound this record was written to name, rather than an exception to it. On the evidence
+    read, neither of this pass''s two blocks holds a study that fixes platform while varying phenotype. Sixth
+    record on this document.
+
+    '
+- id: VAR-378
+  note: 'tier: isoform-resolved genetic association at a named locus plus the authors'' own candidate assignment
+    of steps to variants. The assignment is explicitly a model: the authors write that the signals suggest
+    it, and the line opens by offering the whole thing as a model consistent with their results and with earlier
+    work, so it must not be reported as a demonstrated mechanism. CORRECTED 2026-12-05: this note used to say
+    the authors call two of the three candidate SNPs candidates. On the cited line that word is used of one
+    of them; the other two are introduced as splice-site mutations, one already known and one creating a competing
+    site. The larger point stands and the claim''s own hedging is right. The nonsense-mediated-decay mechanism
+    of the extended exon 10 is attributed by these authors to Andres and colleagues, not shown here. The forty-variant
+    perfect linkage is the point for this chapter: no population-scale map, phased or not, can resolve which
+    of the forty does the work, and only a construct can. Fifth record on this document.
+
+    '
+- id: VAR-379
+  note: 'tier: measurement that resolves isoforms and haplotypes on the same molecules. CORRECTED 2026-12-05:
+    this note used to report both bibliographic fields unresolved. They are filled - a Crossref byline and
+    a named journal, with metadata_source recording where they came from - and only the title-derived bibkey
+    is left over. The old wording erred in the dangerous direction, since a reader would have concluded that
+    no byline exists for this work and skipped an available independence check - and this byline is precisely
+    the one set against the maize study at VAR-380, where the two share no surname. pmid 24961374, PacBio long
+    reads complemented by 101-base Illumina reads, three donors. This is three individuals, not a cohort, so
+    it bears on what phasing adds to an isoform-level effect measurement and says nothing about association
+    mapping at population scale. The distance-independence point is the authors'' own and the abstract puts
+    no quantity on it; note that the abstract makes it about the method while this record''s claim makes it
+    about the method''s power. Chapter 5''s records already state that phasing comes free with read length;
+    this is the consequence for the measurement.
+
+    '
+- id: VAR-380
+  claim: 'Isoform-level phasing at scale has been done outside human, with a tool the same authors built for
+    it: full-length single-molecule cDNA sequencing of two maize inbred lines and their reciprocal crosses
+    phased 6,907 genes in the hybrids using a phasing method the authors state they developed, and comparing
+    allelic ratios in the hybrids against the parents let them sort each gene''s divergence into five classes
+    - cis only, trans only, cis and trans promoting the same allele, cis and trans counteracting each other,
+    and conserved - with the same-allele class the commonest across embryo, endosperm and root, the counteracting
+    class next and the conserved class the least common.
+
+    '
+  topic: phasing - separating cis from trans at isoform level in a controlled cross
+  source:
+    doc_id: PMC7028979
+    title: Variant phasing and haplotypic expression from long-read sequencing in maize
+    authors: Wang, B.; Tseng, E.; Baybayan, P.; Eng, K.; Regulski, M.; Jiao, Y.; Wang, L.; Olson, A.; Chougule,
+      K.; Buren, P. V.; Ware, D.
+    journal: Communications Biology
+    year: 2020
+    doi: 10.1038/s42003-020-0805-8
+    bibkey: wang2020maizephasing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L7,L39,L83
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7028979#L7,L39,L83
+    quote: 'After phasing 6907 genes in the reciprocal hybrids, we annotated the SNPs and identified large-effect
+      genes.
+
+      '
+  confidence: high
+  note: 'tier: haplotype-resolved isoform measurement in a controlled cross, with no isoform-specific perturbation.
+    This is a two-genotype cross, not a mapping population, so it yields no associations and no sample size
+    in the QTL sense; what it demonstrates is the design, that phased full-length reads from an F1 and its
+    parents separate cis from trans at isoform resolution. The cis and trans classification follows a published
+    scheme the authors attribute to Bell and colleagues. The relative frequencies of the classes are reported
+    only in a supplementary figure, so the ordering may be stated but no percentages. Related to chapter 5''s
+    record that one heterozygous site inside a read suffices to assign a transcript to a parental chromosome;
+    the two are different species and different laboratories. CORRECTED 2026-12-05 on two points. The classification
+    on the cited methods line runs to five classes, not the four this record used to name, and the two it folded
+    together are exactly the two the result separates: what predominates is specifically the class in which
+    both effects favour the same allele. And the phasing method belongs to these authors, who say so in the
+    first person on the cited abstract line, so the design is being demonstrated by the people who wrote the
+    software for it - something no field on this record said. One affiliation in this document''s block belongs
+    to the company that makes the sequencing platform the record leans on. Nothing marks the byline for affiliation,
+    so there is no saying from the document who that affiliation covers, and the observation is about the block
+    and not about a person. The earlier record this one is related to shares no surname with this byline, checked
+    in this pass.
+
+    '
+- id: VAR-381
+  claim: 'The whole-blood resource the chapter already cites measures a ratio, not an abundance: in the Framingham
+    discovery sample of 2,622 participants, short reads were aligned by STAR to GRCh38 against GENCODE release
+    30, each isoform''s level was taken as fragments per kilobase per million and rescaled by trimmed mean
+    of M-values, and the phenotype tested was one isoform''s share of that quantity summed across every annotated
+    transcript of its parent gene, for 25,642 transcripts of 10,150 genes that had more than one transcript,
+    at a fixed significance threshold of five times ten to the minus eight rather than a false discovery rate;
+    the 1.1 million associations are a count of variants and correspond to more than 3.5 million variant-isoform
+    pairs.
+
+    '
+  topic: phenotype definitions behind the chapter's own numbers - the isoform-to-gene ratio
+  source:
+    doc_id: PMC12660940
+    title: Integrating whole genome and transcriptome sequencing to characterize the genetic architecture of
+      isoform variation
+    authors: Liu, C.; Joehanes, R.; Ma, J.; Xie, J.; Yang, J.; Wang, M.; Huan, T.; Hwang, S. J.; Wen, J.; Sun,
+      Q.; Demirkale, C. Y.; Heard-Costa, N. L.; Orchard, P.; Carson, A. P.; Haessler, J. W.; Raffield, L. M.;
+      Reiner, A. P.; Franceschini, N.; Auer, P. L.; Kooperberg, C.; Li, Y.; O’Connor, G.; Murabito, J. M.;
+      Munson, P.; Levy, D.
+    journal: Nature Communications
+    year: 2025
+    doi: 10.1038/s41467-025-64336-8
+    bibkey: liu2025integrating
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L32,L54,L146,L148
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12660940#L32,L54,L146,L148
+    quote: 'The isoform expression ratio was calculated as the transcript level of an isoform (TMM value) divided
+      by the sum of the levels of all isoforms
+
+      '
+  confidence: high
+  note: 'tier: reading of a study''s own phenotype definition and quantification, for a study the chapter already
+    cites. Recorded because the chapter reports this study''s results beside two studies that measured something
+    else, and nothing in the file yet says what any of the three measured. Three consequences follow from this
+    definition and none is in the chapter: a gene with one annotated transcript cannot be tested at all, the
+    ratio is undefined when the gene''s expression is zero and the authors treat it as missing, and the ratios
+    of one gene are not independent of each other. The significance threshold is a fixed p-value, so these
+    counts are not comparable with any false-discovery-controlled count in this file. CORRECTED 2026-12-05:
+    there are THREE replication samples, not the two this note used to list. Beyond the 1,094 further participants
+    of the discovery cohort and the 2,005 of the women''s health cohort, both on whole-blood RNA, a third cohort
+    of 1,010 was used whose RNA came from peripheral blood mononuclear cells, and its replication rate comes
+    out at 32.4 per cent, which the paper puts down mainly to that change of RNA source. A chapter sentence
+    written from the old note about how well this resource replicates would have been materially wrong. Amended
+    in the same pass: L54 was added and is the fix for a mis-anchoring. This claim''s own headline figures
+    - the count of common cis associations, the count of variant-isoform pairs and the fixed significance threshold
+    - all sit on L54 and none of them on L32, which this record cited for them and which instead carries the
+    SNP count, the transcript and gene counts, the discovery sample size and the replication cohorts. The content
+    was verified elsewhere in the document throughout; it was the anchor that was wrong, so a reader following
+    it could not confirm the claim. L54 was chosen over the abstract line that repeats the same figures because
+    that line already anchors VAR-019 on this document, and L54 was unused. This record cites different lines
+    from the chapter''s existing record on the same document.
+
+    '
+- id: VAR-382
+  note: 'tier: reading of a study''s own phenotype definition and quantification, for a study the chapter already
+    cites. The cohort size, 52 lines, is not in the chapter and is the smallest of the three phenotypes the
+    chapter reports side by side. The de novo peak calling is the authors'' own stated reason for not using
+    an annotation, which they describe as biased, so no annotation release applies to this phenotype at all
+    and it cannot be lined up against the annotation-dependent phenotypes of VAR-381 or of the long-read maps
+    here. The 443 figure is for the total messenger RNA fraction and 152 of the 602 nuclear associations were
+    nuclear-specific, so the fraction assayed is part of the phenotype definition. SHARED ANCHOR, now named:
+    L25 is held in common with VAR-023. The quoted spans are distinct, this record''s coming from L19, but
+    the FINDINGS may not be: VAR-023 exists to state the count of nuclear associations and their gene total,
+    and this record''s claim gives the same count again. So SCHEMA.md''s second condition, that the two records
+    state different findings, is open for this pair, and it is the only pair in either of this pass''s blocks
+    where that condition is in question. VAR-023 lies outside this pass''s id range, so the question is reported
+    rather than settled: a later pass should decide whether this record ought to carry that count at all, its
+    own subject being the phenotype definition. Noted 2026-12-05.
+
+    '
+- id: VAR-383
+  claim: 'The original transcript-ratio map is also the first counterweight: in lymphoblastoid lines from the
+    462 individuals across five populations who passed quality control for messenger RNA, 421 of them in the
+    1000 Genomes Phase 1 panel and the rest imputed from array genotypes, with 67,603 transcripts quantified
+    by FluxCapacitor against GENCODE v12, mapping at a 5 per cent false discovery rate gave a transcript-ratio
+    association for 639 genes against a total of 7,855, while gene expression gave 3,773 against 13,703 and
+    exon-level quantifications 7,825 against 12,981, so the ratio phenotype had both the fewest associations
+    and the smallest set of genes behind it.
+
+    '
+  topic: more isoform-level QTL maps - the first transcript-ratio map, and how few genes it reached
+  source:
+    doc_id: PMC3918453
+    title: Transcriptome and genome sequencing uncovers functional variation in humans
+    authors: The Geuvadis Consortium; Lappalainen, T.; Sammeth, M.; Friedländer, M. R.; ‘t Hoen, P. A. C.;
+      Monlong, J.; Rivas, M. A.; Gonzàlez-Porta, M.; Kurbatova, N.; Griebel, T.; Ferreira, P. G.; Barann, M.;
+      Wieland, T.; Greger, L.; van Iterson, M.; Almlöf, J.; Ribeca, P.; Pulyakhina, I.; Esser, D.; Giger, T.;
+      Tikhonov, A.; Sultan, M.; Bertier, G.; MacArthur, D. G.; Lek, M.; Lizano, E.; Buermans, H. P. J.; Padioleau,
+      I.; Schwarzmayr, T.; Karlberg, O.; Ongen, H.; Kilpinen, H.; Beltran, S.; Gut, M.; Kahlem, K.; Amstislavskiy,
+      V.; Stegle, O.; Pirinen, M.; Montgomery, S. B.; Donnelly, P.; McCarthy, M. I.; Flicek, P.; Strom, T.
+      M.; Lehrach, H.; Schreiber, S.; Sudbrak, R.; Carracedo, Á.; Antonarakis, S. E.; Häsler, R.; Syvänen,
+      A. C.; van Ommen, G. J.; Brazma, A.; Meitinger, T.; Rosenstiel, P.; Guigó, R.; Gut, I. G.; Estivill,
+      X.; Dermitzakis, E. T.
+    journal: Nature
+    year: 2013
+    doi: 10.1038/nature12531
+    bibkey: lappalainen2013transcriptome
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L29,L34,L51,L61,L62,L63,L64
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3918453#L29,L34,L51,L61,L62,L63,L64
+    quote: '3,773 genes having a classical eQTL for gene expression levels
+
+      '
+  confidence: high
+  note: 'tier: mapping result from the first uniformly processed multi-population RNA-seq cohort. The counts
+    quoted are the union of the European and Yoruba analyses, which were run separately on 373 and 89 individuals;
+    the European-only figures on the same lines are 3,259 gene-level, 7,390 exon-level and 620 transcript-ratio
+    genes, so the ratio phenotype found about a fifth as many genes as gene-level mapping in the same samples.
+    The three denominators differ because the number of testable features differs by phenotype, which is the
+    clearest instance in this file of the denominator problem. The three per-phenotype counts are read from
+    the rows of the study''s Table 1 at lines L61 to L64, which are data rather than a caption; the 3,773 quoted
+    for audit is stated in body text at L34. Nothing here is comparable with the counts of variants reported
+    elsewhere in this file, because these are counts of genes. CORRECTED 2026-12-05: the cited line counts
+    462 individuals with messenger RNA data surviving quality control, puts 421 of them inside the 1000 Genomes
+    Phase 1 release and has the remainder imputed from array genotypes, while this record used to call all
+    462 individuals of the 1000 Genomes Project. The claim also used to call the 7,855 the number of genes
+    tested. That figure is the total column of the study''s Table 1 and the caption does not say what the column
+    counts, so the claim now names it as the total instead of asserting what it is a total of; the reading
+    is a sensible one and holds across all three phenotypes, but it remains a reading.
+
+    '
+  figure_idea: 'One cohort, three phenotypes, two bars each: the number of genes testable and the number with
+    an association. The ratio phenotype should show the shortest pair of bars, which is the opposite of the
+    impression the recent literature gives.
+
+    '
+leads:
+- note: 'The arm and the threshold behind the 0.464 true false discovery rate at VAR-347 are stated only in
+    the figure-2 caption of bio_f6ef09f66e08, at L61, which labels one panel the null arm at a change value
+    of 1 and the other a moderate effect at a change value of 2, says the true-FDR curves are in the second,
+    and says the method in question is missing from it because its true FDR reaches 0.464 at an estimated FDR
+    of 0.05. The body gives the definition and the figure but neither that panel''s change value nor that threshold.
+    SCHEMA.md forbids a caption as the sole anchor for a fact, so VAR-347 describes the arm in the terms the
+    body supports - half the genes given a real difference, at L55 - carries neither number, and has had the
+    derived ninefold ratio taken out of its topic field. A pass that finds the published version of this preprint
+    should look for both in body text.
+
+    '
+  why: Without the threshold the 0.464 cannot be set against any other method's error rate, and the ninefold
+    figure a chapter would most want to print stays unanchorable until the body states it.
+- note: 'No document in either of this pass''s blocks ties an individual author to an individual affiliation
+    line, and three of the pass''s independence findings turn on that gap: the three name strings common to
+    PMC5600649 L3 and med_0ed2036e6c0d L2 (VAR-318), the two common to PMC12954937 L3 and PMC12966700 L3 (VAR-299,
+    VAR-300, VAR-308), and the four common to PMC13753216 L3 and med_0ed2036e6c0d L2 (VAR-291). In each case
+    the affiliation blocks support the reading and no document asserts it, so each is recorded as this project''s
+    reading. A source that stated the relation outright - an author-to-affiliation mapping, a competing-interests
+    section, a consortium membership list naming individuals - would turn three readings into three facts,
+    and the chapter could cite them instead of owning them in its own voice.
+
+    '
+  why: The chapter's independence sentences are where every review of this book has found its defects, and
+    at present not one of them can be cited.
+- note: 'VAR-313, VAR-324 and VAR-325 each restate a figure that PMC13129441 takes from its own group''s earlier
+    study, its reference 12, and that primary was not read: the count of wild-type constructs giving one clean
+    band (L118), the residual wild-type fraction at MGP c.94+2T>C (L58), and the two residual-transcript proportions
+    with their counts (L45). With VAR-322 and VAR-323 that makes five records in this block descending from
+    one group''s work and three of them from one unread paper. Reading that primary would let the three figures
+    be anchored in the study that produced them, and would settle whether they can be set side by side at all.
+
+    '
+  why: Three numbers the notes file spreads across three arguments are one dataset, which makes them read as
+    independent support when they are not.

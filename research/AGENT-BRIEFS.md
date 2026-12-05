@@ -155,11 +155,23 @@ back a file you wrote, check it still holds what you wrote.
   flag both died on reading the lines whole. And one more on 2026-12-05, where a
   note was reported as unsourced and is correct on an uncited line.
 
-  **Three reviewers in one night did this after being told not to, and all three
-  disclosed it and re-ran clean.** That is the behaviour to copy if you slip.
-  But the frequency says the instruction is easy to forget under time pressure,
-  so: decide your grep pattern so the match fits, rather than widening the read
-  and cutting it down. One
+  **Four agents in one night did this after being told not to.** All four
+  disclosed it and re-read clean, which is the behaviour to copy. But four in one
+  night means the prohibition is not the problem being solved: an agent reaches
+  for `head` or `cut` because one `content.lines` line is a whole paragraph and
+  it is trying not to flood its own context. Telling it not to truncate without
+  giving it the alternative leaves it with no move.
+
+  **So here is the alternative, and it is what the agent with the cleanest run
+  on 2026-12-05 actually did.** Dump each line you need to its own file in your
+  scratch subdirectory, once:
+
+      paperclip cat papers/<id>/content.lines --lines 41-41 > $SCRATCH/<id>-L41.txt
+
+  Then read, grep and slice that file locally as often as you like. Nothing is
+  truncated, the read is paid for once, and the dumped files become the corpus
+  for your own shingle check at the end — which is the second reason to do it.
+  That agent kept 43 whole reads this way and used them as its shingle corpus. One
   `content.lines` line is usually a whole paragraph, so `cut` truncates
   mid-sentence with no ellipsis and the result looks like a complete short line.
   Widen the grep pattern instead. That reviewer disclosed the method defect
