@@ -15,7 +15,7 @@ needs to be rebuilt from a session transcript.
 | 6 cancer | 163 | yes | yes | 10,465 words |
 | 7 neuro, Mendelian | 388 | yes, 6 blocks | yes | 13,446 words |
 | 8 single-cell, spatial | 282 | yes, 3 blocks + 5 prose | yes | 13,082 words |
-| **9 catalogues** | **318** | **yes, 6 blocks** | **yes** | **1,944 words (old)** |
+| **9 catalogues** | **314** | **yes, 6 blocks + note audit** | **yes** | **1,944 words (old)** |
 | 10 variants, QTL | 355 | no | no | 2,010 words (old) |
 | 11 transcript to protein | 316 | no | no | 2,548 words (old) |
 | 12 proteoforms, drugs | 137 | yes, incl. BRAF block | yes | 6,300 words |
@@ -114,7 +114,30 @@ proportion problem the editor named.
 
 ### 2. Chapter 9's prose, which is where the real work is
 
-318 records, all corrected, all tiered. The prose is still the old 1,944 words
+**The records are done: 314 claims, all corrected, all tiered, all verifying.**
+Seven duplicates were dropped after their quotes were found to overlap, three
+new records were written, and three auditors read every note before any writer
+was dispatched. `research/reviews/ch09/NOTE-AUDIT-SUMMARY.md` is the file to
+read first.
+
+**All three auditors judge this chapter more exposed than chapter 8, and for a
+reason that changes the order of work.** On chapter 8 the notes carried caveats
+about claims. Here, for the independence class, the note *is* the result the
+chapter argues from: "the winner is the authors' own tool" is not a caveat on a
+figure, it is the thesis. In one range there are 31 hidden dependences against
+exactly one claim that states a dependence of its own, and the chapter's three
+set-piece comparisons are each a party scoring itself.
+
+**So the promotion pass comes before the writers, and it is larger than chapter
+8's was.** Fifteen claims across the three ranges also disagree with their own
+notes, which means a careful writer produces a defect by obeying the claim;
+those are claim edits and come first of all.
+
+Two things the audit found that no promotion pass can fix, and which
+`research/SCHEMA.md` now explains: a note holding a *rule for the prose* can
+never become a claim, because there is no line to anchor it to, and a note
+holding this project's own judgement cannot either, because promoting it would
+attribute the project's reasoning to a paper. The prose is still the old 1,944 words
 and **its closing argument runs the wrong way**, which the records now say
 plainly: the cost of a surplus of models is measured and small, rather than
 unmeasured. See the tail of `research/reviews/notes-ch09.md`, headed "Checked
