@@ -5,20 +5,21 @@ Chapter 5 reads quantification as apportioning rather than counting
 assessment of long-read isoform-detection methods scored precision and
 sensitivity on reads from a simulator those authors built themselves
 [@su2024assessment]. Those reads were simulated on the *Caenorhabditis
-elegans* genome, with the completeness of the reference annotation one of five
-settings they varied. All seven methods that accept a reference annotation
-performed better as that completeness rose. One tool's precision swung more
-with it than any other's. On nanopore data the sensitivity ranking crossed
-over at about 40 per cent completeness. That makes it a ceiling on detecting
-isoforms rather than on quantifying them. Discovery buys part of that
-completeness back. On spike-ins from whose annotation entries had been struck,
-it recovered abundances for the missing isoforms and cut the overall
-estimation error [@chen2023context]. More sensitive discovery raised the
-number of false positive transcripts. Extending a reference that way did not
-degrade the quantification of transcripts already in it, but the two arms of
-that test differ [@chen2023context]. Those authors say their results suggest
-steadiness rather than closeness to the truth, with repeated analyses of one
-dataset agreeing better with each other inside the tool's own pipeline.
+elegans* genome under six platform error models, with the completeness of the
+reference annotation one of five settings they varied. All seven methods that
+accept a reference annotation performed better as that completeness rose. One
+tool's precision swung more with it than any other's. On nanopore data the
+sensitivity ranking crossed over at about 40 per cent completeness. Precision
+and sensitivity are detection scores, so that ceiling is on finding isoforms
+rather than on quantifying them. Discovery buys part of that completeness
+back. On spike-ins from whose annotation entries had been struck, it recovered
+abundances for the missing isoforms and cut the overall estimation error
+[@chen2023context]. More sensitive discovery raised the number of false
+positive transcripts. Extending a reference that way did not degrade the
+quantification of transcripts already in it, but the two arms of that test
+differ [@chen2023context]. Those authors say their results suggest steadiness
+rather than closeness to the truth, with repeated analyses of one dataset
+agreeing better with each other inside the tool's own pipeline.
 Quantification-only tools given those annotations returned less error on the
 annotated set. Both results were read as a preprint, and the entries were
 struck on purpose, so what is priced is filling a deliberate gap.
@@ -37,10 +38,7 @@ the full RefSeq annotation of about 160,000 transcripts and against an
 most-expressed transcript was the same for 3,976 genes and a different one for
 1,433. That smaller reference is the filtered set @sec-filtering returns to,
 and the reporting authors built it with their own tool
-[@tardaguila2018sqanti]. Applying that tool's machine-learning and
-intra-priming filters to their mouse neural transcript set removed 4134 novel
-transcripts. What they describe as their final data set held 9626 known
-transcripts and 2344 novel ones.
+[@tardaguila2018sqanti].
 
 ## Novel means absent from one chosen reference {#sec-what-novel-means}
 
@@ -60,17 +58,18 @@ assemblies came out 26.7 per cent novel, and against RefSeq Release 110 the
 same set came out 42.86 per cent [@zheng2026isopedia]. Swapping the reference
 release moved that figure by 16 percentage points. Scored against the
 population of 1,007 datasets instead, the novel fraction fell to between 1.98
-and 4.84 per cent across the three sequencing platforms [@zheng2026isopedia].
+and 4.84 per cent across three sequencing platforms [@zheng2026isopedia].
 Those authors put that at a 9.41- to 13.48-fold reduction against GENCODE V49
 and a 10.44- to 26.04-fold one against RefSeq Release 110, two ranges because
-two references [@zheng2026isopedia]. Both figures come from assemblies that
-StringTie built with GENCODE V49 as its guide, so the comparison is not
-reference-free [@zheng2026isopedia]. That run gave 33,920, 25,061 and 31,426
-transcripts from the three platforms, only 8,010 of them shared by all three
-[@zheng2026isopedia]. By this book's own division that shared set is under a
-third of any one platform's output and under a quarter of the largest. So a
-catalogue of one person's RNA is partly a property of the instrument. These
-are preprint figures, and the population index is those authors' own.
+two references [@zheng2026isopedia]. The 26.7 and the 42.86 both come from
+assemblies that StringTie built with GENCODE V49 as its guide, so the
+comparison is not reference-free [@zheng2026isopedia]. That run gave 33,920,
+25,061 and 31,426 transcripts from the three platforms, only 8,010 of them
+shared by all three [@zheng2026isopedia]. By this book's own division that
+shared set is under a third of any one platform's output and under a quarter
+of the largest. So a catalogue of one person's RNA is partly a property of the
+instrument. These are preprint figures, and the population index is those
+authors' own.
 
 Of GENCODE's 280,000 transcript records 77.92 per cent were re-observed in
 those datasets, and of RefSeq's 201,189 records 70.88 per cent
@@ -78,11 +77,11 @@ those datasets, and of RefSeq's 201,189 records 70.88 per cent
 per cent of GENCODE and 30.55 per cent of RefSeq [@zheng2026isopedia]. Those
 authors also report the published range, between 20 and 70 per cent of
 transcripts in RNA sequencing studies labelled novel, which they attribute to
-incomplete annotations [@zheng2026isopedia]. It gives that spread twice, the
+incomplete annotations [@zheng2026isopedia]. They give that spread twice, the
 second time as up to 26 to 70 per cent with three citations attached
 [@zheng2026isopedia]. Both forms are a survey of other groups' reported
-figures rather than a measurement of its own. A novel count with no reference
-named is not a result but half of one.
+figures rather than a measurement of their own. A novel count with no
+reference named is not a result but half of one.
 
 ## The ENCODE4 long-read collection {#sec-encode4}
 
@@ -162,4 +161,3 @@ survey's transcripts for protein-coding genes to GENCODE v26 changed the most
 severe predicted consequence for 0.67 per cent of the variants called from GTEx
 whole genomes [@glinos2021transcriptome]. Of those, 18,506 were coding
 variants, which is 2.7 per cent on that narrower denominator.
-

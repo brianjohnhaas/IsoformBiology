@@ -124,13 +124,13 @@ those authors read as possible artefacts.
 The validation with no reference annotation names its selection openly: seven
 immune-pathway genes picked by eye. Every isoform validated at the five genes
 carrying few predicted models, and about half of the targets at the two with
-many [@pardopalacios2024lrgasp]. The methods count that set differently, as
-two genes picked because one isoform had been called consistently and six
-picked for immunity and for varying isoform number
-[@pardopalacios2024lrgasp]. The paper carries both counts, and its two pairs
-of genes are described in opposite terms, for agreement and for variation. A
-set assembled partly because the pipelines already agreed is a weak place to
-read a rate.
+many [@pardopalacios2024lrgasp]. The methods describe that gene set as
+assembled in two steps, two genes picked because one isoform had been called
+consistently and six picked for immunity and for varying isoform number
+[@pardopalacios2024lrgasp]. The paper gives seven in the one account and two
+plus six in the other, and its two pairs of genes are described in opposite
+terms, for agreement and for variation. A set assembled partly because the
+pipelines already agreed is a weak place to read a rate.
 
 ## What a reference annotation is for {#sec-what-a-reference-is-for}
 

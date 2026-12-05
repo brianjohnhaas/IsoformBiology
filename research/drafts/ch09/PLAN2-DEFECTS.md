@@ -133,3 +133,45 @@ three of the writer's sentences follow their records' wording closely.
 That gap is covered at assembly rather than left open: `check_overlap.py`
 compares every chapter against all 3,069 stored quotes, including that
 document's. It must be run and seen to pass before the chapter is committed.
+
+## 10. An `Argues` line's arithmetic was wrong, and its own `Changes` line knew
+
+Section 27's rationale said two of three platforms contributed less than a
+quarter of their output to the shared set. **The shares are 23.6, 32.0 and 25.5
+per cent**: one is under a quarter, all three are under a third. The same
+entry's `Changes` line had it right and said so explicitly, so the plan
+contradicted itself on the page.
+
+A writer computed all three quotients from the record's four numbers rather
+than taking either line on trust, wrote the `Changes`-consistent version marked
+as the book's own division, and asked for the plan to be fixed before another
+writer read it. It is fixed.
+
+**The lesson for a plan: arithmetic in an `Argues` line is not evidence.** The
+record's numbers are, and a plan that computes on them is doing the writer's job
+in a place the writer cannot check without redoing it.
+
+## 11. Two more places a record bounds the plan
+
+- The plan told a writer to say that detection precision and sensitivity
+  improved. **The record's note says its line reports an improvement without
+  naming which metrics improved.** The writer kept the record's own verb, took
+  the scored quantities from a second record that does state them, and drew the
+  distinction in the book's voice. The record bounds the plan.
+- One section's budget does not subtract the cut its own trap orders, which
+  accounts exactly for that writer's shortfall against it. Same shape as defect
+  3: a budget that charges for text it does not identify.
+
+## 12. An absence that no promotion can produce, and which is worth an author sentence
+
+A writer wanted to close the section on what would settle its argument: one
+catalogue's novel fraction recomputed against a series of successive releases of
+one annotation, which nobody appears to have published. **The plan's own trap
+states exactly that**, but it is an absence over the whole literature, so no
+line anchors it and no promotion pass can produce it.
+
+The writer left it out and said what the passage loses: the section establishes
+that the denominator moves and cannot say that the direct demonstration is
+missing. **If the book says it, the sentence must name the search and belongs to
+the author.** That is now the third such absence in this chapter, and they are
+the clearest case for a short author's-voice passage rather than more records.

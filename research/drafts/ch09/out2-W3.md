@@ -22,9 +22,8 @@ labels the individual fragments other rather than coding
 
 The two merges also differ in their inputs. The earlier took in every UniProtKB
 human proteome entry; this one dropped the unreviewed sequences
-[@maquedano2025codingcatalogues]. Those were nearly all proteins of readthrough
-genes and of immunoglobulin and T-cell receptor gene fragments
-[@maquedano2025codingcatalogues]. Against that group's previous merge of 22,210
+[@maquedano2025codingcatalogues]. Those were nearly all readthrough and
+immunoglobulin fragment proteins [@maquedano2025codingcatalogues]. Against that group's previous merge of 22,210
 genes, the total is down to 21,871, and the number all three agree on has
 fallen by 178 [@maquedano2025codingcatalogues].
 
@@ -149,7 +148,7 @@ captured against.
 What laboratories use has been measured, by one of the two annotation projects
 itself. Its survey was fielded in 2018 and drew 788 responses from 32
 countries [@morales2021primarytranscripts]. The United States supplied 40 per
-cent of them and the United Kingdom 19, and some of its questions were optional
+cent of them, and some of its questions were optional
 [@morales2021primarytranscripts]. One question about where a respondent works splits the results, and 285 of
 them, 36 per cent, chose clinical diagnostics or clinical research
 [@morales2021primarytranscripts]. Its authors say they used the survey's

@@ -1311,8 +1311,16 @@ instead of a reference release cuts the apparent fraction by an order of
 magnitude. **And the catalogue is partly a property of the instrument too**:
 three platforms on one person's RNA gave 33,920, 25,061 and 31,426 transcripts
 and only 8,010 that all three of them found, so no platform contributed as much
-as a third of its own output to the shared set, and two of the three contributed
-less than a quarter.
+as a third of its own output to the shared set, and the largest contributed less
+than a quarter.
+
+**CORRECTED 2026-12-05.** This line said "two of the three contributed less than
+a quarter", which is false, and it contradicted this entry's own `Changes` line,
+which had it right. The three shares are 23.6, 32.0 and 25.5 per cent, so one is
+under a quarter and all three are under a third. A writer computed all three from
+the record's four numbers and wrote the `Changes`-consistent version, marked as
+the book's own division. **The arithmetic in an `Argues` line is not evidence;
+the record's numbers are.**
 
 **Records (9).** CAT-031 to CAT-033, CAT-273 to CAT-276, CAT-468, **CAT-515**.
 
