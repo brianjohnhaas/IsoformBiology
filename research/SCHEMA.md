@@ -273,10 +273,17 @@ chapter 2 has five such pairs. And in full text a `content.lines` line is usuall
 a whole paragraph, so a results paragraph reporting several measurements gives
 two records the same anchor through no fault of either.
 
-Both are allowed on the same terms: **the two records quote non-overlapping
-spans and state different findings**, which is what the rule actually cares
-about. Two records sharing a line *and* quoting overlapping text is still
-double-counting.
+Both are allowed on the same terms: **the records quote non-overlapping spans
+and state different findings**, which is what the rule actually cares about. Two
+records sharing a line *and* quoting overlapping text is still double-counting.
+
+**Two is not a limit, and the earlier wording of this rule implied it was.** A
+long results paragraph can carry three or four findings, and on 2026-12-05 one
+line of one paper legitimately held four records with four disjoint spans. The
+test is per pair: every pair of records on a line must quote spans that do not
+overlap and state findings that differ. A corrections agent asked for this
+ruling rather than assuming it, which was right, because the wording said
+"two".
 
 When you do this, say so in a `note:` naming the other record. Say it on **both**
 records, not on one of them: six reviewers found between ten and twenty such

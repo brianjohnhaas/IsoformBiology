@@ -65,6 +65,22 @@ Two reviewers on 2026-12-05 were handed the wrong section each. Both said so in
 their first paragraph, reviewed their own block, and verified the named section
 anyway. That is the right response, and it is the reason the error cost nothing.
 
+### Check that every line you cite is a line you actually opened
+
+Extract every document-and-line label from the fields you changed, and diff that
+set against the reads you actually made. An agent on 2026-12-05 found **six
+sentences in its own output stating facts from lines it had never opened**, this
+way, and none of its gates could have seen it. All six turned out to hold when it
+opened them, which is luck and not a method.
+
+The same agent caught three more things no gate sees, each worth copying:
+**claims that drifted while being reworded out of a reviewer's phrasing** (one
+had strengthened "essential for characterizing" into "nothing can be said
+unless"); **shared note fragments written from one side of a pair and applied to
+both**, so several records called the wrong document "this" one; and **lost
+spaces at string joins**, found by scanning every field for a full stop followed
+by a capital.
+
 ### If you rewrite a claim, word-diff it against the previous text
 
 No gate can see a dropped word in a claim, and none ever will. A claim is this
