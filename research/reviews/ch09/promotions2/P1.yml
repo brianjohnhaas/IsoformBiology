@@ -1,0 +1,614 @@
+claims:
+- id: CAT-505
+  claim: 'Counting transcripts by their own biotype rather than by the biotype of their gene leaves four further
+    large categories outside the protein-coding one. At Ensembl v109 that recount''s five largest transcript-biotype
+    categories were protein-coding, holding 89,374 models, then lncRNA with 56,103, retained intron with 34,074,
+    protein-coding CDS not defined with 26,471 and nonsense-mediated decay with 21,347. It gives no count for
+    any biotype outside those five, and it does not state which of them sit at protein-coding genes.
+
+    '
+  topic: the annotation growth curve
+  source:
+    doc_id: PMC12679773
+    title: 'Genome annotations matter: characterizing Ensembl hg38 annotations from 2014 to 2023'
+    authors: Page, M. L.; Wadsworth, M. E.; Aguzzoli Heberle, B.; Fardo, D. W.; Ebbert, M. T. W.
+    journal: BMC Genomics
+    year: 2025
+    doi: 10.1186/s12864-025-12167-8
+    bibkey: page2025annotations
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L30
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12679773#L30
+    quote: The top five annotation categories were protein-coding (with 89,374 RNA isoforms), lncRNA (56,103),
+      retained intron (34,074), protein-coding CDS not defined (26,471)
+  confidence: high
+  note: 'tier: a third party''s own tabulation of one annotation release''s transcript biotypes. Promoted 2026-12-05
+    from lead 7, which no writer could cite, for the section that sets a count made by gene biotype beside
+    one made by transcript biotype. What lead 7 does with these figures is this project''s arithmetic and is
+    NOT in the paper: the line prints the five category counts and no total for any subset of them, so a chapter
+    sentence that adds the retained-intron, protein-coding-CDS-not-defined and nonsense-mediated-decay counts
+    into one quantity is doing the book''s own sum and must say so. Two further cautions a writer needs. The
+    sum of those three exceeds the difference between the GENCODE release total of CAT-179 or CAT-180 and the
+    transcript-biotype total of CAT-114, so lead 7''s description of them as most of that gap does not follow;
+    and the two sides of that subtraction are different projects'' releases, which is the reason the subtraction
+    is not licensed at all. This line also does not say that these transcripts are annotated at protein-coding
+    genes, which is the step lead 7''s explanation needs. CAT-114 takes the 89,374 from L29; this record repeats
+    it from L30, where it is printed again as the largest category, and the two records state different findings.
+
+    '
+  figure_idea: 'One release, two counting rules, as a single stacked bar per rule: the transcript-biotype rule
+    broken into its five named categories, the gene-biotype rule as one undivided bar of the same kind, so
+    the reader sees which categories the second rule absorbs and which it does not.
+
+    '
+- id: CAT-506
+  claim: 'The one aligner swap the annotation-choice paper reports did not change which annotation came out
+    ahead. Rerunning the same libraries through STAR in place of the Subread aligner, those authors report
+    that the annotation shipped with their own R package was again the more accurate of the three, ahead of
+    both the Ensembl annotation and the NCBI RefSeq build. The line states no comparison between those two
+    under STAR, so the swap bears on the winner and not on the order of the other two; it also reports that
+    Subread''s own alignments gave the higher accuracy of the two aligners in almost all of the comparisons.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC8969366
+    title: Impact of gene annotation choice on the quantification of RNA-seq data
+    authors: Chisanga, D.; Liao, Y.; Shi, W.
+    journal: BMC Bioinformatics
+    year: 2022
+    doi: 10.1186/s12859-022-04644-8
+    bibkey: chisanga2022annotationchoice
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L97
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8969366#L97
+    quote: the evaluations using STAR mapping results also showed that the RefSeq-Rsubread annotation yielded
+      more accurate RNA-seq quantification results than Ensembl and RefSeq-NCBI annotations
+  confidence: high
+  note: 'tier: a method paper''s own robustness check inside its own comparison. Promoted 2026-12-05 from CAT-487''s
+    note, which held the mitigation a writer must carry beside the dependence that record reports, and which
+    no writer could cite. TWO CORRECTIONS TO THAT NOTE came out of reading L97 whole. It said the same ranking
+    of the three annotations held under the other aligner; L97 says only that the package''s own annotation
+    was again the more accurate than the other two, and makes no statement about how those two compared with
+    each other, so the narrower form is what this claim carries. It also called STAR a third party''s aligner;
+    a within-document grep with the case spelled out puts STAR on L97 and nowhere else in this document''s
+    corpus text, so it has no reference entry here and nothing read supports an attribution, which is why this
+    claim names the aligner and makes no claim about whose it is. Shared anchor declared: L97 is also cited
+    by CAT-487, whose quote is the reference entry on L110 and so overlaps nothing here. How much of the dependence
+    CAT-487 reports this bounds is this project''s judgement, not the paper''s.
+
+    '
+- id: CAT-507
+  claim: 'The comparison that bins transcripts by their gene''s isoform count prints four personal names on
+    its byline, headed by Chi Zhang and closing with Shanrong Zhao, with Baohong Zhang and Lih-Ling Lin between
+    them; and two of those four, Baohong Zhang and Shanrong Zhao, are the entire byline of the earlier evaluation
+    of read mapping and gene quantification under three annotations, printed there in the other order. Both
+    documents'' address blocks name a Pfizer research and development site at Cambridge, Massachusetts, spelled
+    Pfizer Worldwide R&D on one and Pfizer Worldwide Research & Development on the other.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC5547501
+    title: Evaluation and comparison of computational tools for RNA-seq isoform quantification
+    authors: Zhang, C.; Zhang, B.; Lin, L. L.; Zhao, S.
+    journal: BMC Genomics
+    year: 2017
+    doi: 10.1186/s12864-017-4002-1
+    bibkey: zhang2017isoformtools
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L4,L5
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5547501#L3,L4,L5
+    quote: Chi Zhang, Baohong Zhang, Lih-Ling Lin, Shanrong Zhao
+  confidence: high
+  note: 'tier: byline and address comparison between two documents in this corpus. THE QUOTE IS A BYLINE, which
+    is unusual but is the right anchor, on the precedent of VAR-037 and VAR-275 to VAR-278 in chapter 10: the
+    claim is about authorship and the byline is where a document records it. The overlap was computed from
+    the two bylines'' name strings by script rather than read off by eye. Matching is on full printed names;
+    no document read here maps an individual author to an individual address line, and no document states that
+    a name printed on two bylines is one person, so that step is this project''s reading and the claim stops
+    at the printed strings. Promoted 2026-12-05 from CAT-346''s note, which recorded the overlap with CAT-217
+    and CAT-358 and which no writer could cite, so two sections read as separate lines of evidence from what
+    is partly one group. The other side is PMC4339237 L3, its byline, and PMC4339237 L4, its single address
+    line; I read both whole, as well as this document''s L3 to L5. One pairing was rejected by hand and is
+    not an overlap: this byline''s Chi Zhang against its own Baohong Zhang and against the other byline''s
+    Baohong Zhang share a surname and differ in the forename. kind 3, this project''s judgement, for the chapter
+    to own in its own voice or leave unwritten: that the repeated name strings are the same two people, and
+    so that the simulation of CAT-346 and the read-assignment measurements of CAT-217 and CAT-358 are not independent
+    lines of evidence. WHAT THIS LICENSES is a sentence saying the two results come from bylines sharing two
+    names and one company''s site; it forbids setting them side by side as independent. Use with CAT-346, CAT-217
+    and CAT-358.
+
+    '
+- id: CAT-508
+  claim: 'The immune atlas does name the annotation release behind its novel share. It introduces GENCODE version
+    38 as the comparator for classifying its isoforms'' splice sites and writes only GENCODE thereafter, so
+    the 78 per cent of isoforms it reports as carrying either a novel combination of known splice sites or
+    a splice site the annotation does not hold is a share against release 38. That 78 per cent is over its
+    whole isoform set, not over the smaller subset that a second donor''s reads validated.
+
+    '
+  topic: isopedia and isoform atlases
+  source:
+    doc_id: PMC11133395
+    title: Long-read sequencing for 29 immune cell subsets reveals disease-linked isoforms
+    authors: Inamo, J.; Suzuki, A.; Ueda, M. T.; Yamaguchi, K.; Nishida, H.; Suzuki, K.; Kaneko, Y.; Takeuchi,
+      T.; Hatano, H.; Ishigaki, K.; Ishihama, Y.; Yamamoto, K.; Kochi, Y.
+    journal: Nature Communications
+    year: 2024
+    doi: 10.1038/s41467-024-48615-4
+    bibkey: inamo2024trails
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L22,L24
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11133395#L22,L24
+    quote: in comparison with GENCODE version 38 (hereafter GENCODE)
+  confidence: high
+  note: 'tier: a catalogue''s own statement of the annotation release its own novelty share was scored against.
+    Promoted 2026-12-05 from CAT-035''s note, because a writer refused to print a novel fraction without its
+    release and the largest single-donor atlas in its section went onto the page with no novel share at all.
+    The release is stated once, on L22, where it is introduced for the splice-match classification of the validated
+    subset and given the short name the paper then uses; the 78 per cent is on L24 and names only the short
+    form. A within-document grep with the case spelled out found no other statement of the release anywhere
+    in this document: the only other match is a reference entry for a GENCODE paper at L135. The structural
+    categories are expanded in body text on L22 as well as in the figure legend at L23, and this claim rests
+    on the body, not the legend. Shared anchor declared: CAT-035 cites L22 and L24 as this record does and
+    CAT-036 cites L22; the three quotes were located in the fetched text of L22 by hand and do not overlap,
+    this one being the release clause, CAT-035''s the catalogue totals and CAT-036''s the validated share.
+
+    '
+- id: CAT-509
+  claim: 'The smaller of the two references in the attribution-switch comparison was built by the reporting
+    authors with their own tool. They state that they added a transcriptome-curation function to that tool,
+    that applying its machine-learning and intra-priming filters to their mouse neural transcript set removed
+    4134 novel transcripts, and that what remained, described in the first person as their final data set,
+    held 9626 transcripts in categories it calls known, 80.4 per cent, and 2344 novel ones, 19.6 per cent.
+
+    '
+  topic: quantification against identification
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in full-length
+      transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco, H.;
+      Ferrell, M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez, J.; Tress,
+      M.; Mortazavi, A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L57
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L57
+    quote: In our final data set, 9626 transcripts (80.4%) are in the known categories, 2344 (19.6%) are novel
+      transcripts
+  confidence: high
+  note: 'tier: a tool paper''s own account of building one of the two references its own comparison measures.
+    Promoted 2026-12-05 from the closing sentence of CAT-332''s note, which said these authors built the smaller
+    catalogue and which no writer could cite, so the attribution-switch result went onto the page with its
+    dependence stated only in another section. That the comparison therefore favours a catalogue of the authors''
+    own making is this project''s reading, is kind 3 under SCHEMA, and was NOT promoted: the chapter owns it
+    in its own voice or the sentence is not written. Shared anchor declared: L57 is also cited by CAT-309,
+    whose quote is the filter-removal span earlier in the line; the offsets were located in the fetched text
+    of L57 and the two spans are disjoint. The curated total that CAT-309 takes from L72 is not re-derived
+    here, because adding these two components would be the book''s own arithmetic.
+
+    '
+- id: CAT-510
+  claim: 'The long-read side of the manatee comparison is the reporting authors'' own annotation. In the first
+    person they set what they call their LRB annotation against the publicly available NCBI annotation release
+    102 for that species, which the same line describes as produced from short reads by NCBI''s eukaryotic
+    genome annotation pipeline, and the isoforms-per-gene comparison that follows runs between that public
+    release and the annotation they built themselves.
+
+    '
+  topic: follow-up work
+  source:
+    doc_id: PMC12047274
+    title: Evaluation of strategies for evidence-driven genome annotation using long-read RNA-seq
+    authors: Paniagua, A.; Agustín-García, C.; Pardo-Palacios, F. J.; Brown, T.; De Maria, M.; Denslow, N.
+      D.; Mazzoni, C. J.; Conesa, A.
+    journal: Genome Research
+    year: 2025
+    doi: 10.1101/gr.279864.124
+    bibkey: paniagua2025evidencedriven
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L46
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12047274#L46
+    quote: We compared our LRB annotation to the available NCBI T. manatus latirostris Annotation Release 102
+  confidence: high
+  note: 'tier: an evaluation''s own statement that one side of its own comparison is its own product. Promoted
+    2026-12-05 from the closing sentences of CAT-335''s and CAT-336''s notes, which said the authors built
+    the long-read annotation being compared and that the pipeline assessed is their own, and which no writer
+    could cite, so the comparison in that section carried no dependence at all. THE OTHER HALF OF THE SAME
+    REQUEST IS ALREADY A CLAIM, CAT-495, which carries the five of eight authors shared with the consortium
+    exercise and the shared opening institute; it is routed to a different topic, so a writer working from
+    CAT-335 and CAT-336 needs both records and the request for it was a routing fix rather than a promotion.
+    Whether an annotation compared against a public one by the group that built it is an independent check
+    is this project''s reading, not the paper''s. Lines: L46 carries both the possessive and the description
+    of the public release; L41, which states that the genome draft came from the consortium and gives the model
+    counts before and after filtering, is CAT-313''s anchor and is not cited here.
+
+    '
+- id: CAT-511
+  claim: 'Two of the twelve names on the in-silico-mixture long-read benchmark''s byline are printed identically
+    on the byline of the consortium benchmark it is offered beside: Mei R. M. Du, second on this line, and
+    Matthew E. Ritchie, last on it and one of the two names this line marks with an asterisk. A third pairing
+    is a surname match only, this byline''s Yunshun Chen against the consortium''s Ying Chen, and is not counted
+    as an overlap.
+
+    '
+  topic: benchmarks outside the consortium
+  source:
+    doc_id: bio_5ad22e916d23
+    title: Benchmarking long-read RNA-sequencing analysis tools using in silico mixtures
+    authors: Dong, X.; Du, M. R. M.; Gouil, Q.; Tian, L.; Jabbari, J. S.; Bowden, R.; Baldoni, P. L.; Chen,
+      Y.; Smyth, G. K.; Amarasinghe, S. L.; Law, C. W.; Ritchie, M. E.
+    journal: bioRxiv
+    year: 2022
+    doi: 10.1101/2022.07.22.501076
+    bibkey: dong2022benchmarking
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L2
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_5ad22e916d23#L2
+    quote: Mei R. M. Du, Quentin Gouil, Luyi Tian
+  confidence: high
+  note: 'tier: byline comparison between two documents in this corpus. THE QUOTE IS A BYLINE, which is unusual
+    but is the right anchor, on the precedent of VAR-037 and VAR-275 to VAR-278 in chapter 10: the claim is
+    about authorship and the byline is where a document records it. The overlap was computed from the two bylines''
+    name strings by script rather than read off by eye. Matching is on full printed names; no document read
+    here maps an individual author to an individual address line, and no document states that a name printed
+    on two bylines is one person, so that step is this project''s reading and the claim stops at the printed
+    strings. Read as a bioRxiv preprint. Promoted 2026-12-05 from the sentence in CAT-298''s note naming Du
+    and Ritchie, which no writer could cite, leaving the section''s sharpest point in a note. The other side
+    is PMC11543605 L3, the consortium''s byline, which I read whole, as well as this document''s L2. The asterisk
+    convention is not explained on this line, so the claim says only that the name is marked. kind 3, this
+    project''s judgement, for the chapter to own or leave unwritten: that the repeated strings are the same
+    two people, and so that this benchmark is not independent of the exercise it is set beside. WHAT THIS LICENSES
+    is a sentence saying the outside benchmark shares two authors with the consortium exercise; it forbids
+    calling it independent of it. The separate overlap between this benchmark''s authorship and the tools it
+    ranks is CAT-298''s own claim. Shared anchor declared: L2 is among CAT-298''s cited lines, and that record''s
+    quote is the competing-interests statement on L124, so the two do not overlap. Use with CAT-298 and CAT-281.
+
+    '
+- id: CAT-512
+  claim: 'Three of the five names on the four-rule benchmark''s byline are printed identically on the byline
+    of the GENCODE consortium''s own report on its human and mouse annotation: Fernando Pozo, who stands first
+    on the benchmark''s line, Laura Martínez Gómez, and Michael L Tress, who stands last on it. Of the remaining
+    two, Jesús Vázquez is not on the GENCODE line at all, and that line''s Jose Manuel Gonzalez is a different
+    surname from the benchmark''s José Manuel Rodriguez.
+
+    '
+  topic: APPRIS and principal isoforms
+  source:
+    doc_id: PMC9486585
+    title: APPRIS principal isoforms and MANE Select transcripts define reference splice variants
+    authors: Pozo, F.; Rodriguez, J. M.; Martínez Gómez, L.; Vázquez, J.; Tress, M. L.
+    journal: Bioinformatics
+    year: 2022
+    doi: 10.1093/bioinformatics/btac473
+    bibkey: pozo2022appris
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9486585#L3
+    quote: Fernando Pozo, José Manuel Rodriguez, Laura Martínez Gómez, Jesús Vázquez, Michael L Tress
+  confidence: high
+  note: 'tier: byline comparison between two documents in this corpus. THE QUOTE IS A BYLINE, which is unusual
+    but is the right anchor, on the precedent of VAR-037 and VAR-275 to VAR-278 in chapter 10: the claim is
+    about authorship and the byline is where a document records it. The overlap was computed from the two bylines''
+    name strings by script rather than read off by eye. Matching is on full printed names; no document read
+    here maps an individual author to an individual address line, and no document states that a name printed
+    on two bylines is one person, so that step is this project''s reading and the claim stops at the printed
+    strings. Promoted 2026-12-05 from CAT-403''s note, which computed the overlap and which no writer could
+    cite, so the APPRIS cluster''s overlap with GENCODE was invisible in the book. The other side is PMC9825462
+    L3, the GENCODE report''s byline, which I read whole, as well as this document''s L3 to L5. The accents
+    are the bylines'' own on both sides, including Laura Martínez Gómez, and Michael L Tress is printed without
+    a point after the initial on both. THE COMPANION RECORD IS NOT THE SAME CASE: CAT-404''s byline, PMC9579139
+    L3, which I also read, shares only Fernando Pozo identically with the GENCODE line, its Michael L. Tress
+    differing by the point, so a chapter sentence must not extend this record''s three names to that paper.
+    kind 3, this project''s judgement, for the chapter to own or leave unwritten: that identically printed
+    names are the same people, and so that the benchmark of CAT-402, CAT-403 and CAT-423 is not an outside
+    assessment of GENCODE''s choices. Shared anchor declared: CAT-403 cites L3, L4 and L5, and its quote is
+    the address line at L4, so it does not overlap this byline span. Use with CAT-403, CAT-404 and CAT-412.
+
+    '
+- id: CAT-513
+  claim: 'That catalogue''s inclusion rules are calibrated on the catalogues it extends rather than on an outside
+    measurement. The alternative to its ten-sample requirement admits a transcript whose expression reaches
+    the level of the outliers among already known transcripts, which the methods put at a TPM above 13.87;
+    the step that removes pre-mRNA models works from RefSeq and GENCODE intron annotations; and the pseudogene
+    step discards any novel transcript at 98 per cent or more identity to a known transcript over 90 per cent
+    of its length.
+
+    '
+  topic: how a catalogue defines what it includes
+  source:
+    doc_id: PMC6260756
+    title: 'CHESS: a new human gene catalog curated from thousands of large-scale RNA sequencing experiments
+      reveals extensive transcriptional noise'
+    authors: Pertea, M.; Shumate, A.; Pertea, G.; Varabyou, A.; Breitwieser, F. P.; Chang, Y. C.; Madugundu,
+      A. K.; Pandey, A.; Salzberg, S. L.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1590-2
+    bibkey: pertea2018chess
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L73
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6260756#L73
+    quote: or alternatively to have expression level as high as the outliers for known transcripts, defined
+      as TPM > 13.87
+  confidence: high
+  note: 'tier: a catalogue''s own statement of where its own thresholds come from. Promoted 2026-12-05 from
+    CAT-371''s note, which carried the provenance of the 13.87 cut-off and the reference-dependence of two
+    filters and which no writer could cite, so the strongest thing in that section was only implied. CAT-371''s
+    claim already carries the rules themselves; what is new here is what each one is defined against. That
+    the filter is therefore partly circular with respect to RefSeq and GENCODE is this project''s judgement,
+    is kind 3 under SCHEMA and was NOT promoted: the chapter owns it in its own voice or the sentence is not
+    written. The same 13.87 figure and the same derivation are stated a second time on L30, for the novel-protein-coding
+    screen rather than for this filter chain; L30 is CAT-375''s anchor and is not cited here. Shared anchor
+    declared: L73 is CAT-371''s anchor, whose quote is the ten-sample clause earlier in the line; the offsets
+    were located in the fetched text of L73 and the two spans are disjoint.
+
+    '
+- id: CAT-487
+  note: 'tier: provenance of every moving part of an annotation comparison except the RNA. Written for CAT-355,
+    which calls its three truths independent while saying nothing at all about the software between the reads
+    and the counts, and for CAT-360 and CAT-361, two further records on this paper whose notes had recorded
+    no stake whatever. L3 is the byline, L110 and L111 the two reference entries, L98 the discussion line naming
+    the aligner-and-counter combination whose fragment assignment is reported, L96 the discussion line reporting
+    that the package''s own annotation was the more accurate in almost all comparisons, and L34 the line identifying
+    that annotation as the one the package includes and stating the exon-collapsing modification. Smyth is
+    on neither this paper''s byline nor its affiliation block. L97 is the mitigation a writer must carry beside
+    this, and it is now a claim of its own, CAT-506: it reports that running STAR in place of the Subread aligner
+    left the annotation that package ships ahead of both of the others, which bounds how much of the result
+    the pipeline can be charged with. Amended 2026-12-05 on two counts, both found by reading L97 whole. This
+    note said the same ranking of all three annotations held under the other aligner; the line says only that
+    the winner held and makes no comparison between the other two under it. And it called STAR a third party''s
+    aligner; a within-document grep with the case spelled out puts STAR on L97 alone, with no reference entry
+    for it in this document''s corpus text, so nothing read here supports that attribution and CAT-506 names
+    the aligner instead. Shared lines declared: L34 is also cited by CAT-218 and CAT-360 and L96 by CAT-218
+    and CAT-356. Offsets were computed, not assumed: each record''s stored quote was located in the fetched
+    text of the shared lines by script. This record''s quote is on L110 and is on neither L34 nor L96, so it
+    overlaps none of them. Whether the comparison is therefore not disinterested is this project''s judgement.
+    CAT-392 should be read beside CAT-355 in any case, because it narrows the comparison to the genes every
+    one of the three annotations contains, and reports that one of the three truths fails to separate the two
+    annotations at all. Shared anchor declared: L97 is also CAT-506''s anchor, and this record''s quote is
+    the reference entry on L110, so the two spans do not overlap.
+
+    '
+- id: CAT-346
+  note: 'tier: method benchmark against simulated ground truth. Truth: an RSEM simulation of fifty million
+    paired-end reads drawn from the read distribution of the HBRR-C4 brain reference sample (L43), quantified
+    by eight method configurations. This is a stratification within one annotation, not the same data quantified
+    against a larger and a smaller transcript set, so it bears on the mechanism rather than on catalogue size
+    directly. The eXpress figure for mean absolute relative difference is truncated in the corpus text, which
+    reads ''MARDS increased by 0.'', so only its R2 change can be quoted. These authors overlap with those
+    of CAT-358 and CAT-217 (Zhang and Zhao), so the two results are not independent; the pointer here previously
+    named CAT-359, which the 2026-12-04 rulings pass dropped as a duplicate of CAT-217. At L85 these authors
+    set their result against an earlier one from Kanitz and colleagues, in which accuracy had shown no clear
+    downward trend with either count, and they put the disagreement down to that study''s simulator picking
+    its expressed transcripts at random so that short ones dominated. That earlier study''s own result is now
+    a claim of its own, CAT-391, written from the earlier study''s own lines in the corpus rather than from
+    this paper''s account of it, and the two differ: those authors report their effect as small rather than
+    absent, and the one bin where they do find a loss is the single-isoform bin, which is the opposite end
+    of the range from this record''s. The records that bear on the same question are CAT-347, which ranked
+    the number of sibling isoforms below both of transcript length and exon count, CAT-353, which tested the
+    same explanation inside its own benchmark and found the variability it measured unrelated to the transcript
+    count behind an event, and CAT-391. What none of them licenses is a scoreline: no chapter sentence should
+    state a count of results on this question at all, since the four do not measure the same quantity on the
+    same unit, and the rulings report sets out why rather than tallying them here. Amended 2026-12-05: this
+    note called CAT-391 the third result, which is itself a count of results on the question the same sentence
+    bars counting, and the ordinal is withdrawn. The units also differ and the chapter must not pool them:
+    this record bins transcripts by their own gene''s isoform count, while CAT-391 bins genes. The explanation
+    offered just above for the disagreement is these authors'' reasoning about another group''s design, and
+    must be attributed to them rather than asserted. Promoted 2026-12-05: the two-author overlap with CAT-217
+    and CAT-358 that this note records is now a claim of its own, CAT-507, written from the two documents''
+    own bylines and address lines, so a writer can state it instead of meeting it only here.
+
+    '
+- id: CAT-035
+  note: 'tier: a catalogue''s own count of what it detected, from one donor. The counts are on L22 and the
+    splice-novelty share on L24, which is why the anchor is a comma list rather than a range. The novelty share
+    is against one named GENCODE release and counts isoforms with a novel splice-site combination together
+    with those carrying an outright novel splice site, so it is not a rate of either alone. CAT-036 cites L22
+    for the reproduction rates in a second individual. Promoted 2026-12-05: the GENCODE release the novelty
+    share was scored against is now a claim of its own, CAT-508, so the share can be printed with its release.
+    Shared anchor declared: CAT-508 cites L22 and L24 as this record does; its quote is the release clause
+    on L22 and overlaps neither this record''s span nor CAT-036''s.
+
+    '
+- id: CAT-036
+  note: 'tier: a catalogue''s own validation of itself against one independent sample from a second individual,
+    on a different sequencing device. The two reproduction rates have different denominators - isoforms expressed
+    in the matching cell type against the whole atlas across all cell types - which is why the claim gives
+    both, and the gap between them is what the resource''s exploratory and validated sets are for. Shares L22
+    with CAT-035: non-overlapping quotes, different findings. Shared anchor declared 2026-12-05: L22 is also
+    cited by CAT-508, whose quote is the release clause on that line and does not overlap this record''s span.
+
+    '
+- id: CAT-332
+  note: 'tier: comparison of two catalogues on the same data, judged against curation status and read coverage
+    rather than against a truth set. Mouse neural and oligodendrocyte progenitor cells, Illumina reads quantified
+    with RSEM against each reference. On the cited line 57.2 per cent is printed next to n = 470 and those
+    genes are called the greater part of the discrepant set, which a denominator of 1,433 will not allow: 470
+    of 1,433 is under a third, and no figure near 822, the denominator 57.2 per cent implies, appears anywhere
+    in that paper. The count recurs twice more on the line and the percentage once, so this record carries
+    the count alone and states no share; a chapter must not call those 470 genes a majority. Direct experimental
+    confirmation by transcript-discriminating PCR covers one gene, Spcs2; for Dhrs7b and Bdkrb2 the line points
+    to supplemental figures showing the same kind of disagreement and the same outcome in which transcript
+    came out most expressed, and never states that either was amplified. The 470-gene figure rests on curation
+    status and coverage. The mechanism the authors propose is unannotated variability at 3-prime ends in the
+    global reference. They built the smaller catalogue their comparison favours.  Shares line L72 with CAT-309,
+    which quotes a different span of it and takes only the 11,970 curated total from it. Promoted 2026-12-05:
+    that these authors built the smaller of the two references is now a claim of its own, CAT-509, from this
+    paper''s own account of adding the curation step and of what the curated set held. The reading that the
+    comparison therefore favours a catalogue of their own making stays here as this project''s judgement, kind
+    3 under SCHEMA, and was deliberately not promoted; the chapter owns it in its own voice or the sentence
+    is not written.
+
+    '
+- id: CAT-309
+  note: 'tier: description of a published filtering rule and its measured effect. The 16,104 starting size
+    is on L35, the 11,970 total on L72, and the removals and shares on L57, the quoted line. L35 was added
+    to the anchor: the starting size was previously stated from a line the record did not cite. The consortium''s
+    recommendation to impose a transcript-level filter (existing record CAT-030) carries no number of its own;
+    this is one. The filter is the authors'' own.  Shares line L72 with CAT-332, which quotes a different span
+    of it: that record takes the most-expressed-transcript comparison and this one only the 11,970 curated
+    total. Shared anchor declared 2026-12-05: L57 is also CAT-509''s anchor, and that record''s quote is the
+    final-data-set span later in the line, so the two do not overlap.
+
+    '
+- id: CAT-335
+  note: 'tier: comparison of two catalogues on one genome. Florida manatee, long-read annotation built from
+    PacBio blood and brain reads against NCBI Annotation Release 102 built from short reads. The paper reports
+    both directions in its text and gives them again rounded to 35 and 25 per cent; its abstract reports only
+    the higher direction, as 35 per cent. The authors attribute the difference to the source and strategy for
+    incorporating experimental evidence. Five of the eight authors are authors of the consortium exercise whose
+    data this reuses, and they built the long-read annotation being compared. Promoted 2026-12-05: that these
+    authors built the long-read annotation being compared is now a claim of its own, CAT-510, anchored on the
+    line where they call it theirs and name the public release they set it against. The five-of-eight authorship
+    overlap this note also records was already a claim, CAT-495, routed to another topic; a writer on this
+    record needs both.
+
+    '
+- id: CAT-336
+  note: 'tier: comparison of two catalogues on one genome. The authors read the residue as both evidence that
+    long reads can support novel gene annotation and a known false-discovery risk of the ab initio component
+    of their own pipeline, which is the one place in these sources where a group prices the ab initio part
+    of its own annotation. The pipeline being assessed is the authors'' own. Promoted 2026-12-05: that the
+    pipeline assessed is the authors'' own is now a claim of its own, CAT-510, and the authorship overlap with
+    the consortium exercise is CAT-495; neither was citable from this note, and a writer on this record needs
+    both.
+
+    '
+- id: CAT-298
+  note: 'tier: authorship overlap between an evaluation and the methods it evaluates. Read as a bioRxiv preprint.
+    Line L2 is the author list, L18 the count of six, five and five tools per analysis type, L13 the summary
+    that picks three tools out of the five tried for differential expression as the best of them, L103 and
+    L109 the methods lines that list the five tools used for each of the two analyses by name, L124 the competing-interests
+    statement, L144 the edgeR reference, L147 the FLAMES reference, L155 the limma reference and L177 the voom
+    reference. L103 and L109 were added to the anchor because without them the record''s central arithmetic,
+    that two of the five tools in each comparison carry an author''s name, sat on lines the record did not
+    cite. The point is that the ranking is not independent, not that it is wrong: in the isoform-detection
+    comparison the winner, bambu, is not an author''s tool. Two of this paper''s authors, Du and Ritchie, are
+    also authors of the consortium benchmark (CAT-281), so it is not independent of that exercise either. Chapter
+    1 owns the statistical behaviour of these estimators. Promoted 2026-12-05: the overlap with the consortium
+    benchmark named here, Du and Ritchie, is now a claim of its own, CAT-511, computed from the two bylines
+    by script. Shared anchor declared: L2 is CAT-511''s anchor, and this record''s quote is the competing-interests
+    statement on L124, so the two spans do not overlap.
+
+    '
+- id: CAT-403
+  note: 'tier: the document''s own byline and address block, cited so that a chapter sentence about who ran
+
+    this benchmark rests on a line rather than on a note. The names are given here with plain ASCII
+
+    accents; the byline spells Rodriguez, Martinez Gomez and Vazquez with the accents of the original.
+
+    The overlaps were computed from the byline strings rather than read off by eye. Against CAT-404,
+
+    three of these five names are printed identically, Fernando Pozo, Jose Manuel Rodriguez and Jesus
+
+    Vazquez, and a fourth differs only by a point after the middle initial, Michael L Tress here
+
+    against Michael L. Tress there; the two leading institutions are the same two. Against CAT-412,
+
+    GENCODE''s own report, three names are printed identically: Fernando Pozo, Laura Martinez Gomez and
+
+    Michael L Tress. That an identically printed name is one person is this project''s reading and not
+
+    the documents'' statement, which is why these records state the strings and leave the step to the
+
+    chapter. No document read maps an individual author to an individual address line. Promoted 2026-12-05:
+    the three-name overlap with GENCODE''s own report that this note computes is now a claim of its own, CAT-512.
+    Shared anchor declared: L3 is CAT-512''s anchor, and this record''s quote is the address line at L4, so
+    the two spans do not overlap.
+
+    '
+- id: CAT-404
+  note: 'tier: the document''s own byline and address block. Companion to CAT-403, with the overlap computed
+
+    from the byline strings: three of these four names are printed identically on that byline, and the
+
+    fourth, Michael L. Tress, is printed there without the point after the initial. The two leading
+
+    institutions match. That is the anchored part of the one-laboratory relation the notes of CAT-122 to
+
+    CAT-126 assert and no claim carried. Against CAT-412, GENCODE''s own report, only Fernando Pozo is
+
+    printed identically, with Michael L. Tress again differing by a point. The step
+
+    from identical printed names to identical people is this project''s reading. The two papers name the
+
+    same centre''s unit slightly differently, Bioinformatics Institute here against Bioinformatics Unit at
+
+    CAT-403, and both spellings are reported as printed. Accents are flattened in this claim and are in
+
+    the byline. Promoted 2026-12-05: the GENCODE overlap is now a claim, CAT-512, and it is CAT-403''s three
+    names rather than this record''s one; this byline shares only Fernando Pozo identically with that report,
+    as recorded above, and a chapter sentence must not extend the three to this paper.
+
+    '
+- id: CAT-371
+  note: 'tier: catalogue''s own stated inclusion rule. The thresholds apply only to transcripts that matched
+    neither RefSeq nor GENCODE and carried no coding evidence, which is why the catalogue can be both heavily
+    filtered and larger than RefSeq. 1,563,544 assembled transcripts matched a RefSeq or GENCODE entry, 209,261
+    of them perfectly. The 13.87 threshold is derived from the expression of outlier known transcripts rather
+    than from an external standard, and the retained-intron and pseudogene rules are defined by reference to
+    RefSeq and GENCODE annotations, so the filter is partly circular with respect to those catalogues. This
+    is the rule the chapter''s six-per-cent figure is the output of. Promoted 2026-12-05: where the 13.87 cut-off
+    comes from, and the fact that the pre-mRNA and pseudogene steps are defined against RefSeq and GENCODE,
+    are now a claim of their own, CAT-513. The circularity this note draws from them is this project''s judgement,
+    kind 3 under SCHEMA, and was deliberately not promoted; the chapter owns it in its own voice or the sentence
+    is not written. Shared anchor declared: L73 is CAT-513''s anchor, whose quote is the outlier-threshold
+    clause later in the line and does not overlap this record''s.
+
+    '
+- id: CAT-182
+  note: 'tier: a reference project''s own account of a biotype rule change, its effective release and its stated
+    motivation. This is the clearest published instance of a label changing without any new evidence about
+    the molecule, which is what the chapter needs in order to treat biotypes as decisions. Marked 2026-12-05
+    by a promotion pass that was asked to promote the sentence above and declined it: calling this the clearest
+    published instance, and saying that no new evidence about the molecule was involved, are this project''s
+    judgement and not this report''s statement. L124 gives the historical treatment, the change, the release
+    it applies from and the pangenome reason, and says nothing about how strong a case it is or about the absence
+    of new evidence; L125, which names a gene carrying the new flag, is a figure legend and cannot be the sole
+    anchor for a fact. Kind 3 under SCHEMA, so the chapter states it in its own voice or not at all.
+
+    '
+- id: CAT-495
+  note: 'tier: authorship overlap between a benchmark and the later study that reuses its data. Written for
+    CAT-313 and CAT-335, whose notes both state the five-of-eight overlap and neither of which carries a pointer
+    to any record that licenses it; the note audit confirms the overlap is outside CAT-337''s claim. L16 is
+    the line stating whose data the benchmark runs on, L3 the author line and L4 the first affiliation line;
+    the corresponding lines of PMC11543605 are its L3 and L4. The quoted span is the tail of this paper''s
+    author line and omits Paniagua, who appears first on it. The intersection was taken by hand: De Maria is
+    written without the accent here and De Maria with one on the consortium line, and the other four match
+    character for character. No further name matched. Neither document maps an individual author to an individual
+    affiliation line, so the claim is about what the blocks contain and the identification of persons is this
+    project''s reading. That the study therefore cannot be an outside test of the consortium''s filtering advice
+    is this project''s judgement, and the advice itself is CAT-030. CAT-315 and CAT-316 also rest on this paper
+    and their notes point at CAT-337 for a two-author overlap, which that record''s claim does cover; this
+    is the separate, larger overlap. Cross-reference added 2026-12-05: the other half of the dependence in
+    that work, that the long-read annotation on one side of its comparison is these authors'' own, is now CAT-510,
+    routed to the follow-up-work topic with CAT-335 and CAT-336. A writer meeting either record needs both.
+
+    '
