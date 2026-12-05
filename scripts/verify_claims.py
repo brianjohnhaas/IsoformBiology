@@ -238,6 +238,46 @@ _LINE_CACHE: dict[tuple[str, int], str] = {}
 LABEL = re.compile(r"^L\d+:", re.M)
 
 
+# Only these exact bracketed forms are paperclip's own; document text does not
+# open a line with them. Keeping the test this narrow matters: a first attempt
+# kept only `L<n>:`-labelled lines and silently dropped the body of every trial
+# record, because a trial's content.lines labels its first line and leaves the
+# rest of the YAML unlabelled. That turned one good chapter 12 claim red.
+TRUNCATED = re.compile(r"^\[\d+ more lines not shown\]\s*$")
+NOISE = re.compile(r"^\[(?:\d+(?:\.\d+)?ms|stderr)\]")
+LABEL_PREFIX = re.compile(r"^L\d+:\s?")
+
+
+def _text_only(out: str) -> str:
+    """The document's own text, with paperclip's framing stripped off.
+
+    `paperclip cat` prefixes every line `L<n>: ` and then appends hints of its
+    own: `[2041 more lines not shown]`, example commands, a timing line. All of
+    that was being cached and returned as part of the line, so it sat in the
+    haystack that `verify_claims` matches a stored quote against and that
+    `check_claim_digits` searches for a claim's figures.
+
+    **A claim whose figure happened to be the number inside
+    `[2041 more lines not shown]`, or the line number in the `L<n>:` label
+    itself, therefore passed on text the document does not contain.** The label
+    case is the worse one: a record citing line 1322 and claiming the figure
+    1,322 would verify against the label of its own citation.
+
+    Found on 2026-12-05 by an agent that checked *why* each of 29 figures
+    matched rather than only that it matched, after noticing a third such blind
+    spot (a bibliography marker in `[n]` form). The label is still the test of
+    whether the read succeeded; it just no longer counts as content.
+    """
+    keep = []
+    for ln in out.splitlines():
+        if TRUNCATED.match(ln):
+            break            # everything after this is paperclip's hint block
+        if NOISE.match(ln):
+            continue
+        keep.append(LABEL_PREFIX.sub("", ln, count=1))
+    return "\n".join(keep)
+
+
 def _read_line(doc_id: str, n: int) -> str:
     """One line of one document, cached, with a failed read raised not swallowed.
 
@@ -290,8 +330,8 @@ def _read_line(doc_id: str, n: int) -> str:
             f"no L<n>: label in the read of {doc_id} line {n}; the document or "
             f"the line is not there, or the read was throttled. Output was: "
             f"{norm(res.stdout)[:120]!r}")
-    _LINE_CACHE[key] = res.stdout
-    return res.stdout
+    _LINE_CACHE[key] = _text_only(res.stdout)
+    return _LINE_CACHE[key]
 
 
 def main() -> int:

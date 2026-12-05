@@ -49,8 +49,8 @@ the review @sec-what-a-reference-is-for cites for the chapter's framing
 HAVANA group's manual annotation with Ensembl's automated pipeline
 [@frankish2015gencoderefseq]. No line of it makes its own authors those
 parties. The step from printed names to one party is this chapter's, and this
-chapter takes it. The measurement of these two policies the chapter leans on
-is one of the two projects scoring itself. The data carry a dependence of
+chapter takes it. The comparison this chapter leans on for the two policies is
+one of the two projects scoring itself. The data carry a dependence of
 their own. The exome-only variant set was captured with a kit designed against
 RefSeq together with two other resources [@frankish2015gencoderefseq]. Both
 cohorts are European-ancestry, which @sec-ancestry prices, and one of the two
