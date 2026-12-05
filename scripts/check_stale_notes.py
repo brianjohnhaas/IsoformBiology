@@ -40,11 +40,27 @@ all consistently detected isoforms, which is the authors' wording about a
 selected set and not a rate; the 90 and 50 are real and the 100 is not. That is
 a difference a reader would not notice and a writer would propagate.
 
-So read the hits and expect most to be fine. Roughly one in eight is worth
-acting on, which makes this a reading list of ten to twenty sentences per
-chapter rather than a gate.
+So read the hits and expect some to be fine, but the rate is now good. Across
+all twelve research files it reports 35 sentences, between zero and nine per
+chapter, and run against a snapshot taken before the two genuine finds were
+fixed it still reports both, among ten candidates rather than twenty-six. Four
+chapters report nothing at all.
 
-**Most of this script is subtraction, and each piece of it was the dominant
+**Two of its filters are about what a figure and an id even are**, and both were
+wrong at first. The number pattern had no left boundary, so it matched the 7
+inside SRSF7, the 293 inside HEK293 and the 47 inside v47. And the id pattern
+demanded exactly three letters, which simultaneously matched HEK-293 as a record
+missing from every file and failed to match chapter 5's two-letter ids at all,
+so that chapter was never checked. A prefix now counts as a prefix only if some
+research file uses it.
+
+**The last large filter is about attribution between several records.** A note
+sentence routinely names several records and several figures, and testing every
+figure against every id reported one record's numbers against another's id.
+Each figure is now tested only against the record mentioned closest to it in the
+text, which is what took chapter 9 from fourteen hits to two.
+
+**The rest of this script is subtraction, and each piece of it was the dominant
 noise at some point.** The first draft reported 267 on one chapter, every early
 hit being the digits of an id or line label it had just matched. Stripping those
 left document identifiers; then lead numbers, PMIDs, reference numbers,
@@ -67,8 +83,16 @@ import sys
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ID = re.compile(r"\b([A-Z]{3})-(\d{3})\b")
-NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+ID = re.compile(r"\b([A-Z]{2,4})-(\d{3})\b")
+# A left boundary on the number. Without one this matched the 7 inside SRSF7,
+# the 293 inside HEK293 and the 47 inside v47.
+NUM = re.compile(r"(?<![A-Za-z0-9])\d[\d,]*(?:\.\d+)?")
+# Filled from the research files at run time. A letters-plus-number token is not
+# a record id unless some file actually uses that prefix: HEK-293 is a cell line
+# and was reported as a record missing from every research file until this
+# existed. Two-letter prefixes are included because chapter 5 uses one, and
+# while the pattern demanded three its records were never matched at all.
+PREFIXES: set[str] = set()
 # A note saying a figure is gone, or was never there, is doing its job.
 # The note has to be SAYING the named record holds the figure. Without this,
 # precision was about one in twenty: most notes that mention a record and a
@@ -91,17 +115,20 @@ ATTRIB = re.compile(
 NEGATED = re.compile(
     r"\b(no longer|not|never|removed|dropped|withdrew|withdrawn|gone|was|"
     r"previously|used to|stale|superseded|instead of|rather than|"
-    r"before this pass|until this pass|had divided|this one on|this record's)\b",
+    r"before this pass|until this pass|had divided|this one on|this record's|"
+    r"without|lacks|lacking|omits|does not carry|did not carry)\b",
     re.I)
 SKIP = {"0", "1", "2", "3", "4", "5"}
 
 
 def claims_by_id() -> dict[str, dict]:
     out = {}
+    global PREFIXES
     for path in sorted((ROOT / "research").glob("[0-9][0-9]-*.yml")):
         doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         for c in doc.get("claims") or []:
             out[c["id"]] = c
+            PREFIXES.add(c["id"].split("-")[0])
     return out
 
 
@@ -122,7 +149,8 @@ def main() -> int:
             if not note:
                 continue
             for sent in sentences(note):
-                named = {f"{p}-{n}" for p, n in ID.findall(sent)} - {c["id"]}
+                named = {f"{p}-{n}" for p, n in ID.findall(sent)
+                         if p in PREFIXES} - {c["id"]}
                 if not named:
                     continue
                 # Strip what is not a figure before looking for figures. The
@@ -153,6 +181,9 @@ def main() -> int:
                 bare = re.sub(r"\b(?:research|scripts|chapters|figures)/[\w./-]+",
                               " ", bare)
                 bare = re.sub(r"\bch\d\d\b", " ", bare)
+                bare = re.sub(r"\b\d\d-[a-z][\w-]*", " ", bare)
+                bare = re.sub(r"\bchapters?\s+\d+", " ", bare, flags=re.I)
+                bare = re.sub(r"\b[a-z]{3,}\d{4}[a-z]*\b", " ", bare)
                 # Character offsets inside a shared-anchor declaration. SCHEMA's
                 # both-sides rule asks each record to declare the pair, and the
                 # honest way to declare it is to say where in the line each
@@ -174,11 +205,34 @@ def main() -> int:
                               " ", bare)
                 if not ATTRIB.search(sent):
                     continue
-                nums = [t.strip(".,") for t in NUM.findall(bare)]
-                nums = [t for t in nums if t and t not in SKIP]
-                if not nums:
+                figures = [(m.group(0).strip(".,"), m.start())
+                           for m in NUM.finditer(bare)]
+                figures = [(v, i) for v, i in figures if v and v not in SKIP]
+                if not figures:
                     continue
+                # A note sentence routinely names several records and several
+                # figures. Attributing every figure to every id was the last
+                # large source of noise: "LR-098 records a three-read floor,
+                # LR-099 the effect of 5, 10 and 20 read filters" was reported
+                # against LR-098 for LR-099's figures. So each figure is tested
+                # only against the record mentioned closest to it in the text.
+                sites = [(f"{m.group(1)}-{m.group(2)}", m.start())
+                         for m in ID.finditer(bare)
+                         if m.group(1) in PREFIXES and
+                         f"{m.group(1)}-{m.group(2)}" != c["id"]]
+                mine: dict[str, list[str]] = {}
+                for val, at in figures:
+                    if sites:
+                        rid = min(sites, key=lambda s: abs(s[1] - at))[0]
+                    elif len(named) == 1:
+                        rid = next(iter(named))
+                    else:
+                        continue
+                    mine.setdefault(rid, []).append(val)
                 for other in sorted(named):
+                    nums = mine.get(other) or []
+                    if not nums:
+                        continue
                     target = everything.get(other)
                     if target is None:
                         # A note recording that a record WAS dropped names a
@@ -203,8 +257,8 @@ def main() -> int:
             for sent in sentences(note):
                 if not UNDECLARED.search(sent):
                     continue
-                for other in sorted({f"{a}-{b}" for a, b in ID.findall(sent)}
-                                     - {c["id"]}):
+                for other in sorted({f"{a}-{b}" for a, b in ID.findall(sent)
+                                      if a in PREFIXES} - {c["id"]}):
                     target = everything.get(other)
                     if target is None:
                         continue
