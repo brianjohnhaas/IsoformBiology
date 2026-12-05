@@ -15,11 +15,11 @@ about what a bulk average hides. Do not write an introduction.
 | 3 | `sec-isoform-only` | Isoform change without gene change | 10 | 700 |
 | 4 | `sec-brain-atlas` | Brain cell types at isoform resolution | 8 | 600 |
 | 5 | `sec-sc-methods` | Immune subsets at isoform resolution | 6 | 400 |
-| 6 | `sec-sc-trajectory` | Isoform switching along a differentiation path | 7 | 450 |
+| 6 | `sec-sc-trajectory` | Switching along a differentiation path | 7 | 450 |
 | 7 | `sec-sc-apa` | Three-prime ends across cell types | 24 | 900 |
 | 8 | `sec-apa-methods` | Poly(A) site calls disagree between tools | 19 | 750 |
 | 9 | `sec-bimodality` | Does one cell use one isoform or several | 24 | 950 |
-| 10 | `sec-exclusive-choice` | Where exclusive isoform choice is measured | 14 | 600 |
+| 10 | `sec-exclusive-choice` | The systems where exclusive choice is measured | 14 | 600 |
 | 11 | `sec-spatial` | Isoform use mapped in tissue sections | 14 | 650 |
 | 12 | `sec-spatial-resolution` | Spot size bounds every spatial isoform claim | 10 | 500 |
 | 13 | `sec-imaging` | Imaging resolves only some isoform differences | 7 | 400 |

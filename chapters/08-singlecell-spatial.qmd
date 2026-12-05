@@ -1,7 +1,17 @@
 # Single cells and tissue space
 
 ::: {.callout-warning}
+## First draft
+Written from `research/08-singlecell-spatial.yml`. Reviewed against the records
+by five readers, whose findings are applied; not yet read by a second reader for
+anything else.
+:::
 
+A bulk measurement of isoform usage averages over every cell in the sample. If
+two cell types each use one isoform exclusively, and the sample holds equal
+numbers of both, the bulk answer is a fifty-fifty mixture that no cell produces.
+Single-cell and spatial methods exist to break that average open. The list of
+questions they have actually settled is narrower.
 
 ## CD45 splice forms mark T cell subsets {#sec-ptprc}
 
@@ -318,7 +328,7 @@ the authors of the method it disfavours, which is the form such a result is
 least likely to take by accident. The positive case and its published
 counter-result belong to @sec-sc-structure.
 
-## Isoform switching along a differentiation path {#sec-sc-trajectory}
+## Switching along a differentiation path {#sec-sc-trajectory}
 
 Ordering cells by differentiation state turns isoform use into something that
 can be watched changing. A preprint reports combinatorial-barcoding libraries
@@ -425,8 +435,8 @@ against fixed thresholds on that index yielded 4974 alternative polyadenylation
 events [@wen2025multitissue]. The interneuron study used a classifier over its
 4269 testable genes carrying more than one poly(A) site. A gene counted as
 cell-type-specific when its usage distributions separated a type from the
-others at better than 0.8 on the receiver operating characteristic
-[@yang2021sapas]. An index shift against a threshold and a classifier score are
+others with the area under its receiver operating characteristic curve above
+0.8 [@yang2021sapas]. An index shift against a threshold and a classifier score are
 not the same quantity, and neither is a change of dominant isoform.
 
 That interneuron cohort also shows what a per-type count is worth when the
@@ -705,7 +715,7 @@ transcription [@velten2015single]. Two other measurements bear on
 it, both of splicing rather than of poly(A) choice, and both are in
 @sec-exclusive-choice.
 
-## Where exclusive isoform choice is measured {#sec-exclusive-choice}
+## The systems where exclusive choice is measured {#sec-exclusive-choice}
 
 A vertebrate mutually exclusive exon cluster was measured in single cells as
 long ago as 2005. Sequence polymorphisms between two mouse strains told the two
@@ -963,8 +973,9 @@ yielded 1,348,351 cells across six postnatal mouse brain stages, each cell
 returning 1,124 transcripts on average [@mcandrew2026imaging]. One probe per
 junction has a price, paid in failures. Of the 96 junction probes, 27 had a
 median quality value below 20, which the authors say prevented them from using
-the full panel [@mcandrew2026imaging], a figure that rests on a preprint, as
-does the probe-count charge above.
+the full panel [@mcandrew2026imaging]. Neither the imaging method measured here
+nor the assay that charges it with a probe-count limit has yet been through peer
+review, and both counts above come from preprints.
 
 ## Isoforms sorted inside the cell {#sec-localisation}
 
