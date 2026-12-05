@@ -24,9 +24,9 @@ The frame-preserving lengths are over-represented rather than merely present.
 Multiples of three account for 45.8 per cent of Arabidopsis exitrons, against
 the one third expected without selection [@marquez2015exitrons]. In the same
 genome they account for 31.7 per cent of retained introns and 33.1 per cent of
-constitutive introns. For exons the figure is 46.3 per cent, which those authors
-read as a similar pressure on exitrons to keep the frame
-[@marquez2015exitrons]. Nor is the class confined to the plants. That
+constitutive introns [@marquez2015exitrons]. For exons the figure is 46.3 per
+cent, and those authors read the closeness as exitrons being under a pressure to
+keep the reading frame like the pressure on exons [@marquez2015exitrons]. Nor is the class confined to the plants. That
 paper reports exitrons in human as well as in Arabidopsis, and reads their
 splicing as a conserved strategy for increasing proteome plasticity in plants
 and animals alike [@marquez2015exitrons].
@@ -39,7 +39,8 @@ an exon that the annotation shows as one unbroken block.
 Not every message spliced in a fungus is spliced by the spliceosome. In budding
 yeast one transcription-factor message is the exception, and the first evidence
 was a double dissociation. A mutation in transfer-RNA ligase blocked splicing of
-that message, while transfer-RNA splicing stayed intact. In cells blocked for
+that message, while transfer-RNA splicing stayed intact
+[@trnaligase1996unfoldedprotein]. In cells blocked for
 spliceosome-mediated splicing, splicing of the same message was unimpaired
 [@trnaligase1996unfoldedprotein]. Its splice junctions are not of the form the
 other pre-messenger RNAs of that yeast use [@trnaligase1996unfoldedprotein].
@@ -71,8 +72,8 @@ An isoform is also supposed to be something a locus makes. Two ciliate groups
 describe a process in the DNA in the terms this book reserves for splicing. In
 one of them the gene-sized somatic chromosomes come in multiple stable versions.
 Those authors call the event alternative processing, or alternative
-fragmentation, and analogous to the splicing of introns out of pre-messenger RNA
-[@swart2013oxytricha]. They also state where the analogy fails. The somatic DNA
+fragmentation, and write that it is analogous to the splicing of introns out of
+pre-messenger RNA [@swart2013oxytricha]. They also state where the analogy fails. The somatic DNA
 is only cut, and capped with telomeres, rather than joined back together
 [@swart2013oxytricha].
 

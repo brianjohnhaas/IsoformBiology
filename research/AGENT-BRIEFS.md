@@ -632,3 +632,41 @@ directory; no rewritten sentences, suggested wording or patches; no style, voice
 or sentence-length findings, because a gate owns those; if unsure whether
 something is a defect, report it and say so, since a false positive costs the
 writer a minute and a missed overstatement reaches readers.
+
+## A line-range budget cannot be trusted against a quoted cut
+
+When a plan prices a cut by line range and also quotes the text to remove, and
+the two disagree, **the line range is the thing that is wrong.** A range cannot
+help including whatever shares its first and last lines.
+
+Measured in one chapter 3 section, two ranges swallowed ten words of a sentence
+the entry protects, four words of a sentence it names as staying, and a
+seven-word closing sentence. The cut was priced at 103 words against 82 of named
+text, and the budget was therefore unreachable without cutting protected prose.
+The same error turned a twelve-word sentence into a "27-word" one. **Two writers
+hit this independently in different sections**, which is what makes it a rule
+rather than an incident.
+
+So: **the quoted passage is the instruction and the budget is a prediction.** Cut
+what the entry quotes, report the gap, leave the difference. Checking a quoted
+cut against its own line range costs one `sed` and catches it every time.
+
+This applies to chapters 10 and 11, whose plans budget the same way.
+
+## The book may state what its own corpus holds, in its own voice
+
+An absence about the whole literature can never be a claim, because no line
+anchors a negative about everything. **A statement about what this book holds is
+not a claim about the literature at all**: it is the book describing its own
+evidence, and a reader can check it against the bibliography.
+
+So **"no primary for that figure is in this book's corpus"** is sayable where "no
+primary exists" is not, and where a candidate was sought and could not be
+retrieved, saying so is part of the sentence. That is the difference between a
+gap and a judgement.
+
+Granted first in chapter 3, where without it the chapter quoted a figure it had
+privately decided was unsupported and described the citation habit carrying it
+while withholding the finding. **Prose true about the biology and misleading
+about the evidence is the defect every review of this book has found**, and a
+note that would repair it is worth a ruling rather than a deferral.

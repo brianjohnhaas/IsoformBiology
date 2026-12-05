@@ -23,7 +23,9 @@ depth attached, sourced to a review rather than to a measurement
 of multi-exon plant genes against over 95 per cent in animals. It reaches
 readers as one introductory sentence backed by three references jointly, with no
 indication of which reference carries which number
-[@reyes2026arabidopsisproteome].
+[@reyes2026arabidopsisproteome]. No primary for that 70 per cent is in this
+book's corpus; the one candidate, a plant intron-splicing-efficiency database,
+could not be retrieved.
 
 Mass spectrometry has begun to put plant isoforms on the protein side of the
 ledger. A search of Arabidopsis proteomes against the Araport11 gene models
