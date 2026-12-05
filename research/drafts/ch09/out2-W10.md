@@ -142,11 +142,14 @@ A Perspective written jointly by annotators and benchmarkers warns that
 depth alone could inflate reference sets by millions of models, which turns
 the question from whether novel transcripts are real into what a reference
 annotation is for [@monzo2025challenges]. Its three authors are not outside
-observers. One is the last-named author of the release paper cited here for
-that project's totals, and two are on the long-read assessment's author line
-[@monzo2025challenges], which are @sec-gencode and @sec-curation-audit. The
-question therefore arrives from inside the projects whose rules this chapter
-reads.
+observers. One is the last-named author of the release paper @sec-gencode
+cites for that project's totals, and two are on the author line of the
+long-read method assessment read in @sec-curation-audit
+[@monzo2025challenges]. The question therefore arrives from inside the
+projects whose rules this chapter reads. That review also shares an author
+with one of the chapter's pieces of evidence, the published comparison of
+the two annotations, so the framing is not independent of what it frames
+[@frankish2015gencoderefseq].
 
 No single annotation serves every use, those authors argue. A comprehensive
 set helps transcript identification and gene-level read assignment, while

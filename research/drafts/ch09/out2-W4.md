@@ -139,8 +139,9 @@ identically on the byline of GENCODE's own report of the human and mouse
 annotation [@pozo2022appris]. That a name printed twice is one person is this
 book's step.
 
-Expression is the worse yardstick of the two. Of 18,083 genes matched between
-MANE and GTEx V9 long-read data, 16,398 matched at transcript level too. Of
+Expression is the worse yardstick of the two. Scored against GTEx V9 long-read data, MANE
+shares 18,083 genes with it by identifier, and 16,398 of those match at
+transcript level as well. Of
 those, 13,245 MANE Select transcripts ranked top among protein-coding
 transcripts and 3,153 did not [@tung2022texmst]. Only 125 fell outside the top
 ten by expression [@tung2022texmst]. Between two releases of that project's
