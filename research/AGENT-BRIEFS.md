@@ -93,6 +93,19 @@ documents at `/fda/<id>/...`, trials at `/trials/`, proteins at `/proteins/`.
 A paper path on an FDA document gives "Document not found", which looks like
 the document is absent from the corpus and is not.
 
+### Do not truncate a gate's output either
+
+The rule against piping a corpus read through `head` or `cut` has a second half
+that went unwritten until the orchestrator broke it. On 2026-12-05 it ran a
+verification of 495 records in the background with `| tail -3`, so the summary
+line survived and **the one record that failed was discarded with the detail
+above it.** The run had to be repeated in full.
+
+A gate's output is evidence in exactly the way a corpus line is. Redirect it to
+a file and grep the file; never let the finding fall off the end of a pipe. That
+is the same discipline the brief already asks for on reads, and the orchestrator
+is not exempt from it.
+
 ### Check that every line you cite is a line you actually opened
 
 Extract every document-and-line label from the fields you changed, and diff that
