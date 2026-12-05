@@ -8,6 +8,7 @@ assay produced the number.
 The animals are the previous chapter's subject, and everything that is not an
 animal is this one's. Of this chapter's 150 sources, 41 carry at least one
 record read from an abstract rather than from full text.
+<!-- own-count: 150 41 -->
 
 <!-- ORGANELLE SCOPE: the two sentences the boundary ruling calls the minimum
 belong here. The decision is the author's and was not given to this writer, so

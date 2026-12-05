@@ -1,4 +1,4 @@
-### An intron inside a coding exon {#sec-exitrons}
+## An intron inside a coding exon {#sec-exitrons}
 
 An exitron is an alternatively spliced internal region of a protein-coding exon.
 It carries every canonical core splicing signal, and yet no stop codon, because
@@ -34,7 +34,7 @@ and animals alike [@marquez2015exitrons].
 An isoform made this way is not made by choosing exons. The choice sits inside
 an exon that the annotation shows as one unbroken block.
 
-### A message spliced without the spliceosome {#sec-not-the-spliceosome}
+## A message spliced without the spliceosome {#sec-not-the-spliceosome}
 
 Not every message spliced in a fungus is spliced by the spliceosome. In budding
 yeast one transcription-factor message is the exception, and the first evidence
@@ -66,7 +66,7 @@ rather than about the machine. Two
 human pathogens run the same arrangement at a stress-response gene; see
 @sec-fungal-pathogens.
 
-### Isoforms made before transcription {#sec-dna-processing}
+## Isoforms made before transcription {#sec-dna-processing}
 
 An isoform is also supposed to be something a locus makes. Two ciliate groups
 describe a process in the DNA in the terms this book reserves for splicing. In

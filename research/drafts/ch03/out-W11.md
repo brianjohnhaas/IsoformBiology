@@ -21,68 +21,67 @@ introns plus 34 apparently inactive intron sequences
 [@callejas2025trichomonas]. The same count was 41 in 2005 and 32 in 2018, and
 one active intron is 23 nucleotides long [@callejas2025trichomonas].
 
-Part of the floor is in the machinery. Two authors predicted both intron
-classes from available sequence data, and found the minor spliceosome and its
-introns going together [@bartschat2010u12loss]. In the species and branches
-whose minor-spliceosome components are absent, the introns that spliceosome
-removes are absent too [@bartschat2010u12loss]. Their examples include a
-choanoflagellate, an amoebozoan parasite, green algae, diatoms and the
-basidiomycete fungi [@bartschat2010u12loss]. That is a list of examples rather
-than of every case. Prediction from sequence is not measurement of splicing,
-so what the comparison shows is two absences coinciding, in no stated order
+Two authors predicted both intron classes from available sequence data.
+They found the minor spliceosome and its introns going together
+[@bartschat2010u12loss]. In the species and branches whose minor-spliceosome
+components are absent, the introns that spliceosome removes are absent too
+[@bartschat2010u12loss]. Their examples include a choanoflagellate, an
+amoebozoan parasite, green algae, diatoms and the basidiomycete fungi
+[@bartschat2010u12loss]. Prediction from sequence is not measurement of
+splicing, so what the comparison shows is two absences coinciding
 [@bartschat2010u12loss].
 
-The floor reaches zero in one reduced genome. The complete 0.572-megabase
-nucleomorph genome of one cryptophyte, a reduced nucleus of an engulfed alga,
-is reported entirely devoid of spliceosomal introns and of the genes for
-splicing RNAs [@nucleomorph2007intronloss]. Those authors call that the
-complete loss of introns from a nuclear genome [@nucleomorph2007intronloss].
-What is reported absent is the splicing RNAs, not the spliceosomal proteins.
+One reduced nucleus of an engulfed alga has no introns left at all
+[@nucleomorph2007intronloss]. The complete 0.572-megabase nucleomorph genome
+of one cryptophyte is reported entirely devoid of spliceosomal introns and
+of the genes for splicing RNAs [@nucleomorph2007intronloss]. Those authors
+call that the complete loss of introns from a nuclear genome
+[@nucleomorph2007intronloss].
 
-Reduction does not always degrade splicing, and a later study measured two
-nucleomorph genomes going opposite ways [@wong2018nucleomorphsplicing]. For
-829 annotated introns of one chlorarachniophyte nucleomorph, more than half
-showed 90 to 100 per cent of junction-mapped reads as spliced
-[@wong2018nucleomorphsplicing]. Only 12 per cent of those introns fell below
-80 per cent [@wong2018nucleomorphsplicing]. That readout is an abundance ratio
-and not a rate. The pattern is closer to that of the host nucleus than to
-other reduced genomes, and those authors say it surprised them
-[@wong2018nucleomorphsplicing]. Splicing levels in the highly reduced
-cryptophyte nucleomorph of the same study were low
+One later study put two nucleomorph genomes side by side, and they went
+opposite ways [@wong2018nucleomorphsplicing]. Splicing levels were measured
+for 829 introns of one chlorarachniophyte nucleomorph
+[@wong2018nucleomorphsplicing]. More than half of its annotated introns
+showed 90 to 100 per cent of junction-mapped reads as spliced, and only 12
+per cent of them fell below 80 per cent [@wong2018nucleomorphsplicing]. That
+readout is an abundance ratio and not a rate. The pattern is closer to that
+of the host nucleus than to other reduced genomes, and those authors say it
+surprised them [@wong2018nucleomorphsplicing]. Splicing levels in the highly
+reduced cryptophyte nucleomorph of the same study were low
 [@wong2018nucleomorphsplicing]. Those authors call that consistent with the
-hypothesis that reducing a genome and its spliceosome reduces the splicing of
-the few introns that remain [@wong2018nucleomorphsplicing]. Neither half
+hypothesis that reducing a genome and its spliceosome reduces the splicing
+of the few introns that remain [@wong2018nucleomorphsplicing]. Neither half
 generalises to nucleomorphs, since one paper holds both.
 
 ### Transposable elements manufacture introns {#sec-introners}
 
 Introns are gained as well as lost, and in large numbers between close
-relatives. A systematic search across available eukaryotic genomes identified
-27,563 introns derived from transposable elements, in 548 families
-[@gozashti2022introners]. They came from the 175 genomes in which the search
-found any [@gozashti2022introners]. Among three species of one green alga, one
-had none detectable [@gozashti2022introners]. A second had two families
-comprising 44 such introns, and a third seven families comprising 3,566
-[@gozashti2022introners]. The two sets share no sequence similarity, which
-makes them independent gain rather than shared inheritance
-[@gozashti2022introners]. Gain on that scale is what stops a count of introns
-reading as a one-way ratchet.
+relatives. A systematic search across available eukaryotic genomes
+identified 27,563 introns derived from transposable elements, in 548
+families [@gozashti2022introners]. They came from the 175 genomes in which
+the search found any [@gozashti2022introners]. Among three species of one
+green alga, one had none detectable [@gozashti2022introners]. A second had
+two families comprising 44 such introns, and a third seven families
+comprising 3,566 [@gozashti2022introners]. The two sets share no sequence
+similarity [@gozashti2022introners]. That points to gain in each lineage
+rather than inheritance from a common one. Gain on that scale is what stops
+a count of introns reading as a one-way ratchet.
 
-Heavy loss need not shrink the machine. Heterotrich ciliates that have
-undergone extensive intron loss showed no appreciable reduction of the
-spliceosome [@zhou2026ciliateintrons]. The count was 95 to 104 high-confidence
-homologues of human spliceosome-related proteins, against 77 to 113 in other
-ciliate lineages [@zhou2026ciliateintrons]. The same authors bound that
-exception on their own figures. Heterotrich intron density, at between 0.26
-and 0.50 introns per gene, remains an order of magnitude above the genuinely
-intron-poor genomes [@zhou2026ciliateintrons]. Those are budding yeast at
-0.05, a red alga at 0.01 and a microsporidian at 0.02
-[@zhou2026ciliateintrons]. A count of homologues of human proteins registers
-conserved sequence rather than a working spliceosome. The introns those
-ciliates kept are extremely short. Of one heterotrich macronuclear genome's
-9,402 spliceosomal introns, 7,449, or 79.2 per cent, are just 15 base pairs
-long [@zhou2026ciliateintrons]. That length class shares a conserved motif
-along the intron's whole length [@zhou2026ciliateintrons].
+Heterotrich ciliates that have undergone extensive intron loss showed no
+appreciable reduction of the spliceosome [@zhou2026ciliateintrons]. The
+count was 95 to 104 high-confidence homologues of human spliceosome-related
+proteins, against 77 to 113 in other ciliate lineages
+[@zhou2026ciliateintrons]. The same authors bound that exception on their
+own figures. Heterotrich intron density, at between 0.26 and 0.50 introns
+per gene, remains an order of magnitude above the genuinely intron-poor
+genomes [@zhou2026ciliateintrons]. Those are budding yeast at 0.05, a red
+alga at 0.01 and a microsporidian at 0.02 [@zhou2026ciliateintrons]. A count
+of homologues of human proteins registers conserved sequence rather than a
+working spliceosome. The introns those ciliates kept are extremely short. Of
+one heterotrich macronuclear genome's 9,402 spliceosomal introns, 7,449, or
+79.2 per cent, are just 15 base pairs long [@zhou2026ciliateintrons]. That
+length class shares a conserved motif along the intron's whole length
+[@zhou2026ciliateintrons].
 
 ### Two algal lineages with more to work with {#sec-algae}
 

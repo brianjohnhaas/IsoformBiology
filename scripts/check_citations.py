@@ -54,6 +54,15 @@ CITE = re.compile(rf"@(?!(?:{XREF})-)([A-Za-z][A-Za-z0-9_:-]*)")
 # Numbers that are structure, not fact: list ordinals and the like.
 IGNORE_NUMBERS = {"1", "2", "3", "4"}
 
+# The book is allowed to count its own corpus: how many sources a chapter uses,
+# how many were read as abstracts. No claim can ever anchor such a number,
+# because it is a fact about this project rather than about a document, so the
+# prose must declare it and the declaration is printed on every run. Format:
+#     <!-- own-count: 150 41 -->
+# placed anywhere in the same section. A reader can check it against the
+# bibliography, which is the whole reason it is sayable at all.
+OWN_COUNT = re.compile(r"<!--\s*own-count:\s*([0-9][0-9,.\s]*?)\s*-->")
+
 
 def norm(n: str) -> str:
     n = n.replace(",", "")
@@ -165,8 +174,14 @@ def check(path: pathlib.Path, numbers, years, keys, verbose=False) -> list[str]:
         if EXEMPT.search(sec):
             continue
         body = strip_markup(re.sub(r"\[@[^\]]*\]", " ", sec))
+        declared = {norm(n) for m in OWN_COUNT.finditer(sec)
+                    for n in re.split(r"[,\s]+", m.group(1)) if n}
+        if declared:
+            print(f"  own-count declared in {path.name}:{line_no}: "
+                  f"{sorted(declared)} (the book counting its own corpus)")
         found = {norm(m.group(1)) for m in NUMBER.finditer(body)}
         found -= IGNORE_NUMBERS
+        found -= declared
         if not found:
             continue
         if not cited:

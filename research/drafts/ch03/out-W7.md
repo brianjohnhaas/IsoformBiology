@@ -66,6 +66,9 @@ overexpressed only some of them repressed signalling
 [@jaz2010dominantrepressors]. Not every truncated splice variant does
 something, on the evidence of the people best placed to claim otherwise.
 
+
+Those viable plants sit against an earlier report. This paper cites that work as finding overexpression of the same full-length product lethal to seedlings, and states the discrepancy without resolving it. The earlier result enters only as this paper describes it [@bui2025sr45immunity].
+
 ### An ABA phosphatase that works both ways {#sec-hab1}
 
 Abscisic acid signalling has the clearest opposing-isoform pair in plants.
@@ -97,19 +100,20 @@ phosphorylate the SR-like protein SR45 and that phosphorylation is what shifts
 Three crop loci show the effect sizes involved, and they are not large.
 Bread wheat's G-protein gamma subunit gene TaGS3 makes five splice variants,
 and two pull in opposite directions: overexpressing TaGS3.1 cut grain weight
-by 5.89 per cent and length by 5.04 per cent, while TaGS3.5 raised them by
-5.70 and 4.30 per cent [@ren2021tags3]. A second wheat locus makes the same
-point without a transgene, at two ploidies, and with an allele that was
-induced in a mutagenised population rather than found in a wild accession. A
-G-to-A change at the splice acceptor of TaGW2-A1 exon 5 mis-splices the
-transcript. Backcrossed tetraploid and hexaploid lines carrying it gained
-6.6 per cent in grain weight, 2.8 per cent in width and 2.1 per cent in
-length across thirteen experiments [@simmonds2016tagw2]. One broken splice
-site can make two products, which is worth remembering before treating such
-an allele as a knockout. Nine of twelve sequenced cDNA clones used an
-acceptor four bases downstream, giving a frameshift and a 134-residue
-truncated protein. Three used one nine bases downstream, giving a nearly
-normal protein missing three conserved residues [@simmonds2016tagw2].
+by 5.89 per cent and length by 5.04 per cent, while overexpressing TaGS3.5
+raised them by 5.70 and 4.30 per cent [@ren2021tags3]. A second wheat locus
+makes the same point without a transgene, at two ploidies, and with an
+allele that was induced in a mutagenised population rather than found in a
+wild accession. A G-to-A change at the splice acceptor of TaGW2-A1 exon 5
+mis-splices the transcript. Backcrossed tetraploid and hexaploid lines
+carrying it gained 6.6 per cent in grain weight, 2.8 per cent in width and
+2.1 per cent in length across thirteen experiments [@simmonds2016tagw2]. One
+broken splice site can make two products, which is worth remembering before
+treating such an allele as a knockout. Nine of twelve sequenced cDNA clones
+used an acceptor four bases downstream, giving a frameshift and a
+134-residue truncated protein. Three used one nine bases downstream, giving
+a nearly normal protein missing three conserved residues
+[@simmonds2016tagw2].
 
 The oldest of these traits is rice grain quality, and it rests on a single
 letter at a splice site. The two common Waxy alleles differ by a GT against a

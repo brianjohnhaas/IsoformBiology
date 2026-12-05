@@ -1,4 +1,4 @@
-### Spliced leaders put the ends outside the gene {#sec-sl-trans-splicing}
+## Spliced leaders put the ends outside the gene {#sec-sl-trans-splicing}
 
 Trypanosomes rearranged the problem altogether, and did so long before anyone
 could sequence a transcriptome. Their messenger RNAs were shown to share an
@@ -51,7 +51,7 @@ look like the mechanism of differentiation [@dillon2015leishmania].
 The mechanism is not confined to trypanosomes, as @sec-sl-distribution sets
 out.
 
-### The leader turns up beyond the trypanosomes {#sec-sl-distribution}
+## The leader turns up beyond the trypanosomes {#sec-sl-distribution}
 
 Spliced-leader addition turns up outside the trypanosomes, one lineage at a
 time. A survey sequenced hundreds of full-length cDNAs from fifteen species,
@@ -106,7 +106,7 @@ secondary loss is hard to prove with current data and detection methods
 [@maeso2012recurrentevolution]. What can be stated here is the disagreement,
 not either side of it.
 
-### Introns with no conventional boundaries {#sec-euglena-code}
+## Introns with no conventional boundaries {#sec-euglena-code}
 
 A 2025 genome-scale study of *Euglena* goes further than coexistence. Its
 authors report that the organism uses introns without conventional

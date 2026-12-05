@@ -1,25 +1,20 @@
 # Plants, fungi and the rest of the eukaryotes
 
-::: {.callout-warning}
-## First draft
-
-Written from `research/03-plants-fungi-other.yml` and not yet reviewed by a
-second reader.
-
-Two limits run through it. Thirty-one of its sources were read as abstracts
-rather than as full text, which is the second-largest such count in the book.
-Most of those are recent papers whose full text this corpus does not hold,
-rather than old work that was never indexed. The apicomplexan material also
-leans on one laboratory, and the section on protists and parasites says so at
-the results it affects.
-:::
-
 Two kinds of statement get made about isoforms outside the animals. One is a
 percentage, saying that some fraction of some organism's genes is alternatively
 spliced. The other names a gene, changes which isoform the organism can make,
 and reports what happened to the organism. They are not equally secure, and this
 chapter leans on the second kind. Where it gives a percentage it says which
 assay produced the number.
+
+The animals are the previous chapter's subject, and everything that is not an
+animal is this one's. Of this chapter's 150 sources, 41 carry at least one
+record read from an abstract rather than from full text.
+<!-- own-count: 150 41 -->
+
+<!-- ORGANELLE SCOPE: the two sentences the boundary ruling calls the minimum
+belong here. The decision is the author's and was not given to this writer, so
+the sentences are not written. See the hand-back. -->
 
 The reason to distrust the percentages was stated by the people who first tried
 the comparison. Detected splicing scales with how deeply a transcriptome has
@@ -62,9 +57,14 @@ than a transcript measurement. It is the summed length of every annotated
 coding sequence, divided by the footprint of those sequences on the genome,
 and it rises when the same DNA is reused across several annotated isoforms
 [@delafuente2025treeoflife]. More than half the headline species count is
-prokaryotic and was sampled rather than surveyed, since annotations were
-available for 694 eukaryotes and 400 archaeal and 400 bacterial genomes were
-added at random [@delafuente2025treeoflife].
+prokaryotic and was sampled rather than surveyed, 400 archaeal and 400
+bacterial genomes picked at random [@delafuente2025treeoflife]. Whole-genome
+annotations were available for 694 eukaryotic species
+[@delafuente2025treeoflife]. Yet the seven eukaryotic groups named in the same
+paragraph sum to 877: 133 mammals, 77 birds, 169 fish, 187 arthropods, 128
+plants, 130 fungi and 53 unicellular eukaryotes [@delafuente2025treeoflife].
+They cannot all sit inside the 694 the total is built from
+[@delafuente2025treeoflife].
 
 The third feature is a limit that falls precisely on the organisms of this
 chapter. Fungal and single-celled eukaryotic genomes in that reference set are
@@ -79,6 +79,351 @@ confounder at all. Splicing is highest neither in the most gene-dense genomes
 nor in the most spacious, but in those where about half the sequence is
 intergenic. Plant genomes have pushed well past that point without gaining
 isoforms for it [@delafuente2025treeoflife].
+
+## Intron length tracks the event-class contrast {#sec-class-balance}
+
+The flavour differs as much as the amount, and one survey measured two of those
+flavours by one method across the eukaryotes. It scored how often an intron was
+left in against how often an exon was left out, in 42 organisms, from
+expressed-sequence and cDNA alignments [@mcguire2008crosskingdom]. The sample
+was 14 fungi and 9 protists, 13 multicellular animals and 6 plants
+[@mcguire2008crosskingdom]. In that survey's own terms, splice variation is any
+difference in intron processing. Alternative splicing those authors reserve for
+variation they take to be regulated, and they state that what is observed
+combines programmed events with splicing errors [@mcguire2008crosskingdom].
+Every figure from that survey is a figure about splice variation.
+
+At one end of that sample the contrast is exceptionless. Retained introns
+outnumbered cassette exons in every one of the 23 fungi and protists examined
+[@mcguire2008crosskingdom]. Cassette exons occurred much more frequently in the
+13 multicellular animals, and sometimes in greater numbers there than retained
+introns [@mcguire2008crosskingdom]. The plants sat between, with more cassette
+exons than the fungi and more retained introns than the animals
+[@mcguire2008crosskingdom]. That bounds the categorical version, which a fungal
+survey's introduction states citing earlier work: cassette exons predominate in
+animals, intron retention is the more frequent class in other taxa
+[@grutzmann2013fungal]. The five event names are defined in @sec-event-classes.
+
+A structural quantity goes with that contrast. The share of an organism's
+constitutive introns above 200 base pairs tracked its cassette-exon fraction
+across the organisms surveyed, with an R-squared of 0.73 in a single fit
+[@mcguire2008crosskingdom]. Those authors report the same relationship inside
+each of the four kingdoms separately, and offer that as a phylogenetic control
+[@mcguire2008crosskingdom]. The explanation attached to that correlation is
+explicitly a proposal. Those authors take their results to be most simply
+accounted for by organisms differing in what proportion of their splice
+junctions is recognised across the exon rather than across the intron
+[@mcguire2008crosskingdom]. They conclude that every eukaryote probably uses
+both modes to some extent, with intron definition predominating in fungi and
+unicellular protists and exon definition in multicellular animals
+[@mcguire2008crosskingdom]. The molecular mechanisms underlying the two modes
+are, they add, still unclear [@mcguire2008crosskingdom]. What is known of the
+mechanism sits in @sec-kinetic.
+
+For plants the same authors propose more than a middle position. Plant introns
+run to a wide range of lengths, with plenty on either side of 200 base pairs in
+individual species [@mcguire2008crosskingdom]. Retained introns and cassette
+exons both occur there in quantity [@mcguire2008crosskingdom]. On that reading
+both recognition modes play significant parts in plant splice-site choice
+[@mcguire2008crosskingdom]. In one Arabidopsis survey intron retention was the
+commonest single class, at roughly two fifths of everything the transcript
+assembly detected [@marquez2012arabidopsis]. Two qualifications sit against
+reading that as a share of plant RNA. Most retained introns there were
+supported by far fewer reads than the junction that removes them
+[@marquez2012arabidopsis]. About 73 per cent of them sat at a retention ratio
+below 1 [@marquez2012arabidopsis]. Counting events therefore overstates how
+much retained-intron RNA a plant cell holds [@marquez2012arabidopsis]. Which mode comes out on top also
+depends on the tissues sampled and on how the plants were grown, a condition
+attached by the people who state the plant pattern [@li2021maize].
+
+## Annotation reaches animals and flowering plants {#sec-no-annotation}
+
+Most of the lineages in this chapter have no isoform count, and the reason is
+where annotation has reached. How thin that coverage is sits in
+@sec-outside-human, together with what a public pipeline requires of an
+assembly. @sec-prediction-tools sets out what the available tools return, which
+for most of them is coding genes and nothing else
+[@freedman2025treeannotation].
+
+The benchmark that graded them reaches six taxonomic groups and twenty-one
+species
+[@freedman2025treeannotation]. They are birds and mammals, dipterans and
+lepidopterans, rosids and monocots [@freedman2025treeannotation]. Those six
+groups are animals and flowering plants. In the monocots the liftover methods
+performed inconsistently [@freedman2025treeannotation]. There the method
+combining RNA and protein evidence typically scored highest on proteome
+completeness, with the RNA assemblers close behind
+[@freedman2025treeannotation]. In two of the four monocot species the other
+liftover tool outperformed, on that measure, the one that led in every
+vertebrate but the dog [@freedman2025treeannotation].
+
+One review names the transcript classes that still need a human curator: short,
+intronless, antisense or chimeric ones, pseudogenes, and any transcript poorly
+conserved between species [@guigo2023biodiversity]. It argues the point rather
+than measuring it. Those are, one for one, the classes this chapter is about.
+That review's proposal for annotating the rest of the tree is explicitly a
+sampling design, a hierarchy of four tiers somebody could devise
+[@guigo2023biodiversity]. At the top sit long-read whole-body single-cell
+atlases, one species from each of about 300 eukaryotic classes
+[@guigo2023biodiversity]. At the base sit short reads alone, one species per
+some 200,000 genera [@guigo2023biodiversity]. A coding-only annotation cannot
+represent a choice of first or last exon. Spliced-leader addition and
+poly(A)-site choice are exactly such choices.
+
+## An intron inside a coding exon {#sec-exitrons}
+
+An exitron is an alternatively spliced internal region of a protein-coding exon.
+It carries every canonical core splicing signal, and yet no stop codon, because
+the sequence is itself coding [@marquez2015exitrons]. The group that named the
+class had found it in the plant data first, in the Arabidopsis retained-intron
+survey discussed in @sec-plants, where the subfamily was called cryptic introns
+[@marquez2015exitrons].
+
+In that survey 1,289 of the retained introns detected lie inside annotated
+coding exons, 14.1 per cent of them. Of those 1,289, 602 are spliced out in
+frame [@marquez2012arabidopsis]. Those authors read the in-frame set as
+having the potential to remove amino acids from a full-length protein
+[@marquez2012arabidopsis].
+
+What splicing one of them does is arithmetic. A length that is a multiple of
+three removes an internal stretch of protein. A length that is not shifts the
+reading frame, altering the carboxy-terminus or introducing a premature stop
+downstream [@marquez2015exitrons]. Transcripts carrying such a stop rose in two
+nonsense-mediated-decay mutants, while the in-frame-spliced ones did not change
+[@marquez2015exitrons].
+
+The frame-preserving lengths are over-represented rather than merely present.
+Multiples of three account for 45.8 per cent of Arabidopsis exitrons, against
+the one third expected without selection [@marquez2015exitrons]. In the same
+genome they account for 31.7 per cent of retained introns and 33.1 per cent of
+constitutive introns [@marquez2015exitrons]. For exons the figure is 46.3 per
+cent, and those authors read the closeness as exitrons being under a pressure to
+keep the reading frame like the pressure on exons [@marquez2015exitrons]. Nor is the class confined to the plants. That
+paper reports exitrons in human as well as in Arabidopsis, and reads their
+splicing as a conserved strategy for increasing proteome plasticity in plants
+and animals alike [@marquez2015exitrons].
+
+An isoform made this way is not made by choosing exons. The choice sits inside
+an exon that the annotation shows as one unbroken block.
+
+## A message spliced without the spliceosome {#sec-not-the-spliceosome}
+
+Not every message spliced in a fungus is spliced by the spliceosome. In budding
+yeast one transcription-factor message is the exception, and the first evidence
+was a double dissociation. A mutation in transfer-RNA ligase blocked splicing of
+that message, while transfer-RNA splicing stayed intact
+[@trnaligase1996unfoldedprotein]. In cells blocked for
+spliceosome-mediated splicing, splicing of the same message was unimpaired
+[@trnaligase1996unfoldedprotein]. Its splice junctions are not of the form the
+other pre-messenger RNAs of that yeast use [@trnaligase1996unfoldedprotein].
+
+Reconstitution in a cell-free system put the reaction on another machine. A
+bifunctional kinase and endoribonuclease cleaves the message at both junctions,
+and transfer-RNA ligase joins the two pieces
+[@nonspliceosomal1999unfoldedprotein]. The ligation follows the same chemical
+steps as pre-transfer-RNA splicing, which in 1999 those authors called
+unprecedented for a messenger RNA [@nonspliceosomal1999unfoldedprotein].
+
+The reaction also happens in the wrong compartment for a spliceosome. The
+unspliced message is stable, in the cytosol, and loaded with ribosomes that are
+stalled rather than translating [@longrangepairing2001hac1]. That polysomal pool
+is itself a substrate for splicing [@longrangepairing2001hac1]. Three
+genome-scale screens indicate that this message is the only substrate of the
+Ire1 nuclease in budding yeast [@niwa2004ire1substrates]. That is a statement
+about one species, and about what those screens could detect.
+
+If an isoform means a product of spliceosomal splicing, this product is not one.
+What the case tells a reader is that the definition has to be about the outcome
+rather than about the machine. Two
+human pathogens run the same arrangement at a stress-response gene; see
+@sec-fungal-pathogens.
+
+## Isoforms made before transcription {#sec-dna-processing}
+
+An isoform is also supposed to be something a locus makes. Two ciliate groups
+describe a process in the DNA in the terms this book reserves for splicing. In
+one of them the gene-sized somatic chromosomes come in multiple stable versions.
+Those authors call the event alternative processing, or alternative
+fragmentation, and write that it is analogous to the splicing of introns out of
+pre-messenger RNA [@swart2013oxytricha]. They also state where the analogy fails. The somatic DNA
+is only cut, and capped with telomeres, rather than joined back together
+[@swart2013oxytricha].
+
+The extent is bounded, and so is the effect on coding sequence. Alternative
+fragmentation occurs in about 10 per cent of the gene-sized chromosomes, and
+rarely disrupts genes [@swart2013oxytricha]. Of the alternatively fragmented
+chromosomes with strongly supported sites, 74 per cent, or 1,208 of 1,622, carry
+exactly one site and so yield two versions [@swart2013oxytricha].
+
+A second group uses the same analogy in its own voice, on a ciliate in a second
+class. The largest gene families in that species arise from duplicated germline
+loci [@maureralcala2018chilodonellagermline]. Processing several germline loci
+in alternative ways, those authors write, is a process in the DNA analogous to
+splicing exons alternatively in messenger RNA
+[@maureralcala2018chilodonellagermline]. Which of
+alternative processing and repeated duplication drives the expansion they cannot
+tell, because their germline genome data are incomplete
+[@maureralcala2018chilodonellagermline]. Of the germline loci their mapped
+transcripts identified, 1,544, or 31 per cent, showed strong evidence of
+scrambling [@maureralcala2018chilodonellagermline]. That category is stated to
+include alternative processing without separating it out, so the figure bounds
+the process rather than measuring it [@maureralcala2018chilodonellagermline].
+
+In that second class the products can differ as proteins. Analysing germline
+copies of several genes in two lines of one morphospecies, those authors
+reported that alternative processing of germline regions yields diverse somatic
+beta-tubulin paralogues [@alternativeprocessing2010chilodonella]. The same group
+later showed one germline region supplying three somatic members of a
+phosphatase family, a region holding duplicated and decayed copies of that gene
+and processed alternatively [@gao2015alternativeprocessing].
+
+The assumption fails from the other direction too. In a parasitic diplomonad the
+heat-shock protein 90 gene has been reported to be expressed from two open
+reading frames 777 kilobases apart on one chromosome [@iyer2021giardiahsp90].
+The two are transcribed separately, then joined into one full-length message by
+trans-splicing across canonical boundaries [@iyer2021giardiahsp90]. One message
+is made there and not two, so this is not alternative splicing. Nor is it a
+general feature of the organism. A computational search of available
+transcriptome data found exactly one further trans-spliced intron in that
+parasite, in a helicase gene, and none in a related diplomonad
+[@roy2017diplomonadtranssplicing].
+
+One locus making many isoforms does not describe either object. The ciliate
+products are settled before the gene is transcribed, and the diplomonad product
+is single and assembled from two places.
+
+## Spliced leaders put the ends outside the gene {#sec-sl-trans-splicing}
+
+Trypanosomes rearranged the problem altogether, and did so long before anyone
+could sequence a transcriptome. Their messenger RNAs were shown to share an
+identical 35-nucleotide leader at the 5' end, present on many and probably all
+of them [@parsons1984splicedleader]. Genes are transcribed polycistronically,
+and individual mature mRNAs are carved out of that transcript by
+spliced-leader trans-splicing, obligatorily coupled to cleavage and
+polyadenylation in the intergenic regions [@kolev2026transsplicing]. That
+account of the architecture is a preprint, and the experiment behind it is
+older. The splicing reaction there sets transcript boundaries instead of
+choosing internal exon content.
+
+That coupling was established by mutagenesis rather than inference. Blocks of
+the intergenic region between the beta- and alpha-tubulin genes were replaced
+one at a time. One pyrimidine-rich tract at the alpha-tubulin splice acceptor
+determines both accurate trans-splicing downstream of itself and 3'-end
+formation upstream [@pyrimidine1994transsplicing]. Destroying that tract
+produced cryptic splice site use, and misplaced poly(A) sites even where the
+wild-type poly(A) site was left intact [@pyrimidine1994transsplicing].
+
+Choosing between acceptor sites is the trypanosome equivalent of choosing an
+exon, and one gene shows the choice doing work. *Trypanosoma brucei* runs a
+single isoleucyl-tRNA synthetase gene as two proteins by choosing where to add
+the spliced leader. RNA interference aimed only at the 5' untranslated region
+unique to the longer variant removed the mitochondrial protein and left the
+cytosolic one untouched, after which uncharged isoleucine tRNA piled up inside
+the mitochondrion while the cytosolic pool stayed charged
+[@rettig2011dualtargeting]. The loss of mitochondrial charging produced no
+growth defect, so this is an isoform-specific molecular phenotype rather than
+an isoform-specific fitness cost [@rettig2011dualtargeting]. The ratio between
+the two is set partly by decay rather than by site choice alone. The cytosolic
+short variant is three to four times the more abundant, and after
+transcription was blocked the long variant fell to half its level in about 22
+minutes against about 66 minutes for the short one [@rettig2011dualtargeting].
+
+Whether that mechanism broadens the proteome in general is a separate
+question, and the genome-wide test says no. The internal start codons that
+alternative acceptor sites would expose are no better conserved between *T.
+brucei* and *T. cruzi* than other internal ATG codons
+[@soulette2019transsplicing]. The genuine first codons of open reading frames
+clearly are so conserved, and ribosome profiling did not show the alternative
+ones occupied [@soulette2019transsplicing]. A stage-specific version of the
+question gets a similar answer. *Leishmania major* does shift which
+spliced-leader site it prefers as it becomes infective, with 523 of 8,797
+genes changing their primary acceptor between the procyclic and metacyclic
+stages [@dillon2015leishmania]. The genes that switched were no more likely to
+change expression level than those that did not, so the switching does not
+look like the mechanism of differentiation [@dillon2015leishmania].
+
+The mechanism is not confined to trypanosomes, as @sec-sl-distribution sets
+out.
+
+## The leader turns up beyond the trypanosomes {#sec-sl-distribution}
+
+Spliced-leader addition turns up outside the trypanosomes, one lineage at a
+time. A survey sequenced hundreds of full-length cDNAs from fifteen species,
+representing all the major dinoflagellate orders
+[@splicedleader2007dinoflagellates]. Those cDNAs carried an identical
+22-nucleotide leader on nuclear-encoded messages, in every one of the
+fifteen [@splicedleader2007dinoflagellates]. That assay reports presence per
+species, not a fraction of transcripts. In one coral endosymbiont the
+dinoflagellate-specific leader sat on essentially every clone of a
+cap-selective library of full-length cDNAs
+[@dinosl2013symbiodiniumkawagutii]. The denominator there is the clones of
+that library, not the transcripts of the species.
+
+Euglenids came earlier, and they came with a complication. A short leader on
+cytoplasmic messenger RNAs proved absent from the nuclear gene it sat on
+[@shortleader1991euglena]. Those authors proposed trans-splicing, and
+concluded that *Euglena* runs it widely alongside a cis-splicing mechanism
+[@shortleader1991euglena]. A cryptomonad later broke a coupling treated
+until then as part of the mechanism, since its transcripts showed no
+apparent polycistronic transcription [@roy2017cryptomonads].
+
+Mapping leader-containing reads to that cryptomonad's genome put
+trans-splicing at about 20.9 per cent of its genes [@roy2017cryptomonads].
+The author calls that likely to be an underestimate, and names three grounds
+[@roy2017cryptomonads]. They are the little RNA sequencing available,
+possible misannotation of gene 5' ends, and genes trans-spliced only under
+some conditions [@roy2017cryptomonads]. The proteome question of
+@sec-sl-trans-splicing gets the same answer there. Alternative acceptor
+sites inside predicted coding sequence were rare, 181 genes of the 3,601
+with a well-supported site [@roy2017cryptomonads]. Proteome diversification,
+he concludes, does not appear to apply in cryptomonads
+[@roy2017cryptomonads].
+
+The author of the cryptomonad report raised the problem with such a list
+himself. That search and the others like it were not taxonomically
+systematic, so the known instances may reflect where people have looked as
+much as any difference in biology [@roy2017cryptomonads]. Two published
+readings of that distribution disagree. Comparing published spliced-leader
+RNAs from several eukaryotic groups, a 2017 analysis judged their shared
+secondary structures too similar to have arisen repeatedly
+[@earlyorigin2017splicedleader]. It favoured an origin no later than the
+common ancestor of all living eukaryotes, followed by loss in most lineages
+[@earlyorigin2017splicedleader]. A review of recurrent genomic evolution
+reaches the opposite conclusion. Those authors call the distribution across
+protists and animals highly punctate [@maeso2012recurrentevolution]. They
+say the phylogenetic evidence they cite suggests frequent origin from
+ancestors lacking the mechanism, and that no case of loss in any lineage is
+known [@maeso2012recurrentevolution]. Their model is a ratchet: the 5'
+untranslated regions decay once the mechanism is in place, which makes
+reversal very unlikely [@maeso2012recurrentevolution]. They add that
+secondary loss is hard to prove with current data and detection methods
+[@maeso2012recurrentevolution]. What can be stated here is the disagreement,
+not either side of it.
+
+## Introns with no conventional boundaries {#sec-euglena-code}
+
+A 2025 genome-scale study of *Euglena* goes further than coexistence. Its
+authors report that the organism uses introns without conventional
+boundaries codominantly with introns that have them
+[@nomura2025euglenaintrons]. They call that codominance unique among
+eukaryotes [@nomura2025euglenaintrons]. They then deduced structural rules
+for that class, and built the code from scratch [@nomura2025euglenaintrons].
+Five cassettes of fully artificial 50-base-pair sequence, designed only to
+satisfy those requirements, were knocked in at an endogenous locus
+[@nomura2025euglenaintrons]. Every resulting line accumulated the host
+transcript and formed storage granules to the same extent as the wild type
+[@nomura2025euglenaintrons]. The readout was transcript accumulation and
+granule formation rather than splicing efficiency, at the one locus tested
+[@nomura2025euglenaintrons]. Those authors take it as showing the synthetic
+sequences are as spliceable as natural nonconventional introns
+[@nomura2025euglenaintrons].
+
+The same paper bounds those rules twice. They came from one subset, the
+introns those authors call nonslidable, which left out the 69.1 per cent of
+annotated nonconventional introns that are slidable
+[@nomura2025euglenaintrons]. The pattern that resulted is found in 61.2 per
+cent of all annotated nonconventional introns of that genome
+[@nomura2025euglenaintrons].
 
 ## Plants {#sec-plants}
 
@@ -105,7 +450,9 @@ depth attached, sourced to a review rather than to a measurement
 of multi-exon plant genes against over 95 per cent in animals. It reaches
 readers as one introductory sentence backed by three references jointly, with no
 indication of which reference carries which number
-[@reyes2026arabidopsisproteome].
+[@reyes2026arabidopsisproteome]. No primary for that 70 per cent is in this
+book's corpus; the one candidate, a plant intron-splicing-efficiency database,
+could not be retrieved.
 
 Mass spectrometry has begun to put plant isoforms on the protein side of the
 ledger. A search of Arabidopsis proteomes against the Araport11 gene models
@@ -116,28 +463,19 @@ aggregation rather than one experiment, pooling over 900 mass spectrometry
 datasets, 720 of them taken from public repositories
 [@reyes2026arabidopsisproteome].
 
-### Intron retention is the commonest event {#sec-class-balance}
+A moss genome's released annotation took alternative splicing in at version 1.6,
+which those authors state was the first of their releases to carry it
+[@zimmer2013physcomitrella]. Of the loci annotated in that release, 3,500 carry
+it, 10.8 per cent [@zimmer2013physcomitrella]. Coding sequence is altered at
+1,775 loci, 51 per cent of the alternatively spliced transcripts and 5.5 per
+cent of all genes, yielding 2,380 distinct proteins [@zimmer2013physcomitrella].
+Earlier full-length cDNA work had suggested most Arabidopsis events fall
+outside coding regions, in the 5' untranslated region
+[@zimmer2013physcomitrella]. In the moss, those authors conclude, coding and
+untranslated regions seem to be affected to a similar degree
+[@zimmer2013physcomitrella].
 
-The flavour differs as much as the amount. A fungal survey states the contrast
-categorically in its introduction, citing earlier work: cassette exons
-predominate in animals, while intron retention is the more frequent class in
-other taxa [@grutzmann2013fungal]. The five event names are defined in
-@sec-event-classes. Arabidopsis follows the second pattern, with intron
-retention the single commonest event class in that survey, at roughly two
-fifths of everything the transcript assembly detected
-[@marquez2012arabidopsis].
-
-Two qualifications sit against that pattern, and the first comes from the
-Arabidopsis survey itself. It is quantitative: most retained introns in that
-survey were supported by far fewer reads than the junction that removes them,
-and about 73 per cent had a retention ratio below 1 [@marquez2012arabidopsis].
-Counting events therefore overstates how much retained-intron RNA a plant cell
-is actually holding. The other qualification is that which mode comes out on
-top depends on the tissues sampled and on how the plants were grown
-[@li2021maize]. That makes the plant-against-mammal contrast a statement about
-an experiment as well as about a kingdom.
-
-### Flowering time and the problem of dose
+### Flowering time and the problem of dose {#sec-flm-dose}
 
 Flowering in Arabidopsis is set partly by how two genes are spliced, and FLM is
 the better known of them. Its transcripts were cloned and sequenced at three
@@ -194,7 +532,7 @@ partner in different compartments. FLM-beta carries SVP into the nucleus in
 the cold, while SVP met FLM-delta mainly in the cytoplasm when warm
 [@flm2022svpstability].
 
-### Natural alleles that move the same ratio
+### Natural alleles that move the same ratio {#sec-flm-alleles}
 
 Wild accessions supply the perturbations a laboratory would struggle to design.
 Early flowering in the Killean-0 accession traces to a 5.7 kb retroelement in
@@ -221,7 +559,7 @@ every transcript. Putting that one substitution into an otherwise Columbia FLM
 construct destroyed its ability to rescue the *flm-3* mutant
 [@hanemian2020flmpleiotropy].
 
-### MAF2 arrives at the same trick, and two labs disagree about it
+### MAF2 acquired the same trick separately {#sec-maf2}
 
 MAF2 acquired temperature-dependent splicing independently of FLM. At low
 temperature its abundant variant encodes a protein that partners SVP to
@@ -253,22 +591,18 @@ same kind of experiment. Overexpressing the genomic clone delayed flowering,
 but no individual splice variant did, and the cold-abundant variant instead
 made plants flower pronouncedly early in two backgrounds
 [@rosloski2012maf2variants]. Those authors repeated the test in an accession
-null for FLC and MAF2 expression, which also fails to express MAF3 and MAF4
-properly, so that co-suppression of relatives could not confound the result.
-The genomic clone still delayed flowering while the cold-abundant variant
-alone did not under long days, although under short days it gave the same
-spread of flowering times as the clone [@rosloski2012maf2variants].
+null for FLC and MAF2 expression. The genomic clone still delayed flowering
+while the cold-abundant variant alone did not under long days, although under
+short days it gave the same spread of flowering times as the clone
+[@rosloski2012maf2variants].
 Photoperiod does not reconcile the two studies, since both scored long days
 [@airoldi2015maf2; @rosloski2012maf2variants]. What differs is genetic
-background and transgene integrity. On the second point, those authors checked
-expression with a primer pair at each end of the insert, and only a subset of
-lines expressed both ends [@rosloski2012maf2variants]. That association
-between proper expression and phenotype is the ground on which they attribute
-their own short-day late flowering to the transgenes
-[@rosloski2012maf2variants]. The disagreement stands unresolved in the
+background and transgene integrity [@airoldi2015maf2;
+@rosloski2012maf2variants]. Neither difference resolves which of the two
+results to take. The disagreement stands unresolved in the
 literature.
 
-### COOLAIR, and whether the antisense isoforms are needed at all
+### COOLAIR and the case against needing it {#sec-coolair}
 
 Vernalisation at the FLC locus runs partly through isoform choice on the
 antisense strand. The cold-induced COOLAIR transcripts exist as several isoforms
@@ -343,7 +677,7 @@ pathway was crippled or driven hard [@nielsen2024coolairprc2]. Two parallel
 routes to one outcome would explain why the requirement appears and disappears
 with growth conditions.
 
-### The clock splices itself unproductively
+### The clock splices itself unproductively {#sec-clock}
 
 A systematic survey of Arabidopsis clock genes found unproductive splicing
 widespread among them, mostly full or partial intron retention generating
@@ -383,7 +717,41 @@ second peak after cooling that wild type does not have [@james2024rve2]. Those
 three results were read from the preprint rather than from the published
 version.
 
-### Resistance genes need their introns, except when they do not
+### Stress splicing is measured, not explained {#sec-stress-splicing}
+
+Stress changes plant splicing, and the literature on it is overwhelmingly
+descriptive. An Arabidopsis experiment found 49.4 per cent of its
+intron-containing genes alternatively spliced under salt, pooled across three
+salt concentrations. A tenth of them shifted their isoform ratio significantly
+with the stress [@ding2014salt]. Two cautions attach to that figure, and
+neither is in the abstract. It has no companion measurement in untreated
+plants, so it cannot be read as an increase, and the control enters only as
+event counts, which were lower [@ding2014salt]. The depth at which its
+splicing was counted is also not the depth of the libraries. The authors drew
+18 million read pairs at random from each library first, so that every
+condition was measured alike [@ding2014salt]. Maize grown through realistic
+daily temperature cycles raised its splicing frequency as maximum daily
+temperature rose. Retained introns and skipped exons increased most. The
+splicing regulators were themselves among the genes most often affected, SR45a
+among them [@li2021maize]. Light changes splicing in Arabidopsis roots without
+being sensed there, since the signal traces to sugars made by photosynthesis
+in the shoot acting through the TOR kinase pathway [@riegler2021light].
+
+What that body of work mostly lacks is a named gene whose isoform ratio was
+perturbed on purpose, and the nearest case stops at biochemistry. Cold-induced
+splicing of the rice cyclophilin gene OsCYP19-4 yields eight transcripts and
+four proteins. Two of them are directed to guard and subsidiary cells rather
+than the general epidermis, and one is sent to the endoplasmic reticulum
+[@lee2016oscyp194]. The recombinant form with altered active-site residues had
+significantly lower isomerase activity than the main form [@lee2016oscyp194].
+No study in this book's corpus supplies one of those isoforms on its own and
+scores a plant for cold tolerance. Against the flowering-time and immunity
+literature, where isoform-restricted alleles do at least appear, the abiotic
+stress work read for this chapter is a collection of prevalence measurements.
+That gap is worth stating, because a reader scanning review articles would not
+guess it.
+
+### Three resistance genes need splicing, two do not {#sec-rgenes}
 
 The functional evidence in plant disease resistance does not resolve into a
 rule. Five genes have been tested by removing the relevant introns, three say
@@ -493,25 +861,15 @@ ran from a strong viral promoter, and those authors invoke that substitution
 themselves to explain why their result differs from their own earlier work at
 the gene's native promoter [@ikeda2021nintrons]. Which assay to believe is the
 question a reader is left with. Neither negative case is as clean as it first
-reads, either. A 2014 review raises the objection that the flax M locus is
-itself alternatively spliced and could substitute in trans for splicing at L6.
-It reasons from a potato case where a related protein complemented a truncated
-one [@yang2014plantimmunity]. The same review then rebuts its own objection,
-on the ground that transient co-expression of the intronless transgene with
-its matching effector still gave an apparent hypersensitive response
-[@yang2014plantimmunity]. Its standing objection is to the assay rather than
-to the locus. Transient expression has not been established as a way to test
-what splicing does for a resistance gene, and the response seen could come
-instead from an endogenous full-length protein such as tobacco N
-[@yang2014plantimmunity]. The alternative L6 and Bs4 isoforms were themselves
-never put through such an assay [@yang2014plantimmunity]. That objection
-reaches the tomato result too, since the intron-deprived Bs4 derivative was
-tested by transient expression [@yang2014plantimmunity]. The review's net
-verdict on flax runs against a clean negative in either direction. No tobacco
-transformant expressed the intronless L6 from the gene's own promoter, and the
-one stunted line owed its phenotype to an aberrant truncated transcript
-[@yang2014plantimmunity]. Those authors conclude that the significance of
-splicing at L6 may have been undervalued [@yang2014plantimmunity].
+reads, either. A 2014 review objects to the assay: transient expression has
+not been established as a way to test what splicing does for a resistance gene
+[@yang2014plantimmunity]. That objection reaches the tomato result too, since
+the intron-deprived Bs4 derivative was tested by transient expression
+[@yang2014plantimmunity]. The review's net verdict on flax runs against a
+clean negative in either direction. No tobacco transformant expressed the
+intronless L6 from the gene's own promoter [@yang2014plantimmunity]. Those
+authors conclude that the significance of splicing at L6 may have been
+undervalued [@yang2014plantimmunity].
 
 A last caution applies to all of these cases. *RPS4*'s splicing pattern does
 change during the resistance response, and its expression is induced by the
@@ -519,6 +877,8 @@ effector in a way that requires EDS1. The same study found inducible splicing
 changes outside that gene-for-gene pairing
 [@rps42007inducedsplicing]. An induced isoform shift is therefore not by itself
 evidence that the shift is doing the resisting.
+
+### An import receptor reaches two resistance genes {#sec-sr-import}
 
 Splicing regulators reach these genes from outside. Losing the receptor that
 imports SR proteins into the nucleus changes the transcript mixture of two
@@ -537,7 +897,7 @@ The related autoimmune *snc1* allele needs its own introns to misbehave, since
 transgenic plants given the mutant coding sequence as cDNA never developed the
 dwarf stature the intron-containing allele causes [@xu2011mos14].
 
-### Supplying one isoform and watching a whole plant
+### Supplying one isoform and watching a whole plant {#sec-one-isoform}
 
 Three plant cases use a tighter design than the intron deletions above. Each
 supplies one isoform and then scores a whole plant. Two of the three supply it
@@ -605,7 +965,10 @@ overexpressed only some of them repressed signalling
 [@jaz2010dominantrepressors]. Not every truncated splice variant does
 something, on the evidence of the people best placed to claim otherwise.
 
-### An ABA phosphatase that works both ways
+
+Those viable plants sit against an earlier report. This paper cites that work as finding overexpression of the same full-length product lethal to seedlings, and states the discrepancy without resolving it. The earlier result enters only as this paper describes it [@bui2025sr45immunity].
+
+### An ABA phosphatase that works both ways {#sec-hab1}
 
 Abscisic acid signalling has the clearest opposing-isoform pair in plants.
 HAB1.1 and HAB1.2 are products of alternative splicing of one phosphatase
@@ -631,33 +994,25 @@ supplying a *HAB1* copy built from wild-type messages partly undid the phenotype
 phosphorylate the SR-like protein SR45 and that phosphorylation is what shifts
 *HAB1* splicing [@hab12026srpkii].
 
-### Splice alleles that a breeding programme would take
+### Splice alleles a breeding programme would take {#sec-crops}
 
-Four crop loci show the effect sizes involved, and they are not large. In
-tropical japonica rice, six SNPs at the OsLG3b locus change how the OsMADS1
-transcript is spliced, and that splice variation was associated with grain
-length in a candidate-region analysis [@yu2018oslg3b]. A near-isogenic line
-carried the large-grain donor allele in a Nipponbare background. Its grains
-were 7.5 per cent longer and 3.5 per cent thicker, and yield per plant rose
-7.1 per cent [@yu2018oslg3b]. Heading date, tiller number and grains per
-panicle did not change significantly [@yu2018oslg3b].
-
-Bread wheat makes five splice variants of the G-protein gamma subunit gene
-TaGS3, and two of them pull in opposite directions. Overexpressing TaGS3.1 cut
-grain weight by 5.89 per cent and length by 5.04 per cent. Overexpressing
-TaGS3.5 raised grain weight by 5.70 per cent and length by 4.30 per cent
-[@ren2021tags3]. A second wheat locus makes the same point without a
-transgene, at two ploidies, and with an allele that was induced in a
-mutagenised population rather than found in a wild accession. A G-to-A change
-at the splice acceptor of TaGW2-A1 exon 5 mis-splices the transcript.
-Backcrossed tetraploid and hexaploid lines carrying it gained 6.6 per cent in
-grain weight, 2.8 per cent in width and 2.1 per cent in length across thirteen
-experiments [@simmonds2016tagw2]. One broken splice site can make two
-products, which is worth remembering before treating such an allele as a
-knockout. Nine of twelve sequenced cDNA clones used an acceptor four bases
-downstream, giving a frameshift and a 134-residue truncated protein. Three
-used one nine bases downstream, giving a nearly normal protein missing three
-conserved residues [@simmonds2016tagw2].
+Three crop loci show the effect sizes involved, and they are not large.
+Bread wheat's G-protein gamma subunit gene TaGS3 makes five splice variants,
+and two pull in opposite directions: overexpressing TaGS3.1 cut grain weight
+by 5.89 per cent and length by 5.04 per cent, while overexpressing TaGS3.5
+raised them by 5.70 and 4.30 per cent [@ren2021tags3]. A second wheat locus
+makes the same point without a transgene, at two ploidies, and with an
+allele that was induced in a mutagenised population rather than found in a
+wild accession. A G-to-A change at the splice acceptor of TaGW2-A1 exon 5
+mis-splices the transcript. Backcrossed tetraploid and hexaploid lines
+carrying it gained 6.6 per cent in grain weight, 2.8 per cent in width and
+2.1 per cent in length across thirteen experiments [@simmonds2016tagw2]. One
+broken splice site can make two products, which is worth remembering before
+treating such an allele as a knockout. Nine of twelve sequenced cDNA clones
+used an acceptor four bases downstream, giving a frameshift and a
+134-residue truncated protein. Three used one nine bases downstream, giving
+a nearly normal protein missing three conserved residues
+[@simmonds2016tagw2].
 
 The oldest of these traits is rice grain quality, and it rests on a single
 letter at a splice site. The two common Waxy alleles differ by a GT against a
@@ -707,43 +1062,9 @@ places the loss of the repressor in nonsense-mediated decay rather than in
 reduced transcription [@kim2022brflc2]. Both of those results were read from
 the preprint rather than from the published version.
 
-### Stress splicing is measured more often than it is explained
-
-Stress changes plant splicing, and the literature on it is overwhelmingly
-descriptive. An Arabidopsis experiment found 49.4 per cent of its
-intron-containing genes alternatively spliced under salt, pooled across three
-salt concentrations. A tenth of them shifted their isoform ratio significantly
-with the stress [@ding2014salt]. Two cautions attach to that figure, and
-neither is in the abstract. It has no companion measurement in untreated
-plants, so it cannot be read as an increase, and the control enters only as
-event counts, which were lower [@ding2014salt]. The depth at which its
-splicing was counted is also not the depth of the libraries. The authors drew
-18 million read pairs at random from each library first, so that every
-condition was measured alike [@ding2014salt]. Maize grown through realistic
-daily temperature cycles raised its splicing frequency as maximum daily
-temperature rose. Retained introns and skipped exons increased most. The
-splicing regulators were themselves among the genes most often affected, SR45a
-among them [@li2021maize]. Light changes splicing in Arabidopsis roots without
-being sensed there, since the signal traces to sugars made by photosynthesis
-in the shoot acting through the TOR kinase pathway [@riegler2021light].
-
-What that body of work mostly lacks is a named gene whose isoform ratio was
-perturbed on purpose, and the nearest case stops at biochemistry. Cold-induced
-splicing of the rice cyclophilin gene OsCYP19-4 yields eight transcripts and
-four proteins. Two of them are directed to guard and subsidiary cells rather
-than the general epidermis, and one is sent to the endoplasmic reticulum
-[@lee2016oscyp194]. The recombinant form with altered active-site residues had
-significantly lower isomerase activity than the main form [@lee2016oscyp194].
-No study in this book's corpus supplies one of those isoforms on its own and
-scores a plant for cold tolerance. Against the flowering-time and immunity
-literature, where isoform-restricted alleles do at least appear, the abiotic
-stress work read for this chapter is a collection of prevalence measurements.
-That gap is worth stating, because a reader scanning review articles would not
-guess it.
-
 ## Fungi {#sec-fungi}
 
-### Budding yeast is the exception that taught everyone the rule
+### Budding yeast is a poor guide to splicing {#sec-budding-yeast}
 
 Splicing is required in only about 4 per cent of *Saccharomyces cerevisiae*
 protein-coding genes, and the genes that carry an intron are structurally
@@ -767,57 +1088,42 @@ yeast, one repairs an *hbs1* mutant but not a *ski7* mutant while the other
 does the reverse [@marshall2013subfunctionalization]. Gene duplication and
 alternative splicing reach the same destination.
 
-### A yeast that keeps introns it almost never uses
+### A yeast that keeps introns it almost never uses {#sec-yeast-introns}
 
 If so few yeast genes need splicing, the introns that remain need an
-explanation. Two papers published together in 2019 gave one, and both looked
-past the protein. When every known intron was deleted one at a time, most of
-the resulting strains grew worse than wild type once nutrients ran out
+explanation. Two 2019 papers gave one, and both looked past the protein. When
+every known intron was deleted one at a time, most of the resulting strains
+grew worse than wild type once nutrients ran out
 [@introns2019starvationmediators]. The effect survived blocking translation of
-the gene the intron sat in, so the mechanism proposed is an indirect one
+the gene the intron sat in, so the mechanism proposed is indirect
 [@introns2019starvationmediators]. Introns help cells survive starvation by
 deepening the shutdown of ribosomal protein genes downstream of the two
 nutrient-sensing pathways [@introns2019starvationmediators]. That makes an
 intron a lever on the splicing machinery's workload rather than a coding
 element.
 
-The companion paper gave the excised intron itself a job. Thirty-four introns
-that are rapidly degraded during log-phase growth instead accumulate as linear
-RNA when the growth-signalling kinase is inhibited. Deleting them hurts cells
-in saturated culture and makes them grow abnormally fast under chronic
-rapamycin. Putting a native or an engineered stable intron back suppresses
-that [@introns2019excisedlinear]. What marks out the introns that survive
-excision is structural rather than a sequence motif. They keep an unusually
-short distance between the branch point and the 3' splice site, and they stay
-bound to spliceosome components after release. That short distance is both
-necessary and sufficient for persistence [@introns2019excisedlinear].
+The companion paper gave the excised intron itself a job. The two 2019 papers came from different groups and appeared
+back to back in one issue of the same journal. Thirty-four
+introns that are rapidly degraded during log-phase growth instead accumulate as
+linear RNA when the growth-signalling kinase is inhibited. Deleting them hurts
+cells in saturated culture and makes them grow abnormally fast under chronic
+rapamycin. Putting a native or an engineered stable intron back suppresses that
+[@introns2019excisedlinear]. What marks out the introns that survive excision
+is structural rather than a sequence motif. They keep an unusually short
+distance between the branch point and the 3' splice site. That short distance
+is both necessary and sufficient for persistence [@introns2019excisedlinear].
 
-The two 2019 papers came from different groups and appeared back to back in
-one issue of the same journal. Six years later the group behind the first of
-them moved the explanation to the spliceosome's own composition. U1 rises
-relative to the rest, binds a particular set of introns more tightly, and
-splices them better. Only the introns spliced better under starvation are the
-ones cells need to survive it [@parenteau2025spliceswitch]. That is a narrower
-claim than "most introns", and it comes from the group with most to lose by
-narrowing it. Nutrient depletion raises splicing of one set of introns and
-lowers it for another, so the shift is not an across-the-board improvement
-[@parenteau2025spliceswitch].
+Six years later the group behind the first paper moved the explanation to the
+spliceosome's own composition. U1 rises relative to the rest, binds a
+particular set of introns more tightly, and splices them better
+[@parenteau2025spliceswitch]. Only the introns spliced better under starvation
+are the ones cells need to survive it [@parenteau2025spliceswitch]. That is a
+narrower claim than "most introns", and it comes from the group with most to
+lose by narrowing it. Nutrient depletion raises splicing of one set of introns
+and lowers it for another. The shift is therefore not an across-the-board
+improvement in splicing [@parenteau2025spliceswitch].
 
-Two further yeast introns matter for reasons of their own. Deleting a
-predicted RNA structure from inside the GLC7 intron, while leaving the intron
-in place, removed the cell's ability to respond to salt stress. The structure
-acted only when present on the same molecule [@hooks2016intronicrna]. An
-intron in the untranslated leader of the small ribosomal subunit gene RPS22B
-splits a clonal population in two under osmotic stress, making protein levels
-bimodal [@lukacisin2022intronheterogeneity]. The two subpopulations then trade
-against each other. Low-protein cells outlast sustained starvation, while
-high-protein cells recover faster from a brief one
-[@lukacisin2022intronheterogeneity]. The YRA1 gene regulates itself through
-its intron rather than through two proteins, using multiple elements inside it
-to hold the unspliced message in a state that is both poorly translated and
-selectively degraded [@dong2010yra1].
-
-### Two loci where the choice has a consequence
+### Two loci where the choice has a consequence {#sec-two-loci}
 
 How thin the ground was can be stated exactly. As of 2013, PTC7 was the only
 budding yeast gene known to make two functional messages by splicing. For the
@@ -836,23 +1142,20 @@ Yeast chooses between two 5' splice sites four nucleotides apart, and the
 choice changes the protein's far end [@banyal2025heh1]. The two products share
 a front end and diverge at the back [@banyal2025heh1]. They also sit in the
 inner nuclear membrane in different orientations, which was measured in a 2008
-study of the same gene under its other name. An inducible protease tested
-which tagged terminus could be reached from the nucleoplasm. The long product
-crosses the membrane twice with both ends facing the nucleoplasm, while the
-short product crosses once and leaves a short tail in the perinuclear space
-[@grund2008src1]. That choice is also made unusually late. A
-sixteen-nucleotide stretch spanning both candidate sites is read out by two of
-the spliceosome's own RNAs, during the transition between assembly
-intermediates [@banyal2025heh1]. The decision is taken inside the spliceosome
-rather than by a dedicated regulatory protein. The short isoform also has a
-job, visible once a second pathway is broken. In cells lacking an ESCRT-III
-component, removing the short isoform as well causes severe growth defects and
-a build-up of improperly assembled nuclear pores, in a result read here as a
-preprint [@capella2020heh1]. Removing the splicing factor that makes that
-isoform does the same [@capella2020heh1]. Only the long isoform carries the
-domain that recruits the membrane-scission machinery, and the short isoform
-keeps that recruitment in check [@capella2020heh1]. ### Meiosis, and a
-spliceosome in short supply
+study of the same gene under its other name [@grund2008src1]. That choice is
+also made unusually late. A sixteen-nucleotide stretch spanning both candidate
+sites is read out by two of the spliceosome's own RNAs, during the transition
+between assembly intermediates [@banyal2025heh1]. The decision is taken inside
+the spliceosome rather than by a dedicated regulatory protein. The short
+isoform also has a job, visible once a second pathway is broken. In cells
+lacking an ESCRT-III component, removing the short isoform as well causes
+severe growth defects and a build-up of improperly assembled nuclear pores, in
+a result read here as a preprint [@capella2020heh1]. Removing the splicing
+factor that makes that isoform does the same [@capella2020heh1]. Only the long
+isoform carries the domain that recruits the membrane-scission machinery, and
+the short isoform keeps that recruitment in check [@capella2020heh1].
+
+### The spliceosome is in short supply at meiosis {#sec-meiosis}
 
 What regulated splicing budding yeast retains is concentrated in meiosis. The
 activator Mer1 is required to splice four meiosis-specific pre-mRNAs, MER2,
@@ -899,7 +1202,8 @@ vegetative transcripts do get spliced and polyadenylated
 splicing account, so this is partly the same laboratory rather than
 independent support for it.
 
-### A fungal clock set by which start codon is used
+
+### A fungal clock set by which start codon is used {#sec-frq}
 
 The best functional isoform pair in the fungi belongs to a clock. In
 *Neurospora crassa* the gene *frequency* is transcribed from two promoters
@@ -933,7 +1237,7 @@ one motif inside it disrupts timekeeping only at particular temperatures. The
 two isoforms also pull down different sets of interacting proteins
 [@pelham2026proteoform].
 
-### The intron-richest fungus uses splicing for something other than protein variety
+### Intron richness buys no extra proteome {#sec-cryptococcus}
 
 Across the kingdom the splicing rate is higher than yeast suggests. A
 comparative study of 23 fungi with sampling-depth correction estimated that
@@ -1002,7 +1306,12 @@ mechanism. It is transcribed equally at 30 and 37 degrees but spliced poorly
 at the lower temperature, so its protein output is set by how much of its
 intron is removed [@gonzalezhilarion2016cryptococcusir].
 
-### Infection, symbiosis and a scalpel rather than a programme
+In budding yeast the YRA1 gene regulates itself through its intron rather
+than through two proteins, using multiple elements inside it to hold the
+unspliced message in a state that is both poorly translated and selectively
+degraded [@dong2010yra1].
+
+### Infection and symbiosis use a scalpel {#sec-fungal-pathogens}
 
 Pathogens remodel their isoform repertoire as they invade. Transcriptome data
 from the rice blast fungus *Magnaporthe oryzae* spanned vegetative growth and
@@ -1024,20 +1333,21 @@ isoform-specific [@buhring2021moypd1isoform].
 
 Two human pathogens run the same arrangement at a stress-response gene, and
 both show its limits. *Cryptococcus* handles unfolded proteins through a
-transcription factor gene, HXL1, that is cut by the kinase Ire1 rather than by
-the spliceosome. Supplying the already-spliced version of that gene repairs
-the growth defects of a cell that has lost Ire1 [@cheon2011hxl1]. That puts
-the splicing event at the functional step rather than the kinase. The repair
-is not total, and the same paper says so: the spliced allele did not
-completely suppress the mutant's sensitivity to high temperature, which the
-abstract's claim of complete suppression does not convey [@cheon2011hxl1]. But
-the same allele test marks the limit. Capsule synthesis is lost when Ire1 is
-deleted and not when its target transcription factor is. Neither allele of the
-target restores capsule, so one branch of the pathway runs without the
-splicing event [@cheon2011hxl1]. Losing the kinase costs the fungus everything
-that matters. Mice infected with the mutant were still healthy 42 days on, and
-mice given wild type or the complemented strain fell ill between 18 and 23
-days [@cheon2011hxl1].
+transcription factor gene, HXL1, that is cut by the kinase Ire1 rather than
+by the spliceosome (see @sec-not-the-spliceosome). Supplying the
+already-spliced version of that gene repairs the growth defects of a cell
+that has lost Ire1 [@cheon2011hxl1]. That puts the splicing event at the
+functional step rather than the kinase. The repair is not total, and the same
+paper says so: the spliced allele did not completely suppress the mutant's
+sensitivity to high temperature, which the abstract's claim of complete
+suppression does not convey [@cheon2011hxl1]. But the same allele test marks
+the limit. Capsule synthesis is lost when Ire1 is deleted and not when its
+target transcription factor is. Neither allele of the target restores
+capsule, so one branch of the pathway runs without the splicing event
+[@cheon2011hxl1]. Losing the kinase costs the fungus everything that matters.
+Mice infected with the mutant were still healthy 42 days on, and mice given
+wild type or the complemented strain fell ill between 18 and 23 days
+[@cheon2011hxl1].
 
 *Candida albicans* repeats the shape of that answer in a different species.
 Its HAC1 message carries a 19-base-pair intron that Ire1 removes under
@@ -1079,14 +1389,17 @@ one of these effectors in potato left root gene expression broadly changed
 while shifting the splicing of only 96 genes out of the 7,161 the crop is
 predicted to splice alternatively [@betz2024mycorrhizal]. Selectivity, rather
 than reach, is what that experiment demonstrates.
+
 ## Protists and parasites {#sec-protists}
 
 Most of what follows is architecture and prevalence rather than function, and
-two cases are the exception. It is worth saying at the outset that much of the
+two cases are the exception. Spliced-leader trans-splicing and germline DNA
+processing were taken earlier, in @sec-sl-trans-splicing and
+@sec-dna-processing. It is worth saying at the outset that much of the
 apicomplexan work in this chapter comes from one laboratory, which limits how
 independent the agreement between those records is.
 
-### A virulence phenotype with no identified mis-spliced target
+### A virulence phenotype with no named target {#sec-apicomplexan-regulators}
 
 Deleting the splicing factor SR2 from *Toxoplasma gondii* cut the brain cyst
 burden in infected mice by about 80 per cent, from roughly 216 cysts per brain
@@ -1114,7 +1427,7 @@ virulence, both in culture and in animals, which is the opposite direction to
 the *Toxoplasma* result [@gonzalezblanco2022u2af2]. The sign of these effects is
 not a property of splicing regulators in parasites.
 
-### Deleting a retained intron restores a protein, and a flagellum
+### Deleting a retained intron restores a flagellum {#sec-intron-deletion}
 
 The strongest functional result in the parasites deletes an intron from the
 genome. In the rodent malaria parasite *Plasmodium yoelii*, removing
@@ -1180,57 +1493,7 @@ their own data probably captured well under half of all junctions
 [@yeoh2015toxoplasma]. That work comes from the same laboratory as the
 SR-kinase and nanopore results above.
 
-### Trypanosomes put the splice site where the gene boundary is
-
-Trypanosomes rearranged the problem altogether, and did so long before anyone
-could sequence a transcriptome. Their messenger RNAs were shown to share an
-identical 35-nucleotide leader at the 5' end, present on many and probably all
-of them [@parsons1984splicedleader]. Genes are transcribed polycistronically,
-and individual mature mRNAs are carved out of that transcript by
-spliced-leader trans-splicing, obligatorily coupled to cleavage and
-polyadenylation in the intergenic regions [@kolev2026transsplicing]. That
-account of the architecture is a preprint, and the experiment behind it is
-older. The splicing reaction there sets transcript boundaries instead of
-choosing internal exon content.
-
-That coupling was established by mutagenesis rather than inference. Blocks of
-the intergenic region between the beta- and alpha-tubulin genes were replaced
-one at a time. One pyrimidine-rich tract at the alpha-tubulin splice acceptor
-determines both accurate trans-splicing downstream of itself and 3'-end
-formation upstream [@pyrimidine1994transsplicing]. Destroying that tract
-produced cryptic splice site use, and misplaced poly(A) sites even where the
-wild-type poly(A) site was left intact [@pyrimidine1994transsplicing].
-
-Choosing between acceptor sites is the trypanosome equivalent of choosing an
-exon, and one gene shows the choice doing work. *Trypanosoma brucei* runs a
-single isoleucyl-tRNA synthetase gene as two proteins by choosing where to add
-the spliced leader. RNA interference aimed only at the 5' untranslated region
-unique to the longer variant removed the mitochondrial protein and left the
-cytosolic one untouched, after which uncharged isoleucine tRNA piled up inside
-the mitochondrion while the cytosolic pool stayed charged
-[@rettig2011dualtargeting]. The loss of mitochondrial charging produced no
-growth defect, so this is an isoform-specific molecular phenotype rather than
-an isoform-specific fitness cost [@rettig2011dualtargeting]. The ratio between
-the two is set partly by decay rather than by site choice alone. The cytosolic
-short variant is three to four times the more abundant, and after
-transcription was blocked the long variant fell to half its level in about 22
-minutes against about 66 minutes for the short one [@rettig2011dualtargeting].
-
-Whether that mechanism broadens the proteome in general is a separate
-question, and the genome-wide test says no. The internal start codons that
-alternative acceptor sites would expose are no better conserved between *T.
-brucei* and *T. cruzi* than other internal ATG codons
-[@soulette2019transsplicing]. The genuine first codons of open reading frames
-clearly are so conserved, and ribosome profiling did not show the alternative
-ones occupied [@soulette2019transsplicing]. A stage-specific version of the
-question gets a similar answer. *Leishmania major* does shift which
-spliced-leader site it prefers as it becomes infective, with 523 of 8,797
-genes changing their primary acceptor between the procyclic and metacyclic
-stages [@dillon2015leishmania]. The genes that switched were no more likely to
-change expression level than those that did not, so the switching does not
-look like the mechanism of differentiation [@dillon2015leishmania].
-
-### Regulation or error, argued over one ciliate
+### Regulation or error, argued over one ciliate {#sec-ciliate-noise}
 
 Ciliates run splicing close to its physical minimum. Every *Paramecium* intron
 falls in a narrow 25 to 45 base pair range, among the shortest known anywhere.
@@ -1258,11 +1521,11 @@ intron-rich genes concluded that 92 to 98 per cent of the splice variants seen
 at median expression in *Paramecium* are mistakes [@saudemont2017missplicing].
 That pattern held in cells with the decay pathway disabled, which is what
 makes it hard to answer, since a regulatory interpretation would predict the
-relationship to depend on decay [@saudemont2017missplicing]. No functional
-isoform case has been established in any ciliate in this corpus, which is
-itself worth recording.
+relationship to depend on decay [@saudemont2017missplicing]. No ciliate
+splice isoform has been given a function in this corpus, which is itself
+worth recording.
 
-### An oomycete effector that keeps its intron
+### An oomycete effector that keeps its intron {#sec-oomycete}
 
 One case outside the animals, plants and fungi comes close to the standard of
 the best plant examples, with two qualifications that matter. An oomycete
@@ -1283,7 +1546,7 @@ activity difference rather than a requirement for virulence
 was measured by a method that could not distinguish the two isoforms from each
 other [@savory2012oomycete].
 
-### The supergroups with nothing to report
+### Intron loss has a floor {#sec-loss-floor}
 
 Several eukaryotic supergroups have no isoform case at all in this book's
 corpus, and the honest account of them is a count of introns. Amoebozoa is the
@@ -1305,6 +1568,70 @@ chromosome-scale assembly with deep transcriptome support settled on 63 active
 introns plus 34 apparently inactive intron sequences
 [@callejas2025trichomonas]. The same count was 41 in 2005 and 32 in 2018, and
 one active intron is 23 nucleotides long [@callejas2025trichomonas].
+
+Two authors predicted both intron classes from available sequence data.
+They found the minor spliceosome and its introns going together
+[@bartschat2010u12loss]. In the species and branches whose minor-spliceosome
+components are absent, the introns that spliceosome removes are absent too
+[@bartschat2010u12loss]. Their examples include a choanoflagellate, an
+amoebozoan parasite, green algae, diatoms and the basidiomycete fungi
+[@bartschat2010u12loss]. Prediction from sequence is not measurement of
+splicing, so what the comparison shows is two absences coinciding
+[@bartschat2010u12loss].
+
+One reduced nucleus of an engulfed alga has no introns left at all
+[@nucleomorph2007intronloss]. The complete 0.572-megabase nucleomorph genome
+of one cryptophyte is reported entirely devoid of spliceosomal introns and
+of the genes for splicing RNAs [@nucleomorph2007intronloss]. Those authors
+call that the complete loss of introns from a nuclear genome
+[@nucleomorph2007intronloss].
+
+One later study put two nucleomorph genomes side by side, and they went
+opposite ways [@wong2018nucleomorphsplicing]. Splicing levels were measured
+for 829 introns of one chlorarachniophyte nucleomorph
+[@wong2018nucleomorphsplicing]. More than half of its annotated introns
+showed 90 to 100 per cent of junction-mapped reads as spliced, and only 12
+per cent of them fell below 80 per cent [@wong2018nucleomorphsplicing]. That
+readout is an abundance ratio and not a rate. The pattern is closer to that
+of the host nucleus than to other reduced genomes, and those authors say it
+surprised them [@wong2018nucleomorphsplicing]. Splicing levels in the highly
+reduced cryptophyte nucleomorph of the same study were low
+[@wong2018nucleomorphsplicing]. Those authors call that consistent with the
+hypothesis that reducing a genome and its spliceosome reduces the splicing
+of the few introns that remain [@wong2018nucleomorphsplicing]. Neither half
+generalises to nucleomorphs, since one paper holds both.
+
+### Transposable elements manufacture introns {#sec-introners}
+
+Introns are gained as well as lost, and in large numbers between close
+relatives. A systematic search across available eukaryotic genomes
+identified 27,563 introns derived from transposable elements, in 548
+families [@gozashti2022introners]. They came from the 175 genomes in which
+the search found any [@gozashti2022introners]. Among three species of one
+green alga, one had none detectable [@gozashti2022introners]. A second had
+two families comprising 44 such introns, and a third seven families
+comprising 3,566 [@gozashti2022introners]. The two sets share no sequence
+similarity [@gozashti2022introners]. That points to gain in each lineage
+rather than inheritance from a common one. Gain on that scale is what stops
+a count of introns reading as a one-way ratchet.
+
+Heterotrich ciliates that have undergone extensive intron loss showed no
+appreciable reduction of the spliceosome [@zhou2026ciliateintrons]. The
+count was 95 to 104 high-confidence homologues of human spliceosome-related
+proteins, against 77 to 113 in other ciliate lineages
+[@zhou2026ciliateintrons]. The same authors bound that exception on their
+own figures. Heterotrich intron density, at between 0.26 and 0.50 introns
+per gene, remains an order of magnitude above the genuinely intron-poor
+genomes [@zhou2026ciliateintrons]. Those are budding yeast at 0.05, a red
+alga at 0.01 and a microsporidian at 0.02 [@zhou2026ciliateintrons]. A count
+of homologues of human proteins registers conserved sequence rather than a
+working spliceosome. The introns those ciliates kept are extremely short. Of
+one heterotrich macronuclear genome's 9,402 spliceosomal introns, 7,449, or
+79.2 per cent, are just 15 base pairs long [@zhou2026ciliateintrons]. That
+length class shares a conserved motif along the intron's whole length
+[@zhou2026ciliateintrons].
+
+### Two algal lineages with more to work with {#sec-algae}
 
 Two lineages have more to work with. The model diatom *Phaeodactylum
 tricornutum* carries 8,646 introns, 0.7 per gene, with about 53 per cent of
@@ -1363,7 +1690,7 @@ elegans, Drosophila, Ciona, chicken, mouse, rat and human, so exactly one is a
 plant and none is a fungus or a protist, which bounds how far the result
 reaches toward the lineages this chapter is about [@kim2006eukaryotes].
 
-### One organism, two numbers, one method
+### One organism, two numbers, one method {#sec-one-organism}
 
 Re-measuring old species with one uniform method does not merely tidy a
 ranking. The fungal survey's own random-sampling estimate for *Cryptococcus
@@ -1379,7 +1706,7 @@ since this fungus is among the better-covered species in that survey
 figure can survive for years as the only one available, and then move fourfold
 when somebody recounts it.
 
-### The comparisons that survive
+### The comparisons that survive {#sec-comparisons}
 
 Two things are being measured in all of this, and they move separately. How
 much alternative splicing a lineage does is one quantity. Which classes of

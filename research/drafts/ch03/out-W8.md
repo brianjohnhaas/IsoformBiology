@@ -30,30 +30,32 @@ every known intron was deleted one at a time, most of the resulting strains
 grew worse than wild type once nutrients ran out
 [@introns2019starvationmediators]. The effect survived blocking translation of
 the gene the intron sat in, so the mechanism proposed is indirect
-[@introns2019starvationmediators]. Introns deepen the shutdown of ribosomal
-protein genes downstream of the two nutrient-sensing pathways
-[@introns2019starvationmediators]. That makes an intron a lever on the splicing
-machinery's workload rather than a coding element.
+[@introns2019starvationmediators]. Introns help cells survive starvation by
+deepening the shutdown of ribosomal protein genes downstream of the two
+nutrient-sensing pathways [@introns2019starvationmediators]. That makes an
+intron a lever on the splicing machinery's workload rather than a coding
+element.
 
-The companion paper gave the excised intron itself a job. It came from a
-different group and appeared back to back in the same issue. Thirty-four
-introns that are rapidly degraded in log phase instead accumulate as linear RNA
-when the growth-signalling kinase is inhibited [@introns2019excisedlinear].
-Deleting them hurts cells in saturated culture, and putting a native or an
-engineered stable intron back suppresses that [@introns2019excisedlinear]. What
-marks out the introns that survive excision is structural rather than a
-sequence motif. They keep an unusually short distance between the branch point
-and the 3' splice site. That distance is both necessary and sufficient for
-persistence [@introns2019excisedlinear].
+The companion paper gave the excised intron itself a job. The two 2019 papers came from different groups and appeared
+back to back in one issue of the same journal. Thirty-four
+introns that are rapidly degraded during log-phase growth instead accumulate as
+linear RNA when the growth-signalling kinase is inhibited. Deleting them hurts
+cells in saturated culture and makes them grow abnormally fast under chronic
+rapamycin. Putting a native or an engineered stable intron back suppresses that
+[@introns2019excisedlinear]. What marks out the introns that survive excision
+is structural rather than a sequence motif. They keep an unusually short
+distance between the branch point and the 3' splice site. That short distance
+is both necessary and sufficient for persistence [@introns2019excisedlinear].
 
-Six years later the same group moved the explanation to the spliceosome's own
-composition. U1 rises relative to the rest, binds a particular set of introns
-more tightly, and splices them better [@parenteau2025spliceswitch]. Only the
-introns spliced better under starvation are the ones cells need to survive it
-[@parenteau2025spliceswitch]. That narrowing comes from the group with most to
-lose by it. Nutrient depletion raises splicing of one set of introns and lowers
-it for another. The shift is therefore not an across-the-board improvement in splicing
-[@parenteau2025spliceswitch].
+Six years later the group behind the first paper moved the explanation to the
+spliceosome's own composition. U1 rises relative to the rest, binds a
+particular set of introns more tightly, and splices them better
+[@parenteau2025spliceswitch]. Only the introns spliced better under starvation
+are the ones cells need to survive it [@parenteau2025spliceswitch]. That is a
+narrower claim than "most introns", and it comes from the group with most to
+lose by narrowing it. Nutrient depletion raises splicing of one set of introns
+and lowers it for another. The shift is therefore not an across-the-board
+improvement in splicing [@parenteau2025spliceswitch].
 
 ### Two loci where the choice has a consequence {#sec-two-loci}
 
