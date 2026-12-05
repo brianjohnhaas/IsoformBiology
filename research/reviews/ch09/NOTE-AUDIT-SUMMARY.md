@@ -77,9 +77,43 @@ audit must sort its findings into the three before anyone is dispatched.
 
 ## Record defects, which are not promotion requests
 
-**Fifteen claims across the three ranges disagree with their own notes.** One
-auditor put the consequence precisely: a careful writer produces a defect **by
-obeying the claim**. These need claim edits and are the first thing to fix.
+**Thirteen claims across the three ranges disagree with their own notes, and all
+thirteen are now fixed.** One auditor put the consequence precisely: a careful
+writer produces a defect **by obeying the claim**. These were the first thing
+fixed, before any promotion pass and well before any writer.
+
+**Correction, 2026-12-04.** This section first said fifteen. That number came
+from adding one audit's own summary tally of "7 claim-level defects in section
+5" to the other two audits' counts, without counting the findings in that
+section. It holds four. The corrections agent found the discrepancy, checked
+that audit's ledger and grepped it for the other three, and concluded that
+either three findings were dropped before the report was written or the tally is
+wrong. So the real worklist was thirteen, and **an auditor's self-reported count
+is not a substitute for counting its findings** — which is the same mistake, one
+level up, as trusting a note instead of the line.
+
+**And four of the thirteen were the note's fault, not the claim's**, which is
+why this pass had to read the sources rather than apply the audits' remedies:
+
+- In one case the audit's remedy would have broken a correct claim. The methods
+  line the record did not cite defines the comparison as pairwise, which settles
+  the reading the note had softened into ambiguity on the strength of a figure
+  legend. A further defect nobody had seen fell out of that: because the
+  comparison is pairwise, two of the record's ratios rest on different figures
+  and must not be chained.
+- In another, the word the audit said to delete is the paper's own. The project
+  attributed it rather than removing it, and marked the note's *reasons* for
+  doubting it as this project's reading, since they are in no document.
+- One note's arithmetic was simply wrong: it said two fractions both round to 81
+  per cent, and one of them is 82. The two readings diverge, so the prohibition
+  the note exists to impose gets stronger rather than weaker.
+- One note's disclaimer was the stale half, the comparative reading being those
+  authors' own on a line the record had not cited.
+
+One flagged record no longer exists, having been dropped by the rulings pass.
+**The defect survived the drop**, because the surviving record printed the rate
+beside the group size that the dropped record's note forbade, and inherited that
+note. Fixed on the survivor.
 
 ## Two structural facts that make the repair cheaper than the exposure
 

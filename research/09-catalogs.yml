@@ -119,8 +119,13 @@ claims:
 
     '
 - id: CAT-005
-  claim: 'Across the ENCODE4 sample panel, nearly three quarters of human protein-coding genes did not have
-    one stable top-expressed transcript: which isoform dominated changed with the tissue or cell line.
+  claim: 'Across the ENCODE4 sample panel a gene''s top-expressed transcript was often not the same one in
+    every sample: 73.0 per cent of the protein-coding genes counted there had two or more different predominant
+    transcripts over the panel, and the median count per protein-coding gene was 2. Predominant is defined
+    on the cited line as the most highly expressed transcript of a gene within a given sample, and the denominator
+    is given there only as protein-coding genes, without saying whether that is every annotated one or only
+    the genes where the panel resolved a predominant transcript at all. The same quantity appears in that paper''s
+    own abstract as 74 per cent; this record follows the body.
 
     '
   topic: ENCODE4 long-read RNA-seq
@@ -141,19 +146,22 @@ claims:
     preprint: true
   evidence:
     text_access: full_text
-    lines: L62
-    anchor: https://paperclip.gxl.ai/citations/papers/bio_ad940b766ccc#L62
+    lines: L36,L62
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_ad940b766ccc#L36,L62
     quote: '73.0% of protein coding genes have more than one predominant transcript across the samples surveyed
 
       '
   confidence: high
   note: 'tier: a catalogue''s own measurement of how often the predominant transcript changes across its own
-    sample panel. Predominant is defined on the cited line as the most highly expressed transcript for a gene
-    in a given sample, so this is a switching rate within one sample collection and not a statement about tissues
-    the panel does not hold. The denominator is given only as protein-coding genes; whether that means all
-    of them or those with a predominant transcript called in this dataset cannot be settled from the line,
-    and the paper''s own abstract rounds the same quantity a point higher than its body text does. This record
-    follows the body.'
+    sample panel. This is a switching rate within one sample collection and not a statement about tissues the
+    panel does not hold. Corrected 2026-12-04 by the contradictions pass: the claim had given the denominator
+    as human protein-coding genes, the broader of the two possible denominators, while this note said the choice
+    could not be settled from the line. The claim now names the denominator as the line gives it and states
+    the ambiguity, and the abstract-against-body discrepancy it had carried is in the claim with L36 cited,
+    so no writer has to take either from a note. The figure counts genes whose top-expressed transcript is
+    not the same one in every sample; it is not a share of expression.
+
+    '
   figure_idea: 'For a handful of genes, a strip per tissue showing which isoform is the dominant one, so the
     reader sees the dominant isoform switching across tissues rather than one canonical transcript holding
     everywhere.
@@ -444,9 +452,11 @@ claims:
     figures, which the record previously gestured at without citing. CAT-053 cites L23 for the first-to-last
     release counts and CAT-118 records that this paper gives two different values for its own first release.'
 - id: CAT-015
-  claim: 'MANE exists because clinical reporting had no agreed default transcript; its Select set names exactly
-    one representative transcript per human protein-coding gene, identical in exon structure between Ensembl/GENCODE
-    and RefSeq.
+  claim: 'The two groups that built MANE give as their reason for it the lack of any agreed standard for clinical
+    reporting and for browser display, which they say makes consistent interpretation and reporting harder;
+    the rule defining its Select set is one transcript per human protein-coding gene, chosen so that the exon
+    sequence is the same in the Ensembl/GENCODE and the RefSeq copy and either accession can be used in place
+    of the other.
 
     '
   topic: MANE
@@ -473,8 +483,16 @@ claims:
       '
   confidence: high
   note: 'tier: a resource''s own statement of what it is for and what its sets contain, written by the two
-    groups that built it. The clinical-reporting problem it names is those authors'' own framing of why the
-    set exists.'
+    groups that built it. Corrected 2026-12-04 by the contradictions pass: the claim had stated the clinical-reporting
+    motive flatly while this note called it those authors'' own framing, so a writer obeying the note could
+    not write the claim''s sentence. The motive is now attributed inside the claim. What those authors name
+    as missing is any agreed convention for reporting variants clinically and for displaying them in a browser,
+    which is wider than a missing default transcript, and the claim now says so. One transcript per protein-coding
+    gene is the set''s defining rule as stated on the cited line and not a measured coverage of the gene set,
+    and the claim now gives it as a rule for that reason: the same line reports a released share short of every
+    gene, and that share is CAT-017''s finding in this file, from L20, so it is not restated here.
+
+    '
 - id: CAT-016
   claim: 'The gap MANE was built to close was measured once, on transcripts available in May 2018: the two
     groups'' separately designed pipelines picked the identical transcript - same coding sequence, same exon
@@ -2811,10 +2829,13 @@ claims:
     the figures bound reproducibility and not accuracy, and no sentence may read the 44 per cent as an error
     rate for either set.'
 - id: CAT-132
-  claim: 'Catalogue choice outweighs software choice but software choice is not small: annotating the same
-    variants with two different tools on the same Ensembl version 69 transcript set, 551,983 of 637,841 variants
-    called exonic by either tool, 86.5 per cent, got exactly matching annotations, and the loss-of-function
-    rate was 65 per cent against the 44 per cent seen when the transcript set was swapped instead.
+  claim: 'Annotating one variant set with two different programs against a single Ensembl version 69 transcript
+    set, 551,983 of the 637,841 variants that either program called exonic, 86.5 per cent, came back with exactly
+    matching annotations, and for the loss-of-function class that exact-match rate fell to 65 per cent. Those
+    authors set their two experiments side by side and conclude that the disagreement between programs is the
+    smaller of the two, giving the program figure as 64 per cent in their discussion against the 65 per cent
+    in their results and against 44 per cent when the transcript set was swapped instead; they add that the
+    program differences are still wide enough to require care in choosing a tool.
 
     '
   topic: catalogues against each other
@@ -2830,16 +2851,26 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L37,L53,L118
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC4062061#L37,L53,L118
+    lines: L37,L53,L118,L134
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4062061#L37,L53,L118,L134
     quote: 'Of these, 551,983 (86.5%) had exactly matching annotations from the two tools
 
       '
   confidence: high
   note: 'The 44 per cent comparator is at L53 and the Ensembl release at L37, both inside the cited comma list.
-    Those authors state elsewhere in the paper that the tool-choice differences are not as large as the transcript-set
-    differences; this record carries the two numbers rather than their reading of them. tier: head-to-head
-    annotation of one variant set under two software tools with the reference set held fixed.'
+    Corrected 2026-12-04 by the contradictions pass: the claim had opened with the comparative reading unattributed
+    while this note disclaimed carrying that reading, so the two disagreed. The reading is those authors''
+    own, stated in their discussion at L134, which is now cited and attributed in the claim. Their discussion
+    puts the program-swap agreement for the loss-of-function class at 64 per cent where L118 gives 65 per cent
+    for exact and 66 per cent for category matches, a difference internal to the paper, so a chapter using
+    either figure should use the one whose line it cites. Both the 44 and the 65 are rates of agreement, so
+    neither may be set in a series with a non-concordance rate. CAT-364 of this file also rests on L118 and
+    its claim states the same program-swap result and the same comparative reading without anchoring it; its
+    quote does not overlap this record''s, but the duplication is in the content and is left for a ruling rather
+    than settled here. tier: head-to-head annotation of one variant set under two software tools with the reference
+    set held fixed.
+
+    '
 - id: CAT-133
   claim: 'Restricting GENCODE to its reduced Basic set cuts its disagreement with RefSeq substantially: comparing
     GENCODE v21 against RefSeq Annotation Release 106 as imported into Ensembl 77, 29,376 of the 1000 Genomes
@@ -2914,11 +2945,16 @@ claims:
     on the cited methods line. tier: head-to-head variant coverage under two reference genesets. Not independent:
     those authors built GENCODE.'
 - id: CAT-135
-  claim: 'A reduced GENCODE contributes fewer transcripts of its own than RefSeq does: comparing GENCODE v21
-    against RefSeq Annotation Release 106 in Ensembl 77, the transcripts found only in GENCODE Comprehensive
-    outnumbered those found only in RefSeq NXR by more than three to one, while those found only in GENCODE
-    Basic were about half as many as RefSeq NXR''s, and although Basic shared more than 32,000 translations
-    with RefSeq NXR it had roughly 7,700 fewer translations of its own.
+  claim: 'A reduced GENCODE contributes fewer transcripts of its own than RefSeq does. Comparing GENCODE v21
+    with RefSeq Annotation Release 106, taken from its import into Ensembl 77, and counting a transcript to
+    one geneset alone when nothing in the other matched it on intron coordinates for a multi-exon transcript,
+    on exon coordinates for a single-exon one, or on CDS exon coordinates for a translation, the transcripts
+    belonging to GENCODE Comprehensive alone outnumbered those belonging to RefSeq NXR alone by more than three
+    to one, while those belonging to GENCODE Basic alone were about half as many as RefSeq NXR''s; and although
+    Basic held more than 32,000 translations in common with RefSeq NXR, it had roughly 7,700 fewer translations
+    of its own. Each ratio holds inside its own pairing: what counts as belonging to RefSeq NXR alone depends
+    on which GENCODE set it was matched against, so the two ratios have different RefSeq figures underneath
+    them and cannot be chained into a comparison of the two GENCODE sets.
 
     '
   topic: catalogues against each other
@@ -2935,21 +2971,33 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L33,L57
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC4502323#L33,L57
+    lines: L33,L57,L58
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4502323#L33,L57,L58
     quote: 'while GENCODE Basic has approximately half the unique transcripts of RefSeq NXR
 
       '
   confidence: high
-  note: 'Softened 2026-12-04: this note asserted that unique on the cited line means found only in that set
-    rather than non-redundant within it. The paper''s Fig. 2 legend glosses unique as non-redundant, in so
-    many words, so the source is ambiguous and the note had resolved it more flatly than the source permits.
-    The set-difference reading is still the likelier one, because it is the only one under which the magnitudes
-    cohere and because each ratio is paired with a shared-translation figure, but a chapter sentence should
-    not rest on which reading is right. On either reading these ratios say nothing directly about either set''s
-    total size, and no record in this file carries a total for GENCODE Basic. The absolute counts behind the
-    ratios are in that paper''s Additional files 3 and 4 and in Figure 2, so only the ratios are citable. tier:
-    head-to-head set composition under two reference genesets. Not independent: those authors built GENCODE.'
+  note: 'Re-settled 2026-12-04 by the contradictions pass, against the lines rather than against the earlier
+    note. A softening recorded on this note had held that the cited line''s sense of a transcript belonging
+    to one geneset alone could not be settled, on the grounds that the Figure 2 legend glosses the word as
+    non-redundant, and the claim was then flagged for asserting a reading its own note forbade. The methods
+    settle it: L58, now cited, defines the calculation as a pairwise comparison between genesets of what each
+    holds in common with the other and what belongs to it alone, matching transcripts on intron or exon coordinates
+    and translations on CDS exon coordinates. The legend''s methods line settles it on its own, and the argument
+    rests there rather than on the legend. The legend is in any case not evidence the other way: its non-redundant
+    gloss is attached to the translation and exon panels, where it is a rule for collapsing duplicates within
+    a set before the two sets are intersected. So the softening set a caption against the body, when SCHEMA.md
+    does not even allow a caption as the sole anchor for a fact, and the claim was right. The claim now carries
+    the matching unit so the reading cannot be mistaken. On either reading these ratios say nothing about either
+    set''s total size, and no record in this file carries a total for GENCODE Basic; the absolute counts are
+    in that paper''s Additional files 3 and 4 and in Figure 2, so only the ratios are citable, and because
+    the comparison is pairwise, the two ratios rest on different RefSeq figures and must not be chained, which
+    the claim now says. CAT-368 of this file states the same two ratios from L33 as a comparison of whole-set
+    sizes, which the L58 definition does not support; its quote is the opening of L33 and does not overlap
+    this record''s, and the conflict is reported rather than settled here. tier: head-to-head set composition
+    under two reference genesets. Not independent: those authors built GENCODE.
+
+    '
 - id: CAT-136
   claim: 'Two defensible one-transcript-per-gene rules disagree on a seventh of genes: of the transcripts in
     a published set naming, for each protein-coding gene, the single GENCODE 39 transcript with the highest
@@ -3746,11 +3794,13 @@ claims:
     anywhere on the cited line; the claim deliberately reports the policy and not an effect. Statement dates
     from 2016.'
 - id: CAT-168
-  claim: GENCODE's pseudogene rule made agreement between three independently built sets the test, with a 50
-    bp overlap as the matching criterion. Yale's PseudoPipe found 18,046 pseudogenes on the Ensembl 61 human
-    genome, a UCSC RetroFinder run contained 13,644, and HAVANA's manual annotation in GENCODE 7 held 11,224;
-    and the three-way consensus set came to 7,183 pseudogenes, which were then tagged as level 1.
-  topic: 'admission rules: agreement between independent methods'
+  claim: 'GENCODE''s pseudogene rule made agreement between three separately produced sets the test, with a
+    50 bp overlap as the matching criterion. Yale''s PseudoPipe found 18,046 pseudogenes on Ensembl 61''s human
+    genome, a UCSC RetroFinder run held 13,644, and HAVANA''s manual annotation on GENCODE 7 held 11,224; the
+    set the three agreed on came to 7,183 pseudogenes, which were then tagged level 1.
+
+    '
+  topic: 'admission rules: agreement between three separately produced sets'
   source:
     doc_id: PMC3431492
     title: 'GENCODE: The reference human genome annotation for The ENCODE Project'
@@ -3774,8 +3824,23 @@ claims:
   confidence: high
   note: 'tier: a reference project''s own statement of a consensus inclusion rule, with the size of each input
     set and of the agreed set. All four counts are stated on the cited line and the paper gives no ratios between
-    them. The three sets are not fully independent, since all three operate on the same reference assembly
-    and HAVANA annotators see the computational output.'
+    them. Corrected 2026-12-04 by the contradictions pass: the claim and the topic had called the three sets
+    independently built while this note said they are not fully independent, so a writer obeying the note could
+    not write the claim. Both now say only that the three were produced separately, by a computational pipeline,
+    a second pipeline run and a manual team. The word independent in this connection is the project''s own:
+    it describes its three-way consensus as independent validation by three different strategies, at L25, which
+    this record does not cite. CAT-161 of this file is built on that line, but its claim says the three strategies
+    agreed, not that they were independent, so the project''s own independence characterisation is at present
+    in no claim in this file and is a missing fact a promotion pass could anchor. That the three inputs are
+    nonetheless not fully independent is this project''s reading and not a statement in the paper: the paper
+    reports the manual set as having been compared with the automatic models to produce the consensus, and
+    describes elsewhere a tracking system through which annotators see partners'' data. Neither of the note''s
+    two reasons was found in the document by a within-document search with the case spelled out, so each is
+    scoped as not found rather than as absent: the paper was not seen to say that the three run on one assembly,
+    nor that pseudogene annotators saw the pipelines'' output. Marked so that no later pass promotes it to
+    a claim.
+
+    '
   figure_idea: A three-way Venn for one rule, with the sizes of the three input pseudogene sets and the consensus
     core, labelled with the 50 bp matching criterion.
 - id: CAT-169
@@ -3821,11 +3886,16 @@ claims:
   figure_idea: Two paired bars per release, loci with an annotated polyA site and transcripts with one, showing
     the two moving in opposite directions.
 - id: CAT-170
-  claim: 'The 5'' end is where GENCODE''s own completeness evidence is weakest: about 65 per cent of transcript
-    start sites annotated in GENCODE 7 did not overlap any CAGE tag cluster from the ENCODE transcript group,
-    against about 62 per cent of coding loci having support at the 3'' end. Those authors attribute the asymmetry
-    to the narrowness of the CAGE panel, which came from 24 whole-cell-line polyadenylated experiments, rather
-    than to the annotation being wrong.'
+  claim: 'The 5'' end is where GENCODE reports its own completeness evidence to be least clear: in release
+    7 about 65 per cent of the transcription start sites it annotated had no overlap with a CAGE tag cluster
+    from the ENCODE transcript subgroup. That figure is a rate of missing support counted over annotated start
+    sites. Those authors themselves call the picture at this end of the gene less clear than at the other end,
+    and they put the difference down to the narrow tissue coverage of the CAGE set, which came from 24 whole-cell-line
+    polyadenylated experiments, rather than to the annotation being wrong. Their comparison of the two ends
+    is qualitative; the percentages for the two ends are not comparable, counting different things in opposite
+    directions.
+
+    '
   topic: 'admission rules: how often an end site can be shown'
   source:
     doc_id: PMC3431492
@@ -3848,11 +3918,19 @@ claims:
     quote: Around 65% of GENCODE annotated TSSs do not overlap with CAGE tag clusters
   confidence: high
   note: 'tier: a reference project''s own measurement of unsupported start sites in its own release, with the
-    authors'' stated explanation. The 65 per cent is of annotated TSSs and the 62 per cent is of coding loci,
-    so the two are not a matched pair despite being set against each other on the cited line. Shares its source
-    and release with CAT-169, and shares the anchor line L49, which is where the release identity and the 62
-    per cent sit; the two records quote different, non-overlapping spans and state different findings. Cite
-    both or neither when the two ends of the gene are contrasted.'
+    authors'' stated explanation. Corrected 2026-12-04 by the contradictions pass: the claim had set this figure
+    against a 62 per cent for the other end of the gene, which is the comparison this note forbids, because
+    the two count different things and run in opposite directions. The 62 per cent is a share of protein-coding
+    loci that have support at the 3'' end; this record''s 65 per cent is a share of annotated start sites that
+    lack it. The comparison is gone from the claim and the 3'' figure now lives only on CAT-169 of this file,
+    which holds it with its own denominator, so a chapter contrasting the two ends of the gene must cite both
+    records and name both denominators and both directions rather than reading one figure off the other. The
+    source itself sets the two side by side on the cited line, which is where the mismatch came from. Shares
+    its source and release with CAT-169, and shares the anchor line L49, which is where the release identity
+    sits; the two records quote different, non-overlapping spans and state different findings, and CAT-169
+    declares the same pair.
+
+    '
 - id: CAT-171
   claim: 'Conservation is a standing part of GENCODE''s workflow rather than an occasional check: PhyloCSF
     is run against each new human and mouse release, the pipeline produces updated lists of candidate coding
@@ -5031,11 +5109,16 @@ claims:
     expression of every positive marked.
 - id: CAT-205
   claim: 'LRGASP tested the curators'' own rejections. Three groups of isoforms, drawn at random within each
-    group, were amplified and sequenced: 26 already annotated by GENCODE, 41 novel ones that manual annotation
-    had confirmed, and nine that annotators had investigated and refused. Validation rates were 81 per cent,
-    63 per cent and two of nine respectively, and both of the two rejected isoforms that did amplify were subsequently
-    shown to be mismapped across tandem repeats. Novel isoforms that failed tended to be lower in abundance
-    than those that validated.'
+    group, were amplified and sequenced: 26 that GENCODE already annotated, 41 novel ones that manual annotation
+    had confirmed, and nine that annotators had investigated and refused. The paper puts the validation rate
+    of the annotated group at 81 per cent and of the confirmed-novel group at 63 per cent, and reports that
+    two of the nine refused isoforms amplified, both of them shown afterwards to be mismapped across tandem
+    repeats. The 81 per cent has no denominator on that line: the sentence after it counts 28 targets in the
+    annotated group, five of which did not come up although orthogonal evidence backed them, and the line never
+    says how those 28 stand to the 26. Novel isoforms that failed tended to be lower in abundance than those
+    that validated.
+
+    '
   topic: 'curation against automation: were the curators right to say no'
   source:
     doc_id: PMC11543605
@@ -5071,21 +5154,24 @@ claims:
     it, which is why the tier reads this way and not as a test against a standard fixed beforehand. The sample
     is human WTC11, which the cited line does not name: it is named in that paper''s results prose at L139
     and in the methods heading at L222. The nine refused models carry the whole negative side of the design.
-    The cited line sets the annotated group at 26 isoforms and then reports that five of twenty-eight targets
-    did not come up although orthogonal evidence backed them, which those authors put down to primers or reaction
-    conditions, and it never says how the twenty-eight relates to the 26; 21 of 26 and 23 of 28 both round
-    to the 81 per cent stated, so no chapter sentence should give that rate a denominator. Nothing else located
-    in this search scores what a reference project turned away rather than what it let in. The randomness stated
-    here operates inside groups that were themselves picked with abundance and distinguishable sequence in
-    view, which is the rule the methods give at L220 and CAT-321 records. Ruled 2026-12-04 by the rulings pass,
-    which opened the line and compared quote offsets in it rather than reading the records: this record and
-    CAT-323 quoted different spans of PMC11543605 L138, at offsets 221 and 52 with ten characters between them,
-    so the pair met the written non-overlap condition and the duplication sat in the content instead: both
-    claims gave the three group counts and the three rates. On the judgement the written rule cannot make they
-    are one finding, and CAT-323 is dropped. This record survives, in chapter 9, because its claim reports
-    the refused group''s outcome and its quote is that group''s definition, the part of the line nothing else
-    carries; the random selection and the L220 caveat CAT-323 held have been read off the lines and are folded
-    in here.'
+    Corrected 2026-12-04 by the contradictions pass: the claim had printed the 81 per cent beside the group
+    size of 26 while this note forbade giving that rate a denominator, and the arithmetic this note offered
+    for the prohibition was wrong. Of the two candidate denominators only one rounds to the rate stated: 21
+    of 26 gives 81 per cent, whereas 23 of 28, which is what the line''s own count of five failures out of
+    28 implies, gives 82. So the two readings do not converge, neither can be assumed, and the claim now states
+    the rate and the unexplained 28 without attaching one to the other. Nothing else located in this search
+    scores what a reference project turned away rather than what it let in. The randomness stated here operates
+    inside groups that were themselves picked with abundance and distinguishable sequence in view, which is
+    the rule the methods give at L220 and CAT-321 records. Ruled 2026-12-04 by the rulings pass, which opened
+    the line and compared quote offsets in it rather than reading the records: this record and CAT-323 quoted
+    different spans of PMC11543605 L138, at offsets 221 and 52 with ten characters between them, so the pair
+    met the written non-overlap condition and the duplication sat in the content instead: both claims gave
+    the three group counts and the three rates. On the judgement the written rule cannot make they are one
+    finding, and CAT-323 is dropped. This record survives, in chapter 9, because its claim reports the refused
+    group''s outcome and its quote is that group''s definition, the part of the line nothing else carries;
+    the random selection and the L220 caveat CAT-323 held have been read off the lines and are folded in here.
+
+    '
   figure_idea: Three bars, annotated, curator-accepted novel and curator-rejected, with validation rate and
     group size on each, since the group sizes carry most of the uncertainty.
 - id: CAT-206
@@ -5539,15 +5625,18 @@ claims:
     one way. The read length of 75 bases is in body prose on both cited lines. The RefGene-against-UCSC figures
     further along L39 are a separate finding no record in this file carries.'
 - id: CAT-218
-  claim: The clearest evidence that expansion has a price comes from comparing one catalogue with its own earlier
-    self. On the SEQC benchmark, gene-level quantification against the August 2020 RefSeq annotation, release
-    109.20200815, was more accurate than against the April 2020 Ensembl annotation, version 100, judged overall
-    across titration monotonicity, TaqMan RT-PCR correlation and microarray correlation, but quantification
-    against the April 2015 RefSeq annotation shipped as the Rsubread default beat the 2020 RefSeq in almost
-    every comparison. Those authors suspect transcript-reconstruction errors introduced once short-read data
-    entered the RefSeq pipeline around 2013, during which period RefSeq's vertebrate mammalian transcript count
-    rose from 3.6 million in March 2015 to 7.8 million in July 2020.
-  topic: 'cost of a policy: a bigger annotation quantified worse'
+  claim: 'One catalogue judged against its own earlier self: on the SEQC benchmark, gene-level quantification
+    against the August 2020 RefSeq annotation, release 109.20200815, was more accurate overall than against
+    the April 2020 Ensembl annotation, version 100, judged across titration monotonicity, TaqMan RT-PCR correlation
+    and microarray correlation, but quantification against the April 2015 RefSeq annotation shipped as the
+    Rsubread default beat that 2020 RefSeq in almost every comparison. Most of the genes in the 2015 set are
+    found in the 2020 RefSeq or in Ensembl. Those authors suspect transcript-reconstruction errors introduced
+    once short-read sequencing data entered the RefSeq pipeline, which they date to around 2013, and they report
+    that RefSeq''s vertebrate mammalian transcript count rose from 3.6 million in March 2015 to 7.8 million
+    in July 2020.
+
+    '
+  topic: 'cost of a policy: one annotation against its own earlier release'
   source:
     doc_id: PMC8969366
     title: Impact of gene annotation choice on the quantification of RNA-seq data
@@ -5559,35 +5648,40 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L32,L33,L34,L96
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC8969366#L32,L33,L34,L96
+    lines: L32,L33,L34,L54,L96
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8969366#L32,L33,L34,L54,L96
     quote: we also found that the RefSeq-Rsubread annotation yielded more accurate quantification results than
       the RefSeq-NCBI annotation in almost all the comparisons, which is very surprising
   confidence: high
   note: 'tier: a benchmark comparison of three annotation versions against three independent ground truths,
     with the authors'' stated causal hypothesis. The RefSeq-over-Ensembl result is stated as an overall judgement
     rather than a win on every metric. The causal attribution is a suspicion those authors state, not a measurement,
-    and must be reported as such. Ground truths were titration monotonicity built into the SEQC design, 846
-    to 901 matched TaqMan genes and about 14,400 matched microarray genes, all after filtering at 0.5 counts
-    per million in at least four libraries. The 3.6 and 7.8 million counts are across vertebrate mammalian
-    RefSeq, not human alone, and they sit on L96, which CAT-356 of this file also cites for the same growth
-    figure, so the two records report one quantity from one line. Checked by offsets 2026-12-04: this record''s
-    quote sits at 478 of L96 and CAT-356''s at 1223, so the spans do not overlap, but both claims state the
-    growth figure and both state that the newer release quantified worse, which is a content duplicate rather
-    than two findings and is reported for a ruling on which record owns the growth figure. The statement that
-    the same paper''s correlation analysis puts Ensembl and the 2020 RefSeq close together on the genes common
-    to all three annotations was re-derived on 2026-12-04 and holds for one ground truth only; it is now recorded
-    as its own claim, CAT-392, from L85 and L89 rather than carried as a note here. Still sitting on lines
-    this record does not cite, and still unconfirmed: the characterisation of the newer annotation as larger
-    and the statement that the older RefSeq is not a subset of it. L54 says only that most of the older set''s
-    genes are found in the newer RefSeq or in Ensembl, which is weaker than either. This record''s cited lines
-    L32, L33, L34 and L96 overlap those of CAT-355, CAT-356, CAT-360 and CAT-361 of this file; the quotes are
-    spans of different sentences and do not overlap, and all four now declare the relationship, CAT-355, CAT-360
-    and CAT-361 already having done so and CAT-356 added by the 2026-12-04 rulings pass. Checked by offsets
-    on the lines rather than from those notes: none of the four quotes anything on L32, L33 or L34, which the
-    four cite only to identify the releases, their quotes sitting on L12, L66, L68 and L96 respectively.'
-  figure_idea: Quantification accuracy against three independent ground truths for an old and a new release
-    of the same annotation, which is the comparison that isolates expansion from catalogue identity.
+    and must be reported as such. Corrected 2026-12-04 by the contradictions pass: the claim, the topic and
+    the figure note had all presented the result as proof that a catalogue pays a price for growing, while
+    this note recorded that the newer release being the larger of the two is not anchored here at all. That
+    framing is gone from all three fields. What the paper does state, on L54, now cited, is that most of the
+    older set''s genes are found in the newer RefSeq or in Ensembl, which is weaker than either a size comparison
+    or a subset relation, and that is now what the claim says. The two releases'' relative size is still unanchored
+    on these lines and no sentence may rest on it. Ground truths were titration monotonicity built into the
+    SEQC design, 846 to 901 matched TaqMan genes and about 14,400 matched microarray genes, all after filtering
+    at 0.5 counts per million in at least four libraries. The 3.6 and 7.8 million counts are across vertebrate
+    mammalian RefSeq, not human alone, and they sit on L96, which CAT-356 of this file also cites for the same
+    growth figure, so the two records report one quantity from one line. Checked by offsets 2026-12-04: this
+    record''s quote sits at 478 of L96 and CAT-356''s at 1223, so the spans do not overlap, but both claims
+    state the growth figure and both state that the newer release quantified worse, which is a content duplicate
+    rather than two findings and remains open for a ruling on which record owns the growth figure. The statement
+    that the same paper''s correlation analysis puts Ensembl and the 2020 RefSeq close together on the genes
+    common to all three annotations was re-derived on 2026-12-04 and holds for one ground truth only; it is
+    recorded as its own claim, CAT-392, from L85 and L89 rather than carried as a note here. This record''s
+    cited lines overlap those of CAT-355, CAT-356, CAT-360 and CAT-361 of this file; the quotes are spans of
+    different sentences and do not overlap, and all four declare the relationship. Checked by offsets on the
+    lines rather than from those notes: none of the four quotes anything on L32, L33 or L34, which the four
+    cite only to identify the releases, their quotes sitting on L12, L66, L68 and L96 respectively, and none
+    cites L54.
+
+    '
+  figure_idea: Quantification accuracy against three independent ground truths for an older and a newer release
+    of the same annotation, which is the comparison that separates the release from the catalogue's identity.
 - id: CAT-219
   claim: 'Mappability puts a number on how much work an annotation makes for a read assigner, and it can be
     computed from the annotation alone. Reads are simulated along every transcript and each read''s weight
@@ -7528,10 +7622,14 @@ claims:
     and counting thirty flow cells across six institutions where the preprint reported an aligned N50 of 1,294.
     tier: catalogue composition as stated by its authors'
 - id: CAT-279
-  claim: A 2026 brain long-read platform applied to ten post-mortem frontal cortex samples from a brain expression
-    consortium reports a high-confidence set of 31,607 isoforms drawn from 10,075 genes, among them 8,532 novel
-    splice variants which are absent from GENCODE v49, with spike-in calibration and a stated isoform-validation
-    step standing in for an expression threshold.
+  claim: 'A 2026 brain long-read platform, an automated Oxford Nanopore cDNA workflow with a Snakemake pipeline
+    behind it, was applied to ten post-mortem samples of frontal cortex held by the North American Brain Expression
+    Consortium and reports a high-confidence set of 31,607 isoforms drawn from 10,075 genes, among them 8,532
+    novel splice variants that GENCODE v49 does not hold. Its abstract describes the pipeline as taking in
+    quality control at several stages, calibration against SIRV spike-ins and a stringent step of isoform validation,
+    without stating a threshold or a rule for any of them or saying which of them produced that set.
+
+    '
   topic: other large-scale cataloging efforts
   source:
     doc_id: bio_e9108681b8df
@@ -7558,9 +7656,17 @@ claims:
   note: 'Read as a preprint; preprint: true. Recorded because it is the most recent human catalogue found and
     the only one scored against GENCODE v49, which makes it the natural comparison for the Isopedia rescoring
     at CAT-273 that also used v49. Only the abstract was read: the per-sample depth, the donor overlap and
-    the validation rule are in the body and were not opened, so no claim is made about them here. tier: catalogue
-    composition as stated by its authors Claim restated 2026-11-23 to remove an 8-word span shared with its
-    own audit quote; content unchanged.'
+    the validation rule are in the body and were not opened, so no claim is made about them here. Corrected
+    2026-12-04 by the contradictions pass: the claim had cast the calibration and the validation step as this
+    catalogue''s replacement for a cut-off on expression, which implies a criterion this record never read,
+    while this note recorded that the criterion was never opened. The claim now lists only the filters the
+    abstract names and says it gives no rule for them. Treating those filters as what this catalogue uses in
+    place of an expression cut-off is this project''s own comparison with the other catalogues in the chapter,
+    not a statement in the paper, and is marked so that no later pass promotes it to a claim. tier: catalogue
+    composition as stated by its authors. Claim restated 2026-11-23 to remove an 8-word span shared with its
+    own audit quote, and kept broken at the same place in this correction; content unchanged by that restatement.
+
+    '
 - id: CAT-281
   claim: 'The consortium opens its limitations paragraph by stating that it did not evaluate long-read mapping
     methods at all, because every tool used minimap2 as the aligner, and that mapping errors were identified
@@ -8589,12 +8695,12 @@ claims:
 
     '
 - id: CAT-307
-  claim: 'How far a reported transcript model is covered by the long reads varied by tool rather than by data:
-    in the same human cell-line data, FLAMES, Iso_IB, IsoTools, LyRic and Mandalorion showed nearly complete
-    long-read coverage of their models, above 98 per cent for all transcripts, while FLAIR, Spectra, TALON,
-    IsoQuant, Bambu and StringTie2 reached roughly 90, 90, 85, 75, 60 and 45 per cent; the consortium suggests
-    the latter group uses different alignment strategies or additional information such as the reference annotation
-    or short reads to finalise transcript models.
+  claim: 'How far a reported transcript model is covered by the long reads varied widely from tool to tool:
+    FLAMES, Iso_IB, IsoTools, LyRic and Mandalorion showed nearly complete long-read coverage of their models,
+    above 98 per cent for all transcripts, while FLAIR and Spectra came in near 90 per cent, TALON at 85, IsoQuant
+    at 75, Bambu at 60 and StringTie2 at 45. The consortium suggests the second group uses different alignment
+    strategies, or information beyond the reads such as the reference annotation or short reads, to finalise
+    its transcript models. The line reporting these coverage figures names no sample.
 
     '
   topic: tool disagreement
@@ -8627,13 +8733,19 @@ claims:
 
       '
   confidence: high
-  note: "tier: measurement of each method's output against the reads it was given. Coverage computed from the\
-    \ consortium's own read alignments against each submission's models. No sample is named on the line this\
-    \ record cites, and the opening of that section reports the same pattern holding in all three of the samples\
-    \ that challenge used, two human and one mouse, so nothing here may be scoped to one cell line. The consortium\
-    \ presents the interpretation as a suggestion, and the test was prompted by its finding that pipelines\
-    \ appeared highly guided by reference annotations. The measurement was made by the organisers on other\
-    \ groups' submissions, several of those groups being co-authors. \n"
+  note: 'tier: measurement of each method''s output against the reads it was given. Coverage computed from
+    the consortium''s own read alignments against each submission''s models. Corrected 2026-12-04 by the contradictions
+    pass: the claim had scoped the figures to one human cell line while this note recorded that no sample is
+    named on the cited line, so a writer obeying the note could not write the claim. The scope is gone from
+    the claim. Nothing may be put back in its place either: the opening of that section states that the challenge''s
+    results were consistent across its three samples, two human and one mouse, but it attaches that statement
+    to the end-support panels rather than to the coverage test, which is in a different extended-data figure,
+    so these figures may be scoped neither to one sample nor separately to each of the three. The consortium
+    presents the interpretation as a suggestion, and the test was prompted by its finding that pipelines appeared
+    highly guided by reference annotations. The measurement was made by the organisers on other groups'' submissions,
+    several of those groups being co-authors.
+
+    '
 - id: CAT-308
   claim: 'The same PacBio reads from one mouse neural sample yielded about 90,000, 13,000 and 16,000 distinct
     transcripts under the TAPIS, IDP and ToFU pipelines respectively, with no change in the underlying data.
@@ -9380,10 +9492,10 @@ claims:
 - id: CAT-328
   claim: 'Validation rate fell with structural novelty in that stratified set: all 23 full splice matches amplified,
     against 8 of 12 novel-in-catalog, 1 of 3 fusions and 6 of 30 novel-not-in-catalog transcripts. Nine further
-    novel-not-in-catalog transcripts did amplify from the oligo-dT cDNA that had been sequenced but were lost
-    when random hexamers and a higher reverse-transcription temperature were used, so of the thirty, six passed
-    the stricter condition and a further nine passed only the condition that had produced the sequenced library,
-    fifteen of thirty in all under that condition.
+    novel-not-in-catalog transcripts amplified under oligo(dT) priming but not when random hexamers were used
+    at a raised temperature, which those authors read as a sign of possible retrotranscription artefacts. Adding
+    those nine to the six gives fifteen of the thirty under the oligo(dT) condition, and that sum is this book''s
+    own arithmetic rather than a rate the paper reports.
 
     '
   topic: orthogonal validation
@@ -9409,15 +9521,22 @@ claims:
   confidence: high
   note: 'tier: structural categories from one pipeline''s output scored against the outcome of an RT-PCR assay
     run for the purpose, with no transcript known to be real or artefactual beforehand. Mouse neural PacBio
-    transcriptome. The authors read the nine condition-dependent amplifications as possible retrotranscription
-    artefacts, and note elsewhere that short-read support would not have removed them (CAT-312). The consortium''s
-    50 per cent for the same structural class (existing record CAT-028) was measured on a human cell line,
-    with a different selection rule, and without a second cDNA condition, so the two rates differ in criterion
-    as well as in sample; the 15-of-30 arithmetic is this record''s own reading of the two counts on the cited
-    line. The two experiments are not independent of each other: this paper and the consortium paper share
-    three authors, including Pardo-Palacios and Conesa (CAT-337). In this experiment the transcripts validated
-    came from a pipeline the validating authors had chosen; in the consortium''s, from submissions by groups
-    many of whom are its co-authors.
+    transcriptome. Corrected 2026-12-04 by the contradictions pass: the claim had asserted fifteen of thirty
+    as a rate while this note disowned the arithmetic as the record''s own reading, so the claim stated what
+    its note withdrew. The sum stays in the claim, which is where a number has to be to be citable, and the
+    claim now says whose arithmetic it is. The claim also described the nine as having amplified from the cDNA
+    that had been sequenced; that identification is this project''s reading, since the cited line names only
+    the priming and temperature of the two amplification conditions while the methods at L103 give the sequenced
+    library''s cDNA synthesis as a SMARTer kit at 42 degrees, and the paper nowhere equates the two. The claim
+    now says only what the line says, and the reading is marked here so that no later pass promotes it. The
+    authors read the nine condition-dependent amplifications as possible retrotranscription artefacts, and
+    note elsewhere that short-read support would not have removed them (CAT-312). The consortium''s 50 per
+    cent for the same structural class (existing record CAT-028) was measured on a human cell line, with a
+    different selection rule, and without a second cDNA condition, so the two rates differ in criterion as
+    well as in sample. The two experiments are not independent of each other: this paper and the consortium
+    paper share three authors, including Pardo-Palacios and Conesa (CAT-337). In this experiment the transcripts
+    validated came from a pipeline the validating authors had chosen; in the consortium''s, from submissions
+    by groups many of whom are its co-authors.
 
     '
   figure_idea: 'Validation rate against transcript class for two experiments side by side, each bar annotated
@@ -9510,11 +9629,14 @@ claims:
     of the consortium benchmark and the group built one of the quantification tools used. Claim restated 2026-11-23
     to remove an 8-word span shared with its own audit quote; content unchanged.'
 - id: CAT-331
-  claim: 'The consortium reports that transcript annotation accuracy notably influenced quantification accuracy:
-    given an inaccurate annotation, the short-read quantifier''s mean normalised root-mean-square error was
-    2.74 times that of the long-read-based tools and 3.27 times its own error when given an accurate annotation,
-    which the consortium reads as showing the critical importance of an accurate sample-specific annotation
-    for quantification.
+  claim: 'On simulated data the consortium found that how accurate an annotation is carries through into how
+    accurate quantification is: given an annotation the consortium calls inaccurate, the short-read quantifier
+    RSEM returned a mean normalised root-mean-square error 2.74 times that of the long-read-based tools and
+    3.27 times its own error under an accurate annotation, which those authors read as showing how much a quantifier
+    depends on an annotation matched to the sample it is quantifying. What was done to that annotation to make
+    it inaccurate is given neither here nor in the simulation methods, which offer no more than a pointer to
+    a supplementary figure, leaving the perturbation behind both factors without a stated size, so neither
+    factor can be read as a general magnitude.
 
     '
   topic: quantification against identification
@@ -9549,12 +9671,17 @@ claims:
       '
   confidence: high
   note: 'tier: method assessment against known ground truth. Simulated human data, where the truth is the set
-    of transcripts for which reads were simulated. The paper does not state anywhere in its text how the inaccurate
-    annotation was constructed, pointing only to a supplementary figure, so the size of the perturbation behind
-    these factors is unknown and the figures should be presented as a direction with that caveat. The long-read
-    tools were entered by their developers, many of them co-authors, while the short-read tool was run by the
-    organisers as a control, so the two sides of the comparison were not configured by the same people. Chapter
-    1 owns the statistical behaviour of quantifiers; this is the benchmark result.
+    of transcripts for which reads were simulated. Corrected 2026-12-04 by the contradictions pass: the claim
+    had stated the two factors as findings while this note said they should be presented only as a direction,
+    which is a rule a claim cannot state and a note cannot license. The missing definition is now inside the
+    claim instead, so the figures cannot be read as a calibrated effect. The negative was re-checked on 2026-12-04
+    by a within-document search with the case spelled out: the phrase was found on the cited line and on no
+    other line of the document, and the simulation methods at L162 were opened and describe the simulated transcript
+    set without defining any inaccurate variant of the annotation, so the negative is scoped as not found in
+    the body rather than as absent from the work. The long-read tools were entered by their developers, many
+    of them co-authors, while the short-read tool was run by the organisers as a control, so the two sides
+    of the comparison were not configured by the same people. Chapter 1 owns the statistical behaviour of quantifiers;
+    this is the benchmark result.
 
     '
 - id: CAT-332
@@ -10196,14 +10323,18 @@ claims:
 
     '
 - id: CAT-352
-  claim: "Choosing the larger of two human annotations also lowered accuracy in a splicing benchmark scored\
-    \ against RT-PCR: estimates made from Ensembl release 75 were less accurate for every method than those\
-    \ made from RefSeq, with the largest drop for the transcript-quantification-based method, and restricting\
-    \ Ensembl to its coding sequences lifted that method's accuracy significantly under either of the two quantifiers\
-    \ it was run with, the effect being largest in the empty-vector arm, without closing the gap to two rival\
-    \ methods under Ensembl. The two arms were not scored on identical event sets, the RefSeq arm on 60 validated\
-    \ events and the Ensembl arm on the 91 common to all approaches, with 64 left after the coding-only restriction.\
-    \ \n"
+  claim: 'A splicing benchmark scored against RT-PCR found one annotation''s arm less accurate than the other''s:
+    estimates made from Ensembl release 75 were less accurate for every method than those made from RefSeq,
+    with the largest drop for the transcript-quantification-based method. Those authors offer one explanation
+    for it, as a possibility rather than a result: that the Ensembl annotation works against transcript quantification,
+    perhaps because its transcripts are incompletely annotated. The size of either annotation is not among
+    the explanations they offer there. Restricting Ensembl to its coding sequences did lift that method''s
+    accuracy significantly under either of the two quantifiers it was run with, most of all in the empty-vector
+    arm, without closing the gap to two rival methods under Ensembl. The two arms were not scored on identical
+    event sets, the RefSeq arm on 60 validated events and the Ensembl arm on the 91 common to all approaches,
+    with 64 left after the coding-only restriction.
+
+    '
   topic: what an inclusion rule costs downstream
   source:
     doc_id: PMC4536314
@@ -10224,12 +10355,18 @@ claims:
   note: 'tier: splicing-ratio estimates benchmarked against RT-PCR-validated events. Truth: 163 exon-skipping
     events validated by RT-PCR in MDA-MB-231 cells under ESRP1 overexpression and empty vector, of which 60
     were present in RefSeq and 91 common to all approaches under Ensembl (L26 and L28). Because the event sets
-    differ between arms, this is not a strictly matched comparison. Those authors attribute the drop to incomplete
-    transcript annotation in Ensembl rather than to its size, which is the opposite reading from the chapter''s.
-    SUPPA is the authors'' own tool and it is the method that suffered most. The per-method accuracy values
-    are in that paper''s Table 1 and supplemental figures.  Shares line L49 with CAT-354, which quotes a different
-    span of it for the two annotations'' gene and transcript counts; this record takes the event counts per
-    arm.
+    differ between arms, this is not a strictly matched comparison. Corrected 2026-12-04 by the contradictions
+    pass: the claim had framed the result as the cost of choosing the larger of two annotations, which is the
+    opposite of what those authors say, as this note already recorded. Their explanation, offered as a possibility
+    rather than a measurement, is incomplete transcript annotation in Ensembl, offered as a possibility rather
+    than a measurement, and it is now in the claim and attributed, with the claim also saying that those authors
+    raise no size of either annotation, which is the point the old framing got backwards. The two annotations''
+    sizes are a real fact about this benchmark and are anchored on L49, but they belong to CAT-354 of this
+    file, which states them as its own finding, so this claim no longer asserts a size at all and nothing in
+    it licenses reading size as the cause. SUPPA is the authors'' own tool and it is the method that suffered
+    most. The per-method accuracy values are in that paper''s Table 1 and supplemental figures. Shares line
+    L49 with CAT-354, which quotes that line for the two annotations'' gene and transcript counts; this record''s
+    own quote is on L28 and the two do not overlap.
 
     '
 - id: CAT-353

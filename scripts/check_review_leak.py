@@ -61,6 +61,13 @@ Use `git show HEAD:research/<area>.yml` as --base, or keep a copy of the base
 file before merging. A zero from this check means nothing unless you can say
 which file --base was and that it predates the corrections.
 
+**A second way it reports a number that means nothing: its own directory
+glob.** The script reads every `*.md` in the review directory as a report to
+compare against. Once a corrections pass writes its own write-up into that
+directory, the pass's output matches its own report and strict mode reports hits
+for that reason alone. A pass on 2026-12-04 saw four, all of them that. Run it
+against a copy of the directory with the pass's own report removed.
+
 **And this check is not a substitute for the pass checking itself.** The
 corrections agents on 2026-12-04 each shingled their own changed fields at six
 words against the lines they had read, their records' own stored quotes, and the

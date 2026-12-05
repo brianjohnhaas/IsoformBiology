@@ -164,3 +164,49 @@ on: 31 hidden dependences were established by reading author lists, and if 35 of
 those lists disagree with Crossref, some of the independence work may rest on
 the wrong names. That is the reason to read the 35 rather than to resolve them
 in bulk.
+
+## 7. Left open by the contradictions pass, 2026-12-04
+
+Each needs a source read and a decision, and none was guessed at.
+
+- **CAT-368's claim is wrong**, and it is the highest-value item here: it reads a
+  set of ratios as whole-set sizes, which the methods line does not support, and
+  it chains two different pairwise comparisons. It is also a content duplicate
+  of CAT-135, which the same pass corrected.
+- **CAT-364** duplicates CAT-132's finding, carries the comparative reading
+  unanchored, and owes the reciprocal declaration on its shared line.
+- **CAT-392 is now the only record asserting a framing it inherited.** It still
+  carries CAT-218's old topic string, "a bigger annotation quantified worse",
+  which is the framing CAT-218 lost when its unanchored size claim was removed.
+  The pass kept the family prefix on CAT-218 so the group stays together, which
+  left CAT-392 holding the assertion alone. Decide whether that framing survives
+  anywhere.
+- **CAT-354's note mis-locates CAT-352's quote**, naming one line where it sits
+  on another.
+- **A promotable missing fact fell out of CAT-168.** GENCODE's own
+  characterisation of its three-way consensus as independent validation by three
+  different strategies is now attributed on CAT-168, but CAT-161 is built on the
+  same line and says only that the strategies "agreed", so that characterisation
+  is in no claim of its own.
+- **CAT-218 against CAT-356** on the growth figure remains a content duplicate,
+  deliberately left for a decision about which record owns it.
+
+## 8. One thing the pass resolved that this file had flagged as a blocker
+
+Item 1 of the rulings worklist warned that a qualifier would be lost when a
+record was dropped, because the record inheriting its 44 per cent did not carry
+it. **That is done**: the rulings pass moved the qualifier, and the inheriting
+record's note now carries it. No action.
+
+## 9. A trap in check_review_leak.py worth knowing before the next pass
+
+The script globs `*.md` in the review directory it is given. Once a corrections
+pass writes its own report into that directory, the script reads that report as
+one of the reports to compare against, so the pass's own output matches its own
+write-up and strict mode reports hits for that reason alone. Run it against a
+copy of the directory with the pass's own report removed.
+
+This is the second way that check has been found to report a number that means
+nothing: the first was a stale `--base` naming a file the corrections were
+already merged into, which exempts every leak as prior wording. Both are now
+recorded in the script's docstring.
