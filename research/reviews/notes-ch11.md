@@ -63,13 +63,28 @@ human events (PRO-377) and 28 per cent in mouse, with the strongly regulated
 share at 12 to 37 per cent after correction (PRO-378), **in the same paper**.
 Quoting the 73 per cent alone would overstate it.
 
-### A possible shared laboratory the chapter must not assume away
-**PRO-352** (a dominant protein isoform almost everywhere, the same one
-irrespective of tissue) and **PRO-385** (little evidence the annotated
-alternatives act as proteins) **may share a laboratory**. Both are abstract-only
-with no author list, one's authors appear in corpus reference lists, and the
-other's could not be established at all. **Do not present them as two
-independent readings until it is checked.**
+### The shared authorship is established, and it is wider than this section said
+**CHECKED AND CLOSED 2026-12-05.** This section said PRO-352 and PRO-385 *may*
+share a laboratory and told the chapter not to present them as independent until
+someone checked. Someone checked.
+
+**It is three sources by one group, not two.** The 2007 exercise, the 2015
+dominant-isoform paper and a 2017 review all carry the same two authors, and the
+overlap is anchored on documents rather than metadata: one reference list in the
+corpus carries both bylines, four further entries corroborate, and the reach to
+the third source is anchored separately. PRO-388 states what the entries print;
+the step to one line of work is marked as this project's reading.
+
+**Two further things this section could not have known.** The two records shared
+a byte-identical quote span on one line, so the chapter was set up to cite one
+abstract twice as corroboration; that is resolved, with one record keeping the
+finding and the other re-pointed onto a disjoint span. And the sharper
+dependence is not the shared byline at all: one of these records passes on a
+paper's agreement with a reference set that the paper's own abstract calls
+completely orthogonal, and that set is co-authored by its first author.
+
+So the instruction stands but its grounds have changed. **Do not present these
+as independent readings** — not pending a check, but because the check was made.
 
 ### Chapter 12 already holds what item 7 asked for
 The evidential requirement for isoform-selective targeting is in chapter 12's
