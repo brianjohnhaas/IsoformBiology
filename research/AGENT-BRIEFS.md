@@ -140,6 +140,15 @@ back a file you wrote, check it still holds what you wrote.
   documents came back at 25 to 31 lines for bodies of 101, 200 and 181 lines. A
   reviewer who reads that as the whole document will report a line as absent when
   it is present. Use `cat --full`, or a line range.
+- **Never pipe a corpus read through `cut -c`. That has now produced five wrong
+  conclusions here, across three passes.** Two on 2026-12-01, and two more on
+  2026-12-05 in a reviewer's first draft: the identity of a keystone paper, and
+  a claim that a phrase appeared nowhere in a document that contains it. One
+  `content.lines` line is usually a whole paragraph, so `cut` truncates
+  mid-sentence with no ellipsis and the result looks like a complete short line.
+  Widen the grep pattern instead. That reviewer disclosed the method defect
+  itself and re-read, without truncation, every line a stated fact rested on,
+  which is why its report is usable; disclose it the same way if you slip.
 - **A document's body is `papers/<id>/content.lines`, not `papers/<id>`.**
   `cat papers/PMC123 --lines 1-8` fails with "Cannot read path".
   A read failure here looks exactly like a missing document.
