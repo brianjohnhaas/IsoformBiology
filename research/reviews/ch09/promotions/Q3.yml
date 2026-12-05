@@ -1,0 +1,1171 @@
+area: catalogs
+researcher: promote-Q3
+date: 2026-12-04
+corpus: paperclip 0.8.23
+claims:
+- id: CAT-481
+  claim: 'Two parts of the controlled annotation-removal experiment trace to names on the paper''s own byline. The
+    simulated reads whose known source isoform defines its truth were made with the BEERS simulator, and the reference
+    entry this paper gives for that simulator is first-authored by G. R. Grant with N. F. Lahens among its six names,
+    matching by surname and initials the last two names on the byline. The seventh of the compared methods, a baseline
+    that apportions reads naively, is distributed from a web address under that simulator''s own name, and the paper
+    describes it as the method of an earlier publication run without its length normalisation.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC8145802
+    title: Comparative evaluation of full-length isoform quantification from RNA-Seq
+    authors: Sarantopoulou, D.; Brooks, T. G.; Nayak, S.; Mrčela, A.; Lahens, N. F.; Grant, G. R.
+    journal: BMC Bioinformatics
+    year: 2021
+    doi: 10.1186/s12859-021-04198-1
+    bibkey: sarantopoulou2021comparative
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L33,L96,L108,L132
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8145802#L3,L33,L96,L108,L132
+    quote: Grant GR Farkas MH Pizarro AD Lahens NF Schug J Brunk BP Comparative analysis of RNA-Seq alignment algorithms
+  confidence: high
+  note: 'tier: authorship and provenance overlap between a method benchmark and the truth set it scores against.
+    Written for CAT-388, whose note carried this stake and could not license a sentence; CAT-348 carries the same
+    simulator stake note-only. L3 is the byline, L33 the line that ties the simulated datasets to that simulator
+    and to its reference number, L132 the simulator''s reference entry, L96 the methods line giving the baseline''s
+    distribution address, and L108 the methods paragraph that defines the baseline and names the earlier published
+    method it modifies. The paper does not call the simulator its own anywhere this pass read, so the relation rests
+    on matching name strings and on the address, and the step to the same people is this project''s reading. Whether
+    the benchmark is therefore not disinterested is this project''s judgement and belongs in the chapter''s own
+    voice if it is said at all; CAT-388''s own note bars building any ranking of records by freedom from stake.
+    Shared line declared: L33 is also cited by CAT-482 in this block, for the species and the annotation release.
+    Offsets were computed, not assumed: each record''s stored quote was located in the fetched text of the shared
+    lines by script. Neither quote is on L33; this record''s is on L132 and CAT-482''s on L94.
+
+    '
+- id: CAT-482
+  claim: 'The controlled experiment''s truth is one species and one annotation release: its simulated reads were
+    generated for mouse liver and hippocampus samples drawn from the Mouse Genome Project, against the Ensembl GRCm38
+    gene models of release 75 and sequence taken from that same mouse genome build, and the isoform-quantification
+    arm was scored on three samples of each of the two tissues.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC8145802
+    title: Comparative evaluation of full-length isoform quantification from RNA-Seq
+    authors: Sarantopoulou, D.; Brooks, T. G.; Nayak, S.; Mrčela, A.; Lahens, N. F.; Grant, G. R.
+    journal: BMC Bioinformatics
+    year: 2021
+    doi: 10.1186/s12859-021-04198-1
+    bibkey: sarantopoulou2021comparative
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L33,L94
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8145802#L33,L94
+    quote: we used gene models from release 75 of Ensembl GRCm38 annotation, and sequence information from the GRCm38
+      build
+  confidence: high
+  note: 'tier: scope of the ground truth behind a method benchmark. Written so that CAT-388 and CAT-347 can be read
+    without taking their species and annotation from a note. It matters because the chapter sets CAT-347 against
+    CAT-346, which is simulated human data scored against a GENCODE release: naming the species and the release
+    inside the claims is what stops a reader taking two separate simulations, in different species and against different
+    annotations, for two readings of a single quantity. The sample counts in this claim belong to the quantification
+    arm only; L33 sets out a larger and unequal split of the same tissues for the differential-expression arm, which
+    this claim does not cover. Shared line declared: L33 is also cited by CAT-481 in this block. Offsets were computed,
+    not assumed: each record''s stored quote was located in the fetched text of the shared lines by script. Neither
+    record''s quote is on L33 at all - CAT-481''s is on L132 and this one''s on L94 - so the two cannot overlap.
+
+    '
+- id: CAT-483
+  claim: 'The long-read over-annotation result is a tool''s assessment of itself with no comparator in the text.
+    The paper that reports it introduces that quantifier as its own contribution, and the paragraph carrying the
+    over-annotation and under-annotation figures states a change in accuracy for that quantifier alone, referring
+    the other methods that were run on the same simulated data to a supplementary figure.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC8212471
+    title: 'LIQA: long-read isoform quantification and analysis'
+    authors: Hu, Y.; Fang, L.; Chen, X.; Zhong, J. F.; Li, M.; Wang, K.
+    journal: Genome Biology
+    year: 2021
+    doi: 10.1186/s13059-021-02399-8
+    bibkey: hu2021liqa
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L15,L29
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8212471#L15,L29
+    quote: In this article, we present LIQA, a statistical method that allows each read to have its own weight
+  confidence: high
+  note: 'tier: a tool''s own authors'' assessment of that tool, with the comparators'' values absent from the text.
+    Written for CAT-351. That record and CAT-388 are the two legs under the chapter''s position that a surplus of
+    annotation carries a measured and small cost, and until now the stake on each leg lived only in a note. Shared
+    line declared: this record cites L29, which is CAT-351''s whole anchor. The two quotes sit on different lines
+    of the pair and cannot overlap: Offsets were computed, not assumed: each record''s stored quote was located
+    in the fetched text of the shared lines by script. This record''s quote is on L15 and is absent from L29; CAT-351''s
+    lies late in L29. The findings differ, CAT-351 carrying the two magnitudes and this record the single-tool reporting.
+    CAT-351 has been given the matching declaration in this block. The negative is scoped to the body text of L29
+    as this corpus holds it: other methods were run, and L29 refers their over-annotation results to Additional
+    file 1 Fig. S4(E) of that paper, which SCHEMA''s fourth hard rule bars as an anchor.
+
+    '
+- id: CAT-484
+  claim: 'The filter comparison in the 2018 classifier paper sets the evaluating group''s own trained model against
+    rules taken from the prior literature. The paper calls the two filters it beats previous approaches to discarding
+    artefacts and names them as a non-canonical splice junction rule and a published tool; it had earlier cited
+    three such earlier approaches, support by short reads, removal of transcripts with non-canonical splicing and
+    filtering on sequence features, and elsewhere describes the published tool as a quality filter applied to splice
+    junctions in a sorghum transcriptome.
+
+    '
+  topic: transcript filtering
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in full-length
+      transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco, H.; Ferrell,
+      M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez, J.; Tress, M.; Mortazavi,
+      A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L18,L54,L55
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L18,L54,L55
+    quote: the SQANTI classifier performs against two previous approaches used to remove artifacts
+  confidence: high
+  note: 'tier: a filter scored against two rules drawn from earlier publications rather than against tools entered
+    by their developers. Written for CAT-311, whose six figures are the widest winning margin available to the filtering
+    section and whose note carried the whole shape of the contest. L18 is the introduction line that names the published
+    tool as a splice-junction-quality filter and attributes it to its own authors, L54 the paragraph citing the
+    three earlier approaches, and L55 the paragraph reporting the contest. Shared lines declared: L55 is also cited
+    by CAT-310 and CAT-311, L54 by CAT-312 and L18 by CAT-308. Offsets were computed, not assumed: each record''s
+    stored quote was located in the fetched text of the shared lines by script. On L55 the three spans run in the
+    order CAT-310, CAT-311, then this record''s, which is the last of them and overlaps neither. CAT-312''s span
+    is on L54 and CAT-308''s on L18, both far from this record''s. What the document supports is that the two comparators
+    come from earlier publications and that the model which beats them belongs to the evaluating group. That no
+    outside party configured or tuned either of them for this contest is stated nowhere this pass read, and is this
+    project''s reading. The paper''s own explanation of the margin is already in CAT-311''s note.
+
+    '
+- id: CAT-485
+  claim: 'The 2018 classifier paper states that it tested its tool on PacBio data from a mouse neural differentiation
+    experiment, and the short-read and the long-read data in it come from one preparation: full-length complementary
+    DNA, drawn from neural progenitor and from oligodendrocyte progenitor cells with two biological replicates of
+    each, was divided to build both the Illumina and the PacBio libraries; the animals were neonatal C57/BL6 mice;
+    and the long reads were processed with the pipeline whose artefacts the paper then builds its filter to remove.
+
+    '
+  topic: transcript filtering
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in full-length
+      transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco, H.; Ferrell,
+      M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez, J.; Tress, M.; Mortazavi,
+      A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L35,L53,L85
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L35,L53,L85
+    quote: was obtained and split to prepare Illumina and PacBio sequencing libraries
+  confidence: high
+  note: 'tier: scope and design of the dataset behind a filter study. Written for CAT-312, whose note held the split-cDNA
+    design that decides what its short-read-support count means. CAT-327 holds the species in its note and not in
+    its claim. A correction to the audit here: CAT-308 does not, because its own claim and quote say mouse neural
+    transcriptome, so only CAT-327 needed this. L53 is the section heading under which the filter is built, which
+    is where the pipeline the filter targets is named; L35 states the pipeline the long reads were processed with
+    and the split of one cDNA preparation into both library types; L85 is the methods line giving the strain and
+    the age. Shared line declared: L35 is also cited by CAT-309. Offsets were computed, not assumed: each record''s
+    stored quote was located in the fetched text of the shared lines by script. CAT-309''s quote is not on L35 at
+    all, being the intra-priming removal count later in its anchor, so the two cannot overlap, and its finding is
+    the filter''s effect rather than the design. That the matched short reads are therefore not independent evidence
+    for the long-read models is the reading the chapter wants and is this project''s inference from the design,
+    not a sentence in the paper.
+
+    '
+- id: CAT-486
+  claim: 'The earlier classifier paper''s author line meets the consortium benchmark''s at three names. Intersecting
+    the two lines name by name gives exactly three on both, Francisco J. Pardo-Palacios, Ali Mortazavi and Ana Conesa,
+    the last two written identically in both documents.
+
+    '
+  topic: benchmarks outside the consortium
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in full-length
+      transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco, H.; Ferrell,
+      M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez, J.; Tress, M.; Mortazavi,
+      A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L3
+    quote: Michael Tress, Ali Mortazavi, Lennart Martens, Susana Rodriguez-Navarro, Victoria Moreno-Manzano, Ana
+      Conesa
+  confidence: high
+  note: 'tier: authorship overlap between a filter study and the benchmark whose data and recommendation the chapter
+    reads it against. This closes the gap the note audit found. CAT-328''s note points at CAT-337 for an overlap
+    of three authors, but the claim on CAT-337 concerns the successor classifier in PMC11093726, whereas CAT-328
+    rests on this earlier paper, so nothing citable carried the overlap; the five-author overlap recorded on CAT-337
+    is a different relation between different papers. The author lines are at L3 of both documents, this one and
+    PMC11543605; the quoted span is the tail of this paper''s line and omits Pardo-Palacios, who appears earlier
+    on it. The intersection was taken by hand, name by name: Pardo-Palacios is written Francisco Jose here and Francisco
+    J. on the consortium line. No other name on either line matched, including surnames that look close, and the
+    step from a matching name string to the same person is this project''s reading rather than either document''s.
+    CAT-308 to CAT-312, CAT-327, CAT-328 and CAT-332 all rest on this paper and may cite this record for the overlap.
+
+    '
+- id: CAT-487
+  claim: 'In the gene-level benchmark that favours the conservative annotation, the aligner, the read counter and
+    the annotation that came out ahead all trace to two of the three names on the paper. Its reference entries for
+    the counting program and for the R package both carry Y. Liao, G. K. Smyth and W. Shi, two of those three matching
+    the paper''s second and third authors; the pipeline whose assignments are reported is that aligner with that
+    counter; and the annotation the paper reports as more accurate than either comparator in almost all of its comparisons
+    is the one that package ships, a RefSeq build modified by collapsing overlapping exons of the same gene.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC8969366
+    title: Impact of gene annotation choice on the quantification of RNA-seq data
+    authors: Chisanga, D.; Liao, Y.; Shi, W.
+    journal: BMC Bioinformatics
+    year: 2022
+    doi: 10.1186/s12859-022-04644-8
+    bibkey: chisanga2022annotationchoice
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L34,L96,L97,L98,L110,L111
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8969366#L3,L34,L96,L97,L98,L110,L111
+    quote: 'Liao Y Smyth GK Shi W featureCounts: an efficient general purpose program for assigning sequence reads
+      to genomic features'
+  confidence: high
+  note: 'tier: provenance of every moving part of an annotation comparison except the RNA. Written for CAT-355,
+    which calls its three truths independent while saying nothing at all about the software between the reads and
+    the counts, and for CAT-360 and CAT-361, two further records on this paper whose notes had recorded no stake
+    whatever. L3 is the byline, L110 and L111 the two reference entries, L98 the discussion line naming the aligner-and-counter
+    combination whose fragment assignment is reported, L96 the discussion line reporting that the package''s own
+    annotation was the more accurate in almost all comparisons, and L34 the line identifying that annotation as
+    the one the package includes and stating the exon-collapsing modification. Smyth is on neither this paper''s
+    byline nor its affiliation block. L97 is the mitigation a writer must carry beside this: it reports that the
+    same ranking of the three annotations held when a third party''s aligner was used in place of the authors''
+    own, which bounds how much of the result the pipeline can be charged with. Shared lines declared: L34 is also
+    cited by CAT-218 and CAT-360 and L96 by CAT-218 and CAT-356. Offsets were computed, not assumed: each record''s
+    stored quote was located in the fetched text of the shared lines by script. This record''s quote is on L110
+    and is on neither L34 nor L96, so it overlaps none of them. Whether the comparison is therefore not disinterested
+    is this project''s judgement. CAT-392 should be read beside CAT-355 in any case, because it narrows the comparison
+    to the genes every one of the three annotations contains, and reports that one of the three truths fails to
+    separate the two annotations at all.
+
+    '
+- id: CAT-488
+  claim: 'The catalogue that excludes apparently non-functional transcripts marks the evidence for doing so as its
+    own. The sentence saying that such transcripts tend to confuse the software that analyses them, and to yield
+    results that mislead, opens by stating that the authors have described this themselves, and the work it cites
+    for it is the transcriptional-noise measurement whose three authors are the catalogue''s first author and its
+    last two; the affiliation block of each paper names one computational-biology centre at the same university.
+
+    '
+  topic: how a catalogue defines what it includes
+  source:
+    doc_id: PMC10614308
+    title: 'CHESS 3: an improved, comprehensive catalog of human genes and transcripts based on large-scale expression
+      data, phylogenetic analysis, and protein structure'
+    authors: Varabyou, A.; Sommer, M. J.; Erdogdu, B.; Shinder, I.; Minkin, I.; Chao, K. H.; Park, S.; Heinz, J.;
+      Pockrandt, C.; Shumate, A.; Rincon, N.; Puiu, D.; Steinegger, M.; Salzberg, S. L.; Pertea, M.
+    journal: Genome Biology
+    year: 2023
+    doi: 10.1186/s13059-023-03088-4
+    bibkey: varabyou2023chess3
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L4,L20,L143
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10614308#L3,L4,L20,L143
+    quote: Varabyou A Salzberg SL Pertea M Effects of transcriptional noise on estimates of gene and transcript
+      expression
+  confidence: high
+  note: 'tier: a catalogue''s stated justification traced to the citation it rests on. Written for CAT-381 and CAT-341,
+    whose notes carried the circularity. The strongest part of this is the catalogue''s own wording rather than
+    any name matching: the citing clause on L20 is in the first person, so the document itself says the cited measurement
+    is the authors'' work, and the reference entry at L143 resolves it to PMC7849408. L3 is the byline and L4 the
+    first affiliation line; the corresponding line of PMC7849408 names the same centre. Neither document maps an
+    individual author to an individual affiliation line, so the claim is about what the blocks contain. Shared line
+    declared: L20 is CAT-381''s whole anchor; the quotes were compared in the lines'' own text and do not overlap,
+    CAT-381 quoting the policy sentence in L20 and this record quoting the reference entry in L143, and the findings
+    differ. CAT-341''s note undercounts the overlap at one shared author where all three of the cited paper''s authors
+    are on this byline. The second half of the audit''s finding, that the cited measurement changed the reads and
+    held the catalogue fixed so that what it measures is not what the policy invokes it for, is already inside CAT-341''s
+    own claim and note and is not promoted again here; the inference that this makes the justification a mismatch
+    is this project''s judgement.
+
+    '
+- id: CAT-489
+  claim: 'One of the three tools in the transcriptional-noise comparison is credited to the reporting authors. That
+    paper''s reference entry for the assembler names six people, the last two S. L. Salzberg and M. Pertea, matching
+    by surname and initials two of the three names on this paper; a third name in the same entry, G. M. Pertea,
+    shares a surname with different initials and is not treated here as the same person. On the line that reports
+    the effect, all three tools lost a similar share of their average expression estimates, and those authors say
+    the reasons are probably different between them, the alignment-free tools misallocating reads to unexpressed
+    annotated isoforms while the assembler built novel low-abundance models instead.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC7849408
+    title: Effects of transcriptional noise on estimates of gene and transcript expression in RNA sequencing experiments
+    authors: Varabyou, A.; Salzberg, S. L.; Pertea, M.
+    journal: Genome Research
+    year: 2021
+    doi: 10.1101/gr.266213.120
+    bibkey: varabyou2021noise
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L42,L93
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7849408#L3,L42,L93
+    quote: Salzberg SL , Pertea M . 2019 Transcriptome assembly from long-read RNA-seq alignments with StringTie2
+  confidence: high
+  note: 'tier: authorship overlap between a method comparison and one of the methods compared. Written for CAT-341,
+    whose claim puts the assembler at the head of the three tools it names and attributes nothing, and for CAT-342.
+    Four further records built on this paper carry no form of the stake at all: CAT-343, CAT-344, CAT-345 and CAT-390.
+    A correction to the note audit, found by reading the line rather than the note: the audit reports this record''s
+    fact as the method that comes out of the comparison best being the authors'' own, and L42 does not support that.
+    The same wording is in CAT-341''s own note, so the record and the audit share the error and both need it struck;
+    this correction is scoped to L42 and L33, the two lines read, and the per-arm detail in that paper''s supplemental
+    figures was not opened. That line puts the loss at roughly the same size for every one of the three, and says
+    a comparable reduction was seen across them; what differs between them is the mechanism, not the size of the
+    loss. A claim calling the assembler the winner would have been wrong, so this record states the ownership and
+    the equal loss and no ranking. L3 is the byline and L93 the reference entry. This paper does not call the assembler
+    its own in any line this pass read, so the relation rests on matching name strings plus the shared affiliation
+    block at L4, and the step to the same people is this project''s reading. The two Pertea entries are kept apart
+    deliberately: the initials differ and nothing in either document says whether they are one person.
+
+    '
+- id: CAT-490
+  claim: 'The consortium benchmark invited the developers of the tools to submit predictions, and fourteen tools
+    and laboratories did so; the developers of seven of the cited tools are on its own author line. Its reference
+    entries for bambu, FLAIR, IsoQuant, IsoTools, the nanopore read simulator, RNA-Bloom and rnaSPAdes each carry
+    at least one name matching, by surname and initials, a name on the consortium''s own author line, among them
+    Ying Chen, Alison D. Tang, Christopher Vollmers, Angela N. Brooks, Andrey D. Prjibelski, Matthias Lienhard,
+    Saber Hafezqorani and Ka Ming Nip.
+
+    '
+  topic: benchmarks outside the consortium
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.; Hunt,
+      T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol, I.; Bostan,
+      H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani, S.; Herwig, R.;
+      Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.; Pertea, M.; Ritchie,
+      M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes, I.; Berry, A. E.; Capella-Gutierrez,
+      S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral, L.; Garcia-Reyero, N.; Götz, S.;
+      Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.; Menor, C.; Mestre-Tomás, J.; Mudge, J.
+      M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.; Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman,
+      L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth, I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.;
+      Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold, B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman,
+      G. M.; Mortazavi, A.; Conesa, A.; Brooks, A. N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L65,L66,L299,L300,L302,L305,L307,L313,L314
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L3,L65,L66,L299,L300,L302,L305,L307,L313,L314
+    quote: LRGASP invited tool developers to submit predictions for all three challenges employing the consortium
+      datasets
+  confidence: high
+  note: 'tier: authorship overlap between a benchmark and the pipelines it set against one another. This is the
+    one promoted claim the note audit says fixes seven records at once: CAT-288, CAT-304, CAT-305, CAT-306, CAT-307,
+    CAT-321 and CAT-324 each say in a note, in one wording or another, that much of what was submitted came from
+    groups on the author line, and nothing else in the file licenses it. L3 is the author line, L65 the invitation
+    to tool developers, L66 the count of submitters, and the seven reference entries are at L299 for bambu, L300
+    for FLAIR, L302 for IsoQuant, L305 for IsoTools, L307 for the nanopore simulator, L313 for RNA-Bloom and L314
+    for rnaSPAdes. Three cautions on how far this goes. The document names its submitters only in a supplementary
+    table this pass did not read, so what is anchored is that the developers were invited and that the developers
+    of seven cited tools are on the author line; no count of submissions made by authors is claimed, and the word
+    many that the seven notes use stays unanchored. The name matching was done by hand against L3 and is this project''s
+    reading, not either document''s. And L65 also states that evaluation and validation were done by organisers
+    who did not submit, which is existing record CAT-024 and is the mitigation a writer must carry beside this;
+    CAT-024''s quote is from L54 and does not overlap this record''s. Shared line declared: L66 is also cited by
+    CAT-502 in this block, for the definition of a submission. Offsets were computed, not assumed: each record''s
+    stored quote was located in the fetched text of the shared lines by script. This record''s quote is on L65 and
+    CAT-502''s on L66, so the two cannot overlap. Two further overlaps on these lines are left out because they
+    are covered elsewhere: the evaluator''s own classifier at L295 is CAT-337, and the polyadenylation tool at L304
+    belongs to a combination tool this record does not name.
+
+    '
+- id: CAT-491
+  claim: 'The consortium''s two annotation-accuracy multipliers are not one comparison, and only one of them crosses
+    the line between submitted work and the organisers'' own. The long-read quantifiers'' results arrived as submitted
+    datasets while the short-read comparator was run by the paper''s own authors as a control with a reference annotation;
+    on the simulated arm, the first multiplier sets that short-read tool working from a degraded annotation against
+    the long-read tools, and the second sets it against the same tool working from an accurate one.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.; Hunt,
+      T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol, I.; Bostan,
+      H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani, S.; Herwig, R.;
+      Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.; Pertea, M.; Ritchie,
+      M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes, I.; Berry, A. E.; Capella-Gutierrez,
+      S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral, L.; Garcia-Reyero, N.; Götz, S.;
+      Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.; Menor, C.; Mestre-Tomás, J.; Mudge, J.
+      M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.; Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman,
+      L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth, I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.;
+      Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold, B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman,
+      G. M.; Mortazavi, A.; Conesa, A.; Brooks, A. N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L113,L118
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L113,L118
+    quote: As a control, we quantified short-read datasets (cDNA-Illumina) using the RSEM tool with the GENCODE
+      reference annotation
+  confidence: high
+  note: 'tier: design and provenance of the two arms behind a reported error ratio. Written for CAT-331, whose note
+    carried the asymmetry. L113 gives the quantification tools, the protocol and platform combinations, the submitted
+    datasets, the simulators used for each read type and the short-read control run in the first person; L118 is
+    the line the ratio sits on and states that the paragraph concerns simulation data. Shared line declared: L118
+    is CAT-331''s whole anchor. Offsets were computed, not assumed: each record''s stored quote was located in the
+    fetched text of the shared lines by script. This record''s quote is the control sentence on L113 and does not
+    appear on L118, where CAT-331''s span carrying the two multipliers sits, so the two cannot overlap. Who ran
+    the degraded-annotation arm is stated on no line this pass read, so the claim says only which two things each
+    multiplier compares. One correction to the audit: the simulated scope is not missing from CAT-331, whose claim
+    already opens on simulated data, so what this record adds is the asymmetry and the identity of the two comparators
+    in the ratio. The configuration half is only partly here: that submitters configured their own methods as they
+    saw fit is on L150, which this record does not cite and which CAT-281 and CAT-282 do. The remaining gap in CAT-331
+    is not fixable from any line this pass read, and is recorded as a lead in this block.
+
+    '
+- id: CAT-492
+  claim: 'The review that supplies the chapter''s framing does not leave the question open. It lays out two broad
+    courses for a reference annotation, either taking in transcripts across the board or shutting out those classed
+    as transcriptional diversity, and argues against the second on two grounds: that it assumes a knowledge of which
+    transcripts are real that the field does not have, and that it is not future-proof against new biology, new
+    experimental methods and new computational tools. Its stated precedent is the annotation produced when the human
+    genome was first sequenced, which recorded nonsense-mediated-decay targets, intron-retaining transcripts, pseudogenes
+    and transcripts with no evident coding potential before their relevance was understood, and which the authors
+    argue was vindicated.
+
+    '
+  topic: how a catalogue defines what it includes
+  source:
+    doc_id: PMC12047247
+    title: Notable challenges posed by long-read sequencing for the study of transcriptional diversity and genome
+      annotation
+    authors: Monzó, C.; Frankish, A.; Conesa, A.
+    journal: Genome Research
+    year: 2025
+    doi: 10.1101/gr.279865.124
+    bibkey: monzo2025challenges
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L35
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12047247#L35
+    quote: it presupposes that we have sufficient scientific knowledge and resolution in the data to exclude all
+      biological noise
+  confidence: high
+  note: 'tier: a review''s own argument for the position it recommends. Written for CAT-387, whose claim carries
+    the recommendation from L36 while the argument for it sits on L35, which that record does not cite; the chapter''s
+    closing position therefore had a conclusion it could cite and a reason it could not. This is the review''s argument
+    and not a measurement: every clause of it is these three authors'' reasoning about what a reference annotation
+    should do, and the chapter should attribute it to them rather than report it. The historical precedent is cited
+    to other publications on the same line and this record does not carry those. CAT-498 in this block records that
+    this review''s second author is the first author of the GENCODE-against-RefSeq comparison the chapter uses as
+    evidence, which bears on how independently the framing and the evidence can be presented.
+
+    '
+- id: CAT-493
+  claim: 'Both edited arms of the plant benchmark are the reporting authors'' own edits to their own transcript
+    set. That set is constructed in the paper''s own methods, and the paper states in the first person that it trimmed
+    transcripts to the coordinates of the shortest transcript of each gene and padded them with genomic sequence
+    out to the coordinates of the longest, performing both modifications across the whole transcript set so as to
+    produce one trimmed version of it and one padded version; the methods name in-house scripts for both.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC5435985
+    title: A high quality Arabidopsis transcriptome for accurate transcript-level analysis of alternative splicing
+    authors: Zhang, R.; Calixto, C. P. G.; Marquez, Y.; Venhuizen, P.; Tzioutziou, N. A.; Guo, W.; Spensley, M.;
+      Entizne, J. C.; Lewandowska, D.; ten Have, S.; Frei dit Frey, N.; Hirt, H.; James, A. B.; Nimmo, H. G.; Barta,
+      A.; Kalyna, M.; Brown, J. W. S.
+    journal: Nucleic Acids Research
+    year: 2017
+    doi: 10.1093/nar/gkx267
+    bibkey: zhang2017atrtd2
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L23,L30,L31,L68
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5435985#L23,L30,L31,L68
+    quote: Alternatively, transcripts in AtRTD2 were padded to give the transcripts of each gene the same
+  confidence: high
+  note: 'tier: provenance of the arms of an annotation comparison. Written for CAT-349, whose opening clause is
+    the most favourable thing the chapter can say for inclusion and whose stake was note-only, and for CAT-350,
+    where the padded set is handled as a third arm next to two published annotations. L23 and L30 are the section
+    headings for the construction of the transcript set and for the modification that produced the padded version;
+    L31 is the methods paragraph describing both edits and naming the in-house scripts, and L68 is the results line
+    stating in the first person that both were applied across the whole transcript set. Shared line declared: L68
+    is also cited by CAT-350 and CAT-389. Offsets were computed, not assumed: each record''s stored quote was located
+    in the fetched text of the shared lines by script. This record''s quote is on L31 and is on none of L62, L65,
+    L68 or L71, so it overlaps neither of theirs. No outcome word appears in this claim, deliberately: the arms''
+    correlation figures are CAT-349''s, CAT-350''s and CAT-389''s business, and CAT-389 records that this transcript
+    set did worse than its own predecessor on these data, so calling any arm the winner would be wrong. Whether
+    a comparison between an annotation and its own authors'' edit of it is neutral is this project''s judgement.
+    Two bounds already recorded elsewhere stay in force: CAT-350''s note holds the trimming figures that disagree
+    between the two coefficients, and CAT-389''s note records that no correlation for the earlier version of this
+    transcript set appears anywhere in this paper.
+
+    '
+- id: CAT-494
+  claim: 'The paper behind the chapter''s method-by-method annotation comparison introduces one of the methods it
+    compares as its own contribution, a tool for computing splicing profiles from transcript quantifications, and
+    applies that tool to each of the two human annotations whose effect it then measures.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC4536314
+    title: Leveraging transcript quantification for fast computation of alternative splicing profiles
+    authors: Alamancos, G. P.; Pagès, A.; Trincado, J. L.; Bellora, N.; Eyras, E.
+    journal: RNA
+    year: 2015
+    doi: 10.1261/rna.051557.115
+    bibkey: alamancos2015suppa
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L14,L49
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4536314#L14,L49
+    quote: In this article we describe SUPPA, a computational tool to leverage fast transcript quantification for
+      rapid estimation
+  confidence: high
+  note: 'tier: ownership of one of the methods in its own authors'' comparison. Written for CAT-352, which identifies
+    that tool as the one that lost most and attributes it to nobody. L14 is the introduction''s first-person statement
+    of what the paper contributes and L49 the methods line applying the tool to each annotation and naming the two
+    annotations. Shared line declared: L49 is also cited by CAT-352 and CAT-354. Offsets were computed, not assumed:
+    each record''s stored quote was located in the fetched text of the shared lines by script. This record''s quote
+    is on L14 and does not appear on L49, so it overlaps neither; of the other two, only CAT-354''s span is on L49.
+    The reading that a stake pointing against the reporters'' interest strengthens rather than weakens the result
+    is this project''s judgement, not the paper''s. A correction to the audit: it lists CAT-352 among the five records
+    whose claim contradicts its own note, and that is no longer true. The contradictions pass of 2026-12-04 rewrote
+    CAT-352''s claim so that the explanation is attributed to those authors and offered as a possibility, and its
+    note records the change. No claim edit is outstanding there.
+
+    '
+- id: CAT-495
+  claim: 'The study that reuses the consortium''s data to evaluate annotation strategies states that the human cell-line
+    long reads it benchmarks on were generated by that consortium, and five of its eight authors are on the consortium''s
+    author line: Francisco J. Pardo-Palacios, Nancy D. Denslow, Maite De Maria, Alejandro Paniagua and Ana Conesa.
+    The two papers'' affiliation blocks both open with the same institute of the Spanish National Research Council
+    at Paterna.
+
+    '
+  topic: benchmarks outside the consortium
+  source:
+    doc_id: PMC12047274
+    title: Evaluation of strategies for evidence-driven genome annotation using long-read RNA-seq
+    authors: Paniagua, A.; Agustín-García, C.; Pardo-Palacios, F. J.; Brown, T.; De Maria, M.; Denslow, N. D.; Mazzoni,
+      C. J.; Conesa, A.
+    journal: Genome Research
+    year: 2025
+    doi: 10.1101/gr.279864.124
+    bibkey: paniagua2025evidencedriven
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L4,L16
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12047274#L3,L4,L16
+    quote: Francisco J. Pardo-Palacios, Thomas Brown, Maite De Maria, Nancy D. Denslow, Camila J. Mazzoni, Ana Conesa
+  confidence: high
+  note: 'tier: authorship overlap between a benchmark and the later study that reuses its data. Written for CAT-313
+    and CAT-335, whose notes both state the five-of-eight overlap and neither of which carries a pointer to any
+    record that licenses it; the note audit confirms the overlap is outside CAT-337''s claim. L16 is the line stating
+    whose data the benchmark runs on, L3 the author line and L4 the first affiliation line; the corresponding lines
+    of PMC11543605 are its L3 and L4. The quoted span is the tail of this paper''s author line and omits Paniagua,
+    who appears first on it. The intersection was taken by hand: De Maria is written without the accent here and
+    De Maria with one on the consortium line, and the other four match character for character. No further name
+    matched. Neither document maps an individual author to an individual affiliation line, so the claim is about
+    what the blocks contain and the identification of persons is this project''s reading. That the study therefore
+    cannot be an outside test of the consortium''s filtering advice is this project''s judgement, and the advice
+    itself is CAT-030. CAT-315 and CAT-316 also rest on this paper and their notes point at CAT-337 for a two-author
+    overlap, which that record''s claim does cover; this is the separate, larger overlap.
+
+    '
+- id: CAT-496
+  claim: 'The tool that supplies the chapter with its worked example of a filtering threshold was built by a group
+    whose authorship runs into the consortium benchmark''s. Four of the eight names on that tool''s paper also appear
+    on the benchmark''s author line: Jonathan Göke, Yuk Kei Wan and Ying Chen written identically in both, and Andre
+    Sim, whom the benchmark''s line writes with a middle initial added. Whether a fifth, Joseph Jing Xian Lee, is
+    the benchmark''s Joseph Lee is not settled by either list.
+
+    '
+  topic: benchmarks outside the consortium
+  source:
+    doc_id: bio_b55d14c66e9f
+    title: Context-Aware Transcript Quantification from Long Read RNA-Seq data with Bambu
+    authors: Chen, Y.; Sim, A.; Wan, Y. K.; Yeo, K.; Lee, J. J. X.; Ling, M. H.; Love, M. I.; Göke, J.
+    journal: Nature Methods
+    year: 2023
+    doi: 10.1038/s41592-023-01908-w
+    bibkey: chen2023context
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L2
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_b55d14c66e9f#L2
+    quote: Ying Chen, Andre Sim, Yuk Kei Wan, Keith Yeo, Joseph Jing Xian Lee, Min Hao Ling, Michael I. Love
+  confidence: high
+  note: 'tier: authorship overlap between a tool and the benchmark that compared it. Read as a preprint; the byline
+    is at L2 of this document rather than L3, because it carries no journal line. Written for CAT-319, whose claim
+    is about the discovery threshold and names nobody and whose note had been raised to at least four with the residual
+    uncertainty left unciteable; CAT-320 and CAT-357 rest on the same paper. The benchmark''s author line is L3
+    of PMC11543605, and that paper''s own reference entry for this tool, at its L299, is first-authored by this
+    paper''s first author, which is recorded in CAT-490. The fifth name is deliberately left unresolved: the benchmark
+    writes Joseph Lee with no middle names and nothing in either document settles it, and this project does not
+    assert that a shared name string is one person. Still note-only on CAT-319 and not fixed here: how the threshold
+    was calibrated, by holding back one chromosome''s annotation and treating that as the standard, which is the
+    file''s only account of where the number comes from. It is recorded as a lead in this block because the line
+    that carries it was not read in this pass.
+
+    '
+- id: CAT-497
+  claim: 'The nanopore platform benchmark the chapter sets beside the consortium exercise shares its first and last
+    authors with the tool paper for one of the quantifiers that exercise compared, and four of its names with the
+    consortium''s own author line: Ying Chen, Yuk Kei Wan, Jonathan Göke and Andre Sim, the last of these written
+    on the consortium''s line with a middle initial added. Its first author and its last author are the first and
+    last authors of that tool''s paper.
+
+    '
+  topic: benchmarks outside the consortium
+  source:
+    doc_id: PMC11978509
+    title: A systematic benchmark of Nanopore long-read RNA sequencing for transcript-level analysis in human cell
+      lines
+    authors: Chen, Y.; Davidson, N. M.; Wan, Y. K.; Yao, F.; Su, Y.; Gamaarachchi, H.; Sim, A.; Patel, H.; Low,
+      H. M.; Hendra, C.; Wratten, L.; Hakkaart, C.; Sawyer, C.; Iakovleva, V.; Lee, P. L.; Xin, L.; Ng, H. E. V.;
+      Loo, J. M.; Ong, X.; Ng, H. Q. A.; Wang, J.; Koh, W. Q. C.; Poon, S. Y. P.; Stanojevic, D.; Tran, H. D.; Lim,
+      K. H. E.; Toh, S. Y.; Ewels, P. A.; Ng, H. H.; Iyer, N. G.; Thiery, A.; Chng, W. J.; Chen, L.; DasGupta, R.;
+      Sikic, M.; Chan, Y. S.; Tan, B. O. P.; Wan, Y.; Tam, W. L.; Yu, Q.; Khor, C. C.; Wüstefeld, T.; Lezhava, A.;
+      Pratanwanich, P. N.; Love, M. I.; Goh, W. S. S.; Ng, S. B.; Oshlack, A.; SG-NEx consortium; Iyer, N. G.; Yu,
+      Q.; Göke, J.
+    journal: Nature Methods
+    year: 2025
+    doi: 10.1038/s41592-025-02623-4
+    bibkey: chen2025sgnexbenchmark
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11978509#L3
+    quote: Ying Chen, Nadia M. Davidson, Yuk Kei Wan, Fei Yao, Yan Su, Hasindu Gamaarachchi, Andre Sim
+  confidence: high
+  note: 'tier: authorship overlap between a platform benchmark and both the consortium exercise it is read against
+    and a tool that exercise compared. Written for CAT-329 and CAT-330; CAT-330''s thirteen out of thirteen with
+    its two correlation figures is the result in this range most likely to be written down flat, and its note carried
+    the only provenance. Three author lines were compared, all at L3 except the tool''s, which is at L2 of bio_b55d14c66e9f:
+    this document, PMC11543605 and the tool paper. A corpus caution that bounds this record: this document''s L3
+    holds its author list twice, the second copy differing in order and in which names appear, so the quoted span
+    is taken from the head of the line where the two copies agree, and the last-author claim rests on the last name
+    in the line, Jonathan Göke, which both copies end with. Michael I. Love is on this list and on the tool''s and
+    is not on the consortium''s. The identification of persons from matching name strings is this project''s reading.
+    What this record does not carry: CAT-329''s claim still gives its counts without the annotation release they
+    were computed against. That release is in its note and no line of this document was read for it in this pass,
+    so it stays note-only and is not promoted or delegated to a lead here.
+
+    '
+- id: CAT-498
+  claim: 'The chapter''s framing review and one of its pieces of evidence share an author, and the evidence cites
+    the catalogue it assesses to papers carrying its own authors'' names. The comparison of the two human catalogues''
+    conflicting variant calls is first-authored by Adam Frankish, who is the second of the three authors of the
+    review setting out the chapter''s framing; and the two reference entries that comparison gives for the catalogue
+    it assesses carry J. Harrow, A. Frankish and J. M. Gonzalez, matching by surname and initials three names on
+    the comparison''s own byline, including its first and its last author.
+
+    '
+  topic: catalogues against each other
+  source:
+    doc_id: PMC4502323
+    title: Comparison of GENCODE and RefSeq gene annotation and the impact of reference geneset on variant effect
+      prediction
+    authors: Frankish, A.; Uszczynska, B.; Ritchie, G. R.; Gonzalez, J. M.; Pervouchine, D.; Petryszak, R.; Mudge,
+      J. M.; Fonseca, N.; Brazma, A.; Guigo, R.; Harrow, J.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/1471-2164-16-S8-S2
+    bibkey: frankish2015gencoderefseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L101,L102
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4502323#L3,L101,L102
+    quote: Adam Frankish, Barbara Uszczynska, Graham RS Ritchie, Jose M Gonzalez, Dmitri Pervouchine, Robert Petryszak,
+      Jonathan M Mudge
+  confidence: high
+  note: 'tier: authorship overlap between a comparison and the review that frames the question the comparison answers.
+    Written for CAT-365, whose claim attributes nothing, and it bears on CAT-386 and CAT-387, which carry that review
+    and say nothing from their side. The two author lines are at L3 of this document and of PMC12047247; L101 and
+    L102 are this paper''s reference entries for the catalogue. The paper describes that catalogue in the third
+    person throughout and nowhere calls it its own, so the second clause rests on the reference entries and not
+    on any first-person statement, and the step from matching name strings to the same people is this project''s
+    reading. The review''s third author, Ana Conesa, is also on the consortium benchmark''s author line and on both
+    classifier papers, recorded at CAT-486, CAT-495 and existing CAT-337; a chapter that leans on that review as
+    a neutral frame should say so.
+
+    '
+- id: CAT-499
+  claim: 'The head-to-head platform accuracy comparison the chapter quotes was reported by a team whose affiliation
+    block includes the manufacturer of one of the platforms compared, and whose last author is also on the consortium
+    benchmark''s author line. The block lists Pacific Biosciences of Menlo Park alongside several academic institutions.
+
+    '
+  topic: benchmarks outside the consortium
+  source:
+    doc_id: PMC13040695
+    title: A systematic benchmark of high-accuracy PacBio long-read RNA sequencing for transcript-level quantification
+    authors: Wissel, D.; Mehlferber, M. M.; Nguyen, K. M.; Pavelko, V.; Tseng, E.; Robinson, M. D.; Sheynkman, G.
+      M.
+    journal: Genome Biology
+    year: 2026
+    doi: 10.1186/s13059-026-03988-1
+    bibkey: wissel2026kinnexbenchmark
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L10
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13040695#L3,L10
+    quote: Pacific Biosciences, Menlo Park, CA USA
+  confidence: high
+  note: 'tier: provenance of a platform comparison, read from the affiliation block. Written for CAT-333 and CAT-334.
+    The claim is deliberately about the block and not about a person: this document, like every other checked in
+    this pass, gives no mapping from an individual author to an individual affiliation line, so naming which author
+    is the manufacturer''s employee would be this project''s inference and is not made here. L3 is the byline and
+    L10 the affiliation line. The last-author overlap is with L3 of PMC11543605, where Gloria M. Sheynkman appears,
+    written identically. The note on CAT-333 carries a mitigation this record does not: what was compared is a platform
+    and not a tool of the authors'' own, and a writer should state both halves or neither.
+
+    '
+- id: CAT-351
+  claim: 'A designed over-annotation experiment bounds the cost of surplus models for long reads: simulating 5 million
+    reads from 66 per cent of GENCODE v37 and then quantifying against the full release, so that the index carried
+    50 per cent more transcripts than the truth, cost LIQA about 1 per cent of its Spearman correlation, whereas
+    quantifying reads simulated from the whole release against half of it cost 10 per cent.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC8212471
+    title: 'LIQA: long-read isoform quantification and analysis'
+    authors: Hu, Y.; Fang, L.; Chen, X.; Zhong, J. F.; Li, M.; Wang, K.
+    journal: Genome Biology
+    year: 2021
+    doi: 10.1186/s13059-021-02399-8
+    bibkey: hu2021liqa
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L29
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8212471#L29
+    quote: The estimation accuracy is 10% lower when 50% less of the true annotation was used in the analysis
+  confidence: high
+  note: 'tier: method benchmark against simulated ground truth. The over-annotation result, ''nearly unchanged (1%
+    less)'', is on the same line; both are plotted in the paper''s Additional file 1 Fig. S4(E). This is the asymmetry
+    the chapter needs: for this tool, too many models cost roughly a tenth of what too few cost. LIQA is the authors''
+    own method and the figures are their own assessment of it; no other tool''s over-annotation numbers are given.
+
+    Shared anchor declared 2026-12-04 by the promotion pass: new record CAT-483 also cites L29, for the fact that
+    the over-annotation and under-annotation figures on this line are given for this tool alone while the other
+    methods'' results are referred to a supplementary figure. The two quotes were compared in the line''s own text
+    and do not overlap; CAT-483''s is the first-person sentence at L15 introducing the tool, and this record''s
+    is the under-annotation sentence near the end of L29. CAT-483 carries the ownership and the single-tool reporting,
+    this record the two magnitudes.
+
+    '
+- id: CAT-303
+  claim: "Annotation quality sets the ceiling: across the seven methods in that benchmark that accept a reference\
+    \ annotation, every one performed better as the completeness of the annotation rose, with one tool's precision\
+    \ swinging more than any other's with how good the supplied reference was; in nanopore data the sensitivity\
+    \ ranking crossed over at about 40 per cent completeness, one tool highest above that level and another highest\
+    \ below it. \n"
+  topic: quantification against identification
+  source:
+    doc_id: PMC11087464
+    title: Comprehensive assessment of mRNA isoform detection methods for long-read sequencing data
+    authors: Su, Y.; Yu, Z.; Jin, S.; Ai, Z.; Yuan, R.; Chen, X.; Xue, Z.; Guo, Y.; Chen, D.; Liang, H.; Liu, Z.;
+      Liu, W.
+    journal: Nature Communications
+    year: 2024
+    doi: 10.1038/s41467-024-48117-3
+    bibkey: su2024assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L51
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11087464#L51
+    quote: 'we observed that all methods exhibited improved performance with the increased annotation completeness
+
+      '
+  confidence: high
+  note: 'tier: method assessment against a simulated ground truth with the reference annotation deliberately degraded.
+    The cited line reports improvement without naming which metrics improved, pointing instead at two figure panels,
+    so this record says performance rather than naming precision and sensitivity together as it previously did.
+    Simulated Caenorhabditis elegans data from the authors'' own simulator under six platform error models. The
+    line gives the 40 per cent crossover and the rankings but no effect sizes; those are in the figures only. None
+    of the compared tools is the evaluating authors'' own.
+
+    Pointer added 2026-12-04 by the promotion pass, which found the audit''s reading of this record wrong in the
+    book''s favour: the species, the authors'' own simulator and the six error models are not note-only, because
+    existing record CAT-299 carries all three inside its claim, on the same paper. A chapter sentence using this
+    result should cite CAT-299 beside it rather than wait for a new claim. What stays note-only here is the absence
+    of effect sizes from the line, which is in the figure-only list this pass handed the writers.
+
+    '
+- id: CAT-500
+  claim: 'The authors of the transcript-set swap call their headline figure a matching rate and an overall agreement
+    rate. Their discussion gives it as what one annotation program produced when run with two different transcript
+    sets, puts that rate at 44 per cent for putative loss-of-function consequences, draws from the comparison the
+    importance of which transcript set is chosen, and adds that either set could have been restricted to exclude
+    low-confidence transcripts, which was not done there; the following line repeats the same figure as an overall
+    agreement rate while setting it beside the smaller disagreement between two programs.
+
+    '
+  topic: catalogues against each other
+  source:
+    doc_id: PMC4062061
+    title: Choice of transcripts and software has a large effect on variant annotation
+    authors: McCarthy, D. J.; Humburg, P.; Kanapin, A.; Rivas, M. A.; Gaulton, K.; The WGS500 Consortium; Cazier,
+      J. B.; Donnelly, P.
+    journal: Genome Medicine
+    year: 2014
+    doi: 10.1186/gm543
+    bibkey: mccarthy2014transcriptchoice
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L133,L134
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4062061#L133,L134
+    quote: Applying the same annotation software with different transcript sets saw a matching rate of 44% for putative
+      LoF annotations
+  confidence: high
+  note: 'tier: the source''s own characterisation of a figure the chapter quotes. Written so that the qualifier
+    on that figure lives in a claim rather than in a note, which is what this pass is for: the paper''s own words
+    for it are a matching rate and an overall agreement rate, and those are stronger than any paraphrase. A correction
+    to the note audit, and it matters because this was the audit summary''s one item said to be at risk at merge:
+    the qualifier was not lost. The audit''s appendix reports that CAT-362 was dropped and that nothing on CAT-131
+    carries its no-ground-truth sentence. Reading CAT-131''s note in full shows the rulings pass moved it there
+    in different words, and its closing sentences say that neither transcript set is a standard in this design,
+    that the figures bound reproducibility rather than accuracy, and that no sentence may read the 44 per cent as
+    an error rate for either set. A grep for the phrase the audit used finds nothing, which is how this was nearly
+    reported as a live loss; the lesson is the project''s own, that a failed string search is not absence. What
+    this record adds is that the qualifier is now citable instead of note-only. Two bounds. The lines do not say
+    that neither annotation is wrong, so this claim does not say it either; they say the comparison is between transcript
+    sets and report a rate of matching. And CAT-216 carries the warning that this figure must not be set against
+    the non-concordance rate from the later study, so a writer needs both records. Shared line declared: L134 is
+    also cited by CAT-132. Offsets were computed, not assumed: each record''s stored quote was located in the fetched
+    text by script, and this record''s quote is on L133, where CAT-132''s is not, so the two cannot overlap.
+
+    '
+- id: CAT-501
+  claim: 'The gene set for the consortium''s manatee validation was assembled in two steps, and the first was chosen
+    to succeed. Two genes were picked because a single isoform had been identified consistently across pipelines,
+    secreted phosphoprotein 1 and granzyme K, and the paper gives them as the pair by which it checked the approach
+    itself; six further genes were then picked from a conserved-gene database for having a role in immunity and
+    for varying in how many isoforms the pipelines predicted at them.
+
+    '
+  topic: validation of novel isoforms
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.; Hunt,
+      T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol, I.; Bostan,
+      H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani, S.; Herwig, R.;
+      Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.; Pertea, M.; Ritchie,
+      M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes, I.; Berry, A. E.; Capella-Gutierrez,
+      S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral, L.; Garcia-Reyero, N.; Götz, S.;
+      Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.; Menor, C.; Mestre-Tomás, J.; Mudge, J.
+      M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.; Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman,
+      L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth, I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.;
+      Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold, B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman,
+      G. M.; Mortazavi, A.; Conesa, A.; Brooks, A. N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L233,L235,L236
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L233,L235,L236
+    quote: we selected two genes for which a clear single isoform was consistently identified across pipelines
+  confidence: high
+  note: 'tier: the selection rule behind a validation gene set. Written for CAT-326, whose claim gives the validation
+    outcome without saying that part of the gene set was chosen on the ground that the pipelines already agreed.
+    L233 is the section heading that fixes this as the manatee experiment, L235 the two genes and the reason for
+    them, L236 the six and the reason for those. None of the three lines is cited by any record in the file. A discrepancy
+    a later pass must rule on, and the reason this claim counts no total: the audit reports these two as two of
+    the seven genes in that validation, and the arithmetic on these lines does not give seven. L235 and L236 describe
+    two genes plus six, while L143, which CAT-326 cites, speaks of seven genes with twenty-two primers against twenty-six
+    predicted transcripts. The lines read here do not say whether the two sets are the same experiment counted differently
+    or two different selections, so this record relates them in no way and states no total. Whether genes chosen
+    because the pipelines agreed should count towards a validation rate is a question for the chapter and not a
+    statement in the paper.
+
+    '
+- id: CAT-502
+  claim: 'What the consortium counts as a pipeline is a submission rather than a tool. Submitters chose the experimental
+    procedure they entered, which the paper defines as a pairing of library preparation with sequencing platform,
+    and the intron-chain consistency analysis counts the forty-seven entries for one human cell line as that many
+    pipelines, so a structure that only one of them reported may still have been reported by that same tool on other
+    data; the same analysis reports that many chains were found by all the pipelines once each preparation-and-platform
+    combination is taken on its own.
+
+    '
+  topic: benchmarks outside the consortium
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.; Loveland,
+      J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez, J. M.; Hunt,
+      T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski, A. D.; Birol, I.; Bostan,
+      H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke, J.; Hafezqorani, S.; Herwig, R.;
+      Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan, D.; Nip, K. M.; Pertea, M.; Ritchie,
+      M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong, B. Y.; Yang, C.; Barnes, I.; Berry, A. E.; Capella-Gutierrez,
+      S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez, J. M.; Ferrández-Peral, L.; Garcia-Reyero, N.; Götz, S.;
+      Hernández-Ferrer, C.; Kondratova, L.; Liu, T.; Martinez-Martin, A.; Menor, C.; Mestre-Tomás, J.; Mudge, J.
+      M.; Panayotova, N. G.; Paniagua, A.; Repchevsky, D.; Ren, X.; Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman,
+      L.; Smith, M. L.; Suner, M. M.; Takahashi, H.; Youngworth, I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.;
+      Hunter, M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold, B. J.; Vollmers, C.; Frankish, A.; Au, K. F.; Sheynkman,
+      G. M.; Mortazavi, A.; Conesa, A.; Brooks, A. N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L66,L105
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L66,L105
+    quote: While submitters could choose the type of experimental procedure (a combination of library preparation
+      and sequencing platform)
+  confidence: high
+  note: 'tier: definition of the unit a consistency analysis counts in. Written for CAT-305, whose claim says pipelines
+    without defining the word, and for CAT-306 and CAT-307. Any chapter sentence of the form that only one tool
+    found a structure is wrong, and nothing citable stopped it. L66 defines the experimental procedure a submitter
+    chose and L105 carries the forty-seven submissions and the per-combination re-analysis. Shared lines declared:
+    L105 is the whole anchor of both CAT-305 and CAT-306, and L66 is cited by CAT-490 in this block. Offsets were
+    computed, not assumed: each record''s stored quote was located in the fetched text of the shared lines by script.
+    This record''s quote is on L66, and neither CAT-305''s nor CAT-306''s span is on that line, so none of the three
+    can overlap. CAT-490''s quote is the invitation sentence on L65 and is likewise separate from this record''s
+    span on L66.
+
+    '
+- id: CAT-503
+  claim: 'The null result on annotation size has a sample and a denominator: RNA from the cytosolic fraction of
+    one human cell line, two biological replicates, and the 9,301 and 9,287 splicing events present under both annotations
+    which did not overlap any other event in the same replicate. On those events the variability between annotations
+    tracked neither the difference in how many transcripts entered the calculation nor the difference in how many
+    transcripts the gene carried, while the scatter between replicates under one annotation fell as the gene''s
+    mean expression rose.
+
+    '
+  topic: what an inclusion rule costs downstream
+  source:
+    doc_id: PMC4536314
+    title: Leveraging transcript quantification for fast computation of alternative splicing profiles
+    authors: Alamancos, G. P.; Pagès, A.; Trincado, J. L.; Bellora, N.; Eyras, E.
+    journal: RNA
+    year: 2015
+    doi: 10.1261/rna.051557.115
+    bibkey: alamancos2015suppa
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L30
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4536314#L30
+    quote: the 9301 (MCF7, replica 1) and 9287 (MCF7, replica 2) events that were found in both annotations
+  confidence: high
+  note: 'tier: sample, denominator and scope of a null result. Written for CAT-353, which states a null and gives
+    no denominator at all; a null with no sample size behind it is the easiest result in this range to overstate.
+    Its note put these figures on L30; CAT-353 itself cites L43, so L30 was uncited and no record in the file carried
+    them. The cell line is named on this line, as is a second line of cells for which the paper says similar results
+    were seen without showing them, so the scope is one cell line''s cytosolic RNA; what those lines are is a question
+    for whoever cites them and is not restated here from memory. The null itself is CAT-353''s finding, not a second
+    one: this record supplies the sample and the denominator it was measured on and adds the bound below. The final
+    clause comes off that same line and is what bounds the null: where expression is low, the scatter attributable
+    to the annotation is of the same order as the scatter between replicates, which the paper states and which a
+    chapter reading the null as nothing happening would miss.
+
+    '
+- id: CAT-504
+  claim: 'A public variant archive holds two further individuals whose pathogenic variants fall in the same added
+    stretch of that exon, and the population-variation archive records no loss-of-function variant there. The testing
+    laboratory also gave two reasons besides the annotation build: structural errors in the older assembly across
+    that region, and earlier publications about truncating variants past a particular residue. These authors set
+    the second aside, because the residue in question lies downstream of the variant.
+
+    '
+  topic: catalogues against each other
+  source:
+    doc_id: PMC7335342
+    title: 'Alternative transcripts in variant interpretation: the potential for missed diagnoses and misdiagnoses'
+    authors: Schoch, K.; Tan, Q. K. G.; Stong, N.; Deak, K. L.; McConkie-Rosell, A.; McDonald, M. T.; Goldstein,
+      D. B.; Jiang, Y. h.; Shashi, V.
+    journal: Genetics in Medicine
+    year: 2020
+    doi: 10.1038/s41436-020-0781-x
+    bibkey: schoch2020alttranscripts
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L27,L28
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7335342#L27,L28
+    quote: In ClinVar there are two other individuals with different pathogenic variants within this
+  confidence: high
+  note: 'tier: the full set of stated reasons behind a single clinical case, and the independent support for it.
+    Written for CAT-370, which carries only the annotation-build reason and so makes a single case look more one-sided
+    than the paper does. Shared anchor declared: this record cites L27 and L28, which is CAT-370''s whole anchor,
+    and this is the one genuine same-anchor pair in this block. Offsets were computed, not assumed: each record''s
+    stored quote was located in the fetched text of the shared lines by script. The two quotes are on different
+    lines of the pair: this record''s is on L27, about 820 characters into it, and CAT-370''s is near the start
+    of L28, so they cannot overlap and the findings differ. CAT-370 has been given the matching declaration in this
+    block. The second finding its note also holds, a re-analysis of forty-four genomes, is on neither cited line
+    and is not promoted here.
+
+    '
+- id: CAT-370
+  claim: 'A single case shows the dependence at the level of one reported variant: a de novo CDKL5 change lies in
+    an intron of the canonical NM_003159 transcript but in the coding part of exon 17 of the alternative NM_001323289.1,
+    which was added to RefSeq in April 2016 but had not reached the commercial laboratory''s annotation pipeline
+    when that laboratory ran the panel and the exome, and the same variant went unreported by a research re-analysis
+    because the matching Ensembl transcript was absent from the annotation build in use.
+
+    '
+  topic: annotation-dependence of a reported result
+  source:
+    doc_id: PMC7335342
+    title: 'Alternative transcripts in variant interpretation: the potential for missed diagnoses and misdiagnoses'
+    authors: Schoch, K.; Tan, Q. K. G.; Stong, N.; Deak, K. L.; McConkie-Rosell, A.; McDonald, M. T.; Goldstein,
+      D. B.; Jiang, Y. h.; Shashi, V.
+    journal: Genetics in Medicine
+    year: 2020
+    doi: 10.1038/s41436-020-0781-x
+    bibkey: schoch2020alttranscripts
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L27,L28
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7335342#L27,L28
+    quote: NM_001323289.1 was added to the NCBI RefSeq database in April 2016, but had not yet been added to the
+      commercial laboratory’s annotation pipeline
+  confidence: high
+  note: 'tier: single-patient case in which the annotation release determined whether a variant was reported. The
+    laboratory''s two further reasons for not reporting, assembly errors in that region of hg19 and prior literature
+    on truncating variants past a given codon, are on L28, and the second of them these authors reject as inapplicable.
+    Two further individuals in ClinVar carry pathogenic variants in the same extra region of exon 17 (L27). Chapter
+    10 owns clinical variant classification; what is recorded here is that the result followed the annotation build
+    rather than the data.
+
+    Shared anchor declared 2026-12-04 by the promotion pass: new record CAT-504 cites the same L27,L28 pair, for
+    the two further individuals in ClinVar, the absence of loss-of-function variants there in the population archive,
+    and the laboratory''s other two stated reasons with the authors'' rejection of one of them. Offsets were computed,
+    not assumed: each quote was located in the fetched text of the pair by script. The two spans are on different
+    lines - this record''s quote sits near the start of L28 and CAT-504''s about 820 characters into L27 - so they
+    cannot overlap.
+
+    '
+leads:
+- note: 'Fourteen notes in CAT-281 to CAT-393 say that a direction is quotable from the text and the magnitude behind
+    it is not, because the effect sizes are in figures, tables or supplements: CAT-303, CAT-341, CAT-342, CAT-343,
+    CAT-351, CAT-352, CAT-355, CAT-357, CAT-360, CAT-361, CAT-368, CAT-380, CAT-384 and CAT-388. SCHEMA''s fourth
+    hard rule forbids resting a claim on a figure; these quantities therefore stay out of reach, and no promotion
+    can produce them. Twelve of the fourteen are taken from the records'' notes and were not checked against their
+    papers in this pass; two were. CAT-388 was checked and belongs: its line states the direction with the word
+    marginally and gives no effect size. CAT-351 was checked and does not belong. Its two over-annotation and under-annotation
+    percentages are in the body text of PMC8212471 L29 and are already in its claim; what is in that paper''s Additional
+    file 1 Fig. S4(E) is the per-method detail, which is a different absence and is carried by CAT-483 in this block.
+    CAT-388 does belong: PMC8145802 L67 states the direction with the word marginally and gives no effect size,
+    the accuracy being read off percentile plots.
+
+    '
+  why: 'Handing the writers this list costs nothing, and it stops a paragraph being built around a quantity no record
+    can supply. It is a lead and not a claim because it is a property of this project''s records rather than a finding
+    in any paper.
+
+    '
+- note: 'CAT-331''s remaining gap could not be closed from any line read in this pass. Its note reports that the
+    text of PMC11543605 nowhere describes how the degraded annotation used in the quantification challenge was made,
+    sending the reader to a supplementary figure instead. L113, which this block cites as CAT-491, gives the tools,
+    the platforms, the simulators and the short-read control, and names no perturbation procedure; a within-document
+    grep for the usual words was not run exhaustively, so this is scoped as not found on the lines read rather than
+    as absent from the paper. Until it is found, the two multipliers are a direction with an unknown insult behind
+    them.
+
+    '
+  why: 'A multiplier with no stated size of perturbation is not interpretable, and the claim currently prints both
+    multipliers. If the methods or the supplementary text does state it, the record can be re-anchored; if not,
+    the chapter needs to say the perturbation size is not reported.
+
+    '
+- note: 'Two scoped absences the note audit lists as promotable are not promotable, and a later pass should not
+    be sent at them again. For CAT-282 it is that the corpus yielded neither a further round of the consortium exercise
+    nor any outside group''s re-analysis of what was submitted to it; for CAT-382 it is that no figure for the labour
+    or the unit cost of annotation curation turned up anywhere in the corpus. Both are absences in the corpus rather
+    than statements in any document, so nothing can be anchored and no quote exists to store, which is the same
+    reason a rule for the prose cannot become a claim. They already exist as leads 49 and 56 with their searches
+    scoped, which is the right home for them. What can be promoted nearby is the five-of-eight authorship overlap
+    in the sizeable re-use that does exist, and that is CAT-495 in this block.
+
+    '
+  why: 'The audit''s section 10 names these two among the four items needed before a writer is dispatched. Three
+    of the four are now claims; this one needs the chapter to carry the negative in its own voice as a statement
+    about what this project searched, with the searches named, rather than behind a citation.
+
+    '
+- note: 'CAT-319''s note is the only statement in the file of how the novel-discovery threshold it describes was
+    calibrated: by holding back one chromosome''s annotation and treating that as the standard. The line carrying
+    that statement in bio_b55d14c66e9f was not identified in this pass, which read only L2 of that document for
+    the author line. A short within-document grep with the case spelled out should find it, after which it is a
+    straightforward claim.
+
+    '
+  why: 'CAT-319''s claim presents the threshold as a single interpretable dial with a stated assumption. A dial
+    whose calibration exists only in a note invites a sentence treating that number as simply given.
+
+    '
