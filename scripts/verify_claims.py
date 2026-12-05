@@ -167,10 +167,20 @@ def fetch(doc_id: str, lines: str) -> str:
     # Labels to positions. Read one line either side too, because a quote can
     # be split across a line boundary by the extractor.
     off = first_label(doc_id) - 1
-    nums = sorted({n for x in nums for n in (x - 1, x, x + 1)})
-    chunks = []
-    for n in [x - off for x in nums if x - off >= 1]:
-        chunks.append(_read_line(doc_id, n))
+    # One line either side as well, because the extractor can split a quote
+    # across a line boundary. Those neighbours are speculative: on a one-line
+    # abstract they do not exist at all, so a miss on one is not a failed read.
+    wanted = sorted({n for x in nums for n in (x - 1, x, x + 1)})
+    chunks, got, last_err = [], 0, ""
+    for n in [x - off for x in wanted if x - off >= 1]:
+        try:
+            chunks.append(_read_line(doc_id, n))
+            got += 1
+        except RuntimeError as exc:
+            last_err = str(exc)
+    if not got:
+        raise RuntimeError(
+            f"no requested line of {doc_id} could be read ({lines}): {last_err}")
     return norm(" ".join(chunks))
 
 
@@ -198,6 +208,13 @@ def _read_line(doc_id: str, n: int) -> str:
     nothing, which is how the defect survived being "fixed" once already. A real
     read always carries an `L<number>:` label, so the label is the test, and the
     return code is checked as well for the throttled case.
+
+    This raises per line and `fetch` decides what that means, because a single
+    missing line is usually not a failure. `fetch` asks for one line either side
+    of the cited range on purpose, and on a one-line abstract those neighbours
+    do not exist: raising on the first of them took 12 of chapter 12's 137
+    claims from passing to failing when this check was first written this way.
+    A read has failed only when no requested line came back labelled.
 
     And it caches. A chapter's records cite the same paragraph from several
     records, and each line was being fetched once per record: on chapter 7 that
