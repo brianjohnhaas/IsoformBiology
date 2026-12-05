@@ -736,12 +736,54 @@ Four groups are undeclared on every side — all four are in the PRO-052 to PRO-
 stretch, the same records that carry no tier — plus the PRO-128/PRO-132 pair. Two
 further relationships are one-sided.
 
+**The whole of `bio_ea2f2a326e66`, audited per line**, since the coordinator
+reports a six-record group on it. Every record in the file that cites this
+document: L24 (PRO-059, PRO-060), L28 (PRO-061, PRO-062, PRO-305), L41
+(PRO-052, PRO-056, PRO-057), L46 (PRO-058), L51 (PRO-283, PRO-284), L52
+(PRO-284), L53 (PRO-284), L63 (PRO-295), L79 (PRO-284), L147 (PRO-305), L168
+(PRO-295), **L242 (PRO-053, PRO-054, PRO-055, PRO-291, PRO-292, PRO-293)** and
+L243 (PRO-294). **No block-B record is on L242**: that six-record group is three
+from block A and three from block F, so the pairs that cross it are invisible to
+both of those reviewers and belong to the cross-block matrix pass. The three
+groups touching this block are L24, L28 and L41, all reported above.
+
 **One cross-block error to hand on.** PRO-305's note says "Shares document with
 PRO-062 but not its line." PRO-305's `lines:` is `L28,L147`, and L28 is exactly
 PRO-062's line. The relationship is still legitimate, since PRO-305's quote sits
 on L147 and the spans cannot overlap, but the note states the opposite of the
 record's own anchor, and a reviewer meeting PRO-305 first would be told there is
 nothing to check.
+
+## Two records elsewhere already hold PRO-060's missing qualifier
+
+Prompted by the coordinator's note about this document, I looked at every record
+on it, and the two on L51 bear directly on my PRO-060 finding.
+
+**PRO-283** (block F) claims, from L51, that "every Huntington's and every
+Parkinson's section examined was positive and two of three Alzheimer's sections
+were", with control sections minimal, and tiers it as "isoform-selective
+antibody staining in human post-mortem tissue, no perturbation". That is exactly
+the qualifier PRO-060 drops when it says the increase "was confirmed in human
+post-mortem brain from three different neurodegenerative diseases". So the fix
+for PRO-060 is a **cross-reference to PRO-283**, not a new note: the fact is
+already recorded, anchored and tiered.
+
+It also means the file holds two records about one human result at two different
+strengths, PRO-060 on the abstract line and PRO-283 on the results line, with
+nothing on either saying so. A digest that carries PRO-060 and not PRO-283 will
+state the stronger version, and the two records sit in different review blocks.
+
+**PRO-284** (block F) settles the caption question I withdrew. Its whole subject
+is that the Alzheimer denominator cannot be settled from this source: the text
+implies three sections, both human-tissue figure legends give n = 2 AD, and it
+records that the immunohistochemistry method at L79 and the immunofluorescence
+method at L81 name no donor or section count, and that the supplement was
+searched for a donor table and holds none. I had withdrawn "the captions
+disagree with the body" because I had not opened L79, L81 or the supplement;
+that was the right standard for my own evidence, but the conflict is real and
+another record documents it with the lines I had not read. PRO-283 and PRO-284
+declare their L51 relationship **on both sides**, which is the pattern the four
+undeclared groups above should follow.
 
 ## Notes the chapter will need, by `SCHEMA` kind
 
@@ -827,7 +869,11 @@ instance of the chapter's own warning"; PRO-134's "penalty".
 7. I wrote that PRO-060's figure captions "disagree with the body" on the AD
    cohort. The body counts sections and the captions give n; neither line says
    whether the captions count cases or sections, so I withdrew the disagreement
-   and left the counts as caption-only, which is the point that matters. Same
+   and left the counts as caption-only, which is the point that matters. **Then
+   half-restored it:** PRO-284 is a record whose whole subject is that conflict,
+   and it reports the method lines L79 and L81 and the supplement as holding no
+   donor count. The conflict is real; my withdrawal was right about my own
+   evidence and wrong about the source, and the section above says so. Same
    move on PRO-060's tier: my first draft put "two to three cases" into the tier
    text, taking a number from a caption while this report faults PRO-124 for
    exactly that.
@@ -852,3 +898,8 @@ instance of the chapter's own warning"; PRO-134's "penalty".
 12. PRO-106's finding said the claim "contradicts its own note". Softened to an
     ambiguity, since "already known" can be read as "known from the primary
     screen", which is what the note describes.
+13. I reported PRO-060's missing qualifier as a note the chapter needs. It is
+    already a record: PRO-283 states the two-of-three Alzheimer result from L51
+    with its own tier. The remedy is a cross-reference, not a new note, and the
+    finding is better stated as two records describing one human result at two
+    strengths across two review blocks.

@@ -199,25 +199,45 @@ does not mean unpublished.
 preprint, and chapter 10 rests a large share of its argument on it: VAR-004,
 VAR-006, VAR-007, VAR-008 and VAR-024 were all read from preprint lines.
 
-**Sixteen sources were read in one version and are cited as another.** The
-record and the bibliography carry a journal DOI, but the lines read were a
-preprint: `abood2024longread`, `alkhafaji2024highthroughput`,
-`buhring2024moypd1`, `capella2020heh1`, `chen2023context`, `cohen2025whole`,
-`dong2022selfavoidance`, `dressano2020irr`, `dscam2021splicingbias`,
-`james2024rve2`, `kerry2024rps24hypoxia`, `kim2022brflc2`,
-`magadi2025rps24`, `patowary2024neocortexisoforms`,
-`rolfs2021proteoformclass` and `tung2019quantifying`.
+**58 sources were read in one version and are cited as another.** The
+record and the bibliography carry a journal name and a journal DOI, but the
+lines read were a preprint. **This list is generated, not maintained by hand**,
+by the snippet below:
 
-`magadi2025rps24` was moved here from the preprint-only list on 2026-12-05, by a
-chapter 11 reviewer that checked the list against the bibliography rather than
-trusting it. Its records carry the Brain 2026 DOI with `preprint: true`, because
-the lines read are the preprint's, and the bibliography emits `@article`. So the
-earlier listing was doubly wrong: it said the prose must not call the work
-published, when it is, and it said the bibliography emits `@misc`, which it does
-not. **This file is a description of the corpus and goes stale when records
-change**, which is the second time today that has mattered: a chapter 10
-corrections agent read a sentence here as a requirement when it was a
-description. Five of those carried no `preprint: true` flag until
+`abood2024longread`, `alkhafaji2024highthroughput`, `ang2023cd20utr`,
+`bowles2022maptexon2`, `buhring2024moypd1`, `calviello2020orfquant`,
+`capella2020heh1`, `chang2025isoform`, `chen2023context`,
+`cohen2025whole`, `dai2025precision`, `deutsch2026ncorfpeptides`,
+`dong2022selfavoidance`, `dressano2020irr`, `drexler2020nanocop`,
+`dscam2021splicingbias`, `feng2023dhx15`, `fiszbein2022hybridexons`,
+`floor2016tripseq`, `gelfond2011rankchange`, `guan2021irgdaso`,
+`hagemannjensen2020smartseq3`, `hukku2021probabilistic`, `iakovlev2021exclusive`,
+`islam2026ezh2`, `james2024rve2`, `jerber2021populationscale`,
+`kerry2024rps24hypoxia`, `khokhar2026splicingnoise`, `kim2022brflc2`,
+`kimhellmuth2020celltype`, `lambourne2025tfisoforms`, `lee2021selective`,
+`magadi2025rps24`, `mostafavi2023systematic`, `mudge2022riboseqorfs`,
+`navid2026nagnagvariants`, `orchard2025crosscohort`, `patowary2024neocortexisoforms`,
+`rebboah2021lrsplitseq`, `rolfs2021proteoformclass`, `sangaram2024spotless`,
+`scheller2023jaccard`, `seddighi2024crypticpeptides`, `serpina12025stressapa`,
+`silva2026maptsmc`, `smith2023splicebenchmark`, `svensson2020droplet`,
+`testa2026paqu`, `tico2026selenoproteins`, `trans2018omnigenicinheritance`,
+`tung2019quantifying`, `wadugu2020u2af1haploessential`, `walker2023application`,
+`wan2021srsf1kras`, `wen2024crossancestry`, `workman2019nanopore`,
+`zheng2024hnrnpm`.
+
+**It was a hand-kept list of fifteen until 2026-12-05, when two chapter 11
+reviewers checked it against the records.** One found a source sitting in the
+preprint-only list whose records carry a journal DOI and whose bibliography
+entry is an `@article`, so the file was telling writers not to call published
+work published. The other found four more absent from the file entirely. The
+real count was 58.
+
+A hand list of fifteen against a real 58 is worse than no list, because it
+implies the other 43 are clean. So the list is now regenerated rather than
+appended to, and anyone who adds a preprint-read record should re-run the
+snippet rather than edit the names.
+
+Five of those carried no `preprint: true` flag until
 2026-11-22, so the list regenerates only with the check below rather than from
 the flag alone:
 
