@@ -150,6 +150,53 @@ def first_label(doc_id: str) -> int:
     return _FIRST_LABEL[doc_id]
 
 
+def line_numbers(lines: str) -> list[int]:
+    """'L12-L18' or 'L12,L14' to [12..18] or [12, 14]."""
+    nums: list[int] = []
+    for part in lines.replace("L", "").split(","):
+        part = part.strip()
+        if not part:
+            continue
+        if "-" in part:
+            a, b = part.split("-", 1)
+            nums.extend(range(int(a), int(b) + 1))
+        else:
+            nums.append(int(part))
+    return nums
+
+
+def grep_quote_lines(doc_id: str, quote: str) -> list[int] | None:
+    """Which line labels does `paperclip grep -n` put this quote on?
+
+    This exists because **`paperclip cat --lines N-N` and `paperclip grep -n` do
+    not always agree on line numbers within one document.** On the FDA label
+    `fda_bc9a956fb517` the two agree up to about line 1000 and then drift by
+    one, so `cat --lines 1331-1331` returns the text labelled `L1332`. A record
+    anchored with grep therefore fails a verifier that reads with cat, through
+    no fault of the record.
+
+    Two records were found that way on 2026-12-05, and only because the quote
+    test had stopped reading one line either side: the padding had been quietly
+    compensating for the drift. So the padding was covering two different
+    things, a quote split across a line boundary and a corpus addressing bug,
+    and removing it exposed the second.
+
+    `paperclip grep` cannot match a pattern containing parentheses, so the
+    longest parenthesis-free run of the quote is used as the locator. Returns
+    None when no usable locator exists or the grep found nothing.
+    """
+    runs = [s.strip() for s in re.split(r"[()]", quote)]
+    locator = max(runs, key=len) if runs else ""
+    if len(locator.split()) < 4:
+        return None
+    res = subprocess.run(
+        ["paperclip", "grep", "-n", "-F", locator,
+         f"{corpus_root(doc_id)}/{doc_id}/content.lines"],
+        capture_output=True, text=True, timeout=180)
+    hits = [int(x) for x in re.findall(r"^L(\d+):", res.stdout, re.M)]
+    return hits or None
+
+
 def fetch(doc_id: str, lines: str, pad: bool = True) -> str:
     """Return the text of the cited lines. `lines` is 'L12-L18' or 'L12,L14'.
 
@@ -164,16 +211,7 @@ def fetch(doc_id: str, lines: str, pad: bool = True) -> str:
     padding-only match as a defect to be fixed by widening `lines:`, which is
     what the record should have said in the first place.
     """
-    nums: list[int] = []
-    for part in lines.replace("L", "").split(","):
-        part = part.strip()
-        if not part:
-            continue
-        if "-" in part:
-            a, b = part.split("-", 1)
-            nums.extend(range(int(a), int(b) + 1))
-        else:
-            nums.append(int(part))
+    nums = line_numbers(lines)
     if not nums:
         return ""
     off = first_label(doc_id) - 1
@@ -362,9 +400,20 @@ def main() -> int:
                         # Only now allow the neighbours, and say so if that is
                         # what made it match: the record is under-specified.
                         if quote in fetch(doc_id, lines):
-                            fails.append(
-                                "quote matches only with an uncited neighbouring "
-                                f"line; widen lines: beyond {lines}")
+                            # Either the record is under-specified, or `cat` and
+                            # `grep` disagree on this document's line numbers.
+                            # Ask grep, which is what the record was anchored
+                            # with, before calling it a defect.
+                            hits = grep_quote_lines(doc_id, quote)
+                            cited = set(line_numbers(lines))
+                            if hits is None:
+                                fails.append(
+                                    "quote matches only with an uncited "
+                                    "neighbouring line, and grep cannot locate "
+                                    f"it to confirm; check by hand against {lines}")
+                            elif not (set(hits) & cited):
+                                fails.append(
+                                    f"quote is at L{hits[0]}, record cites {lines}")
                         else:
                             fails.append("QUOTE NOT FOUND in cited lines")
                 except Exception as exc:  # noqa: BLE001

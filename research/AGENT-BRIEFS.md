@@ -65,6 +65,34 @@ Two reviewers on 2026-12-05 were handed the wrong section each. Both said so in
 their first paragraph, reviewed their own block, and verified the named section
 anyway. That is the right response, and it is the reason the error cost nothing.
 
+### `paperclip cat` and `paperclip grep` can disagree on line numbers
+
+In the same document. On the FDA label `fda_bc9a956fb517` the two agree up to
+about line 1000 and then drift by one: `cat --lines 1331-1331` returns the text
+labelled `L1332`, while `grep -n` puts that text at `L1331`.
+
+**So a record anchored with grep can fail a verifier that reads with cat**,
+through no fault of the record. Two did on 2026-12-05. They were only visible
+because the quote test had stopped reading one line either side of each cited
+line: that padding exists for quotes split across a line boundary, and it had
+been quietly compensating for the addressing drift as well. Removing one cover
+exposed the other.
+
+Two practical consequences:
+
+- **When a quote will not verify on the line you anchored it to, grep for it
+  before you move the anchor.** If grep puts it where the record says, the
+  record is right and the read is wrong. Moving the anchor to match a bad read
+  would make the record cite a line that does not carry its quote.
+- **A failed read is not a finding**, which is the same lesson as the
+  truncation count: eight wrong conclusions in this project came from treating
+  a read as evidence of absence.
+
+And the paths differ by kind. Papers are at `/papers/<id>/content.lines`, FDA
+documents at `/fda/<id>/...`, trials at `/trials/`, proteins at `/proteins/`.
+A paper path on an FDA document gives "Document not found", which looks like
+the document is absent from the corpus and is not.
+
 ### Check that every line you cite is a line you actually opened
 
 Extract every document-and-line label from the fields you changed, and diff that
