@@ -373,11 +373,7 @@ long end [@agarwal2021landscape]. That long end is not a property of neurons as
 a block. In one method's analysis of 10x Visium data from adult mouse brain,
 the average 3' UTR length index varied between neuronal clusters
 [@kang2023infernape]. The unit there is a spot carrying a transferred label,
-not a cell. In a human neuroblastoma line driven with retinoic acid and
-brain-derived neurotrophic factor, poly(A) site usage changed significantly at
-118 genes. Of those, 110, or 93 per cent, lengthened the 3' UTR
-[@kiltschewskij2023extension]. That last is a pooled culture of a cancer line
-and not neurons in tissue.
+not a cell. 
 
 Analysing 474 human and mouse cell types, the authors report that the dominant
 3' UTR isoform switches in 60 per cent of human genes in at least one cell type
@@ -469,7 +465,13 @@ intronic sites, so their later analyses used 3' UTR events only
 calls against bulk RNA-seq of cell types sorted from the same embryonic mouse
 cortex. Of the intronic poly(A) sites MAAPER had called there, 55.1 per cent
 showed no reads at all in a 40-base window upstream of the site, against 10.3
-per cent of the 3' UTR sites it called [@kang2023infernape].
+per cent of the 3' UTR sites it called [@kang2023infernape]. The two bylines
+are different groups, their one shared surname resolving to two different
+people [@kang2023infernape; @li2021maaper]. What the audit covered was output
+the auditors generated themselves by running the rival tool at default
+parameters, and it closes by stating that their own tool identifies
+biologically robust changes while the rival is sensitive in detection
+[@kang2023infernape].
 
 Intronic isoform use still varies by cell type, measured by 3' end sequencing
 rather than single-cell sequencing. At least one intronic polyadenylation
@@ -492,11 +494,10 @@ divides them in two. One kind calls peaks on piled-up read ends, with no prior
 list of sites. The other leans on an existing poly(A) site annotation. It keeps
 only the peaks that annotation confirms, or filters annotated sites for read
 support [@bi2026benchmarking]. Such an annotation is itself a built object. One
-widely used atlas was rebuilt from 10x Genomics single-cell data, using only
-reads with a non-templated poly(A) tail and clustering closely spaced cleavage
-sites into one. Its authors judged single-cell data too sparse to quantify site
-usage robustly in individual cells. They pooled samples by tissue of origin and
-published tissue-level catalogues instead [@moon2024polyasite].
+widely used atlas was rebuilt from 10x Genomics single-cell data, and its
+authors judged single-cell data too sparse to quantify site usage robustly in
+individual cells. They pooled samples by tissue of origin and published
+tissue-level catalogues instead [@moon2024polyasite].
 
 Reading the cleavage site off the read itself is the direct route, and a rare
 one. Fewer than 15 per cent of read-2 alignments in that benchmark's single-end
@@ -510,10 +511,7 @@ A-rich stretch downstream, and those authors, writing in a preprint, warn that
 removing such sites too aggressively discards real ones [@zhao2024guidelines].
 In one study's intronic quality control, a peak was discarded when seven
 consecutive adenines lay between 1 and 200 nucleotides downstream of its 3'
-edge [@qiang2024lymphoid]. On 10x Chromium 3' libraries, polyApipe flagged
-about a fifth of its own peaks as mispriming products, and those authors kept
-them because the flagged peaks intersected annotated sites
-[@chamberlin2024avidity].
+edge [@qiang2024lymphoid]. 
 
 Put one input through several of these tools and the outputs barely overlap.
 Across 25 real 3'-tag datasets, and after pooling calls lying within 24
@@ -528,32 +526,51 @@ differential polyadenylation between radial glia and neurons, and Infernape
 reported 581. Yet 544 of Infernape's 581 appeared in MAAPER's list, while 4592
 of MAAPER's were called by none of the five other methods tested
 [@kang2023infernape]. One list nearly containing the other is not two lists at
-odds. Two methods sit a factor of roughly twenty apart on how many terminal
-exons change length on T cell activation. That comparison reanalysed the mouse
-dataset of Pace and colleagues, processed with Cell Ranger (see @sec-sc-apa).
-SCUREL found 261 of 9099 tested terminal exons changed, and scAPA, on the same
-cells as those authors annotated them, found 14. On mouse spermatogenesis data
-the two agreed on direction and differed only in scale, 2060 terminal exons
-against 171 events [@burri2021shortening].
+odds. That comparison was run by the group presenting the newer tool, which
+states that it ran MAAPER and four other methods itself at default parameters
+[@kang2023infernape]. Only one side of the disagreement was settled by eye.
+Those authors inspected coverage plots and junction reads for the events their
+own tool found and the rival missed and judged them real, while the 5161 the
+rival called and theirs did not were sorted against their own pipeline's
+criteria [@kang2023infernape]. Two methods sit a factor of roughly twenty apart
+on how many terminal exons change length on T cell activation. That comparison
+reanalysed the mouse dataset of Pace and colleagues, processed with Cell Ranger
+(see @sec-sc-apa). SCUREL found 261 of 9099 tested terminal exons changed, and
+scAPA, on the same cells as those authors annotated them, found 14. The 868
+shifts of @sec-sc-apa come from that same published study, where the cells were
+clustered as its original publication had them [@shulman2019celltype], while
+this comparison's authors annotated them again [@burri2021shortening]. The gap
+is between a method its reporters built and a method they ran. Those authors
+also altered that method's duplicate-removal step before running it, and do not
+say what the change did to the counts [@burri2021shortening]. On mouse
+spermatogenesis data the two agreed on direction and differed only in scale,
+2060 terminal exons against 171 events [@burri2021shortening].
 
 Each of these evaluations scores the calls against a stand-in for the truth,
 and the stand-ins are not one quantity. One is the canonical poly(A) signal in
 the 50 nucleotides upstream. Over 80 per cent of the sites scraps, polyApipe,
 scUTRquant and MAAPER called on human and mouse data were signal-supported.
 scAPA, SCAPE and Infernape returned a lower signal-supported proportion than
-those four [@bi2026benchmarking]. A second is a sequence-based classifier,
-applied in the same benchmark to the sites one method found alone and no
-annotation confirmed. Over 62 per cent of those from SCAPE and from scAPA
-carried no poly(A) signal, and only about 20 per cent scored positive. Over 52
-per cent of polyApipe's carried a signal [@bi2026benchmarking]. A third,
-reported in a preprint, is concordance with a reference merged from PolyA_DB,
-PolyASite 3.0 and GENCODE v44, on spatial data from several human tissues.
-There scAPAtrap called the most sites, and only about 75 per cent of them
-matched that reference. SCAPE called slightly fewer, and over 90 per cent of
-its sites matched [@jiang2025spatialapa]. The two readings of SCAPE do not
-contradict each other. The classifier figure covers only sites no other method
-called and no annotation held, and the concordance figure covers every site it
-called.
+those four [@bi2026benchmarking]. A second, reported in a preprint, is
+concordance with a reference merged from PolyA_DB, PolyASite 3.0 and GENCODE
+v44, on spatial data from several human tissues. There scAPAtrap called the
+most sites, and only about 75 per cent of them matched that reference. SCAPE
+called slightly fewer, and over 90 per cent of its sites matched
+[@jiang2025spatialapa]. Two other evaluations read that tool the other way. The
+same benchmark's own guidance calls its false-positive rate high and recommends
+polyApipe instead [@bi2026benchmarking], and a separate group scoring six
+callers against a long-read ground truth found it trading precision for recall
+on spatial sections [@zhao2024guidelines]. The three figures are three
+different quantities.
+
+Every figure this section takes from that benchmark rests on one piece of its
+own machinery. It annotated and harmonised every method's calls with movAPA,
+and built its reference sets with the same tool [@bi2026benchmarking]. That
+tool is distributed from a GitHub organisation account named BMILAB
+[@movapa2021dynamics], which is the account the benchmark deposits its own code
+under, and one of the ten tools it ranks is published from there as well
+[@bi2026benchmarking; @scapatrap2021singlecell]. The benchmark declares no
+conflict of interest.
 
 One of the stand-ins is an experiment. Of 581 genes one single-cell method
 called as differentially polyadenylated between radial glia and neurons, 104
@@ -632,6 +649,16 @@ surviving bimodality as a difference between cell types or subtypes
 [@buenabadnajar2020coverage]. @sec-exclusive-choice holds two genes whose
 per-cell pattern tracks a cell-state covariate instead.
 
+The two sides of that dispute are not two sets of people. Nir Yosef is second
+of the three authors of the coverage-artefact paper
+[@buenabadnajar2020coverage] and eighth of the eighteen on the 2013 report it
+disputes [@shalek2013bimodality]. That paper's introduction names the 2013
+report first among four studies it argues against, and its methods list the
+2013 study's own dendritic cells among six public datasets it reanalysed
+[@buenabadnajar2020coverage]. On those cells its own filters cut the bimodal
+count from 51 of 149 exons to one of the 27 exons retained
+[@buenabadnajar2020coverage].
+
 The report that first found bimodal splicing in single cells had run a depth
 control of its own. It restricted itself to 89 alternatively spliced exons.
 Their population inclusion lay between 0.2 and 0.8, and their host genes
@@ -701,7 +728,13 @@ both alleles. The Pcdh-alpha exons in those same cells were monoallelic and
 combinatorial, and the Pcdh-gammaA and gammaB exons likewise mixed. Those
 authors sum that up as monoallelic regulation sitting beside biallelic
 regulation in clusters whose variable exons splice onto the same constant exons
-[@pcdh2006allelicgeneregulation].
+[@pcdh2006allelicgeneregulation]. Those two reports are one group's work. A
+later single-Purkinje-cell protocadherin study calls both of them its own
+authors' previous analysis, and its reference list prints the two bylines with
+four names in common, Yagi last on each [@hirano2012pcdhbetasingleneuron]. The
+2006 abstract frames itself as a continuation, saying that monoallelic and
+combinatorial expression had already been found in single Purkinje cells for
+the alpha isoforms [@pcdh2006allelicgeneregulation].
 
 Across published mouse single-cell datasets of at least a hundred cells per
 type, that exclusivity is real but partial. A somatosensory neuron expressed on
@@ -823,11 +856,16 @@ intron-retaining transcripts among differential markers of the infarct and
 border zones against 1,612 in the remote zones, an odds ratio of 1.73. Two
 novel antisense isoforms of a cardiac actin gene were assigned mainly to
 cardiomyocytes [@boileau2022fulllength]. That attribution is a model's output,
-as @sec-spatial-resolution sets out. Isoform-level clustering of Visium spots
-on a maize embryonic shoot split a cluster that gene-level clustering of the
-same spots had treated as one. The embryonic vein cluster divided in two, along
-isoforms of a cell-wall gene and an auxin transporter gene
-[@kong2026profiling]. Human tumour sections have been measured this way as
+as @sec-spatial-resolution sets out. That contrast with mouse brain is not
+between two unconnected groups. Christoph Dieterich is last of the heart
+paper's eight authors [@boileau2022fulllength] and eighteenth of the brain
+atlas's thirty, where Hagen Tilgner is last. The brain atlas also lists the
+same Heidelberg section of bioinformatics and systems cardiology that heads the
+heart paper's affiliations [@joglekar2021spatially]. Isoform-level clustering
+of Visium spots on a maize embryonic shoot split a cluster that gene-level
+clustering of the same spots had treated as one. The embryonic vein cluster
+divided in two, along isoforms of a cell-wall gene and an auxin transporter
+gene [@kong2026profiling]. Human tumour sections have been measured this way as
 well. The framework above, in the same preprint, mapped spatial transcript
 usage across 24 human glioma samples, finding 306 spatially variably processed
 genes in 11 long-read samples and 2,828 in 13 short-read ones
@@ -860,9 +898,18 @@ The unit of a barcoded spatial measurement is the spot. Spatial isoform
 transcriptomics on a 10x Visium slide of one mouse olfactory bulb section
 resolved a median of 1,917 UMIs and 974 distinct isoforms per 55-micrometre
 spot [@lebrigand2023spatial]. A 55-micrometre spot is larger than the average
-mouse brain cell, as the developers of a single-cell-resolution method state.
-A Visium isoform measurement is therefore a pseudo-bulk reading over several
-cells, which may belong to several cell types [@michielsen2026spatial].
+mouse brain cell, as the developers of a single-cell-resolution method state. A
+Visium isoform measurement is therefore a pseudo-bulk reading over several
+cells, which may belong to several cell types [@michielsen2026spatial]. One
+laboratory stands behind much of this. The paper supplying that per-spot median
+reported the olfactory bulb preparation and two coronal sections in one
+publication [@lebrigand2023spatial]. The reanalysis behind the larger gene
+count in @sec-spatial took those coronal samples from it [@su2025splisosm], and
+the long-read mixing results of @sec-bimodality rest on that group's embryonic
+brain cells and its olfactory bulb slice [@fu2025longcell]. Both are reanalyses
+of that material, so what repeats there is the material and not the analysis.
+The imaging preprint of @sec-imaging is a different case, because it presents
+the spot-based method as its own authors' earlier work [@mcandrew2026imaging].
 
 Two newer platforms these authors name barcode more finely without settling the
 question. Stereo-seq barcodes at a 500-nanometre pitch and Visium HD at 2
