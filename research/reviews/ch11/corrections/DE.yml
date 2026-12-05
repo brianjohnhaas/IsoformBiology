@@ -1,0 +1,645 @@
+claims:
+- id: PRO-185
+  claim: The reference catalogue of frames outside the annotation grew from 7,264 to 28,359 once length and
+    start-codon filters were lifted and nine studies were pooled, and of those 28,359 only 10,127 carried translation-signature
+    scores in the same range as canonical coding sequences, all mapped onto GENCODE v45.
+  topic: frames the annotation missed - the catalogue and its quality subset
+  source:
+    doc_id: PMC13010147
+    title: An expanded reference catalog of translated open reading frames for biomedical research
+    authors: Chothani, S.; Ruiz-Orera, J.; Tierney, J. A. S.; Swirski, M. I.; Tjeldnes, H.; Kok, L. W.; Clauwaert,
+      J.; Deutsch, E. W.; Alba, M. M.; Aspden, J. L.; Baranov, P. V.; Bazzini, A. A.; Bruford, E. A.; Brunet,
+      M. A.; Cardon, T.; Carvunis, A. R.; Casola, C.; Choudhary, J. S.; Dean, K.; Faridi, P.; Fierro-Monti,
+      I.; Fournier, I.; Frankish, A.; Gerstein, M.; Hubner, N.; Jiang, Y.; Kellis, M.; Martinez, T. F.; Menschaert,
+      G.; Ni, P.; Orchard, S.; Roucou, X.; Rozowsky, J.; Salzet, M.; Siragusa, M.; Slavoff, S.; Ternette, N.;
+      Vizcaino, J. A.; Wacholder, A.; Wu, W.; Xie, Z.; Yang, Y. T.; Moritz, R. L.; Valen, E.; Mudge, J.; van Heesch,
+      S.; Prensner, J. R.; Rackham, O. J. L.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag234
+    bibkey: chothani2026ncorfcatalog
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L86,L92,L95,L98
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13010147#L86,L92,L95,L98
+    quote: a subset of 10 127 out of 28 359 ncORFs as the “Primary” set
+  confidence: high
+  figure_idea: 'The catalogue as nested sets: all pooled candidate frames, the comprehensive set, and the primary
+    set whose translation signatures match canonical coding sequence, with the GENCODE release labelled on
+    the figure.'
+  note: 'tier: construction of a reference catalogue with a stated quality criterion. The lifted filters are
+    described at L86 and L92, the pooling of nine studies in the body at L95, where seven earlier datasets
+    are joined by two new ones, and the counts and the GENCODE release at L92. The Figure 1 caption at L96
+    states the same count of studies and is no longer carrying it. L98, now also cited, says how many of the
+    original frames survive into the larger set and how many are new, and names five of the nine studies as
+    the ones that predicted non-AUG frames, so the larger set does not contain all of the earlier one; the
+    survival and newly-added counts are a missing fact and belong in a claim rather than in this note. The
+    7,264 figure is the frame set that PRO-186 to PRO-192 test against peptide evidence, and this paper shares
+    many authors with those, so they are not independent of each other.'
+- id: PRO-186
+  note: 'tier: peptide evidence assessed against a published verification standard. Read as the bioRxiv preprint
+    although the journal version exists, and source.doi carries the journal version, so preprint: true; the
+    bioRxiv meta.json carries no journal name, and the journal and year in this record are Crossref-resolved
+    rather than awaiting resolution. The frame set is the 7,264 of PRO-185 and the two papers share many authors.'
+- id: PRO-189
+  claim: In the HLA immunopeptidomics arm the false-discovery control on those peptide identifications was
+    better than 0.1 per cent, estimated by giving each of the 7,264 frames its own matched decoy sequence,
+    and when the ribosome-profiling data were inspected by hand for the 691 frames that this HLA build matched
+    with two or more unique peptides, 613, or 88.7 per cent, had enough footprint signal to support translation
+    at that locus, with the rate running from 96.1 per cent in the group those authors label high-confidence
+    to 76.1 per cent in the low-confidence group, the two groups being split by how many studies had reported
+    each frame.
+  note: 'tier: false-discovery estimate plus manual cross-assay confirmation. This is the strongest peptide-to-footprint
+    agreement figure found, and it runs peptide-first: the denominator is frames that already had two peptides.
+    The footprint-first direction is PRO-184 and PRO-187 and the two directions give very different numbers,
+    which is the point. Each of these two figures was computed inside the HLA immunopeptidomics arm, and neither
+    travels to the ordinary-digest arm, whose numbers are at PRO-186 and PRO-190 and for which the source states
+    no such figure. Which of the two study-count groups is the high-confidence one is not stated on the cited
+    line, so the claim names them as the authors label them. Preprint read, journal doi recorded.'
+- id: PRO-190
+  claim: 'Hand inspection of the spectra together with the footprint data thinned the conventional-proteomics
+    evidence sharply: of 42 frames with two supporting peptides and 141 with one, 30 and 36 respectively survived,
+    so those authors concluded that only about 0.9 per cent of the 7,264 catalogued frames yield high-quality
+    peptide evidence.'
+- id: PRO-193
+  claim: The statistical control behind a false-discovery rate for unannotated frames can itself be biased,
+    and those authors warn that a biased control gives a misleading rate and may let spurious identifications
+    through. In yeast, reversed-sequence decoys tend to end in methionine while predicted peptides from short
+    unannotated frames tend to begin with the initiator methionine, so targets outnumbered decoys at every
+    match rank for unannotated frames while behaving normally for canonical ones; with decoys reversed only
+    after the leading methionine no list of unannotated proteins could be assembled at a 10 per cent false-discovery
+    threshold at all, and after weighing evolutionary and translation evidence the study reported strong support
+    for four unannotated yeast proteins.
+  note: 'tier: diagnosis of a statistical artefact followed by reanalysis under a corrected control. Species
+    is Saccharomyces cerevisiae and the objects are unannotated frames, so neither part transfers directly
+    to human annotated isoforms; it bounds how much weight a peptide count for a novel frame can carry. The
+    mechanism is at L22, the failure to build an FDR-controlled list at L24 and the four surviving proteins
+    at L7. PRO-196 also cites L7 of this paper. L7 carries neither of the two stored quotes, this one verifying
+    on L22 and PRO-196''s on L71, so no overlap is possible and the two findings differ. Not independent of
+    PRO-186 to PRO-192: both of this paper''s authors appear in the author list read at bio_dd6f4fc16e2a L2.'
+- id: PRO-196
+  note: 'tier: practitioners'' own statement of what their data do not support. Scope is yeast and unannotated
+    frames, which is in the claim because it will be set against PRO-038, where undetected human single-residue
+    variants were explained by predicted destabilisation. The two concern different objects, so this bounds
+    that inference rather than refuting the result, and it is recorded as a contradiction rather than folded
+    into a note. PRO-193 also cites L7 of this paper. L7 carries neither of the two stored quotes, this one
+    verifying on L71 and PRO-193''s on L22, so no overlap is possible and the two findings differ.'
+- id: PRO-201
+  claim: The bias has a sequence cause. Lysine and arginine, the two residues trypsin cleaves after, are over-represented
+    among the residues encoded at the ends of coding exons and across junctions, lysine by 2.37-fold and arginine
+    by 1.94-fold against the composition of all human coding transcripts, and 24.9 per cent of every distinct
+    junction in the human coding genome carries one of them at that position.
+  topic: junction and isoform peptides - why the enzyme cuts where the evidence is
+  source:
+    doc_id: PMC5836368
+    title: Detection of Proteome Diversity Resulted from Alternative Splicing is Limited by Trypsin Cleavage
+      Specificity
+    authors: Wang, X.; Codreanu, S. G.; Wen, B.; Li, K.; Chambers, M. C.; Liebler, D. C.; Zhang, B.
+    journal: Molecular & Cellular Proteomics
+    year: 2018
+    doi: 10.1074/mcp.RA117.000155
+    bibkey: wang2017trypsinjunctions
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L36,L38
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5836368#L36,L38
+    quote: K/R junctions constituted 24.9% of all unique junctions in the human coding genome
+  confidence: high
+  note: 'tier: sequence composition count over a named annotation. Denominator is unique exon-exon junctions
+    in RefSeq human coding transcripts, release not stated. The composition measurement and its fold figures
+    are at L36 and the proportion of junctions at L38, which is why the anchor is a comma list. The independent
+    confirmation of the same bias is PRO-198, whose authors cite this paper for it; the two papers share no
+    authors, but this paper''s senior author also leads the work recorded at DRG-051 to DRG-053 in the chapter
+    12 file, so the peptide-level and junction-level halves of that argument are not independent of each other.'
+- id: PRO-202
+  claim: Digesting the human proteome in silico with six enzymes and keeping only fully cleaved peptides of
+    8 to 25 residues that map uniquely to the genome, trypsin covers 46.9 per cent of the proteome but only
+    38.8 per cent of junctions, 70,726 of them, and just 3.2 per cent of the lysine-or-arginine junctions,
+    1,454; chymotrypsin covers 46.8 per cent of the proteome but 49.0 per cent of junctions, 89,371, and 49.5
+    per cent of the difficult ones, 22,564.
+  topic: junction and isoform peptides - the enzyme determines which junctions exist as peptides
+  source:
+    doc_id: PMC5836368
+    title: Detection of Proteome Diversity Resulted from Alternative Splicing is Limited by Trypsin Cleavage
+      Specificity
+    authors: Wang, X.; Codreanu, S. G.; Wen, B.; Li, K.; Chambers, M. C.; Liebler, D. C.; Zhang, B.
+    journal: Molecular & Cellular Proteomics
+    year: 2018
+    doi: 10.1074/mcp.RA117.000155
+    bibkey: wang2017trypsinjunctions
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L27,L44,L46,L49
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5836368#L27,L44,L46,L49
+    quote: Trypsin | C-terminal of R and K | 46.9% | 70,726 (38.8%) | 1,454 (3.2%)
+  confidence: high
+  figure_idea: Junction coverage against proteome coverage for six proteases, with the lysine-or-arginine junctions
+    plotted as a second series, so the enzyme that covers the most protein is visibly not the one that covers
+    the most junctions.
+  note: 'tier: in-silico digestion count against a stated peptide-size window, a stated uniqueness rule and
+    no missed cleavages, over RefSeq human coding transcripts with the release not stated. The methods at L27
+    give the 8-to-25-residue window and require every cleavage site inside a counted peptide to have been cut,
+    so the whole of Table I counts peptides cleaved at every available site; the uniqueness rule is in the
+    table caption at L44. A case-insensitive grep of this document for the stem uniq returns ten lines, L16,
+    L23, L33, L34, L38, L42, L44, L52, L53 and L56, and of those only L44 says the in-silico calculation counted
+    peptides mapping to one genomic place: L23 counts unique splice junctions instead and the rest concern
+    experimentally identified peptides. So on that evidence the rule rests on a caption and should not be promoted
+    as it stands. The trypsin row is L46 and the chymotrypsin row L49, which is why the anchor is a comma list.
+    The missed-cleavage restriction matters: the same paper''s experiment, recorded at PRO-204, found that
+    every lysine-or-arginine junction trypsin did detect came from a miscleaved peptide or from proline following
+    that residue, so the in-silico figure here is not a ceiling on what trypsin can show.'
+- id: PRO-205
+  claim: Measured on one human cell line against GENCODE v35, peptide evidence alone could not separate the
+    isoforms in 2,600 protein groups; 1,434 of those were resolved to one isoform by noting that it carried
+    more than 90 per cent of the transcript abundance; 295 groups held two or more isoforms each above 30 per
+    cent and so could not be reduced at all; and 73 per cent of the isoforms that were resolved cannot produce
+    a uniquely assignable peptide between 7 and 50 residues long under any one of Arg-C, Asp-N, chymotrypsin,
+    Glu-C, trypsin or Lys-C, while of the 387 that could, 86, or 22 per cent, were confirmed by a unique peptide
+    turning up in the multi-protease dataset those authors used for validation.
+  note: 'tier: in-silico digestion count over sample-derived isoform models, with the experimental confirmation
+    rate alongside. The 73 per cent is over the isoforms the authors'' inference step resolved, which are drawn
+    from the 2,600 groups that observed peptides had already failed to separate, so that subset is selected
+    for being hard to distinguish and the figure is not a proportion of all annotated isoforms. The algorithm
+    is described at L78, the counts at L81 and the annotation release at L108. The per-gene analogue in the
+    chapter 12 file is DRG-057, which is from this laboratory and shares Mehlferber, Jeffery, Jordan and Sheynkman
+    with this paper; the per-peptide analogue DRG-052 is not, being the Dou and Zhang work, so the phrase same
+    laboratory governs only the first of the two.'
+- id: PRO-206
+  note: 'tier: measurement over a sample-derived search database. The denominators differ between the two figures:
+    the 90.4 per cent is over genes with translated isoform sequences in heart, the 23 per cent over translated
+    isoform entries in the heart database, which was built from ENCODE RNA sequencing under Ensembl release
+    GRCh38.89. Keeping them apart is the point. The release is named in the methods at L58 and L59 and once
+    more among the paper''s listed resources, L115, and it is load-bearing rather than incidental: the same
+    annotation assigns the translation frame and the transcript ends of every splice pair entering the search
+    database, so it decides what that database contains. That is a missing fact and belongs in a claim rather
+    than in this note.'
+- id: PRO-207
+  note: 'tier: comparison of event-class composition between RNA and peptide evidence across 12 human tissues,
+    named at L23, under Ensembl release GRCh38.89, which the methods name at L58 and L59 and the resources
+    table at L115 and which decides the contents of the search database rather than only the genome index.
+    Denominators are non-canonical peptides on one side and RNA-detected events on the other, which is why
+    the comparison is of proportions and not of counts. The retained-intron depletion agrees in direction with
+    PRO-216.'
+- id: PRO-208
+  note: 'tier: transcriptome-wide proportion with the authors'' own interpretation attached. Denominator is
+    uniquely mapping distinct peptide sequences per tissue, not isoforms or genes, and the annotation release
+    is Ensembl release GRCh38.89, named in the methods at L58 and L59 and once more among the paper''s listed
+    resources, L115. The interpretation is theirs, and it sits on the sceptical side of the dispute recorded
+    at PRO-218 and PRO-219.'
+- id: PRO-209
+  claim: 'The same study is candid about how fragile its novel identifications are: 1,385 peptides in 681 genes
+    were absent from the reviewed UniProt entries including their isoforms, 566 of those were absent from the
+    unreviewed set as well and 453 peptides in 366 genes from RefSeq, but those sequences scored worse on average
+    than non-canonical peptides already in the databases, which those authors say may mean some are false positives,
+    while allowing two other readings of the same scores: that alternative isoforms are simply scarcer, and
+    that the miscleaved peptides which lysine-rich junctions tend to yield are penalised by the scoring tool.'
+- id: PRO-210
+  claim: Across the whole human UniProt collection, of 148,042 sequences in release 2012_10 only 81,444, or
+    55.0 per cent, carry even one tryptic peptide unique to them, 8,603 of those being Swiss-Prot isoform entries;
+    isoform-specific peptides made up 6 per cent of the unique peptides available, and among the 1,302 entries
+    whose unique peptides had evidence in every mass-spectrometry repository checked, just 10 were isoform
+    entries.
+  topic: junction and isoform peptides - the database-wide bound on isoform resolution
+  source:
+    doc_id: PMC4298651
+    title: Analysis of the tryptic search space in UniProt databases
+    authors: Alpi, E.; Griss, J.; da Silva, A. W. S.; Bely, B.; Antunes, R.; Zellner, H.; Ríos, D.; O'Donovan,
+      C.; Vizcaíno, J. A.; Martin, M. J.
+    journal: PROTEOMICS
+    year: 2015
+    doi: 10.1002/pmic.201400227
+    bibkey: alpi2014trypticsearchspace
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L33,L152,L153,L156
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4298651#L33,L152,L153,L156
+    quote: 81 444 UniProtKB human sequences (55.0% of a total of 148 042) were found with at least one unique
+      tryptic peptide
+  confidence: high
+  figure_idea: The human UniProt sequence collection split by whether a sequence has any unique tryptic peptide,
+    with the isoform entries shown as a layer inside each part, so the isoform share of the resolvable set
+    is visible.
+  note: 'tier: in-silico digestion count over a named database release. Denominator is all human UniProtKB
+    sequences in release 2012_10, which mixes reviewed canonical entries, reviewed isoform entries and unreviewed
+    TrEMBL entries, so this is not a count of annotated isoforms and must not be read as one. The release is
+    old, which the claim states. The 55.0 per cent and the isoform count are at L152, the 6 per cent at L153
+    and the 10 of 1,302 at L156. The denominator is the UPI set, which the Table 1 row at L33 defines as the
+    whole of UniProtKB for one species, Swiss-Prot canonical and isoform entries merged with TrEMBL, and that
+    row also carries the release, so L33 is in the anchor for both. The neighbouring rows name narrower datasets
+    of the same release, so L19, the Swiss-Prot-only row, would be the wrong anchor for these figures.'
+- id: PRO-214
+  note: 'tier: transcriptome-wide proportion read from an abstract only. Author list, journal and annotation
+    release are absent from meta.json, so the bibkey is title-derived and nothing beyond the abstract may be
+    asserted; the author list and journal in this record are Crossref-resolved and no longer RESOLVE_FROM_DOI.
+    Denominator is exon-skipping events in transcripts of medium to high RNA abundance, which is not the denominator
+    of PRO-030, PRO-035 or PRO-036, so the 75 per cent cannot be compared with them directly. This is the study
+    named in PRO-215: it is the single ribosome-profiling study the deep-proteomics paper cites when it reports
+    agreement between the two routes, and that citation rather than any comparison of denominators is why this
+    figure belongs beside the others.'
+- id: PRO-216
+  claim: 'The deep-proteomics study gives its own account of the isoforms it could not see, and it is not a
+    single mechanism: low transcript abundance, decay triggered by frameshifting events, and low inclusion
+    levels. Retained introns were the class most rarely seen, 9 of 105, and the 64 per cent detection figure
+    for frame-preserving events applies to transcripts at or above 7 log-two reads per kilobase per million.'
+- id: PRO-217
+  claim: 'A separate line of evidence for absence comes from the ribosome side: isoforms with RNA expression
+    that failed the translation test were enriched in the monosome fraction while the isoforms called translated
+    were enriched in polysomes at every length range tested; those authors read the monosome signal as also
+    fitting a minority of the isoforms they called translated being nonsense-mediated-decay substrates, which
+    tend to sit on single ribosomes rather than polysomes.'
+  note: 'tier: orthogonal fractionation evidence for a translation call, in human embryonic stem cells and
+    neurons. The link to decay is those authors'' interpretation, supported by the known monosome association
+    of decay targets rather than measured here, and they attach it to the set they predicted translated and
+    not to the RNA-expressed-but-untranslated set; an earlier version of this claim and this note had those
+    two the wrong way round. PRO-030 to PRO-032 are not a second laboratory''s work: they cite this same paper,
+    as do PRO-162 to PRO-168 and PRO-174 to PRO-176, so fourteen records in this file rest on a single publication,
+    which matters to any sentence about how many separate lines of evidence the chapter has.'
+- id: PRO-219
+  note: 'tier: review authors'' synthesis of the proteomics evidence, not a primary result, and it must be
+    cited as a review. Abstract-only; the author list and journal are absent from meta.json, so the bibkey
+    is title-derived, and both fields in this record are now Crossref-resolved rather than RESOLVE_FROM_DOI.
+    The authorship overlap with the 2015 dominant-isoform paper, doc 67740653, is no longer an open question:
+    a reference entry at PMC5836368 L73 gives that paper''s authors as Ezkurdia, Rodriguez, Carrillo-de Santa
+    Pau, Vazquez, Valencia and Tress, and one at PMC10713452 L160 gives this review''s as Tress, Abascal and
+    Valencia, so Tress and Valencia are on both. Neither document carries a readable byline or affiliation
+    in this corpus, each being held as an abstract alone, which makes this a match of name strings taken from
+    other papers'' reference lists rather than an identity proof, and reading the two as one position is this
+    project''s judgement rather than anything a document states. The deep-proteomics paper at PRO-033 to PRO-038
+    names this review and a reply to it as the conclusions it sets out to refute, so the dispute is explicit
+    on both sides. Confidence medium because it is a review.'
+- id: PRO-227
+  claim: 'The strength of a start codon''s surrounding sequence has been measured exhaustively rather than
+    inferred: a reporter library covering all 65,536 variants of the eight positions around the start codon,
+    the six bases immediately before the AUG and the two immediately after it, was sorted by fluorescence and
+    sequenced, and interactions between neighbouring positions mattered beyond anything a single consensus
+    motif could express.'
+  topic: five prime UTR and protein sequence
+  source:
+    doc_id: PMC4299517
+    title: Quantitative analysis of mammalian translation initiation sites by FACS-seq
+    authors: Noderer, W. L.; Flockhart, R. J.; Bhaduri, A.; Diaz de Arce, A. J.; Zhang, J.; Khavari, P. A.;
+      Wang, C. L.
+    journal: Molecular Systems Biology
+    year: 2014
+    doi: 10.15252/msb.20145136
+    bibkey: noderer2014facsseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L8,L72
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4299517#L8,L72
+    quote: we measured translation from a genetic reporter library representing all 65,536 possible TIS sequences
+  confidence: high
+  note: 'tier: exhaustive measurement of a sequence space in a reporter system. Mammalian cells and a synthetic
+    reporter, not native transcripts, so these are efficiencies of contexts and not of genes. The varied window
+    is the six positions immediately upstream of the AUG plus the two immediately downstream, which the degenerate
+    primer in the methods at L72 sets out as six Ns, then ATG, then two Ns, and which that line calls the eight
+    nucleotides varied; the abstract at L8 gives the same window in the numbering that puts the AUG at positions
+    one to three, so its upper figure is not a count of bases after the start codon. An earlier version of
+    this claim ran the window to five bases after the AUG and this note said nothing downstream was varied,
+    and both were wrong. Later work including PRO-230 uses these values as its scale.'
+- id: PRO-230
+  claim: Reporters built from ten human genes whose annotated start codon sits in a weak context that is itself
+    conserved all initiated more productively at the next AUG downstream than at the annotated start, and at
+    CMPK1 initiation at the annotated start was below detection.
+  note: 'tier: gel readout of how much product each of the two start codons in a native sequence cassette gives,
+    in three transfected human cell lines. What was compared is the amount of the two differently sized SNAP-tag
+    products on a gel, and nothing was measured about either product itself, which is why none of the three
+    standard tier strings fits. HEK 293T, HEK 293A and HeLa cells; the cassette carries both start codons,
+    so these are constructs rather than endogenous loci and neither arm makes one form alone. The denominator
+    is ten genes picked for conserved weak context, not a sample of the genome. The paper''s downstream codon
+    is the next AUG after the annotated one whatever its frame, and it reports that nearly half of those are
+    out of frame, so the claim no longer calls it in-frame; the selection rules, a minimum spacing between
+    the two codons and no AUG just upstream of the first, are at L27, which this record does not cite.'
+- id: PRO-231
+  note: 'tier: reporter test of whether putting the annotated start codon in a strong context removes initiation
+    at the codon downstream of it, in transfected human cells. What was compared is the amount of the two differently
+    sized SNAP-tag products from the wild-type cassette against the context-optimised one, and nothing was
+    measured about either product itself, which is why none of the three standard tier strings fits. The two
+    exceptions were ISL2 and LIMK1; the suggestion that the GC-rich CMPK1 leader is responsible is explicitly
+    those authors'' speculation on the same line and must not be reported as a finding. Same ten-gene panel
+    and same laboratory as PRO-230, so the two are not independent.'
+- id: PRO-234
+  claim: 'A short reading frame encoding three amino acids, conserved between species and beginning 186 nucleotides
+    upstream of the main start codon of VEGF-A, decides which VEGF-A protein is made: destroying its start
+    codon raised AUG-initiated translation of the VEGF 121 form and left the 165 and 189 forms untouched, and
+    a minigene that had to be spliced first gave the same answer as the cDNA constructs.'
+  topic: five prime UTR and protein sequence
+  source:
+    doc_id: PMC2367723
+    title: An upstream open reading frame within an IRES controls expression of a specific VEGF-A isoform
+    authors: Bastide, A.; Karaa, Z.; Bornes, S.; Hieblot, C.; Lacazette, E.; Prats, H.; Touriol, C.
+    journal: Nucleic Acids Research
+    year: 2008
+    doi: 10.1093/nar/gkn093
+    bibkey: bastide2008vegfuorf
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L77,L78,L80
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC2367723#L77,L78,L80
+    quote: This mutation increased AUG 1038 initiation translation of VEGF 121 isoform, but had no effect on
+      the VEGF 165 or 189 expression level
+  confidence: high
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. The perturbation
+    was a point mutation in one leader element and the readout was which protein form appeared. Transfected
+    constructs and a minigene, not the endogenous locus; the 186-nucleotide spacing and the conservation are
+    stated at L77 and the spacing is given for the human sequence, and the three-residue length of the upstream
+    product is at L78, now also cited, where those authors say they could not see it directly and mutated the
+    upstream stop codon to lengthen the product instead; the VEGF-A forms here differ in coding exon content,
+    so one leader element acts on one coding isoform and not on the others. That is the mirror image of PRO-262:
+    what an untranslated element does depends on the coding sequence beside it.'
+- id: PRO-263
+  claim: 'Deleting the three-prime untranslated region at the endogenous locus found nothing: removing 1,048
+    nucleotides, 88 per cent of the region and almost every previously reported site for microRNAs, long non-coding
+    RNAs and RNA-binding proteins, left TP53 messenger RNA level unchanged, left its half-life unchanged and
+    left p53 protein level unchanged, and labelling newly made protein directly showed no difference in synthesis.'
+  topic: the honest bound
+  source:
+    doc_id: PMC8137139
+    title: Endogenous p53 expression in human and mouse is not regulated by its 3′UTR
+    authors: Mitschka, S.; Mayr, C.
+    journal: eLife
+    year: 2021
+    doi: 10.7554/eLife.65700
+    bibkey: mitschka2021p53utr
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L57,L58,L60,L66
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8137139#L57,L58,L60,L66
+    quote: removed 1048 nucleotides, corresponding to 88% of the 3′UTR in wild-type (WT) cells
+  confidence: high
+  note: 'tier: isoform-specific deletion of an endogenous untranslated region with no detectable consequence.
+    None of the three standard tier strings fits a null, because there is no phenotype and no measured difference
+    to grade. Human HEK 293 and HCT116 cells edited with CRISPR/Cas9, with clones that went through editing
+    but kept the region as the controls; three-prime end processing was confirmed intact by Northern blot,
+    which matters because a deletion could otherwise have changed where the transcript ends. The half-life
+    result is at L58 and the azidohomoalanine labelling at L66 of the same paper. This is the clearest published
+    case of looking for a tail effect and finding none. Those authors set their own bound at L83, which this
+    record does not cite: they say they cannot fully exclude tail-dependent regulation in particular cell types
+    or under particular conditions. That is a missing fact and belongs in a claim rather than in this note.
+    PMC8137139 is Mitschka and Mayr at the Cancer Biology and Genetics Program, Memorial Sloan Kettering (L3,
+    L4) and cites Berkovits and Mayr, behind PRO-274 to PRO-278, as its own reference 5 at L214. PRO-264 now
+    also cites L57 of this paper for the size of the human deletion; the quoted spans cannot overlap, this
+    record''s quote sitting on L57 and PRO-264''s on L74, and the two state different findings.'
+- id: PRO-268
+  note: 'tier: within-study negative across conditions, with the authors'' own caveat. HepG2 cells. The ethanol
+    arm is the weaker of the two: the sequencing was done at 170 millimolar to avoid toxicity, and at that
+    dose neither BCL2 nor GPX2 responded significantly, so that arm has no working positive control, while
+    the 300 millimolar dose that did move them was not sequenced. L35 also disagrees with itself about when
+    that dose was read: it gives the treatment as three or twenty-four hours and then reports the BCL2 response
+    at four hours, so a chapter sentence must not attach a time to this control. Those authors say at L43 that
+    the negative may reflect a short-term simplified model and that organoids or chronic exposure might be
+    needed, so this is a bounded negative and not an absence. Read as a preprint.'
+- id: PRO-232
+  claim: 'Switching the annotated start of the LIMK1 and ISL2 cassettes into a strong context changed where
+    the reporter protein ended up, though not equally at the two genes: LIMK1 product from the optimised construct
+    gathered at cell contacts and the cell edge and sat with F-actin while the wild-type product was spread
+    evenly through the cytosol, whereas at ISL2 the only change was that less of the signal sat in the nucleus
+    relative to the cytosol. Those authors offer this as support for the idea that proteoforms begun at different
+    start codons can be directed to different compartments rather than as a demonstration of it.'
+  topic: five prime UTR and protein sequence
+  source:
+    doc_id: PMC7397870
+    title: Translation initiation downstream from annotated start codons in human mRNAs coevolves with the
+      Kozak context
+    authors: Benitez-Cantos, M. S.; Yordanova, M. M.; O'Connor, P. B.; Zhdanov, A. V.; Kovalchuk, S. I.; Papkovsky,
+      D. B.; Andreev, D. E.; Baranov, P. V.
+    journal: Genome Research
+    year: 2020
+    doi: 10.1101/gr.257352.119
+    bibkey: benitezcantos2020downstream
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L40,L42,L47
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7397870#L40,L42,L47
+    quote: we assessed how different N-termini extensions influence localization of SNAP-derived reporters
+      and observed differences supporting the idea
+  confidence: high
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype, the difference
+    being where the protein accumulated. HEK 293A cells, confirmed at L70, imaged with SNAP-tag reporters carrying
+    the native N-terminal extensions. The constructs are not restricted to one isoform: each cassette carries
+    both start codons. What brings the optimised arm close to a single form at these two genes sits at L30,
+    where a strong context is reported to have stopped downstream initiation at ISL2 and at LIMK1 while leaving
+    it in place at the eight remaining panel genes; no record in this file carries that result. The LIMK1 effect
+    is a change in distribution, while at ISL2 only the nucleus-to-cytosol signal ratio moved, and L42 calls
+    that gene the less affected of the two. Those authors describe the result as supporting an idea rather
+    than demonstrating it, and the chapter should attribute it that way. Chapter 8 owns where an mRNA sits;
+    this is where the protein ended up.'
+- id: PRO-235
+  note: 'tier: test of whether one element inside a leader is reached by ribosomes through the cap, using depletion
+    of the cap-binding factor against constructs with the entry sites deleted as the control. Nothing here
+    compares two proteoforms, which is why none of the three standard tier strings fits: what the experiment
+    establishes is how one upstream frame inside the leader is itself reached. Transfected constructs; eIF4E
+    was depleted with a validated siRNA and the entry-site deletion served as the cap-dependent control. Same
+    laboratory and same constructs as PRO-234, so the two records are not independent evidence.'
+- id: PRO-237
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. The difference
+    measured was where the protein ended up, using isoform-restricted constructs. Human cells, in vitro transcribed
+    messenger RNA with a GFP tag. Two leader features act together at this gene, length and start-codon context,
+    which is why a single-feature account of leader effects will underpredict; compare PRO-231. PRO-238 also
+    cites L25 of this paper, which is a whole results paragraph in this corpus; the two quoted spans do not
+    overlap, this record''s sitting later in the line than PRO-238''s, and the two state different findings.'
+- id: PRO-238
+  note: 'tier: genome-scale count with the authors'' own statement of what it does not cover. HeLa cells for
+    the ribosome profiling; the 2,899 figure is a count over genome annotation and not a count of genes shown
+    to behave this way, and the chapter must keep the two denominators apart. Short leader means 40 nucleotides
+    or fewer. PRO-237 also cites L25 of this paper, which is a whole results paragraph in this corpus; the
+    two quoted spans do not overlap, this record''s sitting earlier in the line than PRO-237''s, and the two
+    state different findings.'
+- id: PRO-246
+  note: 'tier: practitioners'' own statement of what their data cannot distinguish. The alternative is the
+    ribosome-slotting mode of Brito Querido and colleagues. The chapter currently states sliding as the mechanism,
+    and this record is the reason to attribute it rather than assert it. The same paper notes at L49 that AKR7A1
+    and ALDH9A1 lack the TISU elements that normally hold a cap-proximal start codon in place, so what else
+    holds theirs is unknown. L49 names AKR7A1 although everything around it in that line concerns AKR7A2, which
+    looks like the paper''s own slip; the gene the line actually names is recorded here rather than the gene
+    it probably meant, and no chapter sentence should rest on it.'
+- id: PRO-252
+  claim: 'Testing the same reporters in five cell lines separated the two ends of the transcript: luciferase
+    output from the leader reporters was alike in kind across all six conditions, the one stated exception
+    being a narrowed gap between the two RICTOR leaders, while the tail reporters varied considerably, and
+    those authors attribute that to microRNAs and other tail-binding factors differing between cell types where
+    initiation factors are uniformly abundant.'
+  topic: why the systems disagree
+  source:
+    doc_id: PMC4764583
+    title: Tunable protein synthesis by transcript isoforms in human cells
+    authors: Floor, S. N.; Doudna, J. A.
+    journal: eLife
+    year: 2016
+    doi: 10.7554/eLife.10921
+    bibkey: floor2016tripseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L46,L47,L49
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4764583#L46,L47,L49
+    quote: leader sequence is robust to changes in macromolecular composition across the cell lines tested
+  confidence: high
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. The difference
+    measured was protein output from isoform-restricted reporters, compared across cell lines. HEK 293T, A549,
+    K-562, MCF-7 and Hep G2, plus HEK 293T at a second timepoint, all listed at L46, with the leader-against-tail
+    comparison at L47; the panel is nine leaders and eight tails, so the generalisation rests on a small panel.
+    The replicate structure in this note, three technical and three biological replicates per condition, is
+    at L48, which is the Figure 6 legend; SCHEMA bars a caption as the sole anchor for a fact, so it must not
+    be promoted from there. The explanation is those authors'' own and must be attributed. This is the most
+    direct published answer to why tail results differ between systems.'
+- id: PRO-254
+  note: 'tier: genome-wide isoform-resolved stability measurement. NIH 3T3 mouse fibroblasts, half-lives from
+    actinomycin D time courses read out by 2P-seq, significance at P below 0.05 per gene with the overall shift
+    at P = 9.4e-6 by binomial test; the coding sequence and the leader are shared between the two isoforms
+    of a pair, so the tail is what differs. The 7.5 per cent median figure is on L35. The 215 genes running
+    the other way are the part usually dropped when this paper is cited, and those authors say on L35 that
+    they imply stabilising elements in tails matter more than is appreciated. PRO-258 also cites L33 of this
+    paper; the quoted spans do not overlap, because that record''s quote is on L57, but both claims state the
+    same correlation of 0.74 from this one line, so a chapter citing both for it would be counting a single
+    measurement twice.'
+- id: PRO-258
+  note: 'tier: practitioners'' own argument about the status of their negative result. NIH 3T3; the argument
+    rests on 2P-seq measuring each isoform''s end independently, supported at L58 of the same paper by agreement
+    with RNA-seq, 3P-seq, Northern blots and earlier half-life datasets. The chapter''s conditional summary
+    needs this record to stay conditional rather than merely cautious. PRO-254 also cites L33 of this paper
+    and states the same correlation of 0.74 that the argument here rests on; the quoted spans do not overlap,
+    because this record''s quote is on L57, but the figure is one measurement and not two.'
+- id: PRO-257
+  claim: They also compared their result with the two earlier reports it contradicted, finding that the near
+    isoform was better translated at both of the two genes it shared with the human study, which they call
+    agreement in kind, although only one of those two also had the more stable near isoform, while agreement
+    with the lymphocyte study was poor for four of the five genes the two had in common; they attributed the
+    mismatch to the cell types, fibroblasts against primary lymphocytes, and to the possibility that the human
+    and mouse versions of a gene are regulated differently.
+  note: 'tier: one laboratory''s published explanation of a conflict with earlier results. The earlier work
+    is Mayr and Bartel in human cell lines and Sandberg and colleagues in mouse primary lymphocytes; the denominator
+    is the five genes whose isoforms were expressed in both studies, which is very small, and this is an attribution
+    rather than a test. The stability half of that comparison is the half that bears on the dispute being adjudicated,
+    which is about stability, so it belongs in the claim rather than here. Each of the two earlier studies
+    shares an author with this one: this paper''s byline at L3 reads Spies, Burge and Bartel, its reference
+    entry at L116 for the human study reads Mayr and Bartel and the entry at L127 for the lymphocyte study
+    reads Sandberg, Neilson, Sarma, Sharp and Burge, so the study reporting the mismatch has Bartel in common
+    with the first and Burge with the second. Reading that as non-independence is this project''s own and no
+    document states it. Shares a cited line with PRO-256; the quoted spans do not overlap.'
+- id: PRO-262
+  note: 'tier: reporter comparison with and without the native coding sequence, inside the same study that
+    deleted the region from the endogenous locus. HEK 293 and HCT116 cells. Calling this the strongest available
+    explanation for the disagreement between reporter and endogenous measurements of tail function is this
+    project''s ranking and not a claim those authors make, and L83 of the same paper points at a second published
+    case of the same mismatch, in cytokine genes, which no record here carries. The statement about isolation
+    is on L80 and belongs to those authors. PMC8137139 is Mitschka and Mayr at the Cancer Biology and Genetics
+    Program, Memorial Sloan Kettering (L3, L4), and it cites Berkovits and Mayr, the source behind PRO-274
+    to PRO-278, as its own reference 5 at L214, so the bound offered here and the chapter''s positive tail
+    result were produced by one group rather than by two. Treating the two as one group is this project''s
+    judgement, read off those two bylines, and no document states it.'
+- id: PRO-264
+  claim: 'The absence held under stress and in an animal: p53 protein rose to the same extent in edited and
+    control cells after etoposide, fluorouracil or ultraviolet light, and mice carrying a smaller analogous
+    deletion, 295 nucleotides of the Trp53 tail against the 1,048 removed from the human locus, were viable
+    and fertile, showed no difference in Trp53 messenger RNA across ten tissues, and raised p53 and its target
+    p21 normally in spleen, liver and colon after whole-body irradiation.'
+  topic: stress and condition dependence
+  source:
+    doc_id: PMC8137139
+    title: Endogenous p53 expression in human and mouse is not regulated by its 3′UTR
+    authors: Mitschka, S.; Mayr, C.
+    journal: eLife
+    year: 2021
+    doi: 10.7554/eLife.65700
+    bibkey: mitschka2021p53utr
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L57,L62,L74,L163
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8137139#L57,L62,L74,L163
+    quote: These mice were viable, fertile, and did not show any developmental defects
+  confidence: high
+  note: 'tier: isoform-specific deletion of an endogenous untranslated region with no detectable consequence,
+    tested in an organism as well as in cells. None of the three standard tier strings fits a null. The mouse
+    deletion removed 295 nucleotides of Trp53, stated at L163, against the 1,048 nucleotides removed from the
+    human locus at L57, and those authors call the mouse a model analogous to the human one rather than the
+    same lesion, which bounds how far the mouse result transfers; the cell-line stress results are at L62 of
+    the same paper and the irradiation results on the cited line. Both figures are now in the claim, because
+    a reader cannot check the transfer from a note. PMC8137139 is Mitschka and Mayr at the Cancer Biology and
+    Genetics Program, Memorial Sloan Kettering (L3, L4) and cites Berkovits and Mayr, behind PRO-274 to PRO-278,
+    as its own reference 5 at L214, so the chapter''s null and its strongest positive tail result are one group''s
+    work; reading that as non-independence is this project''s own. PRO-263 also cites L57 of this paper; the
+    quoted spans cannot overlap, that record''s quote sitting on L57 and this one''s on L74, and the two state
+    different findings. A null at one gene bounds the general claim without refuting any particular positive
+    result.'
+- id: PRO-266
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. The perturbation
+    was a poly(A)-signal mutation at the endogenous locus and the readout was protein amount. HepG2 cells;
+    the hexamer was changed from AAUAAA by CRISPR and the cells shifted to distal sites, though rarely used
+    post-proximal sites also appeared, so the mutant is not purely long-tailed and that is a limit on the comparison.
+    The coding sequence is unchanged. Read as a preprint; a journal version exists. This record and PRO-267
+    both cite L33, which is a whole results paragraph in this corpus; the quoted spans do not overlap. The
+    direction agrees with the chapter''s arsenic result and opposes its PTEN result.'
+- id: PRO-270
+  note: 'tier: deletion of one poly(A) signal from the endogenous Cebpg locus, read out as how much protein
+    and how much transcript the gene made; no phenotype on this record. Tsc1-null mouse embryonic fibroblasts,
+    in which mTOR is constitutively active and three-prime untranslated regions are globally shortened; the
+    deletion was made with CRISPR/Cas9 and the clones characterised were heterozygous, which bounds the size
+    of the effect that could be seen. The coding sequence is untouched. The protein-against-transcript discrepancy
+    is the point: the same line reports that Cebpg transcript rose only about two-fold from wild-type to Tsc1-null
+    cells while the protein rose much more. The survival phenotype belongs to PRO-272 and not to this record.'
+- id: PRO-272
+  claim: 'Forcing the long tail made those cells more vulnerable, but only to some stresses: the deletion clones
+    died more than controls under tunicamycin or kifunensine, the only two of the five stressors for which
+    a difference between the genotypes is reported at all, while brefeldin A, a calcium ionophore and thapsigargin
+    are reported only as raising death above mock treatment in control and deletion clones alike, and knocking
+    Cebpg down reproduced the vulnerability.'
+  note: 'tier: isoform-specific perturbation with phenotype. The phenotype is cell survival under stress rather
+    than an organismal one. Tsc1-null mouse embryonic fibroblasts, trypan blue survival after five different
+    endoplasmic-reticulum stressors, with Cebpg RNAi as the phenocopy control; the stressor list and the doses
+    are in the figure legend at L65, which this record does not cite. For three of the five stressors the cited
+    line reports only that death rose above mock treatment in both genotypes and states no comparison between
+    them, so the chapter must say a difference was reported for two of five and must not state that the other
+    three affected the two genotypes equally.'
+- id: PRO-274
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. Both an isoform-restricted
+    knockdown and isoform-restricted constructs were used, and the readout was where the protein ended up.
+    Human cell lines; the isoform-specific knockdown is at L8 and the reporter at L9, and the reporter replaced
+    the CD47 extracellular domain with GFP while keeping the signal peptide, transmembrane domains and C-terminus.
+    The coding sequence is identical between the two isoforms, which is what makes this a consequence of untranslated
+    sequence. Chapter 8 owns where an mRNA sits; here the messages sat in the same place and the proteins did
+    not. PMC4697748 is Berkovits and Mayr at the Cancer Biology and Genetics Program, Memorial Sloan Kettering
+    (L3, L4); the chapter''s TP53 null at PRO-262 to PRO-264 is Mitschka and Mayr at the same programme and
+    cites this paper as its own reference 5 (PMC8137139 L214), so the chapter''s two poles on what a tail does
+    are one group''s work. Reading that as non-independence is this project''s own and no document states it.'
+- id: PRO-275
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. Knockdown and artificial
+    tethering served as the controls. Human cell lines; the HuR knockdown changed neither CD47 mRNA abundance
+    nor the isoform ratio nor total CD47 protein, which is the control that makes the effect post-translational,
+    and that result is at L10 while the SET and RAC1 knockdowns are at L11. Overexpressing SET or HuR without
+    tethering was not sufficient, so it is local recruitment to the site of translation that matters. PMC4697748
+    is Berkovits and Mayr at the Cancer Biology and Genetics Program, Memorial Sloan Kettering (L3, L4); the
+    chapter''s TP53 null at PRO-262 to PRO-264 is Mitschka and Mayr at the same programme and cites this paper
+    as its own reference 5 (PMC8137139 L214), so the chapter''s two poles on what a tail does are one group''s
+    work. Reading that as non-independence is this project''s own and no document states it.'
+- id: PRO-276
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. The readout is
+    a cellular phenotype, engulfment and apoptosis, not an organismal one. CD47-negative Jurkat cells (JinB8)
+    expressing comparable total CD47 protein from both constructs, co-cultured with macrophages for the phagocytosis
+    arm and gamma-irradiated for the apoptosis arm, which is at L19. The two effects run in opposite directions,
+    which is the strongest form of the point: identical amino acid sequence, opposite consequence. PMC4697748
+    is Berkovits and Mayr at the Cancer Biology and Genetics Program, Memorial Sloan Kettering (L3, L4); the
+    chapter''s TP53 null at PRO-262 to PRO-264 is Mitschka and Mayr at the same programme and cites this paper
+    as its own reference 5 (PMC8137139 L214), so the chapter''s two poles on what a tail does are one group''s
+    work. Reading that as non-independence is this project''s own and no document states it.'
+- id: PRO-277
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. Isoform-restricted
+    constructs were made for three genes, CD44, ITGA1 and TNFRSF13C, with surface protein as the readout; a
+    fourth gene examined in the same paragraph at L12, TSPAN13, carries a single tail isoform and figures only
+    in the HuR-knockdown part of it. Human cell lines; all four were picked because their messages carry tails
+    HuR can bind, so this is not a sample of membrane proteins and the share that works this way is not measured.
+    The 1.2-fold figure is at L17. Those authors argue at L21 that the mechanism should be widespread because
+    HuR binds thousands of messages, which is an argument from abundance and not a count. PMC4697748 is Berkovits
+    and Mayr at the Cancer Biology and Genetics Program, Memorial Sloan Kettering (L3, L4); the chapter''s
+    TP53 null at PRO-262 to PRO-264 is Mitschka and Mayr at the same programme and cites this paper as its
+    own reference 5 (PMC8137139 L214), so the chapter''s two poles on what a tail does are one group''s work.
+    Reading that as non-independence is this project''s own and no document states it.'

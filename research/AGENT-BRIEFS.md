@@ -122,6 +122,39 @@ match count so a passing check could not pass by matching nothing. One wrote
 independently before the correction arrived — which is how a correction gets
 confirmed rather than merely obeyed.
 
+### Two blocks writing one field: fold the earlier in whole, do not reconcile
+
+`merge_blocks.py` refuses when two block files write the same field of one
+record unless the later value **contains the earlier verbatim**. That is
+deliberate, and it has a consequence worth knowing before you try to satisfy it.
+
+On 2026-12-05 the orchestrator told an agent to "reconcile rather than
+concatenate" two tier sentences into one. **That would have left the merge still
+refusing**, because reconciling rewrites the earlier text and verbatim
+containment then fails. The agent said so rather than trying it.
+
+**The shape that both keeps the work and passes the gate is: fold the earlier
+note in whole, then append a passage saying what of it is now spent and why.**
+That is what the pass which resolved it actually did — a 1,986-character note
+sits verbatim inside a 4,753-character one, under a heading naming the three
+sentences now superseded.
+
+The gate's strictness is the point. A rewrite hides what it replaced; an append
+leaves the provenance readable. So when two passes collide on one field, the
+later one owns the reconciliation and must do it by addition.
+
+### Report your side, and do not edit another agent's block
+
+On the same day the orchestrator addressed a message to the wrong agent, asking
+the block pass to fix a record in the cross-block pass's file. **It declined,
+said the message was misaddressed, and then verified that the other pass had
+already resolved it** — by testing containment and by running the merge in three
+orders rather than by reading the script.
+
+That is the right response to a misaddressed instruction. A block file is one
+agent's work, and a second agent editing it produces exactly the silent
+overwrite the guard exists to prevent.
+
 ### The tier lives inside the note, not in a top-level key
 
 Every chapter stores a record's strength-of-evidence tier as a `tier: ` sentence

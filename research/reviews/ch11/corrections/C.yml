@@ -1,0 +1,553 @@
+claims:
+- id: PRO-139
+  claim: At 35 per cent of the human protein-coding gene loci that analysis covered, the isoform observed
+    most often scored under 70 on the predictor's confidence measure; that paper takes 70 as the point
+    below which a predicted structure cannot generally be relied on, and says a lower score may mean the
+    prediction failed or the protein is disordered.
+  topic: limits of structure prediction on isoforms
+  source:
+    doc_id: PMC9812405
+    title: Structure-guided isoform identification for the human transcriptome
+    authors: Sommer, M. J.; Cha, S.; Varabyou, A.; Rincon, N.; Park, S.; Minkin, I.; Pertea, M.; Steinegger,
+      M.; Salzberg, S. L.
+    journal: eLife
+    year: 2022
+    doi: 10.7554/eLife.82556
+    bibkey: sommer2022structureguided
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L27,L35
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9812405#L27,L35
+    quote: for 35% of all human protein-coding gene loci in our analysis, the most commonly observed isoform
+      scored a pLDDT below 70
+  confidence: high
+  note: 'tier: annotation-wide structure prediction, no measurement on protein. Denominator: every protein-coding
+    locus in the human set the analysis covered, so 20,666 to 20,817 of them depending on which set is
+    meant; the line does not say which. The score is a property of the prediction and not of the protein,
+    which is why an earlier version of this claim saying the isoform did not fold confidently at all was
+    withdrawn: L35 states that a value below 70 may mean prediction failure or intrinsic disorder, and
+    those authors prefer the disorder reading at those loci. The chapter should keep both readings. Shares
+    L27 with PRO-138, quoting a different span; L35 is cited by no other record in this file.
+
+    '
+- id: PRO-140
+  claim: A folding confidence score is not sufficient on its own to pick the real isoform, and the clearest
+    demonstration is VEGFB, where two isoforms that are both well characterised and both functional score
+    81.7 and 69.5, so a threshold on the score would have discarded one of them; the conclusion those
+    authors draw is that several kinds of information have to be combined, not that the score is unusable.
+  note: 'tier: method limitation demonstrated on two independently characterised isoforms of one gene.
+    The two scores in the claim are on the same line, as is the statement that both isoforms are highly
+    expressed, similarly functional and carry a conserved cysteine-knot motif. An earlier version of this
+    claim said the scores cannot be used to pick the real isoform; the line warns only against using them
+    as the single criterion, and ends by saying that a judgement about whether an isoform is functional
+    has to draw on more than one kind of evidence. The same line also identifies the isoform that scored
+    69.5 as this gene''s MANE isoform, which sharpens the warning; that is not in the claim and is promotable
+    as a record of its own. The functional difference between the two forms, a basic C-terminal heparin-binding
+    region that holds one at the cell surface while the other is soluble, is attributed on L64 to earlier
+    work by others, not measured here. VEGFB appears in no existing research file; the several VEGFA records
+    elsewhere in the book concern a different gene.
+
+    '
+- id: PRO-145
+  claim: 'Across the collection, where a protein ended up could not be predicted from the annotated nuclear
+    localisation signals: so few signals were annotated in the cloned isoforms that no clear association
+    with localisation could be found, though FOXP2 is an exception on the same line, its isoforms'' localisation
+    being explained by the annotated signal.'
+  note: 'tier: negative result about predicting a protein property from annotation. An earlier version
+    of this claim widened the tested association to nuclear import and export signals and said localisation
+    could not be predicted from them at all: the tested association is with the nuclear localisation signal
+    alone, export signals entering that line only where those authors remark that the signal annotation
+    databases are incomplete, and the same line names FOXP2 as a case where the annotated signal does
+    explain the result. Those authors attribute the general failure to that incompleteness and to localisation
+    depending on specific protein interactions; they also note that two non-overlapping FOXP2 isoforms
+    both form condensates, so whatever in the sequence drives condensate formation is not confined to
+    a single region. Shares L70 with PRO-144, quoting a different span. Preprint, as PRO-105.
+
+    '
+- id: PRO-146
+  claim: 'Where an isoform''s protein goes was not significantly associated with which partners it binds
+    either: isoform pairs differing in localisation or condensate behaviour were no more likely than others
+    to differ in protein or DNA binding, though they did tend to differ in transcriptional activity.'
+  note: 'tier: negative result within an isoform-resolved assay panel. The line reports no significant
+    association rather than an absence, which is why the claim now says so; those authors offer three
+    possible reasons for the protein-interaction half on the same line, masking by interactions that have
+    nothing to do with localisation, protein-RNA interactions that were not measured, and the small number
+    of isoforms put to the test, and two further reasons for the DNA-binding half, so this is an absence
+    of association in this dataset and not a demonstration of independence. The association with transcriptional
+    activity named in the claim is on the same line. Shares L68 with PRO-143, quoting a different span.
+    Preprint, as PRO-105.
+
+    '
+- id: PRO-147
+  claim: 'An isoform difference can remove a modification site rather than a domain, and 82,343 non-canonical
+    isoforms in the structure-resolved catalogue carried a change in how accessible a known post-translational
+    modification site was. How many non-canonical isoforms there are is not printed, so that count has
+    no stated denominator: the catalogue''s 131,507 isoform sequences at 22,054 genes include the canonical
+    ones and are not what the 82,343 is a share of.'
+  note: 'tier: annotation-wide structural annotation, no measurement on protein. L24 gives the four-way
+    classification and states that it is computed by comparing how exposed a site is in the canonical
+    structural model with how exposed it is in the isoform''s, the sites themselves being taken from UniProt;
+    the count of 82,343 is on L34. An earlier version of this claim joined that count to the catalogue
+    total with the words out of, which reads as 63 per cent, so the relation between the two is now stated
+    inside the claim instead of being forbidden in this note. Confidence is medium because nothing here
+    measures whether a site is actually modified in either isoform: the input is an annotated site and
+    a predicted structure. Shares L11 with PRO-128 and PRO-132, of which only PRO-132 quotes L11; this
+    record''s L11 figures are the catalogue size, as in PRO-132. Shares L34 with PRO-128, which quotes
+    L34 for the 49,856 Pfam-domain losses while this record quotes L24, so neither quoted span touches
+    the other and the two counts are different measurements. Read as a preprint.
+
+    '
+- id: PRO-149
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. Yeast one-hybrid
+    plus a universal protein-binding microarray. The exon''s length, its position 165 residues from the
+    domain and its predicted disorder are on the same line. The complete loss is assay-specific and the
+    same line says so: on a protein binding microarray the alternative isoform''s affinity for DNA was
+    only subtly lower, which those authors read as a small affinity difference amplified into an apparent
+    all-or-nothing result on long targets, and they note the isoform may still bind targets they did not
+    assay. A chapter sentence that says this isoform cannot bind DNA would overstate the record. The isoform
+    retains full transcriptional activity, which is also how PRO-113 classifies it. CREB1 appears in no
+    existing research file. Preprint, as PRO-105; this note previously omitted that declaration while
+    the source block carried preprint: true.
+
+    '
+- id: PRO-150
+  note: 'tier: literature curation against a stated standard of evidence. The standard is set out on L20
+    and L141: a gene counts as having functionally distinct isoforms only if at least two of its isoforms
+    were independently depleted and each depletion produced a phenotype. The gene list was drawn from
+    review articles and targeted PubMed queries (L136), so it is biased toward well-studied genes and
+    the resulting fractions are upper bounds, which those authors state. Curators agreed on the reading
+    of a paper 98 per cent of the time, with errors generally false positives for distinctness (same line).
+    Shares L28 with PRO-151, which quotes a different span of it and takes its own figures from L37.
+
+    '
+- id: PRO-154
+  claim: Loosening the standard to admit over-expression experiments adds 50 human genes and 14 mouse
+    genes, which that paper prints as about 9 and about 4 per cent of the 555 human and 227 mouse genes
+    it had curated. The human figure follows; the mouse one does not, because 14 of 227 is 6.2 per cent
+    on this book's own arithmetic, so the printed mouse percentage does not match the denominator beside
+    it. The paper reports that the relaxed rule lifts the overall fraction of genes with any evidence
+    of functionally distinct isoforms only to about 12 or 13 per cent.
+  note: 'tier: literature curation under a relaxed standard of evidence. The 12 to 13 per cent is at L107.
+    An earlier version of this record reproduced the source''s own mouse percentage without comment and
+    this note affirmed the pairing that makes it wrong, which is the opposite of flagging it; the 227
+    mouse curated genes are independently confirmed by the table row at L33, so the denominator is not
+    in doubt and the printed percentage is the error. Whether the 12 to 13 per cent inherits it cannot
+    be settled: the paper shows no working for that figure anywhere found, so the chapter must take it
+    as printed and must not recompute it. Those authors declined to count over-expression as demonstrating
+    functional distinctness and give their reason at L114: an over-expression experiment cannot show that
+    an isoform is necessary. The chapter should give both figures with the standard attached to each,
+    because the 4 per cent and the 13 per cent are the same data under different rules. Shares L107 with
+    PRO-155, which quotes L107 for the one-third estimate while this record quotes L84, so the two spans
+    do not overlap.
+
+    '
+- id: PRO-155
+  note: 'tier: the authors'' own estimate from their search procedure, not a measurement. It rests on
+    PubMed queries rather than on a systematic census, which is why the record is medium confidence and
+    why the claim says "estimate". The same line states the companion restriction, that the 4 to 9 per
+    cent of PRO-151 applies only to genes with at least one publication about their splicing, and that
+    for most genes the only information is genome-wide expression data that says nothing about function.
+    Shares L107 with PRO-154, which cites L107 for the 12 to 13 per cent and quotes L84, so the two spans
+    do not overlap.
+
+    '
+- id: PRO-156
+  claim: 'Even where the function of two isoforms is established, the isoforms often cannot be matched
+    to the annotation: the curators could link the functionally distinct isoforms back to reference transcript
+    identifiers in only 25 of 43 cases, and that paper does not say whether a case is a gene or an isoform.'
+  note: 'tier: literature curation measuring a gap between papers and a sequence database. The claim now
+    uses the paper''s own word, cases, which an earlier version replaced with genes while this note said
+    the claim used cases; 43 is elsewhere the number of genes with functionally distinct isoforms, so
+    the substitution looked harmless and was not. The breakdown on the same line does not reconcile with
+    the headline: it accounts for four of the sixteen failures it names, then reports twenty-five successes
+    among thirty-six genes lacking accessions and six further successes reached by consulting further
+    papers from the same investigators, and 25 plus 16 is 41 rather than 43. L118 states the failure rate
+    as one-third of genes, which does not match 18 of 43 either. Both figures are recorded here as the
+    paper gives them and neither should be converted into a percentage. The same line does say unambiguously
+    that eight genes'' isoforms failed to match anything in UniProt and that for five genes no matching
+    sequence could be found at all. This is the general form of the naming problem the chapter already
+    reports for RPS24.
+
+    '
+- id: PRO-161
+  claim: 'Ribomap, the tool used to place ribosome footprints on individual transcript isoforms, does
+    not decide which isoform a footprint on shared sequence came from: it divides a footprint that could
+    have come from several isoforms between them in proportion to the transcript abundance estimated from
+    RNA sequencing, which those authors present as a gain in accuracy over mapping that ignores the ambiguity.'
+  note: 'tier: statement of a method''s own assignment assumption. Abstract-only record; meta.json for
+    this document carries no author list and no journal, so both fields were filled from Crossref rather
+    than from the corpus and the bibkey is title-derived. An earlier version of this note said the two
+    fields stand at RESOLVE_FROM_DOI, which is no longer the state of the record. The doi recorded is
+    the bioRxiv preprint''s, which is the text read. An earlier version of the claim called the proportional
+    split an assumption about abundance rather than a measurement of translation: that is this project''s
+    reading and the abstract presents the step as a gain in accuracy, so the chapter may make the criticism
+    in its own voice but not behind this citation. This is the read-assignment step inside ORQAS (PRO-030
+    to PRO-032), so the 40-to-50 per cent figure in that result inherits this assumption. The peer-reviewed
+    version of this work is held here as PMC4908323 (10.1093/bioinformatics/btw085, pmid 27153676) with
+    its full text present, and its L14 carries the quantitative form of the point this record reaches
+    for; re-anchoring there is a decision for the orchestrator and was not made here.
+
+    '
+- id: PRO-162
+  note: 'tier: method description read from the source''s own methods section. This is the annotation
+    release behind PRO-030 to PRO-032, which do not state it. L54 is the methods line cited by six records
+    in this file, PRO-162, PRO-165, PRO-166, PRO-167, PRO-168 and PRO-176; this record is the only one
+    of the six that quotes L54, the other five citing it for the Ensembl v85 release alone, so no two
+    quoted spans on that line overlap.
+
+    '
+- id: PRO-165
+  note: 'tier: practitioners'' own specificity estimate. It bounds false positives among unexpressed isoforms
+    only, and says nothing about isoforms that are expressed but untranslated, which is the case the chapter''s
+    argument turns on. Calling it the nearest thing to a false-positive rate is this project''s reading
+    and not the source''s, so the chapter should own that phrase or drop it. The release is on L54 and
+    the percentages on L23. L54 is the methods line cited by six records in this file, PRO-162, PRO-165,
+    PRO-166, PRO-167, PRO-168 and PRO-176; only PRO-162 quotes L54, and the other five, this record among
+    them, cite it for the Ensembl v85 release alone, so no two quoted spans on that line overlap.
+
+    '
+- id: PRO-166
+  note: 'tier: transcriptome-wide proportions over a named annotation release, with the release at L54
+    and the proportions at L33. The authors'' own summary of the same line is that alternative isoforms
+    are often translated yet amount to only a little of what is expressed. Same laboratory as PRO-030
+    to PRO-032. The abstract of the same paper gives the translated share as 40 to 50 per cent for human
+    and mouse together, while this line gives about 40 per cent for human and 41 to 54 per cent for mouse,
+    so the abstract''s range is not a restatement of the result line. Shares L33 with PRO-167, which quotes
+    L30 rather than L33, so the two spans do not overlap. L54 is the methods line cited by six records
+    in this file, PRO-162, PRO-165, PRO-166, PRO-167, PRO-168 and PRO-176; only PRO-162 quotes L54, and
+    the other five, this record among them, cite it for the Ensembl v85 release alone, so no two quoted
+    spans on that line overlap.
+
+    '
+- id: PRO-167
+  note: 'tier: count of what the annotation makes resolvable. The two isoform totals are at L33, the regions
+    and the validation rate at L30 and the release at L54. The peptide-level analogues are PRO-205 and
+    PRO-206, which are lower, as expected for a measurement that also has to survive digestion. Shares
+    L33 with PRO-166, which quotes L33 while this record quotes L30, so the two spans do not overlap.
+    L54 is the methods line cited by six records in this file, PRO-162, PRO-165, PRO-166, PRO-167, PRO-168
+    and PRO-176; only PRO-162 quotes L54, and the other five, this record among them, cite it for the
+    Ensembl v85 release alone, so no two quoted spans on that line overlap.
+
+    '
+- id: PRO-168
+  note: 'tier: cross-assay validation of a translation call against public peptide data. The peptide sets
+    are mouse only and come from different experiments on matching tissues, not from the same samples,
+    so this is agreement between two assays on one tissue type rather than a matched-sample comparison.
+    The 48-to-73 per cent combines P-site and peptide evidence, which is why the claim says so. The direction
+    question this note used to leave open is answered in text: L32 states that the validation rate decreased
+    with the length of the distinguishing region and says that is what would be expected of mass spectrometry,
+    so the figure is not needed and the claim rightly does not use the direction. Same laboratory as PRO-030
+    to PRO-032. L54 is the methods line cited by six records in this file, PRO-162, PRO-165, PRO-166,
+    PRO-167, PRO-168 and PRO-176; only PRO-162 quotes L54, and the other five, this record among them,
+    cite it for the Ensembl v85 release alone, so no two quoted spans on that line overlap.
+
+    '
+- id: PRO-169
+  claim: The rival isoform-level method makes the opposite assumption about shared sequence. ORFquant
+    marks each exonic bin and each splice junction as unique to one annotated transcript isoform or shared
+    between several, takes a reading frame's scaling factor from the coverage on its unique features where
+    it has any, and only where a frame has no unique feature at all estimates its coverage by subtracting
+    the signal expected from the frames that overlap it.
+  topic: ribosome profiling at isoform resolution - a second assignment rule
+  source:
+    doc_id: bio_0a6fb81b6bfc
+    title: Quantification of translation uncovers the functions of the alternative transcriptome
+    authors: Calviello, L.; Hirsekorn, A.; Ohler, U.
+    journal: Nature Structural & Molecular Biology
+    year: 2020
+    doi: 10.1038/s41594-020-0450-4
+    bibkey: calviello2020orfquant
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L24,L28,L71
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0a6fb81b6bfc#L24,L28,L71
+    quote: subtracting the expected signal coming from other ORFs ( ORF OverF ) overlapping that feature,
+      using their scaling factors
+  confidence: high
+  note: 'tier: method description read from the source''s own methods. Read as a bioRxiv preprint while
+    source.doi carries the journal version, hence preprint: true; the journal name and author list were
+    filled from Crossref rather than from the corpus, and an earlier version of this note said the journal
+    stands unresolved, which is no longer the state of the record. Provenance: this corpus holds two bioRxiv
+    revisions under the one preprint doi 10.1101/608794. bio_68c4bad06c08 is titled for the tool name
+    SaTAnn; bio_0a6fb81b6bfc, the document cited here, carries the tool name ORFquant and the same title
+    as the version of record, which this corpus holds as abstract-only document 20285955 (doi 10.1038/s41594-020-0450-4,
+    pmid 32601440, 2020). Both copies are stamped 2019-04-13 in meta.json, which therefore cannot put
+    them in order; the order rests on the retitled copy converging on the published record and on two
+    reference entries read in this corpus, PMC7156646 L124 citing the retitled preprint under that same
+    preprint doi and PMC11155197 L119 citing the journal paper. That is an inference from converging titles,
+    not a version stamp, and no version field exists in either meta.json. SaTAnn and ORFquant are one
+    tool under two names, which is why this record and PRO-175 now both use ORFquant. An earlier version
+    of this record cited bio_68c4bad06c08 L22 and L68 and called the tool SaTAnn, so its source.title
+    named a superseded revision while its doi named the ORFquant paper. Held against PRO-161 and PRO-162:
+    one method apportions ambiguous footprints using RNA abundance, the other prefers unique features
+    and subtracts, which is why the two disagree in PRO-174 and PRO-177. None of the three lines cited
+    here is cited by any other record.
+
+    '
+- id: PRO-170
+  note: 'tier: cross-assay validation of sample-derived transcript models against public proteome data.
+    The assay is peptide matching to translated transcript sequences, the denominator is transcripts above
+    5 TPM in a matched tissue, with the threshold and the tissue list at L156, and the annotation release
+    is not stated. The proteomics samples are GTEx samples rather than the same material as the long reads,
+    and those authors note that the brain sub-regions did not match between the two assays, so this is
+    matched tissue and not matched material. No breakdown by whether the validating peptide spans a junction
+    is given. Those authors attribute the intron-retention depletion partly to nonsense-mediated decay,
+    which is their interpretation. Read as a bioRxiv preprint, and already cited in the chapter 5 file
+    from lines L43 and L47 of the same document, which this record does not reuse. The comparable validation
+    of annotated and novel transcripts is the long-read analogue of the constitutive-against-alternative
+    comparison at PRO-036 and PRO-037. The lines read were the preprint''s (bio_68a8e7ff6c37) and so is
+    the citation: source.journal is bioRxiv and source.doi is the bioRxiv doi, so this record does not
+    name the version of record, which an earlier version of this note claimed it did. This corpus does
+    hold the version of record, as abstract-only document 175536821 (doi 10.1038/s41586-022-05035-y, pmid
+    35922509, 2022); its abstract puts the count of novel transcripts a little above 70,000 and says protein
+    expression was validated for a tenth of them, both whole-study figures on denominators this record
+    does not use, so neither bears out nor unsettles what is recorded here. ALLOCATION.md already records
+    that this published version is held and asks that every number taken from a preprint be re-checked
+    against the peer-reviewed text, and the journal version already carries its own bibkey in this book,
+    glinos2022transcriptome, which chapter 9 cites; that re-check has not been made for the figures in
+    this record.
+
+    '
+- id: PRO-171
+  claim: The one measurement found here of how far footprint-based isoform-level translation estimates
+    agree with protein at the isoform level draws on the same six human cell lines on both sides, but
+    reports one coefficient at a time. Comparing each reading frame's share of its gene's translation
+    with its share of that gene's protein abundance, across the few dozen genes in which mass spectrometry
+    matched more than one protein isoform, gave a correlation of 0.58 in the later of the two revisions
+    of this preprint, where the earlier revision put the same comparison at 0.4. That paper does not say
+    which of the six lines the coefficient belongs to, reporting only that the others showed the same
+    pattern, so it is one line's figure and not a pooled one. Dropping the step that apportions signal
+    between a gene's reading frames lowered the correlation there and in the other lines examined.
+  topic: agreement between the two routes - translation share against protein share in the same cells
+  source:
+    doc_id: bio_0a6fb81b6bfc
+    title: Quantification of translation uncovers the functions of the alternative transcriptome
+    authors: Calviello, L.; Hirsekorn, A.; Ohler, U.
+    journal: Nature Structural & Molecular Biology
+    year: 2020
+    doi: 10.1038/s41594-020-0450-4
+    bibkey: calviello2020orfquant
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L40,L47,L49,L50
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0a6fb81b6bfc#L40,L47,L49,L50
+    quote: we observed a correlation of 0.58
+  confidence: medium
+  figure_idea: Share of a gene's translation against share of its protein abundance, one point per reading
+    frame, for the handful of genes where more than one protein isoform was detected, with the number
+    of genes printed on the panel because it is small.
+  note: 'tier: correlation between two assays on the same cell lines. The denominator is the few dozen
+    genes where mass spectrometry matched more than one protein isoform, which is the whole difficulty:
+    the comparison can only be made where bottom-up proteomics already resolved more than one isoform,
+    so it is conditioned on the very thing PRO-205 and PRO-206 show to be rare. Protein abundance is iBAQ,
+    a quantity rather than a peptide identification, so this is not a cross-tabulation of translation
+    calls against peptide calls, and L47 states that the abundances were taken from mass-spectrometry
+    work others had already published on these same lines rather than measured in that study, which strengthens
+    the comparison and is promotable as a record of its own. The six cell lines are at L40 and the correlation
+    at L49; L49 does not say which of the lines the 0.58 is for, only the figure would say, so the chapter
+    must not treat it as a coefficient pooled over all six. Provenance: this corpus holds two bioRxiv
+    revisions under the one preprint doi 10.1101/608794. bio_68c4bad06c08 is titled for the tool name
+    SaTAnn; bio_0a6fb81b6bfc, the document cited here, carries the tool name ORFquant and the same title
+    as the version of record, which this corpus holds as abstract-only document 20285955 (doi 10.1038/s41594-020-0450-4,
+    pmid 32601440, 2020). Both copies are stamped 2019-04-13 in meta.json, which therefore cannot put
+    them in order; the order rests on the retitled copy converging on the published record and on two
+    reference entries read in this corpus, PMC7156646 L124 citing the retitled preprint under that same
+    preprint doi and PMC11155197 L119 citing the journal paper. That is an inference from converging titles,
+    not a version stamp, and no version field exists in either meta.json. SaTAnn and ORFquant are one
+    tool under two names, which is why this record and PRO-175 now both use ORFquant. The earlier revision
+    puts this correlation at 0.4 on its own L47 and adds a Jurkat exception to the scaling-step result
+    that the line cited here does not carry, so the "five of the six cell lines" clause an earlier version
+    of this claim used belongs to that revision alone. The published abstract prints no numbers at all,
+    so out of this corpus neither 0.4 nor 0.58 can be checked against the version of record, and an earlier
+    version of this claim called the agreement modest, which is a verdict on 0.4. The closing sentence
+    at L50 calls the agreement excellent subject to the limits of coverage, and it summarises the whole
+    of that figure, including the correlations by peptide depth at L47 that run from about 0.52 to about
+    0.84, so it is not those authors'' verdict on this coefficient alone. Shares L40 with PRO-177, which
+    quotes L29 rather than L40, so the two spans do not overlap. Preprint read, journal doi recorded,
+    confidence medium.
+
+    '
+- id: PRO-172
+  claim: 'The reference a ribosome-profiling pipeline aligns to can rule isoform assignment out before
+    a single footprint is placed, because such a reference may hold one transcript per gene: the human
+    transcriptome reference this pipeline reused was built on GENCODE v34 and GRCh38.p13 by keeping transcripts
+    flagged APPRIS principal in a protein-coding gene whose start and stop codons are both intact, and
+    the longest of them where a gene had several, which reduced 27,315 candidate transcripts to 19,736.'
+  note: 'tier: description of one pipeline''s reference build, read from the source''s own methods. The
+    line describes the RiboFlow human v2 reference, which that pipeline reused rather than introduced,
+    so the claim is scoped to that reference; an earlier version opened with a statement about any pipeline
+    aligning to a chosen transcript set, which the line does not support and which this note wrongly described
+    as already scoped. Preprint, 2026, no citations at the time of reading, so confidence medium. This
+    is the baseline that PRO-161 and PRO-169 are both trying to escape.
+
+    '
+- id: PRO-173
+  claim: Measured on 24 human ribosome-profiling libraries, the footprints break down into a median 75.4
+    per cent found by both the genome and the transcript-set route and mapping uniquely to the genome,
+    9.3 per cent found by both but multi-mapping in the genome, 9.2 per cent genome-only and unique, 4.5
+    per cent genome-only and multi-mapping and 1.0 per cent found only by the transcript route, where
+    that route admitted a read on a mapping quality of at least 10 rather than on a uniqueness call; a
+    median 52.4 per cent of the shared multi-mappers tie, at equal alignment score, between a processed
+    pseudogene and a protein-coding gene, and a median 28.8 per cent of the genome-only unique reads sit
+    on exons the chosen reference transcript does not contain.
+  note: 'tier: measurement of read assignment across named libraries. Denominator is the read-identifier
+    union per library, defined at L66, not all sequenced reads; the library count is at L1 and the proportions
+    at L100. The uniqueness in these labels is uniqueness in the genome: L66 classifies shared and genome-only
+    reads as uniquely mapped or multimapped to the genome, while the transcriptome side applies a mapping-quality
+    threshold, so an earlier version of this claim reading the label as placed uniquely by both routes
+    substituted a threshold for a flag. These are placements at a locus, not assignments to one isoform
+    of a gene, so this record does not answer how many footprints can be attributed to a single isoform.
+    Preprint, 2026, no citations at the time of reading. The 28.8 per cent is the share of the reads the
+    transcript route misses that fall on exons omitted from the one-transcript-per-gene reference of PRO-172.
+
+    '
+- id: PRO-175
+  claim: 'The discrepancy is largest where the microexon result lives: the isoforms ORQAS called translated
+    included more cases whose isoform-specific region ran under 51 nucleotides and under 29 nucleotides
+    than ORFquant''s did, and in every sample tested it called more microexons translated than ORFquant
+    did. ORQAS''s own authors report the comparison.'
+  note: 'tier: head-to-head method comparison on shared input, reported by one method''s authors. The
+    method whose authors report it is ORQAS. No counts are given on the line, which points to figures,
+    so the claim states direction only. An earlier version named neither method and left the direction
+    to be inferred, while PRO-174 called ORFquant the second method, so the unnamed labels on the two
+    records pointed different ways; both now name the tools, and ORFquant is the tool PRO-169 describes,
+    under the name that paper''s own revision and the version of record use. Bears directly on PRO-032
+    and on the statement that the changes carrying through to translation were disproportionately microexons.
+
+    '
+- id: PRO-176
+  note: 'tier: transcriptome-wide proportions over a named annotation release. An earlier tier on this
+    record described what the record does, identifying a denominator ambiguity inside one source, rather
+    than what the source did, which made it read as a tier error; the source computed proportions over
+    Ensembl v85. All three proportions and their three denominators are on L24 and the release is on L54.
+    This is the line behind the 53 per cent of PRO-030, which quotes the abstract''s wording ''of the
+    expressed genes''; the first of the three figures here is the one that matches it, and L10 confirms
+    as much, so a reader who picked the second would have a number over a subset. L54 is the methods line
+    cited by six records in this file, PRO-162, PRO-165, PRO-166, PRO-167, PRO-168 and PRO-176; only PRO-162
+    quotes L54, and the other five, this record among them, cite it for the Ensembl v85 release alone,
+    so no two quoted spans on that line overlap.
+
+    '
+- id: PRO-177
+  claim: The rival method reports its headline over stated denominators. In HEK293, ORFquant quantified
+    translation for about 20,800 reading frames in about 12,300 genes, of which 7,732 genes had exactly
+    one translated frame and more than 5,000 had several; for about 80 per cent of genes the most translated
+    frame accounted for more than 80 per cent of the gene's translation, and in only 444 genes did it
+    account for less than half. Across six human cell lines the same frame was the most translated one
+    in every line for about 77 per cent of quantified genes, while for about 20 per cent of translated
+    genes the output is complex enough that different frames take the majority of a gene's translation
+    in different cell lines.
+  topic: limits of isoform assignment - the rival method's headline
+  source:
+    doc_id: bio_0a6fb81b6bfc
+    title: Quantification of translation uncovers the functions of the alternative transcriptome
+    authors: Calviello, L.; Hirsekorn, A.; Ohler, U.
+    journal: Nature Structural & Molecular Biology
+    year: 2020
+    doi: 10.1038/s41594-020-0450-4
+    bibkey: calviello2020orfquant
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L29,L40,L42,L45
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0a6fb81b6bfc#L29,L40,L42,L45
+    quote: Most genes (7,732  Figure 1e ) displayed only one translated ORF, with another >5,000 genes
+      showing translation of multiple ORFs
+  confidence: high
+  figure_idea: The same question answered by two pipelines, with each bar labelled by its own denominator
+    - expressed genes in glia for one, quantified genes in HEK293 for the other - so the gap and the incommensurability
+    are both visible.
+  note: 'tier: transcriptome-wide proportions from one method over its own denominators. The HEK293 figures
+    are at L29, the six cell lines at L40, the 77 per cent at L42 and the 20 per cent at L45; the 77 per
+    cent is over quantified genes and the 20 per cent over translated genes, so they are not complements
+    of each other, and neither shares a denominator with the 53 per cent of PRO-030, which is why no arithmetic
+    comparison appears in this claim. More than 5,000 of about 12,300 HEK293 genes is the figure closest
+    in kind to that 53 per cent and it is lower. No source found puts the two methods'' headline figures
+    on one denominator. The two papers share no authors. Provenance: this corpus holds two bioRxiv revisions
+    under the one preprint doi 10.1101/608794. bio_68c4bad06c08 is titled for the tool name SaTAnn; bio_0a6fb81b6bfc,
+    the document cited here, carries the tool name ORFquant and the same title as the version of record,
+    which this corpus holds as abstract-only document 20285955 (doi 10.1038/s41594-020-0450-4, pmid 32601440,
+    2020). Both copies are stamped 2019-04-13 in meta.json, which therefore cannot put them in order;
+    the order rests on the retitled copy converging on the published record and on two reference entries
+    read in this corpus, PMC7156646 L124 citing the retitled preprint under that same preprint doi and
+    PMC11155197 L119 citing the journal paper. That is an inference from converging titles, not a version
+    stamp, and no version field exists in either meta.json. SaTAnn and ORFquant are one tool under two
+    names, which is why this record and PRO-175 now both use ORFquant. An earlier version of this record
+    cited the earlier revision, bio_68c4bad06c08 L27, L38, L40 and L43, where the same six figures read
+    about 24,000 frames, about 15,000 genes, 9,183 genes with one translated frame, more than 5,800 with
+    several and 554 genes below half. The 80 per cent pair, the 77 per cent and the 20 per cent are the
+    same figures in both revisions, but the sentence carrying the 20 per cent is not the same sentence:
+    the earlier revision has several frames taking the majority of one gene''s output, while the line
+    cited here has different frames taking it in different cell lines, which is the reading this claim
+    now states. That earlier version also called these numbers better specified than the rival''s and
+    said they point the other way, which is this project''s judgement and not in either revision, so the
+    chapter must own that reading in its own voice. Shares L40 with PRO-171, which quotes L49 rather than
+    L29 or L40, so the two spans do not overlap. Preprint read, journal doi recorded.
+
+    '
+- id: PRO-182
+  claim: Merging a transcriptome assembled from the sample's own long reads into the reference added 1,106
+    transcripts that GENCODE did not hold, against 141 from short reads, and with RibORFv0.1 run on the
+    high-resolution HeLa-S3 data it yielded 241 translated small frames found only with the long-read
+    assembly and 169 only with the short-read one, on an overall overlap of about 89 per cent, which those
+    authors judged a marginal gain over the reference alone; RiboCode gave similar results.
+  note: 'tier: measurement of how a result moves when the annotation is extended, in one cell line against
+    GENCODE with the release not stated. The assembly was merged with the reference rather than substituted
+    for it. An earlier version of this claim gave the 241, the 169 and the 89 per cent without naming
+    the tool or the data quality they belong to, which leaves the arm unattributed in a paper whose own
+    headline is that five tools disagree by factors of 2.3 to 4.8. The authors'' own verdict that the
+    benefit is marginal is the opposite reading from the proteomics side in PRO-212, and the two measure
+    different things: unannotated small frames here, isoform-resolved proteoforms there.
+
+    '
+- id: PRO-183
+  claim: Benchmarked against simulated footprints whose transcript of origin is known, a reference built
+    from the sample's own long-read RNA sequencing placed 98.70 per cent of footprints at the right genomic
+    position in HEK293T and 95.38 per cent in mouse brain, 17.22 and 19.61 percentage points above a standard
+    genome aligner, with short-read references reported as giving similar primary placement accuracy;
+    its transcript-level abundance estimates correlated with the simulated truth at a Pearson coefficient
+    of 0.9784 on log abundances against Ribomap's 0.9702 in human, and 0.9771 against Ribomap's 0.9848
+    in mouse.
+  note: 'tier: method assessment against simulated ground truth. The 98.70 and 95.38 per cent are primary
+    genomic placement accuracy with the long-read-derived reference arm, which an earlier version of this
+    claim did not name although the abstract scopes them to it and reports the short-read arm as similar;
+    that is where a footprint is put in the genome and not which isoform it is credited to. The isoform-level
+    comparison is the abundance correlation, and there the direction reverses between species. The abstract
+    also carries a second comparator, DeepShape-prime, at 0.8844 and 0.9225, which the claim does not
+    use. Every figure in this record comes from the abstract although the document runs to 100 lines,
+    and two qualifiers that bear on it sit in methods lines this record does not cite. L34 names the footprint
+    generator in the simulation as the footprint_generator utility that ships with RiboMap, so the tool
+    that made the ground truth belongs to one of the comparators. L36 says what was compared was each
+    method''s whole workflow, its reference and its allocation rule included, so no part of the margin
+    can be laid at the door of the assignment step by itself. Both are readable facts and promotable as
+    records of their own. Preprint, 2026, no citations at the time of reading, and the benchmark was run
+    by the authors of the winning method, so confidence medium. The Ribomap comparison matters because
+    Ribomap is the assignment step in PRO-161.
+
+    '
+- id: PRO-184
+  claim: A survey that mapped ribosome positions in six kinds of primary human cell and in five tissues
+    called 7,767 small reading frames translated on the strength of profiles resembling those of known
+    proteins, and 603 small peptides were confirmed at the protein level by integrating 456 mass-spectrometry
+    datasets; the only text this corpus holds does not state how the 603 relate to the 7,767.
+  topic: frames the annotation missed - a map and its peptide confirmation
+  note: 'tier: transcriptome-wide count of translated small reading frames, checked for peptides in public
+    datasets that are not the same samples, with only the abstract readable here. An earlier tier called
+    the peptide search matched while this note said the datasets are independent rather than matched samples;
+    the note was right and the tier was not, so what the 603 shows is agreement between two assays and
+    not a replication. Abstract-only record: meta.json carries no author list, no journal and no annotation
+    release, so authors and journal were filled from Crossref rather than from the corpus, the bibkey
+    is title-derived, the release is not stated, and nothing beyond the abstract may be asserted. An earlier
+    version of this note said the two fields stand at RESOLVE_FROM_DOI, which is no longer the state of
+    the record. An earlier version of the claim said only 603 of the encoded small peptides were seen,
+    and the topic line called it a shortfall: the abstract presents the 603 as a confirmation, and it
+    does not state that the 603 are a subset of the 7,767, so neither the word only nor the subset relation
+    can be checked here.
+
+    '
