@@ -8,7 +8,7 @@ needs to be rebuilt from a session transcript.
 | chapter | records | reviewed against sources | corrections applied | prose |
 |---|---|---|---|---|
 | 1 foundations | 268 | yes | yes | 18,729 words |
-| 2 animals | 125 | yes | yes | 7,539 words |
+| **2 animals** | **164** | **yes + coverage pass + animal-tree research** | **yes** | **7,539 words, needs a build** |
 | 3 plants, fungi, other | 261 | yes | yes | 12,906 words |
 | 4 technology arc | 231 | yes | yes | 9,662 words |
 | 5 long reads | 128 | yes | yes | 6,634 words |
@@ -220,7 +220,47 @@ Three things specific to this chapter:
 - **The oldest block declares no tier at all**, exactly as chapter 9's did, and
   its notes are nearly absent.
 
-### 4. Chapter 9 wants a second promotion pass, for three facts
+### 4. The tree of life: what the two coverage passes established
+
+**Read `research/reviews/BOUNDARY-ch02-ch03.md` first.** Two independent
+coverage passes ran one per chapter, neither reading the other's work, and
+**both reached for the same cross-eukaryote survey from opposite sides while each
+assigned the animal interior to the other's chapter.** That is why the territory
+was empty. The boundary file settles ownership and carries one later
+qualification: the architecture mechanism is **not** symmetrical, because the
+keystone paper declines the intron-retention mirror, so chapter 3 may not
+inherit it from chapter 2.
+
+**Chapter 2 had no animal tree, and neither did the book.** Of its original 125
+records, 117 were fly, mouse, human or unlabelled mammalian cells. Words absent
+from every chapter included bilaterian, sponge, cnidarian, ctenophore,
+placozoan, cephalopod, RNA editing, amphioxus, lamprey, mollusc, echinoderm and
+zebrafish. 39 records now address that; nine of those twenty-two words now
+appear in claim or topic text and thirteen do not.
+
+**It is not yet a tree, and the research pass said so.** Twelve of its 39 new
+records come from one survey whose senior author and institution are shared with
+the chapter's re-wiring thesis, which the chapter must declare in the voice it
+already uses for single-laboratory dependence. **The block adds no worked case:
+no named gene outside a model organism with an isoform-specific intervention and
+a measured outcome.** So the next pass there is a case pass rather than another
+survey pass, and the painted-turtle paper an earlier pass found and discarded
+for not being human is where it should start.
+
+**Chapter 3 is a plant chapter, not a fungal one**, which is the reverse of what
+the orchestrator reported: 57 per cent plant by records, 47 by words, fungi at
+half that, everything else at a seventh. Its coverage report states its own
+evidence standard — snippet strength from search matches, no whole-line reads —
+so **nothing in it becomes a claim until its lines are read whole**, and its
+research pass was told to report which characterisations did not survive that.
+
+Its verdict is that the count was the wrong worry: the chapter is a taxon tour
+with a first-rate methodological frame at each end, and that frame argues about
+measurement where this material's whole point is that outside the animals is the
+only place the book's definition of an isoform can be tested rather than
+assumed.
+
+### 5. Chapter 9 wants a second promotion pass, for three facts
 
 Three promotable kind-1 facts were named by chapter 9's own promotion report as
 not attempted, and the orchestrator then mistakenly put them in chapter 11's
