@@ -143,6 +143,16 @@ cost a pilot agent real time.
 - **Figure and table captions are interleaved with body text** in
   `content.lines` with no structural marker. When a caption sits inside the span
   you want, cite a comma list (`L22,L24`) rather than a range.
+- **A caption may not be the sole anchor for a fact.** This follows from rule 4
+  below, and it is now stated because chapter 9 was found to be inconsistent
+  about it: one record was praised in review for refusing a caption while five
+  others took a release date, a tissue scope, a read length, a cohort or a
+  counting region from one. A caption is the authors' gloss on their own figure,
+  it is frequently scoped differently from the body, and in one chapter 9 case
+  the methods and the legend state a threshold with the inequality reversed. If
+  the fact you want is only in a caption, find it in the body, or record it as a
+  `leads` entry with the caption's line so a later pass can look for it. Do not
+  build a claim on it.
 - **Do NOT use `paperclip git` / repo commands.** The active repo is global
   shared state and agents run concurrently.
 - No shell loops, `xargs`, `curl`, or `rm` in the paperclip sandbox; `/.gxl/` is
@@ -212,20 +222,40 @@ checks that the field is non-empty.
 
 Note the key is `pub_year`, not `year`.
 
-## Two records may share an anchor when the document is one line
+**`source.year` is the journal issue year, which is usually what Crossref
+returns and is often one later than the corpus `pub_year`.** The two disagree on
+every annual database paper, because those appear online in one year and in an
+issue the next. Keep the Crossref year in `source.year`, and **never put a
+different year inside a `claim` sentence**: a claim that calls something "that
+2024 audit" beside a record whose year is 2026 gives the chapter two dates for
+one work, and chapter 9 holds three such records.
+
+## Two records may share an anchor when one line holds two findings
 
 Records normally must not reuse the same `(doc_id, lines)` anchor, because two
 claims resting on one line usually means the same evidence counted twice.
 
-Abstract-only sources are the exception, and it is a common one. Where a
-document exists in the corpus only as its abstract, that whole abstract is often
-a single line labelled `L1`, so two genuinely different findings from it have
-nowhere else to sit. Chapter 2 has five such pairs. In every case the two records
-quote different spans and state different findings, which is what the rule
-actually cares about.
+The exception is a line long enough to hold two findings, and it is a common
+one. It arises in two ways. An abstract-only document is often one line labelled
+`L1`, so two genuinely different findings from it have nowhere else to sit;
+chapter 2 has five such pairs. And in full text a `content.lines` line is usually
+a whole paragraph, so a results paragraph reporting several measurements gives
+two records the same anchor through no fault of either.
 
-When you do this, say so in a `note:` naming the other record. Two records
-sharing a line *and* quoting overlapping text is still double-counting.
+Both are allowed on the same terms: **the two records quote non-overlapping
+spans and state different findings**, which is what the rule actually cares
+about. Two records sharing a line *and* quoting overlapping text is still
+double-counting.
+
+When you do this, say so in a `note:` naming the other record. Say it on **both**
+records, not on one of them: six reviewers found between ten and twenty such
+pairs in chapter 9 alone and had to re-derive the relationship each time,
+because only one side of each pair declared it. A reviewer who meets the
+undeclared side first cannot tell a legitimate pair from a double count.
+
+Widened 2026-12-04. The written rule had named only the abstract-only case while
+the applied rule had always been the broader one, so four reviewers in one pass
+each reported the same pairs as needing a ruling.
 
 ## Quotes: slice, never retype
 
