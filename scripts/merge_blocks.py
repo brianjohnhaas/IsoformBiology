@@ -125,7 +125,15 @@ def main() -> int:
                     who, prev, _ = written[key]
                     subsumes = (isinstance(prev, str) and isinstance(val, str)
                                 and " ".join(prev.split()) in " ".join(val.split()))
-                    if not (subsumes or whole):
+                    # A whole record is NOT a licence to drop another block's
+                    # work. The first version of this guard allowed it as an
+                    # "explicit supersession", and a corrections agent found the
+                    # case that breaks: one block had added the only tier a
+                    # record has ever had, inside its note, and the other sent a
+                    # whole record whose note does not contain it. Either order
+                    # loses one side, so the test is per field and subsumption
+                    # is the only safe answer.
+                    if not subsumes:
                         print(f"\nREFUSING: {cid}.{field} is written by {who} and "
                               f"again by {bp.name}, and the second neither contains\n"
                               f"  the first nor replaces the whole record. The first "
