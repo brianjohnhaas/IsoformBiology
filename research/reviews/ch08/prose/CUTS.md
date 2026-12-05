@@ -320,13 +320,13 @@ cutting 45 words:
 ### B5. Cross-chapter: `sec-sc-limits` restates all of chapter 5's `sec-sc-chemistry` — cut 118 words
 
 `sec-sc-limits:1298-1309` reproduces, measurement for measurement, what
-`chapters/05-long-reads.qmd:687-703` already says:
+`chapters/05-long-reads.qmd:686-701` already says:
 
 | measurement | ch05 | ch08 |
 |---|---|---|
-| 1,416 against 9,802 computable splicing scores | L688-691 | L1300-1303 |
-| 3'-biased droplet reads never reach some events | L690-691 | L1303 |
-| Saferali junction recall not falling toward the 5' end | L699-703 | L1304-1308 |
+| 1,416 against 9,802 computable splicing scores | L688-691 | L1300-1302 |
+| 3'-biased droplet reads never reach some events | L690-692 | L1302-1303 |
+| Saferali junction recall not falling toward the 5' end | L696-701 | L1303-1308 |
 
 `SECTION-MAP.md` told sections 15 and 16 to cross-reference `@sec-sc-chemistry`
 rather than restate platform comparison. Section 17 got no such instruction and
@@ -351,7 +351,7 @@ sets the platforms side by side."
 
 ### B6. Cross-chapter, the other way: the PTPRC read-depth ceiling — no saving here
 
-`sec-sc-limits:1290-1296` (72 words) and `chapters/05-long-reads.qmd:693-696`
+`sec-sc-limits:1290-1296` (72 words) and `chapters/05-long-reads.qmd:692-695`
 both carry `@michalik2024ideis`'s ceiling of under a tenth of cells callable for
 either CD45 isoform. **Chapter 8's version is the richer one** (the fitted
 saturation curve, the 15,000 reads the authors call typical) and PTPRC is this
@@ -504,9 +504,9 @@ handoff. **Keep:** synthesis that sets sources against each other, such as
 | D3 | 327 | "which is the form such a result is least likely to take by accident." | 14 | Keep the fact as a clause ("in a preprint from the method's own authors") and drop the verdict. Goes with B3 if B3 is taken. |
 | D4 | 359 | "No other result here carries a control of that kind." | 10 | "...and shuffling it destroyed the progressive shift in splicing [@xiang2024scasl]." |
 | D5 | 640 | "All of that is one study rather than four." | 9 | The independence point is required, but as a clause where the paragraph opens ("The poly(A) study states its own depth"), not as a closing tally. |
-| D6 | 687 | "The depth figures above arrive in units that no single threshold can span." | 13 | "...not a detection limit." `sec-sc-limits:1283` already says "Those numbers do not form one threshold", and that section owns the unit problem. |
+| D6 | 687 | "The depth figures above arrive in units that no single threshold can span." | 13 | "...not a detection limit." `sec-sc-limits:1281` already says "Those numbers do not form one threshold", and that section owns the unit problem. |
 | D7 | 830 | "One software stack of those authors' own called both sets." | 10 | Already said at 822-823 ("across four datasets from one group, and those four share sections with one another"). End on 149 of 2,907. |
-| D8 | 838 | "That assessment comes from the same preprint." | 7 | "Both of those counts were read from a preprint" appears at 811-812. End on the mixed model controlling inflation only in part. |
+| D8 | 838 | "That assessment comes from the same preprint." | 7 | "Both of those counts were read from a preprint" appears at 814. End on the mixed model controlling inflation only in part. |
 | D9 | 931 | "A spatial isoform result measured on spots carries two unknowns the section cannot resolve: how many cells the unit held, and which of them the isoform came from." | 28 | "Both tests were run by one group on its own data." The cut sentence restates the section heading, its opening sentence at 877, and its own 903-908. |
 | D10 | 947 | "What the panel found there belongs to @sec-spatial." | 7 | `sec-spatial:851` already points here. A two-way handoff needs one direction. |
 | D11 | 1149 | "The same logic covers isoform heterogeneity reported inside an annotated type." | 11 | **This sentence is SCS-112's `note:`, nearly word for word**, and a note is not citable. It is the extension by analogy that justifies a gene-level paragraph in an isoform chapter, so it should be *promoted to a claim*, not asserted. Until then, end on "Most of the apparent dropout was unresolved cell-type structure." |
