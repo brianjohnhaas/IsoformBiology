@@ -29,6 +29,23 @@ else writes the book prose from your records and will never see the source text.
 3. The chapter's existing research file. Do not re-record what is there.
 4. Run `paperclip skill` before your first paperclip command.
 
+### If you are applying corrections, check your own output for contamination
+
+Writing a fix from a reviewer's "source says" sentence carries the paper's words,
+or the reviewer's, into the record. No gate sees it, because the gates compare
+prose against stored quotes and a record's `claim` is not prose. **A reviewer's
+"source says" is a pointer to a line, never text to paraphrase: open the line and
+write from your own reading.**
+
+Then check yourself, because intending this is not enough. A corrections agent on
+2026-12-04 did intend it, and on shingling every field it had changed at six
+words against the lines it had read, against each record's own stored quote and
+against the two review reports, found it had reproduced reviewer paraphrase in
+about twenty notes and source wording in six. It reworked all of it. Run that
+check before you hand back, and say in your hand-back what it found and what
+residue you left, which will legitimately include numbers, record ids, tier
+strings and any boilerplate this file asks for.
+
 ### The scratchpad is shared between you and every agent running beside you
 
 Two reviewers on 2026-12-04 wrote an intermediate file to a generic name in the
