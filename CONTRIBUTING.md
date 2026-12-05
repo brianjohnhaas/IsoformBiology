@@ -283,6 +283,7 @@ committed and after any edit to a quote or an anchor.
 | `build_bib.py --check` | `references.bib` is exactly what the claim records generate, one work has one bibkey, and author strings parse | CI |
 | `check_style.py` | Sentence length upper and lower bounds, first person, banned constructions, em dashes, metronomic runs | CI |
 | `check_figures.py` | Every figure has a manifest entry with its provenance, and every entry names files that exist | CI |
+`check_xrefs.py` | Every figure has a manifest entry with its provenance, and every entry names files that exist | CI | — every `@sec-`, `@fig-` and `@tbl-` reference resolves to a defined identifier, and none is defined twice. A dangling reference does not fail the render; it prints as `?sec-name` in the finished book, which is why nothing caught the three that shipped.
 | `check_accounting.py` | Every row of the accounting tables carries a figure recorded against the source that row names | CI |
 
 ### What the checks cannot see
