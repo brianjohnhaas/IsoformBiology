@@ -93,6 +93,35 @@ documents at `/fda/<id>/...`, trials at `/trials/`, proteins at `/proteins/`.
 A paper path on an FDA document gives "Document not found", which looks like
 the document is absent from the corpus and is not.
 
+### A task brief is the orchestrator's reading, and mine was wrong four times today
+
+Four dispatches on 2026-12-05 asserted something the records did not support,
+and in each case the agent that checked the authoritative document rather than
+believing the brief was right:
+
+- A writer was told the records "now say" a comparison was first-authored by an
+  annotator. The notes had been narrowed to the opposite that morning: no line
+  of that document identifies its authors with either project, and the reading
+  is this project's inference.
+- A writer was told a section carried a result the plan routes elsewhere.
+- Seven reviewers were told a file declared no tier on any of 316 records. It
+  declared 253; the field lives inside the note and the brief had been written
+  from a check of the wrong key.
+- A writer was told a circularity "is now a claim and you can cite it". The
+  promotion pass had promoted the three facts underneath it and **declined the
+  conclusion** as this project's judgement.
+
+**So every brief from here says which document is authoritative and that the
+brief may have overstated it.** A plan, a synthesis and a dispatch note are all
+one agent's reading of the evidence. The evidence is the records and the
+documents.
+
+Two patterns worth copying from the agents that caught these. One printed a
+match count so a passing check could not pass by matching nothing. One wrote
+"your correction matches what I found" having derived the same list
+independently before the correction arrived — which is how a correction gets
+confirmed rather than merely obeyed.
+
 ### The tier lives inside the note, not in a top-level key
 
 Every chapter stores a record's strength-of-evidence tier as a `tier: ` sentence
