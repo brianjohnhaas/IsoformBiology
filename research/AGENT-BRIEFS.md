@@ -140,10 +140,18 @@ back a file you wrote, check it still holds what you wrote.
   documents came back at 25 to 31 lines for bodies of 101, 200 and 181 lines. A
   reviewer who reads that as the whole document will report a line as absent when
   it is present. Use `cat --full`, or a line range.
-- **Never pipe a corpus read through `cut -c`. That has now produced five wrong
-  conclusions here, across three passes.** Two on 2026-12-01, and two more on
-  2026-12-05 in a reviewer's first draft: the identity of a keystone paper, and
-  a claim that a phrase appeared nowhere in a document that contains it. One
+- **`paperclip grep --source abstracts "<phrase>"` needs a path operand.**
+  Without `/papers/` it fails with "missing file operand", which looks nothing
+  like a search that found nothing. That, together with `sql ... doi ILIKE` not
+  reaching abstract-only records, is why a reviewer on 2026-12-05 first reported
+  a published version as absent from the corpus when it is held.
+- **Never pipe a corpus read through `cut -c` or a truncating `sed`. That has
+  now produced seven wrong conclusions here, across four passes.** Two on
+  2026-12-01; two on 2026-12-05 in one reviewer's first draft, where it
+  misidentified a keystone paper and reported a phrase absent from a document
+  containing it; and two more the same day in another's, where a "the paper
+  mentions splicing only in a table cell" finding and an "irreconcilable counts"
+  flag both died on reading the lines whole. One
   `content.lines` line is usually a whole paragraph, so `cut` truncates
   mid-sentence with no ellipsis and the result looks like a complete short line.
   Widen the grep pattern instead. That reviewer disclosed the method defect
