@@ -14,6 +14,14 @@ note-only patches, 2 new records). `research/10-variants-qtl.yml` was not edited
 | `verify_claims.py` | not run on the base by this pass | 0 problems on the block (51); 0 problems on the merged copy (366) |
 | one-sided shared-anchor declarations | 5 | 0 |
 
+Every figure in that table was re-run against the final build of `DIGITS.yml`, after the
+last round of note edits, not against an earlier one. The merged-copy figures come from
+merging the block onto a scratch copy of the research file in
+`scratchpad/ch10-final/mergetest/` and running the gates there against a scratch tree
+that holds the other eleven research files unchanged, so the cross-file id resolution in
+`check_stale_notes.py` sees VAR-038 and VAR-039. The real block carries no `.merged`
+marker, so the orchestrator's merge will not be refused.
+
 The residual is predicted, not accidental: `VAR-006 VAR-007 VAR-008 VAR-118 VAR-149
 VAR-158 VAR-159 VAR-161 VAR-162 VAR-163 VAR-184` (version labels), `VAR-299 VAR-425`
 (figures written as words), `VAR-413 VAR-414` (figures fused by table extraction) and

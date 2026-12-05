@@ -234,3 +234,61 @@ caption** for it, only a note, so the caption exists solely in the chapter and
 the figure gate cannot see where the figure is placed or whether its caption
 survived. The caption's second sentence, about which heuristics people reach
 for, **rests on no record.**
+
+# The writer of the chapter's opening sections, 10 further requests
+
+34. **LOAD-BEARING. CAT-371's threshold provenance and circularity.** The 13.87
+    cut-off derives from the expression of outlier known transcripts rather than
+    an external standard, and the retained-intron and pseudogene rules are
+    defined by reference to RefSeq and GENCODE, so the filter is partly circular
+    with respect to the catalogues it extends. In the writer's words, "this is
+    the strongest thing in the section and it is currently only implied."
+35. **LOAD-BEARING. CAT-182's force.** That this is the clearest published case
+    of a biotype label changing with no new evidence about the molecule.
+    **Without it the release change reads as housekeeping rather than as the
+    section's proof that a biotype is a decision.**
+36. **CAT-211's three releases**, on a body line and promotable per lead 69.
+    Without it the only comparison in that block naming no release is the one
+    the chapter's own trap says is unusable unnamed.
+37. **CHESS 3's counting region** for its 19,839 genes and 99,202 transcripts,
+    where the body says primary chromosomes and the table legend says otherwise.
+    The writer dropped both counts, so the section gives a per-gene figure with
+    no absolute totals behind it.
+38. **CAT-171's missing denominator.** No denominator is given for how many
+    candidate regions were reviewed, so the yield of 64 genes stands with no
+    scale. The writer had written this and removed it on being told it was
+    note-only, which was correct.
+39. **CAT-390's absent rate.** The section can say the non-functional judgement
+    may be wrong but not how unquantified that is.
+40. **The release for CAT-181's biotype counts**, which lead 29 joins and the
+    claim attaches to a different figure.
+41. **The gene-biotype against transcript-biotype distinction** (lead 7 and
+    CAT-175's note). Reduced to a bare cross-reference, so nothing in that block
+    tells the reader why the two counts differ.
+42. **Lead 19's recurrence filter**, a transcript kept only if assembled both
+    from individual samples and from the same tissue's aggregated alignments. It
+    is the one filter in that funnel that is a reproducibility test.
+
+# Three more record defects for a records pass
+
+- **CAT-375's internal arithmetic does not close.** A screen leaves 1,335
+  transcripts, 70 of them in 55 genes with a domain hit, then everything without
+  a domain hit is discarded "leaving 317". 317 does not follow from 1,335 and 70
+  by any stated operation. The writer wrote the rule and the outcome and used
+  neither 1,335 nor 70. **The gap is in the record, not in the prose.**
+- **CAT-377's note records 266,347 in the body against 266,331 in that paper's
+  own table.** The prose carries the body figure and says nothing of the
+  discrepancy.
+- **CAT-192 prints five class rates; CAT-474 says the line carries six.** The
+  sixth value exists on the line and in no claim.
+
+# A reader-level risk no record licenses resolving
+
+Three figures near 42,000 sit in the chapter with three different denominators:
+about 42,000 as six per cent of some 700,000 transcribed locations; 41,979
+intron-bearing novel loci as 6.3 per cent of novel loci; and 42,611 genes.
+Nothing in the sources equates them. The writer named each denominator, kept
+them in separate sections or paragraphs, and wrote no sentence treating any two
+as one quantity. **A reader may still think they are the same number, and no
+record licenses saying either way.** This is the kind of thing the book can only
+fix in its own voice.

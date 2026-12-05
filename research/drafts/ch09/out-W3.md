@@ -125,7 +125,8 @@ the first person, the full GENCODE set for finding variants that might matter
 functionally and the reduced one for simpler interpretation
 [@frankish2015gencoderefseq]. @sec-gencode-refseq has who was recommending,
 and what the exome arm, whose figures are not quoted here, was captured
-against. Chapter 10 takes up what a laboratory then does with the call.
+against. Variant interpretation belongs to the chapter that follows, and the
+annotation's contribution to the call belongs here.
 
 ## MANE names one transcript per gene {#sec-mane}
 
