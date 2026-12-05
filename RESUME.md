@@ -15,8 +15,8 @@ needs to be rebuilt from a session transcript.
 | 6 cancer | 163 | yes | yes | 10,465 words |
 | 7 neuro, Mendelian | 388 | yes, 6 blocks | yes | 13,446 words |
 | 8 single-cell, spatial | 282 | yes, 3 blocks + 5 prose | yes | 13,082 words |
-| **9 catalogues** | **407** | **yes, 6 blocks + note audit + promotion** | **yes** | **1,944 words (old)** |
-| **10 variants, QTL** | **355** | **yes, 7 blocks** | **no** | **2,010 words (old)** |
+| **9 catalogues** | **406** | **yes, 6 blocks + note audit + promotion** | **yes** | **writers out, 13,750-word plan** |
+| **10 variants, QTL** | **364** | **yes, 7 blocks, corrected** | **no** | **2,010 words (old)** |
 | 11 transcript to protein | 316 | no | no | 2,548 words (old) |
 | 12 proteoforms, drugs | 137 | yes, incl. BRAF block | yes | 6,300 words |
 | 13 accounting | — | — | — | 831 words (old) |
@@ -171,6 +171,25 @@ overlap, fourteen records owing the other half of an anchor declaration, three
 facts the caption ruling left homeless, and a third study on the isoform-count
 question that must become a claim before any sentence calls that question
 settled.
+
+### Every stored quote in the book verifies, and the check is now strict
+
+All **3,069** records across twelve files pass `verify_claims.py`, including the
+tightened quote test added on 2026-12-05. Before that date the test read one
+line either side of every cited line, so a quote living entirely on an uncited
+neighbour verified clean. It now tries the cited lines alone first.
+
+Two records failed when the padding came off and **neither was a defect**. Both
+cite an FDA label where `paperclip cat --lines N-N` and `paperclip grep -n`
+disagree on line numbers past about line 1000. The records were anchored with
+grep and are right; the verifier reads with cat and was a line out. A
+padding-only match is now resolved by grepping for the quote rather than
+reported as a defect, so a correct record is never "fixed" into citing a line
+that does not carry it.
+
+`check_claim_digits.py` took the same padded text and is strict now too, which
+is why chapter 10's count jumped from a handful to 36. Those are not new
+errors; they are records that were always under-specified and were invisible.
 
 ### 3. Chapter 10's corrections, then its promotion pass
 
