@@ -146,12 +146,20 @@ back a file you wrote, check it still holds what you wrote.
   reaching abstract-only records, is why a reviewer on 2026-12-05 first reported
   a published version as absent from the corpus when it is held.
 - **Never pipe a corpus read through `cut -c` or a truncating `sed`. That has
-  now produced seven wrong conclusions here, across four passes.** Two on
+  now produced eight wrong conclusions here, across five passes, and three
+  reviewers in a single night each disclosed doing it after being told not to.** Two on
   2026-12-01; two on 2026-12-05 in one reviewer's first draft, where it
   misidentified a keystone paper and reported a phrase absent from a document
   containing it; and two more the same day in another's, where a "the paper
   mentions splicing only in a table cell" finding and an "irreconcilable counts"
-  flag both died on reading the lines whole. One
+  flag both died on reading the lines whole. And one more on 2026-12-05, where a
+  note was reported as unsourced and is correct on an uncited line.
+
+  **Three reviewers in one night did this after being told not to, and all three
+  disclosed it and re-ran clean.** That is the behaviour to copy if you slip.
+  But the frequency says the instruction is easy to forget under time pressure,
+  so: decide your grep pattern so the match fits, rather than widening the read
+  and cutting it down. One
   `content.lines` line is usually a whole paragraph, so `cut` truncates
   mid-sentence with no ellipsis and the result looks like a complete short line.
   Widen the grep pattern instead. That reviewer disclosed the method defect
