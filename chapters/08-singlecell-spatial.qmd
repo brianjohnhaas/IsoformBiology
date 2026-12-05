@@ -1,231 +1,1373 @@
 # Single cells and tissue space
 
 ::: {.callout-warning}
-## First draft
-Written from `research/08-singlecell-spatial.yml` and not yet reviewed by a
-second reader.
-:::
 
-A bulk measurement of isoform usage averages over every cell in the sample. If
-two cell types each use one isoform exclusively, and the sample holds equal
-numbers of both, the bulk answer is a fifty-fifty mixture that no cell produces.
-Single-cell and spatial methods exist to break that average open. The list of
-questions they have actually settled is narrower.
 
 ## CD45 splice forms mark T cell subsets {#sec-ptprc}
 
 @sec-cd45 treated CD45 as a receptor whose splice choice tunes signalling. In
-single-cell data the same gene works as a subset marker, and gene-level
-counting cannot read it.
+single-cell data the same gene does a second job, as a label on T cell subsets.
+The careful version of that is narrower than the usual telling. PTPRC isoform
+usage adds subset information that PTPRC gene counts do not carry, not that the
+subsets are otherwise indistinguishable.
 
-In human CD8 T cells profiled with a 5' assay, naive and
-effector-memory-reexpressing-CD45RA clusters carried the CD45RA form of PTPRC,
-while central memory and MAIT cells carried CD45RO
-[@michalik2024ideis]. The gene is expressed in all of them, and only the splice
-form distinguishes them.
+In a 10x 5' dataset of CD8 T cells, an isoform caller and matched CITE-seq
+surface staining of the same cells agreed. Naive cells and some memory or
+effector cells carried the CD45RA form. Central memory, some effector memory
+and MAIT cells carried CD45RO [@michalik2024ideis]. Those authors then used
+that pattern to label five of their clusters as effector-memory cells that
+re-express CD45RA. The annotation and the splicing signal are therefore not
+independent of each other.
 
-Mouse leukocytes behave the same way, with Cd45RB marking naive and central
-memory T cells plus NK cells, and Cd45RC essentially unused
+Three chemistries find PTPRC splice forms differing between immune cell
+populations, and not all from one group. The same caller on mouse leukocytes
+found Cd45 splice forms subset-restricted there too, Cd45RB marking naive and
+central memory T cells plus NK cells, and Cd45RC essentially unused
+[@michalik2024ideis]. An independent group worked in Smart-seq2 data from the
+hepatocellular-carcinoma-infiltrating lymphocytes of a single donor. The PTPRC
+intron 3-5 usage ratio came out low in natural killer cells and higher in CD4
+and CD8 T cells, rising across T cell subtypes ordered from naive to activated.
+The gene itself was expressed in every leukocyte type examined
+[@jiang2026assessment]. A Smart-seq3 dataset of 3,890 cells, reported as a
+preprint, resolved PTPRC into a full-length form and a form missing three
+consecutive exons. Those two were the main forms present across human immune
+cell types, and their ratio differed significantly between those types
+[@hagemannjensen2020smartseq3].
+
+None of this measures what the isoform state adds to a standard marker panel.
+The nearest result benchmarked the transcript-based CD45 call against a
+CITE-seq antibody readout of CD45RA and CD45RO on the same CD8 T cells. The two
+agreed on which clusters carried which isoform, but the antibody readout
+performed better cell by cell, the two being correlated rather than equivalent
+[@michalik2024ideis]. That weighs one reading of the isoform against another.
+Where a subset assignment did come from this gene, other evidence came too. In
+human CD4 T cells read with a 5' kit, one cluster combined a raised CD45RA
+transcript signal with effector gene expression. Those authors read the
+combination as suggesting terminally differentiated effector memory cells
 [@michalik2024ideis].
 
 ## Whether splicing finds new cell populations {#sec-sc-structure}
 
+The load-bearing claim of this chapter is that isoform data resolves cell
+populations expression data misses. Four analyses report it, one published
+result did not find it, and the count is not what settles it.
+
 Splice-isoform quantification split human blood classical monocytes into two
 subpopulations that gene-expression clustering of the same cells did not
-resolve [@olivieri2021splicing].
+resolve [@olivieri2021splicing]. Splicing also carries enough information to
+place a cell in its compartment. Unsupervised k-means clustering, with k fixed
+at three, was run on the splicing scores of just two ubiquitously expressed
+genes. It placed individual human cells in their annotated tissue compartment
+at 78, 84 and 95 per cent for stromal, epithelial and immune cells in one
+donor. In a second donor holding a third as many cells the figures were 70, 100
+and 49 per cent [@olivieri2021splicing]. Two restrictions on the test travel
+with those accuracies. The cluster number was set rather than learned, and
+endothelial cells were left out of the test, at 3.7 and 4.5 per cent of the
+cells in the two donors.
 
-Splicing also carries enough information to place a cell. Unsupervised
-clustering on the splicing scores of just two ubiquitously expressed genes
-assigned individual human cells to the right tissue compartment. Accuracy was
-78, 84 and 95 per cent for stromal, epithelial and immune cells in one donor. In
-a second donor with a third as many cells it was 70, 100 and 49 per cent
-[@olivieri2021splicing].
+Against that sits an annotation-free analysis of two large mouse single-cell
+atlases. It found splicing strongly tied to cell identity and yet, in those
+authors' hands, never revealed a cell subpopulation that expression clustering
+had missed [@benegas2022robust].
 
-The counterweight is from a different group and should be read alongside. An
-annotation-free analysis of two large mouse single-cell atlases found splicing
-strongly tied to cell identity. In those authors' hands it never revealed a cell
-subpopulation that expression clustering had missed [@benegas2022robust].
-Whether isoform data finds new populations or only describes known ones is not
-settled.
+Three further analyses fall on the positive side. Full-length single-cell reads
+from 5,063 T cells of six hepatocellular carcinoma patients, already assigned
+to 11 subsets, split the naive CD4 cluster by expression of one ARHGAP15
+isoform. The isoform-positive cells had 174 genes more highly expressed in
+them, a set significantly overlapping published markers of an activated state.
+Clustering the same cells on gene expression gave a different partition which,
+in those authors' words, may not identify that state [@liu2021desj]. Clustering
+422 Smart-seq2 triple-negative breast cancer cells from one patient on
+splicing-event probabilities gave three clusters largely inconsistent with the
+expression-derived clusters of those cells. One of the three, 115 cells, scored
+as more differentiated than the others. It carried fewer single-nucleotide
+variants and expressed tumour-promoting pathway genes at lower levels, which
+those authors read as an early tumour stage [@xiang2024scasl]. The same method
+on 486 embryonic liver cells isolated a cluster annotated as cholangiocytes,
+sitting between the two lineages. Those cells were enriched for both
+cholangiocyte and hepatocyte functional gene sets at once [@xiang2024scasl].
+
+Only one of the four repeats in a second dataset. In a six-patient
+hepatocellular carcinoma training cohort profiled with a full-length droplet
+protocol, splicing-based clustering sorted T cells into two states. The two cut
+across the twelve transcriptionally defined T cell subclusters rather than
+coinciding with them, and reappeared in an independent seven-patient dataset
+with the transcriptional subsets nested inside them [@peng2026tcellsplicing].
+How many cells went into that clustering cannot be settled from the source. A
+figure caption puts 50,792 cells of all types in the splicing-based clustering,
+while the methods cap its input at 2,000 cells per sample. No cited line gives
+a count for the T cells behind the two states.
+
+How the positive cases were characterised matters more than how many there are.
+In three of the four, the splicing-defined population also differed in gene
+expression: 174 genes in the T cell split, tumour-promoting pathway genes
+expressed at lower levels in the breast cluster, and 371 genes against 134
+between the two T cell states. What all four establish is that expression
+clustering as those authors ran it did not draw the boundary, not that the
+populations are otherwise indistinguishable by expression.
+
+A concordance benchmark cannot settle it either. Six single-cell splicing
+methods were run on five Smart-seq2 datasets totalling 7,167 cells annotated
+into 46 cell types. The best two assigned cells to their annotated type at 0.89
+and 0.88 accuracy on splicing-derived features alone, and 0.82 and 0.81
+adjusted Rand index. Each figure is a mean over the five datasets, at whichever
+parameter combination maximised a composite score computed against those same
+annotations [@jiang2026assessment]. Those are agreements with an annotation,
+not the outcome of a contest between two kinds of feature. They do not say that
+splicing features beat expression features. The same group calls their own
+clustering score a cautious measure, because it rewards agreement with
+cell-type labels themselves derived from gene expression. It can score a method
+lower where splicing-based groupings depart from those labels, and so may
+understate what splicing contributes where that annotation captures a
+population badly [@jiang2026assessment].
 
 ## Isoform change without gene change {#sec-isoform-only}
 
-The fraction of isoform differences invisible to gene-level analysis has been
-measured in single cells as it was in tumours.
+Five single-cell numbers answer how much isoform difference gene-level counting
+cannot see, and they do not all count the same thing. Each needs its axis, its
+unit and its thresholds attached.
 
-Across a cross-tissue single-cell long-read atlas, a third of the cases where
-isoform proportions differed between cell classes showed no significant change
-in the gene's total expression [@mantri2026splice].
+The widest in scope is a cross-tissue single-cell long-read atlas, reported as
+a preprint. Of 81,939 gene-by-cell-class pairs clearing a differential isoform
+usage threshold of 0.1 absolute fraction change at adjusted p below 0.01,
+28,469 showed no differential expression of the gene. That is 34.7 per cent,
+with differential expression called at a log2 fold-change above 0.5 and
+adjusted p below 0.05 [@mantri2026splice]. Another 12,138 showed no detectable
+expression change at all. Both halves are threshold calls, and the two sets
+differ, so the fraction says as much about the cut-offs as about the biology.
+The unit is a gene in a cell class, not a cell.
 
-A mouse brain isoform map covering 204,725 cells put it higher. About 71.9 per
-cent of genes carried isoforms whose variation along at least one of
-developmental age, brain region and cell subtype did not track variation in the
-gene's own expression. That study's human material was a separate set of six
-adult hippocampi and enters neither figure [@joglekar2024singlecell].
+A mouse brain atlas of 204,725 cells from hippocampus, visual cortex, striatum,
+thalamus and cerebellum counts genes rather than gene-and-cell-class pairs. Its
+fraction is larger and is not the same quantity. About 71.9 per cent of genes
+carried isoforms whose variation along at least one of three axes,
+developmental age, brain region and cell subtype, did not track the gene's own
+expression [@joglekar2024singlecell]. At least 36.6 per cent also varied in
+isoform usage between cell types on top of variation along one of those axes.
+That second figure is a lower bound, and the study's human material, a separate
+set of six adult hippocampi, enters neither number.
 
-A single-cell long-read atlas of human CD8 T cells found that about half the
-isoforms differing between cells of one cluster sat in genes whose totals
-differed as well. Those authors read the remainder as isoform-specific
-regulation [@tzaban2025rna].
+The third number counts isoforms rather than genes, in a preprint single-cell
+long-read atlas of human CD8 T cells. It reports that only about half of the
+isoforms differentially expressed within a cluster arose from genes
+differentially expressed at gene level as well [@tzaban2025rna]. Those authors
+read the remainder as isoform-specific regulation. That is the share visible at
+gene level, so the isoform-only part is the half left over.
 
-Cell type matters more than tissue for one of those two quantities, and the two
-contribute comparably for the other. How widely a gene spreads its expression
-across isoforms tracked cell type more strongly than tissue of residence, at
-mean partial omega-squared 0.062 against 0.047. Which isoforms a gene used
-contributed comparably from cell type and from tissue, once factor complexity
-was accounted for [@mantri2026splice].
+Two further figures resist the same column. In the 5,063-cell T cell dataset,
+the overlap between differentially spliced and differentially expressed gene
+sets ran from 11 to 37 per cent across clusters [@liu2021desj]. The source
+states the two sets in one order in its text and the other in its figure
+caption, so the ratio's direction is unsettled. No isoform-only fraction should
+be taken from its complement. In a preprint on 10x 5' single-nucleus data from
+five healthy human donors, 120 genes switched which transcription start region
+dominated between two kidney tubule cell types. The usage difference required
+was more than 20 percentage points [@fu2025tsrdetector]. Of those 120, 79 were
+expressed at similar levels in the two cell types. That one is about which
+start site a gene uses, not which exons it splices.
+
+A sixth measurement asks something else again. A preprint grouped 80,557 mouse
+Smart-seq2 cells into 76 tissue-and-cell-type pairs, each with at least fifty
+cells in the young and the old group. Adding latent splicing-programme
+activities to gene-expression features significantly improved prediction of the
+animal's age in 46 of the 76 pairs, at a false discovery rate below 0.05
+[@isaev2025aging]. That counts how often isoform features carry age information
+gene-level features lack, not genes changing isoform without changing total.
+Those authors also report that expression alone was often the better age
+predictor.
+
+Where the variation sits has been partitioned twice, and not in the same
+quantity. One scored 640 cell-type-by-sample profiles of the cross-tissue atlas
+with a degrees-of-freedom-corrected partial omega-squared. How widely a gene
+spread its expression across isoforms tracked cell type more strongly than
+tissue of residence, at means of 0.062 against 0.047 [@mantri2026splice]. Which
+isoforms a gene used contributed comparably from cell type and from tissue.
+Collapsing the annotation from 144 fine types into 34 broad ones moved the
+balance towards tissue, so it depends on how finely cell type is annotated. The
+other partition, in that same ageing preprint, took twenty latent splicing
+programmes across 142,315 mouse cells and nuclei spanning 159
+tissue-and-cell-type pairs, entered as one combined label. That label accounted
+for most of the variance in 13 of the 20 programmes, and the remaining seven
+were driven mainly by its interaction with age. The dataset of origin accounted
+for under one per cent in nearly all of them [@isaev2025aging]. Combining
+tissue with cell type is why this cannot be read as cell type beating tissue,
+and what it contributes instead is the batch term.
+
+Two further results qualify this rather than adding another fraction. One of
+them sits inside a single annotated cell type. For a developmental gene with a
+neuron-specific isoform, part of a granule neuroblast population used the
+excitatory-neuron isoform while the rest used the non-neuronal one. Those
+authors suggest that may mean the neuroblasts are not one population
+[@joglekar2021spatially]. In two-donor Nanopore single-cell blood data, also a
+preprint, allele-specific effects on a gene's total expression varied far more
+between cell types than allele-specific effects on which isoform the gene used.
+Among genes passing those authors' cell-type-dependence threshold, 36 varied
+strongly in expression imbalance against 2 in isoform-usage imbalance
+[@xu2026longallele]. That contrast is about allelic imbalance in isoform usage,
+a cis-genetic effect, and not about isoform usage itself, so it leaves the
+partitions above standing.
 
 ## Brain cell types at isoform resolution {#sec-brain-atlas}
 
-Single cells let a regional difference be charged to a compartment. In postnatal
-mouse hippocampus against prefrontal cortex, three quarters of the isoform
-differences visible in pooled tissue could be charged to one compartment alone,
-neuronal or non-neuronal, rather than to a coordinated change in both
-[@joglekar2021spatially].
+Two brain regions can differ in isoform use without any single cell type
+differing. The difference may sit in one compartment, in both, or in neither,
+with only the proportions of cells apart. That accounting has been done for
+postnatal mouse hippocampus against prefrontal cortex. Of the isoform
+differences visible when all the single cells were pooled, 75 per cent could
+be charged to either the neuronal or the non-neuronal compartment alone. A
+further 24.4 per cent went to both, and a single gene to neither
+[@joglekar2021spatially]. Those are shares of the pooled differences, not of
+genes in general.
 
-Sometimes the annotated cell type is the thing that breaks. For a developmental
-gene with a neuron-specific isoform, part of a granule neuroblast population
-used the excitatory-neuron isoform and the rest used the non-neuronal one. Those
-authors suggest the neuroblasts may not be one population
-[@joglekar2021spatially].
+How far a cell-type isoform programme reaches into another species depends on
+the direction it is tested in. A later study from the same group scored the
+mouse exons it called extremely variable for conservation in human. Between
+24.09 and 48.31 per cent of them, depending on the exon group, had sequence
+and boundaries conserved and enough expression in its human hippocampal data
+to be scored. Within that set, the mouse cell-type-specific groups E3 and E5
+tended to be cell-type specific in human too. Tested the other way, the
+transfer failed. About 42.6 per cent of exons specific to a human hippocampal
+cell type behaved similarly in mouse. About 57.4 per cent of them were
+included constitutively in mouse tissue instead, as were about 82.7 per cent
+of exons that are invariable alternatives in human [@joglekar2024singlecell].
 
-The programmes transfer between species, and exons that distinguished mouse
-brain cell types tended to distinguish the same cell types in human hippocampus
-[@joglekar2024singlecell].
+Two further transfers run the same way and lose most of their material. A
+preprint learned splicing programmes from 142,315 mouse Smart-seq2 cells and
+nuclei, then carried them across using only the 13,510 junctions orthologous
+between the species. Of the 5,710 junctions marking the two age-associated
+mouse programmes, 2,811, or 49 per cent, were also age-correlated in 3,227
+human endothelial cells. Of those, 2,336, or 83 per cent, moved in the same
+direction. The rule for calling a junction age-correlated was an absolute
+Spearman correlation above 0.05 together with an adjusted p-value below 0.05
+[@isaev2025aging]. In human spermatogenesis, 10 of the 170 genes whose
+splicing tracked pseudotime (see @sec-sc-trajectory) were also developmentally
+regulated in single-cell data from mouse and mouse lemur. The same study found
+one MYL6 exon-skipping event keeping its compartment pattern in all three
+species, stromal and endothelial compartments including the exon more often
+than epithelial cells [@olivieri2021splicing]. That is a direction, with no
+degree of conservation measured.
+
+Against those sits a measurement of a different quantity. A preprint compared
+four RNA-seq datasets of five sorted naive immune cell types, two human and
+two mouse. In its cross-species test, 62 to 67 per cent of the orthologous
+splicing events testable in a given cell type used a significantly different
+ratio in the two species. Another 21 to 25 per cent kept the same ratio. Those
+figures have to be read against a within-species comparison. The same events
+compared between two human datasets were unchanged in 54 to 61 per cent of
+cases and differed in 29 to 37 per cent [@nergaon2026splicingratio]. The
+cross-species test was one human dataset against one mouse dataset, picked
+because one laboratory produced both.
+
+Filtering changes the shape of that divergence. Before any reproducibility
+filter, 1,278 events were called differentially spliced between the species,
+1,027 of them in more than one of the five cell types. Requiring in addition
+that an event behave consistently within each species cut the total to 270, of
+which 177 then differed in only one cell type [@nergaon2026splicingratio]. The
+same authors found less divergence outside the immune system. Of 778
+orthologous events testable in human and mouse dermal fibroblasts by bulk
+RNA-seq, 269 differed in ratio between the species and 407 did not
+[@nergaon2026splicingratio].
+
+These two bodies of evidence are not opposites, because they do not measure
+the same quantity. The exon, junction and pseudotime results ask whether a
+difference between cell types, ages or stages survives a move between species.
+The immune results ask whether the absolute usage ratio within one cell type
+matches. Nothing read for this chapter puts both questions to the same events.
+The immune comparison also rests on sorted populations, where the
+spermatogenesis results resolve single cells.
 
 ## Immune subsets at isoform resolution {#sec-sc-methods}
 
-Long-read profiling of 29 sorted human immune subsets found one receptor gene
-using different isoforms in two T cell states. A Th17-restricted IL23R form sat
-alongside a separate form restricted to activated regulatory T cells
-[@inamo2024trails]. The receptor is the same gene in both states and a
-different molecule.
+An isoform can mark a cell state the way a marker gene does, and a few named
+cases show what that looks like. Long-read profiling of 29 immune cell
+subsets, sorted from the blood of a single 42-year-old donor, found one
+receptor gene using different isoforms in two T cell states. One IL23R form
+was restricted to Th17 cells and a separate form to activated regulatory T
+cells [@inamo2024trails]. Both calls rest on that one donor. In a single-donor
+Smart-seq2 leukocyte dataset, intron 1 of the T cell receptor adaptor gene FYB
+was used at a ratio of 10 per cent in myeloid cells. The same intron was used
+at 83 per cent in natural killer cells and 71 per cent in CD8 T cells. The
+authors report that separation as poorly correlated with the gene's own
+expression level [@jiang2026assessment]. Each percentage is of that gene's
+intron usage within that cell type, and @sec-isoform-only takes up the general
+case.
 
-## Isoforms sorted between soma and dendrite {#sec-localisation}
+The pattern is not confined to lymphocytes. A preprint read 3,890 human cells
+of a mixed reference sample with Smart-seq3. Both CD14-positive and
+FCGR3A-positive monocytes used a short isoform of TIMP1, while the other
+annotated cell types were dominated by the full-length isoform
+[@hagemannjensen2020smartseq3]. That is a difference in usage, not a measured
+ability to tell the cell types apart. In kidney nuclei, another preprint found
+78 genes, from a set of 120, changing which transcript made up more than half
+the gene's output between two kidney cell types. A change in the translated
+peptide was predicted, not measured, for 72 per cent of those. EVA1A comes
+closer to a clean separation. A transcription start region derived from an L2b
+transposable element initiated about 99 per cent of that gene's transcription
+in proximal tubule cells, and about 19 per cent in distal convoluted tubule
+principal cells [@fu2025tsrdetector].
 
-Isoform identity predicts location inside a neuron. Sequencing soma and
-dendrite separately from the same single mouse neurons found 2,225
-dendritically localised RNAs. In 298 of those cases one 3' UTR isoform of a
-gene localised and another did not [@middleton2019comprehensive].
+Whether such differences classify cells better than gene counts do is a
+separate question, and the test that has been run does not favour the
+isoforms. One group built a cell-type classifier on isoform-level features
+deliberately, then tested it by five-fold cross-validation on four long-read
+single-cell datasets. Each dataset supplied matched gene-level and
+isoform-level count matrices from the same cells. The combined
+isoform-and-gene classifier did not consistently beat a random forest trained
+on gene-level features alone [@wijewardena2026icon]. That preprint comes from
+the authors of the method it disfavours, which is the form such a result is
+least likely to take by accident. The positive case and its published
+counter-result belong to @sec-sc-structure.
 
-The difference starts at the transcript rather than at the protein. For a small
-GTPase that shapes neuronal morphology, the two last-exon isoforms separated
-between the neurite and the cell body as mRNA [@ciollimattioli2018alternative].
+## Isoform switching along a differentiation path {#sec-sc-trajectory}
+
+Ordering cells by differentiation state turns isoform use into something that
+can be watched changing. A preprint reports combinatorial-barcoding libraries
+read on a PacBio Sequel II, which gave long reads for 464 C2C12 cells and
+nuclei. The cells and nuclei were split between the myoblast state and 72
+hours of differentiation. A pairwise isoform-switching test ran at adjusted p
+below 0.05, with a usage change of at least ten percentage points. It found 21
+switching genes between myoblast nuclei and the Pax7-high 72-hour population,
+and 13 between myoblast nuclei and the Myog-high one, Tpm2 among them
+[@rebboah2021lrsplitseq]. Two timepoints are a before and an after rather than
+a path.
+
+The strongest case in that preprint is Tnnt2, which switched transcription
+start site with differentiation state. Myoblast nuclei mainly used starts
+belonging to shorter isoforms, the 72-hour nuclei the annotated start of the
+longer one. Single-nucleus ATAC data from matched timepoints found the
+corresponding promoters differentially accessible in the same direction
+[@rebboah2021lrsplitseq].
+
+Nanopore reads from 10x libraries of mouse olfactory epithelium ordered the
+olfactory sensory neuron lineage from basal cells to mature neurons, across an
+integrated analysis of 9,796 cells. Along that order the adhesion receptor
+gene Cxadr progressively replaced its shorter isoform with a longer one
+[@xu2026olfactory]. In 486 Smart-seq2 mouse embryonic liver cells,
+splicing-based clusters ordered into a hepatocyte lineage of six clusters and
+a cholangiocyte lineage of three. Embryonic collection day and a pseudotime
+score matched that order independently, and shuffling it destroyed the
+progressive shift in splicing [@xiang2024scasl]. No other result here carries
+a control of that kind. The one with a full statistic is from human
+spermatogenesis. Of 4,490 cells ordered along a pseudotime, 1,757 genes had a
+splicing score computable in more than a hundred of them, and 170 of those
+were significantly correlated with position along the order. The thresholds
+were an absolute Spearman above 0.1 with a Bonferroni-corrected p below 0.05
+[@olivieri2021splicing].
+
+What these results show is isoform usage moving in step with development. None
+of them separates that from the genes' own totals moving too, which is the
+control the question needs. The clearest case of a switch measured beside a
+flat gene total is a bulk measurement rather than a single-cell one.
+
+Allele-resolved reads look like the same question asked inside one cell.
+Molecules in 369 Smart-seq3 fibroblasts from CAST-by-C57 F1 hybrid mice were
+assigned to both a parent allele and a transcript structure. Among genes with
+two or more detected isoforms and expression from both alleles, 2,172 used
+transcript isoforms at significantly different rates on the two copies
+[@hagemannjensen2020smartseq3]. Nanopore reads from the blood mononuclear
+cells of two healthy human donors gave the same shape of result for DYRK4. One
+haplotype predominantly made one transcript and the other predominantly
+another, in both donors and every cell type examined, the two differing mainly
+by one exon whose splice acceptor carried a heterozygous variant
+[@xu2026longallele]. The authors leave the transcripts' 5-prime ends
+unsettled, too thinly covered to call.
+
+Both of those are preprints, and neither answers the per-cell question. Each
+measures a difference between the two copies of a gene, scored across cells
+rather than within one. In the human case the differing exon carries a
+heterozygous variant in its splice acceptor. Whether a single cell commits to
+one isoform is @sec-bimodality's question.
 
 ## Three-prime ends across cell types {#sec-sc-apa}
-
-Poly(A) site choice is the isoform axis that ordinary single-cell chemistry
-measures best, because most protocols read the 3' end.
 
 Across roughly two million nuclei spanning five stages of mouse embryonic
 development, 3' UTRs lengthened globally in every cell type examined. Within
 each stage, blood lineages sat at the short end and neuronal cell types at the
-long end [@agarwal2021landscape].
+long end [@agarwal2021landscape]. That long end is not a property of neurons as
+a block. In 10x Visium data from adult mouse brain the average 3' UTR length
+index varied between neuronal clusters [@kang2023infernape]. Radial glial
+progenitors in a developing mouse brain single-cell dataset lengthened their 3'
+UTRs over developmental time [@kang2023infernape]. In a human neuroblastoma
+line driven with retinoic acid and brain-derived neurotrophic factor, poly(A)
+site usage changed significantly at 118 genes. Of those, 110, or 93 per cent,
+lengthened the 3' UTR [@kiltschewskij2023extension]. That last is a pooled
+culture of a cancer line and not neurons in tissue.
 
-The scale is large and the overlap with expression is small. Analysing 474
-human and mouse cell types, the dominant 3' UTR isoform switches in 60 per cent
-of human genes in at least one cell type. Only about a tenth of differential 3'
-UTR events coincide with a change in that gene's expression
-[@fansler2024quantifying]. Length and abundance are two outputs of the same
-gene.
+Analysing 474 human and mouse cell types, the dominant 3' UTR isoform switches
+in 60 per cent of human genes in at least one cell type
+[@fansler2024quantifying]. The same paper's results and methods scope it more
+narrowly. There the figure is 60 per cent in human and 52 per cent in mouse of
+the genes the pipeline classes as multi-UTR. That was measured over 234 human
+and 82 mouse cell types having at least 200 cells each, on genes above 5
+transcripts per million [@fansler2024quantifying]. Intronic polyadenylation
+isoforms were excluded, and a switch is a different dominant isoform in any one
+cell type. A single cell type in that cohort therefore qualifies a gene. Of
+16,185 protein-coding genes detected across 355 human cell types in the Tabula
+Sapiens atlas, 8129, about 50 per cent, were multi-UTR
+[@fansler2024quantifying]. A further 4113 genes, 25 per cent, made intronic
+polyadenylation isoforms that change the encoded protein. Those gene counts
+come from a wider cohort than the switching figure does, so the 60 per cent is
+not a share of the 8129.
 
-The signal is recoverable from data collected for other purposes. Mining
-ordinary 3'-tag single-cell data from mouse T cells recovered 868
-polyadenylation shifts between resting and activated cells, skewed toward
-shorter 3' UTRs in the dividing population [@shulman2019celltype]. In the Fly
-Cell Atlas nuclei, some genes resolved their 3' isoform choice reliably in
-single cells rather than only in pooled clusters, and this worked best in
-neurons [@lee2022diverse].
+Length and abundance are two outputs of one gene, and they do not track each
+other. Only about a tenth of differential 3' UTR events coincide with a change
+in that gene's expression [@fansler2024quantifying]. In sorted mouse cortical
+interneurons, over 80 per cent of the genes with cell-type-specific poly(A)
+site usage showed no high cell-type specificity of expression themselves
+[@yang2021sapas].
+
+### Each atlas counts a different thing
+
+A 10x single-nucleus atlas covered 261 cell subtypes across 19 pig tissues. It
+scored usage with an index, running from 0 for exclusive use of the most
+upstream site to 1 for the most downstream. Calling a cell type short or long
+against fixed thresholds on that index yielded 4974 alternative polyadenylation
+events [@wen2025multitissue]. The interneuron study used a classifier over its
+4269 testable genes carrying more than one poly(A) site. A gene counted as
+cell-type-specific when its usage distributions separated a type from the
+others at better than 0.8 on the receiver operating characteristic
+[@yang2021sapas]. An index shift against a threshold and a classifier score are
+not the same quantity, and neither is a change of dominant isoform.
+
+That interneuron cohort also shows what a per-type count is worth when the
+types are small. Its pipeline called 3777 poly(A) sites not already annotated,
+and only 121 were found in all six characterised types. Those types held
+between 62 and 136 cells each [@yang2021sapas]. A site absent from one type of
+that size may simply not have been detected there, so 121 of 3777 is not a
+measure of specificity. The choice of preparation moves the answer as well.
+Whole cells and nuclei from the same embryonic mouse forebrain were both run on
+10x Chromium. The comparison of glutamatergic neurons against radial glia gave
+448 differential events in the cells and 305 in the nuclei. Only 161 of those
+events appeared in both preparations [@kang2023infernape].
+
+Activation shortens 3' UTRs in T cells, in mouse and in human. Mining a
+published 3'-tag single-cell dataset of mouse T cells profiled in vivo turned
+up 868 shifts in relative poly(A) site usage between 1,958 naive and 970
+activated cells. The shifts came at a false discovery rate of 5 per cent and
+skewed toward shorter 3' UTRs in the dividing population
+[@shulman2019celltype]. Usage there was quantified in each cell-type cluster
+after merging reads, not cell by cell. In the Fly Cell Atlas nuclei, some genes
+resolved their 3' isoform choice reliably in single cells and not only in
+pooled clusters. Per-cell resolution there worked best in neurons
+[@lee2022diverse]. @sec-bimodality takes up what that leaves open about
+individual cells.
+
+In RNA-seq of naive primary human CD4 T cells from three donors, the number of
+significant changes grew with time after stimulation. It ran from 1009 with
+anti-CD3 and 1157 with anti-CD3 plus anti-CD28 at 8 hours to 2221 and 3169
+respectively at 48 hours [@blake2024alternative]. Most of those events
+shortened the 3' UTR. The timing separates the activation programme from the
+cell cycle. At 48 hours the cells were proliferating, and messenger RNAs for
+core polyadenylation factors including CSTF2, NUDT21, CPSF3 and CPSF6 had risen
+sharply. At 8 hours there was little sign of proliferation, and no core factor
+showed a rise confirmed by quantitative PCR or protein. Those authors read that
+as making it unlikely that the early polyadenylation changes come from more
+polyadenylation machinery [@blake2024alternative].
+
+### Intronic calls are the weaker ones in 3'-tag data
+
+Tandem 3' UTR events leave the protein unchanged, alternative last exon events
+can truncate it, and the pig atlas reports the tandem class as much the
+commoner [@wen2025multitissue]. A 3'-tagged single-cell analysis covered 19,973
+human cells in 12 clusters spanning five lymphoid lineages. It called 15,827 3'
+UTR sites and 4328 intronic sites across 10,176 protein-coding genes. It found
+2364 genes with differential 3' UTR poly(A) site usage and 3021 genes with
+differential intronic cleavage [@qiang2024lymphoid]. By gene count the intronic
+class is the larger there, which is the opposite of the impression a 3'-UTR-
+only figure leaves.
+
+Those same authors then set their intronic calls aside. The sequences around
+their intronic sites were enriched for runs of adenine rather than the
+canonical polyadenylation signal, which they read as a sign of internal
+priming. They say the method showed unsatisfying credibility and accuracy for
+intronic sites, so their later analyses used 3' UTR events only
+[@qiang2024lymphoid]. Of the intronic poly(A) sites MAAPER had called, 55.1 per
+cent showed no reads at all in a 40-base window upstream of the site. The
+figure for the 3' UTR sites it called was 10.3 per cent, checked against bulk
+RNA-seq of cell types sorted from the same embryonic mouse cortex
+[@kang2023infernape].
+
+Intronic isoform use still varies by cell type, measured by 3' end sequencing
+rather than single-cell sequencing. At least one intronic polyadenylation
+isoform was made by 6 to 16 per cent of a cell type's expressed genes across
+immune cell types. In complex tissues the range was 4 to 8 per cent
+[@singh2018intronic]. Partitioning its own calls, the interneuron study found
+most cell-type-specific events changed the 3' UTR alone and left the coding
+sequence intact, with one named exception. Rufy3 was expressed mostly as the
+full-length isoform in interneuron-selective and Martinotti cells. An intronic
+poly(A) site was predominant in the other four interneuron types, producing a
+truncated coding sequence whose protein lacks a FYVE-related domain
+[@yang2021sapas]. Cells of one broad class make a protein-truncating choice
+differently, and a figure restricted to tandem 3' UTR sites cannot show it.
+
+## Poly(A) site calls disagree between tools {#sec-apa-methods}
+
+Cell-type figures of the kind @sec-sc-apa reports rest on a decision about
+where a transcript ends. A benchmark of ten single-cell polyadenylation callers
+divides them in two. One kind calls peaks on piled-up read ends, with no prior
+list of sites. The other leans on an existing poly(A) site annotation. It keeps
+only the peaks that annotation confirms, or filters annotated sites for read
+support [@bi2026benchmarking]. Such an annotation is itself a built object. One
+widely used atlas was rebuilt from 10x Genomics single-cell data, using only
+reads with a non-templated poly(A) tail and clustering closely spaced cleavage
+sites into one. Its authors judged single-cell data too sparse to quantify site
+usage robustly in individual cells. They pooled samples by tissue of origin and
+published tissue-level catalogues instead [@moon2024polyasite].
+
+Reading the cleavage site off the read itself is the direct route, and a rare
+one. Fewer than 15 per cent of read-2 alignments in that benchmark's single-end
+datasets carried a soft-clipped poly(A) stretch. About 35 per cent of
+Microwell-seq reads span the cleavage site [@bi2026benchmarking]. An artefact
+pushes site counts the other way. One benchmarking group identifies
+internal priming as the source of most intronic reads in these libraries, and
+as a source of spurious sites, false intronic polyadenylation above all. In it
+an oligo-dT primer anneals to an A-rich stretch inside an RNA or cDNA rather
+than to the poly(A) tail. The defence is to drop a called site that has an
+A-rich stretch downstream, and those authors, writing in a preprint, warn that
+removing such sites too aggressively discards real ones [@zhao2024guidelines].
+One study discarded an intronic peak when seven consecutive adenines lay
+between 1 and 200 nucleotides downstream of its 3' edge [@qiang2024lymphoid].
+On 10x Chromium 3' libraries, polyApipe flagged about a fifth of its own peaks
+as mispriming products, and those authors kept them because the flagged peaks
+intersected annotated sites [@chamberlin2024avidity].
+
+Put one input through several of these tools and the outputs barely overlap.
+Across 25 real 3'-tag datasets, and after pooling calls lying within 24
+nucleotides of one another, most sites were found by a single method and very
+few by all ten. An agreement score that would be 1 if every method returned the
+same set ran from 0.08 to 0.21 [@bi2026benchmarking]. The total number of sites called
+diverges as widely. On one 10x Chromium dataset, in a preprint, three callers
+returned 92,598 sites for scAPAtrap, 28,367 for SCAPE and 15,252 for Sierra
+[@zhao2024guidelines]. The disagreement reaches event counts as well. On one
+dataset of embryonic mouse dorsal cortex, MAAPER reported 5705 genes with
+differential polyadenylation between radial glia and neurons, and Infernape
+reported 581. Yet 544 of Infernape's 581 appeared in MAAPER's list, while 4592
+of MAAPER's were called by none of the five other methods tested
+[@kang2023infernape]. One list nearly containing the other is not two lists at
+odds. Two methods sit a factor of roughly twenty apart on how many terminal
+exons change length on T cell activation. That comparison reanalysed the mouse
+dataset of Pace and colleagues, processed with Cell Ranger (see @sec-sc-apa).
+SCUREL found 261 of 9099 tested terminal exons changed, and scAPA, on the same
+cells as those authors annotated them, found 14. On mouse spermatogenesis data
+the two agreed on direction and differed only in scale, 2060 terminal exons
+against 171 events [@burri2021shortening].
+
+Each of these evaluations scores the calls against a stand-in for the truth,
+and the stand-ins are not one quantity. One is the canonical poly(A) signal in
+the 50 nucleotides upstream. Over 80 per cent of the sites scraps, polyApipe,
+scUTRquant and MAAPER called on human and mouse data were signal-supported.
+scAPA, SCAPE and Infernape returned a lower signal-supported proportion than
+those four [@bi2026benchmarking]. A second is a sequence-based classifier,
+applied in the same benchmark to the sites one method found alone and no
+annotation confirmed. Over 62 per cent of those from SCAPE and from scAPA
+carried no poly(A) signal, and only about 20 per cent scored positive. Over 52
+per cent of polyApipe's carried a signal [@bi2026benchmarking]. A third,
+reported in a preprint, is concordance with a reference merged from PolyA_DB,
+PolyASite 3.0 and GENCODE v44, on spatial data from several human tissues.
+There scAPAtrap called the most sites, and only about 75 per cent of them
+matched that reference. SCAPE called slightly fewer, and over 90 per cent of
+its sites matched [@jiang2025spatialapa]. The two readings of SCAPE do not
+contradict each other. The classifier figure covers only sites no other method
+called and no annotation held, and the concordance figure covers every site it
+called.
+
+One of the stand-ins is an experiment. Of 581 genes one single-cell method
+called as differentially polyadenylated between radial glia and neurons, 104
+were confirmed against bulk RNA-seq of cell types flow-sorted from the same
+embryonic mouse forebrain [@kang2023infernape]. That count says nothing about
+how many of the unconfirmed calls are wrong. Agreement is easiest to find where
+it was already likely. For sites all ten methods found, pairwise correlations
+ran above 0.9 for most of the methods, on those 10x Chromium datasets holding
+enough high-confidence sites. A large share of the differential events each
+method reported from single-cell data was absent from matched bulk 3' end
+sequencing of the same system [@bi2026benchmarking]. A spatial result can also
+inherit a single-cell one rather than be tested against it. One study measured
+3' end usage in adult mouse brain both in single cells and in spatial data,
+though not in the same brains, and did not test whether the two agreed. Its
+cell-type labels came from the single-cell atlas and were transferred onto 10x
+Visium spots, where the spatial events were then called [@kang2023infernape].
 
 ## Does one cell use one isoform or several {#sec-bimodality}
 
-The literature has moved twice on this one, and it is still open.
+A bulk inclusion level of one half is compatible with two very different
+populations of cells. Every cell may sit at one half, or half the cells may sit
+at nothing and half at everything. Bulk assays return the same number either
+way.
 
 ![Three illustrative populations of cells, each with the same population mean.
 A bulk assay returns one number for all three, which is why the question had to
 be asked in single cells.](../figures/within-cell-isoform.svg){#fig-within-cell width=100%}
 
-The early evidence pointed at real cell-to-cell choice. Single-cell
-polyadenylation-site mapping was applied to genetically and developmentally
-uniform stem cell populations. It found cell-to-cell differences in 3' end
-preference larger than technical noise and random molecule partitioning together
-could produce [@velten2015single]. Single-molecule imaging of one gene showed
-that an individual active transcription site in the nucleus is dominated by one
-3' isoform. Those authors offer that as a hint that a polyadenylation site, once
-chosen, stays active for several rounds of transcription [@velten2015single].
+One line of evidence is single-cell polyadenylation-site mapping in
+genetically and developmentally uniform stem cell populations. It found
+cell-to-cell differences in 3-prime end preference larger than technical noise
+and random molecule partitioning together could produce [@velten2015single].
+Single-molecule imaging of two human genes looked like the opposite. Per-cell
+isoform ratios in non-transformed Rpe1 cells were almost as tight as random
+partitioning allows. The spread of CAPRIN1 isoform fraction sat about nine per
+cent above the binomial minimum, and MKNK2 about twenty per cent above it
+[@waks2011celltocell]. Those two results look
+opposed, and the poly(A) authors do not read them that way. They call the imaging
+excess modest, and similar in size to their own. On their
+reading it was a single-cell transcriptomic study that reported much more
+widespread bimodality [@velten2015single]. So the contested claim is not
+whether a per-cell preference exists. It is whether a cell looks
+all-or-nothing.
 
-Then the all-or-nothing picture was attacked at its root. A reanalysis of human
-and mouse single-cell datasets, together with a probabilistic model, argued that
-the apparently all-or-nothing splicing of single cells is a technical artefact.
-Biology accounts for almost none of it on that reading
-[@buenabadnajar2020coverage]. A later review records that the bimodal picture
-survives for only about a fifth of exons once subsequent studies looked, with
-single-peaked distributions the commoner outcome [@joglekar2023words].
+The poly(A) study states its own depth.
+Its UMI-based 3-prime end protocol went to 144 mouse embryonic and neural stem
+cells. Only 107 passed a filter requiring a thousand observed molecules per
+cell. The 493 qualifying genes carried at least two isoforms each, at an
+average of between 8 and 1,000 molecules per cell per isoform
+[@velten2015single]. On those 107 cells the per-cell variance was partitioned
+into technical noise, random partitioning of molecules and a per-cell
+preference. A model allowing preference to vary beat one that did not by 393 in
+deviance information criterion, and the fit recovered a simulated value to
+within one per cent [@velten2015single]. Imaging of Kpnb1 and Hdlbp, at gene
+totals of 30 to 100 molecules per cell, gave ratio distributions significantly
+broader than random partitioning alone predicts. The gene-by-gene preference
+estimates, though, differed only slightly between genes [@velten2015single].
+All of that is one study rather than four.
 
-The current position leans toward mixtures within cells. Modelling isoform
-heterogeneity
-within cells against between cells, across single-cell and spatial long-read
-datasets, one group concluded that individual cells routinely carry more than
-one isoform of a well-expressed gene [@fu2025longcell].
+The argument against a biological reading of all-or-nothing splicing is that
+coverage manufactures it. A reanalysis of published human and mouse
+single-cell data, with a probabilistic model, argued that the apparently
+all-or-nothing splicing of single cells is produced almost entirely by
+technical limitation [@buenabadnajar2020coverage]. Simulated cassette exons separate the
+two readings. A non-binary process gave all-or-nothing per-cell values only
+where coverage was low, while a genuinely binary one was recovered at every
+capture efficiency tried [@buenabadnajar2020coverage]. Tested inside the same
+reanalysis, that prediction held only partly. Exons recovered at an average of
+at least ten mRNA molecules per cell generally showed far fewer all-or-nothing
+values. A subset of the well-covered exons stayed all-or-nothing in most cells,
+which those authors attribute to poor read recovery from the particular
+junctions [@buenabadnajar2020coverage]. Bursting did not survive as an
+alternative there either. Genes with frequent or large bursts showed fewer
+all-or-nothing values, but neither burst frequency nor burst size added
+anything once read coverage was in the regression
+[@buenabadnajar2020coverage]. Those authors do not conclude that
+per-cell splicing is uniform. They read the surviving bimodality as a
+difference between cell types or subtypes [@buenabadnajar2020coverage].
+@sec-exclusive-choice holds two genes whose per-cell pattern tracks a
+cell-state covariate instead.
 
-The same group reports the opposite behaviour in one spatial dataset. In Visium
-data from a mouse olfactory bulb slice, each cell within a layer used one or
-the other of a gene's two isoforms exclusively, and which one bore no relation
-to the layer [@fu2025longcell]. That measurement is per spot rather than per
-cell, and an apparently sharp choice with no spatial pattern is hard to read as
-a programme.
+One depth control already existed when that argument appeared. The report that first
+found bimodal splicing in single cells restricted itself to 89 alternatively
+spliced exons. Their population inclusion lay between 0.2 and 0.8, and their
+host genes exceeded 250 transcripts per million in a single cell. In 18
+LPS-stimulated mouse dendritic cells sequenced to an average of 27 million read
+pairs each, the per-cell skew towards one splice variant was unchanged. It also
+stayed unchanged in three barcoded libraries that estimated unique transcripts
+before PCR [@shalek2013bimodality]. Eighteen cells is a thin denominator for
+that control. RNA FISH in the same study showed cells expressing Irf7 leaning
+towards including or excluding its cassette exon. Two probes against the
+mutually exclusive final exons of Acpp gave comparable results
+[@shalek2013bimodality].
+
+Absolute molecule numbers change what can be asked. Spike-in calibration in 15
+single human GM12878 lymphoblastoid cells, at roughly ten per cent capture,
+found one dominant splice site to be the norm within a cell for annotated
+junctions. The exception was genes above about 100 copies per cell, where
+splice-site usage was diverse [@marinov2014stochasticity]. The same 15 cells
+gave 282 genes whose dominant splice junction differed between individual
+cells, after accounting for each gene's estimated copy number in that cell and
+for the stochastic capture of molecules. Very few appeared between pool-and-split libraries of the same
+material, which those authors read as evidence that the variation is biological
+[@marinov2014stochasticity]. That crossover is an observation about splice-site
+diversity in one cell line, not a detection limit. The depth figures above
+arrive in units that no single threshold can span.
+
+Single-molecule imaging counts molecules in the cell directly. CAPRIN1 sat at
+about 240 transcripts per cell in HeLa and 130 in Rpe1, the two MKNK2 isoforms
+at roughly six to twenty copies each [@waks2011celltocell]. The raw per-cell
+spread differed between the two genes. Those authors read that as inversely
+tracking the roughly sevenfold abundance difference, while noting that the
+pattern fails when the two cell lines are compared. Isoform levels were about
+twofold higher in HeLa with no change in variability [@waks2011celltocell].
+
+Long reads come down on the mixed side. UMI-deduplicated nanopore reads from
+four 10x Chromium samples found the share of cells using only one isoform
+tracking gene abundance, and close to a binomial null built from each cell's
+own UMI count. Downsampling one dataset to a fifth of its reads left that
+picture intact, and the work is a preprint [@tian2020comprehensive]. Long-read
+modelling of within-cell against between-cell heterogeneity likewise concluded
+that individual cells routinely carry more than one isoform of a well-expressed
+gene [@fu2025longcell]. Cell type matters as well, and one gene shows it.
+Single-cell RT-PCR on newborn mouse hippocampal cells found every neuron
+carrying both last-exon isoforms of Cdc42, at a median inclusion of 42.8 per
+cent. Cells scored as astrocytes sat at a median of 4.5 per cent
+[@yap2016polarizing].
+Persistence would make a per-cell choice more than a sampling coincidence.
+Imaging of one gene showed an active transcription site dominated by one
+3-prime isoform. That is offered there as a first hint that a
+polyadenylation site, once chosen, stays active for several rounds of
+transcription [@velten2015single]. Two other measurements bear on
+it, both of splicing rather than of poly(A) choice, and both are in
+@sec-exclusive-choice.
+
+## Where exclusive isoform choice is measured {#sec-exclusive-choice}
+
+A vertebrate mutually exclusive exon cluster was measured in single cells as
+long ago as 2005. Sequence polymorphisms between two mouse strains told the two
+alleles apart in single Purkinje cells. Multiple reverse-transcription PCR reactions showed each
+variable exon of the protocadherin alpha cluster expressed from one allele
+only, in combinations differing between cells
+[@pcdha2005monoalleliccombinatorial]. That
+is monoallelic combinatorial expression, not one exon per cell: a cell uses
+several variable exons, each from one allele. Split single-cell reverse
+transcription at postnatal day 21 found almost every Purkinje cell expressing
+all the C-type variable exons from both alleles. The Pcdh-alpha exons in those
+same cells were monoallelic and combinatorial, and the Pcdh-gammaA and gammaB
+exons likewise mixed. Monoallelic regulation sits beside biallelic regulation
+in clusters whose variable exons splice onto the same constant exons
+[@pcdh2006allelicgeneregulation].
+
+Across published mouse single-cell datasets of at least a hundred cells per
+type, that exclusivity is real but partial. A somatosensory neuron expressed on
+average 3.2 of the 14 genes in the protocadherin alpha array, against 3.0 of
+the 12 protocadherin genes scattered elsewhere. The array still fell in the
+lowest decile of an exclusivity statistic in somatosensory and corticostriatal
+neurons, where the scattered genes scored at least twice as high. Expression
+was read as transcripts per million, and the work is a preprint
+[@iakovlev2021exclusive].
+
+Whether a splice choice lasts has been measured, in flies and in human cells.
+Endogenous splicing reporters covering every variant of Dscam1 exon 4 showed
+the variant used is not a function of cell type. Cells at the same anatomical
+position in different flies used different variants, and the pattern in one
+neuron changed over time. Those authors read the splicing as probabilistic
+[@dscam2013probabilisticsplicing]. Real-time imaging of single nascent RNAs at
+endogenous human genes found the time to remove one intron varying widely from
+transcript to transcript within a cell. Those authors call that inconsistent
+with deterministic splice site selection
+[@nascentrna2021stochasticsplicesite]. A choice made afresh per transcript is
+not a standing commitment of the cell. Both measurements are of splicing rather
+than of poly(A) site choice.
+
+Where a per-cell pattern survives, it has twice tracked a cell-state covariate.
+One is a published full-length single-cell dataset of mouse embryonic stem
+cells whose cell-cycle stage had been determined before sequencing. With
+technical noise modelled from ERCC spike-in transcripts, 124 genes showed
+isoform usage differing significantly across G1, S and G2/M. In Rbm25 the per-cell distribution of two
+exon-skipping variants was bimodal, with modes at 0 and 1, and the variant with
+two internal exons was used much more in G2/M [@welch2016robust]. In Nanopore
+single-cell data from mouse embryonic brain, confident within-against-between
+cell heterogeneity estimates survived for only 268 meta splicing sites in 156
+genes. All four Serbp1 isoforms were co-expressed in single cells along one
+trajectory. Two Pkm splice sites instead showed very high between-cell
+heterogeneity, and Pkm exon 9 retention rose as those cells matured
+[@fu2025longcell].
+
+The spatial version of the measurement is made per spot. In Visium data from a
+mouse olfactory bulb slice, each cell in a layer was reported to use one or the
+other of a gene's two isoforms exclusively. The choice bore no relation to the
+layer [@fu2025longcell]. The unit is a spot and not a cell, and
+@sec-spatial-resolution gives what a spot contains.
+
+What sets how tightly a cell holds an isoform ratio has been measured directly.
+Microfluidic single-cell RT-qPCR covered the 88 isoforms of two groups of 22
+cassette exons, chosen to differ in flanking intronic conservation. It ran 27
+single cells of each of three human lines. Precision of inclusion among cells
+was set by that flanking conservation, by the exon's inclusion level and by the
+summed expression of the included and skipped isoforms. Cell type contributed
+nothing significant to the same model at p equal to 0.91
+[@faigenbloom2015precision]. That is precision among cells and not the
+inclusion level, which the Cdc42 comparison above shows differing between cell
+types. A single-cell study of pluripotent stem cells differentiating into
+neurons put bimodality at up to 20 per cent of alternatively spliced exons,
+after assigning each exon a modality by a Bayesian method. Its abstract states
+neither cell number nor depth. The exons it scored as bimodal were flanked by
+more conserved intronic sequence carrying distinct regulatory motifs, and made
+up much of the splicing that distinguishes cell types
+[@expedition2017singlecellmodalities]. That last property is also the
+cell-type reading of the same exons, which @sec-bimodality records.
 
 ## Isoform use mapped in tissue sections {#sec-spatial}
 
-Spatial methods give an orthogonal check on single-cell isoform calls. Long-read
-sequencing of a spatially barcoded brain section reproduced the direction of
-the single-cell regional splicing difference for 85 per cent of 40
-region-specific exons [@joglekar2021spatially].
+A barcoded tissue section tests a single-cell isoform result against intact
+tissue. Long-read sequencing of one spatially barcoded postnatal mouse brain
+section reproduced the direction of the single-cell regional splicing
+difference for 85 per cent of 40 region-specific exons
+[@joglekar2021spatially]. Direction is what that check compares, and the size
+of each difference is left open. Where a count rests on barcoded spots, what
+one spot contains bounds it, and @sec-spatial-resolution gives the figures.
 
-Imaging adds cases a gene-level map cannot represent at all.
-Isoform-resolved imaging of mouse brain sections caught one
-transcription-factor gene producing a coding and a non-coding isoform that
-occupied different places in the tissue and different cell types
-[@cohen2025whole].
+How many genes a section varies in depends on the test applied to it. A model
+built for sparse isoform counts reanalysed two published long-read spatial
+brain sections. It called 150 genes at an adjusted p of 0.05 in both
+replicates, against 61 previously reported on those sections
+[@su2025splisosm]. In short-read Visium data from adult mouse brain the same
+framework called 815 genes at an adjusted p of 0.01. Those genes varied
+spatially in which 3-prime end they used. Of them, 95 also came out of the
+long-read analysis. Its authors put the larger short-read tally down to that
+sample's greater depth, checked by thinning the reads [@su2025splisosm]. Both
+of those counts were read from a preprint. A third count comes from a spatial
+autocorrelation test for isoform ratios, run on two combined Stereo-seq
+sections. It called 282 spatially variable isoforms in 161 genes, with
+segmented single cells as the unit [@michielsen2026spatial]. Genes of a
+splicing test, genes of a 3-prime end test and isoforms of a third test do not
+divide into one another.
 
-The load is unevenly distributed across the brain. Of roughly 1,400 genes with
-spatially dependent isoform use, about 800 had a module tied to a hippocampal
-subfield and about 100 to the choroid plexus [@cohen2025whole].
+Where two analyses of the same tissue disagree, sequencing effort explains
+much of it. Spatial isoform calls on adult mouse brain Stereo-seq data agreed
+only partly across four datasets from one group, and those four share sections
+with one another. Of the isoforms called spatially variable, 58.6 per cent
+were called in two or more of the four [@michielsen2026spatial]. Among the
+cases that several datasets tested and only one called, 87.3 per cent were
+significant wherever coverage was deeper. Some of these calls do carry across
+platforms. Of 2,907 isoforms tested in both a Stereo-seq pair and a Visium HD
+section those authors treat as a biological replicate, 149 were called
+spatially variable in both [@michielsen2026spatial]. One software stack of
+those authors' own called both sets.
 
-How many genes are called spatially variable depends heavily on the statistical
-model. Reanalysing two published long-read spatial brain sections with a model
-built for sparse isoform counts more than doubled the number called, from 61 to
-150 reproducible across replicates [@su2025splisosm]. The same framework was
-then applied to ordinary short-read spatial data from adult mouse brain. Over
-eight hundred genes varied spatially in which 3' end they used, more than five
-times the count recovered from long-read spatial data of the same tissue
-[@su2025splisosm], so the cheaper assay returned more.
+Both tests behind these counts were assessed by the people who built them. One
+group simulated six scenarios of a thousand genes each under spatial
+confounding. T-tests, multivariate correlation and generalised linear models
+all returned inflated p-values on them. The authors' own spatially conditioned
+test held its calibration, and their mixed-model version controlled the
+inflation only in part [@su2025splisosm]. That assessment comes from the same
+preprint. The autocorrelation test raised no false positives on its
+developers' own null simulations, but its recall depended on the pattern. A
+border between two areas was recovered at every cell count tested, a small
+patch among randomly valued cells only at some [@michielsen2026spatial]. At
+gene level this dependence on the model has been measured directly. Six
+published packages run on the same nine Visium datasets returned spatially
+variable gene counts differing by one to two orders of magnitude. On one
+ovarian tumour section they ran from 87 to 3,707 [@charitakis2023disparities].
+
+Outside mouse brain, long reads over a Visium section of mouse heart after
+myocardial infarction found 65 distinct intron-retaining transcripts among
+differential markers of the infarct and border zones. The remote zones gave
+1,612 of them. Two novel antisense isoforms of a cardiac actin gene were
+assigned mainly to cardiomyocytes [@boileau2022fulllength]. That attribution
+is a model's output, as @sec-spatial-resolution sets out. Isoform-level
+clustering of Visium spots on a maize embryonic shoot split a cluster that
+gene-level clustering of the same spots had treated as one. The embryonic vein
+cluster divided in two, along isoforms of a cell-wall gene and an auxin
+transporter gene [@kong2026profiling]. No spatial isoform measurement of a
+human tumour section appears among this chapter's sources, where the only
+tumour section is a gene-level test case.
+
+Imaging reaches the question another way, and @sec-imaging gives what a probe
+panel can resolve. Roughly 1,400 genes showed spatially dependent isoform use
+in imaged mouse brain sections. About 800 of them had a module tied to a
+hippocampal subfield, and about 100 to the choroid plexus [@cohen2025whole].
+The switching load is not spread evenly over the brain. The same data caught
+one transcription-factor gene producing a coding and a non-coding isoform. The
+two occupied different places in the tissue and different cell types, a split
+no gene-level map could show [@cohen2025whole]. Both results come from a
+preprint, and no test above produced that gene count. Junction-probe imaging
+on the Xenium platform, in a further preprint, followed a clathrin light chain
+gene across six postnatal mouse brain stages. It switched from an exon-5-only to an
+exon-5-and-6 isoform, most sharply between days 5 and 7
+[@mcandrew2026imaging].
+
+## Spot size bounds every spatial isoform claim {#sec-spatial-resolution}
+
+The unit of a barcoded spatial measurement is the spot. Spatial isoform
+transcriptomics on a 10x Visium slide of one mouse olfactory bulb section
+resolved a median of 1,917 UMIs and 974 distinct isoforms per 55-micrometre
+spot [@lebrigand2023spatial]. A 55-micrometre spot is larger than the average
+mouse brain cell, as the developers of a single-cell-resolution method state.
+A Visium isoform measurement is therefore a pseudo-bulk reading over several
+cells, which may belong to several cell types [@michielsen2026spatial].
+
+Newer platforms barcode more finely without settling the question. Stereo-seq
+barcodes at a 500-nanometre pitch and Visium HD at 2 micrometres. The same
+authors warn that nuclei-only staining, with about 10 micrometres of tissue
+depth per barcode, can still put two cells into one measurement
+[@michielsen2026spatial]. The finer grid also has to be read. Adjacent Visium
+HD squares carry barcodes so alike that placing an error-prone nanopore read
+in the right square is difficult [@michielsen2026spatial]. Those authors kept
+the 2-micrometre grid for their own section. They binned two public sections
+at 8 micrometres for want of an image fine enough to segment cells. A
+platform's nominal pitch and the pitch at which its isoform calls are made are
+two different numbers.
+
+The bound bites hardest in small structures. A maize embryonic shoot
+experiment covered only 615 barcoded spots across four slices in a single
+capture area. Its authors state that the 55-micrometre spot diameter and
+45-micrometre inter-spot gaps left structures of fewer than ten cells
+unresolved [@kong2026profiling].
+
+Attaching a cell type to a spatial isoform is a modelling step. Cell types
+were assigned to segmented Stereo-seq cells by robust cell type decomposition
+against a single-cell reference, keeping only the cells it called singlets.
+Those authors say that costs statistical power for the smaller types such as
+astrocytes and oligodendrocytes [@michielsen2026spatial]. The same
+decomposition was applied to three long-read Visium HD sections. It left 27.1,
+55.5 and 29.3 per cent of segmented cells or 8-micrometre bins with no
+cell-type call at all [@michielsen2026spatial]. Those authors attribute that
+to the low read depth of long-read input. In the heart experiment the route
+was longer. Stereoscope was trained on a heart single-cell reference, and a
+proportion per Visium spot per reference cell type was inferred. Those spot
+labels were then transferred to the long-read measurements
+[@boileau2022fulllength]. Every cell-type attribution in this chapter's
+spatial results passes through a model fitted to gene-level measurements. No
+deconvolution method among these sources has been tested on isoform
+measurements instead.
+
+Composition changing across a section is the obvious alternative to an isoform
+programme. Isoform values were permuted only within a cell type, rather than
+across all cells. The data were two combined Stereo-seq sections of adult
+mouse brain, measured on segmented single cells. That left 229 of 274
+spatially variable isoforms significant at a 5 per cent false discovery rate
+[@michielsen2026spatial]. Those authors read it as evidence that most spatial
+isoform signal is not a by-product of cell-type composition. Restricting the
+same regional comparisons to excitatory neurons returned about the same
+percentage of significant isoforms per comparison as the analysis over all
+cells. The confidence intervals overlapped for every region pair except cortex
+against midbrain and thalamus against white matter [@michielsen2026spatial].
+Both tests were run by one group on its own data. A spatial isoform result
+measured on spots carries two unknowns the section cannot resolve: how many
+cells the unit held, and which of them the isoform came from.
+
+## Imaging resolves only some isoform differences {#sec-imaging}
+
+The bound on imaging is probe count, not the spot size that
+@sec-spatial-resolution covers. Identifying an RNA by multiplexed fluorescence
+in situ hybridisation normally needs tens of probes on one transcript. That
+rules out short transcripts, and transcripts differing from one another only
+over a short stretch of sequence, splice isoforms among them [@cohen2025whole].
+One MERFISH study added in situ amplification ahead of the hybridisation and
+used six encoding probes per target. Three back-to-back runs on each sample
+measured about 33,000 distinct RNA sequences. Roughly 23,000 of those were
+genes, and roughly 10,000 isoform-defining transcripts of about 4,000 of the
+genes. Three coronal mouse brain slices held about 130,000 cells segmented from
+the imaged volume [@cohen2025whole]. What the panel found there belongs to
+@sec-spatial.
+
+Neither of the two controls recorded here was run on a pair of isoforms. Decoded
+molecules were filtered to an estimated misidentification rate below 5 per cent.
+That rate came from blank barcodes numbering about a tenth of the
+transcript-coding barcodes, spread evenly over all 90 bits [@cohen2025whole].
+Probe specificity was then checked on one gene rather than on an isoform pair.
+Two differently coloured probe sets hybridised to the Sst transcript colocalised
+nearly perfectly, and scrambled non-targeting probes gave essentially no signal
+in any cell [@cohen2025whole].
+
+How much private sequence two isoforms have decides whether a probe set can tell
+them apart. The sharpest statement of that comes from a group building a
+competing assay. They read the published isoform-resolved MERFISH panel as
+needing four to six probes per isoform, and at least 120 nucleotides of sequence
+unique to one transcript. In their account that holds such panels mostly to
+differences at transcript ends. Three event classes are left hard to interrogate
+on that reading: cryptic exons, mutually exclusive exons, and whether a cassette
+exon is in or out [@mcandrew2026imaging]. The assessment is not a disinterested
+one, since the same authors are building the alternative.
+
+That alternative resolved internal splicing with padlock probes spanning an
+exon-exon junction, one probe per junction. The panel paired 96 of them across
+45 genes, on a commercial platform at roughly 100-nanometre resolution. The run
+yielded 1,348,351 cells across six postnatal mouse brain stages, each cell
+returning 1,124 transcripts on average [@mcandrew2026imaging]. One probe per
+junction has a price, paid in failures. Of the 96 junction probes, 27 had a
+median quality value below 20, which the authors say prevented them from using
+the full panel [@mcandrew2026imaging], a figure that rests on a preprint, as
+does the probe-count charge above.
+
+## Isoforms sorted inside the cell {#sec-localisation}
+
+Isoform identity can predict where a transcript ends up inside a single cell.
+Soma and dendrite were sequenced separately from the same single mouse neurons.
+That found 2,225 dendritically localised RNAs, 298 of which were cases where one
+3' UTR isoform of a gene localised and another did not
+[@middleton2019comprehensive]. Of the 298, called at an uncorrected p below 0.1,
+only four also appeared on the same study's list of genes localised at gene
+level, so the two sets are almost disjoint [@middleton2019comprehensive]. The
+298 came from 3,638 genes expressing more than one 3' UTR in those cultured
+mouse hippocampal neurons. Dendrites preferred the distal isoform in 64 per cent
+of the 298, against 44 per cent across the full 3,638, an odds ratio of 2.4
+[@middleton2019comprehensive]. All of these counts come from one study.
+
+One way such counts come apart is that a targeting signal can sit in sequence
+only one isoform carries. A reporter assay tiled endogenous 3' UTRs in two
+differentiated mouse neuronal cell lines. It placed Camk2a's dendrite-targeting
+potential in a 200-nucleotide stretch at the very end of its 3' UTR, carried
+only by the long isoform and holding CPEB binding sites. The authors present
+that as agreeing with earlier work [@mikl2022massively].
+
+Cdc42, a small GTPase that shapes neuronal morphology, makes two last-exon
+isoforms. They separated between the neurite and the cell body as mRNA and not
+only as protein, the E7 form commoner in neurites and E6 in soma. Those neurons
+came from differentiated mouse embryonic stem cells. Across the same data 593
+genes had a pair of 3' UTRs whose neurite-to-soma usage differed by more than
+twofold [@ciollimattioli2018alternative].
+
+In one preprint the signal was moved rather than mapped, and the outcome moved
+with it. In cultured adult rat dorsal root ganglion neurons, knockdown of both
+Cdc42 isoforms cost axon length. Only a knockdown-resistant prenyl-Cdc42
+carrying its own axonally localising 3' UTR restored it, not the same coding
+sequence behind a non-localising reporter 3' UTR and not the palmitoyl isoform
+[@lee2021selective]. In a living animal, hybridisation signal for prenyl-Cdc42
+in sciatic nerve axons rose seven days after a crush injury. The palmitoyl
+isoform stayed at the scrambled-control level, and ganglion levels of both
+isoforms did not change [@lee2021selective]. How selective the localisation is
+remains unsettled. These authors report a higher proportion of prenyl-Cdc42 than
+palmitoyl-Cdc42 in axon-only preparations, while noting that published RNA-seq
+of cortical neuron neurites found near-equivalent proportions of the two
+[@lee2021selective].
+
+Outside neurons the evidence here runs to protrusions, ribosome fractions,
+nuclear residence and one polarised epithelium. In mouse primary astrocytes the
+alpha isoform of Gfap mRNA accumulated in the protrusion fraction of a Boyden
+chamber. That was 13 times the level of a uniformly distributed control
+transcript [@thomsen2013alternative]. Isoform-selective single-molecule
+hybridisation with eight probes per isoform put the alpha signal through the
+cytoplasm, rim and protrusions, and left the delta signal mostly confined to the
+soma. The delta isoform was too scarce for its authors to conclude anything
+about its relative localisation ratio [@thomsen2013alternative]. The protein did
+not follow the message here. The same fractions showed the two Gfap isoform
+proteins distributed alike, which those authors ascribe to only a minor fraction
+of the alpha transcript being localised [@thomsen2013alternative].
+
+The sorting signal is not always a 3' UTR. In a polarised epithelium the apical
+localisation signal of one transcript sits in an alternatively spliced coding
+exon. Removing it coincides with a developmental switch from apically localised
+to unlocalised transcripts of the same gene [@hornebadovinac2008dynein]. Nuclear
+against cytoplasmic residence has been measured as an isoform property, then
+moved. Antisense oligonucleotides blocking excision of two introns of the TUG1
+transcript cut its cytoplasmic molecule count about 2.4-fold in U-2 OS cells and
+raised its nuclear count about 1.8-fold, counted molecule by molecule by
+two-colour single-molecule hybridisation, with a similar shift in HeLa cells
+[@dumbovic2021nuclear].
+
+Compartment preference by isoform has also been measured where it is not
+localisation proper. Human embryonic stem cells and neural progenitors from them
+were fractionated into cytosol, monosome and light and heavy polyribosome
+fractions, each sequenced with long reads. Isoforms of one gene sedimented
+differently from each other in 27 per cent of multi-isoform genes in the stem
+cells and 19 per cent in the progenitors [@ritter2024longread]. One survey
+mapped subcellular localisation in intact tissue rather than in culture, and
+made every measurement per gene. It covered apical-basal polarisation in mouse
+small intestine, human colon and mouse liver, and nuclear-cytoplasmic
+localisation in those tissues plus human liver, on Visium HD
+[@novoselsky2026subcellular].
+
+## Molecules lost between the cell and the library {#sec-sc-chain}
+
+Every single-cell number begins with a loss. Spike-in standards on SMART-seq
+libraries from the human line GM12878 put the chance that one mRNA molecule in
+a cell reaches the library at about one in ten [@marinov2014stochasticity].
+Reanalysed spike-in data from 15 single-cell protocols spread lower detection
+limits from one to a thousand spike-in molecules per cell [@svensson2017power].
+The same analysis found endogenous messenger RNA captured and amplified about
+ten times more efficiently than those spike-ins. So a spike-in limit
+understates real recovery, and comparing the protocols themselves belongs to
+@sec-sc-chemistry.
+
+Estimated transcript totals ran from under 50,000 to nearly 300,000 molecules
+per cell in that line [@marinov2014stochasticity]. A pool of its cells lysed
+together and split into as many reactions stayed within 50,000 to 100,000.
+Those authors read the wider per-cell spread as biological. Both sets of
+figures count molecules, not isoforms.
+
+Most general transcription factors and B-cell regulators examined there sat
+below ten estimated copies per cell [@marinov2014stochasticity]. Those are
+copies in the cell, not copies recovered. From a capture efficiency of about
+ten per cent, one group derived a threshold of seven to ten recovered molecules
+of a gene [@buenabadnajar2020coverage]. Below it, a cell is more likely than
+not to miss one isoform of an intermediately spliced exon. That threshold
+assumes the ten per cent rather than measuring it. The argument that follows
+from it belongs to @sec-bimodality.
+
+Measured yields can be set against that threshold. One preprint split one cDNA
+pool across several platforms [@scoones2025comparison]. The best isoform-level
+yield came from a PacBio Revio MAS-seq library with abundant transcripts
+depleted beforehand, a median of 2,912 isoform-assigned UMIs over 1,004
+detected isoforms per cell. That leaves about three molecules per detected
+isoform, by this book's arithmetic.
+
+That pool was one 10x Genomics 3-prime v3.1 preparation from human blood
+mononuclear cells. UMI deduplication left between 36.4 and 60.7 per cent of its
+reads [@scoones2025comparison]. SQANTI3 isoform filtering then left between
+10.9 and 19 per cent. In 10x Chromium libraries of 190 and 951 embryonic mouse
+brain cells, 57 per cent of Nanopore reads carried a poly(A) tail and adapter
+[@lebrigand2020high]. A cell barcode could be given to 68 per cent of those, a
+UMI to 76 per cent of the barcoded ones. Under a third arrived as an identified
+molecule from an identified cell, those three fractions compounded. A parallel
+Illumina library of the same cDNA made even that possible.
+
+### Grouping reads to molecules is itself estimated
+
+In 10x 5-prime libraries on Nanopore, 5 to 10 per cent of the ten-base adapter
+beside each cell barcode came back more than two edits from truth, even on the
+newer chemistry [@fu2025longcell]. One molecule's reads then split into several
+apparent UMIs, inflating the count for its gene or isoform. A benchmark on
+simulated 10x 3-prime Nanopore R9.4.1 data put the best tool, wf-single-cell,
+at an F1 of 0.80 for grouping reads to their molecule of origin
+[@hamraoui2026benchmark]. On R10.4.1 chemistry the best F1 rose to 0.95. At
+fivefold duplication on the R9.4.1 data, the same benchmark's normalised error
+in recovered gene counts was 0.66 for wf-single-cell, which corrects UMI
+sequences, and 2.02 for Bambu, which does not.
+
+In Nanopore single-cell data from a human colorectal metastasis, 1,146 exons
+the annotation calls constitutive scored only 67 per cent included on average
+[@fu2025longcell]. A consensus across reads sharing a UMI raised that to 92 per
+cent. The expected answer there is the annotation's own. Taking a consensus is
+not the same operation as deduplication. Prefixing that step to the isoform
+quantifier IsoQuant raised its per-cell correlation with a simulated truth by
+13.7 per cent, on the step's own authors' assessment.
+
+### Zeros track depth and cell type
+
+Across 14 published human brain single-cell and single-nucleus datasets, a
+preprint found an average of 90 per cent of gene-by-cell entries zero in
+individual cells [@dai2025precision]. Pseudobulk of one type and donor brought
+that to 40 per cent. In 10,519 mouse heart cells on 10x Chromium, sequencing
+depth accounted for about 95 per cent of the variation in how many of 5,515
+retained genes read as zero [@choi2020bayesian].
+
+The dispute that follows is gene-level throughout. In five negative-control
+droplet experiments, where every droplet receives the same RNA solution and no
+biological variation is possible, a preprint found zero counts per gene
+matching a negative binomial in four [@svensson2020droplet]. Drop-seq was the
+only exception among the five. In 10x blood data from sorted human
+CD19-positive B cells and CD4-positive CD25 regulatory T cells considered
+separately, 257 of 5,568 genes fitted a negative binomial better than a Poisson
+[@kim2020demystifying]. Within populations those authors treat as homogeneous,
+no gene improved with a zero-inflation term added. A third group did find zero
+inflation at its stricter threshold, in 76 of 5,515 genes of that mouse heart
+set [@choi2020bayesian]. Cell type as a covariate removed it from 72 of the 76.
+Two of the three groups read their zeros as ordinary sampling, and the third
+tied most of the excess it found to cell type.
+
+CD34-positive cells in that blood data had significant excess zeros for 2.7 per
+cent of genes, falling to 1.3, 0.3 and 1.2 per cent across three subtypes
+[@kim2020demystifying]. Most of the apparent dropout was unresolved cell-type
+structure. The same logic covers isoform heterogeneity reported inside an
+annotated type.
+
+Two reproducibility checks bound what survives the chain. One 10x 5-prime
+targeted library from 5,881 Jurkat cells was randomly split between PacBio and
+Nanopore R10, with Iso-Seq quantification of 18 genes covering 110 isoforms as
+the reference [@fu2025longcell]. The best Nanopore pipeline reached a mean
+per-cell correlation across isoforms of only 0.43. That pipeline was the
+paper's own tool, and the reference side is a measurement rather than a truth.
+At gene level, the same brain preprint divided one donor's cells of one type
+into three groups and summed each [@dai2025precision]. The median coefficient
+of variation of gene expression between them was 0.68, against 0.11 to 0.39
+reported for bulk RNA-seq.
+
+A zero is more often a lost molecule than an absence. Reading one as an isoform
+the cell does not make needs enough recovered molecules of that gene, and
+@sec-sc-assignment takes up the counting.
+
+## Assigning a read to an isoform, and testing a difference {#sec-sc-assignment}
+
+Every isoform result in this chapter starts with a read charged to one
+transcript. Smart-seq3 is the favourable case here, keeping full-length coverage
+while putting the UMI at the 5' end. Across 369 mouse fibroblasts it pinned 53
+per cent of reconstructed molecules to a single annotated Ensembl isoform. For
+molecules from genes with more than one annotated isoform the figure was 41 per
+cent [@hagemannjensen2020smartseq3]. Those figures are reported in a preprint
+rather than in a journal. The lower figure is the one that matters, since a
+single-isoform gene poses no isoform question. Such molecules were counted and
+then left unassigned, which is not the loss @sec-sc-chain describes. Chemistries
+differ in what they reach, and @sec-sc-chemistry compares them.
+
+The arithmetic of isoform quantification is accurate where the molecules
+survive, and loss is what bounds it [@westoby2018simulation]. That conclusion
+comes from a simulation benchmark of five quantifiers on 271 mouse embryonic
+stem cells sequenced at over seven million reads per cell. Restricted to
+isoforms that read as zero in fewer than a fifth of cells, four of the tools
+reached rank correlations of 0.977 to 0.996 with the true abundance
+[@westoby2018simulation]. Without that restriction, even the best tool got only
+83 per cent of the isoforms it called expressed right [@westoby2018simulation].
+
+A later simulation modelled dropout and quantification error explicitly. It took
+genes with exactly four detected isoforms in human embryonic stem cells,
+sequenced at about one and about four million reads per cell. Agreement between
+the isoforms simulated as expressed and those detected stayed under 0.8 at best.
+The count of isoforms per cell was underestimated throughout
+[@westoby2020obstacles]. That scope is genes already showing several isoforms.
+
+An isoform missing from the annotation is the harder case. One benchmark deleted
+4,412 expressed isoforms from the GENCODE reference each tool was given, 15 per
+cent of those present. On simulated 10x 3' Nanopore data, recovery of them as
+novel transcripts topped out at an F1 of 73 per cent [@hamraoui2026benchmark].
+In the same benchmark's real data, 75.6 per cent of isoforms called novel were
+seen in ten or fewer cells, against 50.8 per cent of annotated ones
+[@hamraoui2026benchmark]. Rarity is ordinary among annotated isoforms, so that
+difference is not a false-positive rate.
+
+One group's answer is to change the unit of testing. Because annotations are
+incomplete, those authors state, a transcript absent from the annotation is
+assigned to the wrong entry. They recommend testing groups of related splice
+sites rather than single isoforms, which also cuts the number of hypotheses
+[@fu2025longcell]. That is their judgement rather than a measurement. What such
+a test recovers was measured in a different benchmark, against a known answer.
+Asked which genes switch isoform between three simulated cell types totalling
+630 cells, Bambu recovered 6 of the 18 switches present. Isosceles with
+wf-single-cell found five with one false positive, FLAMES found three, and
+Sicelore 2.1 on its own found none [@hamraoui2026benchmark].
+
+The design problem underneath belongs to gene-level work as much as to this
+chapter. Eighteen experiments ran the same purified cells and perturbations as
+both bulk and single-cell RNA-seq in the same laboratories. All six of the
+fourteen differential gene expression methods that first summed each replicate's
+cells into a pseudobulk agreed better with the bulk answer than any method
+testing cells individually [@squair2021confronting]. Where synthetic RNAs were
+added at one concentration to every well, per-cell differential gene expression
+methods called many abundant ones differentially expressed between groups of
+cells, and pseudobulk methods did not [@squair2021confronting]. Both results are
+gene level, and nothing in the mechanism turns on the feature being a gene. A
+per-cell isoform comparison without replicate structure inherits the warning.
+
+Cell number sets a floor on gene-level precision as well. In one preprint
+analysis, variability between constructed replicates fell as more cells went
+into each. About 500 cells of one type were needed, across five of the datasets,
+before the median coefficient of variation for excitatory neurons approached the
+0.1 that bulk expression quality control uses. No other cell type reached 0.1,
+and none had 500 cells sequenced [@dai2025precision].
+
+Whether a per-cell difference is real has a direct control behind it. Single
+GM12878 cells were set against libraries from a parallel pool of the same line,
+lysed together and split into as many reactions. That comparison found 282 genes
+whose dominant splice junction differed between cells, and very few differences
+between the split libraries [@marinov2014stochasticity]. SingleSplice instead
+asks whether a gene's isoform ratio varies more between cells than a model
+trained on 96 ERCC spike-ins added at constant amounts allows. Across 4,186
+artificial two-isoform genes it detected 86 per cent of constructed switches,
+falling to 69 per cent once the swapped levels came within twofold of each other
+[@welch2016robust]. In published mouse embryonic stem cells from one line the
+authors found 797 genes varying beyond that model, and 124 genes differing
+between the G1, S and G2/M phases [@welch2016robust].
+
+One explicit separation of sources works on polyadenylation site choice. Two
+Bayesian models were fitted to 3' UMI data from three groups of 48 mouse
+embryonic stem and neural stem cells. They separate capture noise, the random
+assortment of a cell's molecules between isoforms, and genuine per-cell
+preference. Of 144 sequenced cells, the 107 passing a threshold of 1,000
+observed molecules entered the analysis. A deviance information criterion
+difference of 393 favoured the model allowing preference [@velten2015single].
+
+Two bounds on reading such results remain. BRIE learns a prior for each exon's
+inclusion from 735 features of the surrounding sequence. It can then fill in an
+isoform ratio for a gene with no reads at all, at a Pearson correlation of 0.6
+to 0.7 [@huang2017brie]. A ratio supplied without reads is a prediction from
+sequence whose prior is shared across cells, so it cannot also be evidence that
+cells differ. The second bound is the denominator of the tests run. The
+long-read pipeline reporting widespread within-cell isoform mixing had a
+confident between-cell dispersion estimate for only 88 groups of splice sites in
+57 genes in its single-cell colorectal dataset. Its other two datasets gave 268
+groups in 156 genes and 185 in 131 genes, all of them highly expressed
+[@fu2025longcell].
 
 ## Limits from cell number and testing {#sec-sc-limits}
 
-A simulation study that modelled dropout and quantification error explicitly
-concluded that resolving which isoforms an individual cell expresses is not
-currently advisable with short-read single-cell RNA-seq
-[@westoby2020obstacles]. That is the baseline against which everything above
-should be read.
+Depth is the first bound, and the sources here do not report it in one unit. The
+model behind the coverage-artefact argument in @sec-bimodality gives its figures
+in molecules. An average of 44 mRNA molecules of the gene in the cell gives only
+a fifty per cent chance of observing an intermediate inclusion value when the
+true value is one half. For the same odds at a true value of 0.1 or 0.9, 127
+molecules are needed. At an assumed ten per cent capture efficiency the authors
+rounded that to a working threshold of ten captured molecules
+[@buenabadnajar2020coverage]. An independent stochastic model of splicing also
+works in molecules, and measures something else. Its peak cell-to-cell spread of
+exon inclusion depended on the cell's total transcript count and on nothing else
+in the model, approaching the deterministic value above about 200 molecules per
+cell [@horn2023positiondependent]. Those numbers do not form one threshold. The
+44 and the 127 are molecules present in the cell, set by detection odds. The
+ten, by contrast, is molecules captured. The 200 is where a model's cell-to-cell
+spread reaches its deterministic value.
 
-Which chemistry was used decides how much is reachable at all, and
-@sec-sc-chemistry gives that comparison.
+Reads per cell is a third unit, and the one experiments are designed in. The
+authors of that spike-in noise model found the number of alternative splicing
+paths detected above 10 RPKM rose roughly linearly with read depth per cell.
+They read the usual depths as too shallow for the transcriptome's complexity
+[@welch2016robust]. The alternatively spliced exons of PTPRC sit towards the 5'
+end of the transcript. Subsampling one pool of one published 3' gene-expression
+dataset of human blood mononuclear cells put the ceiling on cells callable for
+either CD45 isoform below a tenth, read off a fitted saturation curve rather
+than observed. Reaching half of that ceiling would need several hundred thousand
+reads per cell for CD45RA, against the 15,000 the authors call typical
+[@michalik2024ideis].
 
-For rare cell types the binding constraint is cell number rather than depth. One
-deep combinatorial-indexing experiment ran at fifty thousand reads per cell. An
-abundant airway cell type of about fifteen thousand cells recovered 158,786 of
-the junctions seen in matched bulk. The rarest type, of 68 cells, recovered
-25,879 [@saferali2026framework]. Sequencing those 68 cells harder would not
-have closed the gap.
+Whether 3'-end data reaches internal splicing is disputed, and the two results
+come from different chemistries. Droplet 10x data from the first of two human
+individuals yielded computable splicing scores for 1,416 genes, against 9,802
+from plate-based full-length Smart-seq2 data. Those authors state that 3'-biased
+droplet reads never reach some splicing events [@olivieri2021splicing]. A
+combinatorial-indexing assay, itself 3'-biased, measured no such decay. Among
+junctions detected in at least 95 of 190 donors in bulk, recall was 71.4 per
+cent within 500 bases of the 3' terminus and 80.2 per cent for junctions 50 to
+100 kilobases upstream. Against the whole confident bulk junction set, that same
+assay recovers 14.4 per cent [@saferali2026framework]. Those recall figures are
+reported in a preprint. Any claim about 3'-end protocols has to name the
+chemistry it means, and @sec-sc-chemistry sets the platforms side by side.
 
-The obvious design runs into a multiple-testing wall. Testing exon by exon on
-single-cell long-read data from two mouse brain regions, only 31 of 2,132
-testable genes,
-1.45 per cent, survived a correction for dependent tests. Those authors
-replaced the exon test with a single per-gene isoform test
-[@joglekar2021spatially].
+For a rare population the binding constraint is cell number, not depth. At a
+depth of fifty thousand reads per cell, a deep combinatorial-indexing experiment
+recovered 158,786 of the junctions seen in matched bulk from an abundant airway
+type of about fifteen thousand cells. The rarest type, of 68 cells, recovered
+25,879 [@saferali2026framework]. Those counts belong to that tissue and that
+chemistry, measured against bulk and reported in the same preprint. The
+gene-level precision result in @sec-sc-assignment arrives there from another
+direction.
 
-Breaking the bulk average open is now routine. Deciding what a single cell is
-doing with a single gene remains hard, and most of the disagreements in this
-chapter are about that second question.
+Testing is the other limit, and the unit chosen decides the answer. Tested exon
+by exon on single-cell long-read data from two mouse brain regions, only 31 of
+2,132 testable genes, 1.45 per cent, survived a correction for dependent tests.
+That is why those authors replaced it with a single per-gene isoform test
+[@joglekar2021spatially]. Choice of method matters as much as choice of unit.
+Across ten isoform usage methods on human long-read bulk data, the median
+pairwise overlap of the top ten ranked transcripts ran between zero and 0.05,
+reaching about 0.24 at the top five hundred. Median indices were often below 0.1
+in single-cell and spatial data, while nine of the ten methods held a mean
+empirical false discovery rate below 5 per cent [@zhang2026dtuframework].
+Agreement is low on the single-cell and spatial data this chapter is built from,
+and false positives do not explain it.
+
+The tools carry part of the bound. Six single-cell splicing methods were
+benchmarked independently on 7,167 Smart-seq2 cells. The gene-level splicing
+summary behind the monocyte split of @sec-sc-structure scored lowest of them on
+the composite clustering index, 0.41 against 0.78 for the best method
+[@jiang2026assessment]. A clustering index is not a test of that split. Four
+established cell-type annotation tools were retrained on isoform-level matrices
+from long-read single-cell data. They classified substantially worse than on
+gene-level matrices from the same cells, which those authors read as
+gene-centric representations failing to transfer [@wijewardena2026icon]. That
+comparison is reported in a preprint too.
+
+The gap that remains is narrower than it first looks. A decomposition into
+capture noise, molecule assortment and per-cell preference does exist, and
+@sec-sc-assignment gives it. It runs on a 3' UMI protocol resolving
+polyadenylation sites, and reports a model comparison rather than a share of
+variance. The spike-in-calibrated counts in that section come from cells of one
+line, which is why those authors read the variation as dynamic state rather than
+genetic difference [@welch2016robust]. The laboratory that called the bimodality
+of @sec-bimodality artefactual later conditioned each cell on the molecules
+estimated to have been captured across an exon's splice sites. That picked out
+798 exons whose inclusion tracked a cell's position in the expression structure
+of a published Smart-seq2 dataset of 1,067 mouse midbrain dopamine neurons
+[@buenabadnajar2022psix]. Sorting exons by cell-state association is not
+apportioning variance between sources.
+
+So the absence here is a specific one. No source behind this chapter expresses
+the biological component of single-cell isoform variance as a share of the
+total, and none performs the technical-against-biological split on a long-read
+platform resolving whole isoforms. What exists on long reads is a different
+partition, of within-cell against between-cell dispersion, on the genes counted
+in @sec-sc-assignment.
+
+One simulation at least gives the error a direction. Among genes with four
+detected isoforms the recovered mean count of isoforms per gene sat below the
+truth, substantially so for almost all genes even at the higher depth
+[@westoby2020obstacles]. Those authors note that the studies they question
+sequenced far deeper, naming one at about 27 million reads per cell. Their own
+recommendation is that resolving which isoforms an individual cell expresses is
+not currently advisable with full-length single-cell RNA-seq
+[@westoby2020obstacles]. What this chapter can defend is narrow and specific.
+Per-cell differences in dominant splice junction were not manufactured by
+library preparation, in the cell line where that pool-and-split control was run
+[@marinov2014stochasticity]. A per-cell preference in polyadenylation site
+choice survives a model allowing for capture loss and molecule assortment, in
+107 cells [@velten2015single]. What no source here supports is a number for how
+much of a between-cell isoform difference is biological. Whether a cell uses one
+isoform or several is still argued in @sec-bimodality against three bounds from
+this chapter. One simulation recovered fewer isoforms per cell than it had put
+there. Dispersion estimates are confined to highly expressed genes. Isoform
+usage methods disagree about which transcripts change. None of those three has
+been lifted, and until one is, the question stays open rather than answered in
+either direction.
