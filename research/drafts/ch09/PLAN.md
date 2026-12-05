@@ -623,7 +623,7 @@ sections sit against it: `sec-filtering` defers to `@sec-artifacts` and
 `@sec-internal-priming` for why a filter exists at all, `sec-tool-disagreement`
 to `@sec-identification` for how an isoform is called, `sec-quant-vs-id` to
 `@sec-quantification` for apportioning, and `sec-encode4` must not restate
-`@sec-three-axes`. Chapter 5 already cites the long-read assessment for
+`@sec-platforms`. Chapter 5 already cites the long-read assessment for
 accuracy against depth, which is CAT-025, so `sec-lrgasp` states it once as the
 catalogue consequence and cross-references rather than re-deriving it. Chapter
 10 owns variant interpretation and classification: `sec-variant-annotation` and

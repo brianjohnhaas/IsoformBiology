@@ -125,3 +125,112 @@ The writer declined to assert the absence and instead described what the
 measurements in `sec-second-platform` actually are. If the book is to state the
 absence, it must name the search, and that sentence is the author's rather than
 a record's.
+
+# Three more writers, 17 further requests
+
+## From the writer of sec-quant-vs-id through sec-novel-fraction
+
+20. **LOAD-BEARING. CAT-332's note: "They built the smaller catalogue their
+    comparison favours."** This is the declared dependence for the
+    attribution-switch result, and the dependence table routes no qualifying
+    record to that section for it. **So `sec-quant-vs-id` states a comparison
+    whose dependence is stated only in another writer's section.** One clause
+    fixes it.
+21. **Leads 0 and 36: ENCODE4 has no journal version.** The prose says only
+    "read here as a preprint", which a reader may take as an accident of what
+    the book happened to read rather than a checked absence. The plan told the
+    writer to say the search was made; the brief forbids asserting lead-only
+    content. The writer followed the brief, which was right, and the conflict
+    is the plan's.
+22. **CAT-303's note, pointing at CAT-299.** The assessment ran on simulated
+    data from the authors' own simulator under six platform error models. Those
+    facts sit inside CAT-299's claim, but CAT-299 is routed to a different
+    section, so **the 40 per cent crossover currently reads as a result on real
+    data.** Either route CAT-299 to both sections or add the clause.
+23. **CAT-242's note and lead 74**: the two classifiers' shares come from totals
+    the paper does not reconcile. **CAT-241's and CAT-261's notes**: neither
+    paper states a per-transcript expression threshold, so the closing paragraph
+    can name releases but cannot complete the threshold column.
+
+## From the writer of sec-nonhuman through sec-outside-benchmarks
+
+24. **LOAD-BEARING. CAT-335's and CAT-336's notes**: five of the eight authors
+    are authors of the consortium exercise whose data that work reuses, and they
+    built the long-read annotation being compared. The plan routes the author
+    overlap to a record in a different section, so **the comparison in this
+    section carries no dependence at all.**
+25. **LOAD-BEARING. CAT-298's note**: two of that benchmark's authors are also
+    authors of the consortium benchmark, so it is not independent of the
+    exercise it is offered as an outside check on. In the writer's words, "that
+    is the sharpest version of the section's point and lives only in a note".
+26. **Lead 49: no second round and no outside re-analysis.** Without it the
+    section states the consortium's limits but cannot say the exercise has never
+    been audited from outside, "which is the whole reason its limits still
+    stand". Lead 80 says this cannot be anchored, so it must be written in the
+    book's voice with the search named.
+27. **Lead 46: no denominator for the 100, 90 and 50 per cent validation
+    rates.** The section prints the chapter's most quotable number with no n.
+28. **CAT-333's and CAT-499's mitigation**, note-only on both: what was compared
+    is a platform and third-party tools, not a tool of the authors' own.
+    CAT-499's note instructs a writer to state both halves or neither.
+29. **Lead 42**: no study rescored one catalogue against a series of releases of
+    one annotation. **Lead 70**: a second form of one range, 26 to 70 per cent
+    against the claim's 20 to 70, which the chapter must not average.
+
+## From the writer of sec-conventions through sec-egasp
+
+30. **LOAD-BEARING. CAT-403's and CAT-404's notes**: three names are printed
+    identically on the byline of the GENCODE report read two sections away.
+    Without it **the APPRIS cluster's overlap with GENCODE is invisible in the
+    book, and the chapter's fourth argument loses one of its clearest cases.**
+31. **CAT-125's note: the significance test.** The three-fold difference is
+    reported as significant on a two-tailed Fisher exact test. The prose reads
+    as a bare ratio.
+32. **CAT-124's note: the paper states no reason** for the gap between its two
+    totals, 33,736 and 34,833. A reader currently meets two totals and no
+    account of them.
+33. **CAT-123's note: the ascertainment circularity.** The archive's variants
+    were reported against reference transcripts chosen by submitting
+    laboratories, so the pathogenicity gradient is not independent of the
+    convention being tested. The note marks this as the project's own reading,
+    so it may need a differently sourced claim rather than a promotion.
+
+# Record defects the writers found, for a records pass not a promotion pass
+
+- **CAT-020 against CAT-121, one paper and two first-place counts.** 13,245 as
+  "the top-ranked protein-coding transcript" against 12,375 "ranked first by
+  expression", and they do not reconcile by subtraction either: ranks two to
+  five sum to 3,446, above the 3,153 that differed. A records pass must decide
+  which quantity each number is.
+- **CAT-273 gives 45.54 per cent for both Nanopore and Illumina** against one
+  annotation release. Two platforms agreeing to two decimal places looks like a
+  transcription error and should be checked against the line.
+- **CAT-260 against CAT-473 on which study is PacBio.** One of the two is wrong
+  about the platform. The writer wrote neither platform where they disagree.
+- **CAT-112 gives 115,901 and CAT-363 gives 115,091** for the same quantity, and
+  only the first has the figure byte-exact in its quote.
+- **Seven record ids are cited inside other records' claims and notes and do not
+  exist**: CAT-290, CAT-323, CAT-359, CAT-362, CAT-367, CAT-378, CAT-379. Three
+  of them were met by one writer, in CAT-382's, CAT-205's, CAT-217's and
+  CAT-346's notes.
+
+# Two errors of mine the writers caught
+
+- **I told one writer that its section carries the tenfold rescoring result.** It
+  does not; the plan routes that to another writer's section. The writer checked,
+  found no such record in its file, wrote a cross-reference and asserted no
+  magnitude, direction or number. That was the right response to a wrong brief.
+- **The plan sent a cross-reference to the wrong chapter 5 section**, pointing
+  the accuracy-against-depth trade at the section about a transcript's three
+  structural axes. I repeated it in a second writer's brief. One writer found
+  the right target by reading chapter 5 and said other writers given the same
+  instruction would have the same error. Both the chapter and the plan are now
+  corrected.
+
+# The figure needs attention
+
+`#fig-representative` now sits in `sec-appris`. The manifest carries **no
+caption** for it, only a note, so the caption exists solely in the chapter and
+the figure gate cannot see where the figure is placed or whether its caption
+survived. The caption's second sentence, about which heuristics people reach
+for, **rests on no record.**
