@@ -282,3 +282,142 @@ wrong.
   (SCS-156/157) and olfactory receptor isoform co-expression inside single
   neurons (SCS-168). The second is the canonical exclusive-choice system and
   section 10 holds no record for it.
+
+---
+
+# Round two: what the prose reviewers found, 2026-12-04
+
+Five readers checked the written chapter against the records. Their reports are
+in `research/reviews/ch08/prose/`. Their findings split cleanly in two, and the
+split is the useful result:
+
+- **Not one digit in the chapter is wrong**, across roughly 600 factual
+  sentences checked, and no record is cited for a claim it does not make except
+  in two places noted below. Every reviewer reached the same verdict
+  independently: the chapter understates its biology and overstates its
+  evidence about the evidence.
+- **About half the serious findings cannot be fixed in prose**, because the
+  qualifier that decides what a sentence may say sits in a `note:` or a lead,
+  where no sentence can cite it. One reviewer put it plainly: this block cannot
+  be fixed in prose alone.
+
+**So this round is not a wish list. It is the blocking set.** Each item below is
+a claim record that has to exist before the chapter can say what its own
+research already knows.
+
+## Class 1: independence by omission, which is the whole pattern
+
+A reader currently counts more separate groups in this chapter than the records
+contain. Every item is a byline or dataset relation that a record's note states
+and no claim does.
+
+- **TOP. The same laboratory appears three times in four sections.** It
+  generated the two coronal sections whose reanalysis gives the 150-against-61
+  counts, it is the spot-resolution bound that opens the resolution section, and
+  it is the junction-probe imaging group the chapter introduces as the
+  alternative to spot-based measurement. Four records and one lead predicted
+  this in the same words. Needs one claim establishing the byline overlap.
+- **TOP. A shared author across the 2013 bimodality report and the 2020
+  argument that the bimodality is a coverage artefact.** The chapter stages
+  those two as the sides of its central dispute. The relation is in two notes.
+- **The brain-against-heart contrast is between two papers sharing a senior
+  author.** Two separate records ask the chapter to carry this "if it sets this
+  heart work beside the brain results as separate laboratories". The chapter
+  does exactly that, twice, in two sections.
+- **One laboratory behind both protocadherin primaries**, the second presented
+  as a follow-up to the first. The chapter prints them in sequence as two
+  measurements.
+- **The Fu paper's two datasets come from one data-producing laboratory**, so
+  three sentences under one bibkey are not three looks at tissue.
+- **A tool comparison run by one of the two tools' authors, who settled the
+  discordant cases by eye.** The chapter draws its own evaluative conclusion
+  from it, that one list nearly containing the other is not two lists at odds.
+- **An audit of a rival's intronic calls, by the authors of a competing method,
+  on the group whose counts they dispute.** The chapter prints it as a neutral
+  property of 3'-tag data and generalises it in a subheading.
+- **A benchmark whose own yardstick carries one of its authors' names**, which
+  touches every figure the chapter takes from it.
+- **Two papers quantifying the protein-changing intronic class share a senior
+  author**, and the chapter uses their two figures as mutual support.
+
+## Class 2: a scope that changes what the reader believes
+
+- **TOP. The species of the polarised epithelium.** Every other system in that
+  section is mouse, rat or human, so an unqualified "a polarised epithelium"
+  reads as mammalian, and a mammalian apical-basal isoform measurement is
+  exactly what the leads record as not found. A species error in the reader's
+  mind rather than on the page.
+- **TOP. The forty exons were pre-selected from the single-cell data** for
+  showing a regional pattern. The chapter opens its spatial section by framing
+  the resulting 85 per cent as a tissue test of a single-cell result. With the
+  pre-selection, one bibkey covering both measurements and one group behind
+  both, it is a paper's internal consistency check.
+- **Two simulation benchmarks generated their reads from the annotation the
+  quantifiers were handed**, so no unannotated isoform can appear and nothing
+  stands in for technical loss. One record's note says the chapter must state
+  this. Without it a simulation reads as a general verdict on isoform
+  quantification.
+- **One sensitivity figure was scored on the same 96 spike-ins that trained its
+  noise model.** The claim says "paired into"; dropping that makes 86 per cent
+  read as independent validation.
+- **The platform and unit behind two spatial counts.** Both are spot-level and
+  the records carry it only in a note and a lead, while the one count in the
+  same paragraph that does name its unit names cells, so the unlabelled ones
+  read as cell-level.
+- **A consensus across reads sharing a UMI is not deduplication.** One record's
+  own claim says it is; its note says the claim is wrong. The prose follows the
+  note, which means it currently prints an uncitable correction.
+
+## Class 3: absences stated in the book's voice from a lead
+
+Three sentences assert a negative that no claim supports. Each is scoped
+honestly in words, which is what keeps them from being worse, but a lead is not
+a source and two of the three rest on keyword-only searches made while the
+corpus reported semantic search failing.
+
+- **No spatial isoform measurement of a human tumour section among the
+  chapter's sources.** Weakest of the three. The absence is partly produced by
+  allocation rather than by the literature, since the disease cases belong to
+  chapters 6 and 7 by this project's own one-home rule, and the research pass
+  surfaced a corpus document bearing directly on it without recording it.
+- **No deconvolution method among these sources tested on isoform rather than
+  gene measurements.** Better scoped, but the chapter adds an "Every" that the
+  records neither support nor contradict for its imaging results, where no
+  record says how the cell-type labels were assigned.
+- **"None of those three has been lifted."** The chapter's closing clause, and
+  an unscoped claim about the subsequent literature. A lead partly contradicts
+  it by recording better evidence that exists and was not used.
+
+## What is mine to fix in prose, not promotion
+
+Recorded here so the two are not confused.
+
+- **"Long reads come down on the mixed side."** Six uncited words resolving the
+  chapter's central open question, generalised from two papers to a technology,
+  and contradicted by one of those papers' own result seventy lines later. The
+  records support the opposite framing: the answer is gene-dependent and still
+  measurement-limited, and five records anchor the gene-dependence.
+- **The stated absence about variance partition drops "between cells of one
+  annotated type"**, which both licensing leads attach to it, and the chapter
+  prints a counterexample 1,150 lines earlier in its own section 3.
+- **The first statement of the 60 per cent is in the book's voice** with the
+  record's attribution verb dropped, and the chapter's own next ten lines show
+  that reading cannot be true.
+- **"A further 4113 genes"** makes a class the record calls separate read as a
+  disjoint slice, so the three classes appear to sum past the gene total.
+- **A cohort relationship asserted as the reason for a correction**, where no
+  record relates the two cohorts and the record's own note gives a different and
+  supported reason.
+- **One section heading of mine overstates its section.** "Spot size bounds
+  every spatial isoform claim" should be the spot-based claims: the chapter also
+  carries imaging results at single-cell and roughly 100-nanometre resolution
+  that spot size does not bound, and the next section opens by saying so.
+- **A record cited for a claim it does not make**: a per-gene isoform-switching
+  benchmark presented as measuring what a splice-site-group test recovers.
+- **Three preprint flags dropped** from one imaging source, which the chapter
+  flags correctly in a different section, so it is inconsistent with itself
+  about one paper.
+- **Two counts from one experiment printed two sections apart** with nothing
+  joining them, which a reader takes for the chapter's arithmetic error.
+- **An odds ratio of 1.73 dropped** from a claim that supplies it, leaving two
+  raw counts over different denominators that invite dividing to twenty-five.
