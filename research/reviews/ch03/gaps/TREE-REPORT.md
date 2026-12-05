@@ -12,10 +12,10 @@ merged file are all pre-existing base records (`PFO-010`, `PFO-032`, `PFO-188`, 
 none is in this block. `merge_blocks.py --dry-run`: added with 0 problems, base dump width 100 with a
 zero round-trip. Nothing in `research/*.yml` was edited; `git status` shows only this new directory.
 
-Bibkeys: 28 sources, 25 distinct bibkeys. Three are reused because the paper is already cited —
-`marquez2012arabidopsis`, `freedman2025treeannotation`, `guigo2023biodiversity` — with the same DOI in
-each case. The other 22 are new and collide with no existing bibkey; no bibkey carries two DOIs and no
-DOI carries two bibkeys. **No gate has checked these**, because the scratch merge rebuilt
+Bibkeys: 28 sources, 28 distinct bibkeys, one per source. Three are reused because the paper is already
+cited — `marquez2012arabidopsis`, `freedman2025treeannotation`, `guigo2023biodiversity` — with the same
+DOI in each case. The other 25 are new and collide with no existing bibkey; no bibkey carries two DOIs
+and no DOI carries two bibkeys. **No gate has checked these**, because the scratch merge rebuilt
 `references.bib` from the twelve repo files only, so the check above was done by hand against
 `research/*.yml`.
 
@@ -324,6 +324,12 @@ a reviewer meeting `CAT-549` first will not be told `PFO-467` exists. **Someone 
   interaction: `PFO-442`, `PFO-453`, `PFO-456`, `PFO-457`, `PFO-459`. All 58 records carry a `tier:`
   inside the note, there is no top-level `tier` key, and all 58 sort their caveats into SCHEMA's three
   kinds.
+- **Nine records declared abstract-only in their notes and `full_text` in their field**, which SCHEMA
+  rule 6 requires to be declared in the field itself. Found by a structural count of the finished file,
+  after every gate was clean: no gate looks at `text_access`. Fixed by deriving the field from the doc_id
+  rather than passing it, so the generator cannot mislabel one again; the fix changed exactly nine lines,
+  and the gates and the dry-run were re-run after it. The records are `PFO-433`, `PFO-439`, `PFO-440`,
+  `PFO-447`, `PFO-456`, `PFO-457`, `PFO-459`, `PFO-465` and `PFO-479`.
 - **I truncated a gate's output once**, exactly as the brief warns: the first post-merge run echoed
   `tail -4` of each gate. The full output had been redirected to a file, so nothing was lost, and the 14
   digit findings were read from that file and traced to pre-existing base records.

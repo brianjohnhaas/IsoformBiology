@@ -17,8 +17,8 @@ out to decide it.
 
 `research/09-catalogs.yml` now holds **495 claims and its highest id is CAT-637**,
 not the 406 and CAT-504 that the second promotion pass recorded this morning:
-the `gaps/BUILD.yml` and `gaps/TREE.yml` blocks were merged at 08:50 and took
-ids to CAT-637. Every block under `research/reviews/ch09/` carries a `.merged`
+two gap blocks were merged at 08:50, `gaps/TREE.yml` with CAT-540 to CAT-576 and
+`gaps/BUILD.yml` with CAT-600 to CAT-637. Every block under `research/reviews/ch09/` carries a `.merged`
 marker, so no unmerged block holds an id above that. New records therefore start
 at CAT-638. The ids were counted by loading the YAML: `grep -c '^  - id:'`
 returns **0** on this file, because its records are dumped at a different
@@ -214,11 +214,38 @@ records the orchestrator making after the last split.**
   selections. The sentence the section needs is the author's, on the model of
   its own "by this book's own arithmetic" in the paragraph immediately before.
 
+## Two hand edits only the orchestrator can make
+
+`merge_blocks.py` appends leads and has no patch syntax for them, so neither of
+these is in the block.
+
+- **Lead 81 still says the threshold was "calibrated" by holding back one
+  chromosome's annotation.** L36 says it was checked that way. Lead 81 also says
+  the line carrying the statement "was not identified in this pass"; it is L36,
+  with L169 in the methods, and CAT-639 now cites both. The lead should be
+  amended or marked spent.
+- **`RESUME.md` section 4 carries the same "calibrated by" wording**, and its
+  second bullet describes fact 2 as promotable, which this pass has declined on
+  a standing ruling. Both are worth correcting before the next dispatch reads
+  them.
+
+## One thing the orchestrator needs to know about the repository
+
+**A sibling agent committed an intermediate version of this block while the pass
+was still running.** Commit `0216fc3`, a chapter 2 records commit, carries
+`research/reviews/ch09/promotions3/P1.yml` and `P1-REPORT.md` as they stood
+mid-pass; the finished versions are the ones in the working tree, and they differ
+from the committed copies. **Merge from the working tree, not from that commit.**
+Nothing was committed from here. The same thing happened to the second promotion
+pass this morning, so it is worth saying out loud twice.
+
 ## Gates and self-checks
 
-Every gate was redirected to a file in the scratch subdirectory and the file read
-whole. Nothing was piped through `head` or `tail`. All of these ran on the block
-as it now stands, after the last edit rather than before it.
+Every gate reported here was redirected to a file in the scratch subdirectory and
+that file read whole; nothing in these runs was piped through `head` or `tail`,
+and earlier iterating rounds that did are disclosed at the end of this section.
+All of these ran on the block as it now stands, after the last edit rather than
+before it.
 
 - `verify_claims.py` on the block: **2 claims checked, 0 problems**; 8 note-only
   patches correctly recognised as carrying no source or evidence and skipped.
@@ -234,9 +261,9 @@ as it now stands, after the last edit rather than before it.
   the merged file reports 0 with problems**, and the echo gate over all 497
   reports nothing. `research/09-catalogs.yml` is untouched, and `references.bib`
   came back unchanged in the working tree, as both new records reuse bibkeys the
-  file already has. Two earlier full-file verifications were run on earlier
-  merges of this block and also returned 497 and 0; the one reported here is the
-  run on the final block.
+  file already has. Three earlier full-file verifications were run on earlier
+  merges of this block as it was corrected, and each returned 497 and 0; the one
+  reported here is the run on the final block.
 
 Beyond the gates:
 

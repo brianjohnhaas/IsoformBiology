@@ -267,14 +267,26 @@ not attempted, and the orchestrator then mistakenly put them in chapter 11's
 brief, where that pass correctly found nothing matching them and sent them back.
 They are in `research/09-catalogs.yml` and they are still promotable:
 
-- that the two rules a classifier beat were earlier published practice **rather
-  than tools entered by their developers**, where one record's claim stops at
-  "taken from the prior literature";
-- that **nothing in a paper's body reconciles seven genes against two plus
-  six**, which without it reads as the book mis-adding;
-- that a novel-discovery threshold was **calibrated by withholding one
-  chromosome's annotation** and treating it as truth, so the dial currently
-  reads as simply given.
+- **DONE as a narrower fact.** One filter is credited by name to an earlier
+  publication whose four authors are **none of them on the citing paper's
+  19-name byline**, computed by script. "Rather than tools entered by their
+  developers" was **declined as this project's judgement**, and the paper's own
+  text is why: one of its lines credits a personal communication from someone on
+  no author line, so absence from a byline is not absence of involvement.
+- **DECLINED, on a standing ruling of this project's own.** An earlier rulings
+  pass found the relation between those passages could not be established and
+  recorded on one record's note that no record may relate the two sets. A
+  promotion pass does not relax another pass's ruling. The requested fact is
+  also a document-scoped absence with no span to quote. A line-scoped form
+  exists and would be promotable if the bar is lifted, which is the author's
+  decision; it is recorded in a lead and on both notes so nobody re-derives it.
+- that a novel-discovery threshold's default comes from the tool's own estimate
+  of what the annotation is missing, with a withheld chromosome used to **check**
+  that the rate is well calibrated. **DONE, and this entry said "calibrated by
+  withholding", which is wrong**: the promotion pass read both lines and found
+  the withholding is the check rather than the calibration. Three of this
+  project's documents carried the wrong word and the record's own note had the
+  right one.
 
 ### 5. Chapter 11's writers
 
