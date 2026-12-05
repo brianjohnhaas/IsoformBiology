@@ -82,3 +82,54 @@ observation about one citation into a finding**, so it is worth writing properly
 - A writer wrote a counting rule in the book's voice with no citation, because
   the rule is read off the contrast between two records' wording and is stated
   in neither. Correct, and the uncited clause must survive copyediting.
+
+## 6. Lead 90 is stale: the bibliography blocker is already resolved
+
+Two writers have now flagged that one source's placeholder DOI must be resolved
+before the next bibliography build. **It was resolved earlier on 2026-12-05.**
+PubMed lists that document under its archive with no DOI among its article
+identifiers and a Crossref bibliographic query on its title returns no match, so
+the record carries the archive url instead and its note records how that was
+established. `build_bib.py --check` passes.
+
+The plan's lead should be struck so a third writer does not spend time on it.
+It also no longer reads on the build: `build_bib.py` now refuses to print a
+placeholder at all, and omits an unresolved field while reporting it.
+
+## 7. One absence in a section's `Argues` has no record behind it
+
+A section's rationale asserts that both reference projects still annotate by
+hand at a price nobody has published, and that one project's automatically
+predicted models are kept under separate accessions. **No record in that
+writer's file supports any of the three parts**, and the unpublished price is an
+absence over the whole literature, which the brief forbids from a note and which
+needs an author sentence naming the search.
+
+The writer left all three out and pointed at the section that carries the
+hand-curation thread. The same `Argues` line also calls a result "the firmest in
+the subject", a superlative over the literature; the writer stated the figure
+plainly and first instead. **Both are the plan writing prose rather than
+specifying it**, which is the failure mode a plan has to avoid.
+
+## 8. One equation the thesis leans on is in no claim
+
+The chapter's sharpest juxtaposition is that a device approved in August 2024
+maps to the older genome build while an accrediting body tells laboratories they
+may carry both builds indefinitely. **No claim states that the device's named
+assembly and the older build are the same thing.** The writer bridged it with
+"the older build", licensed by two records, which is honest but leaves the
+identity implicit.
+
+It is a one-line promotion and the juxtaposition is worth making explicit.
+
+## 9. A plagiarism check that could not be run, and what covers it
+
+One writer shingled its prose at seven words against every review file and found
+zero hits in the file that holds verbatim quotation from the papers and the
+device approval, which is the result that matters. **But the accrediting body's
+bulletin came from a later research pass, so that file does not quote it**, and
+three of the writer's sentences follow their records' wording closely.
+
+That gap is covered at assembly rather than left open: `check_overlap.py`
+compares every chapter against all 3,069 stored quotes, including that
+document's. It must be run and seen to pass before the chapter is committed.

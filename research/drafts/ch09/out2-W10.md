@@ -116,8 +116,8 @@ were chosen to span the structural categories, so the sample's class
 proportions bear no relation to the transcriptome's. Validation fell with
 structural novelty across it, all 23 full splice matches amplifying against 8
 of 12 novel-in-catalog, 1 of 3 fusions and 6 of 30 novel-not-in-catalog
-[@tardaguila2018sqanti]. Those four class sizes add to 68 against the stated
-total of 67, and that addition is this book's own. Nine more amplified under
+[@tardaguila2018sqanti]. Those four class sizes add to 68, against the stated
+total of 67, by this book's own arithmetic. Nine more amplified under
 oligo(dT) priming but not with random hexamers at a raised temperature, which
 those authors read as possible artefacts.
 
@@ -127,79 +127,63 @@ carrying few predicted models, and about half of the targets at the two with
 many [@pardopalacios2024lrgasp]. The methods count that set differently, as
 two genes picked because one isoform had been called consistently and six
 picked for immunity and for varying isoform number
-[@pardopalacios2024lrgasp]. The paper carries both counts, and the two pairs
-of genes are described in opposite terms, one for agreement and one for
-variation. A set assembled partly because the pipelines already agreed is a
-weak place to read a rate.
+[@pardopalacios2024lrgasp]. The paper carries both counts, and its two pairs
+of genes are described in opposite terms, for agreement and for variation. A
+set assembled partly because the pipelines already agreed is a weak place to
+read a rate.
 
 ## What a reference annotation is for {#sec-what-a-reference-is-for}
 
-Depth alone could inflate reference transcript sets by millions of models,
-annotators and benchmarking authors warn jointly in a Perspective, which turns
-the question from whether novel transcripts are real into what a reference
+A Perspective written jointly by annotators and benchmarkers warns that depth
+alone could inflate reference sets by millions of models, which turns the
+question from whether novel transcripts are real into what a reference
 annotation is for [@monzo2025challenges]. Its three authors are not outside
-observers. One is the last-named author of the release paper this chapter
-cites for that project's own totals, and two are on the author line of the
-long-read method assessment it cites elsewhere [@monzo2025challenges], which
-are @sec-gencode and @sec-curation-audit. The question arrives from inside the
-projects whose rules the chapter has been reading.
+observers. One is the last-named author of the release paper cited here for
+that project's totals, and two are on the long-read assessment's author line
+[@monzo2025challenges], which are @sec-gencode and @sec-curation-audit. The
+question therefore arrives from inside the projects whose rules this chapter
+has been reading.
 
 No single annotation serves every use, those authors argue. A comprehensive
 set helps transcript identification and gene-level read assignment, while for
-isoform-level work they expect it to hurt, by spreading one gene's counts over
-isoforms that differ only slightly or by giving reads to isoforms the sample
-does not express; they suggest a minimal reference may do better there, and
-cite no measurement for that cost [@monzo2025challenges]. Where a locus
-carries coding sequences in several frames, one genomic position can be
-assigned several consequences at once, so the same variant can be called
-synonymous, non-synonymous or loss-of-function according to what is annotated
-there [@monzo2025challenges]. The other side of that ledger is a class of
-finding a minimal annotation forfeits. Deep intronic variants, over 100 base
-pairs from the nearest boundary, may be missed altogether by routine pipelines
-or found and then set aside, and those authors suggest that annotating rarely
-used exons and splice sites may bring out a possible role for them
-[@monzo2025challenges]. What has been measured sits in @sec-which-annotation
-and @sec-reads-astray, and in @sec-surplus-models the arm answering this
-question is the designed over-annotation test rather than the larger arm,
-which prices transcription an annotation lacks.
+isoform-level work they expect it to hurt, citing no measurement for that cost
+[@monzo2025challenges]. What was measured sits in @sec-which-annotation and
+@sec-reads-astray, and in @sec-surplus-models the arm that answers this is the
+designed over-annotation test rather than the larger arm, which prices
+transcription an annotation lacks. Where a locus carries coding sequences in
+several frames, one variant can be called synonymous, non-synonymous or
+loss-of-function according to what is annotated there. Deep intronic variants,
+over 100 base pairs from the nearest boundary, may be missed by routine
+pipelines, and they suggest that annotating rarely used splice sites may bring
+out a possible role for them [@monzo2025challenges].
 
-Their own answer is not a reference per use but inclusion with labels.
-Annotation should aim to capture every transcript structure and coding
-sequence, every transcription start and polyadenylation site,
-haplotype-specifically across a pangenome, and a maximally inclusive set must
-then be maximally labelled so that users can subset it for their own analysis
-[@monzo2025challenges]. They argue against exclusion on two grounds, that it
-assumes a knowledge of which transcripts are real the field does not have and
-that it is not future-proof against new biology, new methods and new tools
-[@monzo2025challenges]. Their precedent is the annotation made when the human
-genome was first sequenced, which recorded decay targets, intron-retaining
-transcripts and pseudogenes before their relevance was understood, and which
-they argue was vindicated [@monzo2025challenges].
+Their own answer is inclusion rather than a reference per use: they propose
+that annotation should aim to capture every transcript structure, coding
+sequence, start and polyadenylation site, haplotype-specifically across a
+pangenome, and then be labelled so users can subset it [@monzo2025challenges].
+They argue against exclusion because it assumes a knowledge of which
+transcripts are real that the field lacks, and because it is not future-proof
+[@monzo2025challenges]. @sec-gencode-refseq names one more overlap between
+these authors and the evidence.
 
-Choosing between those two answers would take a body of evidence standing
-outside both, and this chapter has not read one. Most of the comparisons it
-rests on are not independent of the things compared. A group scores its own
-product (@sec-gencode-refseq), and a benchmark's winning annotation ships as
-the default of the toolkit that benchmark ran in (@sec-reads-astray). A cohort
-is drawn from donors who sit in the reference genome and in the variant panels
-it is read against (@sec-ancestry). A classifier takes its training labels
-from the annotation it was built to extend (@sec-filtering). The recount
-putting one catalogue in agreement with the other two came from a group that
-contributes to it (@sec-readthrough). In a field with two annotation projects
-and a few dozen laboratories, that is near-constant rather than scandalous,
-and the near-constancy is what costs the chapter its arbiter. Of its
+Choosing between those answers would take evidence standing outside both, and
+this chapter has not read any. Most of the comparisons it rests on are not
+independent of what they compare. A group scores its own product
+(@sec-gencode-refseq), and a benchmark's winning annotation ships as the
+default of the toolkit that benchmark ran in (@sec-reads-astray). A cohort is
+drawn from donors who also sit in the reference genome it is read against
+(@sec-ancestry). A classifier is trained on labels taken from the annotation
+it was built to extend (@sec-filtering), and a recount agrees with the
+catalogue its own authors contribute to (@sec-readthrough). Of this chapter's
 head-to-head comparisons of two reference annotations, one has an address
 block naming neither project (@sec-variant-annotation), and one is all there
-is. The answer on offer here comes from inside the projects as well. So the
-choice between a reference per use and one maximally labelled set is not
-settled by anything read here, and this chapter does not settle it.
+is. So no body arbitrates, and the choice between a reference per use and one
+maximally labelled set cannot be settled on the evidence read here.
 
-What the evidence does support is narrower. A reference per use means deciding
-in advance what each use will need, and every rule read in this chapter was
-written that way, which is why its counts came out as policy rather than as
-measurement. Labelling does not escape that, and the proposal is a proposal
-rather than a result. What it does is leave the rule where a reader can find
-it, which is the most a catalogue can offer a use its builders did not
-foresee. Most of the tree of life has no catalogue to argue with
-(@sec-outside-human). For the species that do have one, what a reference
-annotation is for is to carry its own rule in the open.
+A reference per use means deciding in advance what each use will need, and
+every rule read in this chapter was written that way. That is why its counts
+came out as policy and not as measurement. Labelling does not escape the
+problem, but it leaves the rule where it can be seen and argued with. Most of
+the tree of life has no catalogue to argue with (@sec-outside-human). For the
+species that have one, what a reference annotation is for is to carry its own
+rule in the open.

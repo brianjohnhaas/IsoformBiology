@@ -1,19 +1,20 @@
 ## A third catalogue changes the disagreement {#sec-three-catalogues}
 
-One group merged Ensembl/GENCODE, RefSeq and UniProtKB
-over gene sets contemporary with GENCODE v45
+Counted against a third reference, the disagreement changes shape. One group
+merged Ensembl/GENCODE, RefSeq and UniProtKB over gene sets contemporary with
+GENCODE v45
 [@maquedano2025codingcatalogues]. That merge holds 21,871 coding genes, 19,268
 of them called coding by all three, with 2,603, almost 12 per cent, carrying a
 different status in at least one [@maquedano2025codingcatalogues]. Read from
 one of the three instead, the count runs between 19,950 and 20,485
-[@maquedano2025codingcatalogues]. There is no single number for how many coding
-genes the human genome has.
+[@maquedano2025codingcatalogues]. Three inclusion rules give three answers,
+and no single number for how many coding genes the human genome has.
 
 Part of the dispute is not about evidence. UniProtKB is built on proteins
 rather than genes, which that group reports as the most obvious source of
-discrepancy in its merge [@maquedano2025codingcatalogues]. One gene can carry
-several of its entries, and one entry can stand for several genes of identical
-protein sequence [@maquedano2025codingcatalogues]. A sixth of the 2,603 is a
+discrepancy in its merge [@maquedano2025codingcatalogues]. Some genes carry
+several UniProtKB entries, while one entry can stand for several genes whose
+protein sequences are identical [@maquedano2025codingcatalogues]. A sixth of the 2,603 is a
 single technicality. UniProtKB holds whole immunoglobulin sequences as
 representatives, which neither of the other two can annotate, while RefSeq
 labels the individual fragments other rather than coding
@@ -30,7 +31,8 @@ fallen by 178 [@maquedano2025codingcatalogues].
 ## Readthrough genes carry a quarter of the gap {#sec-readthrough}
 
 The disagreement is concentrated rather than spread. That group's most common
-explanations for the 2,603 are readthrough genes, 669 of them, and genes
+explanations for the 2,603 disputed genes are readthrough genes, 669 of them,
+and genes
 carrying a pseudogene annotation or tag, 484
 [@maquedano2025codingcatalogues]. It prints the two leading proportions as
 well. Readthrough
@@ -46,33 +48,32 @@ class [@maquedano2025codingcatalogues]. A good many three-way disputes will then
 stop existing, it says. That is a plan and not a release, with no date and no
 count attached.
 
-The disagreement is also closing, in a comparison built to show it. That group
-redid its 2018-against-2025 comparison with immunoglobulin and T-cell receptor
-gene fragments and readthrough genes held out of both ends
-[@maquedano2025codingcatalogues]. On that restricted comparison agreement
-covers 249 genes more, and 717 fewer genes fall outside the three-way
+The disagreement is also closing, in a comparison built to show it. With
+immunoglobulin and T-cell receptor gene fragments and readthrough genes held
+out of it, that group's redone 2018-against-2025 comparison has agreement
+covering 249 genes more and 717 fewer genes falling outside the three-way
 intersection [@maquedano2025codingcatalogues]. The two categories held out are
 among the largest it lists. That group offers the result as a demonstration
 that the MANE and GIFTS collaborations have worked
 [@maquedano2025codingcatalogues]. The full merge of @sec-three-catalogues runs
 the other way, with both categories in it.
 
-The paper's headline figure has 99.5 per cent of the coding genes
-Ensembl/GENCODE annotates agreeing with the other two databases
-[@maquedano2025codingcatalogues]. It prints no denominator, and no statement of
-which of the two merges it was computed on
-[@maquedano2025codingcatalogues]. And the recount is not independent of that
-catalogue. Its byline gives a
-single address, the Bioinformatics Unit of the Spanish National Cancer Research
-Centre in Madrid [@maquedano2025codingcatalogues]. The annotation project's own
-status paper places that centre inside GENCODE, evaluating mass-spectrometry
-evidence for annotated and proposed proteins [@mudge2024gencode]. It lists that
-unit among its affiliations, and carries two of the recount's three byline
-names [@mudge2024gencode]. Reading the repeated names as the same people is this
+The recount crediting those collaborations is not independent of
+Ensembl/GENCODE. Its byline gives a single address, the Bioinformatics Unit of
+the Spanish National Cancer Research Centre in Madrid
+[@maquedano2025codingcatalogues]. The annotation project's own status paper
+places that centre inside GENCODE, evaluating mass-spectrometry evidence for
+annotated and proposed proteins [@mudge2024gencode]. It lists that unit among
+its affiliations, and carries two of the recount's three authors on its byline
+[@mudge2024gencode]. Reading the repeated names as the same people is this
 book's step. The recount also takes each gene's representative from APPRIS
 principal transcripts, which the same line says feed how MANE Select
 transcripts get chosen [@maquedano2025codingcatalogues]. It therefore scores
-partly through a resource that feeds what it measures.
+partly through a resource that feeds what it measures. Its headline figure for
+that catalogue has 99.5 per cent of the coding genes Ensembl/GENCODE annotates
+agreeing with the other two databases [@maquedano2025codingcatalogues]. That
+figure is printed with no denominator, and with no statement of which of the
+two merges it was computed on [@maquedano2025codingcatalogues].
 
 ## Variant calls depend on the transcript set {#sec-variant-annotation}
 
@@ -102,9 +103,10 @@ called exonic, and on 65 per cent of loss-of-function calls
 [@mccarthy2014transcriptchoice]. Those authors call the program effect the
 smaller of the two [@mccarthy2014transcriptchoice]. That comparison was written
 from a single university, over three addresses all of them departments or
-centres of it [@mccarthy2014transcriptchoice]. Of this chapter's head-to-head
-comparisons of two reference annotations, it is the one whose address block
-names neither project, which @sec-what-a-reference-is-for takes up.
+centres of it [@mccarthy2014transcriptchoice]. Among the places where this
+chapter sets one reference annotation against another, that address block is
+the only one naming neither project, a standing
+@sec-what-a-reference-is-for returns to.
 
 The second swap exchanged GENCODE for RefSeq, under Ensembl VEP version 76. Of
 the 1000 Genomes variants that both sets annotate at a transcript, 3.1 per cent
@@ -156,8 +158,8 @@ joint one-transcript-per-gene set [@morales2021primarytranscripts], so the
 measurement and the standard it fed are not independent.
 
 Asked which reference sequences they use to report variants, clinical
-respondents answered 73 per cent for RefSeq against 24 per cent for Ensembl and
-GENCODE [@morales2021primarytranscripts]. Another 27 per cent reported Locus
+respondents reported using RefSeq at 73 per cent, against 24 per cent for
+Ensembl and GENCODE [@morales2021primarytranscripts]. Another 27 per cent reported Locus
 Reference Genomic sequences too, against 4 per cent of non-clinical
 respondents [@morales2021primarytranscripts]. On the genome build the same
 paper gives two answers for the same respondents. Its results text puts the
