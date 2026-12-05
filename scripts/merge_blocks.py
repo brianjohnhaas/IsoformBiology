@@ -89,14 +89,28 @@ def main() -> int:
             continue
         for c in block.get("claims") or []:
             cid = c["id"]
+            # A block record carrying no source and no evidence is a PATCH, not
+            # a replacement: a corrections or promotion pass that only changes a
+            # note writes just the keys it changed. Replacing wholesale would
+            # delete that record's source, evidence, claim and quote, which is
+            # exactly what this script was about to do to six records on the
+            # chapter 8 promotion pass. So patch the named keys and leave the
+            # rest, and say which it was in the report.
+            patch = not (c.get("source") or c.get("evidence"))
             if cid in by_id:
                 old = base["claims"][by_id[cid]]
-                changed = sorted({k for k in set(old) | set(c)
-                                  if old.get(k) != c.get(k)})
-                lost = nums(old.get("claim", "")) - nums(c.get("claim", ""))
-                gained = nums(c.get("claim", "")) - nums(old.get("claim", ""))
-                base["claims"][by_id[cid]] = c
-                replaced.append((cid, bp.parent.name, changed, lost, gained))
+                incoming = {**old, **c} if patch else c
+                changed = sorted({k for k in set(old) | set(incoming)
+                                  if old.get(k) != incoming.get(k)})
+                lost = nums(old.get("claim", "")) - nums(incoming.get("claim", ""))
+                gained = nums(incoming.get("claim", "")) - nums(old.get("claim", ""))
+                base["claims"][by_id[cid]] = incoming
+                replaced.append((cid, bp.parent.name, changed, lost, gained, patch))
+            elif patch:
+                print(f"  PROBLEM {cid} ({bp.parent.name}): a patch with no "
+                      f"source and no evidence, for an id not in the base file. "
+                      f"A new record needs its own source, lines, anchor and quote.")
+                problems += 1
             else:
                 base["claims"].append(c)
                 added.append((cid, bp.parent.name, c["source"].get("bibkey")))
@@ -110,12 +124,15 @@ def main() -> int:
             print(f"DUPLICATE id after merge: {cid} x{n}")
             problems += 1
 
-    # SCHEMA.md forbids two records sharing a (doc_id, lines) anchor unless the
-    # whole document is one line, because it usually means one piece of
-    # evidence counted twice. Nothing checked this, and a corrections pass
-    # found two collisions that each sat in a different agent's block, so
-    # neither agent could see them. Reported as a warning, not a failure: the
-    # single-line-abstract case is legitimate and common.
+    # Two records may share a (doc_id, lines) anchor when the line is long
+    # enough to hold two findings AND their quotes do not overlap. SCHEMA.md
+    # was widened to that rule on 2026-12-04; it had said abstract-only
+    # documents alone, while the applied rule had always been the broader one,
+    # because a full-text content.lines line is usually a whole paragraph.
+    # Nothing checked this, and a corrections pass found two collisions that
+    # each sat in a different agent's block, so neither agent could see them.
+    # Reported as a warning, not a failure, because the overlap is the part
+    # that matters and this cannot see the quotes' offsets in the line.
     anchors = collections.defaultdict(list)
     for c in base["claims"]:
         ev = c.get("evidence") or {}
@@ -125,11 +142,12 @@ def main() -> int:
     for (doc, lines), ids in sorted(anchors.items()):
         if len(ids) > 1:
             print(f"note: shared anchor {doc} {lines}: {', '.join(sorted(ids))}"
-                  f" (legitimate only if the document is a single line and the"
-                  f" quotes differ)")
+                  f" (legitimate only if the quotes do not overlap and each of"
+                  f" these records declares the others; check the offsets)")
 
-    for cid, who, changed, lost, gained in sorted(replaced):
-        print(f"  replaced {cid} ({who}) fields={','.join(changed) or 'none'}")
+    for cid, who, changed, lost, gained, patch in sorted(replaced):
+        how = "patched " if patch else "replaced"
+        print(f"  {how} {cid} ({who}) fields={','.join(changed) or 'none'}")
         if lost or gained:
             print(f"      numbers in claim: lost {sorted(lost.elements())} "
                   f"gained {sorted(gained.elements())}")

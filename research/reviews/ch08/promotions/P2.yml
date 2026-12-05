@@ -41,11 +41,11 @@ claims:
   claim: >-
     Only one side of that disagreement was settled by eye: those authors state that they
     inspected coverage plots and splice-junction reads for the events their own tool called and
-    the rival missed, and concluded those were real, whereas the 5161 events the rival alone
-    called were sorted instead by their own pipeline's criteria, 33 per cent dropped for not
-    being multi-peak genes, 42 per cent for expression below their detection filter and the
-    remaining quarter for exceeding their adjusted P-value threshold; neither line states how
-    many cases were inspected by eye.
+    the rival missed, and concluded those were real, whereas the 5161 genes the rival called and
+    their own tool did not were sorted instead against their own pipeline's criteria, 33 per
+    cent set aside as not multi-peak genes, 42 per cent as expressed in too few cells and the
+    remaining quarter as not significant under their own adjusted P-values; neither line states
+    how many cases were inspected by eye.
   topic: independence of a tool comparison
   source:
     doc_id: PMC10691540
@@ -70,9 +70,11 @@ claims:
     records quote non-overlapping spans and state different findings, and the reciprocal
     declaration is owed on SCS-198. This record also corrects SCS-198's note, which says the
     comparing authors "judged the discordant cases by eye": by eye covers only the events their
-    own tool found and the rival did not, and the much larger class of rival-only events was
-    triaged at L26 by three thresholds of their own pipeline. The percentages at L26 are
-    percentages of the 5161 rival-only events, and 33, 42 and 25 account for all of them.
+    own tool found and the rival did not, and the much larger class was triaged at L26 by three
+    thresholds of their own pipeline. The three classes are percentages of the 5161, and 33, 42
+    and 25 account for all of it. Note which number is which, because the two are easy to swap:
+    5161 is what MAAPER called and Infernape did not, 5705 minus the 544 shared, while the 4592
+    of SCS-198 is the smaller set that neither Infernape nor any of the other four tools called.
 - id: SCS-323
   claim: >-
     The read-support audit of the rival tool's intronic calls was a step in establishing the
@@ -113,10 +115,10 @@ claims:
     have the same producer.
 - id: SCS-324
   claim: >-
-    The auditing and audited groups are distinct: the paper reporting the audit carries nine
-    authors in departments of human genetics and statistics at the University of Chicago, and
-    the four-name reference entry it audits shares no name string with them, the only surname
-    common to the two lists carrying a different initial in each.
+    The paper reporting that audit carries nine authors whose affiliation block lists three
+    units of one university, two departments and a neuroscience institute, and the four-name
+    reference entry for the method it audits shares no name string with those nine, the single
+    surname common to the two lists carrying a different initial in each.
   topic: independence of an audit of another method's calls
   source:
     doc_id: PMC10691540
@@ -130,24 +132,28 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L3,L4,L134
+    lines: L3-L6,L134
     anchor: https://paperclip.gxl.ai/citations/papers/PMC10691540#L134
     quote: >-
       Li WV , Zheng D , Wang R , Tian B . 2021c
   confidence: high
   note: >
     tier: byline comparison inside one document, which prints its own author list at L3, its
-    affiliations from L4 and the audited method's authors in its reference list at L134. The
-    shared surname is Wang: Jingshu Wang on the auditing byline against Wang R in the reference
-    entry. SCS-325 resolves the second to Ruijia Wang at Rutgers, so the two are different
-    people. Recorded separately from the audit itself because this project has twice been wrong
-    about a shared name string, once concluding that two papers shared a laboratory when they
-    shared no author, and a surname in common is exactly the case that produces that error.
+    three affiliation lines at L4 to L6, all three the University of Chicago, and the audited
+    method's authors in its reference list at L134. The shared surname is Wang: Jingshu Wang on
+    the auditing byline against Wang R in the reference entry. SCS-325 reads the audited paper
+    and resolves that second name to Ruijia Wang, at Rutgers and the Wistar Institute, so the
+    two are different people and the two bylines and affiliation blocks have nothing in common;
+    that cross-document comparison is this note's, not the claim's. Recorded separately from the
+    audit itself because this project has twice been wrong about a shared name string, once
+    concluding that two papers shared a laboratory when they shared no author, and a surname in
+    common is exactly the case that produces that error.
 - id: SCS-325
   claim: >-
-    The audited method was published by four authors based at Rutgers, in a school of public
-    health and a medical school, with no full name and no institution in common with the Chicago
-    group that audited it; the surname the two lists share belongs here to Ruijia Wang.
+    The audited method's own paper carries four authors, Wei Vivian Li, Dinghai Zheng, Ruijia
+    Wang and Bin Tian, and an affiliation block of three lines, a school of public health and a
+    medical school of one state university and a research institute in another city; the only
+    author on it whose surname recurs in the auditing paper's byline is Ruijia Wang.
   topic: independence of an audit of another method's calls
   source:
     doc_id: PMC8356463
@@ -161,25 +167,29 @@ claims:
     metadata_source: paperclip meta.json
   evidence:
     text_access: full_text
-    lines: L3,L4
+    lines: L3-L6
     anchor: https://paperclip.gxl.ai/citations/papers/PMC8356463#L4
     quote: >-
       Department of Biostatistics and Epidemiology, Rutgers School of Public Health
   confidence: high
   note: >
-    tier: byline and affiliation of the audited method's own paper, read to resolve a name
-    string rather than to record a finding. The byline at L3 is Wei Vivian Li, Dinghai Zheng,
-    Ruijia Wang and Bin Tian; the affiliations at L4 and following are Rutgers. Combined with
-    SCS-324 this makes the non-overlap a confirmed negative at the level of full names and
-    institutions rather than of initials. New source to this project, so the author list and
-    journal here were read from the corpus meta.json and should be put through
-    scripts/resolve_metadata.py with the rest. The same within-document grep reported in
-    SCS-321 found no E14.5, La Manno, dorsal cortex or radial glia anywhere in this document.
+    tier: byline and affiliations of the audited method's own paper, read to resolve a name
+    string rather than to record a finding. The three affiliation lines are Rutgers School of
+    Public Health at Piscataway (L4), Rutgers New Jersey Medical School at Newark (L5) and the
+    Wistar Institute in Philadelphia (L6); the lines carry numbers but no author is mapped to
+    one, so who holds which cannot be read. Read against SCS-324 this makes the non-overlap a
+    confirmed negative at the level of full names and institutions rather than of initials: the
+    auditing byline's Wang is Jingshu Wang at Chicago, this one's is Ruijia Wang. New source to
+    this project, so the author list and journal here were read from the corpus meta.json and
+    should be put through scripts/resolve_metadata.py with the rest. The same within-document
+    grep reported in SCS-321 found no E14.5, La Manno, dorsal cortex or radial glia anywhere in
+    this document.
 - id: SCS-326
   claim: >-
-    All six authors of that ten-tool benchmark are at two units of one university, the
-    department of haematology of its children's hospital and the cancer institute of its medical
-    college, with Xingyu Bi listed first and Xiaohui Wu last.
+    Every affiliation line of that ten-tool benchmark is in one city: twelve lines naming a
+    department of haematology at a children's hospital and a cancer institute at a medical
+    college, both of one university there, and four provincial or ministry key laboratories in
+    the same city, with Xingyu Bi listed first in the byline and Xiaohui Wu last.
   topic: independence of a benchmark
   source:
     doc_id: PMC13161560
@@ -193,27 +203,32 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L3,L4,L5
+    lines: L3-L15
     anchor: https://paperclip.gxl.ai/citations/papers/PMC13161560#L5
     quote: >-
       Cancer Institute, Suzhou Medical College of Soochow University, Suzhou 215000, China
   confidence: high
   note: >
     tier: byline and affiliations of the benchmarking paper, recorded as the base against which
-    every name comparison in SCS-327 to SCS-332 is made. The institution is Soochow University
-    in Suzhou; L4 to L12 are the affiliation block and repeat the same two units, plus a Suzhou
-    key laboratory and an MOE key laboratory of geriatric diseases and immunology at L12. No
-    author is designated as corresponding anywhere in the document or in meta.json, so position
-    in the list is all that can be read. This record exists because the chapter takes six
-    figures from this benchmark (SCS-181, SCS-183, SCS-184, SCS-193, SCS-194, SCS-195) and none
-    of them can state the benchmark's relation to what it ranks without it.
+    every name comparison in SCS-327 to SCS-331 is made. The university is Soochow University
+    and the city Suzhou; L4 and L10 are the department of haematology, L5 to L9 and L11 the
+    cancer institute, and L12 to L15 four key laboratories. The lines carry no numbers and no
+    author is mapped to one. No author is designated as corresponding anywhere in the document
+    or in meta.json, so position in the list is all that can be read. This record exists because
+    the chapter takes six figures from this benchmark (SCS-181, SCS-183, SCS-184, SCS-193,
+    SCS-194, SCS-195) and none of them can state the benchmark's relation to what it ranks
+    without it. One negative belongs here, from a check made in this pass and available for
+    promotion if the chapter ever needs it: the only other benchmark-author name string in the
+    ranked tools' reference entries is SCAPE's "He P" at L168, and the SCAPE paper at PMC9226526
+    writes that author out at L3 as Ping He against this paper's Danni He, with fifteen of its
+    seventeen affiliation lines, L4 to L18, at a Sichuan University hospital in Chengdu and only
+    L19 and L20 elsewhere, so that near-miss is two people and not one.
 - id: SCS-327
   claim: >-
-    One of the ten tools that benchmark ranks, scAPAtrap, is cited there with its first author
-    printed as Wu X, the surname and initial of the benchmark's own last author, and the
-    benchmark's reference datasets and code are deposited under the same GitHub organisation
-    account from which scAPAtrap itself is distributed; the paper declares no conflict of
-    interest.
+    One of the ten tools that benchmark ranks is cited there with its first author printed as Wu
+    X, the surname and initial of the benchmark's own last author, and the benchmark deposits its
+    reference datasets and its code in a repository under a GitHub organisation account named
+    BMILAB; the paper declares no conflict of interest.
   topic: independence of a benchmark
   source:
     doc_id: PMC13161560
@@ -227,30 +242,29 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L27,L142,L146,L167
+    lines: L3,L27,L142,L146,L167
     anchor: https://paperclip.gxl.ai/citations/papers/PMC13161560#L146
     quote: >-
       available at https://github.com/BMILAB/Benchmark_scAPA
   confidence: high
   note: >
     tier: relation between a benchmark and one of the tools it ranks, taken from the
-    benchmark's own list of methods, reference list, data-availability statement and conflict
-    statement. L27 is where scAPAtrap is placed among the ten as a de novo caller, L167 is
-    reference 21 printing "Wu X , Liu T , Ye C et al.", L146 gives the repository
-    github.com/BMILAB/Benchmark_scAPA, and L142 is the two words "None declared." under the
-    conflict-of-interest heading at L141. The organisation account is the documentable half of
-    this: SCS-328 records that scAPAtrap's own abstract names github.com/BMILAB/scAPAtrap. The
-    name string is not an identity, and SCS-328 states why it cannot be resolved. The reach of
-    this relation is every ranking figure the chapter takes from the benchmark, because
-    scAPAtrap is one of the ranked ten throughout, which is wider than the yardstick relation in
-    SCS-329.
+    benchmark's own byline, list of methods, reference list, data-availability statement and
+    conflict statement. The tool is scAPAtrap, placed among the ten as a de novo caller at L27;
+    L167 is reference 21, printing "Wu X , Liu T , Ye C et al."; L146 gives the repository
+    github.com/BMILAB/Benchmark_scAPA; L142 is the two words "None declared." under the
+    conflict-of-interest heading at L141. The cross-document half is this note's: SCS-328
+    records that scAPAtrap's own abstract names github.com/BMILAB/scAPAtrap and SCS-332 that
+    movAPA's names github.com/BMILAB/movAPA, so three of the tools in this benchmark's machinery
+    are published from one organisation account, which is a documentary link and not an identity
+    of persons. The reach of this particular relation is every ranking figure the chapter takes
+    from the benchmark, because scAPAtrap is one of the ranked ten throughout.
 - id: SCS-328
   claim: >-
-    The scAPAtrap paper is held in this corpus only as an abstract whose record carries no
-    author list at all, so no author of that tool can be resolved from the corpus; the abstract
-    does state that the tool is distributed from the BMILAB GitHub organisation account, and
-    that its own evaluation compared it with two competing callers rather than with a third
-    party's.
+    The scAPAtrap paper's abstract states that the tool is distributed from a repository under a
+    GitHub organisation account named BMILAB, and that the comparison establishing it was against
+    two competing callers, scAPA and Sierra, which its authors report it beat on accuracy and
+    sensitivity.
   topic: independence of a benchmark
   source:
     doc_id: '17841435'
@@ -270,23 +284,26 @@ claims:
       scAPAtrap is available at https://github.com/BMILAB/scAPAtrap.
   confidence: high
   note: >
-    tier: what the corpus does and does not hold about one ranked tool's authorship. This is
-    the record that keeps the relation in SCS-327 a name-string match rather than an identity.
-    How far the search went: lookup pmid 33142319 returned "No documents found", sql on the
-    documents table with title ILIKE '%scAPAtrap%' returned nothing because that table covers
-    PMC and the preprint servers only, and search -s abstracts on the title found this record at
-    doc_id 17841435 at once. Its meta.json carries title, doi, pmid and pub_year and no authors
-    and no journal, hence RESOLVE_FROM_DOI in both and a title-derived bibkey. The fullest
-    printed author list for this tool anywhere in these documents is the five-name reference
-    entry recorded in SCS-330. text_access is abstract_only: nothing beyond the abstract may be
-    asserted from this source.
+    tier: what one ranked tool's abstract says about its own distribution and its own
+    evaluation. This is the record that keeps the relation in SCS-327 a name-string match plus a
+    shared organisation account rather than an identity of people, because the corpus holds this
+    paper only as an abstract and that record carries no author list at all. How far the search
+    went: lookup pmid 33142319 returned "No documents found", sql on the documents table with
+    title ILIKE '%scAPAtrap%' returned nothing because that table covers PMC and the preprint
+    servers only, and search -s abstracts on the title found this record at doc_id 17841435 at
+    once. meta.json carries title, doi, pmid and pub_year and no authors and no journal, hence
+    RESOLVE_FROM_DOI in both and a title-derived bibkey. The fullest printed author lists for
+    this tool anywhere in these documents are the two five-name reference entries recorded in
+    SCS-330. text_access is abstract_only: nothing beyond the abstract may be asserted from this
+    source.
 - id: SCS-329
   claim: >-
     Where no known poly(A) site annotation existed, that benchmark built the ground truth for
     its quantification comparison with PolyAseqTrap or QAPA, and its reference list prints
     PolyAseqTrap's third author as Bi X, the surname and initial of the benchmark's own first
-    author; this step feeds the proximal-against-distal usage correlation against bulk data and
-    not the site-level evaluations.
+    author; those two lines are the only places in the document where that tool appears, so the
+    step it serves is the proximal-against-distal usage comparison against bulk data and not the
+    site-level evaluations.
   topic: independence of a benchmark
   source:
     doc_id: PMC13161560
@@ -300,7 +317,7 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L53,L189
+    lines: L3,L53,L189
     anchor: https://paperclip.gxl.ai/citations/papers/PMC13161560#L53
     quote: >-
       Known pAs were used where available; otherwise, pAs were quantified by polyAseqTrap [43]
@@ -308,18 +325,23 @@ claims:
   confidence: high
   note: >
     tier: composition of a benchmark's yardstick, with the reference entry for the component
-    that carries an author's name string. The scope matters and the existing notes on SCS-181 to
-    SCS-195 do not give it: this component enters only at the quantification stage, so it bears
-    on SCS-195, whose 0.8 correlation against bulk 3-prime end data is computed exactly here,
-    and not on SCS-183, SCS-184, SCS-193 or SCS-194, whose yardsticks are recorded in SCS-331.
-    L189 is reference 43, printing "Ye W , Cheng X , Bi X et al."; SCS-330 reads that paper's
-    own byline, where the match is of full names and affiliations rather than initials.
+    that carries an author's name string. The scope is checked, not assumed: a within-document
+    grep for the tool's name returns L53 and L189 and nothing else, so this component bears on
+    SCS-195, whose 0.8 correlation against bulk 3-prime end data is computed exactly here, and
+    not on SCS-183, SCS-184, SCS-193 or SCS-194. One quirk worth passing on: the same grep run
+    case-insensitively as -niE "polyaseqtrap" returned "no matches found" for a token that is
+    present on two lines, while the case-sensitive alternation found both, so a case-insensitive
+    paperclip grep can produce a clean-looking false negative. L189 is reference 43, printing
+    "Ye W , Cheng X , Bi X et al."; SCS-330 reads that paper's own byline, where the match is of
+    full names and affiliations rather than of initials.
 - id: SCS-330
   claim: >-
-    The tool that supplied that ground-truth quantification was published by four authors, two
-    of whom are written out as Xingyu Bi and Xiaohui Wu, from the same two Soochow University
-    units the benchmark lists, and its own reference list prints scAPAtrap's authors in full as
-    five name strings, of which Wu X and Ye W match its own last and first authors.
+    The tool that supplied that ground-truth quantification was published by four authors,
+    Wenbin Ye, Xin Cheng, Xingyu Bi and Xiaohui Wu, whose affiliation block names a department of
+    haematology at a children's hospital, a cancer institute and three further key laboratories,
+    all in one Chinese city, plus a division at the University of California, Irvine; its own
+    reference list prints scAPAtrap's authors as five name strings, of which Wu X and Ye W are
+    that paper's own last and first authors.
   topic: independence of a benchmark
   source:
     doc_id: PMC12947541
@@ -333,34 +355,37 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L3,L4,L5,L138
+    lines: L3-L9,L138
     anchor: https://paperclip.gxl.ai/citations/papers/PMC12947541#L5
     quote: >-
       Cancer Institute, Suzhou Medical College, Soochow University, Suzhou, 215000 China
   confidence: high
   note: >
     tier: byline, affiliations and one reference entry of the paper behind a yardstick
-    component. This is the strongest of the three name relations in the benchmark, and it is
-    stronger than the SCS-181 to SCS-195 notes say: the byline at L3 is Wenbin Ye, Xin Cheng,
-    Xingyu Bi and Xiaohui Wu, which gives the benchmark's first and last authors in full rather
-    than as initials, and the affiliations at L4 and L5 are the same department of haematology
-    and cancer institute the benchmark prints at its own L4 and L5, with a third at L7 matching
-    the benchmark's MOE key laboratory at L12. Neither document maps individual authors to
-    individual affiliations, and neither says the people are the same people, so "the benchmark
-    scored tools against its own authors' tool" remains this project's reading of a full-name
-    and institution match. The reference entry at L138 reads "Wu X, Liu T, Ye C, Ye W, Ji G" and
-    is one of the two longest printed author lists for scAPAtrap in these documents, the other
-    being the identical five names in the Infernape paper's reference list at PMC10691540 L157;
-    it extends the chain by one link and still does not close it, since SCS-328 shows
-    scAPAtrap's own paper is held here as an abstract with no author list. This source is already in the book at FND-337 under this bibkey, which
-    is reused; that record cites L17 and this one does not overlap it.
+    component. Read against SCS-326 this is the strongest of the three name relations in the
+    benchmark and stronger than the SCS-181 to SCS-195 notes say, and the comparison is this
+    note's rather than the claim's: the byline here gives the benchmark's first and last authors
+    as full names, Xingyu Bi and Xiaohui Wu, not as initials, and five of this paper's six
+    affiliation lines name the same units as the benchmark's twelve, the department of
+    haematology at L4, the cancer institute at L5, the MOE key laboratory at L7, the Jiangsu key
+    laboratory at L8 and the paediatric haematology and oncology key laboratory at L9, with only
+    the University of California, Irvine at L6 unmatched. Neither document maps individual
+    authors to individual affiliations, and neither says the people are the same people, so "the
+    benchmark scored tools against its own authors' tool" remains this project's reading of a
+    full-name and institution match, and it is the reading the documents support. The reference
+    entry at L138 reads "Wu X, Liu T, Ye C, Ye W, Ji G"; the Infernape paper prints the same five
+    names at PMC10691540 L157, and these are the longest printed author lists for scAPAtrap in
+    any of these documents. They extend the chain by one link and do not close it, since SCS-328
+    shows scAPAtrap's own paper is held here as an abstract with no author list. This source is
+    already in the book at FND-337 under this bibkey, which is reused; that record cites L17 and
+    this one does not overlap it.
 - id: SCS-331
   claim: >-
-    The rest of that benchmark's yardstick is third-party: its reference site sets were built
-    from GENCODE v44 and vM33, polyA_DB 3 and two published Arabidopsis studies, lifted to common
-    assemblies, and the only tool involved in building them, movAPA, which also harmonised every
-    method's calls and defined proximal and distal sites, is cited with three authors none of
-    whose name strings is a benchmark author's.
+    That benchmark's reference site sets were taken from outside resources, GENCODE v44 and
+    vM33, polyA_DB 3 and two published Arabidopsis studies, and lifted to common assemblies, but
+    every method's calls were then annotated and harmonised with one tool, movAPA, which the
+    benchmark cites with three printed names and et al., none of them one of its own authors'
+    name strings.
   topic: independence of a benchmark
   source:
     doc_id: PMC13161560
@@ -374,75 +399,69 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L29,L31,L181
+    lines: L27,L29,L31,L181
     anchor: https://paperclip.gxl.ai/citations/papers/PMC13161560#L31
     quote: >-
       Human and mouse pA annotations were obtained from GENCODE (v44 and vM33) [36] and polyA_DB
       3 [37]
   confidence: high
   note: >
-    tier: composition of a benchmark's yardstick, recorded to bound the independence problem
-    rather than to extend it. This is the half of the yardstick that no name relation touches,
-    and it is the half the site-level figures rest on, so SCS-183, SCS-184, SCS-193 and SCS-194
-    are not affected by SCS-329. movAPA has the widest internal reach of any tool in the
-    benchmark's own machinery, since L29 uses it to annotate every method's calls, L31 to build
-    the reference sets and L54 to define proximal and distal sites, and its reference entry at
-    L181 is "Ye W , Liu T and Fu H et al.", whose first name string matches PolyAseqTrap's first
-    author but not the benchmark's Mengmeng Ye. Its full author list cannot be checked and the
-    search went as far as this corpus allows: lookup pmid 33258917 returns "No documents found",
-    sql on the documents table with title ILIKE '%movAPA%' returns nothing because that table
-    covers PMC and the preprint servers only, and search -s abstracts on the title does find the
-    paper, at doc_id 15997385, but as an abstract-only record whose meta.json carries title, doi
-    and pub_year and no author list. The negative is therefore over printed name strings only
-    and cannot be closed from here. The Arabidopsis reference sets are also described at
-    L27 as custom-curated by these authors, which is a second place where the yardstick is
-    partly theirs, though no name relation is involved.
+    tier: composition of the other half of a benchmark's yardstick. An earlier draft of this
+    record called that half third-party in the claim; that word is withdrawn, because SCS-332
+    shows movAPA is published from the same GitHub organisation account as the benchmark's own
+    code, and movAPA has the widest internal reach of any tool in this paper's machinery: L29
+    uses it to annotate every method's calls, L31 to build the reference sets and L54 to define
+    proximal and distal sites. So this relation touches all six of the chapter's figures from
+    this benchmark, where SCS-329's touches one. Two further qualifications. The reference entry
+    at L181 reads "Ye W , Liu T and Fu H et al.", whose first name string matches PolyAseqTrap's
+    first author but not the benchmark's Mengmeng Ye, and whose Liu T matches scAPAtrap's second
+    printed name. L27 says the Arabidopsis reference annotations were custom-curated by these
+    authors, which is a second place where the yardstick is partly theirs, with no name relation
+    involved. The databases themselves, GENCODE and polyA_DB 3, carry no benchmark-author name
+    string in their reference entries at L182 and L183.
 - id: SCS-332
   claim: >-
-    The one near-match among the benchmark's other nine ranked tools is not a person in common:
-    the SCAPE paper's third author is written out as Ping He, against Danni He in the
-    benchmark's fifth position, and fifteen of that paper's seventeen affiliation lines,
-    including the third, are at a Sichuan University hospital in Chengdu rather than at the
-    benchmark's university in Suzhou, so the shared surname and initial are two people.
+    The abstract of the tool that annotated and harmonised every call in that benchmark states
+    that it is distributed from a repository under a GitHub organisation account named BMILAB,
+    and that its own demonstration was on poly(A) site data from rice and from mouse sperm cells.
   topic: independence of a benchmark
   source:
-    doc_id: PMC9226526
-    title: 'SCAPE: a mixture model revealing single-cell polyadenylation diversity and cellular
-      dynamics during cell differentiation and reprogramming'
-    authors: Zhou, R.; Xiao, X.; He, P.; Zhao, Y.; Xu, M.; Zheng, X.; Yang, R.; Chen, S.; Zhou, L.;
-      Zhang, D.; Yang, Q.; Song, J.; Tang, C.; Zhang, Y.; Lin, J.-W.; Cheng, L.; Chen, L.
-    journal: Nucleic Acids Research
-    year: 2022
-    doi: 10.1093/nar/gkac167
-    bibkey: zhou2022scape
-    metadata_source: paperclip meta.json
+    doc_id: '15997385'
+    title: 'movAPA: modeling and visualization of dynamics of alternative polyadenylation across
+      biological samples'
+    authors: RESOLVE_FROM_DOI
+    journal: RESOLVE_FROM_DOI
+    year: 2021
+    doi: 10.1093/bioinformatics/btaa997
+    bibkey: movapa2021dynamics
+    metadata_source: unresolved
   evidence:
-    text_access: full_text
-    lines: L3,L4
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC9226526#L3
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/15997385#L1
     quote: >-
-      Ran Zhou, Xia Xiao, Ping He
+      AVAILABILITY AND IMPLEMENTATION: https://github.com/BMILAB/movAPA
   confidence: high
   note: >
-    tier: resolution of a name string that the SCS-181 to SCS-195 notes could only call a near
-    miss. What settles it is the given names, Ping against Danni, since both documents print
-    their bylines in full. The affiliation block is supporting and is read positionally: L4 to
-    L18 are fifteen identical lines for West China Second University Hospital of Sichuan
-    University in Chengdu, and only the last two, L19 and L20, are elsewhere, at Cardiff and at
-    Aalto; the lines carry no superscripts, so which author holds which cannot be read off them,
-    and the claim says only that the third line is one of the Chengdu ones. An earlier draft of
-    this record said all seventeen authors were in Chengdu, which L19 and L20 disprove.
-    Recorded because the governing rule of this pass cuts both ways: a shared name string is not
-    a shared person, and the project has also been wrong in the other direction. New source to
-    this project; the author list and journal were read from the corpus meta.json and should go
-    through scripts/resolve_metadata.py. Nothing here bears on SCAPE's performance; for that see
-    SCS-333 and SCS-334.
+    tier: what the abstract of a yardstick tool says about its own distribution. This is the
+    record that makes SCS-331's relation documentary rather than a name-string guess, and it is
+    the widest-reaching independence fact in this set: read against SCS-327, this tool and the
+    benchmark publish from the same organisation account, and the tool is used on every call the
+    benchmark evaluates, so all six of the chapter's figures from that benchmark are affected.
+    The comparison is this note's; the claim states only what this document prints. The corpus
+    holds this paper only as an abstract-only record whose meta.json carries title, doi and
+    pub_year and no author list, so its full byline cannot be checked here and the printed
+    three-name reference entry in SCS-331 is all there is; hence RESOLVE_FROM_DOI in authors and
+    journal and a title-derived bibkey. How far the search went: lookup pmid 33258917 returned
+    "No documents found", sql on the documents table with title ILIKE '%movAPA%' returned
+    nothing because that table covers PMC and the preprint servers only, and search -s abstracts
+    on the title found this record at once, which is the same sequence that found scAPAtrap in
+    SCS-328.
 - id: SCS-333
   claim: >-
-    That same benchmark's practical guidance reads one of those tools the other way round from
-    the spatial atlas: it says SCAPE detected more sites than other tools but at a high
-    false-positive rate and should be used with caution, and it recommends polyApipe as the
-    best-balanced de novo caller in the same summary.
+    That benchmark's own practical guidance says the tool in question detected more sites than
+    others but at a high false-positive rate and should be used with caution, and it recommends
+    polyApipe instead as the de novo caller that balanced sensitivity against accuracy best.
   topic: conflicting readings of one poly(A) caller
   source:
     doc_id: PMC13161560
@@ -462,21 +481,23 @@ claims:
       SCAPE detected more pAs but had a high false-positive rate, requiring cautious use
   confidence: high
   note: >
-    tier: a benchmarking group's own summary recommendation about a named tool. Promoted for
-    SCS-201, whose note says two other sources read SCAPE the other way and whose claim, as the
-    chapter uses it, implies that the two readings in the chapter are the only two. The measures
-    are three different quantities and the chapter must say so: concordance of all called sites
-    with a merged annotation in SCS-201, false-positive rate against reference sets here, and
-    precision against paired long-read data in SCS-334. This verdict is not independent of
-    SCS-183, SCS-184, SCS-193, SCS-194 and SCS-195, which are the same paper and the same runs,
-    and the independence relations in SCS-326 to SCS-331 apply to it unchanged.
+    tier: a benchmarking group's own summary recommendation about a named tool. The tool is
+    SCAPE. Promoted for SCS-201, whose note says two other sources read SCAPE the other way and
+    whose claim, as the chapter uses it, implies that the two readings in the chapter are the
+    only two. The measures are three different quantities and the chapter must say so:
+    concordance of all called sites with a merged annotation in SCS-201, false-positive rate
+    against reference sets here, and precision against a long-read ground truth in SCS-334.
+    This verdict is not independent of SCS-183, SCS-184, SCS-193, SCS-194 and SCS-195, which are
+    the same paper and the same runs, and the independence relations in SCS-326 to SCS-332 apply
+    to it unchanged.
 - id: SCS-334
   claim: >-
-    A second benchmarking group, scoring six callers against paired long-read sequencing of the
-    same libraries, also reads that tool as trading precision for recall: on spatial sections it
-    found SCAPE identified the most sites at the cost of precision while Sierra was the most
-    precise, and on the single-cell dataset of the same comparison SCAPE had the highest recall
-    while scAPA was the most precise as the matching window widened.
+    A separate benchmarking group, scoring six callers on four datasets that carry both
+    short-read and long-read sequencing and using a poly(A) site matrix derived from the
+    long-read data as its ground truth, also reads that tool as trading precision for recall: on
+    spatial sections it found SCAPE identified the most sites at the cost of precision while
+    Sierra was the most precise, and on the single-cell dataset of the same comparison SCAPE had
+    the highest recall while scAPA was the most precise as the matching window widened.
   topic: conflicting readings of one poly(A) caller
   source:
     doc_id: bio_802472217144
@@ -498,25 +519,29 @@ claims:
       other methods, whereas Sierra demonstrates the best precision
   confidence: high
   note: >
-    tier: precision and recall of named tools against a long-read ground truth, by a group that
-    built none of them. Promoted for SCS-201 with SCS-333, and this is the fourth reading its
-    note names. preprint: the lines read are bioRxiv's. Scope, which the chapter must carry: the
-    precision verdict quoted is from the two 10x Visium sections, the single-cell half of the
-    same line is more favourable to SCAPE, and the ground truth is paired long-read data from
-    the same libraries, named at L35 together with the six tools and the four datasets. Shares
-    L39 with SCS-196, which quotes the site counts from it; non-overlapping spans, different
-    findings, reciprocal declaration owed on SCS-196. A paperclip search while writing this
-    record reported a published version of this preprint, Bioinformatics Advances 2026, doi
-    10.1093/bioadv/vbag147; the source block here keeps the preprint doi and the existing bibkey
-    so the book does not acquire two bibkeys for one work, and the published version needs a
-    pass of its own.
+    tier: precision and recall of named tools against a long-read ground truth. Promoted for
+    SCS-201 with SCS-333, and this is the fourth reading its note names. preprint: the lines
+    read are bioRxiv's. Scope, which the chapter must carry: the precision verdict quoted is
+    from the two 10x Visium sections, the single-cell half of the same line is more favourable
+    to SCAPE, and L35 is where the six tools, the four paired datasets and the conversion of the
+    long-read matrix into a site matrix are stated, together with the restriction of the
+    comparison to genes all methods found. Whether this group has any authorship relation to the
+    six tools was not checked beyond its two-name byline, which matches no first author of the
+    tool papers read in this pass; SCS-188's note describes the ground truth as nanopore data
+    sharing barcodes with the short-read libraries, which is a different line of the same
+    document and not something L35 states. Shares L39 with SCS-196, which quotes the site counts
+    from it; non-overlapping spans, different findings, reciprocal declaration owed on SCS-196.
+    A paperclip search while writing this record reported a published version of this preprint,
+    Bioinformatics Advances 2026, doi 10.1093/bioadv/vbag147; the source block here keeps the
+    preprint doi and the existing bibkey so the book does not acquire two bibkeys for one work,
+    and the published version needs a pass of its own.
 - id: SCS-335
   claim: >-
-    The smaller of the chapter's two mouse T cell event counts was computed on a dataset neither
-    of its authors generated: they state that they took T cells sorted from the lymph nodes and
+    The smaller of the chapter's two mouse T cell event counts was computed on data neither of
+    its authors generated: they state that they took T cells sorted from the lymph nodes and
     spleen of four mice, three infected with a Listeria strain expressing ovalbumin and one
-    naive, from a published study of CD8 T cell fate, downloading the data from GEO under
-    accession GSE106268.
+    naive, downloading them from GEO under accession GSE106268, and their reference list gives
+    that dataset's source as a 2018 study of stemness in CD8 T cell fate commitment.
   topic: two counts from one published dataset
   source:
     doc_id: PMC8594477
@@ -530,33 +555,34 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L48
+    lines: L48,L100
     anchor: https://paperclip.gxl.ai/citations/papers/PMC8594477#L48
     quote: >-
       were downloaded from the GEO database (accession number GSE106268)
   confidence: high
   note: >
-    tier: data provenance of a reanalysis, stated in its own methods. Promoted with SCS-336 for
-    SCS-199 and SCS-026, which the chapter prints two sections apart with no stated relation and
-    which a reviewer judged a reader will take for an arithmetic error. The two papers name the
-    study in the same way, Pace et al. 2018, and name different accessions from it, GSE106268
-    here and GSE106264 in SCS-336. The GEO records resolve that: /geo/GSE106268/meta.json is a
-    SuperSeries of 16 samples described as single-cell RNA sequencing and H3K9me3 occupancy of
-    CD8 T cells, /geo/GSE106264/meta.json is a subseries of 8 samples of naive and
-    Listeria-specific CD8 T cells, and both carry pubmed_ids 29326266, which is the Pace paper.
-    That is the same published submission, read through different entry points. It is not a
-    claim here because GEO series have no doi and SCHEMA.md gives no source_type for them, so
-    nothing in the gates would check it. What the two papers' own lines support is the study, not
-    the sample subset: four mice are named here against eight samples in that accession, whose
-    titles include wild-type and Suv39h1-knockout animals, and neither
-    paper states which samples the other used.
+    tier: data provenance of a reanalysis, stated in its own methods and reference list.
+    Promoted with SCS-336 for SCS-199 and SCS-026, which the chapter prints two sections apart
+    with no stated relation and which a reviewer judged a reader will take for an arithmetic
+    error. L100 is reference 28, Pace et al. 2018 in Science, which both papers cite for this
+    dataset. The two name different accessions from it, GSE106268 here and GSE106264 in SCS-336,
+    and the GEO records reconcile that: /geo/GSE106268/meta.json is a SuperSeries of 16 samples
+    described as single-cell RNA sequencing and H3K9me3 occupancy of CD8 T cells,
+    /geo/GSE106264/meta.json is a subseries of 8 samples of naive and Listeria-specific CD8 T
+    cells, and both carry pubmed_ids 29326266, which is the Pace paper. That is one published
+    submission read through two entry points. It is not a claim here because GEO series have no
+    doi and SCHEMA.md gives no source_type for them, so no gate would check it. What the two
+    papers' own lines support is the study, not the sample subset: four mice are named here
+    against eight samples in the other accession, whose titles include wild-type and
+    Suv39h1-knockout animals, and neither paper states which samples the other used.
 - id: SCS-336
   claim: >-
     The larger count comes from the same published study: that paper lists its mouse T cell
     input as one accession of that submission, downloaded as FASTQ and aligned with Cell Ranger
-    2.1.0 under default settings, describes it in its results as a dataset profiling murine T
-    cells in vivo, and its reference list gives that dataset's source as the CD8 T cell fate
-    paper of Pace and colleagues.
+    2.1.0 at default parameters against mm10, assigns cells to clusters as the original
+    publications of its datasets had, describes the data in its results as profiling murine T
+    cells in vivo, and gives that dataset's source in its reference list as the same 2018 CD8 T
+    cell study.
   topic: two counts from one published dataset
   source:
     doc_id: PMC6821429
@@ -576,23 +602,25 @@ claims:
       mouse T cells (GSE106264), sperm cells (GSE104556) and lung tumour
   confidence: high
   note: >
-    tier: data provenance of a published reanalysis, stated in its own methods and reference
-    list. Pair of SCS-335, where the accession question is discussed. Shares L41 with SCS-026,
-    which quotes the 1,958 and 970 cell counts and the 868 events from it; non-overlapping
-    spans, different findings, reciprocal declaration owed on SCS-026. Two details the chapter
-    should have from the comparison of these two records rather than from either alone: the cell
-    assignments are each paper's own, 1958 naive and 970 activated here against 1535 naive and
-    1605 activated in SCS-199, and the alignment differs, Cell Ranger 2.1.0 here against Cell
-    Ranger 5.0.0 at PMC8594477 L54. One inconsistency inside this source, noted because a
-    reviewer will meet it: the figure caption at L42 gives the naive count as 1,978 where the
-    body at L41 gives 1,958, and SCS-026 follows the body, which is correct under the caption
-    rule in SCHEMA.md.
+    tier: data provenance and processing of a published reanalysis, stated in its own methods
+    and reference list. Pair of SCS-335, where the accession question is discussed. Shares L41
+    with SCS-026, which quotes the 1,958 and 970 cell counts and the 868 events from it;
+    non-overlapping spans, different findings, reciprocal declaration owed on SCS-026. The
+    cell-assignment clause is the one the chapter most needs when it prints the two counts
+    together: here the clusters are the original publication's, while at PMC8594477 L22 the
+    other group annotated the same study's cells itself with Seurat and obtained 1605 activated
+    and 1535 naive against 970 and 1958 here. The aligner versions cannot be compared from the
+    lines read: this paper names Cell Ranger 2.1.0 for these data, whereas PMC8594477 L54 names
+    cellranger v5.0.0 for a human GRCh38 reference and says nothing about the version used for
+    the mouse data. One inconsistency inside this source, noted because a reviewer will meet it:
+    the figure caption at L42 gives the naive count as 1,978 where the body at L41 gives 1,958,
+    and SCS-026 follows the body, which is right under the caption rule in SCHEMA.md.
 - id: SCS-337
   claim: >-
     The twentyfold gap between those two tools is a gap between a method its reporters built and
-    a method they ran: the same paper introduces SCUREL as its own new approach, distributes it
-    from its senior author's laboratory repository, and obtained the other tool's numbers from
-    runs it performed itself.
+    a method they ran: the same paper introduces SCUREL as a new approach of its own, distributes
+    it from a repository under its last author's laboratory name, and obtained the other tool's
+    numbers from runs it performed itself.
   topic: independence of a two-tool reanalysis
   source:
     doc_id: PMC8594477
@@ -616,9 +644,11 @@ claims:
     Promoted for SCS-199 and SCS-200, where the twentyfold difference currently reads as a
     property of the two tools. L18 is where these authors present SCUREL as a novel approach of
     their own, L50 is their account of installing and running the other tool, and L67 gives the
-    repository under the laboratory name of the paper's second and last author. The comparison
-    being the newer tool's own is this project's reason for not reporting the gap as a neutral
-    measurement; the paper itself frames the result as its method being more sensitive.
+    repository under the laboratory name matching the paper's second and last author, Zavolan;
+    the document does not say who supervised the work and "senior author" would be an inference,
+    so the claim says last author. The comparison being the newer tool's own is this project's
+    reason for not reporting the gap as a neutral measurement; the paper itself frames the result
+    as its method being more sensitive.
 - id: SCS-338
   claim: >-
     Before running the other tool those authors altered its duplicate-removal step, re-invoking
@@ -654,9 +684,11 @@ claims:
 - id: SCS-339
   claim: >-
     The paper that gives the 4113-gene intronic figure has Christine Mayr as its last author,
-    deposits its complete pipelines under that laboratory's own GitHub organisation, and
-    introduces the roughly 25 per cent of genes using intronic polyadenylation by citing a set of
-    references that includes the 2018 immune-cell paper the chapter pairs it with.
+    lists the cancer biology and genetics programme of a New York cancer centre among its
+    affiliations, deposits its complete pipelines in repositories under a GitHub organisation
+    account named for that author's laboratory, and introduces the roughly 25 per cent of genes
+    using intronic polyadenylation by citing five earlier references, one of which is the 2018
+    immune-cell study of that same class of event.
   topic: two intronic polyadenylation figures from one laboratory
   source:
     doc_id: PMC11094166
@@ -675,23 +707,25 @@ claims:
       Complete pipelines are deposited at https://github.com/Mayrlab/hcl-utrome
   confidence: high
   note: >
-    tier: byline, repository and citation relation of one of two papers the chapter uses as
-    mutual support. Promoted for SCS-203 and SCS-217, whose notes carry the shared senior author
-    and whose two figures the chapter pairs. The byline is at L3 and the affiliation at L5 is the
-    Cancer Biology and Genetics Program of Memorial Sloan Kettering Cancer Center, which SCS-340
-    also prints. Reference 7 at L204 is the 2018 paper of SCS-217, and L10 cites it among
-    several for the roughly 25 per cent that this paper then measures itself at 4113 genes,
-    which means the earlier figure is part of the later paper's framing rather than an outside
-    check on it. The identity of the shared author is a full-name match, Christine Mayr in both
-    bylines, plus the same Memorial Sloan Kettering programme in both affiliation blocks and the
-    Mayrlab organisation here; neither document states that the two are one person, so "one
-    laboratory" is this project's reading of that, and it is the reading the documents support.
+    tier: byline, affiliation, repository and citation relation of one of two papers the
+    chapter uses as mutual support. Promoted for SCS-203 and SCS-217, whose notes carry the
+    shared senior author and whose two figures the chapter pairs. The byline is at L3, the
+    affiliation at L5 is the Cancer Biology and Genetics Program of Memorial Sloan Kettering
+    Cancer Center, and reference 7 at L204 is the 2018 paper of SCS-217, cited at L10 among refs
+    5 and 7 to 10 for the roughly 25 per cent that this paper then measures itself at 4113
+    genes. So the earlier figure is part of the later paper's framing rather than an outside
+    check on it. The cross-document comparison is this note's: SCS-340 prints the same
+    programme's name and the same full name, Christine Mayr, in the other paper's byline.
+    Neither document states that the two are one person, so one laboratory behind both figures
+    is this project's reading of a full-name and institution match, and it is the reading the
+    documents support.
 - id: SCS-340
   claim: >-
-    The 2018 immune-cell paper the chapter pairs with it carries Christine Mayr as its
-    penultimate author and Christina Leslie last, names both of them as the holders of the grant
-    that funded the work, and lists the same Memorial Sloan Kettering programme in its
-    affiliations, so which of the two was the senior author of this one is not stated.
+    The 2018 immune-cell paper carries Christine Mayr as its penultimate author and Christina
+    Leslie as its last, names both of them as the holders of the grant that funded the work, and
+    lists the same New York cancer centre's cancer biology and genetics programme among its
+    affiliations; which of the two was the senior author of it is not stated anywhere in the
+    document.
   topic: two intronic polyadenylation figures from one laboratory
   source:
     doc_id: PMC5928244
@@ -713,15 +747,18 @@ claims:
   note: >
     tier: byline, affiliation and funding statement of the second of the two paired papers.
     Pair of SCS-339. The byline is at L3 and the affiliation at L6 is the Cancer Biology and
-    Genetics Program of Memorial Sloan Kettering Cancer Center, the same programme the 2024
-    paper prints. The notes on SCS-203 and SCS-217 call Mayr a shared senior author; on this
-    paper that is an inference, since the last position is Christina Leslie's and no statement of
-    joint supervision or of a corresponding author appears anywhere in the document, which a
-    within-document grep for jointly supervised, contributed equally and correspondence confirms.
-    What the two records support without inference is a shared author and a shared institutional
-    programme, which is enough to stop the chapter presenting the two figures as two groups'
-    agreement. The initials in the funding statement, C.M. and C.S.L., match the two bylines'
-    last two names and are the only place either document ties a person to a role.
+    Genetics Program of Memorial Sloan Kettering Cancer Center, which is also one of the
+    affiliations of the 2024 paper; the affiliation block also lists a computational and systems
+    biology programme at the same centre, the Tri-I programme at Weill Cornell and two Boston
+    institutions, and no author is mapped to a line. The notes on SCS-203 and SCS-217 call Mayr
+    a shared senior author; on this paper that is an inference, since the last position is
+    Christina Leslie's and no statement of joint supervision or of a corresponding author
+    appears anywhere in the document, which a within-document grep for jointly supervised,
+    contributed equally and correspondence confirms. What the two records support without
+    inference is a shared author and a shared institutional programme, which is enough to stop
+    the chapter presenting the two figures as two groups' agreement. The initials in the funding
+    statement, C.M. and C.S.L., match the byline's last two names and are the only place either
+    document ties a person to a role.
 # ---------------------------------------------------------------------------
 # Below: amended copies of four records that already exist in
 # research/08-singlecell-spatial.yml. Note text only; claim, source and evidence
@@ -738,22 +775,22 @@ claims:
     '
   topic: alternative polyadenylation
   source:
-    authors: Shulman, E. D.; Elkon, R.
-    bibkey: shulman2019celltype
     doc_id: PMC6821429
-    doi: 10.1093/nar/gkz781
-    journal: Nucleic Acids Research
-    metadata_source: crossref
     title: Cell-type-specific analysis of alternative polyadenylation using single-cell transcriptomics
       data
+    authors: Shulman, E. D.; Elkon, R.
+    journal: Nucleic Acids Research
     year: 2019
+    doi: 10.1093/nar/gkz781
+    bibkey: shulman2019celltype
+    metadata_source: crossref
   evidence:
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC6821429#L41,L43
+    text_access: full_text
     lines: L41,L43
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6821429#L41,L43
     quote: 'In total, 868 such events were identified in this dataset (FDR = 5%).
 
       '
-    text_access: full_text
   confidence: high
   note: 'tier: cluster-level polyadenylation quantification mined from a published 3-prime-tag dataset.
     The qualifier that matters most for this chapter is now in the claim: reads were pooled and usage
@@ -766,12 +803,14 @@ claims:
 
     Amended 2026-12-04 by the chapter 8 promotion pass P2, note text only. Shares L41 with SCS-336
     in research/reviews/ch08/promotions/P2.yml, which cites L18,L41,L118 for this dataset''s provenance
-    and quotes the accession line at L18; the two records quote non-overlapping spans and state different
-    findings, and this declaration is the reciprocal one SCHEMA.md requires. SCS-335 and SCS-336 together
-    establish that the dataset behind this record''s 868 events and the dataset behind SCS-199''s
-    14 events are the same published study, Pace et al. 2018, which is the fact the chapter needs
-    when it prints the two counts two sections apart. The caption at L42 of this source gives the
-    naive count as 1,978 against 1,958 in the body at L41; this claim follows the body, which is right.
+    and processing and quotes the accession line at L18; the two records quote non-overlapping spans
+    and state different findings, and this is the reciprocal declaration SCHEMA.md requires. SCS-335
+    and SCS-336 together establish that the dataset behind this record''s 868 events and the dataset
+    behind SCS-199''s 14 events are the same published study, Pace et al. 2018, which is what the
+    chapter needs when it prints the two counts two sections apart; they also show that the cluster
+    assignment here is the original publication''s while the other paper made its own with Seurat.
+    The caption at L42 of this source gives the naive count as 1,978 against 1,958 in the body at
+    L41; this claim follows the body, which is right.
 
     '
 - id: SCS-196
@@ -784,22 +823,22 @@ claims:
     '
   topic: agreement between single-cell polyadenylation methods
   source:
-    authors: Zhao, Q.; Rattray, M.
-    bibkey: zhao2024guidelines
     doc_id: bio_802472217144
-    doi: 10.1101/2024.11.29.626111
-    journal: bioRxiv
-    metadata_source: crossref
-    preprint: true
     title: Guidelines for alternative polyadenylation identification tools using single-cell and spatial
       transcriptomics data
+    authors: Zhao, Q.; Rattray, M.
+    journal: bioRxiv
     year: 2024
+    doi: 10.1101/2024.11.29.626111
+    bibkey: zhao2024guidelines
+    metadata_source: crossref
+    preprint: true
   evidence:
-    anchor: https://paperclip.gxl.ai/citations/papers/bio_802472217144#L45
+    text_access: full_text
     lines: L39,L45,L59
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_802472217144#L45
     quote: scAPAtrap yielded the highest number of sites (92,598), much more than Sierra (15,252)
       and SCAPE (28,367).
-    text_access: full_text
   confidence: high
   note: 'tier: site counts and per-gene site distributions from named tools on shared input, in a
     study using nanopore data sharing cell or spot barcodes with the short-read libraries as ground
@@ -819,7 +858,7 @@ claims:
     spans, different findings, reciprocal declaration as SCHEMA.md requires. A paperclip search on
     2026-12-04 reported a published version of this preprint, Bioinformatics Advances 2026, doi 10.1093/bioadv/vbag147,
     which this source block does not carry; the bibkey and the preprint doi are left as they are so
-    the book keeps one bibkey for the work.
+    the book keeps one bibkey for the work, and the published version needs a pass of its own.
 
     '
 - id: SCS-198
@@ -831,22 +870,22 @@ claims:
     '
   topic: agreement between single-cell polyadenylation methods
   source:
-    authors: Kang, B.; Yang, Y.; Hu, K.; Ruan, X.; Liu, Y. L.; Lee, P.; Lee, J.; Wang, J.; Zhang,
-      X.
-    bibkey: kang2023infernape
     doc_id: PMC10691540
-    doi: 10.1101/gr.277864.123
-    journal: Genome Research
-    metadata_source: crossref
     title: Infernape uncovers cell type-specific and spatially resolved alternative polyadenylation
       in the brain
+    authors: Kang, B.; Yang, Y.; Hu, K.; Ruan, X.; Liu, Y. L.; Lee, P.; Lee, J.; Wang, J.; Zhang,
+      X.
+    journal: Genome Research
     year: 2023
+    doi: 10.1101/gr.277864.123
+    bibkey: kang2023infernape
+    metadata_source: crossref
   evidence:
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC10691540#L25
+    text_access: full_text
     lines: L20,L24,L25
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10691540#L25
     quote: 80% (4592) of them were not identified as significant by Infernape or any of the other
       four tested methods
-    text_access: full_text
   confidence: high
   note: 'tier: head-to-head comparison of named tools on one shared dataset, reported by the authors
     of one of them. The asymmetry is the finding: one list nearly contains the other, so the dispute
@@ -859,13 +898,13 @@ claims:
     Amended 2026-12-04 by the chapter 8 promotion pass P2, note text only. Shares L25 with SCS-322
     in research/reviews/ch08/promotions/P2.yml, which quotes the manual-inspection span of that line
     while this record quotes the 80 per cent and 4592; non-overlapping spans, different findings,
-    reciprocal declaration as SCHEMA.md requires. Two corrections to this note from that pass. First,
-    the authorship and the adjudication are now claims, SCS-321 and SCS-322, so the chapter can state
-    them. Second, this note''s "judged the discordant cases by eye" is too broad: by eye covers only
-    the events Infernape found and MAAPER missed, and the 5161 events MAAPER alone called were sorted
-    at L26 by three thresholds of Infernape''s own pipeline. Also, per L89 these authors ran MAAPER
-    themselves at default parameters, so the 5705 is their MAAPER run and not a count MAAPER''s authors
-    published.
+    reciprocal declaration as SCHEMA.md requires. Two corrections from that pass. First, the authorship
+    and the adjudication are now claims, SCS-321 and SCS-322, so the chapter can state them. Second,
+    this note''s "judged the discordant cases by eye" is too broad: by eye covers only the events
+    Infernape found and MAAPER missed, while the 5161 genes MAAPER called and Infernape did not, which
+    is 5705 minus the 544 shared, were sorted at L26 against three thresholds of Infernape''s own
+    pipeline. Also, per L89 these authors ran MAAPER themselves at default parameters, so the 5705
+    is their MAAPER run and not a count MAAPER''s authors published.
 
     '
   figure_idea: 'Two nested sets drawn to scale, the smaller almost entirely inside the larger and
@@ -884,22 +923,22 @@ claims:
     '
   topic: intronic and upstream poly(A) sites
   source:
-    authors: Kang, B.; Yang, Y.; Hu, K.; Ruan, X.; Liu, Y. L.; Lee, P.; Lee, J.; Wang, J.; Zhang,
-      X.
-    bibkey: kang2023infernape
     doc_id: PMC10691540
-    doi: 10.1101/gr.277864.123
-    journal: Genome Research
-    metadata_source: crossref
     title: Infernape uncovers cell type-specific and spatially resolved alternative polyadenylation
       in the brain
+    authors: Kang, B.; Yang, Y.; Hu, K.; Ruan, X.; Liu, Y. L.; Lee, P.; Lee, J.; Wang, J.; Zhang,
+      X.
+    journal: Genome Research
     year: 2023
+    doi: 10.1101/gr.277864.123
+    bibkey: kang2023infernape
+    metadata_source: crossref
   evidence:
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC10691540#L27
+    text_access: full_text
     lines: L27
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10691540#L27
     quote: found that 55.1% of the MAAPER-identified intronic PAs did not show any read counts compared
       with 10.3% for the MAAPER-identified PAs
-    text_access: full_text
   confidence: high
   note: 'tier: read-support audit of one method''s intronic calls against bulk sequencing of sorted
     cell types from the same tissue, carried out by the authors of a competing method. This is the
@@ -910,11 +949,11 @@ claims:
 
 
     Amended 2026-12-04 by the chapter 8 promotion pass P2, note text only. Shares L27 with SCS-323
-    in research/reviews/ch08/promotions/P2.yml, which quotes that line''s opening and closing framing
-    while this record quotes the percentages; non-overlapping spans, different findings, reciprocal
-    declaration as SCHEMA.md requires. One correction. The two bylines are indeed different groups,
-    confirmed at the level of full names and institutions in SCS-324 and SCS-325, but "the group audited
-    is the one whose counts it disputes" misdescribes what was audited: per L89 the auditing authors
+    in research/reviews/ch08/promotions/P2.yml, which quotes that line''s opening framing while this
+    record quotes the percentages; non-overlapping spans, different findings, reciprocal declaration
+    as SCHEMA.md requires. One correction. The two bylines are indeed different groups, confirmed
+    at the level of full names and institutions in SCS-324 and SCS-325, but "the group audited is
+    the one whose counts it disputes" misdescribes what was audited: per L89 the auditing authors
     ran MAAPER themselves at default parameters, and a within-document grep of the MAAPER paper PMC8356463
     for E14.5, La Manno, dorsal cortex and radial glia returns nothing, so the audited intronic calls
     are output the auditors produced with the rival tool rather than counts the rival group published.
