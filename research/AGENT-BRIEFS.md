@@ -122,6 +122,37 @@ match count so a passing check could not pass by matching nothing. One wrote
 independently before the correction arrived — which is how a correction gets
 confirmed rather than merely obeyed.
 
+### Re-count every ordinal and count from the line, never from a quoting document
+
+Four errors in one pass survived every gate and every self-check, because no
+gate counts. A note said a byline holds 46 names where it holds 48 — the 46 came
+from a different 46-name list a few lines away in the report the agent was
+working from. A note put an author tenth where the byline puts him ninth. Three
+notes claimed a metadata match on `volume` and `pages`, fields the source blocks
+do not have. And a boilerplate sentence saying "this pass did not re-open them"
+sat on five records whose bylines that pass had in fact opened.
+
+The agent found all four itself, after its gates were clean, and stated the
+lesson better than a rule could: **re-count every ordinal and every count in a
+note from the dumped line, never carry it from the document that quoted it.**
+
+A count is the easiest thing to inherit and the hardest to check later, because
+it reads as a fact rather than as a derivation.
+
+### Do not merge while an agent is still verifying its own output
+
+On 2026-12-05 the orchestrator merged six corrections blocks while the
+cross-block pass was still checking its own. That pass then rebuilt its block
+from the merged base, which already held its appended text, so eight records
+double-appended — a file that would have corrupted the base had it been merged a
+second time.
+
+It was caught only because the agent noticed, rebuilt the block idempotently,
+and said plainly: do not re-merge this. **The `.merged` marker guard is what
+stops the second merge**, and it worked, but the real fix is to wait for the
+hand-back. An agent's deliverable is finished when it says so, not when its
+file stops changing.
+
 ### Two blocks writing one field: fold the earlier in whole, do not reconcile
 
 `merge_blocks.py` refuses when two block files write the same field of one

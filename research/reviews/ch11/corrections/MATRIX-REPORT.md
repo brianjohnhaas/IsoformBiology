@@ -2,49 +2,84 @@
 
 Block file: `research/reviews/ch11/corrections/MATRIX.yml`. 48 entries — 11 whole
 records (2 rewrites, 9 new) and 37 note-only patches.
-`research/11-transcript-to-protein.yml` was not edited.
+This pass never edited `research/11-transcript-to-protein.yml`; the orchestrator
+merged the block, as the next section records.
 
-## Two things the orchestrator must act on before merging
+## Status: merged, with a follow-up block outstanding
 
-**1. MATRIX.yml must be merged LAST, and `merge_blocks.py` now enforces it.** Thirty of
-its 37 patches are notes on records a sibling block also patches, and a patch replaces
-the whole `note:`. Every one of those 37 notes was therefore built as *the note as it
-will stand after the sibling blocks* plus this pass's appended text, so that the later
-value subsumes the earlier one. Merge this block last and nothing is lost; merge it
-earlier and the subsumption runs the wrong way and the tool refuses.
+**All six blocks were merged at 12:18:34, not by this pass, while this pass was still
+checking its own output.** `research/11-transcript-to-protein.yml` now holds 325 claims,
+PRO-387 to PRO-395 among them, and PRO-385 and PRO-218 carry their rewritten claims. I
+did not see whoever ran it or its output; the 9-added, 253-replaced, 0-problem figures
+quoted below are from this pass's own dry-run of the same six blocks, which the merged
+file then matched field for field.
 
-The tool acquired that guard while this pass was running, and **it refused this block
-once, correctly**, on PRO-385: FG.yml writes that record's note, this block replaces the
-whole record, and a whole record is not a licence to drop another block's work — FG.yml
-holds the only tier PRO-385 has ever had. The fix was to carry FG.yml's note whole and
-follow it with a paragraph naming the three sentences in it the rewrite supersedes: the
-one explaining what "independent" means in a claim that no longer uses the word, the
-instruction not to read the note as blessing the PRO-158 shared anchor now that the
-overlap is resolved rather than declared, and the statement that the Tress and Valencia
-overlap "has no corpus anchor", which is no longer true now that PRO-387 and PRO-388
-anchor it. Both whole-record rewrites in this block now subsume any sibling note on the
-same record.
+Two consequences, both handled.
 
-**2. If any sibling block changes again, rebuild this one.** DE.yml and FG.yml were
-each rewritten twice while this pass ran, and FG.yml appeared only after the first
-build. A prefix check caught the drift both times. The block is reproducible:
+**`MATRIX.yml` has been restored to exactly the state that was merged.** Three seconds
+after the merge this pass rebuilt the block, and `build.py` composes each patch on top of
+the base file's note — which by then already contained this pass's appended text. Eight
+records on which no sibling block writes a note were therefore double-appended. That
+file was never merged, and the block on disk is now rebuilt from the merged base: a
+forced dry-run re-merge reports `fields=none` on all 48 entries, so it is a faithful,
+idempotent record of what was applied. **Do not merge it again** — the `.merged` marker
+beside it already refuses that, and `--force` would be a no-op in any case.
 
-    python3 <scratch>/matrix-pass/build.py     # reads the siblings, writes MATRIX.yml
-    python3 -I <scratch>/matrix-pass/deslop.py # 62 text rules, fails if any misses
+**Corrections found after the merge are delivered as
+`research/reviews/ch11/corrections/MATRIX-FOLLOWUP.yml`**: thirteen note-only edits over
+ten records, each a targeted replacement against the note as it now stands, with the
+builder failing if any rule matches nothing. It carries four factual errors a review pass
+caught in the merged notes and one piece of boilerplate that contradicted itself.
 
-with `<scratch>` = `/tmp/claude-4108/-home-unix-bhaas-projects-GITHUB-MDL-IsoformBiology/4f6be56d-8db6-4eb1-8900-d1eca34f3bc6/scratchpad`.
-Hashes of the sibling blocks this file was built against:
+- **`PMC13010147`'s byline has 48 names, not 46** (PRO-178, PRO-185, PRO-353). Counted on
+  its L3. The 46 was borrowed from the 46-name Crossref list of `119260823` that MATRIX.md
+  quotes a few lines away.
+- **Hegyi is ninth in the `PMC3045584` L138 entry, not tenth** (PRO-388); Giorgetti is
+  tenth. The claim's "ten names" is right; the note's ordinal was not.
+- **A source block in this project carries no volume and no pages**, so three notes
+  claiming a reference entry "matches the source block on title, journal, year, volume,
+  pages and DOI" were claiming two comparisons that cannot be made (PRO-387, PRO-388,
+  PRO-393). Each now states only the fields both sides carry, and PRO-393 adds that its
+  entry prints no DOI either.
+- **The boilerplate "this pass did not re-open them" sat on five records whose own
+  document's byline this pass did open** (PRO-109, PRO-178, PRO-185, PRO-186, PRO-193),
+  so PRO-186 and PRO-193 contradicted themselves. Each now says which byline was opened.
+- **PRO-385's closing passage** warned the orchestrator not to let a sibling note be
+  reapplied — advice the merge tool now enforces itself, and which this block had already
+  satisfied by carrying that note whole. It claimed only the tier line survives, which is
+  no longer true.
 
-    210c633577ea6705254b7b59b9ee755f  A.yml
-    e2b0fa2b9653edfe1553c7418dd1246e  B.yml
-    aef03a541bbe4f58a63ed303423f76c8  C.yml
-    1885b18417c81a39457af6012a76da96  DE.yml
-    9e334c95c629b21023232374acc67992  FG.yml
+Dry-run: 0 added, 10 replaced, 0 problems; all three gates clean. **It was built against
+base md5 `3d400b4a33ec36979a27045499964658`, and it replaces notes wholesale, so if the
+base moves it must be rebuilt (`<scratch>/matrix-pass/followup.py`) rather than merged.**
 
-The same list is in `<scratch>/matrix-pass/sib-final.md5`; run `md5sum -c` on it from
-the repository root, and rebuild if anything fails. A patch whose carried-forward prefix no longer matches
-its sibling is the symptom, and `merge_blocks.py` will now refuse the merge rather than
-let it pass silently.
+## What the merge guard caught, and why merge order mattered
+
+Thirty records in this block are ones a sibling block also writes — 29 of them patches
+and one, PRO-385, a whole-record rewrite — and a patch replaces the whole `note:`. Every one of those 37 notes was therefore built as
+*the note as it will stand after the sibling blocks* plus this pass's appended text, so
+that the later value subsumes the earlier one, which is what made merging this block last
+safe.
+
+`merge_blocks.py` acquired a guard for exactly this while the pass was running, and **it
+refused this block once, correctly**, on PRO-385: FG.yml writes that record's note, this
+block replaces the whole record, and a whole record is not a licence to drop another
+block's work — FG.yml holds the only tier PRO-385 has ever had. The fix was to carry
+FG.yml's note whole and follow it with a paragraph naming the three sentences the rewrite
+supersedes: the one explaining what "independent" means in a claim that no longer uses
+the word; the instruction not to read the note as blessing the PRO-158 shared anchor, now
+that the overlap is resolved rather than declared; and the statement that the Tress and
+Valencia overlap "has no corpus anchor", which is no longer true now that PRO-387 and
+PRO-388 anchor it. Both whole-record rewrites subsume any sibling note on the same record.
+
+**The siblings moved throughout.** DE.yml and FG.yml were each rewritten twice during
+the pass and FG.yml appeared only after the first build; a prefix check caught the drift
+every time and the block was rebuilt against the current text. The block is reproducible
+from `<scratch>/matrix-pass/build.py` plus `deslop.py` (63 text rules, failing if any
+rule matches nothing), with `<scratch>` =
+`/tmp/claude-4108/-home-unix-bhaas-projects-GITHUB-MDL-IsoformBiology/4f6be56d-8db6-4eb1-8900-d1eca34f3bc6/scratchpad`.
+Those scripts now compose against a merged base, so a rebuild would need the pre-merge
+base; the merged file is the authority from here.
 
 ## Job 1: the two illegitimate overlaps
 
@@ -133,7 +168,9 @@ PRO-179 and PRO-180 as well as PRO-178; PRO-170 and PRO-357; PRO-184, PRO-185, P
 what the evidence actually is — both bylines read, a reference entry, or a
 surname-plus-initial match against a byline, which is marked as exactly that and
 nothing stronger. Each names the other document explicitly, and each attributes the
-byline reads to MATRIX.md, because this pass did not re-open them.
+byline reads to MATRIX.md rather than to this pass, which opened five bylines of its own
+and none of the rest; the follow-up block corrects five notes where that attribution was
+written too broadly.
 
 Coverage over the 36, counted from the final file rather than asserted:
 
@@ -232,12 +269,14 @@ says the two agree.
    initials only, "LJ, RJ, HT and MS". The mapping onto Lihua Jiang, Ruiqi Jian, Hua Tang
    and Michael Snyder is this project's reading — a strong one, since no other byline name
    matches any of those initial pairs — and PRO-393 says so rather than asserting it.
-8. **MATRIX.md's claim that no document has conflicting source metadata does not hold.**
-   It reports that "every record of a given `doc_id` carries an identical `source.authors`
-   string" and that chapter 11 has no within-document metadata conflict. In the merged
-   file, `P62847` carries two different source blocks: PRO-298 against PRO-300 and
-   PRO-301. **None of those three records is this pass's**, so it is pre-existing or
-   sibling-introduced, and it is reported rather than fixed.
+8. **A near-miss worth recording as a near-miss: MATRIX.md's statement about identical
+   source metadata holds.** A draft of this report accused it of being wrong, because a
+   whole-source-dict comparison on the merged file found `P62847` carrying two different
+   source blocks across PRO-298, PRO-300 and PRO-301. Printing the differing key shows it
+   is `url`, which anchors each record to its own line (`#L1`, `#L5`, `#L7`) and is
+   exactly what it should be. The matrix's claim was about `source.authors`, which is
+   identical on all three. The accusation was an artefact of comparing more fields than
+   the claim covers, and it is withdrawn.
 9. **One anchorable fact the matrix found that nothing records.** Finding 8's shared
    download: `PMC12207440` L35 and `PMC12686416` L19 each name SRA project PRJNA523380.
    Both lines were opened here and both confirm it, so PRO-285's note states it as
@@ -248,22 +287,45 @@ says the two agree.
 
 **Block.** `verify_claims.py`: 11 claims, 0 problems, 37 note-only patches correctly
 skipped. `check_claim_echo.py`: 0 of 48. `check_claim_digits.py`: 6 numeric claims, 0
-carrying a figure off its cited lines.
+carrying a figure off its cited lines. The echo and digits gates each caught one real
+defect on the way: PRO-395's claim shared an 8-word run with its own quote, and PRO-389's
+claim named PRO-387, whose "387" the digits gate reads as a figure that is not on the
+cited line — a record id belongs in a note, so it moved there.
 
 **`merge_blocks.py --dry-run`**, all six blocks with MATRIX last: 9 added, 253 replaced,
-325 claims total, **0 problems**, no duplicate ids. No sibling block creates an id above
-PRO-386, so PRO-387 to PRO-395 do not collide.
+325 claims total, **0 problems**, no duplicate ids. No sibling block created an id above
+PRO-386, so PRO-387 to PRO-395 did not collide.
 
-**Merged onto a scratch copy and re-run:** see the line at the end of this section.
+**Merged onto a scratch copy of the base, all six blocks, and re-run:**
+`verify_claims.py` **325 claims, 0 problems**; `check_claim_echo.py` **0 of 325**;
+`check_claim_digits.py` 202 numeric claims with **10 carrying a figure not on their cited
+lines — PRO-143, PRO-154, PRO-159, PRO-171, PRO-185, PRO-190, PRO-210, PRO-348, PRO-368
+and PRO-384, none of them this pass's.** They are pre-existing or sibling-introduced and
+are reported, not fixed.
 
-The scratch merge ran on copies inside the scratchpad, so no `.merged` marker landed
-beside the real blocks and none will refuse the orchestrator's merge. `references.bib` is
-byte-identical before and after (the merge rebuilds it; the rebuild was a no-op).
+**The same three gates were then run against the real merged
+`research/11-transcript-to-protein.yml` and returned the same results**: 325 claims and 0
+problems, 0 of 325 on echo, and the identical ten digits findings. That is not a
+coincidence to be assumed: the gated scratch merge and the real merged file were compared
+claim by claim and field by field, and **differ in nothing** — same 325 ids, zero
+differing fields — so neither run is standing in for the other.
 
-Two shared-anchor warnings involve new records, and both were checked by offset:
-`PMC13010147` L92 holds PRO-185 at 1,534–1,594 and PRO-395 at 1,432–1,498; L95 holds
-PRO-394 alone, PRO-185's quote verifying on L92. `bio_68a8e7ff6c37` L33 holds PRO-170's
-quote, PRO-393's being on L62. All three are declared on both sides.
+**The follow-up block**: dry-run 0 added, 10 replaced, 0 problems; `verify_claims.py` 10
+patches correctly skipped; `check_claim_echo.py` 0 of 10; `check_claim_digits.py` no
+numeric claims.
+
+Every scratch merge ran on copies inside the scratchpad, so no `.merged` marker landed
+beside the real blocks before the orchestrator's own merge, and none refused it.
+`references.bib` was byte-identical before and after every one (the merge rebuilds it;
+each rebuild was a no-op).
+
+Three shared-anchor warnings involve records this pass wrote, and all three were checked
+by offset in the real merged file: `PMC13010147` L92 holds PRO-185 at 1,534-1,594 and
+PRO-395 at 1,432-1,498; `PMC13010147` L95 holds PRO-394 alone, PRO-185's quote verifying
+on L92; and `bio_68a8e7ff6c37` L33 holds PRO-170's quote at 605-681, PRO-393's being on
+L62. All three are declared on both sides. The two resolved duplicates verify in the
+merged file at 798-924 against 930-1,074 and at 941-1,039 against 623-774 — zero overlap
+in both.
 
 ## Self-checks the gates cannot do
 
@@ -303,6 +365,18 @@ opened rather than reworded** as a result of the audit: `PMC11155197` L76,
 `PMC11014633` L4, `PMC13010147` L100, `bio_dd6f4fc16e2a` L2 and L299. Two more,
 `PMC12207440` L35 and `PMC12686416` L19, were opened in an earlier round of the same
 check. 42 corpus lines opened in all.
+
+**Counted and re-counted the things the notes assert counts of, after the merge.** Four
+factual errors survived every gate and every check above, because none of them can see a
+count: a byline said to hold 46 names holds 48, an author said to be tenth in a
+reference entry is ninth, three notes claimed a match on `volume` and `pages` fields that
+a source block in this project does not have, and a boilerplate disclaimer about not
+re-opening bylines sat on five records whose own byline had been opened. All four are in
+the follow-up block. The lesson is narrow and repeatable: **every ordinal and every count
+in a note has to be counted again from the dumped line, not carried from the document
+that quoted it** — the 46 came from a 46-name list sitting a few lines away in MATRIX.md,
+and the volume and pages came from the reference entry rather than from the field list
+they were being compared against.
 
 **No corpus read was piped through `head`, `cut` or a truncating `sed`.** Every line was
 dumped whole to its own file in a per-pass scratch subdirectory and read from there, and
