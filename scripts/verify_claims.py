@@ -150,8 +150,20 @@ def first_label(doc_id: str) -> int:
     return _FIRST_LABEL[doc_id]
 
 
-def fetch(doc_id: str, lines: str) -> str:
-    """Return the text of the cited lines. `lines` is 'L12-L18' or 'L12,L14'."""
+def fetch(doc_id: str, lines: str, pad: bool = True) -> str:
+    """Return the text of the cited lines. `lines` is 'L12-L18' or 'L12,L14'.
+
+    `pad` reads one line either side as well, because the extractor can split a
+    quote across a line boundary. **Padding widens what counts as a match, so a
+    caller testing whether a quote is on its cited lines must pass
+    `pad=False`.** Before 2026-12-05 there was no switch and the only caller
+    took the padded text, which meant a quote living entirely on an uncited
+    neighbour verified clean: a record citing L138,L140 was silently checked
+    against L139 too. A corrections agent found a real record doing exactly
+    that. The quote test now tries the cited lines first and reports a
+    padding-only match as a defect to be fixed by widening `lines:`, which is
+    what the record should have said in the first place.
+    """
     nums: list[int] = []
     for part in lines.replace("L", "").split(","):
         part = part.strip()
@@ -164,13 +176,11 @@ def fetch(doc_id: str, lines: str) -> str:
             nums.append(int(part))
     if not nums:
         return ""
-    # Labels to positions. Read one line either side too, because a quote can
-    # be split across a line boundary by the extractor.
     off = first_label(doc_id) - 1
-    # One line either side as well, because the extractor can split a quote
-    # across a line boundary. Those neighbours are speculative: on a one-line
-    # abstract they do not exist at all, so a miss on one is not a failed read.
-    wanted = sorted({n for x in nums for n in (x - 1, x, x + 1)})
+    # Padded neighbours are speculative: on a one-line abstract they do not
+    # exist at all, so a miss on one is not a failed read.
+    wanted = (sorted({n for x in nums for n in (x - 1, x, x + 1)}) if pad
+              else sorted(set(nums)))
     chunks, got, last_err = [], 0, ""
     for n in [x - off for x in wanted if x - off >= 1]:
         try:
@@ -348,8 +358,15 @@ def main() -> int:
                             elif not (set(re.findall(r"L\d+", where))
                                       & set(re.findall(r"L\d+", lines))):
                                 fails.append(f"quote is at {where}, record cites {lines}")
-                    elif quote not in fetch(doc_id, lines):
-                        fails.append("QUOTE NOT FOUND in cited lines")
+                    elif quote not in fetch(doc_id, lines, pad=False):
+                        # Only now allow the neighbours, and say so if that is
+                        # what made it match: the record is under-specified.
+                        if quote in fetch(doc_id, lines):
+                            fails.append(
+                                "quote matches only with an uncited neighbouring "
+                                f"line; widen lines: beyond {lines}")
+                        else:
+                            fails.append("QUOTE NOT FOUND in cited lines")
                 except Exception as exc:  # noqa: BLE001
                     fails.append(f"could not read source: {exc}")
 

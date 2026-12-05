@@ -17,9 +17,9 @@ claims:
       MacArthur, D.; Rouhana, J. M.; Stephens, M.; Todres, E.; Viñuela, A.; Wang, G.; Zou, Y.; The GTEx Consortium;
       Brown, C. D.; Cox, N.; Dermitzakis, E.; Engelhardt, B. E.; Getz, G.; Guigo, R.; Montgomery, S. B.; Stranger,
       B. E.; Im, H. K.; Battle, A.; Ardlie, K. G.; Lappalainen, T.
-    journal: RESOLVE_FROM_DOI
-    year: 2020
-    doi: 10.1126/science.aaz1776
+    journal: bioRxiv
+    year: 2019
+    doi: 10.1101/787903
     bibkey: aguet2019gtex
     preprint: true
     metadata_source: crossref
@@ -35,11 +35,13 @@ claims:
   note: 'tier: method description read from the authors'' own methods section. Read from the supplementary methods
     of the GTEx v8 bioRxiv preprint. Corrected: this note used to call that preprint the work''s sole presence in
     this corpus, which is wrong. The lines describe the cis-sQTL pipeline only and say it was based on the cis-eQTL
-    pipeline described in an earlier section. Preprint lines: the figures here were read from the 2019 bioRxiv preprint
-    and preprint: true stays set, while source.doi, journal and year now point at the published Science version,
-    which the corpus holds as the abstract-only record 18761881 and whose body is not held under PMC7737656, so
-    nothing here can be re-checked against it. The recorded author list is still the preprint''s and journal is
-    the schema placeholder; both need resolve_metadata.py against the new DOI.
+    pipeline described in an earlier section. Preprint lines: read from the 2019 bioRxiv preprint, with preprint:
+    true set and the preprint DOI kept. The published Science version IS in this corpus, as the abstract-only record
+    18761881, doi 10.1126/science.aaz1776, pub_year 2020, and its body is not held under PMC7737656, so no figure
+    here can be re-checked against published text. SCHEMA''s first editorial rule asks for the journal DOI where
+    one exists; it is not applied here because this bibkey sits on ten records and the other five are block A''s,
+    which declined the change, so moving only these five would put two DOIs under one bibkey. See CD-REPORT.md section
+    1: the edit has to be made on all ten at once.
 
     '
   figure_idea: 'A diagram of one gene with four intron clusters, showing that one permutation p-value is computed
@@ -66,9 +68,9 @@ claims:
       MacArthur, D.; Rouhana, J. M.; Stephens, M.; Todres, E.; Viñuela, A.; Wang, G.; Zou, Y.; The GTEx Consortium;
       Brown, C. D.; Cox, N.; Dermitzakis, E.; Engelhardt, B. E.; Getz, G.; Guigo, R.; Montgomery, S. B.; Stranger,
       B. E.; Im, H. K.; Battle, A.; Ardlie, K. G.; Lappalainen, T.
-    journal: RESOLVE_FROM_DOI
-    year: 2020
-    doi: 10.1126/science.aaz1776
+    journal: bioRxiv
+    year: 2019
+    doi: 10.1101/787903
     bibkey: aguet2019gtex
     preprint: true
     metadata_source: crossref
@@ -85,11 +87,13 @@ claims:
     after them, so what the 66.5 and 21.5 per cent are shares of is unstated for splicing and neither claim nor
     note supplies one any longer. The two component counts exceed the printed total by four, which is the source''s
     own arithmetic and is left as found. The two neighbouring lines are figure legends and are kept out of the anchor
-    on purpose. Preprint lines: the figures here were read from the 2019 bioRxiv preprint and preprint: true stays
-    set, while source.doi, journal and year now point at the published Science version, which the corpus holds as
-    the abstract-only record 18761881 and whose body is not held under PMC7737656, so nothing here can be re-checked
-    against it. The recorded author list is still the preprint''s and journal is the schema placeholder; both need
-    resolve_metadata.py against the new DOI.
+    on purpose. Preprint lines: read from the 2019 bioRxiv preprint, with preprint: true set and the preprint DOI
+    kept. The published Science version IS in this corpus, as the abstract-only record 18761881, doi 10.1126/science.aaz1776,
+    pub_year 2020, and its body is not held under PMC7737656, so no figure here can be re-checked against published
+    text. SCHEMA''s first editorial rule asks for the journal DOI where one exists; it is not applied here because
+    this bibkey sits on ten records and the other five are block A''s, which declined the change, so moving only
+    these five would put two DOIs under one bibkey. See CD-REPORT.md section 1: the edit has to be made on all ten
+    at once.
 
     '
 - id: VAR-165
@@ -169,11 +173,12 @@ claims:
   confidence: medium
   note: 'tier: transcriptome-wide mapping result in a named cohort. Counts of this kind are among the quantities
     most likely to move in peer review. The tally of tissues and cell types is absent from L63, which holds the
-    two ranges the claim gives; it is stated in the discussion at L94, cited alongside it. Preprint lines: the figures
-    here were read from the medRxiv preprint PMC11875316 and preprint: true stays set, while source.doi, journal
-    and year now point at the published Science version, which the corpus holds as the abstract-only record 186511701.
-    That abstract carries no splicing counts, so the anchor stays on the preprint. The recorded author list is still
-    the preprint''s and journal is the schema placeholder; both need resolve_metadata.py against the new DOI.
+    two ranges the claim gives; it is stated in a summary paragraph at L94, cited alongside it; both lines were
+    read whole. Preprint lines: the figures here were read from the medRxiv preprint PMC11875316 and preprint: true
+    stays set, while source.doi, journal and year now point at the published Science version, which the corpus holds
+    as the abstract-only record 186511701. That abstract carries no splicing counts, so the anchor stays on the
+    preprint. The recorded author list is still the preprint''s and journal is the schema placeholder; both need
+    resolve_metadata.py against the new DOI.
 
     '
 - id: VAR-167
@@ -276,10 +281,10 @@ claims:
     matched denominators. The chapter’s 61 per cent is a different quantity again, computed by that paper as (4,377
     + 3,405)/12,794 with 3,405 splicing-only genes in the numerator. This record shares the L26 anchor with VAR-009,
     which cites L9 and L26 for the tally of genes whose splicing and expression signals that line calls distinct.
-    The quotes do not overlap: this record quotes from L24. Its own reason to exist is setting two splicing phenotypes
-    against each other and against splicing-versus-expression on one denominator convention, and a chapter paragraph
-    citing both records for the distinct-gene tally would count one result twice, so cite this record for that comparison
-    alone. VAR-009 owes the other half of this declaration.
+    The quotes do not overlap: this record quotes from L24, and VAR-009''s span sits at characters 1239 to 1360
+    of L26. Its own reason to exist is setting two splicing phenotypes against each other and against splicing-versus-expression
+    on one denominator convention, and a chapter paragraph citing both records for the distinct-gene tally would
+    count one result twice, so cite this record for that comparison alone. VAR-009 owes the other half of this declaration.
 
     '
 - id: VAR-171
@@ -324,8 +329,8 @@ claims:
     and fed to the same association pipeline, the intron-excision method found 1.36 to 1.46 times as many splicing
     QTLs as Cufflinks2, which quantifies assembled transcripts, and 1.83 to 2.06 times as many as Altrans, which
     quantifies links between exons; and on sharing between method pairs the paper prints two different things, a
-    range of 0.53 to 0.72 from Storey''s estimator over splicing QTLs taken at 10 per cent false discovery rate,
-    and then four separate values, the smallest of them 0.52.
+    range of 0.53 to 0.72 from Storey''s pi1 over splicing QTLs taken at 10 per cent false discovery rate, and then
+    four separate values, the smallest of them 0.52.
 
     '
   topic: 'three splicing quantifiers on one sample set: yield differs by up to twofold and sharing is incomplete'
@@ -394,10 +399,11 @@ claims:
     recur on the GTEx v8 byline, anchored at VAR-275, so no chapter sentence may present it as an outside group''s
     verdict on the consortium''s work. The comparison was run by the authors of the transcript-ratio pipeline and
     its detail sits in their supplementary notes 2 and 3, which were not read; the claim rests on their summary
-    at L18. The per-tissue counts underlying the word moderate sit in this paper''s Supplementary Data 7, which
-    the corpus renders readably and which no pass has opened. The same paper also ran intron excision ratios through
-    its own multivariate framework, so phenotype and statistical test were varied separately. VAR-176 and VAR-178
-    rest on this same relation.
+    at L18. The per-tissue counts underlying the word moderate sit in this paper''s Supplementary Data 7. Its rendering
+    in the corpus was opened on this pass and holds one table of 49 rows, one per tissue, with seven columns giving
+    sGene and splicing-QTL counts shared between the two pipelines and specific to each; the per-tissue values themselves
+    were not read. The same paper also ran intron excision ratios through its own multivariate framework, so phenotype
+    and statistical test were varied separately. VAR-176 and VAR-178 rest on this same relation.
 
     '
 - id: VAR-176
@@ -438,9 +444,9 @@ claims:
       MacArthur, D.; Rouhana, J. M.; Stephens, M.; Todres, E.; Viñuela, A.; Wang, G.; Zou, Y.; The GTEx Consortium;
       Brown, C. D.; Cox, N.; Dermitzakis, E.; Engelhardt, B. E.; Getz, G.; Guigo, R.; Montgomery, S. B.; Stranger,
       B. E.; Im, H. K.; Battle, A.; Ardlie, K. G.; Lappalainen, T.
-    journal: RESOLVE_FROM_DOI
-    year: 2020
-    doi: 10.1126/science.aaz1776
+    journal: bioRxiv
+    year: 2019
+    doi: 10.1101/787903
     bibkey: aguet2019gtex
     preprint: true
     metadata_source: crossref
@@ -457,12 +463,13 @@ claims:
     the chapter already holds apart: its denominator is expression-QTL credible sets at genes with both kinds of
     QTL, not splicing QTLs, so it cannot be compared with the 61 per cent or the 52 per cent. The supplementary
     text states that the proportion was inversely correlated with effect size at rho -0.72 and then explains that
-    correlation by better power in larger tissues; the wording is recorded as it stands. Preprint lines: the figures
-    here were read from the 2019 bioRxiv preprint and preprint: true stays set, while source.doi, journal and year
-    now point at the published Science version, which the corpus holds as the abstract-only record 18761881 and
-    whose body is not held under PMC7737656, so nothing here can be re-checked against it. The recorded author list
-    is still the preprint''s and journal is the schema placeholder; both need resolve_metadata.py against the new
-    DOI.
+    correlation by better power in larger tissues; the wording is recorded as it stands. Preprint lines: read from
+    the 2019 bioRxiv preprint, with preprint: true set and the preprint DOI kept. The published Science version
+    IS in this corpus, as the abstract-only record 18761881, doi 10.1126/science.aaz1776, pub_year 2020, and its
+    body is not held under PMC7737656, so no figure here can be re-checked against published text. SCHEMA''s first
+    editorial rule asks for the journal DOI where one exists; it is not applied here because this bibkey sits on
+    ten records and the other five are block A''s, which declined the change, so moving only these five would put
+    two DOIs under one bibkey. See CD-REPORT.md section 1: the edit has to be made on all ten at once.
 
     '
 - id: VAR-185
@@ -513,7 +520,10 @@ claims:
     for one immortalised cell type and not for tissue. The 95 per cent is a variance partition of the splicing phenotype,
     not a statement about QTL effect sizes, and must not be read as one. This record shares the L11 anchor with
     VAR-189, which cites L11 and L49 and quotes the private-to-underrepresented-populations counts from L11, a different
-    span of the line stating a different finding; VAR-189''s note declares the same pairing.'
+    span of the line stating a different finding - this record''s quote runs from character 547 to 702 of L11 and
+    VAR-189''s from 1043 to 1142 - VAR-189''s note declares the same pairing.
+
+    '
 - id: VAR-189
   claim: 'In that cohort the ancestry dependence of the QTL map is broken down in full for expression QTLs and only
     summarised for splicing: of 15,664 fine-mapped lead expression QTLs, 8,837 or 56.4 per cent were common in every
@@ -545,12 +555,13 @@ claims:
   confidence: high
   note: 'tier: transcriptome-wide mapping result in a named cohort. Corrected: this record used to say the paper
     states nothing quantitative for splicing on this question, which is wrong. The splicing figure sits at L11,
-    the line VAR-187 already cites, and L11 is now cited here too; the two quotes are different spans of that line
-    and the two findings differ, and VAR-187''s note declares the same pairing. Whether the 1,657 answers the same
-    question as the 1,310 is stated on no line read: the body applies its European-unobserved category to expression
-    QTLs alone, and searching this document with both capitalisations finds the splicing figure at L11 and nowhere
-    else. So the chapter may report the 1,657 as the paper''s own summary figure and may not present it as a breakdown
-    by continental group, and this note''s earlier suggestion to hunt for one in the extended data is withdrawn.
+    the line VAR-187 already cites, and L11 is now cited here too; the two quotes are different spans of that line,
+    this record''s at characters 1043 to 1142 and VAR-187''s at 547 to 702, and the two findings differ, and VAR-187''s
+    note declares the same pairing. Whether the 1,657 answers the same question as the 1,310 is stated on no line
+    read: the body applies its European-unobserved category to expression QTLs alone, and searching this document
+    with both capitalisations finds the splicing figure at L11 and nowhere else. So the chapter may report the 1,657
+    as the paper''s own summary figure and may not present it as a breakdown by continental group, and this note''s
+    earlier suggestion to hunt for one in the extended data is withdrawn.
 
     '
   figure_idea: 'Two panels of the same frequency classification, expression and splicing, the expression panel broken
@@ -667,9 +678,9 @@ claims:
       MacArthur, D.; Rouhana, J. M.; Stephens, M.; Todres, E.; Viñuela, A.; Wang, G.; Zou, Y.; The GTEx Consortium;
       Brown, C. D.; Cox, N.; Dermitzakis, E.; Engelhardt, B. E.; Getz, G.; Guigo, R.; Montgomery, S. B.; Stranger,
       B. E.; Im, H. K.; Battle, A.; Ardlie, K. G.; Lappalainen, T.
-    journal: RESOLVE_FROM_DOI
-    year: 2020
-    doi: 10.1126/science.aaz1776
+    journal: bioRxiv
+    year: 2019
+    doi: 10.1101/787903
     bibkey: aguet2019gtex
     preprint: true
     metadata_source: crossref
@@ -685,11 +696,12 @@ claims:
     discovery rate procedures: the trans-expression count was computed separately for protein-coding and long non-coding
     genes. One of the 29 was a replication of a previously described trans-splicing QTL. The figure of 49 tissues
     is not on L111; it is in the sample-selection methods at L320, which is now cited alongside it. Preprint lines:
-    the figures here were read from the 2019 bioRxiv preprint and preprint: true stays set, while source.doi, journal
-    and year now point at the published Science version, which the corpus holds as the abstract-only record 18761881
-    and whose body is not held under PMC7737656, so nothing here can be re-checked against it. The recorded author
-    list is still the preprint''s and journal is the schema placeholder; both need resolve_metadata.py against the
-    new DOI.
+    read from the 2019 bioRxiv preprint, with preprint: true set and the preprint DOI kept. The published Science
+    version IS in this corpus, as the abstract-only record 18761881, doi 10.1126/science.aaz1776, pub_year 2020,
+    and its body is not held under PMC7737656, so no figure here can be re-checked against published text. SCHEMA''s
+    first editorial rule asks for the journal DOI where one exists; it is not applied here because this bibkey sits
+    on ten records and the other five are block A''s, which declined the change, so moving only these five would
+    put two DOIs under one bibkey. See CD-REPORT.md section 1: the edit has to be made on all ten at once.
 
     '
 - id: VAR-195
@@ -710,9 +722,9 @@ claims:
       MacArthur, D.; Rouhana, J. M.; Stephens, M.; Todres, E.; Viñuela, A.; Wang, G.; Zou, Y.; The GTEx Consortium;
       Brown, C. D.; Cox, N.; Dermitzakis, E.; Engelhardt, B. E.; Getz, G.; Guigo, R.; Montgomery, S. B.; Stranger,
       B. E.; Im, H. K.; Battle, A.; Ardlie, K. G.; Lappalainen, T.
-    journal: RESOLVE_FROM_DOI
-    year: 2020
-    doi: 10.1126/science.aaz1776
+    journal: bioRxiv
+    year: 2019
+    doi: 10.1101/787903
     bibkey: aguet2019gtex
     preprint: true
     metadata_source: crossref
@@ -727,11 +739,13 @@ claims:
   confidence: high
   note: 'tier: method description read from the authors’ own methods section. The frequency floor is five times
     higher than in the cis scans, so the trans count and the cis count are not drawn from the same tested space.
-    Preprint lines: the figures here were read from the 2019 bioRxiv preprint and preprint: true stays set, while
-    source.doi, journal and year now point at the published Science version, which the corpus holds as the abstract-only
-    record 18761881 and whose body is not held under PMC7737656, so nothing here can be re-checked against it. The
-    recorded author list is still the preprint''s and journal is the schema placeholder; both need resolve_metadata.py
-    against the new DOI.
+    Preprint lines: read from the 2019 bioRxiv preprint, with preprint: true set and the preprint DOI kept. The
+    published Science version IS in this corpus, as the abstract-only record 18761881, doi 10.1126/science.aaz1776,
+    pub_year 2020, and its body is not held under PMC7737656, so no figure here can be re-checked against published
+    text. SCHEMA''s first editorial rule asks for the journal DOI where one exists; it is not applied here because
+    this bibkey sits on ten records and the other five are block A''s, which declined the change, so moving only
+    these five would put two DOIs under one bibkey. See CD-REPORT.md section 1: the edit has to be made on all ten
+    at once.
 
     '
 - id: VAR-197
@@ -868,10 +882,10 @@ claims:
     '
 - id: VAR-200
   claim: 'One splicing-QTL catalogue has been checked directly against another: matched variant-gene pairs were
-    compared between the GTEx transcript-ratio catalogue and splicing QTLs mapped by the Blueprint project in monocytes,
-    neutrophils and naive helper T cells, and the estimated replicating proportion, at a false discovery rate of
-    5 per cent and computed by the paper for each GTEx tissue as an average across those three cell types rather
-    than measured once, came out at 0.80 for brain subregions and 0.96 for whole blood.
+    compared between the GTEx transcript-ratio catalogue and splicing QTLs mapped by the Blueprint project in CD14+
+    monocytes, CD16+ neutrophils and naive CD4+ T cells, and the estimated replicating proportion, at a false discovery
+    rate of 5 per cent and computed by the paper for each GTEx tissue as an average across those three cell types
+    rather than measured once, came out at 0.80 for brain subregions and 0.96 for whole blood.
 
     '
   topic: a measured cross-project lookup between two splicing-QTL catalogues, and what it averages over
@@ -904,17 +918,18 @@ claims:
     narrative sentence at L25 and the heading above the methods read as GTEx pairs looked up in Blueprint, while
     L87''s methods sentence reads at least as naturally in reverse, so no chapter sentence may turn on the direction.
     Storey''s estimator gives the proportion of true positives among the pairs looked up and is not a fraction of
-    significant replications. This record shares the L87 anchor with VAR-201, which quotes a different span of that
-    line and states a different finding, and VAR-201''s note declares the same pairing. VAR-172 and VAR-214 are
-    the other two direct lookups in this file, across phenotypes and across populations.
+    significant replications. This record shares the L87 anchor with VAR-201, whose quote sits at characters 254
+    to 370 of L87 while this record''s is drawn from L25, so the two do not overlap and the two findings differ,
+    and VAR-201''s note declares the same pairing. VAR-172 and VAR-214 are the other two direct lookups in this
+    file, across phenotypes and across populations.
 
     '
 - id: VAR-201
   note: 'tier: practitioners’ own statement of a limitation. The list is the reason a 0.96 cannot be read as a technical
     reproducibility estimate. The reported rate for each GTEx tissue is the average across the three cell types.
     This record shares the L87 anchor with VAR-200, which cites L25 and L87 for the replicating proportions themselves
-    and quotes from L25, so the two quotes do not overlap and the two findings differ; VAR-200''s note declares
-    the same pairing.
+    and quotes from L25, so the two quotes do not overlap - this record''s span runs from character 254 to 370 of
+    L87 - and the two findings differ; VAR-200''s note declares the same pairing.
 
     '
 - id: VAR-204
@@ -1065,8 +1080,9 @@ claims:
     unit here is an alternative splicing event, not a gene and not an intron cluster, and the cis window is centred
     on the event, so neither this tally nor its denominator is commensurable with a per-gene sGene count. Nine per
     cent of these splicing QTLs were stimulation-specific. This record shares the L5 anchor with VAR-140, which
-    cites L5 alone and quotes a different span of it for the stimulation-specific share; the quotes do not overlap
-    and the findings differ, and VAR-140 owes the other half of this declaration.
+    cites L5 alone and quotes a different span of it for the stimulation-specific share; the quotes do not overlap,
+    VAR-140''s span running from character 472 to 628 of L5 while this record''s is drawn from L34, and the findings
+    differ, and VAR-140 owes the other half of this declaration.
 
     '
 - id: VAR-217
@@ -1156,12 +1172,13 @@ claims:
 - id: VAR-220
   claim: 'The immune-cell study whose splicing QTLs form the other side of the one measured cross-project splicing-QTL
     lookup in this chapter has, on its own byline, the two names that stand first and last on the byline of the
-    study reporting that lookup; the same paper''s methods are where its splicing-QTL caller and its isoform quantifier
-    are named, sQTLseekeR version 2.0 and Cufflinks, direct predecessors of the software used on the other side.
+    study reporting that lookup; the same paper''s methods name its splicing-QTL caller as sQTLseekeR version 2.0
+    and its isoform quantifier as Cufflinks.
 
     '
-  topic: the replication set in the cross-project splicing-QTL lookup shares two authors with the paper reporting
-    it
+  topic: 'the other side of the cross-project splicing-QTL lookup shares two authors with the paper reporting it
+
+    '
   source:
     doc_id: PMC5119954
     title: Genetic Drivers of Epigenetic and Transcriptional Variation in Human Immune Cells
@@ -1196,8 +1213,12 @@ claims:
     of the reporting paper, and Roderic Guigo, its last-listed author; this byline spells the second name without
     the accent that the reporting paper''s byline carries, which is the only difference between the two strings.
     The quote is a span of L3 containing the first of the two; both names are on that line. The software names are
-    at L191, in this paper''s own methods, and are cited here because the same record carries the software lineage.
-    ADDED by the corrections pass of 2026-12-05 because VAR-200 called the two datasets independently generated
+    at L191, in this paper''s own methods, which gives the Cufflinks version as 2.2.1; the claim leaves the patch
+    version out because the line''s bracketed form does not resolve under the number check. Only the caller is a
+    lineage: the other side used sQTLseekeR2, a later version of the same program. The quantifier is not, because
+    L59 of the reporting paper names RSEM on its own side and L87 says the two studies'' transcript quantification
+    software differed, so the claim names the two tools and leaves the lineage to this note, where it is this project''s
+    reading. ADDED by the corrections pass of 2026-12-05 because VAR-200 called the two datasets independently generated
     and the fact that breaks that was in no record at all. WHAT THIS LICENSES the chapter to say is that the one
     measured cross-project lookup it has runs between two datasets sharing two authors and a software lineage, which
     is honest, where calling it a check between independent datasets would not be. Use with VAR-200 and VAR-201.
@@ -1225,8 +1246,11 @@ claims:
     last, and its per-SNP prediction enrichments order them the same way at 68.9, 52.1 and 25.1-fold on L47. preprint:
     true - read as a medRxiv preprint, and a title search, a full-text search for the term sepQTL and an abstract
     keyword search all found no published version. This record shares the L46 anchor with VAR-237, which cites L44
-    and L46 and quotes from L44 for the trait-class figures; the two quotes do not overlap and the two findings
-    differ, and VAR-237''s note declares the same pairing from its side.'
+    and L46 and quotes from L44 for the trait-class figures; the two quotes do not overlap, this record''s span
+    running from character 191 to 279 of L46 while VAR-237''s is drawn from L44, and the two findings differ, and
+    VAR-237''s note declares the same pairing from its side.
+
+    '
 - id: VAR-240
   note: 'tier: method assessment against a simulated ground truth the authors set. This is the critique of mediated
     expression score regression the brief asked for, and it is a preprint, not a published paper. These authors
@@ -1359,10 +1383,10 @@ claims:
     '
 - id: VAR-262
   claim: 'The claim that isoform expression mediates 62.7 per cent more cancer risk heritability than gene expression
-    is a ratio of two pooled mediated-heritability estimates whose printed plus-or-minus ranges overlap: 19.2 per
-    cent plus or minus 10.3 for isoforms against 11.8 per cent plus or minus 5.7 for genes, both produced by mediated
-    expression score regression over GTEx tissues, and the paper''s own tests on these quantities are each against
-    a null of no mediation rather than against each other.
+    is a ratio of the two mediated-heritability figures the paper introduces with the word Overall, whose printed
+    plus-or-minus ranges overlap: 19.2 per cent plus or minus 10.3 for isoforms against 11.8 per cent plus or minus
+    5.7 for genes, both produced by mediated expression score regression over GTEx tissues, and the paper''s own
+    tests on these quantities are each against a null of no mediation rather than against each other.
 
     '
   topic: what the 62.7-per-cent mediated-heritability gain is a ratio of
@@ -1390,13 +1414,14 @@ claims:
     L74 does record that the analysis returned heritability, mediated heritability and their ratio each alongside
     an uncertainty and a test against a no-heritability null, so the quantity is not unnameable in general. But
     the 19.2 and the 11.8 at L36 are introduced with the word Overall and share that line with per-outcome estimates
-    for five of the twelve cancers, so the plus-or-minus beside them summarises across outcomes and the line never
-    labels it; no record may call it a standard error. The claim''s figure is corrected from a rounded 63 to the
-    62.7 per cent the source prints, which its own quote carries. Reading the overlap as making the gain a ratio
-    of point estimates and not a measured difference is this project''s, and L36 bears it out: every test reported
-    there is set against a no-mediation null and none sets isoforms against genes. This figure and the 11 per cent
-    of VAR-003 are one quantity from one estimator and so compare. VAR-240 reports that this estimator attributed
-    heritability to tissues simulated to contribute none.
+    for five of the twelve cancers, so reading the plus-or-minus beside them as a spread across outcomes rather
+    than as a model standard error is this project''s inference from that word and that company; what is certain
+    is that the line never labels it, so no record may call it a standard error. The claim''s figure is corrected
+    from a rounded 63 to the 62.7 per cent the source prints, which its own quote carries. Reading the overlap as
+    making the gain a ratio of point estimates and not a measured difference is this project''s, and L36 bears it
+    out: every test reported there is set against a no-mediation null and none sets isoforms against genes. This
+    figure and the 11 per cent of VAR-003 are one quantity from one estimator and so compare. VAR-240 reports that
+    this estimator attributed heritability to tissues simulated to contribute none.
 
     '
 - id: VAR-264
@@ -1429,14 +1454,19 @@ claims:
     Shares author Michael E. Goddard with VAR-233 to VAR-239, and the authors of that blood partition cite this
     cattle work in their discussion, so the two are not independent. Stated explicitly, because naming the other
     record was not the same as declaring the anchor: this record shares the L48 anchor with VAR-269, whose quote
-    is a different, non-overlapping span of that line carrying the joint-model figures.'
+    is a different span of that line carrying the joint-model figures: this record''s runs from character 226 to
+    308 and VAR-269''s from 417 to 507, so they do not overlap.
+
+    '
 - id: VAR-269
   note: 'tier: heritability partition under a joint model, reported alongside the separate-layer models in the same
     paper. Species is cattle. Both cited lines carry part of the claim: the multi-tissue joint figures quoted here
     are on L48, and the matching single-tissue joint figures, 12.7 per cent cis and 12 per cent trans, are at the
-    end of L46 in the same sentence form. This record shares the L48 anchor with VAR-268, whose quote is a different,
-    non-overlapping span of that line carrying the separate single-layer splicing figures; VAR-268''s note declares
-    the same pairing.'
+    end of L46 in the same sentence form. This record shares the L48 anchor with VAR-268, whose quote is a different
+    span of that line carrying the separate single-layer splicing figures, running from character 226 to 308 against
+    this record''s 417 to 507, so they do not overlap; VAR-268''s note declares the same pairing.
+
+    '
 - id: VAR-272
   claim: 'The downward bias in mediated-heritability estimates shrinks as the expression panel grows without going
     away: in this reassessment''s simulation the heritability estimate was still visibly biased once the expression
@@ -1534,9 +1564,9 @@ claims:
       MacArthur, D.; Rouhana, J. M.; Stephens, M.; Todres, E.; Viñuela, A.; Wang, G.; Zou, Y.; The GTEx Consortium;
       Brown, C. D.; Cox, N.; Dermitzakis, E.; Engelhardt, B. E.; Getz, G.; Guigo, R.; Montgomery, S. B.; Stranger,
       B. E.; Im, H. K.; Battle, A.; Ardlie, K. G.; Lappalainen, T.
-    journal: RESOLVE_FROM_DOI
-    year: 2020
-    doi: 10.1126/science.aaz1776
+    journal: bioRxiv
+    year: 2019
+    doi: 10.1101/787903
     bibkey: aguet2019gtex
     preprint: true
     metadata_source: crossref
@@ -1554,16 +1584,19 @@ claims:
     in this corpus maps an author to an affiliation line, so reading one name string as one person is this project''s
     inference and not either document''s statement. The two shared names are Diego Garrido-Martín and Roderic Guigo,
     the first and last-listed authors of the comparing paper; this byline spells the second without the accent that
-    paper''s byline carries. The quote is a span of L2 containing the first of the two; both are on that line. ADDED
-    by the corrections pass of 2026-12-05, because VAR-175, VAR-176 and VAR-178 all turn on the word consortium
-    and no record carried the membership. That this makes the comparison something other than an outside assessment
-    of the consortium''s catalogue is this project''s reading, not either document''s. WHAT THIS LICENSES is a sentence
-    saying the two pipelines were compared by authors of both, not one saying a group outside the consortium audited
-    it. Use with VAR-175, VAR-176 and VAR-178. Preprint lines: the figures here were read from the 2019 bioRxiv
-    preprint and preprint: true stays set, while source.doi, journal and year now point at the published Science
-    version, which the corpus holds as the abstract-only record 18761881 and whose body is not held under PMC7737656,
-    so nothing here can be re-checked against it. The recorded author list is still the preprint''s and journal
-    is the schema placeholder; both need resolve_metadata.py against the new DOI.
+    paper''s byline carries. The quote is a span of L2 containing the first of the two; both are on that line. L104
+    is cited beside it because that is where this document states which release it reports. ADDED by the corrections
+    pass of 2026-12-05, because VAR-175, VAR-176 and VAR-178 all turn on the word consortium and no record carried
+    the membership. That this makes the comparison something other than an outside assessment of the consortium''s
+    catalogue is this project''s reading, not either document''s. WHAT THIS LICENSES is a sentence saying the two
+    pipelines were compared by authors of both, not one saying a group outside the consortium audited it. Use with
+    VAR-175, VAR-176 and VAR-178. Preprint lines: read from the 2019 bioRxiv preprint, with preprint: true set and
+    the preprint DOI kept. The published Science version IS in this corpus, as the abstract-only record 18761881,
+    doi 10.1126/science.aaz1776, pub_year 2020, and its body is not held under PMC7737656, so no figure here can
+    be re-checked against published text. SCHEMA''s first editorial rule asks for the journal DOI where one exists;
+    it is not applied here because this bibkey sits on ten records and the other five are block A''s, which declined
+    the change, so moving only these five would put two DOIs under one bibkey. See CD-REPORT.md section 1: the edit
+    has to be made on all ten at once.
 
     '
 - id: VAR-276
@@ -1654,24 +1687,26 @@ claims:
     is where a document records it. Matching is on distinctive full names as the two bylines print them; no document
     in this corpus maps an author to an affiliation line, so reading one name string as one person is this project''s
     inference and not either document''s statement. The two shared names are Rajiv C McCoy, the last-listed author
-    of the globally diverse cohort behind VAR-179 and VAR-183 to VAR-190, and Stephanie M Yan, who is second on
-    that byline; both appear here without the full stops after the middle initials that the other byline uses. This
-    paper''s own last-listed author, Stephen B Montgomery, is also on the GTEx v8 byline. The quote is a span of
-    L2 containing the first of the two shared names; both are on that line. ADDED by the corrections pass of 2026-12-05
-    because VAR-214 and VAR-215 were being read as independent support for VAR-189 and VAR-190. That this leaves
-    the chapter''s two ancestry cohorts short of two independent sources is this project''s reading, not either
-    document''s. WHAT THIS LICENSES is a sentence that the two ancestry cohorts agree, said as two reports sharing
-    authors rather than as two independent cohorts. Use with VAR-213, VAR-214 and VAR-215. Preprint lines; the same
-    preprint is also held under PMC10659267, and no journal version has been located by the one route tried.
+    of the globally diverse cohort behind VAR-179 and VAR-183 to VAR-190, and Stephanie M Yan, who stands fifth
+    of eight on that byline; both appear here without the full stops after the middle initials that the other byline
+    uses. This paper''s own last-listed author, Stephen B Montgomery, is also on the GTEx v8 byline. The quote is
+    a span of L2 containing the first of the two shared names; both are on that line. ADDED by the corrections pass
+    of 2026-12-05 because VAR-214 and VAR-215 were being read as independent support for VAR-189 and VAR-190. That
+    this leaves the chapter''s two ancestry cohorts short of two independent sources is this project''s reading,
+    not either document''s. WHAT THIS LICENSES is a sentence that the two ancestry cohorts agree, said as two reports
+    sharing authors rather than as two independent cohorts. Use with VAR-213, VAR-214 and VAR-215. Preprint lines;
+    the same preprint is also held under PMC10659267, and no journal version has been located by the one route tried.
 
     '
 - id: VAR-278
   claim: 'The byline of the single-cell long-read lung isoform-TWAS carries an author of the TWAS fine-mapping method
     paper and an author of the molecular-QTL heritability partition this chapter also cites, and carries no author
-    of either paper that applied isoform-level association testing before it.
+    of either the neuropsychiatric or the six-cancer isoform-level association study this chapter also cites.
 
     '
-  topic: the independent isoform-TWAS shares two authors with other transcriptome-wide association sources here
+  topic: 'the lung isoform-TWAS byline shares two authors with other transcriptome-wide association sources here
+
+    '
   source:
     doc_id: PMC13107204
     title: Single-cell full-length transcriptome of human lung reveals genetic effects on isoform regulation beyond
@@ -1703,20 +1738,24 @@ claims:
     author list of the fine-mapping method recorded at VAR-253. Confidence is medium rather than high, and only
     because of the Mancuso half: that record''s document is abstract-only and this corpus holds no byline for it,
     so the second name cannot be checked against a document as the first can. The quote is a span of L3 containing
-    Gazal; both names are on that line. Two near-collisions were rejected by hand and are not overlaps with the
-    isoform-TWAS group: this byline''s Yoon Soo Chang against Yung-Han Chang on the cancer isoform paper, and its
-    Eun Young Kim against Minsoo Kim on the neuropsychiatric isoTWAS paper. ADDED by the corrections pass of 2026-12-05
-    because VAR-274 called this group unconnected and the note there named one of the two overlaps. WHAT THIS LICENSES
-    is the narrow statement that this application shares no author with the isoTWAS group, and it forbids the wider
-    one that it is unconnected. preprint: true. Use with VAR-264 and VAR-274.
+    Gazal; both names are on that line. The two isoform-level studies checked are the only two whose bylines this
+    pass read; VAR-264''s note records a third, a breast-cancer long-read analysis, whose byline was not checked.
+    Two near-collisions were rejected by hand and are not overlaps with the two that were: this byline''s Yoon Soo
+    Chang against Yung-Han Chang on the cancer isoform paper, and its Eun Young Kim against Minsoo Kim on the neuropsychiatric
+    isoTWAS paper. ADDED by the corrections pass of 2026-12-05 because VAR-274 called this group unconnected and
+    the note there named one of the two overlaps. WHAT THIS LICENSES is the narrow statement that this application
+    shares no author with the isoTWAS group, and it forbids the wider one that it is unconnected. preprint: true.
+    Use with VAR-264 and VAR-274.
 
     '
 leads:
 - note: 'NOT RECORDED because it is a figure caption. The eQTL Catalogue''s Extended Data Fig. 1 caption, at PMC8423625
-    L107, both lists Leafcutter among the methods shown for the Catalogue''s quantification and says its junction
-    QTLs are deferred to a future version of the resource. SCHEMA bars a caption as the sole anchor for a fact,
-    so VAR-165 leaves its absence on the enumeration in the body at L61, and a within-document search with the case
-    spelled out finds no mention of intron excision in the body text.
+    L107, both names Leafcutter as the tool that identifies and quantifies a gene''s introns and says that its splice
+    junction QTLs will be included in a future version of the resource. A within-document search over that whole
+    document for intron excision and for Leafcutter, with every capitalisation spelled out rather than left to a
+    case-insensitive flag, returns L107 and nothing else, so the absence VAR-165 rests on holds in the body. SCHEMA
+    bars a caption as the sole anchor for a fact, so that record leaves the absence on the enumeration in the body
+    at L61.
 
     '
   why: Anyone reading VAR-165 beside that figure will think the record is wrong. A human should source the deferral
@@ -1732,10 +1771,12 @@ leads:
   why: The caption's split is the one a reader of Fig. 3a would quote, and it differs from both figures the record
     carries. A human should look for it in the published body or supplement before any chapter sentence breaks the
     677 down.
-- note: 'A READABLE IN-CORPUS RESOURCE NO PASS HAS USED. /papers/PMC7851174/supplements/ holds eight spreadsheet
-    files, each with a rendering the corpus serves as text. The one that bears on this chapter is the rendering
-    of Supplementary Data 7, the file the paper''s introduction cites for the detail behind its GTEx pipeline comparison;
-    its single table is one row per tissue with a count of splicing-QTL genes common to both pipelines.
+- note: 'A READABLE IN-CORPUS RESOURCE NO PASS HAS DRAWN ON. /papers/PMC7851174/supplements/ holds eight spreadsheet
+    files, each beside a rendering the corpus serves as text. The one that bears on this chapter is the rendering
+    of Supplementary Data 7, the file the paper''s introduction cites for the detail behind its GTEx pipeline comparison.
+    Opened on this pass: one sheet, one table of 49 rows, one per tissue, and seven columns, giving sGene and splicing-QTL
+    counts shared between the two pipelines and specific to each. The column summary was read; the per-tissue values
+    were not.
 
     '
   why: It is the per-tissue arithmetic behind the word moderate in VAR-175 and VAR-176, which the chapter currently

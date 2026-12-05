@@ -145,7 +145,7 @@ def main() -> int:
                 continue
             total += 1
             try:
-                text = fetch(str(doc_id), str(lines))
+                text = fetch(str(doc_id), str(lines), pad=False)
             except Exception as exc:  # a corpus read failure is not a finding
                 findings.append((c["id"], f"CANNOT READ {doc_id} {lines}: {exc}", []))
                 continue
