@@ -112,6 +112,12 @@ the shared string is one person. "Relation declared?" is hand-read from the
 full `note` and `claim` of every record on both documents and from the 64
 `leads`, not from a keyword match.
 
+Of the 65 rows I **decline 12** as not an overlap of one person: 3 where the
+bylines name different people, 8 that stay surname-plus-initial because no
+byline exists on at least one side, and 1 that is a curation body. **53 are
+confirmed or near-confirmed overlaps**, of which 2 rest on a spelling variant
+of one name and 1 on a hyphenated-surname variant.
+
 | doc A | doc B | n | shared names | evidence | verdict | relation declared? |
 |---|---|---|---|---|---|---|
 | PMC13010147 | bio_dd6f4fc16e2a | 33 | M Mar Alba; Julie L Aspden; Ariel Alejandro Bazzini / Ariel A Bazzini; Elspeth A Bruford; Marie A Brunet; Anne-Ruxandra Carvunis; Sonia Chothani; Jyoti Sharma Choudhary / Jyoti Choudhary; Jim Clauwaert; Kellie Dean; Eric W Deutsch; Pouya Faridi; Ivo Fierro-Monti; Adam Frankish; Norbert Hubner; Leron W Kok; Thomas F Martinez; Gerben Menschaert; Robert L Moritz / Robert L Moritz *; Jonathan Mudge / Jonathan M Mudge; Sandra Orchard; John R Prensner / John R Prensner *; Owen J L Rackham / Owen Rackham; Xavier Roucou; Jorge Ruiz-Orera; Sarah Slavoff / Sarah A Slavoff; Nicola Ternette; Eivind Valen; Sebastiaan van Heesch / Sebastiaan van Heesch *; Juan Antonio Vizcaino / Juan Antonio Vizcaíno; Aaron Wacholder; Wei Wu; Zhi Xie | both bylines | confirmed as one person | one side (PRO-185) |
@@ -624,3 +630,202 @@ numbers are not independent of each other even where the authors are:
 - **UniProt** as the isoform source for `PMC5591010` (declared by PRO-116:
   "the denominators are UniProt isoforms and not GENCODE transcripts"),
   `PMC4298651`, `PMC6961840`, `bio_c9befc916cc2` and the two protein entries.
+
+## Relationships the records already declare
+
+Hand-read from the full `note` and `claim` of every record on both sides of
+each pair, plus all 64 `leads`. A note that merely cites the other document is
+not a declaration, and a regex that matches "independent" or "author list"
+picks up PRO-101's "meta.json carries no author list" and PRO-148's "several
+independent experiments" as if they were.
+
+| status | pairs |
+|---|---|
+| authorship or same-work relation stated on both sides | 1 |
+| stated on one side only | 15 |
+| recorded as an open question nobody could close | 1 |
+| the two documents cross-reference each other, relation unstated | 2 |
+| **the opposite asserted** | **1** |
+| silent | 45 |
+
+So **47 of the 65 pairs carry no statement of the relationship anywhere**
+(45 silent plus the 2 cross-referenced ones), one asserts independence that
+does not hold, and one is honestly logged as unresolved and is now resolvable.
+Only a single pair is declared on both sides, which is what SCHEMA asks for and
+what stops a reviewer meeting the undeclared side first from mistaking a
+relation for an absence.
+
+The declarations found, by cluster:
+
+- **Uniacke RPS24 hypoxia**, four documents: PRO-288, PRO-302, PRO-307,
+  PRO-308, PRO-317. The fullest set in the file.
+- **Magadi RPS24 neurodegeneration**, preprint and journal: PRO-282 (with an
+  explicit orchestrator action about the bibkey), PRO-283, PRO-293. **The only
+  pair declared from both sides.**
+- **Kerry RPS24 autophagy**, preprint and journal: PRO-281.
+- **Chung RPS24**, three documents: PRO-285, PRO-287 — all on the third paper.
+- **CCSB isoform interactome**, `PMC5591010` against `PMC11014633` and
+  `62346183`: PRO-116, PRO-117, PRO-118, PRO-122, and LEAD 15 and LEAD 21.
+- **ncORF consortium**, `PMC13010147` against `bio_dd6f4fc16e2a`: PRO-185; and
+  `PMC10721188` against `bio_dd6f4fc16e2a`: PRO-193, the only declaration in
+  the file that cites the byline line it was read at.
+- **Deep proteome against ribosome profiling**, `PMC10713452` against
+  `54701898`: PRO-215, a record whose entire purpose is the authorship overlap.
+  It is correct: Weatheritt and Blencowe are on byline L3 of `PMC10713452`, and
+  PRO-215's own route to the other side — the reference entry at `PMC10713452`
+  L172 — is better evidence than the metadata field. LEAD 23 extends it.
+- **Sheynkman long-read proteogenomics**, `PMC12047184` against `PMC8892804`:
+  PRO-386.
+- **Mayr 3'UTR**, `33834255` against `PMC4697748`: PRO-279.
+- **Across chapters**, LEAD 27 and PRO-201 both declare the shared laboratory
+  with the chapter 12 records, and PRO-205 and PRO-211 name their chapter 12
+  counterparts.
+
+### Negative declarations, each checked rather than assumed
+
+| record | declaration | verdict |
+|---|---|---|
+| PRO-177 | "The two papers share no authors" (`bio_68c4bad06c08` vs `PMC7156646`) | **holds**; both bylines read, no overlap. Qualified: both affiliation blocks name the MDC Berlin (finding 4) |
+| PRO-201 | "the two papers share no authors" (`PMC5836368` vs `PMC10713452`) | **holds**; both bylines read, no overlap |
+| PRO-226 | "share a dataset but not authors or laboratory" | **holds**; both bylines read |
+| PRO-157 | "by a group sharing no authors with it" (`PMC6114036` vs `PMC11014633`) | **holds**; both bylines read |
+| PRO-362 / PRO-366 | "a different laboratory" / "an unrelated laboratory" | **holds**; both bylines read, no shared name, and the affiliation blocks are Academia Sinica Taipei (`PMC12976096` L4) against Freie Universität Berlin and the MDC (`PMC7392665` L4-L5) |
+| PRO-376 | "by a laboratory unconnected with the chapter's partition" | **holds** against `PMC12047184`; see finding 10 for the undeclared Burge link |
+| PRO-380 / PRO-381 | "the Ciona result in PRO-381 is an independent voice on the same side of the dispute" | **holds**; `PMC3250501` and `103512582` share no name in either matrix. `103512582` is abstract-only, so its side is metadata |
+| PRO-383 | "the independent version of the chapter's own observation" | **holds**; `PMC13136898`'s only name match anywhere is the declined Shrestha one, and it shares no name with `PMC12047184` or `PMC8892804` |
+| PRO-215 | "The pairing that does share no authors is PRO-030 to PRO-032 against PRO-033 to PRO-037" | **holds** on authorship: `PMC7156646` and `PMC10713452` share no name. PRO-215 already qualifies it methodologically via PRO-164 |
+| PRO-178 | "by a group that authored none of the five" | true as written, **answers the wrong question**: finding 4 |
+| PRO-219 | "whether these are the same authors as PRO-218 was not established from anything read" | **stale**: now established, finding 1 |
+| PRO-385 | "An earlier and independent examination" (claim), "the dissenting independent voice" (note) | **fails**: finding 1 |
+
+## Overlaps I judged to carry no consequence, and why
+
+Stated in full, because deciding that an overlap carries nothing is what keeps
+the chapter from auditing bylines for their own sake. In a field this size a
+shared mid-list name is near-constant and a constant carries no information.
+The test applied: does any record set the two documents side by side, as
+corroboration, as a comparison, as a replication, or as a standard against a
+judged project?
+
+**Three that are not overlaps at all, resolved at the bylines.** Each was a
+pair in the metadata matrix and is not one:
+
+- `PMC13136898` / `PMC6961840`: **Ruben Shrestha** (Carnegie Institution, plant
+  proteomics) against **Rajani Shrestha** (Stanford). Different people.
+- `PMC4965872` / `PMC5836368`: **Xi Wang** against **Xiaojing Wang**.
+- `PMC6158760` / `PMC8563012`: **Meeyeon Park** against **Madeline Park**.
+
+These three are the reason the byline pass was worth running, and the first one
+matters most, because PRO-383 presents `PMC13136898` as "the independent
+version of the chapter's own observation" and the metadata match was the only
+thing that could have cast doubt on it.
+
+**Six matches I decline because no byline exists to discriminate them.**
+`103512582` / `18635717` on "Roe, B. A. / Roe, B."; `119260823` / `18635717` on
+"Guigo, R. / Guigó, R."; `177026896` / `18635717` on "Lee, C. Q. / Lee, C. M.",
+where the middle initials differ; `18635717` / `bio_7cb3e4f0b587` on "Nguyen,
+D. Y." against the byline "Daniel Nguyen", where the middle initial again
+differs; `38825505` / `PMC4299517` on "Zhang, J. / Jiajing Zhang"; and
+`18635717` / `PMC11014633` on "Li, G. / Guangyuan Li". In every case one side
+is `18635717` or `38825505`, abstract-only, and the match is one mid-list name
+in a consortium roster. **Marked as surname-plus-initial matches and nothing
+more**, on the chapter 10 precedent where a reviewer correctly declined a
+single-initial match on a common surname. The same goes for `18635717` /
+`PMC13010147` on Kellis: byline on one side, a 174-name roster entry on the
+other, and nothing in the records pairs the two documents.
+
+**`P62847` / `P62849` on "UniProt Consortium".** Not a person. Two UniProt
+entries for the human and mouse protein, curated by the same body by
+definition. The live question about those records is the one notes-ch11.md
+raises — whether to cite them publicly at all — and it is not an independence
+question.
+
+**`18635717` / `PMC8563012` on Kerwyn Casey Huang and Qiqing Li, and the
+consortium rosters generally.** These appear only because `PMC8563012`'s byline
+carries the full 162-name Tabula Sapiens roster its metadata contracts to a
+token. Roster membership on a tissue atlas is not involvement in the result
+either paper is cited for: `PMC8563012` is cited at PRO-063 to PRO-065 for
+RPS24 splicing by tissue compartment and `18635717` at PRO-357 for gene-level
+RNA-protein discordance, and nothing pairs them. This is also the chapter 10
+defect's own shape — three authors of one consortium paper on other cited
+papers — and here it does not reach a finding.
+
+**`119260823` with the two consortium papers and `PMC11014633` on Frankish and
+Orchard.** Annotation and curation staff appear on a great many annotation
+papers; this is the near-constant the standard warns about, and no record sets
+the 2007 ENCODE paper beside any of the three.
+
+**`PMC13010147` / `PMC4298651` and `bio_dd6f4fc16e2a` / `PMC4298651` on Martin
+and Vizcaíno.** Byline-confirmed and institutionally confirmed, and still
+carrying nothing, because PRO-210 uses `PMC4298651` for a search-space count
+that no record weighs against the ncORF peptide evidence.
+
+**`bio_68c4bad06c08` / `bio_dd6f4fc16e2a` on Calviello and Ohler**, and
+**`PMC11155197` / `PMC13010147` and `PMC11155197` / `bio_dd6f4fc16e2a` on
+Thomas F Martinez.** All real and byline-confirmed on both sides. Ranked as
+table lines because a 43-name consortium byline is weak evidence of a shared
+interest in any particular result, and the consequential version of the
+`PMC11155197` independence question is about its own data and its own prior
+tool use, which is finding 4.
+
+**`29785618` / `bio_dd6f4fc16e2a` on Ingolia; `PMC12207440` / `PMC5995920` and
+`PMC12686416` / `PMC5995920` on Bin Tian; `103387344` / `PMC3045584` on Tompa
+and Kalmar; `119260823` / `PMC3045584` on Hegyi; `38825505` / `PMC13010147` on
+Gerstein and Rozowsky; `PMC3250501` / `PMC3847777` on Burge; `PMC4965872` /
+`PMC7392665` on Wei Chen.** All real to the extent stated in finding 10, none
+bearing on a sentence any record currently writes. Recorded so a later pass
+that does pair any of these documents knows.
+
+**The GSE72064 reuse between ORQAS and RiboTxAlign.** Real shared input, no
+shared authors, no record pairing them.
+
+## What I could not settle
+
+- **Thirty of the eighty documents have no byline in this corpus**, so every
+  overlap resting on them rests on the Crossref-resolved metadata field unless
+  a reference entry elsewhere corroborates it. Finding 1 is now partly on
+  documents (Tress on `119260823` from `PMC3045584` L138; the full list of
+  `55651774` from three documents) and partly not (Valencia on `119260823`;
+  `67740653`'s own byline). Finding 3 rests on metadata for the `62346183`
+  half, and no document read here names its author list.
+- **Whether the three preprint-versus-journal author-list differences are
+  additions or corrections.** `bio_dd6f4fc16e2a` gained 21 names,
+  `PMC11014633` gained 5 and lost 1, `bio_ea2f2a326e66` gained 8 between the
+  text read and the Crossref record. The published bylines are not held here,
+  so I cannot say whether Baranov became an author of the journal version after
+  being thanked in the preprint, which is the natural reading, or whether
+  Crossref is wrong. Every pair depending on one of those names is flagged
+  rather than asserted.
+- **Whether `62346183` and `PMC11014633` are the same laboratory** rather than
+  overlapping author groups at one centre. `PMC11014633` names CCSB at
+  Dana-Farber; `62346183` is abstract-only with no affiliation block. And no
+  document in this corpus maps an individual author to an individual
+  affiliation line or designates a corresponding author, so **every
+  institutional statement in this file is about the affiliation block as a
+  whole, and the "same people" step is this project's reading, not the
+  document's.**
+- **Whether "Rodriguez, J. M." on `67740653` is the APPRIS papers' "Rodriguez
+  JM".** A surname and two initials on a common surname. Finding 2 does not
+  need it and I do not assert it.
+- **Whether `Spirohn, K.` and `Kerstin Spirohn-Fitzgerald` are one person.** A
+  hyphenated-surname variant with the same first initial across two CCSB
+  papers. Likely, not asserted, and finding 3 does not need it.
+- **Whether `PMC11155197`'s five tools include any whose authors co-author
+  Martinez outside the two consortium papers.** I read the five reference
+  entries and the byline and found the ORFquant link only. A wider check needs
+  author lists this corpus does not hold for the RibORF, Ribo-TISH and RiboCode
+  papers.
+- **Shared input data for the 25 abstract-only documents and the three
+  bylineless preprints.** An accession grep cannot reach an abstract, so the
+  negative for `62346183`, `67740653`, `119260823`, `18635717`, `177026896`,
+  `39616461` and the rest is "not checkable", not "none". One loose end inside
+  this: `bio_0f3300f277ba` L62 acknowledges the GTEx project, and PAQu's
+  estimates (PRO-345 to PRO-350) are over 103 brains; whether that material
+  overlaps `18635717` or `bio_68a8e7ff6c37` I did not establish.
+- **A full pairwise affiliation matrix.** 50 documents carry an affiliation
+  block, usually from L4. I read the block of every document named in a finding
+  or in a negative declaration, and report institutional overlap where I found
+  it. I did not compute the full matrix, because without an
+  author-to-affiliation mapping a shared institution line between two
+  forty-author papers is weaker evidence than a shared byline name and would
+  generate exactly the noise this pass exists to reduce.

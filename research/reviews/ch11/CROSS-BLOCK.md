@@ -116,9 +116,16 @@ PRO-288's note names only PRO-287, not the two records on the lung paper.
 byte-identical quote span, and state the same two findings.** Undeclared on both
 sides, and in different blocks.
 
-It is worse than the first duplicate because **PRO-385's own wording calls the
-paper "An earlier and independent examination".** A chapter citing both would
-present one paper as two assessments, one of them labelled independent.
+**My reading of why it is worse was wrong, and the reviewer that found the
+duplicate also corrected me.** PRO-385's wording does call the paper "an earlier
+and independent examination", but its note scopes "independent" to a different
+paper, which shares no author with it, and three other records use the word the
+same way. So the word is not the defect.
+
+**The real consequence is worse and is already in the file.** The chapter's own
+notes file uses PRO-158 in one section and PRO-385 in another as a separate
+voice. **So the chapter is already set up to cite one abstract twice as
+corroboration**, and because both records share a bibkey, no gate sees it.
 
 ## The label swap, written down so a corrections pass cannot reverse it
 
@@ -142,3 +149,49 @@ working from one document would reintroduce the error.
 A benchmark offered as a neutral third-party comparison thanks, in its
 acknowledgements, the second author of the rival tool it compares against, for
 advice on running one of the compared tools. Readable on the line, so promotable.
+
+
+# Two illegitimate overlaps, each found independently by two reviewers
+
+Both pairs are cross-block, which is why they survived seven single-block
+reviews until two reviewers happened to hold a side each:
+
+| records | document, line | overlap | state |
+|---|---|---|---|
+| PRO-158 / PRO-385 | 119260823 L1 | byte-identical, 126 bytes | undeclared on both |
+| PRO-218 / PRO-352 | 67740653 L1 | one contained in the other, 79 bytes | undeclared on both |
+
+Every other multi-record line in the file is substantively disjoint and
+therefore legitimate. The defect in those is declaration, not double counting:
+one trio declares on one side only, six pairs are one-sided, and one line
+carries six records with twelve of fifteen pairs undeclared.
+
+# PRO-005 is cheaper to fix than I told two reviewers
+
+I described this as an inference needing two bylines. It is not. **The
+attribution is on the record's own cited line**: the source says "similar trends
+as compared to **our** GENCODE analysis", and PRO-005's claim renders that as
+"the annotation-derived analysis".
+
+One word turns a self-comparison into an outside one. So it is a kind-1 missing
+fact, anchorable where the record already points, not a judgement requiring a
+byline comparison.
+
+The dependence is also stronger than the record built to declare it says: the
+same paper states that the data were analysed with a pipeline the authors
+previously developed, which is a shared method and not only shared people.
+
+# What is now established about chapter 11, seven blocks in
+
+**No claim figure is wrong anywhere in 316 records.** Every reviewer checked and
+every reviewer reported the same thing. The two `number wrong` verdicts in the
+last block are a correct pair of figures attached to the wrong comparison arm,
+and a proportion that exists only in a note. That is the sixth chapter where
+this holds.
+
+**Six reviewers disclosed truncating a corpus read against instructions**, and
+in at least three cases the truncation produced a finding that the whole line
+then destroyed. One reviewer's wrong finding about a figure caption became a
+better finding about a methods line once read whole. The count of wrong
+conclusions from truncation in this project is now well past nine; the useful
+number is that every single one was caught by the agent that made it.
