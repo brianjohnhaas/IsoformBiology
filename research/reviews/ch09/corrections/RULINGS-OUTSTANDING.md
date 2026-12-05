@@ -1,0 +1,77 @@
+# Chapter 9: what the corrections pass could not fix
+
+Written 2026-12-04 from the corrections agents' hand-backs. Each item needs a
+decision plus a source read, so none was guessed at.
+
+## 1. Five pairs whose quotes actually overlap
+
+SCHEMA was widened today to let two records share a `(doc_id, lines)` anchor
+when the line is long enough to hold two findings, **on the condition that the
+quotes do not overlap**. One reviewer reported that all ten pairs in its range
+met that condition. Extended past its inventory, five pairs do not, and these
+were found by comparing offsets in the line text rather than by reading the
+records:
+
+| pair | document, line | relation |
+|---|---|---|
+| CAT-217 ↔ CAT-359 | PMC4339237 L39 | **identical** spans |
+| CAT-214 ↔ CAT-362 | PMC4062061 L53 | **identical** spans |
+| CAT-214 ↔ CAT-131 | PMC4062061 L53 | overlapping |
+| CAT-216 ↔ CAT-367 | PMC4502323 L45 | CAT-216's **nested inside** CAT-367's |
+| CAT-181 ↔ CAT-378 | PMC10614308 L43 | nested, and the same two biotype counts |
+| CAT-173 ↔ CAT-379 | PMC8501603 L44 | CAT-173's **contains** CAT-379's, same threshold |
+
+Two of these are identical spans, which is double counting by any reading of
+the rule, not a borderline case.
+
+**The decision rule, which still needs applying per pair.** If the two records
+state genuinely different findings, re-slice one quote to a non-overlapping span
+of the same line, which is what the rule asks for and what the other ten pairs
+already do. If they state the same finding, drop one and point the survivor at
+whichever chapter owns it. Do not resolve this from the records alone: the line
+has to be read, because whether two findings are different is exactly the thing
+a record's own claim sentence can be wrong about.
+
+Note that CAT-181/CAT-378 carrying the same two biotype counts and
+CAT-173/CAT-379 the same threshold both look like the same finding twice.
+
+## 2. Anchor declarations owed by records outside the corrected ranges
+
+SCHEMA now requires **both** sides of a shared anchor to declare it, because a
+reviewer meeting the undeclared side cannot tell a legitimate pair from a double
+count, and that is what cost four reviewers their time. One agent added the
+declaration to all 34 records in its own range. These sides are still
+undeclared and sit in other ranges: CAT-032, CAT-038, CAT-039, CAT-043,
+CAT-044, CAT-115, CAT-120, CAT-146, CAT-323, CAT-355, CAT-356, CAT-360,
+CAT-361, CAT-368.
+
+## 3. Three facts demoted from claims, with nowhere yet to go
+
+The caption ruling removed these from their claims. A reviewer may not write
+`leads`, so they are parked here with the lines that hold them, and a research
+pass should make each a `leads` entry or re-anchor it to body text:
+
+- CAT-219's 100-base read length, `PMC8501603` L81, Figure 2 legend.
+- **CAT-180's readthrough-loci exclusion, `PMC9825462` L90**, which no reviewer
+  caught and which the legend is the only place in that paper to state.
+- CAT-181's scaffold-inclusive counting region, `PMC10614308` L37.
+
+## 4. Two readings that could not be checked, and were scoped rather than written
+
+A corrections agent declined to write a note from a reviewer's reading when its
+own grep could not find the statement. Both are now scoped in the record to say
+the claim is unanchored and must be re-derived:
+
+- That one annotation release comes out close to another on genes common to all
+  three annotations, and was worst in every microarray comparison. The lines
+  that would support it are not the ones the record cites.
+- That a consortium's methods discarded ORFs already annotated as protein-coding
+  before its catalogue was formed. A within-document grep found no such
+  statement, so the note is scoped to what the cited line does support.
+
+This is the right instinct and worth recording as the convention: **a reviewer's
+"source says" sentence is a pointer to a line, never text to paraphrase.** The
+same agent found it had reproduced reviewer paraphrase in about twenty notes and
+source wording in six on its first pass, caught it with a six-word shingle check
+against the lines, the reviews and each record's own stored quote, and reworked
+all of it. Every corrections pass from here runs that check on itself.
