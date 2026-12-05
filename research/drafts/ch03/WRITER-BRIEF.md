@@ -124,3 +124,59 @@ level the plan specifies. Then hand back:
 - any place two records conflict in a way the prose could not resolve;
 - **any place this brief disagrees with the plan**, which is information the
   orchestrator needs.
+
+# Added after the first writers reported, each from something they found
+
+## The do-not-touch list, as the plan actually has it
+
+`sec-flm-dose`, `sec-apicomplexan-regulators`, `sec-trend`, `sec-one-organism`,
+and the closing sentence of `sec-comparisons`. **Those are the five.** The
+orchestrator told one writer its section was on this list when it was not; what
+the plan protects inside that section is a table and its caption. **Read your
+own entry in the rewrite-or-lift table and believe it over any brief.**
+
+## Measure a cut before taking it, and only take it if your entry names it
+
+The plan's closing length discussion offers passages the author *could* cut. A
+section entry **instructs**. These are not the same, and the orchestrator
+relayed one as the other: a figure of "about 150 words" named in the length
+discussion, against a section entry that said "heading only". The writer
+measured the passage and found barely half that genuinely available, the rest
+being either a record's only sentence or a bound the plan protects.
+
+**So: if a cut is not named in your section entry, treat it as the author's
+option, report what you measured, and leave the text.**
+
+## Two word counts disagree, and neither is wrong
+
+`scripts/wordcount.py` **excludes table and caption lines**; the plan's budgets
+were measured by line range and **include them**. One section differed by 71
+words for that reason alone. Reconcile like for like before reporting an
+overshoot, and say which measure you used.
+
+## Articles are exempt from the heading first-word rule
+
+`check_style.py` sets `HEAD_FIRST_WORD_MAX = 3` but exempts "the", "a" and "an"
+(`HEAD_ARTICLES`, line 54). So a fourth heading opening with "An" is legal. The
+Wh-opener cap of two is **not** exempted and is already spent.
+
+## An instruction that cites a count no record makes is not writable
+
+The orchestrator told one writer that the resistance-gene material spans six
+plant families with five of seven tests in transgenic tobacco. **No record
+counts plant families or tabulates assay hosts**, and the records contradict the
+host count: one gene is tested in *Medicago*, one transgene in flax, and most of
+the sources are abstract-only and name no host. The writer wrote nothing and
+said so, which was right.
+
+**A count in a brief is not a record.** If you cannot find it in your input,
+it does not go in the book, however reasonable it sounds.
+
+## Do not promote a secondary's objection into the book's voice
+
+The same brief said "the negative cases rest on transient expression". One
+record shows otherwise: a negative result from a **stable** intronless transgene
+in flax. What the records support is narrower, that a 2014 review holds the
+transient-assay objection against both negatives. **Write whose objection it
+is.** The writer did, and that is the difference between a sentence the book can
+defend and one it cannot.
