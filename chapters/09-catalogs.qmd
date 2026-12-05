@@ -12,251 +12,1517 @@ one. Depth alone could inflate reference transcript sets by millions of models,
 so the decision facing every catalogue is editorial rather than technical
 [@monzo2025challenges].
 
-## MANE and APPRIS: one transcript per gene {#sec-mane}
+## Catalogue size is a policy choice {#sec-per-gene-counts}
 
-Clinical reporting needed a default transcript and had none. MANE Select names
-exactly one representative transcript per human protein-coding gene, identical
-in exon structure between Ensembl/GENCODE and RefSeq [@morales2022mane].
+A catalogue's size is the output of a policy, and the policy is written down. At
+coding loci GENCODE release 7 held 140,066 annotated alternative transcripts
+[@harrow2012gencode]. The contemporaneous UCSC geneset held 66,612 and RefSeq
+38,157, and not all GENCODE models are full length. On the same line that
+project reports 89 per cent of RefSeq coding sequences matching exactly in all
+three. It explains that by Ensembl's and UCSC's automatic pipelines taking
+RefSeq cDNA as input. Agreement resting on a shared input is not corroboration.
+Still, 33,977 GENCODE coding transcripts fell in neither of the other two sets.
+That paper names no release for either set it was compared against.
 
-When the two annotation groups
-first compared their independent choices, they agreed on the same transcript
-for only 14 per cent of protein-coding genes [@morales2022mane]. By the June
-2021 release MANE had a Select transcript for 97 per cent of human
-protein-coding genes, 18,584 of them, including every gene on the ACMG
-secondary-findings list [@morales2022mane].
+A project can do the same to itself. The first CHESS release raised the
+protein-coding transcript count from RefSeq's 127,718 to 266,347, about 13.1
+isoforms per protein-coding gene [@pertea2018chess]. Its third release requires a
+valid open reading frame at every protein-coding locus, treats anything else as
+transcriptional noise, and lists about five transcripts per protein-coding gene
+[@varabyou2023chess3]. In the releases that paper compares, RefSeq's shortest
+human protein is the 25-amino-acid ribosomal protein RPL41. GENCODE holds 1,259
+protein isoforms shorter than that, and CHESS holds 14.
 
-The exception was designed in from the start. MANE Plus Clinical exists for the
-small set of loci where pathogenic variants fall on exons the Select transcript
-omits, and at first release covered 55 genes [@morales2022mane]. That set
-grows as pathogenic variants accumulate, reaching 64 transcripts by release v47
+None of this is a disagreement about biology until each rule is stated. The
+fullest statement belongs to that catalogue's first release, which assembled
+over 30 million distinct transcripts from thousands of GTEx samples at some
+700,000 genomic locations [@pertea2018chess]. Of those locations the authors
+judged about 42,000, six per cent, to be functional gene loci.
+
+## CHESS discards most of what it assembled {#sec-what-counts-as-noise}
+
+The judgement came from a stack of thresholds rather than an assay. Assembly
+across the GTEx samples produced 30,467,424 transcripts, 62 per cent of them
+single-exon [@pertea2018chess]. Models already matching RefSeq or GENCODE were
+kept, as were those carrying protein-coding evidence. The rest had to appear in
+at least ten samples at a mean TPM of 1 or more, or exceed a TPM of 13.87.
+Further rules removed retained introns and all but the ten most abundant novel
+models at a locus.
+
+One rule did most of the work. Among assembled transcripts overlapping nothing
+annotated in either reference, only 2.7 per cent carried even one intron. The
+intronless ones went out as noise or pseudogenes unless highly expressed with a
+candidate coding sequence. What survived is published as a gene count of 42,611
+genes, against 36,082 in RefSeq. For a transcript unique to the catalogue, those
+authors say the primary evidence of function is its presence in the GTEx data,
+with further evidence possibly required.
+
+The coding half of the judgement was made by domain homology. A screen on
+structure, length, homology and repeat overlap left a candidate set
+[@pertea2018chess]. Everything in it without a Pfam or NCBI conserved domain hit
+was then discarded. That left 317 transcripts, clustered into 224 candidate new
+protein-coding genes. Confirmation from outside was rare: unmatched mass spectra
+from 30 human tissues and cell types yielded peptides supporting four of those
+224.
+
+The third release brought in predicted structure, ColabFold running on 194,780
+proteins from a loosely filtered superset of the same assemblies
+[@varabyou2023chess3]. Successive rules on score, length and duplication ended
+with 11,225 transcripts added. That catalogue keeps everything it judges
+non-functional out of its primary database, and faults others for carrying such
+models with no warning tag, because they confuse analysis software and
+mislead. The sentence making that case says the authors have described the
+problem themselves. What it cites is a transcriptional-noise measurement whose
+three authors are this catalogue's first author and its last two, and
+@sec-surplus-models reads it.
+
+The same group says the classification can be wrong. Transcripts treated as noise
+in the catalogue they simulated from might be rarely expressed functional
+isoforms [@varabyou2021noise]. They argue their abundance conclusions would hold
+even so.
+
+## What a transcript must show to get in {#sec-admission-rules}
+
+Set side by side, the published rules test evidence and completeness rather than
+biology. GENCODE grades a model by how it was made. Level 1 is hand-built and
+confirmed by RT-PCR-seq, or a pseudogene three separate strategies agreed on
+[@harrow2012gencode]. Level 2 lacks that confirmation, and level 3 is a
+prediction from Ensembl's automatic pipeline. In release 7 the three levels held
+9,019, 118,657 and 33,699 transcripts, so the confirmed level was much the
+smallest, and those counts are not current. The pseudogene rule made agreement
+between three separately produced sets the test, at a 50 bp overlap, and the
+7,183 all three agreed on were tagged level 1.
+
+RefSeq's rule is completeness rather than abundance: a coding region must look
+full length, a transcript at least nearly complete, and fragments stay out
+of the database [@pruitt2012refseq]. At release 49, 92.5 per cent of human
+protein-coding transcripts carried a curated status of validated or reviewed.
+That share covers one part of the database only, since the model records lie
+beyond those status codes' reach, so it does not contradict
+@sec-gencode-refseq's model share. The GENCODE capture long-read
+project made full length a pass-or-fail test, demanding independent support at
+both ends [@lagarde2017cls]. On the human capture data that gave 65,736
+full-length models.
+
+In release 7 roughly 62 per cent of protein-coding loci carried a polyA site,
+the narrower of the two features GENCODE counts [@harrow2012gencode]. At
+the 5' end about 65 per cent of the start sites annotated in that release
+overlapped no CAGE tag cluster. That is a rate of missing support over annotated
+start sites. Those authors put it down to the narrow tissue coverage of the CAGE
+set. The two percentages count different things in opposite directions.
+
+A readthrough transcript needs to look full length, with two independent lines
+of evidence behind it. RefSeq held 120 such loci at that release, out of
+358 carrying a readthrough association of any kind [@pruitt2012refseq]. Manually
+created lncRNA records are preferred at three or more exons, a shorter structure
+needing other evidence instead, with histone marks and polyA-seq data named for
+placing a transcript's ends [@oleary2016refseq]. At the
+time of that 2016 report RefSeq held more than 540,000 eukaryotic lncRNA records,
+more than 6,700 of them curated and only a few hundred functionally
+characterised.
+
+PhyloCSF runs against each new human and mouse GENCODE release, feeding candidate
+lists to annotators, and one targeted mouse pass yielded 64 new protein-coding
+genes [@frankish2021gencode]. No denominator is given for how many regions were
+reviewed. CHESS 3 reduces its rule for coding loci to one test: every transcript
+must carry a valid open reading frame matching the protein it is said to encode,
+anything else counting as transcriptional noise [@varabyou2023chess3]. A second
+filter removes predicted proteins shorter than one fifth of the longest at their
+own locus. That a severely truncated protein is very unlikely to work is stated
+rather than tested.
+
+## A biotype is a decision about the evidence {#sec-biotypes}
+
+Labelling runs in a fixed order, and the order is what decides the count. Structure is settled first, the locus is placed
+in one of three broad classes, and only then are finer
+transcript-level labels attached, as an attempt to say what the transcript does
+[@harrow2012gencode]. The functional label is the last and least certain step.
+Genes are not labelled directly: a locus counts as protein-coding if it holds
+one protein-coding transcript, so one label can change the gene's class
 [@mudge2024gencode].
 
-Those authors also pre-empted the obvious misreading. Picking one transcript
-per locus is not a claim that a gene's biology reduces to that transcript, and
-tissue- and development-specific isoform diversity is outside the set's scope
-[@morales2022mane].
+What a label often records is what the evidence could not settle. GENCODE states
+that an incomplete structure makes the biotype hard to call
+[@mudge2024gencode]. The same
+passage reports that a truncated three-prime untranslated region can make a whole
+gene read as unexpressed under poly-A primed quantification. That sentence closes
+with a numbered reference and gives no count of affected models, so the cost is
+cited and not measured.
 
-APPRIS reaches a single principal isoform by a different route, from protein
-evidence rather than expression: mapped structures, functional domains,
-conserved residues and cross-species alignment [@rodriguez2021appris]. The two
-routes largely converge, agreeing for over 97 per cent of coding genes, though
-not independently, because APPRIS principal isoforms are themselves an input to
-MANE Select curation [@rodriguez2021appris].
+Protein-coding genes with a loss-of-function mutation in the reference had been
+annotated as polymorphic pseudogenes, and from release 40 they are protein-coding
+instead [@frankish2023gencode]. The trigger was the pangenome, where one gene
+exists as functional and non-functional alleles across assemblies.
+
+RefSeq files some transcripts as non-coding on grounds it offers as examples, a
+likely nonsense-mediated decay problem among them. In that 2012 report 1,134 of
+its non-coding transcripts sat at 797 loci it classifies as protein-coding
+[@pruitt2012refseq]. Per-biotype counts for a named release come from CHESS 3,
+arguing for its own valid-ORF rule: 33,750 GENCODE transcripts tagged retained
+intron and 20,933 tagged nonsense mediated decay at protein-coding loci in
+release 41 [@varabyou2023chess3]. Those are one catalogue's recount of another,
+and @sec-annotation-growth's release tables count transcripts by the gene's
+biotype instead.
+
+## Ribo-seq ORFs stayed out of the reference {#sec-translation-evidence}
+
+A consortium led by the annotation projects, read here as a preprint, gives two
+doubts behind keeping ribosome profiling out of reference catalogues:
+whether a translated open reading frame recurs in another experiment, and whether
+it does anything in the cell [@mudge2022riboseqorfs]. Those authors call the
+consequence circular, because leaving the frames unannotated prevents the
+research that would resolve either doubt.
+
+Annotation status fixed the catalogue's size before any evidence test ran. Remapping
+every reported frame onto the Ensembl release 101 transcriptome of August 2020
+set aside 1,767 that mapped to no transcript there. A further 423 overlapping
+pseudogenes and 560 lying in frame inside an annotated coding sequence were
+excluded. Collapsing near-identical variants then left a working set of 7,264.
+
+Recurrence became the criterion: a frame counted as replicated if more than one
+dataset reported it, which 3,085 of the 7,264 did. The pass rate differed sharply by class, 62.8 per cent of overlapping
+upstream frames against 12.8 per cent of downstream ones. Six such shares sit on
+that line, each over all identified frames of its own class, so they are six
+rates on six sets and not a partition of one, the studies pooled having differed
+in protocol and in the pipeline that called the frames.
+
+Replication shows only that the profiling signal is consistent. Failure to
+replicate does not make the other 4,179 false, since coverage of human cell types
+was thin. The 16-amino-acid floor for admission is a convenience rather than a
+biological boundary. Mass spectrometry was not an admission test either, the
+metadata merely recording whether the original study had reported a unique
+peptide, as it had for 424 frames. Only 75 of the 3,085 replicated
+frames, 2.4 per cent, carried a positive PhyloCSF score, which those authors
+argue is hard to read in short coding sequences.
+
+What the reference then took is counted in tens. Calling a gene protein-coding
+does not require certainty, only the judgement that coding is the most likely
+reading of the evidence. On that standard GENCODE annotated 10 frames from the
+phase I catalogue as protein-coding, with 15 more having become protein-coding
+over the preceding two years [@mudge2022riboseqorfs]. Those admissions were one
+project's own act inside a consortium effort, resting mainly on a score that the
+same sentence says shows protein evolution rather than function. A later GENCODE
+screen ran PhyloCSF over more than 230,000 novel unannotated frames, alongside
+mass spectrometry of MHC class I-bound peptides [@frankish2023gencode]. About 70
+carried strong signals of having evolved as all or part of a coding gene. Those roughly 70 led to real
+annotation changes, and that paper gives no proportion.
+
+## GENCODE grows by revision as well as addition {#sec-gencode}
+
+What this section reports is largely GENCODE's account of GENCODE. The human
+and mouse annotation began with curators working locus by locus along each
+chromosome, and became project-based only once that first pass was finished
+[@mudge2024gencode]. Long reads arrived by targeted capture sequencing and a
+supervised workflow, TAGENE, built so that machine-generated models could reach
+close to manual-curation quality at scale, which is the aim the project set
+[@mudge2024gencode]. No agreement rate against manual curation was found in the
+literature read here, and the measured audits of curation are in
+@sec-curation-audit.
+
+Capture brought in lncRNA models in quantity, over 140,000 new human and
+132,000 new mouse ones, which the project calls roughly three-fold and six-fold
+increases [@mudge2024gencode]. The vast bulk first appear in v47 for human and
+M36 for mouse [@mudge2024gencode]. Its own summary of two years of releases
+puts growth in lncRNA, with protein-coding counts moving only incrementally and
+over 37,000 existing human and mouse models modified [@mudge2024gencode].
+
+The coding side is permissive by design. The project generally tags an
+alternative transcript as coding when translation of it is mechanistically
+plausible [@mudge2024gencode]. It is therefore confident about which genes are
+protein-coding, and much less so about which isoforms are [@mudge2024gencode].
+GENCODE Primary takes every MANE Select and MANE Plus Clinical transcript plus
+a minimal computationally selected remainder [@mudge2024gencode]. For now it
+considers only full-length protein-coding transcripts, it averaged two
+transcripts per protein-coding gene in its first human release, and it is to
+become the browsers' default [@mudge2024gencode]. Ensembl's own report has it
+there already, the default across its tools from release 114 rather than the
+comprehensive set [@yates2025ensembl]. Release 115 then carried about 121,000
+new protein-coding transcripts from TAGENE, a 2.4-fold increase that those
+authors say necessitated the Primary methodology [@yates2025ensembl]. The
+default moved first, and the increase is reported for the release after it.
+GENCODE expects transcript counts in the tens to hundreds per gene to become
+normal, and states plainly that the function of many of them will be unknown
+[@mudge2024gencode].
+
+## Annotation growth is a net figure {#sec-annotation-growth}
+
+Two different quantities in this literature are both called protein-coding
+transcript counts. GENCODE's release statistics are tabulated by gene biotype
+rather than transcript biotype [@frankish2021gencode]. Human release 35 held
+154,580 transcripts at protein-coding genes [@frankish2021gencode]. That counts
+every transcript at such a locus whatever its own label, so nonsense-mediated
+decay and retained-intron models sit inside it [@frankish2021gencode]. The
+equivalent table for release 41 gave 167,599 transcripts over 19,370
+protein-coding genes [@frankish2023gencode]. By release 47 the count was
+170,270, while transcripts at lncRNA genes went from 54,291 to 191,106
+[@mudge2024gencode]. The other rule admits a transcript only when its own
+biotype is protein-coding. On ten sampled Ensembl releases that series runs
+from 79,431 at v76 to 89,374 at v109 [@page2025annotations]. Set beside
+167,599, the 89,374 reads as a disagreement about annotation size, and is a
+difference of definition.
+
+No document read for this chapter relates a GENCODE version number to an
+Ensembl release number, so the two series cannot be joined into one curve.
+Transcripts per gene against release cannot be drawn from the literature at
+all. One study that retrieved the annotation reported 87,814 protein-coding
+transcripts over 19,988 human protein-coding genes at GENCODE V40
+[@tung2022texmst].
+
+Those tables' rules sit in their captions. One report's Table 1 excludes
+readthrough loci spanning more than one protein-coding gene
+[@mudge2024gencode]. It prints no transcript count for the pseudogene, small
+RNA and IG/TR biotypes [@mudge2024gencode]. The release 41 table states the
+same readthrough exclusion [@frankish2023gencode].
+
+Counted one way, a total can rise while the models under it come and go. Across
+ten sampled Ensembl releases, RNA isoform annotations rose from 194,305 in v76
+to 252,798 in v109 [@page2025annotations]. Meanwhile 2,091 annotations present
+in both the 2019 and 2021 releases were no longer present in 2023
+[@page2025annotations]. The protein-coding-biotype subset grew more slowly and
+lost models too [@page2025annotations]. At the gene level the series is not
+even monotonic: annotations rose by 1,792 in 2015 and fell by 2,505 in 2016
+[@page2025annotations]. Of the gene bodies present in both the 2019 and 2021
+releases, 149 were absent from 2023, which those authors read as a drop or an
+identifier change [@page2025annotations]. The 2014 and 2015 annotations were
+recounted with their alternative contigs excluded, so the early endpoint is
+these authors' figure [@page2025annotations]. All three series come from one
+report by five authors at a single university [@page2025annotations].
+
+GENCODE's early releases lost protein-coding loci rather than gaining them. The
+project reported its protein-coding locus count decreasing significantly
+between releases 3c and 7 [@harrow2012gencode]. It attributed that almost
+entirely to removing poorly supported automatic models, 1,004 of them between
+3c and 3d alone [@harrow2012gencode]. One paper carries a transcript count
+across the early releases, and gives two values for its first release
+[@jalali2016gencode]. Its introduction has 83,725 transcripts, on the authority
+of earlier reports, and its results 87,852 from its own integration of the
+release files [@jalali2016gencode]. Over the first 24 releases that count grew
+to 199,005, of which 79,865 were protein-coding [@jalali2016gencode].
+
+## Deletion and reassignment between releases {#sec-churn}
+
+In GENCODE, deletion is routine rather than exceptional. One audit of the
+release files found an average of 2,160 transcript annotations removed at each
+update [@jalali2016gencode]. The largest cull, V20 in 2014, dropped 11,410 of
+them [@jalali2016gencode]. Of 251,614 transcript models appearing in any of 24
+releases from 2008 to 2015, 54,840 kept their annotation in every version
+[@jalali2016gencode]. That paper neither defines that consistency further nor
+decomposes the remainder, and its own first release held 87,852 models
+[@jalali2016gencode].
+
+Labels move both ways and sometimes reverse. Of 10,718 transcripts that crossed
+between the protein-coding and lncRNA labels, 6,560 moved out of protein-coding
+and 5,463 moved the other way [@jalali2016gencode]. Among them, 688
+protein-coding annotations returned to protein-coding after a spell as lncRNA
+[@jalali2016gencode]. That audit's lncRNA class bundles 23 sub-biotypes, so a
+move into it is a move out of protein-coding, not a move to a long non-coding
+RNA [@jalali2016gencode]. The vocabulary moved too: 70 transcript biotypes were
+used across the releases audited, only 17 in every release
+[@jalali2016gencode]. By V24, 56,095 gene identifiers from earlier releases
+were no longer present [@jalali2016gencode]. Only 285 of them were among the
+39,777 loci then listed by the HUGO Gene Nomenclature Committee
+[@jalali2016gencode].
+
+By its 2021 report GENCODE's demotion pipeline had flagged more than 2,475
+human genes annotated as protein-coding as possible non-coding
+[@frankish2021gencode]. Of about 1,000 reviewed, 119 had been removed or
+reclassified [@frankish2021gencode]. Over the seven human releases 35 to 41 a
+stable headline count concealed traffic both ways [@frankish2023gencode].
+Ninety new protein-coding genes were annotated and 30 existing ones deleted,
+while 89 were promoted into the biotype and 63 demoted out of it
+[@frankish2023gencode]. Counted on those sampled Ensembl releases, 89
+protein-coding gene bodies carried in both 2019 and 2021 were absent from the
+2023 one [@page2025annotations]. RefSeq's pipeline-generated model records,
+with accessions beginning X, can be deleted at any time after manual review,
+while its separately maintained known subset is not governed that way
+[@pruitt2012refseq]. No comparable per-release deletion rate for RefSeq or
+Ensembl was found in the literature read here.
+
+The churn reaches the genes clinicians use. The report that sampled those
+Ensembl releases took 497 medically relevant genes that gained an isoform
+annotation between Ensembl v96 and v109, expressed above a stated threshold
+[@page2025annotations]. For 171 of them, 34.4 per cent, the new isoforms
+together carried more than 25 per cent of the gene's expression in all nine
+GTEx tissues examined [@page2025annotations]. Narrowing to isoforms that add
+protein rather than only structure does not shrink that: 184 of a different
+denominator of 452 genes, 40.7 per cent, met the same criterion
+[@page2025annotations]. At DYM, the isoform annotated between 2019 and 2023
+took 100 per cent of the gene's expression in putamen [@page2025annotations].
+It was not the primary isoform in four other tissues where it was detected
+[@page2025annotations]. The expression half of that work is a reanalysis of the
+nanopore GTEx material of @sec-gtex-long-read, 88 samples narrowed to 58 in
+nine tissues [@page2025annotations]. Where genes matched between the MANE set
+and GTEx's GENCODE V26 annotation, 14,007 carried unchanged transcript numbers
+and identifiers [@tung2022texmst].
+
+## GENCODE against RefSeq: two policies {#sec-gencode-refseq}
+
+Two references describe one genome, and a few written rules separate them.
+Where several RefSeq transcripts share a locus's first and last exon, RefSeq
+extends them all to one start and end site. GENCODE stops each model where its
+evidence stops and tags it start_not_found or end_not_found, so it ships
+truncated transcripts RefSeq would have squared off
+[@frankish2015gencoderefseq]. Comprehensive takes every transcript at a
+protein-coding gene, the NMD, retained_intron and processed_transcript
+biotypes included [@frankish2015gencoderefseq]. Basic takes only the
+protein-coding transcripts judged full length, which in that study meant a
+complete CDS with both codons identified [@frankish2015gencoderefseq].
+Ensembl's 2025 account makes Basic a filter on biotype and completeness,
+keeping one transcript per locus at every other biotype [@dyer2024ensembl].
+
+The RefSeq side was two sets the authors cut themselves, the wider not the
+curated catalogue. RefSeq NXR holds the hand-curated NM and NR entries plus
+the automatically predicted XM and XR models, RefSeq NR only the curated part
+[@frankish2015gencoderefseq]. Against RefSeq NXR at protein-coding loci on
+GRCh38, GENCODE v21's comprehensive set comes out more than three times the
+larger, Basic at roughly half that size [@frankish2015gencoderefseq]. One line
+reads those ratios as whole-set sizes, another as counts of what each set
+holds alone [@frankish2015gencoderefseq]. Neither ratio chains into the other
+either, because what belongs to RefSeq NXR alone depends on the GENCODE set it
+met. Retained-intron and processed-transcript models usually rest on truncated
+RNA evidence, so no coding sequence can be assigned with confidence, and much
+of the surplus is label rather than protein [@frankish2015gencoderefseq].
+
+Curation is not the dividing line either. In NCBI Homo sapiens Annotation
+Release 106, about 45 per cent of the transcripts at protein-coding genes were
+MODEL records from its annotation pipeline [@frankish2015gencoderefseq]. That
+share and the curated share RefSeq reports for its known subset in
+@sec-admission-rules count different subsets, neither comparable with the
+other nor in conflict.
+
+The byline of that comparison runs to eleven names over four addresses, and it
+declares no competing interests [@frankish2015gencoderefseq]. The name heading
+it heads GENCODE's own 2023 release report too [@frankish2023gencode]. Its two
+reference entries for the catalogue under test carry three names from its own
+byline, its first and last author among them [@frankish2015gencoderefseq].
+That first author is also one of three on the review
+@sec-what-a-reference-is-for cites for the chapter's framing. The paper calls
+the released set a merge of the HAVANA group's manual annotation with
+Ensembl's automated pipeline [@frankish2015gencoderefseq]. No line of it makes
+its own authors those parties. The step from printed names to one party is
+this chapter's, and this chapter takes it. The best available measurement of
+these two policies is one of the two projects scoring itself. The paper's own
+data pull the other way. Its exome-only variant set was captured with a kit
+designed against RefSeq and two other resources
+[@frankish2015gencoderefseq]. Both cohorts are European-ancestry, which
+@sec-ancestry prices, and one project's own pipeline placed the variants on
+the assembly. Which way that capture pushes the comparison is not stated.
+
+## Variant calls depend on the transcript set {#sec-variant-annotation}
+
+Swapping the transcript set and nothing else has been done twice. The first
+run annotated 80,981,575 variant calls against RefSeq release 57 of January
+2013 and against Ensembl version 69 of October 2012
+[@mccarthy2014transcriptchoice]. The calls come from 276 whole genomes
+weighted towards disease [@mccarthy2014transcriptchoice]. Ensembl offered
+208,677 transcripts of which 115,901 were used, against RefSeq's 105,258 and
+41,501, about a factor of two by this book's own division
+[@mccarthy2014transcriptchoice]. The two annotations matched on 85 per cent of
+calls overall, and on only 44 per cent of putative loss-of-function variants
+[@mccarthy2014transcriptchoice]. Those authors call that a matching rate, and
+add that neither set was restricted to exclude low-confidence transcripts
+[@mccarthy2014transcriptchoice]. Neither set is a standard here, so 44 per
+cent is no error rate for either.
+
+The shortfall is not spread evenly over the genome. Variants in non-coding RNA
+and untranslated regions fell furthest below the overall rate, exonic and
+intronic variants beat it, and no percentage is attached to any class
+[@mccarthy2014transcriptchoice]. The larger set also returned more to act on,
+more than 2,000 extra frameshift insertions or deletions and more than 1,000
+extra gained or lost stop codons [@mccarthy2014transcriptchoice]. Software is
+the other free parameter in the same design. Two programs on one Ensembl set
+matched exactly on 86.5 per cent of the variants either called exonic
+[@mccarthy2014transcriptchoice]. For loss-of-function calls that figure is 65
+per cent in the results and 64 in the discussion
+[@mccarthy2014transcriptchoice]. Those authors call the program effect the
+smaller of the two, but still wide enough to require care
+[@mccarthy2014transcriptchoice]. That work came from one university, seven
+names over three Oxford addresses, and a single-institution comparison is a fact this chapter records rather than a criticism it makes
+[@mccarthy2014transcriptchoice].
+
+The second run exchanged GENCODE for RefSeq, under Ensembl VEP version 76. Of
+the 1000 Genomes variants mapping to both sets, 3.1 per cent got different
+consequence calls under GENCODE Comprehensive than under RefSeq NXR, and 1.1
+per cent under Basic [@frankish2015gencoderefseq]. Each percentage sits on the
+denominator of its own pairing, so they may not be pooled. A variant is
+discordant when both sets annotate it and disagree, unique when only one
+annotates it at all [@frankish2015gencoderefseq]. Most of the difference sits
+in the second class. Of 1.36 million variants mapping to Comprehensive or
+RefSeq NXR, 68 per cent mapped to both, against 82 per cent of the 1.1 million
+mapping to Basic or RefSeq NXR [@frankish2015gencoderefseq]. None of those
+figures carries a geneset release. The variant methods name only Ensembl
+release 76 and the flags that pick the genesets. The pair the paper does
+print, GENCODE v21 against RefSeq Annotation Release 106, belongs to its
+transcript comparison, and its introduction numbers RefSeq as Release 67
+instead [@frankish2015gencoderefseq].
+
+A second reading of the loss-of-function class put roughly 30 per cent of
+calls in conflict between the two sets [@frankish2015gencoderefseq].
+Coding-sequence variants agreed in more than 90 per cent of cases under every
+condition tested, while non-coding and untranslated-region variants were
+discordant in up to 56 per cent [@frankish2015gencoderefseq]. The 30 per cent
+is a rate of conflict and the 44 per cent a rate of agreement. That paper's
+own line sets the two in one series, and they are not. Those authors put the
+difference down to the change of program, from Annovar to VEP, or to both
+genesets having moved [@frankish2015gencoderefseq]. They offer the result as a
+choice rather than a defect. The comprehensive set captured more
+loss-of-function, coding and splice-region variants than the fullest RefSeq
+set; the basic set gave less discordant annotation and fewer unique variants
+of those classes [@frankish2015gencoderefseq]. Their conclusions recommend, in
+the first person, the full set for finding variants that might matter
+functionally and the reduced set for simpler interpretation
+[@frankish2015gencoderefseq]. @sec-gencode-refseq has who was recommending,
+and what the exome arm was captured against. The next chapter takes up what a
+laboratory then does with the call.
+
+## MANE names one transcript per gene {#sec-mane}
+
+Clinical reporting had no agreed default transcript. The groups that built
+MANE name the absence of any agreed convention for clinical reporting and
+browser display as the reason [@morales2022mane]. Their rule is one transcript
+per human protein-coding gene, with exon sequence identical in the
+Ensembl/GENCODE and RefSeq copies so either accession stands for the other
+[@morales2022mane]. The gap being closed was measured once, on transcripts
+available in May 2018. The two groups' separately designed pipelines had
+already picked the identical transcript for 14 per cent of protein-coding
+genes [@morales2022mane]. For 73 per cent the choices differed only in
+untranslated regions, and for 11 per cent in the coding sequence
+[@morales2022mane]. By the June 2021 release, labelled MANE v0.95, a Select
+transcript existed for 97 per cent of human protein-coding genes, 18,584 of
+them [@morales2022mane].
+
+The two pipelines behind a Select transcript do not score the same things.
+Ensembl scores transcript expression, PhyloCSF constraint on the coding
+region, CDS length and agreement with the APPRIS principal and Swiss-Prot
+canonical isoforms, then takes the highest [@morales2022mane]. RefSeq Select
+instead ranks binary parameters, the top two being prior use for clinical
+reporting and coding-region conservation [@morales2022mane]. Across the
+manually curated disease-associated genes reviewed, the MANE Select accession
+matched both the most-used ClinVar transcript and the gnomAD v3.1.1 canonical
+for 62.3 per cent [@morales2022mane]. The other 37.7 per cent differed in one
+or both of those resources. MANE's own authors chose both comparators, and
+prior clinical use ranks first in one of the two hierarchies, so part of that
+agreement is agreement with an input.
+
+One transcript per gene has a designed exception. MANE Plus Clinical covers
+loci where pathogenic or likely pathogenic variants fall on exons the Select
+transcript does not contain, and it had been released for 55 genes
+[@morales2022mane]. It was built backwards from the archive rather than from
+biology. The starting point was every pathogenic or likely pathogenic variant
+in the ClinVar 20200513 release, taken regardless of review status
+[@morales2022mane]. Transcripts with conserved coding exons absent from Select
+that overlapped them were then reviewed by hand [@morales2022mane]. Its
+builders looked only at exonic variants already labelled in open resources,
+note that some laboratories keep theirs private, and call the set unfinished
+[@morales2022mane]. GENCODE, reporting later, says one transcript frequently
+fails to carry everything functionally and clinically important in a gene, and
+counts 64 Plus Clinical transcripts annotated so far [@mudge2024gencode]. The
+first count is of genes and the second of transcripts, so the pair is no
+growth curve.
+
+Picking one transcript per locus is not a claim that a gene's biology reduces
+to it, those authors write, and tissue- and development-specific isoform
+diversity is outside the set's scope [@morales2022mane]. The paper is the
+collaboration writing about itself, dozens of names under two addresses, the
+European Bioinformatics Institute and the National Center for Biotechnology
+Information, which its title calls the set's joint owners [@morales2022mane].
+So the 14 per cent was measured by the two pipelines whose choices had
+diverged. Every MANE transcript ships with its paired identifier from each set
+in a summary file named for the version [@morales2022mane].
+
+## Reading MANE's coverage figures {#sec-mane-growth}
+
+MANE's coverage is reported against two different counters. The 97 per cent of
+protein-coding genes belongs to MANE v0.95 in June 2021 [@morales2022mane]. An
+Ensembl Variant Effect Predictor tutorial reported MANE Select coverage of 78
+per cent of human protein-coding genes for Ensembl release 104 of May 2021
+[@hunt2021vep]. The two documents are a month apart on the calendar, and the gap between
+their coverage figures is nineteen points by this book's own subtraction. Neither joins a MANE version to an Ensembl release,
+so the pair is neither a rise nor a fall. The lower figure is a self-report as
+well. That tutorial states the set is chosen by the European Bioinformatics
+Institute with the National Center for Biotechnology Information, and
+recommends it wherever one transcript must be reported [@hunt2021vep]. Its own
+fifteen names sit under one of those two institutions, two of them printed on
+the MANE paper's byline too [@hunt2021vep; @morales2022mane].
+
+A third party reading the MANE version 1.0 summary file counted 19,062 Select
+records covering human protein-coding genes, and 58 Plus Clinical transcripts
+[@tung2022texmst]. GENCODE's own 2023 report puts coverage at MANE v1.0 at
+99.1 per cent of protein-coding genes and 99.8 per cent of clinical genes,
+with the same 58 Plus Clinical models [@frankish2023gencode]. By MANE version
+1.3, in Ensembl release 112, Select held 19,288 transcripts over more than 99
+per cent of protein-coding genes, with 64 Plus Clinical transcripts
+[@dyer2024ensembl]. Those Select totals are counted in three units, genes,
+file records and transcripts, so the differences between them are not growth.
+That 2023 report is GENCODE's own, and names on its byline appear on the MANE
+paper and on the comparison of @sec-gencode-refseq [@frankish2023gencode].
+
+The authors expected to finalise Select in early 2022 and to keep extending
+Plus Clinical as new pathogenic variants are discovered [@morales2022mane].
+How often a Select transcript is replaced is a different question, and none of
+the sources read here measures it. The protein-coding-only scope has gone as
+well. One line of Ensembl's 2025 report defines MANE as a representative
+transcript for each protein-coding gene [@dyer2024ensembl]. The same line
+records that certain non-coding RNAs judged clinically important now have
+Select transcripts of their own, the first shipping in MANE version 1.4 with
+Ensembl release 113 [@dyer2024ensembl]. Ensembl's 2026 report counts 50
+non-coding genes tied to disease at that version, RNU4ATAC among them
+[@yates2025ensembl]. That counts genes of that kind inside the set, not the
+non-coding Select transcripts shipped, which no line read gives.
+
+## CCDS and Ensembl Canonical beside MANE {#sec-conventions}
+
+MANE's authors call it the third attempt at one problem. CCDS matched coding
+regions rather than whole transcripts, and Locus Reference Genomic covered only
+a limited set of clinical genes [@morales2022mane]. That group says it began
+both, stopped expanding the second while keeping its data available, and now
+recommends its own newer set [@morales2022mane].
+
+CCDS was never a selection among isoforms. A coding region enters it only where
+the NCBI and Ensembl annotations give identical CDS coordinates
+[@pujar2017ccds]. Curators from the collaborating groups settle the rest by
+voting, so agreement at the margin is negotiated. Human CCDS Release 20 held
+32,524 identifiers across 18,892 genes, about 1.7 coding regions per gene by
+this book's division. On stability it offers only a comparison, revisions and
+withdrawals having been commoner early than lately [@pujar2017ccds].
+
+Ensembl Canonical differs from MANE Select in coverage rather than in method.
+Ensembl names one default transcript for every gene in every species, using the
+pipeline that nominates MANE Select. The two therefore coincide wherever a
+human protein-coding gene has a MANE Select [@hunt2021vep]. That agreement is
+built in rather than earned.
+
+Of everything that separates the two conventions, size separates them most sharply. Counted as unique transcription
+start sites at protein-coding genes in GENCODE release 48, MANE Select and
+Ensembl Canonical come to less than a seventh of the comprehensive set. GENCODE
+Primary, GENCODE Basic and the functionally protein-coding subset each add
+roughly 20,000 transcripts [@srikanth2026crispri]. That figure is stated in
+transcripts although the comparison is of start sites, so the denominator is
+narrower than the set names suggest. The view also decides how crowded the
+genome looks: about 17 per cent of protein-coding genes have another's start
+site within a kilobase, against 10 per cent under MANE Select alone
+[@srikanth2026crispri].
+
+Two defensible one-per-gene rules still disagree on a seventh of genes. Take
+the set naming, per protein-coding gene, the GENCODE 39 transcript with the
+highest average FANTOM5 CAGE read count. Of its transcripts, 85.7 per cent
+carry the Ensembl Canonical tag in GENCODE release 48 [@srikanth2026crispri].
+The remaining 14.3 per cent is this book's subtraction, across two releases. A
+fifth convention moved rather than disagreeing. Of 267 mismatches between MANE
+Select protein translations and UniProt canonical isoforms, most had been
+updated by UniProt to match GENCODE [@frankish2023gencode].
+
+## APPRIS scored against proteomics {#sec-appris}
+
+APPRIS reaches a representative transcript from the protein, not from
+expression. It scores structure and function features with cross-species
+conservation, which it says settles the vast majority of genes. Its principal
+isoforms agree with MANE Select for over 97 per cent of coding genes, and not
+independently, since they are an input to MANE Select curation
+[@rodriguez2021appris].
+
+Scored against the isoform proteomics finds dominant, the curated rules beat
+the convenience heuristics. Agreement was about 96.1 per cent for APPRIS core
+principal isoforms and 94.6 per cent for MANE Select. The longest isoform gave
+86.4 per cent and the most-expressed one 70.1 per cent, against about 30 per
+cent for randomly chosen isoforms [@pozo2022appris]. The four rates have four
+denominators, 6,995 genes for MANE Select and 6,285 for the core APPRIS tier
+among them. The tier picked on proteomics evidence was left out, because the
+yardstick would have settled it in advance [@pozo2022appris].
 
 ![Four ways of choosing one transcript, scored against what proteomics finds
 dominant. The two convenience heuristics are the ones people reach for when no
 curated set is to hand.](../figures/representative-transcript.svg){#fig-representative width=100%}
 
-Benchmarking against the dominant isoform in proteomics puts numbers on the cost
-of the shortcuts. Agreement was about 96.1 per cent for APPRIS core principal
-isoforms and 94.6 per cent for MANE Select. The convenience heuristics gave 86.4
-per cent for simply taking the longest isoform and 70.1 per cent for taking the
-most-expressed transcript. Those four rates are computed over different gene
-subsets, and a randomly chosen isoform agreed about 30 per cent of the time
-[@pozo2022appris].
+That benchmark's introduction recalls, in the first person, its authors' own
+earlier finding, in which APPRIS principal isoforms predicted a gene's main
+protein isoform best [@pozo2022appris]. A bioinformatics unit at the Spanish
+National Cancer Research Centre and a Madrid proteomics laboratory head its
+addresses, and the clinical mapping's below, a correspondence this book notes
+[@pozo2022clinicalreference].
 
-Expression is a worse guide than its popularity suggests, and long reads agree.
-Of 18,083 genes matched between MANE and long-read GTEx data, 13,245 MANE
-Select transcripts were also the top-expressed protein-coding transcript
-[@tung2022texmst]. Those authors read that as MANE dominance. It also leaves a
-substantial remainder, part of which reflects transcript-ID mismatch between
-the GENCODE releases used rather than real disagreement about which isoform is
-highest [@tung2022texmst].
+Expression is the worse yardstick of the two. Of 18,083 genes matched between
+MANE and GTEx V9 long-read data, 16,398 matched at transcript level too. Of
+those, 13,245 MANE Select transcripts ranked top among protein-coding
+transcripts and 3,153 did not. Only 125 fell outside the top ten by expression
+[@tung2022texmst]. Between two releases of that project's data 4,974 genes were
+given a different top transcript, with more than 80 per cent of the stable
+choices matching MANE Select. Those releases differ in tissue panel, depth and
+platform, which those authors name without choosing among them
+[@tung2022texmst].
 
-## GENCODE grows by revision as well as addition {#sec-gencode}
+The mismatch runs in both directions, and neither direction is the smaller. In that comparison 1,010 transcripts matched the
+top-ranked transcript in V8, on 54 tissue types, and not in V9, on nine. The
+other direction is the larger, 2,219 matching in the newer dataset and not the
+older [@tung2022texmst]. Tissue coverage and differing long-read results are
+offered as possibilities, not findings, and the counts are not additive.
 
-GENCODE's human and mouse annotation was originally produced by human curators
-working locus by locus along each chromosome, and only became project-based
-once that first full pass was finished [@mudge2024gencode].
+The choice also costs something at the bench. Among essential genes in one
+group's tiling datasets, 1 to 2.5 per cent depending on cell line showed no
+knockdown from the MANE Select start site. An alternative start site did
+deplete them [@srikanth2026crispri].
 
-Long reads entered through targeted capture sequencing plus a supervised
-workflow, TAGENE, built so that machine-generated transcript models could reach
-close to manual-curation quality at scale [@mudge2024gencode]. The effect
-landed almost entirely on one biotype. Long-read capture added over 140,000 new
-human and 132,000 new mouse lncRNA transcript models in a single annotation
-generation, which the project describes as roughly three-fold and six-fold
-increases [@mudge2024gencode].
+## ClinVar falls inside the principal transcript {#sec-clinical-coverage}
 
-Annotation is not purely additive, and over the same period more than 37,000
-existing human and mouse models were modified, while protein-coding counts moved
-only incrementally [@mudge2024gencode].
+The coding exons of APPRIS principal transcripts hold 99.03 per cent of the
+115,508 pathogenic or likely pathogenic ClinVar variants in the release of 4
+April 2021, mapped against GENCODE v37. The misses are mostly not what a report
+would act on. Coding nucleotides lying wholly outside a principal transcript
+are 2.43 per cent of the GENCODE v37 coding total but take 1.6 per cent of
+ClinVar variants, falling to 0.37 per cent for pathogenic ones
+[@pozo2022clinicalreference].
 
-The instability is long-standing and has been quantified. Across the first 24
-GENCODE releases, only 54,840 of the 251,614 transcript models ever annotated,
-about 21.7 per cent, kept the same annotation in every release. Biotype
-reassignment and outright deletion affected the rest [@jalali2016gencode]. Over
-those same releases the human transcript count grew from 87,852 to 199,005, and
-most of the added models were not protein-coding. Protein-coding models went
-from 43,415 at v1 to 79,865 at V24, alongside 119,140 transcripts of other
-biotypes at V24 [@jalali2016gencode].
+MANE Select does the same job on the same archive. Of the 33,736 pathogenic
+variants carrying a supporting PubMed reference, 67 fall outside every Select
+transcript and the rest fall inside one.
+Reading those publications then separates the curated rules from the convenient
+one. Forty-seven of the 67 were judged to act on the alternative protein, 0.139
+per cent of that total. The longest coding sequence missed 143 variants,
+reported as 0.411 per cent and three times as many despite covering more
+nucleotides. The two arms do not share a denominator: the APPRIS arm bore out
+48 variants, 0.138 per cent of the 34,833 pathogenic variants with PubMed
+support. Across the 2,985 genes where both curated rules name one transcript it
+holds 99.9 per cent of such variants, and 13 of the 32 misses were validated
+[@pozo2022clinicalreference].
 
-GENCODE is candid about what it does and does not know. Its coding-isoform
-annotation is deliberately permissive, since an alternative transcript is
-generally tagged as coding when translation is mechanistically plausible. The
-project is confident about which genes are protein-coding and much less so
-about which isoforms are [@mudge2024gencode]. It also expects per-gene
-transcript counts in the tens to hundreds to become normal, and states plainly
-that many of those transcripts will have unknown function
-[@mudge2024gencode].
+That validation was reading and not experiment. Of 76 variants with PubMed
+support outside a principal transcript, seven were struck out as unmentioned by
+the paper cited for them. ClinVar attaches no pathogenicity label of its own,
+and these authors reclassified nothing under ACMG criteria
+[@pozo2022clinicalreference]. Classification itself is the business of
+@sec-vus.
 
-The response was a filtered view rather than a smaller catalogue. GENCODE
-Primary takes every MANE Select and MANE Plus Clinical transcript plus a
-minimal computationally selected remainder. It averages two transcripts per
-protein-coding gene in its first human release and became the default browser
-view, while the full comprehensive set stays available
-[@mudge2024gencode].
+The figures belong to the group that built one of the two sets, as that paper's
+introduction says plainly, crediting MANE Select to Ensembl's and RefSeq's
+annotators instead. Its byline prints four names under the two Madrid addresses
+named above. It closes by recommending both sets for clinical variant
+interpretation, and says both were developed alongside the GENCODE Consortium
+[@pozo2022clinicalreference]. @sec-mane and @sec-mane-growth carry the other
+side of that relation.
 
-## The long-read catalogues {#sec-encode4}
+The cost runs the other way too. Set against brain RNA-seq, 89 of 292 neonatal
+epilepsy genes, 30 per cent, carry coding sequence expressed outside their
+primary transcript, at least five with already-reported pathogenic variants
+there [@pitfalls2019alttranscripts]. One report shows the same dependence in a
+single patient. A de novo CDKL5 change lies in an intron of the canonical
+NM_003159 transcript, but in the coding part of exon 17 of the alternative
+NM_001323289.1. That transcript reached RefSeq in April 2016 and not the
+testing laboratory's pipeline, and a research re-analysis missed the variant
+because its Ensembl build lacked the match. The archive holds two further
+individuals with variants in that stretch, and the laboratory gave two other
+reasons, one of them set aside [@schoch2020alttranscripts].
 
-::: {.callout-note collapse="true"}
-## Both long-read catalogues here are preprints
+## EGASP: the first measured shortfall {#sec-egasp}
 
-The ENCODE4 long-read collection and the GTEx long-read transcriptome appear in
-this book's corpus only as preprints, and the bibliography emits them as such.
-Numbers taken from either need re-checking against the peer-reviewed version.
-:::
+The first community attempt to measure automatic annotation against curation
+stated its target. The manual GENCODE annotation of all 44 ENCODE pilot regions
+comprised 2,471 transcripts at 434 protein-coding loci. No method predicted
+more than 45 per cent of those coding transcripts exactly, with the right
+translation start and stop and every coding splice site [@guigo2006egasp].
 
-ENCODE4 built its long-read transcriptome from 264 PacBio libraries drawn from
-81 human and mouse tissue or cell-line samples. Those reduce to 49 unique
-tissues or cell types once mouse developmental time-points are collapsed
+Finding a gene was easier than getting its structure right. In the
+coding-sequence evaluation of submissions built on expressed-sequence evidence,
+Ensembl reached 71.6 per cent gene-level sensitivity, against 69.6 per cent for
+the next. That figure sits within one category and is not the ceiling, since
+JIGSAW was the more sensitive of the only two submissions clearing 70 per cent
+overall [@guigo2006egasp].
+
+The organisers named the circularity in their own design. The methods that best
+reproduced the curated annotation were built on mRNA and protein alignments,
+which they call partly circular, because the manual annotation was built from
+the same evidence. Methods comparing genomes instead reached comparable
+accuracy at nucleotide and exon level, while being markedly worse at finding
+whole genes [@guigo2006egasp]. Four names on the assessment's author line
+appear again on the reference annotation paper this chapter cites in
+@sec-admission-rules for that project's account of itself [@guigo2006egasp].
+What hand curation catches when it audits itself is @sec-curation-audit.
+
+The exercise also asked what the curators had missed. Of the exons the programs
+predicted, 44.7 per cent overlapped a transcriptionally active region, 71 per
+cent of those already annotated against 13 per cent of those not. Both shares
+rest on one cut-off, a detection threshold set from a 5 per cent
+false-positive estimate with bacterial spike-in controls [@guigo2006egasp]. The
+experimental test was thinner again: from 8,634 predicted intergenic exons the
+organisers tested 221 pairs by RT-PCR across 24 tissues, and seven amplified,
+3.2 per cent, each in a single tissue [@guigo2006egasp].
+
+None of it was measured on a sample of the genome. About half the sequence in
+the 44 pilot regions came from 14 regions picked by hand for well-studied
+genes, the other 30 drawn by stratified sampling. The 31 regions used for
+evaluation cover 21.6 megabases, the selection is not random, and the
+organisers warn against carrying results from there to the genome
+[@guigo2006egasp]. Comparing the 12 hand-placed regions with the 19 random
+ones, they report no overall difference in accuracy, only the multiple-genome
+predictors doing consistently better on the random picks. The denser cDNA
+evidence they expect where genes have been studied at length is a possible
+explanation they offer, not one they measured [@guigo2006egasp].
+
+## Hand curation does not scale {#sec-curation-audit}
+
+Curation is triage, not a sweep through the genome. RefSeq curators work from lists of genes that automated tests have flagged as holding conflicts, under written guidelines whose stated purpose is consistency between people [@oleary2016refseq]. That workflow covers six named species, and not the database at large [@oleary2016refseq]. GENCODE's automated route was tuned to an error budget instead. As of that project's 2021 report, the clustering and filtering steps of its long-read pipeline had been iterated under manual review until the false-positive rate for adding a spurious model fell below 0.1 per cent [@frankish2021gencode]. That is a stopping rule, not a measured agreement with curators.
+
+Curation has also audited itself, on the junctions it trusted least. RT-PCR across eight tissues, read out by multiplexed sequencing, confirmed 82 per cent of the 5,871 junctions it assessed, all of them picked for limited or lower-confidence transcript evidence [@harrow2012gencode]. The targets were picked for being weak, so the rate prices the annotation's doubtful edge, not the whole of it. The same assay found unannotated exons in about 10 per cent of the introns it assessed, from which those authors extrapolate that at least 18 per cent of loci hold unannotated exons [@harrow2012gencode]. The next line of the paper gives the same percentage a narrower scope, junctions belonging to a single annotated transcript. There it stands against 16 per cent for that class of junction in two untargeted RNA-seq datasets [@harrow2012gencode].
+
+A community exercise later put the curators' refusals to the same kind of assay. Isoforms were drawn at random within three groups: 26 GENCODE already annotated, 41 novel ones manual annotation had confirmed, and nine annotators had investigated and refused [@pardopalacios2024lrgasp]. Validation reached 81 per cent in the annotated group and 63 per cent in the confirmed-novel one, with no denominator beside the first. Two of the nine refusals did amplify, both later shown to be mismapped across tandem repeats. Annotators re-reviewed what had failed and reported their original calls supported [@pardopalacios2024lrgasp]. The exercise itself is @sec-lrgasp, and its target selection @sec-validation.
+
+The standard those verdicts were scored against was the judged project's own work. GENCODE's expert staff annotated the loci from the consortium's long-read data, keeping every isoform that met the project's existing criteria [@pardopalacios2024lrgasp]. Eleven names on its author line recur on the release paper this chapter cites for that project's own totals [@pardopalacios2024lrgasp]. Loci were drawn at random inside constraints on intron length, reads per locus and prior short-read support [@pardopalacios2024lrgasp]. Because annotation ran independently for each library preparation, the standard exists as twelve sets, 635 transcript models and 641 polyadenylation sites in human [@pardopalacios2024lrgasp]. It reaches 50 loci per species, a ceiling set by the speed of the process [@pardopalacios2024lrgasp].
+
+Across the vertebrate genomes one audit surveyed, selenoprotein genes were absent, or modelled without their selenocysteine-encoding UGA codon, in 88 per cent of cases in Ensembl, on figures read from a preprint [@tico2026selenoproteins]. In RefSeq the rate was 24 per cent and in GenBank 94 per cent. RefSeq's margin follows from a pipeline dedicated to the family: 76 per cent of those genes carry the residue correctly [@tico2026selenoproteins]. Hand-annotating further genomes as human and mouse were annotated is now called neither practical nor necessary by that project [@mudge2024gencode]. One flow cell run can generate more complementary DNAs than the INSDC human sequence databases held in 2009 [@mudge2024gencode]. No person-year or cost-per-locus figure for curation turned up anywhere in this book's corpus.
+
+## Unannotated transcription does not go missing {#sec-surplus-models}
+
+Transcripts classed as noise in the CHESS assemblies of GTEx were simulated alongside real ones, then quantified against the fixed CHESS 2.2 catalogue [@varabyou2021noise]. StringTie2, Salmon and kallisto all returned abundances for the annotated transcripts averaging 20 per cent lower than on noise-free samples of the same design. That 20 per cent is one simulation measured against another, not against truth. False positives rose as well, and not alike. Kallisto's went from a mean of 34,316 to over 51,000, Salmon's from 21,546 to 36,677, and the assembler's least, from 18,844 to 23,494 [@varabyou2021noise]. The assembler is the reporting authors' own, two of their three names closing its entry in their reference list [@varabyou2021noise]. All three lost a similar share of their estimates, for reasons those authors call probably different. What did the damage overlaps known loci while carrying unannotated exons, introns or exon chains. That class accounted for over 99 per cent of the effect, and transcription inside introns or wholly intergenic cost little [@varabyou2021noise]. Noisy isoforms carried about a quarter of transcription in the simulation, near the 25.7 per cent of expression those authors measured across GTEx [@varabyou2021noise]. That share is of expression, not of assembled models, and @sec-what-counts-as-noise sorts them. Those authors call the cost a lower bound, because their filters had already removed roughly 10 million assembled molecules [@varabyou2021noise]. The same asymmetry appears for long reads. Quantifying reads simulated from 66 per cent of GENCODE v37 against the full release, an index carrying 50 per cent more transcripts than the truth, cost LIQA about 1 per cent of its Spearman correlation [@hu2021liqa]. Reads from the whole release scored against half of it cost 10 per cent. Both figures are the paper's own account of its own quantifier [@hu2021liqa].
+
+## Sibling isoforms as the suspected cause {#sec-isoform-count}
+
+The obvious suspect is a gene carrying many annotated isoforms. That suspicion has been tested in designs whose units do not convert into one another. One simulation sorted transcripts into bands by the isoform count of the gene each belonged to [@zhang2017isoformtools]. Scored against GENCODE v25, accuracy fell across those bands. Another binned genes by their own annotated isoform count, against a synthetic dataset of 30 million reads [@kanitz2015isoformabundance]. Most quantifiers came out least accurate on the single-isoform genes, and above that bin the isoform count made little difference. A benchmark that ranked predictors instead took the 2,000 transcripts whose estimates fell furthest from the known counts [@sarantopoulou2021comparative]. Transcript length and exon count came out well ahead of the number of sibling isoforms, which mattered strongly only for a naive read-proportioning baseline. Its truth is mouse tissues against Ensembl 75 on GRCm38 [@sarantopoulou2021comparative]. Its simulator carries two of the paper's own names in its reference entry, and that baseline ships under the simulator's name [@sarantopoulou2021comparative]. Striking every unexpressed isoform out of the annotation improved accuracy marginally for the five methods that apportion ambiguous reads, and reduced it sharply for the two that refuse to [@sarantopoulou2021comparative]. One gene there shows how little it can take. Two reads were unambiguous between its isoforms, and a single read made kallisto and RSEM differ by 137 counts against zero, an isolated case by those authors' own account [@sarantopoulou2021comparative]. A further test sits inside the splicing benchmark of @sec-which-annotation. The question has no score to report.
+
+## Annotation size and quantification accuracy {#sec-which-annotation}
+
+With everything but the annotation held fixed, size does not decide. One set of Arabidopsis reads was quantified with Salmon against Araport11, about 48,400 transcripts, and against AtRTD2, about 82,000 [@zhang2017atrtd2]. Scored against RT-PCR splicing ratios for 127 events, the smaller annotation returned 0.374 Pearson and 0.565 Spearman, the larger 0.722 and 0.804. The larger set is the reporting authors' own, as are the edited arms beside it [@zhang2017atrtd2]. Padding every transcript out to the longest model at its locus raised agreement further, to 0.937 Pearson and 0.864 Spearman [@zhang2017atrtd2]. The same group reports that transcriptome scoring below the one they had built before it, citing the earlier publication rather than running an arm on these reads [@zhang2017atrtd2]. They blame transcripts whose untranslated ends differ in length. What was operative was which models are present and where their ends fall.
+
+A human splicing benchmark against RT-PCR runs the other way. Estimates from Ensembl release 75 were less accurate for every method than those from the curated RefSeq NM_ and NR_ set, the largest drop falling on the transcript-quantification-based method [@alamancos2015suppa]. That is the kind of tool the paper introduces as its own contribution [@alamancos2015suppa]. The two sets differed by nearly three-fold, 135,521 transcripts against 48,566, and the arms were not scored on identical event sets [@alamancos2015suppa]. Size is not among the explanations offered. Those authors suggest, as a possibility, that Ensembl's transcripts are incompletely annotated [@alamancos2015suppa]. They then tested the size explanation itself. Over the 9,301 and 9,287 events present under both annotations, in two replicates of one cell line's cytosolic RNA, the variability tracked neither the transcripts defining an event nor those at the gene [@alamancos2015suppa]. In lowly expressed genes it matched the variability between replicates. A gene-level benchmark favouring the smaller annotation is in @sec-reads-astray, and nothing here resolves the disagreement.
+
+## Reads lost and reads spread thin {#sec-reads-astray}
+
+Underneath all of those benchmarks sits read assignment. Mapping sixteen Human Body Map libraries at 75 base pairs to the transcriptome alone left on average 6.9 per cent of reads multiply mapped under Ensembl [@zhao2015annotations]. Under RefGene and the UCSC models the figures were 1.4 and 1.8 per cent. Among the genes all three annotations contain, only 16.3 per cent came out with the same count, and 28.1 per cent differed by at least 5 per cent between RefGene and Ensembl [@zhao2015annotations]. The 2,038 genes that differed by at least half are a subset of that 28.1 per cent, not a group beside it.
+
+Reads are also lost outright rather than merely spread. Counting fragments to genes in the SEQC libraries, both Ensembl release 100 and the August 2020 RefSeq annotation left more unassigned than the smaller April 2015 set [@chisanga2022annotationchoice]. Fragments overlapped no annotated exon, or fell on exons shared between overlapping genes. About 6 per cent of fragments went to pseudogenes under Ensembl, against under 1 per cent under either RefSeq set, which those authors put down to Ensembl's far larger pseudogene count [@chisanga2022annotationchoice]. A filtered view is also individually easier to assign reads to. Mappability is computed from an annotation alone, by simulating reads along every transcript and splitting each read's weight among the places it aligns [@hamaguchi2021mappability]. It came out at 0.58 for GENCODE Basic against 0.44 for full GENCODE release 31. No body line of that paper gives a read length for the pair, so it is quoted here incomplete.
+
+Scored against TaqMan RT-PCR values, the titration monotonicity built into the SEQC mixtures and microarray readings of the same RNA, the conservative RefSeq models beat the more comprehensive Ensembl release 100 [@chisanga2022annotationchoice]. The April 2015 RefSeq release then beat the August 2020 one in almost every comparison [@chisanga2022annotationchoice]. Those authors suspect reconstruction errors that arrived with short-read data, and report RefSeq's vertebrate mammalian transcript count rising from 3.6 million in March 2015 to 7.8 million in July 2020 [@chisanga2022annotationchoice]. Restricting the comparison to genes all three annotations contain leaves Ensembl and the 2020 RefSeq inseparable against the RT-PCR panel [@chisanga2022annotationchoice]. The microarray readings put Ensembl last in every comparison run. The release that won is the house annotation. It ships as the default of the toolkit the benchmark ran in, the aligner and counter are that toolkit's, and the reference entries for both carry two of the paper's three names [@chisanga2022annotationchoice].
+
+## Discovery and quantification pull apart {#sec-quant-vs-id}
+
+Chapter 5 reads quantification as apportioning rather than counting
+(@sec-quantification). What the catalogue adds to that is a ceiling. In one
+assessment, all seven methods that accept a reference annotation performed
+better as the completeness of the supplied annotation rose [@su2024assessment].
+On nanopore data the sensitivity ranking crossed over at about 40 per cent
+completeness. Discovery buys part of that completeness back. On spike-ins from
+whose annotation entries had been struck, it recovered abundances for the
+missing isoforms and cut the overall estimation error [@chen2023context]. More
+sensitive discovery raised the number of false positive transcripts. Extending
+a reference that way did not degrade the quantification of transcripts already
+in it, but the two arms of that test differ [@chen2023context]. Those authors
+say their results suggest steadiness rather than closeness to the truth, with
+repeated analyses of one dataset agreeing better with each other inside the
+tool's own pipeline. Quantification-only tools given those annotations returned
+less error on the annotated set. Both results were read as a preprint, and the
+entries were struck on purpose, so what is priced is filling a deliberate gap.
+
+On simulated data, given an annotation the consortium calls inaccurate, a
+short-read quantifier returned a mean normalised root-mean-square error 2.74
+times that of the
+long-read-based tools, and 3.27 times its own error under an accurate
+annotation [@pardopalacios2024lrgasp]. What was done to that annotation is
+stated neither there nor in the simulation methods. So the factors are a
+direction and not a penalty. Nor are the two factors one comparison: the
+long-read results arrived as submitted datasets, while the short-read
+comparator was the authors' own control [@pardopalacios2024lrgasp]. Mouse
+short-read libraries were quantified against the full RefSeq annotation of
+about 160,000 transcripts and against an 11,970-transcript curated
+sample-specific set [@tardaguila2018sqanti]. The most-expressed transcript was
+the same for 3,976 genes and a different one for 1,433. The tool behind this
+chapter's worked discovery threshold (@sec-filtering) shares four of its eight
+names with the consortium exercise's author line [@chen2023context].
+
+## The ENCODE4 long-read collection {#sec-encode4}
+
+ENCODE4's long-read collection is read here as a preprint. It rests on
+264 PacBio libraries from 81 human and mouse tissue or cell-line samples
+[@reese2023encode4]. One inclusion rule stands behind every count it reports:
+reads were assigned by TALON against GENCODE v29 for human and vM21 for mouse
+[@reese2023encode4]. Reads with half or more adenine in their final 20 bases
+were discarded as internal priming. A model was kept only on five remaining
+reads across two libraries.
+
+In the human data 206,806 transcripts from polyadenylated genes were detected
+at or above 1 TPM [@reese2023encode4]. Of those, 76,469 used an exon junction
+chain annotated in neither GENCODE v29 nor v40, about 37 per cent by this
+book's own division. Novelty was uneven over the three structural axes
+@sec-three-axes sets out. Splice patterns were far more often unannotated than
+transcript start or end sites [@reese2023encode4]. The end sites were held to
+two standards inside one collection. Samples with replicate libraries were
+filtered to a target replication rate of 95 per cent, and samples without to a
+median cutoff [@reese2023encode4]. The step that corrected those ends also made
+transcripts, splitting one exon-junction chain into several isoforms wherever
+it mapped to more than one start and end site [@reese2023encode4]. A
+splice-against-ends comparison counted over transcripts produced that way is
+partly circular.
+
+Novel genes were treated more conservatively than novel isoforms. One
+reproducible splice junction and one spliced isoform at 1 TPM or above left 214
+candidate novel genes in human and 96 in mouse [@reese2023encode4]. Those stand
+against the 20,716 human and 18,971 mouse annotated polyadenylated genes that
+passed the same criteria. Those authors state them as less than 1.0 per cent in
+human and 0.5 per cent in mouse. Both
+counts are attached by those authors to the sequencing depth they had
+[@reese2023encode4]. Of the protein-coding genes counted across the panel, 73.0
+per cent had two or more different predominant transcripts
+[@reese2023encode4]. That denominator is given only as protein-coding genes.
+Whether it is every annotated gene, or only those where a predominant
+transcript was resolved, is not said. The same quantity is 74 per cent in the
+paper's own abstract. The assumption named before all of it is that genomics
+and medical genetics need consider only a single representative transcript per
+gene, or at most a few, with the MANE project cited as the instance
 [@reese2023encode4].
 
-In the human data, 206,806 transcripts from polyadenylated genes were detected
-at or above 1 TPM. Of those, 76,469, about 37 per cent, used an exon junction
-chain annotated in neither GENCODE v29 nor v40 [@reese2023encode4]. Novelty was
-unevenly distributed across the three structural axes described in
-@sec-three-axes: splice patterns were far more often unannotated than
-transcript start or end sites [@reese2023encode4].
+## Two counts for one GTEx survey {#sec-gtex-long-read}
 
-The result those authors put against single-representative-transcript resources
-is the dominance one. Across the sample panel, nearly three quarters of human
-protein-coding genes did not have one stable top-expressed transcript, because
-which isoform dominated changed with the tissue or cell line
-[@reese2023encode4]. They framed the work as a direct challenge to that
-assumption, naming it explicitly before testing it [@reese2023encode4].
-
-That three-quarters figure sits above the one in @sec-how-functional, where
-about 35 per cent of genes switch which transcript dominates between tissues
-[@gonzalezporta2013dominanttranscript]. The two numbers are measuring different
-things. The earlier one counts genes whose dominant transcript changes between
-primary tissues in short-read data. This one counts genes with no single top
-transcript stable across a long-read panel that includes cell lines. Neither is
-wrong, and quoting either without its panel is.
-
-Other catalogues give the same shape at different scales. The GTEx long-read
-survey covered 88 Oxford Nanopore samples of tissues and cell lines. Its
+One long-read survey of GTEx material carries two headline counts. The
 peer-reviewed version reports just over 70,000 unannotated transcripts of
-already-annotated genes. That abstract names no detection threshold and no
-annotation release for the comparison. It gives no count of the tissues or
-donors either [@glinos2021transcriptome].
-In that dataset 127,478 transcripts were quantified across 27,461 genes, and 77
-per cent had intron chains matching nothing in the GENCODE release used. Intron
-retention was strongly enriched among the novel set [@glinos2021transcriptome].
+already-annotated genes, from 88 Oxford Nanopore samples of GTEx tissues and
+cell lines [@glinos2021transcriptome]. The preprint of the same work puts the
+count at 98,372 from those same 88 samples, which those authors attribute to
+their sample size and tissue diversity [@glinos2021transcriptome]. Neither
+figure is usable without its version attached. The published abstract states
+neither a detection threshold nor the annotation release the comparison was
+made against [@glinos2021transcriptome]. It gives the sample figure with no
+count of the tissues or donors behind it, and reports protein expression
+validated for 10 per cent of the novel transcripts with no denominator
+[@glinos2021transcriptome]. The preprint is specific where that abstract is
+not. In it 127,478 transcripts were quantified across 27,461 genes, 77 per cent
+of them carrying intron chains that matched nothing in GENCODE v26
+[@glinos2021transcriptome]. Intron retention was enriched among that novel set
+at an odds ratio of 3.8, by those authors' own calculation.
 
-The TRAILS immune atlas catalogued 159,369 isoforms from 17,496 loci across 29
-human immune cell subsets. Of those, 78 per cent carried either a novel
-splice-site combination or an outright novel splice site relative to GENCODE
-[@inamo2024trails]. It also reports its own ceiling, since the whole atlas comes
-from one healthy donor. A single independent PBMC sample from a second
-individual reproduced 85.0 per cent of the isoforms expressed in PBMC, and only
-30.6 per cent of the catalogued isoforms across all cell types. That is why the
-resource ships as both an exploratory and a validated set [@inamo2024trails].
+Scored against another catalogue rather than an annotation, the preprint
+recovered 46 per cent of the 33,984 transcripts an earlier Nanopore study had
+defined in the GM12878 cell line, 4,584 of them transcripts it also called
+novel against GENCODE v26 [@glinos2021transcriptome]. That comparator holds
+33,984 transcripts from one cell line, and the overlap is reported in that
+direction alone, with nothing on the share of its own set GTEx holds
+[@glinos2021transcriptome]. The count it was first circulated
+with, in an abstract-only preprint, was 78,199 high-confidence isoforms, under
+no stated release or threshold [@workman2019nanopore].
 
-Non-human catalogues start lower and behave the same. One multiplexed Nanopore
-run over 32 bovine tissues yielded 99,044 transcript isoforms at 31,824 loci.
-Only 21 per cent exactly matched an existing reference transcript, while 61 per
-cent were novel isoforms of known genes [@halstead2021bovine].
+Across the nine GTEx tissues with at least five long-read samples each, 55.5
+per cent of the highly expressed novel transcripts were seen in only one tissue
+above 1 TPM [@glinos2021transcriptome]. Those authors offer that as something
+which may explain their absence from existing annotations. Adding 76,278 of the
+survey's transcripts for protein-coding genes to GENCODE v26 changed the most
+severe predicted consequence for 0.67 per cent of the variants called from GTEx
+whole genomes [@glinos2021transcriptome]. Of those, 18,506 were coding
+variants, which is 2.7 per cent on that narrower denominator.
 
-### Ancestry and the annotation gap
+## Novel fractions across the catalogues {#sec-novel-fraction}
 
-A diverse-ancestry long-read cohort collapsed 380,519 candidate transcript
-models to 155,875 after reproducibility filtering. Of those, 41,297 were novel
-and 31,097 were absent from the GTEx, ENCODE4 and CHESS3 catalogues
-[@clavellrevelles2025ancestry].
+Novel fractions get quoted across catalogues as readings of one quantity, and
+these four will not allow it. A 30-tissue human Nanopore catalogue built with
+ESPRESSO reports 340,149 transcript isoforms [@gao2023espresso]. Of those,
+198,509, about 58 per cent, were unannotated, and the alignments were to
+GRCh37. Which annotation release the discovery run was given is nowhere
+stated. The
+line reporting those 198,509 attaches no abundance cut-off, and depth ran from
+13.2 to 30.6 million reads a tissue [@gao2023espresso]. Every tissue yielded
+more unannotated isoforms than annotated [@gao2023espresso]. The
+count tracks depth only as a tendency, with exceptions in both directions.
 
-The gap is not ancestry-neutral, because population-specific transcripts found
-only in European samples were enriched for already-annotated structures, while
-those found only in non-European samples were enriched for novel ones
-[@clavellrevelles2025ancestry]. The annotation is a record of who has been
-sequenced.
+In a Nanopore catalogue from twelve clear cell renal carcinoma specimens,
+SQANTI3 called 19,722 of 54,185 assembled transcripts, 36.5 per cent, full
+splice matches to the reference used [@lee2024ccrcclongread]. Some of those
+matches differed at one end or at both, which those authors say a broader rule
+could count as novel. GffCompare then scored the same assembly against the
+Ensembl release 105 that had guided it [@lee2024ccrcclongread]. It put 28.32
+per cent in its exact-intron-chain-match class, so the known fraction moves by
+eight percentage points with the classifier alone [@lee2024ccrcclongread].
+
+A breast cancer resource covering 30 samples, 26 tumour and four normal, scored
+all of them by SQANTI against GENCODE v30 [@veiga2022breast]. Its novel share
+ran from 17 to 55 per cent between individual samples, averaging 37 per cent.
+Merged, those samples gave 142,514 full-length isoforms, two-thirds of them
+novel [@veiga2022breast].
+
+The most recent of the four is a 2026 brain platform, read here as a preprint.
+An Oxford Nanopore cDNA workflow was run on ten post-mortem samples of frontal
+cortex [@kouam2026salrr]. It reports 31,607 high-confidence isoforms drawn from
+10,075 genes, 8,532 of them novel splice variants that GENCODE v49 does not
+hold. Its abstract names a stringent step of isoform validation and states no
+rule for it. The body keeps
+an isoform only where its median exceeded one count per million across the ten
+samples, a rule taken over by name from the cortex catalogue of
+@sec-reporting-choices [@kouam2026salrr]. All ten donors were of European ancestry,
+from a single brain and body donation programme, a cohort shape @sec-ancestry
+returns to [@kouam2026salrr]. Nor is it independent of the population-scale
+catalogue of @sec-what-novel-means: five of the seven names on that author line
+recur on its own line of thirty-four [@kouam2026salrr].
+
+The four fractions were scored against GENCODE v30, Ensembl release 105,
+GENCODE v49 and a release one paper does not name. Reference, depth, threshold
+and classifier are what move them, and @sec-what-novel-means measures the first
+by rescoring transcripts that do not themselves change.
+
+## A novel count is a reporting choice {#sec-reporting-choices}
+
+A deep Nanopore survey sequenced twelve post-mortem aged human frontal cortex
+samples, six from Alzheimer cases and six from controls. Each reached a median
+of 35.5 million aligned reads. Requiring a median above one count per million
+across the twelve, it counted 28,989 expressed isoforms
+[@aguzzoliheberle2024cortex]. The same threshold decides what the survey calls
+new. It observed 1,534 unannotated isoforms of annotated nuclear genes, and put
+1,106 of them below the cut-off. The reported catalogue therefore holds 428
+high-confidence new isoforms [@aguzzoliheberle2024cortex]. That distance is a
+stated reporting choice, not a verdict that the rest were artefacts. Those
+authors expect many of the models below their expression cut-off to be real,
+and set them aside as low-confidence all the same
+[@aguzzoliheberle2024cortex].
+
+Those authors name three reasons for reporting so many fewer novel isoforms
+than two earlier long-read surveys. They are the reference database each was
+scored against, the discovery tool, and depth with the strictness of the
+novelty rule [@aguzzoliheberle2024cortex]. The GTEx long-read survey of
+@sec-gtex-long-read called novelty against annotations from 2016. The cortex
+authors state that roughly 50,000 new isoforms have been added since then
+[@aguzzoliheberle2024cortex].
+Re-running the GTEx data through their own tool and annotation raised the
+overlap between the two catalogues' discoveries by 33.8 per cent. That is a
+rise in overlap and not an overlap. Those authors read it as evidence that the
+discovery tool drives most of the disagreement [@aguzzoliheberle2024cortex].
+Down-sampling their own libraries to a fifth of the reads cut unfiltered
+discovery from 1,534 to 490. The reported count fell from 428 to 238
+[@aguzzoliheberle2024cortex].
+
+Novelty here was scored against Ensembl v107, which the annotation the
+discovery tool produced extends [@aguzzoliheberle2024cortex]. One class of it
+is absent by construction. The
+tool was chosen for precision, and cannot report an isoform differing from an
+annotated one only at its start or end site [@aguzzoliheberle2024cortex]. Taken
+to independent data, 98.8 per cent of the 428 had at least one uniquely mapping
+read in either five GTEx long-read cortex samples or 251 short-read cortex
+samples. Only 69.6 per cent had at least a hundred such reads. The 267
+high-confidence transcripts at previously unannotated gene bodies did worse at
+both thresholds, over 94.4 and over 44.2 per cent
+[@aguzzoliheberle2024cortex]. Their discoverers decline to say those gene
+bodies mean anything. The line reporting the rates says that whether they are
+meaningful or noise is not known, and reads the lower rate as a possible sign
+of ageing [@aguzzoliheberle2024cortex].
+
+## One cardiac atlas prices its curation rule {#sec-curating-an-atlas}
+
+A cardiac long-read atlas, reported as a preprint, sequenced six human left
+ventricles on PacBio HiFi for about 2.4 million full-length non-chimeric reads.
+Classified against GENCODE v43 with SQANTI3, the collapsed models gave an
+initial catalogue of 62,673 isoforms before curation. Curation kept 48,232 of
+those, 77.0 per cent, and the atlas publishes what the rule cost by class
+[@ye2026heartisoforms]. Retention was 100 per cent for full splice matches,
+78.9 per cent for novel-in-catalogue models, 44.2 per cent for
+novel-not-in-catalogue and 41.1 per cent for incomplete splice matches
+[@ye2026heartisoforms].
+
+Reproducibility is reported by class against the six donors, who are the whole
+cohort. The share of isoforms seen in only one donor ran from 6.1 per cent of
+full splice matches to 9.7 and 11.2 per cent of the two novel classes
+[@ye2026heartisoforms]. Those authors flag a circularity in that measurement.
+Some 1,405 novel isoforms were readmitted partly for having been detected in at
+least two of the six donors. That criterion may have raised the reproducibility
+rates reported for the novel classes, by a modest amount
+[@ye2026heartisoforms].
+
+Six donors was too small to establish population-level expression, those
+authors state. So the atlas's 18,637 non-full-splice-match isoforms went to an
+independent cohort of 366 left-ventricular short-read samples
+[@ye2026heartisoforms]. Of the 9,014 isoforms carrying at least one junction
+absent from GENCODE v43, 81.7 per cent had every novel junction supported in
+that cohort. The bar was at least three short reads in at least three samples.
+Quantified in the same cohort against GENCODE v43 plus the atlas, 43.8 per cent
+of the 18,637 reached 1 TPM in at least a tenth of samples. The comparator is
+72 per cent for the atlas's annotated full splice matches
+[@ye2026heartisoforms]. Fold changes for dilated cardiomyopathy against
+non-failing heart agreed weakly between two independent cohorts, across all
+51,741 transcripts testable in both, at Pearson 0.30. Among the 626 called
+differentially expressed in both the correlation was 0.85, a set selected twice
+for significance [@ye2026heartisoforms]. The same 48,232 isoforms also become
+32,703 entries, 32 per cent fewer, if the counting unit is the intron chain,
+because the rest of the diversity is alternative 5' and 3' ends
+[@ye2026heartisoforms]. That is a change of unit and not a loss of isoforms.
+
+## Second platforms and second donors {#sec-second-platform}
+
+Every reproduction figure here comes from a second donor, a second protocol on
+the same RNA, a second platform on the same samples, or a larger short-read
+cohort. Where a study reports by class, the rate falls as the structure gets
+further from the annotation.
+
+The TRAILS immune atlas catalogued 159,369 isoforms across 29 human immune cell
+subsets from peripheral blood [@inamo2024trails]. All of it comes from one
+healthy donor, and those authors publish their own ceiling. A single
+independent sample from a second individual reproduced 85.0 per cent of the
+isoforms expressed in PBMC. It reproduced 30.6 per cent of the catalogued
+isoforms across all cell types [@inamo2024trails]. The denominators differ, one
+matching cell type against the whole atlas. That gap is why the resource ships
+as both an exploratory and a validated set.
+
+In the renal carcinoma catalogue of @sec-novel-fraction, PCR-cDNA Nanopore
+reads mapped 26,834 novel isoforms. Direct-RNA sequencing of the same specimens
+mapped 14,544 of them, and direct RNA from a renal carcinoma cell line 13,336.
+That leaves 10,645, under 40 per cent, detected in all three datasets
+[@lee2024ccrcclongread]. The two protocols differ on the property the test
+turns on. Full-length transcripts were a median 25.95 per cent of aligned
+PCR-cDNA reads and 7.6 per cent of aligned direct-RNA reads
+[@lee2024ccrcclongread].
+
+A cortex Iso-Seq catalogue ran seven donors, three fetal and four adult. It
+called 11,913 of its 32,745 full-length transcripts of annotated genes novel
+against GENCODE v31, or 36.4 per cent [@leung2021cortex]. Of those, 53.78 per
+cent came back when a subset of the same samples was sequenced on Nanopore at
+40.7 million reads. Junctions and whole models do not reproduce at one rate.
+Matched short reads corroborated 99.4 per cent of the catalogue's unique human
+splice junctions, far above that transcript figure [@leung2021cortex]. Novel
+models also show end support, 80 per cent within 50 base pairs of a FANTOM5
+CAGE peak, against 78.5 per cent catalogue-wide. The corroborating datasets are
+small, three human short-read samples and two human Nanopore ones
+[@leung2021cortex]. In the study's mouse arm, over half the isoforms robustly
+detected on the long-read platform did not come back out of a short-read
+assembly scaffolded on them [@leung2021cortex].
+
+Short reads were run on 29 of the same 30 breast samples of
+@sec-novel-fraction. Above 0.5 FPKM they detected 89 per cent of that
+catalogue's already-annotated isoforms, 62 per cent of its novel-in-catalogue
+isoforms and 41 per cent of its novel-not-in-catalogue isoforms
+[@veiga2022breast]. The first of the three is the baseline for the other two,
+measured in the same experiment at the same cut-off. A looser rule gives a
+higher figure. About 80 per cent of that catalogue's novel isoforms were
+validated by at least one of three orthogonal assays measured in independent
+samples, open chromatin, capped 5' ends and 3' ends [@veiga2022breast]. Any one
+of the three counts, so that figure cannot be set beside the 62 and the 41.
+
+## The annotation records who was sequenced {#sec-ancestry}
+
+A diverse-ancestry long-read cohort shows how much of a catalogue's content
+depends on who was sequenced. It rests on 43 lymphoblastoid cell lines from
+eight populations, four to six per population. Sequencing was on Nanopore after
+CapTrap enrichment for complete molecules, with 8 to 24 million high-quality
+reads retained per sample [@clavellrevelles2025ancestry]. Of the 43 donors, 30
+come from the 1000 Genomes Project and 6 appear in the human pangenome
+[@clavellrevelles2025ancestry]. A cohort assembled that way is not independent
+of the reference resources whose bias it sets out to measure.
+
+Four discovery tools were merged on intron-chain identity, three of them guided
+by GENCODE v47 and one annotation-agnostic. Filters whose stringency varies
+with gene biotype and structural class then discarded 59 per cent of the
+resulting 380,519 unique models, leaving 155,875
+[@clavellrevelles2025ancestry]. Scored against GENCODE v47, 73.5 per cent of
+the survivors were already annotated, which is how the catalogue's 41,297 novel
+models are arrived at. It also holds 31,097 transcripts absent from the GTEx,
+ENCODE4 and CHESS3 catalogues [@clavellrevelles2025ancestry]. Spike-in
+transcripts put a floor under apparent novelty in the same experiment: 78.3 per
+cent of the synthetic-control reads matched a spike-in intron chain exactly.
+Another 5.5 per cent showed novel splicing patterns, which those authors
+attribute to sequencing error rather than to biology
+[@clavellrevelles2025ancestry]. That floor is per read rather than per model.
+
+A transcript counted as population-specific when it had been discovered in at
+least two samples of exactly one population, which gave 2,419 transcripts, 1.55
+per cent of the catalogue [@clavellrevelles2025ancestry]. The gap they expose is
+not ancestry-neutral: those found only in European samples were enriched for
+already-annotated structures, and those found only in non-European samples for
+novel ones [@clavellrevelles2025ancestry]. That is a direction of enrichment,
+with no effect size attached. Those authors report that the enrichment survived
+equalising
+read depth, survived scoring against RefSeq instead of GENCODE, and survived a
+change of filtering strategy [@clavellrevelles2025ancestry]. That second check
+controls for one annotation project's curation history. Five of the ten names
+on the cohort's author line appear on the author line of the release paper this
+chapter cites in @sec-gencode for that project's own figures. Two of the ten
+are on the author line of the long-read collection of @sec-encode4, against
+which the cohort is compared [@clavellrevelles2025ancestry]. The rescoring and
+that comparison are therefore not outside tests of those two resources.
+
+Part of the gap is in the genome and not the annotation. For the 30 samples
+with phased genotypes, reads were mapped to two personalised versions of GRCh38
+carrying each haplotype's own variants, rather than to GRCh38 itself. That
+yielded a median of 361 extra
+transcripts, 0.83 per cent, and 496 extra splice junctions, 0.55 per cent,
+counted per haplotype and per sample [@clavellrevelles2025ancestry]. A second
+figure from the same comparison, 607 extra at 3.6 per cent, is counted per
+sample across both personalised assemblies and covers only transcripts with
+novel splicing. It does not share a unit with the two before it, and is not a
+rise in them [@clavellrevelles2025ancestry]. The gain was largest in
+African-ancestry samples. For a median of 44.4 per cent of the novel junctions
+found only with a personalised genome, those authors could attribute
+non-discovery on GRCh38 to alternative alleles sitting in a splice site or
+within 10 bases of one [@clavellrevelles2025ancestry].
+
+## Catalogues outside human {#sec-nonhuman}
+
+Outside human the same shape appears at lower depth. One multiplexed Nanopore
+run across 32 bovine tissues returned 31,824 loci and 99,044 transcript
+isoforms [@halstead2021bovine]. Of those isoforms, 21 per cent matched a
+reference transcript exactly and 61 per cent were novel isoforms of known genes
+[@halstead2021bovine]. A chicken catalogue covering 19 tissues reports 55,382
+filtered transcripts out of 74,665 predicted [@guan2022chicken]. Three
+GffCompare classes its authors call potential artefacts were dropped
+[@guan2022chicken]. Of what was kept, 47 per cent matched no locus in Ensembl
+GRCg6a V102 and 37 per cent were novel isoforms of annotated loci
+[@guan2022chicken].
+
+The two are compared in print, and not by two laboratories. Five of the six
+names on the cattle author line appear on the chicken one's, under an
+affiliation block that opens with a university animal science department
+[@guan2022chicken]. Read as one laboratory's two species, the gap is nearly an
+order of magnitude [@guan2022chicken]. It is 47 per cent novel loci in chicken
+against about 6 per cent of cattle's predicted transcripts matching no
+reference gene [@guan2022chicken]. That 6 per cent comes from the chicken paper and counts a
+different thing from the 61 per cent above. Exact matches ran at 16 per cent in
+chicken against 21 in cattle [@guan2022chicken]. Its authors offer four
+candidates, few samples, possible RNA degradation, low depth, and the cattle
+reference being better annotated [@guan2022chicken]. The chicken catalogue's own average was
+near 300,000 reads a sample [@guan2022chicken].
+
+It also reports the complement: about 20 per cent of the loci in the Ensembl
+reference went undetected across its 19 tissues [@guan2022chicken]. Scored
+against other catalogues, it matched over 89 per cent of an earlier chicken
+study's novel transcripts [@guan2022chicken]. Over 80 per cent of its own long
+non-coding RNAs matched a short-read catalogue from 364 chicken transcriptomes
+[@guan2022chicken]. Complete and partial matches are counted together in both,
+so neither counts transcripts recovered [@guan2022chicken]. The two also run in
+opposite directions. The paper also names a comparison it could not make, with
+an earlier PacBio chicken annotation that was not available to it
+[@guan2022chicken].
+
+Two annotations of one genome can agree on loci and barely at all on
+transcripts. Reciprocal comparison of a long-read manatee annotation against
+the short-read NCBI one matched 35.11 per cent of NCBI transcripts exactly by
+intron chain, and 24.11 per cent the other way [@paniagua2025evidencedriven]. Yet 85.7 and 90.2
+per cent of each side's transcripts fell in loci present in both
+[@paniagua2025evidencedriven]. Each also held loci the other lacked, 4,906
+against 2,225 [@paniagua2025evidencedriven].
 
 ## Novel means absent from one chosen reference {#sec-what-novel-means}
 
-Novelty defined against an evolving annotation is circular, because a
+Novel is not a property of a transcript. It is a relation between a transcript
+and the one reference it was scored against. Change the reference and the
+answer changes, while the transcript does not.
+
+A 2026 preprint indexes long-read alignments from 1,007 public human
+transcriptomes, 603 PacBio and 404 Nanopore, across 37 tissue contexts
+[@zheng2026isopedia]. Recurrence across samples, not presence in a reference,
+is its unit of evidence [@zheng2026isopedia]. Its authors name the circularity
+plainly: novelty defined against an evolving annotation is circular, because a
 transcript can be called novel purely for not yet having been curated into a
-release [@zheng2026isopedia].
+release [@zheng2026isopedia]. The measurement behind that argument scores one
+individual's assemblies twice, unchanged. Against GENCODE V49 the novel
+fractions were 26.7 per cent for PacBio, 45.54 for Nanopore and 45.54 for
+Illumina [@zheng2026isopedia]. Against RefSeq Release 110 the same sets gave
+42.86, 51.55 and 50.51 per cent, so one figure moved by 16 percentage points
+[@zheng2026isopedia]. Scored against the population of 1,007 datasets instead,
+the novel fraction fell to between 1.98 and 4.84 per cent [@zheng2026isopedia].
+Those authors put that at a 9.41- to 13.48-fold reduction against GENCODE V49
+and a 10.44- to 26.04-fold one against RefSeq Release 110, two ranges because
+two references [@zheng2026isopedia]. All six fractions were measured on
+assemblies guided by one of those references, so the comparison is not
+reference-free [@zheng2026isopedia]. That run gave 33,920, 25,061 and 31,426
+transcripts from the three platforms, only 8,010 of them shared by all three
+[@zheng2026isopedia]. These are preprint figures, and the population index is
+those authors' own.
 
-Isopedia makes recurrence the unit of evidence instead. It indexes long-read
-alignments from 1,007 public human transcriptomes, 603 PacBio and 404 Nanopore,
-across 37 tissue contexts [@zheng2026isopedia].
-
-Changing the denominator changes the answer by more than an order of magnitude.
-One individual's transcript assemblies were re-scored against a population of
-1,007 long-read datasets instead of against a reference release. The apparent
-novel fraction fell to between 1.98 and 4.84 per cent across three sequencing
-platforms. Those authors put that at a 9.41- to 13.48-fold reduction against one
-reference, and 10.44- to 26.04-fold against another [@zheng2026isopedia]. The
-two reductions differ because the references differ. The transcripts are the
-same in both scorings, and only the question changed.
+Of GENCODE's 280,000 transcript records 77.92 per cent were re-observed in
+those datasets, and of RefSeq's 201,189 records 70.88 per cent
+[@zheng2026isopedia]. The two share only 61,458 identical transcripts, 21.95
+per cent of GENCODE and 30.55 per cent of RefSeq [@zheng2026isopedia]. Those
+authors also report the published range, between 20 and 70 per cent of
+transcripts in RNA sequencing studies labelled novel, which they attribute to
+incomplete annotations
+[@zheng2026isopedia]. A novel count with no reference named is not a result but
+half of one.
 
 ## LRGASP: length for structure, depth for abundance {#sec-lrgasp}
 
-LRGASP was a community exercise rather than one lab's comparison. Participants
-worked from a shared body of over 427 million long reads spanning cDNA and
-direct-RNA protocols in human, mouse and manatee. The study design was
-published as a Registered Report in advance, and scoring was done by organisers
-who had not submitted predictions [@pardopalacios2024lrgasp].
+The community exercise is the closest thing this chapter has to an arbitration.
+Participants worked from one shared body of over 427 million long reads in
+human, mouse and manatee [@pardopalacios2024lrgasp]. The design was published
+in advance as a Registered Report, and scoring was done by organisers who had
+submitted no predictions [@pardopalacios2024lrgasp]. Libraries with longer and
+more accurate reads gave more accurate transcript structures, while greater
+depth gave better abundance estimates [@pardopalacios2024lrgasp]. The
+recommendations name different library types for the two goals rather than one
+best choice [@pardopalacios2024lrgasp]. Chapter 5 takes that trade as a
+property of the technology (@sec-three-axes).
 
-Its headline result separates the two jobs long reads get used for. Read length
-and accuracy drive correct transcript structures, while raw depth drives
-accurate abundance estimates, so one library design cannot be optimal for both
+Its novelty figures are awkward for any catalogue reporting a novel count. In
+one human cell line nearly 280,000 novel isoforms were reported in total
+[@pardopalacios2024lrgasp]. Only 743 were called consistently across pipelines,
+and 242,125 were seen by one or two [@pardopalacios2024lrgasp]. Poor reproducibility did not make
+those calls false. Targeted PCR validated all the consistently detected novel
+isoforms, 90 per cent of poorly reproducible novel-in-catalogue ones and 50 per
+cent of novel-not-in-catalogue ones [@pardopalacios2024lrgasp]. Those are not
+rates for novel isoforms at large, because validation rate tracked abundance,
+and @sec-validation holds the experiment. De novo submissions on the same mouse sample reported between
+roughly 20,000 and 150,000 transcripts, and on the manatee sample between
+roughly 2,000 and 500,000 [@pardopalacios2024lrgasp]. The consortium read that
+as de novo annotation remaining challenging [@pardopalacios2024lrgasp]. Its
+advice for building an annotation is procedural: high-quality data, replicates,
+orthogonal evidence, a transcript-level filter, and transcripts found by more
+than one tool [@pardopalacios2024lrgasp].
+
+Two things bound how much of this arbitrates anything. The consortium states
+that it did not evaluate long-read mapping methods at all, because every tool
+used minimap2 [@pardopalacios2024lrgasp]. Each participant submitted one set of
+predictions per dataset, configured as they saw fit [@pardopalacios2024lrgasp].
+Submitters also chose which modalities to enter and many entered a subset,
+which the consortium says left the data unbalanced for evaluating methods
+[@pardopalacios2024lrgasp]. Several prominent tools did not participate or
+arrived later, and the stated continuation is the OpenEBench platform
+[@pardopalacios2024lrgasp]. The second bound is on the scoring. Structural
+categories for the reference-based challenge came from software whose own paper
+calls itself that benchmark's evaluation engine [@pardopalacios2024sqanti3].
+Five of its authors appear on the consortium's author line, and two of those
+five on the later study reusing the consortium's data
+[@pardopalacios2024sqanti3].
+
+## Four reference sets stood in for truth {#sec-benchmark-truth}
+
+Where there is no truth a benchmark builds one, and this one built four. Two
+of the four were the Lexogen SIRV-Set 4 spike-in panel and the comprehensive
+GENCODE annotation at v.39 for human and v.M28 for mouse
+[@pardopalacios2024lrgasp]. Two were made for the exercise, transcripts at
+undisclosed genes manually annotated by GENCODE from the consortium's own long
+reads, and simulated Nanopore and PacBio reads [@pardopalacios2024lrgasp]. Each
+carries a limit the consortium states itself. The panel is of limited
+complexity, and its annotation was known to the submitters whose tools were
+scored on it [@pardopalacios2024lrgasp]. It says that benchmark may be biased and
+cannot evaluate new transcript predictions, which is its reason for adding
+simulated data with undisclosed novel transcripts [@pardopalacios2024lrgasp]. The simulators reproduce only some biases of the
+sequencing technologies, and none of the biases of library preparation
+[@pardopalacios2024lrgasp]. In the scenario scored against GENCODE, which
+it calls the real dataset scenario, it says the ground truth is not entirely
+known [@pardopalacios2024lrgasp]. That is reported as partially mitigated by
+the hand-annotated subset that @sec-curation-audit holds, and by PCR of a small
+set [@pardopalacios2024lrgasp]. Exhaustive validation of the real data is
+stated to be impossible [@pardopalacios2024lrgasp].
+
+Its long unspliced members carry no
+splice sites, so low precision on them is read as false variability at
+transcript start and end sites [@pardopalacios2024lrgasp]. On PacBio cDNA data
+most tools reached 100 per cent sensitivity on those transcripts, while CapTrap
+libraries typically gave lower sensitivity [@pardopalacios2024lrgasp]. Averaged
+over protocol-platform combinations, 33.01 per cent of ERCC controls were
+detected above zero TPM, against 82.17 per cent of the regular spike-in
+variants, which the consortium puts down to low ERCC expression
+[@pardopalacios2024lrgasp]. Quantification tools disagreed about how much of
+the panel was there at all, reporting between 28 and 136 spike-in transcripts
+above zero TPM in the same data [@pardopalacios2024lrgasp].
+
+## Benchmarks outside the consortium {#sec-outside-benchmarks}
+
+Benchmarks run outside the consortium met the absence of truth in four ways,
+and three of them had a stake in what they ranked. The spliced synthetic
+standards called sequins bear no homology to natural reference genomes, and
+align instead to loci on an artificial in silico chromosome
+[@splicedsynthetic2016sequins]. A preprint puts the panel at 164 alternative
+isoforms spread over 78 synthetic loci [@mehrotra2020sequins].
+
+One nanopore benchmark, read here as a preprint, hid truth rather than finding
+it. Forty isoforms were removed at random from that synthetic annotation, and
+tools were asked to recover them from downsampled data [@dong2022benchmarking].
+Recovery of the removed isoforms ran from about 0.28 to 0.80 across tools
+[@dong2022benchmarking]. On the real human transcripts the authors state there
+is no truth, the differentially expressed transcripts between the two cell
+lines being unannotated [@dong2022benchmarking]. Sensitivity and precision came
+instead from the internal consistency of a series of in silico mixtures
+[@dong2022benchmarking]. False discovery and true positive rates were computed
+only on the spike-ins [@dong2022benchmarking]. Its author line includes authors of two of the five differential transcript
+expression tools it compares, by its own reference list
+[@dong2022benchmarking]. It names those two among the best of the five, and
+declares no competing interests [@dong2022benchmarking].
+
+A second group answered the same absence by writing its own simulator. It
+varied read depth, isoforms per gene, read completeness, error rate and the
+reference annotation's completeness [@su2024assessment]. Those simulations ran
+on the Caenorhabditis elegans genome under six error models
+[@su2024assessment]. Its experimental half rests on twenty-five long-read
+datasets in four species [@su2024assessment]. For those the authors state the ground
+truth is not known [@su2024assessment]. The methods' outputs are therefore laid
+alongside one another, each species judged against whichever annotation is most
+used for it [@su2024assessment].
+
+The fourth answer is to rank on proxies. Against known spike-in concentrations
+the long-read quantification tools tested agreed moderately with the truth, at
+a Pearson correlation of about 0.70 [@wissel2026kinnexbenchmark]. The matched
+Illumina data reached about 0.88 [@wissel2026kinnexbenchmark]. All of them were moderately biased
+against transcripts shorter than 1.25 kilobases, which those authors attribute to their
+own library preparation [@wissel2026kinnexbenchmark]. Beyond the spike-ins they
+state that no endogenous ground truth is available, and that the panel does not
+reflect the human transcriptome's complexity [@wissel2026kinnexbenchmark]. Five
+quantification tools were therefore ranked on two proxies, the fraction of raw
+reads turned into counts and the reproducibility of differential-expression
+calls between two methods [@wissel2026kinnexbenchmark]. That comparison's affiliation block lists
+Pacific Biosciences of Menlo Park beside academic institutions, and its last
+author is on the consortium benchmark's author line
+[@wissel2026kinnexbenchmark].
+
+These designs do not arbitrate this chapter's disagreements so much as show why
+they persist. Where there is truth it is artificial and of limited complexity
+[@splicedsynthetic2016sequins; @pardopalacios2024lrgasp]. Where there is
+complexity, three of these benchmarks say in their own words that the truth is
+not known [@dong2022benchmarking; @su2024assessment; @wissel2026kinnexbenchmark].
+
+## Pipelines report different novel isoforms {#sec-tool-disagreement}
+
+Hand the same reads to several pipelines and they return different catalogues.
+One assessment scored twelve methods on sixteen synthetic spike-in datasets
+taken as ground truth. The eleven that could be sorted by structural category
+disagreed by about two orders of magnitude in isoform count
+[@su2024assessment]. The same PacBio reads from one mouse neural sample gave
+about 90,000, 13,000 and 16,000 transcripts under the TAPIS, IDP and ToFU
+pipelines [@tardaguila2018sqanti]. How an isoform is called from reads is
+@sec-identification.
+
+Transcript numbers differed by up to tenfold between submissions in each of
+the consortium's three challenges. Little overlap was found between what any
+two pipelines identified in the reference-guided and de novo challenges.
+Across all 47 submissions on one human cell line, the commonest class of
+intron chain was the one a single pipeline found [@pardopalacios2024lrgasp]. A
+pipeline there is a submission, a pairing of library preparation with
+sequencing platform rather than a tool. So a structure only one of them
+reported may have come from that same tool on other data. Taken one
+preparation-and-platform combination at a time, many chains were found by all
+the pipelines [@pardopalacios2024lrgasp]. Overlap was higher for genes and for
+splice junctions than for whole intron chains. Long-read coverage of the
+reported models ran from above 98 per cent for five tools down to 45 per cent
+for StringTie2 [@pardopalacios2024lrgasp]. The exercise invited the tool
+developers to submit, and seven cited tools have a developer on its author
+line. The scoring arrangement that offsets this is in @sec-lrgasp.
+
+Non-overlap is not the same quantity as error. One assessment's authors
+measured pairwise overlap, then returned to the alignments in a browser. Two
+guided methods appear there to return true positives that are not the same
+ones [@su2024assessment]. Of the outputs that did line up closely, those
+authors doubt whether the shared novel-in-catalog calls are real. Platforms
+disagree in much the same shape. Over seven human lines, long and short reads
+named the same major isoform for an average of 13,481 genes per line and a
+different one for 7,389 [@chen2025sgnexbenchmark]. Their abundance estimates
+agreed closely at genes with few annotated alternatives, and less closely as
+that number rose. At 13 discordant, highly expressed genes in one breast
+cancer line, digital PCR made the long-read-specific major isoform the most
+abundant every time [@chen2025sgnexbenchmark]. Those 13 had been shortlisted
+by the authors. That benchmark shares four names with the consortium's author
+line, and its first and last authors wrote one compared quantifier's paper.
+
+## SQANTI filters as an inclusion rule {#sec-filtering}
+
+Why a filter is wanted at all belongs to @sec-artifacts and
+@sec-internal-priming. For a catalogue, it is an admission rule with published
+costs. Applied to a 16,104-transcript mouse neural PacBio transcriptome, a
+combined machine-learning and intra-priming filter removed 4,134 novel
+transcripts, leaving 11,970. The novel-not-in-catalog share of the
+transcriptome fell from 14 to 2 per cent [@tardaguila2018sqanti].
+
+The classifier's training labels came out of the annotation it was built to
+extend. Full splice matches were the positive set, novel-not-in-catalog
+transcripts with a non-canonical junction the negative one. On one line the
+authors call that a best guess at which transcripts are real, and also their
+ground truth [@tardaguila2018sqanti]. Two accuracies follow, and they are not
+two readings of one number. The classifier reached an area under the curve of
+99.54 per cent on a held-out fifth of its own label set. On a separate
+PCR-assayed set withheld from training it reached 82.41 per cent
+[@tardaguila2018sqanti]. It beat the two rules compared with it, both drawn
+from the earlier literature rather than entered by their developers, the
+winner being the evaluating group's own. Of 597 novel non-canonical junctions,
+543 did have supporting Illumina reads, and 16 transcripts whose junctions
+were canonical throughout failed to amplify [@tardaguila2018sqanti]. Those
+short reads are not independent of the long reads they check, one cDNA
+preparation having built both libraries [@tardaguila2018sqanti]. The paper's
+author line meets the consortium's at three names.
+
+The successor tool reports the cost in whole loci, excluding genes whose
+transcripts all failed, despite long reads mapping there. A rescue step then
+re-incorporated 11,599 artefacts, 89 per cent of them
+[@pardopalacios2024sqanti3]. Scored against a deliberately corrupted
+reference, the unfiltered reconstruction had 94 per cent sensitivity and 32
+per cent precision. Both filters raised precision and lowered sensitivity
+[@pardopalacios2024sqanti3]. Applied rather than built, the same family of
+rules cut a manatee transcriptome from 461,040 models to 54,491
+[@paniagua2025evidencedriven]. Adding conserved single-copy gene predictions
+to that filtered set reached 87.9 per cent completeness. On human cell-line
+data, junction coverage from short reads, a minimum long-read count and a
+protein match above 85 per cent query coverage brought the
+novel-not-in-catalog share below 10 per cent [@paniagua2025evidencedriven].
+Reading that fall as improved reliability assumes most novel calls are
+artefacts. The rule set keeps only multi-exonic coding models with a reading
+frame of at least 300 nucleotides and two or more supporting long reads,
+excluding decay signals, non-canonical junctions and intra-priming evidence
+[@paniagua2025evidencedriven]. Five of that study's eight authors are on the
+consortium's author line. Further overlaps are noted in @sec-lrgasp and
+@sec-quant-vs-id.
+
+One tool makes the dial explicit and states what makes it readable. Its novel
+discovery rate is the fraction of unannotated transcripts among all scoring at
+least as high, so 0.1 means at least 90 per cent of those are annotated
+[@chen2023context]. Treated as a ceiling on that rate, the figure
+holds only if reference annotations are assumed complete. That paper is a
+preprint, and the circularity it names is this section's. A threshold
+calibrated on an annotation's completeness cannot show that annotation to be
+incomplete.
+
+## Novel isoforms taken to PCR {#sec-validation}
+
+The assays behind this chapter's novel-isoform rates chose their targets. The
+consortium calls its own selection semi-systematic. Isoforms were binned by
+detection frequency across pipelines and preparations, and the selection then
+favoured isoforms above 10 TPM and those carrying distinguishable sequence
+[@pardopalacios2024lrgasp]. The human experiment rests on 178 target regions
+from three prioritised comparison groups, with a median amplicon of 488 base
+pairs [@pardopalacios2024lrgasp]. Abundance then correlated with validation
+rate in each of the two groups for which a correlation is given. So the rates
+in @sec-lrgasp cannot be carried to all reported novel isoforms. In the third
+group every isoform found frequently on both platforms validated, though the
+consortium says its small sample limits general conclusions
 [@pardopalacios2024lrgasp].
 
-The reproducibility numbers across pipelines are stark. In one human cell line
-nearly 280,000
-novel isoforms were reported in total, of which only 743 were called
-consistently across pipelines, while 242,125 were seen by only one or two
-[@pardopalacios2024lrgasp].
+A second experiment stratified rather than prioritised. Its 67 transcripts
+were chosen to span the structural categories, so the sample's class
+proportions bear no relation to the transcriptome's. Validation fell with
+structural novelty across it, all 23 full splice matches amplifying against 8
+of 12 novel-in-catalog, 1 of 3 fusions and 6 of 30 novel-not-in-catalog
+[@tardaguila2018sqanti]. Nine more amplified under oligo(dT) priming but not
+with random hexamers at a raised temperature, which those authors read as
+possible artefacts. The two experiments are not independent, their author
+lines meeting at three names [@tardaguila2018sqanti].
 
-Low reproducibility did not mean the transcripts were false. Targeted PCR
-validated all consistently detected novel isoforms, and still validated 90 per
-cent of poorly reproducible novel-in-catalog isoforms and 50 per cent of
-novel-not-in-catalog ones [@pardopalacios2024lrgasp]. Pipelines disagree about
-which novel isoforms to report, and the ones they report are frequently real.
+The validation with no reference annotation names its selection openly: seven
+immune-pathway genes picked by eye, with 22 primers against 26 predictions.
+Every isoform validated at the five genes carrying few of them, and about half
+of the targets at the two with many predicted models
+[@pardopalacios2024lrgasp]. The methods describe the set as built in two
+steps, two genes picked because one isoform had been called consistently and
+six from a conserved-gene database [@pardopalacios2024lrgasp]. The two pairs
+are described in opposite terms, for agreement and for variation. A set
+assembled partly because the pipelines already agreed is a weak place to read
+a rate.
 
-Without a reference annotation, tool choice swamps biology. De novo submissions
-on the same mouse sample reported between roughly 20,000 and 150,000
-transcripts, and on the manatee sample between roughly 2,000 and 500,000. The
-consortium's verdict was that de novo annotation remains challenging and needs
-further tool development [@pardopalacios2024lrgasp].
+## What a reference annotation is for {#sec-what-a-reference-is-for}
 
-Their standing recommendation is procedural rather than tool-specific:
-high-quality data, biological replicates, extensive orthogonal evidence, a
-transcript-level filter, and transcripts identified by more than one analysis
-tool [@pardopalacios2024lrgasp].
+A Perspective written jointly by annotators and benchmarkers warns that depth
+alone could inflate reference sets by millions of models, which turns the
+question from whether novel transcripts are real into what a reference
+annotation is for [@monzo2025challenges]. Its three authors are not outside
+observers. One is the last-named author of the release paper cited here for
+that project's totals, and two are on the long-read assessment's author line
+[@monzo2025challenges], which are @sec-gencode and @sec-curation-audit.
 
-## Catalogue size is a policy choice {#sec-per-gene-counts}
+No single annotation serves every use, those authors argue. A comprehensive
+set helps transcript identification and gene-level read assignment, while for
+isoform-level work they expect it to hurt, citing no measurement for that cost
+[@monzo2025challenges]. What was measured sits in @sec-which-annotation,
+@sec-reads-astray and @sec-surplus-models. Where a locus carries coding
+sequences in several frames, one variant can be called synonymous,
+non-synonymous or loss-of-function according to what is annotated there. Deep
+intronic variants, over 100 base pairs from the nearest boundary, may be
+missed by routine pipelines, and they suggest that annotating rarely used
+splice sites may bring out a possible role for them [@monzo2025challenges].
 
-Short-read assembly reached the opposite verdict about transcriptional
-abundance. Assembling thousands of GTEx samples produced over 30 million
-distinct transcripts at some 700,000 genomic locations, of which those authors
-judged only about 42,000, six per cent, to be functional gene loci
-[@pertea2018chess].
+Their own answer is inclusion rather than a reference per use: they propose
+that annotation should aim to capture every transcript structure, coding
+sequence, start and polyadenylation site, haplotype-specifically across a
+pangenome, and then be labelled so users can subset it [@monzo2025challenges].
+They argue against exclusion because it assumes a knowledge of which
+transcripts are real that the field lacks, and because it is not future-proof
+[@monzo2025challenges]. @sec-gencode-refseq names one more overlap between
+these authors and the evidence.
 
-The successor catalogue shows what an inclusion rule does to a number. By
-excluding anything judged non-functional, CHESS 3 lists 19,839 protein-coding
-genes with 99,202 transcripts, about five per gene, against 110,309
-protein-coding transcripts that its own authors count for the contemporaneous
-GENCODE release, on the primary chromosomes alone [@varabyou2023chess3]. The
-gene counts agree, while the transcript counts diverge because the projects are
-answering different questions. The comparison figure is also one project's
-recount of the other's release, not that release's own.
-
-A single right annotation is incoherent as a goal, because the uses conflict.
-Maximal transcript representation helps gene-level read assignment and
-transcript discovery, and degrades isoform-level quantification by spreading
-reads across near-identical models [@monzo2025challenges].
-
-That is the state of the field. The catalogues can now observe more than they
-can justify including, and each use needs its own decision about which
-observations belong in a reference at all.
+The evidence here does not choose between those answers. A reference per use
+means deciding in advance what each use will need, and every rule read in this
+chapter was written that way. That is why its counts came out as policy and
+not as measurement. Labelling does not escape the problem, but it leaves the
+rule where it can be seen and argued with.
