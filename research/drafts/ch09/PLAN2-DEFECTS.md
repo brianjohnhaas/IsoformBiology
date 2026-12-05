@@ -252,3 +252,38 @@ although the plan's entry named only one of the two edits.
 That is the kind of second-order consequence a plan cannot enumerate, and it is
 an argument for the writers continuing to read their records rather than
 executing an edit list.
+
+## 18. RULED: one byline cut was inconsistent with my own rule
+
+A writer asked whether a record marked route-only should state that two
+experiments' author lines meet at three names. **Restored as one clause.**
+
+The rule is that a shared byline goes in where a consequence follows and stays
+out where none does. One follows here, and the writer named it: **the chapter
+uses those two experiments as separate lines of evidence**, which is the fourth
+shape in the dependence rule's own keep list. The plan's decided-against item 9
+kept three other records on exactly that ground. So the route-only marking was
+inconsistent with both, and the entry's budget arithmetic — which the writer
+correctly observed supports the cut — was built on the wrong classification.
+
+**This is the risk in the byline cuts generally.** Cutting 970 words of
+near-constant author overlap was right, and the rule for what survives is a
+judgement applied 53 times. At least one application was wrong, and it was wrong
+in the direction that loses a real dependence rather than the direction that
+keeps a useless one.
+
+## 19. A gap that belongs to assembly, not to any writer
+
+**One overlap is now unwritten chapter-wide**, because two sections each cut
+their half of it. One writer's pointer said another section names a further
+overlap between those authors and the evidence; that section's own revision cut
+the first author's presence on the framing review. Both cuts were correct in
+their own entries and neither writer could see the other's.
+
+That is parallel writing's characteristic failure and it is mine to fix at
+assembly, not theirs. The record is a keep row whose consequence now appears
+nowhere.
+
+**Also for assembly:** two different papers are each described as "the
+assessment" in one writer's block, one of them inheriting the phrase from a
+record's own wording. The plan's naming fix covered only the first.

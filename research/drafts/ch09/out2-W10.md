@@ -1,14 +1,14 @@
 ## Pipelines report different novel isoforms {#sec-tool-disagreement}
 
 Hand the same reads to several pipelines and they return different
-catalogues. The 2024 assessment of isoform-detection methods in
-@sec-quant-vs-id scored twelve methods on sixteen synthetic spike-in
-datasets taken as ground truth. The eleven that could be sorted by
-structural category disagreed by about two orders of magnitude in isoform
-count [@su2024assessment]. The same PacBio reads from one mouse neural
-sample gave about 90,000, 13,000 and 16,000 transcripts under the TAPIS, IDP
-and ToFU pipelines [@tardaguila2018sqanti]. The filter that same paper goes
-on to build is @sec-filtering. How an isoform is called from reads is
+catalogues. The twelve-method assessment of @sec-quant-vs-id scored
+precision and sensitivity on sixteen synthetic spike-in datasets taken as
+ground truth. The eleven that could be sorted by structural category
+disagreed by about two orders of magnitude in isoform count
+[@su2024assessment]. The same PacBio reads from one mouse neural sample gave
+about 90,000, 13,000 and 16,000 transcripts under the TAPIS, IDP and ToFU
+pipelines [@tardaguila2018sqanti]. The filter that same paper goes on to
+build is @sec-filtering. How an isoform is called from reads is
 @sec-identification.
 
 Transcript numbers differed by up to tenfold between submissions in each of
@@ -106,34 +106,33 @@ The consortium calls its own selection semi-systematic. Isoforms were binned
 by detection frequency across pipelines and preparations, and the selection
 then favoured isoforms above 10 TPM and those carrying distinguishable
 sequence [@pardopalacios2024lrgasp]. The human experiment rests on 178
-target regions from three prioritised comparison groups
-[@pardopalacios2024lrgasp]. Abundance then correlated with validation rate
-in each of the two groups for which a correlation is given. So the rates in
-@sec-lrgasp cannot be carried to all reported novel isoforms. In the third
-group every isoform found frequently on both platforms validated, though the
-consortium says its small sample limits general conclusions
-[@pardopalacios2024lrgasp].
+target regions from three prioritised comparison groups, with a median
+amplicon of 488 base pairs [@pardopalacios2024lrgasp]. Abundance then
+correlated with validation rate in each of the two groups for which a
+correlation is given. So the rates in @sec-lrgasp cannot be carried to all
+reported novel isoforms. In the third group every isoform found frequently
+on both platforms validated, though the consortium says its small sample
+limits general conclusions [@pardopalacios2024lrgasp].
 
 A second experiment stratified rather than prioritised. Its 67 transcripts
 were chosen to span the structural categories, so the sample's class
 proportions bear no relation to the transcriptome's. Validation fell with
 structural novelty across it, all 23 full splice matches amplifying against
 8 of 12 novel-in-catalog, 1 of 3 fusions and 6 of 30 novel-not-in-catalog
-[@tardaguila2018sqanti]. Those four class sizes add to 68, against the
-stated total of 67, by this book's own arithmetic. Nine more amplified under
-oligo(dT) priming but not with random hexamers at a raised temperature,
-which those authors read as possible artefacts.
+[@tardaguila2018sqanti]. Nine more amplified under oligo(dT) priming but not
+with random hexamers at a raised temperature, which those authors read as
+possible artefacts [@tardaguila2018sqanti]. Those four class sizes add to
+68, against the stated total of 67, by this book's own arithmetic.
 
 The validation with no reference annotation names its selection openly:
 seven immune-pathway genes picked by eye. Every isoform validated at the
-five genes carrying few predicted models, and about half of the targets at
-the two with many [@pardopalacios2024lrgasp]. The methods describe the set
-as built in two steps, two genes picked because one isoform had been called
-consistently and six from a conserved-gene database
-[@pardopalacios2024lrgasp]. The paper's two accounts of that set do not give
-the same number of genes, and its two pairs are described in opposite terms,
-for agreement and for variation. A set assembled partly because the
-pipelines already agreed is a weak place to read a rate.
+five genes carrying few of them, and about half of the targets at the two
+genes with many predicted models [@pardopalacios2024lrgasp]. The methods
+instead give two genes picked because one isoform had been called
+consistently and then six more, against the seven
+[@pardopalacios2024lrgasp]. Those two pairs of genes are described in
+opposite terms, for agreement and for variation. A set assembled partly
+because the pipelines already agreed is a weak place to read a rate.
 
 ## What a reference annotation is for {#sec-what-a-reference-is-for}
 
@@ -166,29 +165,27 @@ sequence, start and polyadenylation site, haplotype-specifically across a
 pangenome, and then be labelled so users can subset it
 [@monzo2025challenges]. They argue against exclusion because it assumes a
 knowledge of which transcripts are real that the field lacks, and because it
-is not future-proof [@monzo2025challenges]. @sec-gencode-refseq names one
-more overlap between these authors and the evidence.
+is not future-proof [@monzo2025challenges].
 
 Choosing between those answers would take evidence standing outside both,
 and this chapter has not read any. Most of the comparisons it rests on are
 not independent of what they compare. A group scores its own product
 (@sec-gencode-refseq), and a benchmark's winner is the annotation that ships
 as its toolkit's default (@sec-reads-astray). A cohort is drawn from donors
-who also sit in the reference genome and the panels it is read against
-(@sec-ancestry). A classifier takes its labels from the annotation it was
-meant to extend (@sec-filtering), and a recount agrees with the catalogue
-its own authors contribute to (@sec-readthrough). Of this chapter's
-head-to-head comparisons of two reference annotations, one and only one has
-an address block naming neither project (@sec-variant-annotation). That one
-compares two transcript sets for variant calling, which is no arbitration of
-what a reference is for. Nothing else read here arbitrates it either, which
-is why the choice between a reference per use and one maximally labelled set
-cannot be settled on this evidence.
+most of whom also sit in the reference genome and the panels it is read
+against (@sec-ancestry). A classifier takes its labels from the annotation
+it was meant to extend (@sec-filtering), and a recount putting one catalogue
+in agreement with the other two came from a group contributing to that
+catalogue (@sec-readthrough). The one comparison whose standing
+@sec-variant-annotation sets apart swaps transcript sets under variant
+annotation, which arbitrates nothing about what a reference is for. So no
+body arbitrates, and the choice between a reference per use and one
+maximally labelled set is not settled by anything this chapter read.
 
 A reference per use means deciding in advance what each use will need, and
 every rule read in this chapter was written that way. That is why its counts
 came out as policy and not as measurement. Labelling does not escape the
-problem, but it leaves the rule where it can be seen and argued with. Most
-of the tree of life has no catalogue to argue with (@sec-outside-human). For
-the species that have one, what a reference annotation is for is to carry
-its own rule in the open.
+problem, but it leaves the rule where it can be seen and argued with. The
+non-human half of the question sits in @sec-outside-human. What a reference
+annotation is for, on the evidence of this chapter, is to carry its own rule
+in the open.
