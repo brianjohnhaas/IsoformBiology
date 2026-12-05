@@ -73,6 +73,46 @@ sources.
    the mismatches are not yet resolved. Write "the authors" or name the
    consortium, project or catalogue, and let `@bibkey` carry the attribution.
 
+## An absence is an assertion and needs a claim like any other
+
+This rule exists because it was missing. A review of chapter 9's first draft
+read all 420 of its sentences against the records and found eighteen defects.
+**Nine were this one**: a writer reaching for a sentence like "no denominator is
+given", "the paper states no reason", "nowhere in the literature read here",
+finding it only in a note or a lead, and writing it in the book's voice because
+nothing in the input let it be cited.
+
+That is understandable and it is still wrong. "No source reports X" is a claim
+about the literature, and it is the kind a reader cannot check. So:
+
+- **A bare absence may not be asserted from a note or a lead.** Put it in
+  `PROMOTION REQUESTS` like any other note-only fact.
+- **An absence scoped to one document can be a claim**, because a line can
+  anchor it: the paper gives this figure and no denominator for it. Those get
+  promoted and you may then cite them.
+- **An absence scoped to the whole literature cannot be a record's claim at
+  all**, because no line anchors a negative about everything. If the book is to
+  say it, the sentence must name the search that was made, and it belongs to
+  the author rather than to you. Request it and move on.
+
+The sharpest version of the failure, from that review: a note reading "the
+authors present it as an edge case, and the chapter should say so" became "an
+isolated case by those authors' own account" with the paper's citation attached.
+The note was put into the paper's mouth.
+
+## Do not count bylines unless the count carries a consequence
+
+Chapter 9's first draft audited authorship in 23 of its 38 sections, about 970
+words. A reviewer put the objection better than this brief could: **in a field
+this small, author overlap is near-constant, and a constant carries no
+information.**
+
+So state a shared byline where something follows from it: a group scored its own
+product, a standard was the judged project's own work, a cohort is not
+independent of the panels it is measured against. Where nothing follows, leave
+it out. A dependence stated 47 times and never once turned into a claim costs
+the words and collects none of the argument, which is what that draft did.
+
 ## House style, which CI enforces
 
 - Mean sentence length under 19 words; no sentence over 45 or under 7 in
