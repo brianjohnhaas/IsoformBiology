@@ -23,6 +23,7 @@ import collections
 import difflib
 import pathlib
 import re
+import subprocess
 import sys
 
 import yaml
@@ -204,6 +205,22 @@ def main() -> int:
         marker = bp.with_suffix(bp.suffix + ".merged")
         marker.write_text(f"merged into {base_path.name}\n")
     print(f"marked {len(block_paths)} block(s) as merged")
+
+    # references.bib is derived from the research files, so it must never be
+    # allowed to drift from them. It drifted seven times on 2026-12-05: every
+    # merge that added a record or changed a source left the bibliography stale,
+    # CI failed on `build_bib.py --check` before it ever reached the render, and
+    # the author found out by email. Rebuilding it here is the fix, because the
+    # thing that invalidates it is exactly this write.
+    bib = subprocess.run(
+        [sys.executable, str(pathlib.Path(__file__).parent / "build_bib.py")],
+        capture_output=True, text=True)
+    print((bib.stdout or bib.stderr).strip().splitlines()[-1]
+          if (bib.stdout or bib.stderr).strip() else "build_bib.py: no output")
+    if bib.returncode != 0:
+        print("REBUILDING references.bib FAILED. Commit nothing until it is "
+              "resolved: CI checks the bibliography before it renders.")
+        return 1
     return 0
 
 
