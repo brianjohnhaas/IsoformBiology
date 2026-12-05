@@ -31,21 +31,30 @@ repository; `research/11-transcript-to-protein.yml` was not edited.
 
 | doc_id | work | lines opened |
 |---|---|---|
-| `bio_ea2f2a326e66` | Magadi *et al.*, RPS24 (bioRxiv; cited as Brain 2026) | L1-5, L20-30, L40-47, L48-53, L59-60, L161-163 |
+| `bio_ea2f2a326e66` | Magadi *et al.*, RPS24 (bioRxiv; cited as Brain 2026) | L1-5, L20-30, L40-47, L48-53, L59-60, L66-67, L147, L161-163, L172-176, L249 |
 | `PMC8563012` | Olivieri *et al.*, eLife 2021 | L232-238, L239-241, L243-247 |
 | `62346183` | Yang *et al.*, Cell 2016 (abstract only) | L1 + meta.json |
 | `PMC5591010` | Ghadie *et al.*, PLoS Comp Biol 2017 | L1-6, L8, L18, L31, L39, L44-46, L59 |
-| `PMC11014633` | Lambourne *et al.* (bioRxiv 2024; cited as Mol Cell 2025) | L1-8, L33-35, L41-44, L58, L62, L73-74, L76, L81, L84-86 |
-| `bio_c9befc916cc2` | Steuer & Kahraman, SPLISOFORMS (bioRxiv) | L5, L8-11, L14, L21, L24, L33-34, L42 |
+| `PMC11014633` | Lambourne *et al.* (bioRxiv 2024; cited as Mol Cell 2025) | L1-8, L33-35, L41-44, L58, L62, L73-74, L76, L81, L84-86, L93 |
+| `bio_c9befc916cc2` | Steuer & Kahraman, SPLISOFORMS (bioRxiv) | L5, L8-11, L14, L21, L24, L33-34, L42 (L24 opened separately after the offset check) |
 | `PMC3045584` | Hegyi *et al.*, NAR 2011 | L18, L19-20, L103 |
 | `PMC9812405` | Sommer *et al.*, eLife 2022 | L25 |
+| `PMC6122978` | Kang *et al.*, J Exp Med 2018 (reference 66 of Magadi) | L1-5 |
 | `112965468` | **published** Lambourne (Mol Cell 2025), abstract-only | L1 + meta.json |
 
-Every line was dumped whole to its own file and read from the file. No read was
-piped through `head` or `cut`. Disclosure: my first attempt at the post-mortem
-search piped a `paperclip grep` result through `cut -c1-300`; I threw it away and
-re-read L48-L53 whole before concluding anything, and the whole read is what
-produced the PRO-060 finding below.
+Every line a finding rests on was dumped whole to its own file and read from the
+file, and every line label asserted anywhere in this report was checked back
+against those dumps: all of them were opened. Two disclosures. My first attempt
+at the post-mortem search piped a `paperclip grep` result through `cut -c1-300`;
+I threw it away and re-read L48-L53 whole before concluding anything, and the
+whole read is what produced the PRO-060 finding below. Separately, three
+`paperclip search` and corpus-`grep` **result listings** were piped through
+`head` while hunting for documents; no `content.lines` read and no gate output
+was truncated, and nothing in this report rests on a truncated read.
+
+The quoted spans below are pointers to lines, not text to be paraphrased: each
+one was located in a dumped line so that the next pass can reopen it, and no
+sentence in this report was written from a source's wording.
 
 ## Verdicts
 
@@ -60,7 +69,7 @@ produced the PRO-060 finding below.
 | PRO-063 | qualifier lost |
 | PRO-064 | qualifier lost |
 | PRO-065 | scope too wide |
-| PRO-101 | tier wrong |
+| PRO-101 | ok |
 | PRO-102 | ok |
 | PRO-103 | ok |
 | PRO-104 | qualifier lost |
@@ -68,7 +77,7 @@ produced the PRO-060 finding below.
 | PRO-106 | qualifier lost |
 | PRO-107 | ok |
 | PRO-108 | ok |
-| PRO-109 | qualifier lost |
+| PRO-109 | ok |
 | PRO-110 | ok |
 | PRO-111 | qualifier lost |
 | PRO-112 | ok |
@@ -98,18 +107,28 @@ produced the PRO-060 finding below.
 | PRO-136 | ok |
 | PRO-137 | qualifier lost (minor) |
 
-ok 25 · qualifier lost 14 (one minor) · scope too wide 4 · number wrong 2 ·
-tier wrong 1 · direction reversed 0 · source metadata wrong 0 · cannot check 0.
+ok 27 · qualifier lost 13 (one minor) · scope too wide 4 · number wrong 2 ·
+tier wrong 0 · direction reversed 0 · source metadata wrong 0 · cannot check 0.
+
+**The rule behind the verdicts.** A record is non-`ok` when the **claim
+sentence** misstates the evidence. A problem that lives only in a `note:` is
+reported in full but leaves the record `ok`, because the claim is what a writer
+cites. That is why PRO-104 is non-`ok` (its claim says "a later group") while
+PRO-103, PRO-109, PRO-119 and PRO-120 are `ok` with the same independence
+problem in their notes. PRO-101 is `ok` on the same rule and on the
+coordinator's test: its tier names the right experiment.
 
 The arithmetic is clean, as the dispatch predicted. Every figure in all 46
-claims sits on its cited line with the right denominator, with the two exceptions
-at PRO-123 and PRO-128, which are denominator-attachment errors rather than
-wrong numbers. Every stored quote was located byte-exact on its cited line (see
-the anchor table at the end).
+claims appears on its cited line with the right units, cohort and arm. The two
+`number wrong` verdicts are not mistyped figures: in each case two correct
+numbers are joined by an "out of" that makes the sentence state a denominator
+the source does not support, so the sentence is numerically false even though
+each number in it is right. Every stored quote was located byte-exact on its
+cited line (see the anchor table at the end).
 
 ## The defects that would most change what the chapter says
 
-### 1. Three "independent" interactome works are one laboratory's orbit
+### 1. Three works the records treat as independent share authors, and two share an institution
 
 PRO-104 qualifier lost
 
@@ -126,6 +145,14 @@ source says: the byline of PMC5591010 at L3 is "Mohamed Ali Ghadie, Luke
              resolved; the corpus holds no byline for that abstract-only doc).
 lines read: PMC5591010 L1-L6, L59; 62346183 meta.json
 ```
+
+Provenance of the two halves, since they are not equally anchored. The Ghadie
+and Lambourne bylines and affiliation blocks are document lines I opened
+(PMC5591010 L3-L6, PMC11014633 L3-L8), so an overlap between those two is a
+kind-1 fact. The Yang side rests on the crossref-resolved author list in the
+record, because the corpus holds that paper as an abstract with no byline; and
+the step from a shared name list to "one laboratory" is this project's reading
+of an affiliation block, not anything either document states.
 
 The same overlap runs through the block and is nowhere declared:
 
@@ -146,15 +173,16 @@ Consequences for sentences already written into notes:
   experimental isoform-interaction dataset". L39 names the benchmark: "the
   experimental dataset of Yang et al. (2016) [34], which is the only genome-wide
   isoform interactome dataset available so far". Two of the four assessors are
-  authors of that dataset, so this is a self-assessment, and the tier as written
-  reads as independent validation.
+  on that dataset's author list, so the tier as written reads as independent
+  validation of a method against someone else's data.
 - PRO-122's note is the one that gets it partly right — "partly overlapping
   author groups" — but it points the reader to PRO-116, which names a different
   pair of papers.
 
-PRO-109 is marked `qualifier lost` on this ground; PRO-119 and PRO-120 are `ok`
-on their claims, since neither claim asserts independence, but both tiers need the
-qualification.
+None of these four records is marked non-`ok`, because none of the four claim
+sentences asserts independence; the defect is in the notes and tiers, and it is
+the notes that a digest pass will carry to the writer. PRO-104 is the one whose
+claim sentence carries it.
 
 ### 2. A count paired with the wrong denominator, twice, in the exact reading its own note forbids
 
@@ -208,9 +236,11 @@ source says: L44 — each TF isoform was screened against the human ORFeome v9.1
 lines read: PMC11014633 L44, L58
 ```
 
-The record's own note states the screen-then-retest design correctly, so the
-claim contradicts its own note. A chapter sentence on "already known" would
-describe a literature-curated panel where the paper built one.
+The record's own note states the screen-then-retest design correctly, so at best
+the claim is ambiguous between its own note and the plain reading: "already
+known" can be stretched to mean "known from the primary screen", but a writer
+meeting it cold will read it as prior literature knowledge and describe a
+curated panel where the paper built one.
 
 ### 4. A proportion whose arm matters
 
@@ -250,12 +280,19 @@ source says: L44 gives 12.9 and 4.4 per cent, as recorded, and then: the gap
 lines read: PMC5591010 L44
 ```
 
-The note calls this "the clearest available instance of the chapter's own warning
-that these proportions describe the data as much as the biology". The authors show
-the opposite for the quantities the chapter actually uses. A chapter built on this
-record would cite a paper against its own demonstration.
+What the note has and what it lacks: it already carries the hub explanation,
+correctly. What is missing from the record entirely is the 6.1 against 5.2 per
+cent after hub removal, the authors' own disclaimer, and the two concordant
+isoform-level measures. Those matter because the figures this block takes from
+the same two networks elsewhere — PRO-117's 22.4 against 21 per cent of genes
+and PRO-118's 18.8 against 16.5 per cent of isoform pairs — are the measures
+that agree across datasets. "The opposite" would be too strong: the authors
+locate the gap in a property of the data, uneven domain annotation of hubs in a
+curated interactome, which is itself a dataset effect. The defect is that the
+record states the gap and withholds the authors' demonstration that it does not
+reach the quantities the record's neighbours use.
 
-### 6. Human confirmation that is three cases, two of them complete
+### 6. A human confirmation thinner than the word "confirmed"
 
 PRO-060 qualifier lost
 
@@ -268,10 +305,15 @@ source says: L51 — "all examined HD and PD sections, and two of three AD
              immunoreactivity; the authors close with "further studies will be
              needed to fully characterize its expression pattern and
              function". The measurement is immunohistochemistry scored
-             qualitatively, not a quantified increase. The cohort appears only
-             in captions (L52, L53: n = 2 AD, n = 3 HD, n = 2 PD), and those
-             captions disagree with the body, which examined three AD sections.
-lines read: bio_ea2f2a326e66 L24, L48, L51, L52, L53
+             qualitatively, not a quantified increase. The cohort size appears
+             only in the figure captions (L52, L53: n = 2 AD, n = 3 HD, n = 2
+             PD). The body says three AD sections were examined; whether that
+             sits oddly beside n = 2 AD depends on whether the captions count
+             cases or sections, which neither line says, so it is a question
+             for the next pass and not a finding. The Methods confirm human
+             post-mortem brain-bank tissue from Uppsala, Lund and Michigan
+             (L66-L67) and give no case counts.
+lines read: bio_ea2f2a326e66 L24, L48, L51, L52, L53, L66, L67
 ```
 
 The record cites the abstract (L24), where the authors' own summary is "We
@@ -314,9 +356,13 @@ source says: the "in microglia" scope is within brain. L41 has Rps24c
              L44 also states that the ageing and inflammation numbers come from
              examining "data from a study" of microglial RiboTag mRNAs under
              inflammatory conditions, reference 66, which L161 identifies as
-             Kang S. S. et al., J Exp Med 2018 — a different laboratory's
-             dataset, reanalysed here.
-lines read: bio_ea2f2a326e66 L24, L41, L43, L44, L161
+             Kang S. S. et al., J Exp Med 2018. That paper is in the corpus as
+             PMC6122978: its byline (L3) is nine authors at Mayo Clinic, and no
+             name on it appears on the Magadi byline (L2) or in the record's
+             author list. So these figures are a reanalysis of a dataset
+             produced by a different group, which is anchorable from the two
+             bylines rather than inferred.
+lines read: bio_ea2f2a326e66 L24, L41, L43, L44, L161, L2; PMC6122978 L1-L5
 ```
 
 PRO-061 qualifier lost
@@ -367,24 +413,32 @@ PRO-065 scope too wide
 ```
 claim says: "That compartment pattern holds across species, having been found
              again in mouse and in mouse lemur."
-source says: the L236 sentence the record quotes is about RPS24 and MYL6, while
-             the antecedent pattern in PRO-064 is RPS24 and ATP5F1C. For RPS24
-             itself the body qualifies the conservation twice: L245, "The
-             +a-b+c isoform is only found at very low levels in mouse and mouse
-             lemur", of the isoform that defines the human epithelial
-             compartment; and L247, confirmed by Bowtie2 alignment. L243 scopes
-             the strongest RPS24 patterns to "human and mouse lemur".
-lines read: PMC8563012 L236, L243, L245, L247
+source says: the claim has real support, and it is not on the cited line. L234
+             says of ATP5F1C, RPS24 and MYL6 together that "their
+             compartment-specific splicing was conserved in mouse and mouse
+             lemur". The cited L236 sentence covers RPS24 and MYL6, while the
+             antecedent pattern in PRO-064 is RPS24 and ATP5F1C. What makes the
+             unqualified claim too wide is the body on RPS24 itself: L245 says
+             "The +a-b+c isoform is only found at very low levels in mouse and
+             mouse lemur", of the very isoform that marks the human epithelial
+             compartment, and L247 confirms that by Bowtie2 alignment; L243
+             scopes RPS24's strongest patterns to "human and mouse lemur". The
+             record has no note, so none of this reaches the writer.
+lines read: PMC8563012 L234, L236, L243, L245, L247
 ```
 
-PRO-101 tier wrong
+PRO-101 ok, with a tier that needs qualifying rather than replacing
 
 ```
 note says:  "tier: isoform-specific biochemical or binding difference, no
-             organismal phenotype"
-source says: this record states the study's design and unit of comparison, not
-             a difference, and it rests on one abstract line. The honest tier is
-             "read from the abstract only", with the design named.
+             organismal phenotype. Protein interaction profiling of cloned
+             isoform pairs."
+source says: the second sentence names the right experiment, so this is not a
+             tier describing the wrong work and I did not rewrite it. Two
+             things are missing from it: this record states the study's design
+             and unit of comparison rather than any difference, and the whole
+             of what is readable here is one abstract line, so the tier should
+             also say "read from the abstract only".
 lines read: 62346183 L1
 ```
 
@@ -400,14 +454,17 @@ PRO-111 qualifier lost
 claim says: "Across the whole panel of assays, two-thirds of the alternative
              isoforms tested differed from their gene's reference isoform in at
              least one measured molecular activity."
-source says: L84 states the two-thirds with no denominator. The paper's own
-             counted version of the same statement is on L74: "the vast
-             majority (91%) of alternative isoforms differed substantially from
-             their cognate reference isoforms in at least 1 molecular
-             property", over the 174 classified isoforms. L76 gives the wider
-             denominator the two-thirds is taken over: "183/446 (41%) of our
-             alternative TF isoforms". The published abstract (112965468 L1)
-             repeats the two-thirds unchanged.
+source says: L84 states the two-thirds with no denominator anywhere on the
+             line. The paper's own counted version of the same statement is on
+             L74: "the vast majority (91%) of alternative isoforms differed
+             substantially from their cognate reference isoforms in at least 1
+             molecular property", over the 174 classified isoforms. L76 gives
+             the size of the alternative-isoform set, "183/446 (41%) of our
+             alternative TF isoforms", but **no line says the two-thirds is
+             taken over those 446**, and this review does not reconstruct it —
+             that would be the same move this report faults at PRO-123 and
+             PRO-128. The published abstract (112965468 L1) repeats the
+             two-thirds unchanged, also without a denominator.
 lines read: PMC11014633 L74, L76, L84; 112965468 L1
 ```
 
@@ -449,12 +506,16 @@ source says: L35 — "DBDs and effector domains are statistically significantly
 lines read: PMC11014633 L35
 ```
 
-Second point on this record: the note takes the "affected" threshold, removal of
-at least 10 per cent of the domain, from a figure legend at L93. That threshold
-is load-bearing, since it differs from PRO-123's one-amino-acid criterion, and
-`AGENT-BRIEFS` says a caption may not be the sole anchor for a fact. It belongs
-in a `leads` entry, or should be found in the STAR Methods, before any chapter
-sentence rests on it.
+Second point on this record, and I opened L93 rather than taking the note's word
+for it. L93 is the Figure 1 legend, and panel D is described there as "the
+observed fraction of alternative isoforms with >= 10% removal of various protein
+domains ... compared to the expected fraction (black error bars, 99% CI) as
+defined by a null model assuming the domain is randomly positioned along the
+protein". So both the threshold and the null model that the note reports are
+caption-only, and the threshold is load-bearing because it differs from
+PRO-123's one-amino-acid criterion. `AGENT-BRIEFS` says a caption may not be the
+sole anchor for a fact: this belongs in a `leads` entry with L93, or should be
+found in the STAR Methods, before any chapter sentence rests on it.
 
 PRO-131 scope too wide
 
@@ -518,13 +579,19 @@ that note checks out: 127,398 + 3,302 = 130,700 and 20,666 + 151 = 20,817.
   could be **predicted** from a domain-interaction database, and the line
   restricts them to PPIs "that involved the reference isoform" (L58). The claim
   says "could both be identified". 152/936 is 16.2 per cent, as recorded.
+- **PRO-130.** The claim says "solved three-dimensional structures ... were
+  almost non-existent" and then calls the alternative "crystallography"; L43 says
+  "experimentally solved 3D structures", which also covers cryo-EM and NMR. Worth
+  a word in the digest so the chapter does not narrow it to one technique.
 - **PRO-136.** The criterion behind the 505 is on an uncited line, L19: "minor
   isoforms for the existence of which as a protein there is evidence in the
   literature, usually an expression study incorporating a western blot". Worth a
   note. The note's "seventeen years old" should be eighteen (2008 to 2026). The
   "2008" inside the claim is the Swissprot release named on L103 and does not
   conflict with `source.year: 2011`; no claim in this block contains any other
-  year.
+  year. The note's "seventeen years old at the time of this pass" is not checked
+  here: the line gives a release year and no month, so the arithmetic depends on
+  something the source does not state.
 - **PRO-122.** The note's figures for L31 and L46 were checked line by line and
   are right: n = 62 against n = 1,182 at p = 5.5 x 10-3 by two-sided bootstrap
   (L31); about four times the gene space with 19 and 8 per cent shared (L46).
@@ -536,8 +603,12 @@ in every note.
 
 - `bio_ea2f2a326e66`, meta.json doi `10.1101/2025.03.28.645676`, cited as Brain
   2026, doi `10.1093/brain/awag166`, `preprint: true`. The Brain version was not
-  found in the corpus by abstract-source grep on a title phrase; scope that as
-  "not found by bounded abstract grep", not as absence.
+  found by two bounded abstract-source greps, one on a capitalised title phrase
+  and one on the lowercase "isoform induced by neuroinflammation"; scope that as
+  "not found by bounded abstract grep", not as absence. The byline difference
+  below — eight authors added — says there was a substantive revision, so
+  somebody should look for it with `sql ... title ILIKE` and `--exhaustive`
+  before any number from this preprint is treated as the published one.
 - `PMC11014633`, meta.json journal bioRxiv, year 2024, doi
   `10.1101/2024.03.12.584681`, cited as Molecular Cell 2025, doi
   `10.1016/j.molcel.2025.03.004`, `preprint: true`. PRO-105's note says the
@@ -554,14 +625,25 @@ in every note.
   Lambourne preprint byline (L3) differs from the record's crossref list in
   several names (the preprint has Devlin M. Campbell; the record has Carroll,
   Plassmeyer, Emenecker, Holehouse and Moyer, who are not on the preprint).
-- **For the orchestrator, outside this block.** Chapter 11 has nine sources read
-  as preprints while carrying a non-preprint DOI: `calviello2020orfquant`,
-  `deutsch2026ncorfpeptides`, `floor2016tripseq`, `kerry2024rps24hypoxia`,
-  `lambourne2025tfisoforms`, `magadi2025rps24`, `navid2026nagnagvariants`,
-  `serpina12025stressapa`, `testa2026paqu`. `research/ALLOCATION.md` lists none
-  of them in its roll of fifteen such sources, and it files `magadi2025rps24`
-  under "preprint-only here", which is wrong: that record carries a Brain DOI and
-  year 2026.
+- **For the orchestrator, outside this block.** A string test on
+  `source.journal` across all 316 records — documents not opened, so scope it
+  that way — finds **eight** sources flagged `preprint: true` whose recorded
+  journal is a journal rather than a preprint server:
+  `calviello2020orfquant`, `deutsch2026ncorfpeptides`, `floor2016tripseq`,
+  `kerry2024rps24hypoxia`, `lambourne2025tfisoforms`, `magadi2025rps24`,
+  `serpina12025stressapa`, `testa2026paqu`. A ninth,
+  `navid2026nagnagvariants`, matched the same test only because its journal is
+  the literal `RESOLVE_FROM_DOI` placeholder; its DOI is an SSRN one, so it is
+  not a case of a journal DOI on a preprint read and it needs the metadata
+  resolver instead.
+
+  Grepping `research/ALLOCATION.md` for all nine bibkeys: `kerry2024rps24hypoxia`
+  is there, correctly, inside the roll of fifteen "read in one version, cited as
+  another" (line 207). `magadi2025rps24` is there in the wrong list, filed under
+  "preprint-only here" (line 187), although its record carries journal Brain,
+  year 2026 and a `10.1093/brain/` DOI, so it belongs in the fifteen. The other
+  six — calviello, deutsch, floor, lambourne, serpina1, testa — appear nowhere in
+  that file at all, by a grep on each bibkey.
 
 ## Tiers
 
@@ -580,8 +662,11 @@ in every note.
   the cell-type comparison (L43); the ageing and inflammation numbers are a
   reanalysis of reference 66, Kang *et al.*, J Exp Med 2018 (L44, L161).
 - **PRO-060** `tier: isoform-selective immunostaining in mouse models and in
-  three human post-mortem cohorts of two to three cases, scored qualitatively`
-  (L48, L51, L52).
+  human post-mortem brain-bank tissue from three diseases, scored qualitatively`
+  (L48, L51, and the Methods at L66-L67). The per-disease case counts are
+  deliberately **not** in this tier: they exist only in the figure captions
+  (L52, L53) and the Methods give none, so by the same rule this report applies
+  to PRO-124 they belong in a `leads` entry, not in tier or note text.
 - **PRO-061** `tier: background statement citing other work`. An Introduction
   sentence carrying references 50 and 51 (L28).
 - **PRO-062** `tier: background statement citing other work, offered by those
@@ -596,10 +681,17 @@ in every note.
 
 ### Audited, and the ones that need changing
 
-Of the 37 tiers already declared, 33 match what the source did. The exceptions:
+Of the 37 tiers already declared, **none describes the wrong experiment**: every
+one names a method or a stance that the cited lines show the authors actually
+took, and I did not rewrite any of them. Six would be more useful with a
+qualification added, and nothing in the existing text should be dropped to add
+it:
 
-- **PRO-101** as above: a scope record read from an abstract, carrying a
-  biochemical-difference tier. The honest tier names the abstract.
+- **PRO-101** names the right experiment — "Protein interaction profiling of
+  cloned isoform pairs" — so by the coordinator's test it is not a wrong tier.
+  What it does not say is that the record was read from one abstract line, and
+  the tier-2 string it leads with implies a measured difference this particular
+  record does not state. Qualification, not replacement.
 - **PRO-102, PRO-103** the tier kind is right but neither says the reading was
   from one abstract line, which for this document is the whole of what is
   readable.
@@ -612,7 +704,8 @@ Of the 37 tiers already declared, 33 match what the source did. The exceptions:
 
 I could write an honest tier for every record in the block. The only place where
 the honest tier is not a method is PRO-101 to PRO-103, where it is "read from the
-abstract only".
+abstract only". Nothing in this section replaces existing text: the nine written
+tiers are for records that have none, and the six comments above are additions.
 
 ## Shared anchors
 
@@ -660,8 +753,11 @@ nothing to check.
 - The APP/PS1 amyloid model showed no significant change in Rps24c, while the
   tauopathy model rose from 29.3 to 37.0 per cent (same L44). The claim's "rises
   with neurodegeneration" rests on one of two models.
-- The human cohort behind PRO-060 is two AD, three HD and two PD cases, with two
-  of three AD sections positive (L51; counts in captions L52, L53).
+- The AD result behind PRO-060 is two of three sections positive, and the
+  authors close by saying further studies are needed to characterise the
+  expression pattern (L51, body text, promotable). The per-disease case counts
+  are caption-only (L52, L53) and the Methods give none (L66-L67), so those
+  belong in `leads`, not in a note.
 - The accuracies behind PRO-064, including the 49 per cent immune arm in
   individual 2 and the excluded endothelial compartment (L236).
 - The denominator behind PRO-063: 22 of 1,353 genes with computable SpliZ
@@ -673,8 +769,16 @@ nothing to check.
   per cent (L44).
 - The criterion behind PRO-136's 505, literature evidence of the protein, usually
   a western blot (L19).
-- The author overlap in part 1, which is a byline fact on L3 of two documents and
-  therefore anchorable.
+- PRO-065's missing qualifier, which is the whole of its note: L234 states the
+  conservation for all three genes, while L245 and L247 say the human
+  epithelial-marking RPS24 isoform is at very low levels in both other species.
+  PRO-063, PRO-064 and PRO-065 are the three records in this block with no note
+  at all, and each of them needs one.
+- The Ghadie-Lambourne author overlap in part 1, which is a byline fact on L3 of
+  two documents I opened and therefore anchorable. The Yang overlap is anchorable
+  only to record metadata, and the step to "one laboratory" is kind 3.
+- The reanalysis behind PRO-059: reference 66 is Kang *et al.* (PMC6122978 L3),
+  nine Mayo Clinic authors sharing no name with the Magadi byline.
 
 **Kind 2, a rule for the prose, which can never become a claim:** the "do not
 convert these counts into percentages" notes on PRO-123, PRO-128 and PRO-147.
@@ -703,8 +807,48 @@ instance of the chapter's own warning"; PRO-134's "penalty".
    note's open question is answerable without Crossref.
 3. I flagged PRO-128 and PRO-147 as possible double counting, because PRO-128's
    quoted span on L34 contains the 82,343 figure PRO-147's whole claim rests on.
-   Computing the offsets showed PRO-147's quote is on L24, so the spans are
-   disjoint and the pair is legitimate. The declaration is still one-sided.
+   The offset run showed PRO-147's quote on neither L11 nor L34, which is not the
+   same as showing where it is, so I opened L24: it is there, byte-exact. The
+   spans are disjoint and the pair is legitimate. The declaration is still
+   one-sided.
 4. I started to flag PRO-136 under the year rule, since its claim contains "2008"
    beside `source.year: 2011`. L103 names the 2008 Swissprot release, so the year
-   belongs to a database release and not to the work. Not a defect.
+   belongs to a database release and not to the work. Not a defect. I also wrote
+   that its note's "seventeen years" should be eighteen, then withdrew that too:
+   the line gives a year and no month, so neither figure is derivable from it.
+5. I wrote that `research/ALLOCATION.md` "lists none" of the chapter's
+   preprint-with-journal-DOI sources. Grepping each bibkey showed that is false:
+   `kerry2024rps24hypoxia` is in the right list and `magadi2025rps24` is in the
+   wrong one. Six of the eight are genuinely absent, which is the finding.
+6. I counted nine such sources. One of the nine,
+   `navid2026nagnagvariants`, matched only because its journal field holds the
+   `RESOLVE_FROM_DOI` placeholder, and its DOI is SSRN. Eight, not nine, and the
+   test was a string test on a field rather than a look at a document.
+7. I wrote that PRO-060's figure captions "disagree with the body" on the AD
+   cohort. The body counts sections and the captions give n; neither line says
+   whether the captions count cases or sections, so I withdrew the disagreement
+   and left the counts as caption-only, which is the point that matters. Same
+   move on PRO-060's tier: my first draft put "two to three cases" into the tier
+   text, taking a number from a caption while this report faults PRO-124 for
+   exactly that.
+8. My first draft of the PRO-111 finding said L76 "gives the wider denominator
+   the two-thirds is taken over". No line says that. L76 gives the size of the
+   alternative-isoform set and nothing more, and treating it as the denominator
+   would have been the PRO-123 defect committed inside a review of it.
+9. Two verdicts moved to `ok` once I made the rule explicit. PRO-109's and
+   PRO-101's defects live in notes and tiers, not in their claim sentences, and
+   PRO-103, PRO-119 and PRO-120 had the same problem and were already `ok`;
+   PRO-101's tier names the right experiment, which is the coordinator's test for
+   a wrong tier. Counts in the table reflect the move: 27 `ok`, not 25, and no
+   `tier wrong` in this block.
+10. PRO-065 was harsher in my first draft, which had the conservation claim
+    unsupported. L234 supports it for all three genes; the defect is the missing
+    qualifier from L245 and L247, not a missing source.
+11. PRO-121's finding said the authors "show the opposite". Softened: the gap is
+    explained by uneven domain annotation of hub proteins, which is itself a
+    property of the data, so the record's framing is not inverted, it is
+    incomplete — and what is missing is the 6.1/5.2 result, the disclaimer, and
+    the two concordant measures.
+12. PRO-106's finding said the claim "contradicts its own note". Softened to an
+    ambiguity, since "already known" can be read as "known from the primary
+    screen", which is what the note describes.

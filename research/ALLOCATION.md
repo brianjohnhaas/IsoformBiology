@@ -184,7 +184,7 @@ the whole list.
 `chang2025isoform`, `cummings2016musclernaseq`, `french2020asnmdsurvey`,
 `glinos2021transcriptome`, `hong2019dscamsplicingbias`,
 `jaganathan2026spliceai2`, `kolev2026transsplicing`, `liu2025transcriptional`,
-`magadi2025rps24`, `mantri2026splice`, `reese2023encode4`,
+`mantri2026splice`, `reese2023encode4`,
 `saferali2026framework`, `su2025splisosm`, `tzaban2025rna`,
 `walker2023application`, `zheng2026isopedia`. The bibliography emits them as
 `@misc`, the prose must not describe them as published, and every number taken
@@ -199,14 +199,25 @@ does not mean unpublished.
 preprint, and chapter 10 rests a large share of its argument on it: VAR-004,
 VAR-006, VAR-007, VAR-008 and VAR-024 were all read from preprint lines.
 
-**Fifteen sources were read in one version and are cited as another.** The
+**Sixteen sources were read in one version and are cited as another.** The
 record and the bibliography carry a journal DOI, but the lines read were a
 preprint: `abood2024longread`, `alkhafaji2024highthroughput`,
 `buhring2024moypd1`, `capella2020heh1`, `chen2023context`, `cohen2025whole`,
 `dong2022selfavoidance`, `dressano2020irr`, `dscam2021splicingbias`,
 `james2024rve2`, `kerry2024rps24hypoxia`, `kim2022brflc2`,
-`patowary2024neocortexisoforms`, `rolfs2021proteoformclass` and
-`tung2019quantifying`. Five of those carried no `preprint: true` flag until
+`magadi2025rps24`, `patowary2024neocortexisoforms`,
+`rolfs2021proteoformclass` and `tung2019quantifying`.
+
+`magadi2025rps24` was moved here from the preprint-only list on 2026-12-05, by a
+chapter 11 reviewer that checked the list against the bibliography rather than
+trusting it. Its records carry the Brain 2026 DOI with `preprint: true`, because
+the lines read are the preprint's, and the bibliography emits `@article`. So the
+earlier listing was doubly wrong: it said the prose must not call the work
+published, when it is, and it said the bibliography emits `@misc`, which it does
+not. **This file is a description of the corpus and goes stale when records
+change**, which is the second time today that has mattered: a chapter 10
+corrections agent read a sentence here as a requirement when it was a
+description. Five of those carried no `preprint: true` flag until
 2026-11-22, so the list regenerates only with the check below rather than from
 the flag alone:
 
