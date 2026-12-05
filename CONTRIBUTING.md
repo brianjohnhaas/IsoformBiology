@@ -47,9 +47,19 @@ The author's instruction on 2026-12-04 was that text must be meaningful and
 purposeful, and the failure it names is a record written up because it exists
 rather than because something in the chapter depends on it. A target that cannot
 be hit without padding is the wrong target; so is a chapter that reaches a
-target by reporting every record it holds. Chapter 8 was written at 13,357 words
-from 226 records and then edited down on exactly this test, by asking an editor
-whose only job was to find what carried no argument.
+target by reporting every record it holds.
+
+Chapter 8 is the worked example. It was written at 13,461 words from 226
+records, and an editor whose only job was to find what carried no argument
+reported 1,519 words that restate a measurement another section owns, report a
+record nothing depends on, or end a paragraph on a verdict about the evidence
+rather than on evidence. The more useful half of that report was about
+proportion rather than length: the two sections on where a transcript ends and
+which tool said so ran to a fifth of the chapter, while the section holding the
+only measurements in it where per-cell exclusivity is measured rather than
+inferred ran to 735 words. **Every chapter from here gets that pass**, and the
+instruction to it is to cut on whether anything depends on a sentence, never
+down to a number.
 
 The reasoning, so that a later maintainer can disagree with it on the merits.
 The deepening pass turns reviewed claim records into prose at a measured rate of

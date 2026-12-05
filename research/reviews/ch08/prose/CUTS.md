@@ -54,8 +54,14 @@ another section already owns. That is the shape of the problem, not the numbers.
 
 # A. Sentences and passages that carry no argument
 
-Ranked safest first. "Loses the record" means the record leaves the chapter;
-"loses a detail" means the record survives in the sentences around it.
+Ranked by cost, cheapest first. "Loses the record" means the record leaves the
+chapter and is the real cost; "loses a detail" means the record survives in the
+sentences around it and the cost is nil.
+
+Cost order: **A2, A8, A12** lose only a detail. **A1, A3, A5, A6, A7, A9, A13,
+A14, A15** lose a record whose paper stays in the chapter. **A4 and A11** lose a
+record *and* its source leaves the chapter, so they are the two to take last.
+A10 is listed after them as a warning, not a cut.
 
 ### A1. A survey with no result, reported at length — 43 words
 
@@ -196,7 +202,7 @@ paragraph's closing clause ("where the only tumour section is a gene-level test
 case") refers to this and must be cut with it. Rank it below A1-A8 for that
 reason.
 
-### A10. Not a cut — a sentence that reads as a moral because it is detached from its figure
+### A10. NOT A CUT — the candidate that looked safest and is load-bearing
 
 `chapters/08-singlecell-spatial.qmd:1099` [SCS-105, `@lebrigand2020high`]
 
@@ -235,7 +241,65 @@ The sentence before carries the result. **Loses a detail.** The record's more
 interesting unused half, that the result went against the authors' own stated
 expectation, lives only in a note and would need promoting.
 
-**Part A total: 405 words** (A10 carries no saving).
+### A13. One of three groups in a gene-level dispute — 45 words
+
+`chapters/08-singlecell-spatial.qmd:1136` [SCS-111, `@kim2020demystifying`]
+
+> "In 10x blood data from sorted human CD19-positive B cells and CD4-positive
+> CD25 regulatory T cells considered separately, 257 of 5,568 genes fitted a
+> negative binomial better than a Poisson [@kim2020demystifying]. Within
+> populations those authors treat as homogeneous, no gene improved with a
+> zero-inflation term added."
+
+`sec-sc-chain:1132-1144` spends 152 words and five records on whether
+**gene-level** counts are zero-inflated, to support one sentence the section
+needs: that a zero is sampling rather than absence. Two records do that.
+SCS-110's negative-control droplet result is the strongest form of the argument
+(no biology in the controls at all) and SCS-113/SCS-114 supply the
+disagreement. This third one adds a route to the same conclusion.
+
+**What leans on it:** the paragraph's closing tally, "Two of the three groups
+read their zeros as ordinary sampling, and the third tied most of the excess it
+found to cell type", becomes "two groups" and has to be reworded. That sentence
+is already delicate: SCS-114's note warns the chapter must not cite Choi and
+Svensson "as simply agreeing". **Loses SCS-111; the paper stays, because
+SCS-112 is the same paper.**
+
+### A14. A second demonstration of a design warning already made — 31 words
+
+`chapters/08-singlecell-spatial.qmd:1221` [SCS-135, `@squair2021confronting`]
+
+> "Where synthetic RNAs were added at one concentration to every well, per-cell
+> differential gene expression methods called many abundant ones differentially
+> expressed between groups of cells, and pseudobulk methods did not
+> [@squair2021confronting]."
+
+The paragraph earns its place: the map gives `sec-sc-assignment` "the design and
+testing problem that follows", and the closing sentence ("A per-cell isoform
+comparison without replicate structure inherits the warning") is what licenses a
+gene-level result in an isoform chapter. **Keep the paragraph; it rests on
+SCS-134, the eighteen matched bulk-and-single-cell experiments.** This second
+result from the same paper demonstrates the same point a second way. **Nothing
+leans on it. Loses SCS-135; the paper stays.**
+
+### A15. Dai's gene-level reproducibility, where the section's own subject is isoform-level — 40 words
+
+`chapters/08-singlecell-spatial.qmd:1158` [SCS-138, second half, `@dai2025precision`]
+
+> "At gene level, the same brain preprint divided one donor's cells of one type
+> into three groups and summed each [@dai2025precision]. The median coefficient
+> of variation of gene expression between them was 0.68, against 0.11 to 0.39
+> reported for bulk RNA-seq."
+
+**Keep the first half of that paragraph**, the Jurkat library split between
+PacBio and Nanopore R10, which is isoform-level and is `sec-sc-chain`'s own
+subject. This second half is gene-level and its subject, how many cells a
+reproducible estimate needs, is `sec-sc-assignment:1228-1233`'s. **What leans on
+it: nothing.** `sec-sc-limits:1311-1318` points at `@sec-sc-assignment` for the
+gene-level precision result, not here. **Loses a detail of SCS-138; the record's
+first half stays.**
+
+**Part A total: 521 words** (A10 carries no saving).
 
 ---
 
@@ -288,66 +352,75 @@ It keeps the preceding sentences, which are its own argument (one dominant
 splice site is the norm; the exception is genes above 100 copies). The closing
 paragraph's one-sentence version stays.
 
-### B3. The wijewardena classification result, twice from one paper — cut 110 words
+### B3. The wijewardena classification result, twice from one paper — cut 34 words
 
-- `sec-sc-methods:319-329` — isoform-and-gene classifier does not beat a gene-level random forest.
-- `sec-sc-limits:1338-1342` — four annotation tools retrained on isoform matrices classify worse.
+- `sec-sc-methods:319-329` [SCS-154] — the authors' own isoform-and-gene classifier does not consistently beat a gene-level random forest.
+- `sec-sc-limits:1337-1341` [SCS-155] — four established annotation tools retrained on isoform matrices classify substantially worse.
 
-Two records, one preprint, one point: isoform features classify cells worse than
-gene features. **`sec-sc-limits` keeps both**, because the map gives it "what
-this whole chapter cannot yet do, stated as bounds". `sec-sc-methods` loses its
-whole closing paragraph and ends on EVA1A with a cross-reference. This is the
-largest single B item and it also takes D3 with it.
+**These are two different measurements, not one restated**, and SCS-155's note
+says they "should be read together and not cited as independent": one says the
+tools are wrong for isoform features, the other says fixing the tool did not
+close the gap. **Both stay.** What goes is the apparatus in front of the first:
 
-### B4. The same 120-gene set counted two ways — report, do not resolve
+> "One group built a cell-type classifier on isoform-level features
+> deliberately, then tested it by five-fold cross-validation on four long-read
+> single-cell datasets. Each dataset supplied matched gene-level and
+> isoform-level count matrices from the same cells."
 
-- `sec-isoform-only:167-177` — "120 genes switched which transcription start region dominated between two kidney tubule cell types... Of those 120, **79** were expressed at similar levels in the two cell types."
-- `sec-sc-methods:310-317` — "another preprint found **78** genes, from a set of 120, changing which transcript made up more than half the gene's output between two kidney cell types."
+The finding is in the sentence after it and survives. D3's fourteen words go
+with this, counted once in D.
 
-Same source (`@fu2025tsrdetector`), same 120, and 79 against 78. These may be
-two different quantities (start-region dominance against majority-transcript
-share) or one quantity written twice. **Nothing in this review can settle it and
-it must not be averaged or silently harmonised.** Flag for the records pass.
-Editorially, **`sec-isoform-only` is the owner** (its scope is the share
-gene-level counting cannot see) and `sec-sc-methods` should keep only EVA1A,
-cutting 45 words:
+Rejected alternative, recorded so it is not reinvented: consolidating both
+records into `sec-sc-limits` would cut 85 words from `sec-sc-methods`, but it
+moves words into the section that is 480 over target and takes them out of the
+one that is 17 over. Wrong direction.
 
-> "In kidney nuclei, another preprint found 78 genes, from a set of 120,
-> changing which transcript made up more than half the gene's output between two
-> kidney cell types. A change in the translated peptide was predicted, not
-> measured, for 72 per cent of those."
+### B4. The same 120-gene set counted two ways — report only, no cut
 
-### B5. Cross-chapter: `sec-sc-limits` restates all of chapter 5's `sec-sc-chemistry` — cut 118 words
+- `sec-isoform-only:167-177` — "120 genes switched which transcription start region dominated... Of those 120, **79** were expressed at similar levels in the two cell types."
+- `sec-sc-methods:310-317` — "another preprint found **78** genes, from a set of 120, changing which transcript made up more than half the gene's output."
 
-`sec-sc-limits:1298-1309` reproduces, measurement for measurement, what
-`chapters/05-long-reads.qmd:686-701` already says:
+This looked like the chapter's one arithmetic collision and it is not. The
+records settle it: SCS-161 counts how many of the 120 showed no gene-level
+expression difference (79, and its note says 22 and 19 genes changing in the two
+directions account for the rest of the 120), while SCS-162 counts how many
+switched majority transcript (78). **Two different quantities of one 120-gene
+set. The chapter is right and nothing should be changed.**
 
-| measurement | ch05 | ch08 |
-|---|---|---|
-| 1,416 against 9,802 computable splicing scores | L688-691 | L1300-1302 |
-| 3'-biased droplet reads never reach some events | L690-692 | L1302-1303 |
-| Saferali junction recall not falling toward the 5' end | L696-701 | L1303-1308 |
+SCS-162's own note says its value is that "it converts a usage difference into a
+statement about which molecule each cell type mostly makes, which is the form
+the chapter's argument needs", so the `sec-sc-methods` sentence is load-bearing
+and stays. Only the five-word cohort clause, "between two kidney cell types", is
+stated twice, which is not worth an edit.
+
+Recorded here because a reader comparing the two sections will see 79 and 78 and
+reach for the harmonising edit. The harmonising edit would be wrong.
+
+### B5. Cross-chapter: `sec-sc-limits` restates chapter 5's Olivieri pair — cut 36 words
 
 `SECTION-MAP.md` told sections 15 and 16 to cross-reference `@sec-sc-chemistry`
-rather than restate platform comparison. Section 17 got no such instruction and
-restated the whole of it, then closed by pointing at `@sec-sc-chemistry`, which
-already holds it. **Chapter 5 is the owner.** Cut:
+rather than restate platform comparison. Section 17 got no such instruction. Two
+of the three measurements in `sec-sc-limits:1298-1309` are already in
+`chapters/05-long-reads.qmd:686-701`, and the third only looks duplicated:
 
-> "Whether 3'-end data reaches internal splicing is disputed, and the two
-> results come from different chemistries. Droplet 10x data from the first of
-> two human individuals yielded computable splicing scores for 1,416 genes,
-> against 9,802 from plate-based full-length Smart-seq2 data. Those authors
-> state that 3'-biased droplet reads never reach some splicing events
-> [@olivieri2021splicing]. A combinatorial-indexing assay, itself 3'-biased,
-> measured no such decay. Among junctions detected in at least 95 of 190 donors
-> in bulk, recall was 71.4 per cent within 500 bases of the 3' terminus and 80.2
-> per cent for junctions 50 to 100 kilobases upstream. Against the whole
-> confident bulk junction set, that same assay recovers 14.4 per cent
-> [@saferali2026framework]. Those recall figures are reported in a preprint."
+| measurement | ch05 | ch08 | verdict |
+|---|---|---|---|
+| 1,416 against 9,802 computable splicing scores | L688-691, with figures | L1299-1302, with figures | **duplicate: cut from ch08** |
+| 3'-biased droplet reads never reach some events | L690-692 | L1302-1303 | **duplicate: cut from ch08** |
+| Saferali junction recall not falling toward the 5' end | L696-701, **qualitative, no figures** | L1303-1308, with 71.4, 80.2 and 14.4 per cent | **not a duplicate: ch08 holds the only figures. Keep.** |
 
-Keep the existing closing clause, which already does the work: "Any claim about
-3'-end protocols has to name the chemistry it means, and `@sec-sc-chemistry`
-sets the platforms side by side."
+So the cut is narrower than it first looks:
+
+> "Droplet 10x data from the first of two human individuals yielded computable
+> splicing scores for 1,416 genes, against 9,802 from plate-based full-length
+> Smart-seq2 data. Those authors state that 3'-biased droplet reads never reach
+> some splicing events [@olivieri2021splicing]."
+
+Replace with a clause and the cross-reference the paragraph already ends on:
+"Any claim about 3'-end protocols has to name the chemistry it means, and
+`@sec-sc-chemistry` sets the platforms side by side." The Saferali figures and
+their preprint qualifier stay, and the paragraph keeps its opening sentence,
+which frames the dispute.
 
 ### B6. Cross-chapter, the other way: the PTPRC read-depth ceiling — no saving here
 
@@ -422,8 +495,16 @@ events) and at 584 (104 of 581 confirmed against bulk). Both uses are real and
 different. Flagged only so a reader is not confused into thinking it is two
 studies.
 
-**Part B total, chapter-8 side: 509 words** (B6 excluded; B3 overlaps D3 by 14
-words, counted once in D).
+**Part B total, chapter-8 side: 340 words.** B1 49, B2 54, B3 34, B4 0, B5 36,
+B6 0, B7 52, B8 11, B9 38, B10 11, B11 15, B12 about 40. B6 and B5's Saferali
+row are excluded because chapter 5 should lose those copies, not chapter 8.
+B3 overlaps D3 by 14 words, counted once in D.
+
+**This total is 169 words lower than a first pass gives**, because three of the
+apparent restatements are not restatements: B3 and B4 are two measurements each,
+and B5's Saferali figures exist only here. Each of those three would have cost
+the chapter a record or a set of figures. Noted because the same three will look
+like easy wins to the next reader.
 
 ---
 
@@ -437,8 +518,8 @@ stay.
 | # | line | text to cut | words | why it goes |
 |---|---|---|---|---|
 | C1 | 75 | "at 3.7 and 4.5 per cent of the cells in the two donors" | 13 | The restriction is that endothelial cells were excluded. Their share does not change it. |
-| C2 | 119 | "and 0.82 and 0.81 adjusted Rand index" | 7 | A second metric on the same two methods; the accuracies carry the paragraph. |
-| C3 | 100 | "A figure caption puts 50,792 cells of all types in the splicing-based clustering, while the methods cap its input at 2,000 cells per sample." | 24 | Twenty-four words to establish that the source disagrees with itself. "The source's figure caption and its methods give different counts" does it. **Judgement call: this is a sentence about the evidence, which `CONTRIBUTING.md` protects.** Cut last. |
+| C2 | 122 | "and 0.82 and 0.81 adjusted Rand index" | 7 | A second metric on the same two methods; the accuracies carry the paragraph. |
+| C3 | 106 | "A figure caption puts 50,792 cells of all types in the splicing-based clustering, while the methods cap its input at 2,000 cells per sample." | **14 net** | Twenty-four words to establish that the source disagrees with itself. "The source's figure caption and its methods give different counts" does it. **Judgement call: this is a sentence about the evidence, which `CONTRIBUTING.md` protects.** Cut last. |
 | C4 | 264 | "Another 21 to 25 per cent kept the same ratio." | 10 | Near-complement of the 62 to 67 per cent in the sentence before. |
 | C5 | 267 | "and differed in 29 to 37 per cent" | 8 | Near-complement of the 54 to 61 per cent beside it. |
 | C6 | 273 | "1,027 of them in more than one of the five cell types." | 12 | The paragraph's point is 1,278 falling to 270 under a reproducibility filter. |
@@ -446,9 +527,9 @@ stay.
 | C8 | 276 | "Of 778 orthologous events testable in human and mouse dermal fibroblasts by bulk RNA-seq, 269 differed in ratio between the species and 407 did not" | 25 | "The same authors found less divergence outside the immune system" is the claim; three numbers do not strengthen it. |
 | C9 | 417 | "A further 4113 genes, 25 per cent, made intronic polyadenylation isoforms that change the encoded protein." | 16 | Unused by the paragraph, whose argument is that the 60 per cent is not a share of the 8129. The intronic subsection has its own figures. |
 | C10 | 432 | "running from 0 for exclusive use of the most upstream site to 1 for the most downstream" | 17 | The index definition. "An index shift against a threshold" four sentences later is legible without it. |
-| C11 | 466 | "It ran from 1009 with anti-CD3 and 1157 with anti-CD3 plus anti-CD28 at 8 hours to 2221 and 3169 respectively at 48 hours" | 23 | Four figures in two antibody conditions for "grew with time after stimulation". Keep one condition at both timepoints: saves about 12. |
+| C11 | 466 | "It ran from 1009 with anti-CD3 and 1157 with anti-CD3 plus anti-CD28 at 8 hours to 2221 and 3169 respectively at 48 hours" | **12 net** | Four figures in two antibody conditions for "grew with time after stimulation". Keep one condition at both timepoints, so half the span survives. |
 | C12 | 481 | "A 3'-tagged single-cell analysis covered 19,973 human cells in 12 clusters spanning five lymphoid lineages. It called 15,827 3' UTR sites and 4328 intronic sites across 10,176 protein-coding genes." | 29 | Six figures of apparatus before the argument, which is 2364 against 3021 genes. |
-| C13 | 527 | "About 35 per cent of Microwell-seq reads span the cleavage site [@bi2026benchmarking]." | 11 | A second platform's figure, unused; "fewer than 15 per cent" makes the point that reading the cleavage site off the read is rare. |
+| C13 | 529 | "About 35 per cent of Microwell-seq reads span the cleavage site [@bi2026benchmarking]." | 11 | A second platform's figure, unused; "fewer than 15 per cent" makes the point that reading the cleavage site off the read is rare. |
 | C14 | 570 | "A second is a sequence-based classifier, applied in the same benchmark to the sites one method found alone and no annotation confirmed. Over 62 per cent of those from SCAPE and from scAPA carried no poly(A) signal, and only about 20 per cent scored positive. Over 52 per cent of polyApipe's carried a signal [@bi2026benchmarking]." | 54 | **The biggest C item.** The section already has three stand-ins for truth: the canonical signal, reference concordance, and the flow-sorted experiment. The fourth adds no new kind of yardstick. |
 | C15 | 579 | "The two readings of SCAPE do not contradict each other. The classifier figure covers only sites no other method called and no annotation held, and the concordance figure covers every site it called." | 33 | Thirty-three words resolving a contradiction the section created by printing C14. It goes with C14 and must not go without it. |
 | C16 | 589 | "For sites all ten methods found, pairwise correlations ran above 0.9 for most of the methods, on those 10x Chromium datasets holding enough high-confidence sites." | 25 | "Agreement is easiest to find where it was already likely" is the whole content, and it is already the sentence before. |
@@ -460,27 +541,28 @@ stay.
 | C22 | 991 | "an odds ratio of 2.4" | 5 | Redundant with the 64 against 44 per cent stated in the same sentence. |
 | C23 | 1094 | "SQANTI3 isoform filtering then left between 10.9 and 19 per cent." | 11 | Two filtering steps with two ranges each. One step makes the point that most reads do not survive. |
 | C24 | 1147 | "falling to 1.3, 0.3 and 1.2 per cent across three subtypes" | 11 | Three decimals to say the excess fell when the population was split. |
-| C25 | 1264 | "Its other two datasets gave 268 groups in 156 genes and 185 in 131 genes, all of them highly expressed [@fu2025longcell]." | 20 | The 88 groups in 57 genes already gives the denominator, and 268/156 duplicates `sec-exclusive-choice` (see B11). Keep "all of them highly expressed", which is the qualifier. |
+| C25 | 1264 | "Its other two datasets gave 268 groups in 156 genes and 185 in 131 genes, all of them highly expressed [@fu2025longcell]." | **15 net** | The 88 groups in 57 genes already gives the denominator, and 268/156 duplicates `sec-exclusive-choice` (see B11). Keep "all of them highly expressed", which is the qualifier, so five words survive. |
 | C26 | 1327 | "reaching about 0.24 at the top five hundred" | 8 | The top-ten overlap of zero to 0.05 is the figure that bites. |
 
 Minor, not counted: the three decimals at 912 ("27.1, 55.5 and 29.3 per cent"),
 the "190 and 951" cell counts at 1094, and the 57.4 per cent at 239, which is
 the near-complement of the 42.6 beside it. Together another 20 words or so.
 
-**Part C total: 415 words.**
+**Part C total: 389 words.** The quoted spans add to 415; C3, C11 and C25 each
+need a replacement clause or keep a qualifier, so 26 words come back.
 
 ### Numbers that are the argument and must not be touched
 
-- `sec-sc-structure:71-73`, the two-donor compartment accuracies (78/84/95 and 70/100/49). Chapter 11 sends readers here for them.
+- `sec-sc-structure:70-73`, the two-donor compartment accuracies (78/84/95 and 70/100/49). Chapter 11 sends readers here for them.
 - `sec-isoform-only`'s 34.7 per cent, 71.9 per cent and "about half": chapter 13's accounting rows.
 - `sec-sc-apa:423`, "Only about a tenth": chapter 13's fourth row.
 - `sec-brain-atlas:226-228`, 75 per cent and 24.4 per cent: chapter 5 promises this.
-- `sec-sc-limits:1270-1284`, the 44, the 127, the ten and the 200. These are four units that do not form one threshold, and saying so is the section.
-- `sec-apa-methods:544-553`, the 92,598 / 28,367 / 15,252 spread and the 5705-against-581 pair with 544 of 581 nested inside. The spread is the finding.
-- `sec-spatial-resolution:869-870`, the median 1,917 UMIs and 974 isoforms per 55-micrometre spot: the section's anchor.
-- `sec-sc-limits:1301-1304`, 158,786 against 25,879 junctions for an abundant against a 68-cell type: the cell-number bound itself.
-- `sec-exclusive-choice:736-739`, 3.2 of 14 against 3.0 of 12: the "real but partial" finding.
-- `sec-bimodality:616-618`, nine per cent and twenty per cent above the binomial minimum: the contested measurement.
+- `sec-sc-limits:1270-1281`, the 44, the 127, the ten and the 200. These are four units that do not form one threshold, and saying so is the section.
+- `sec-apa-methods:548-563`, the 92,598 / 28,367 / 15,252 spread and the 5705-against-581 pair with 544 of 581 nested inside. The spread is the finding.
+- `sec-spatial-resolution:879-880`, the median 1,917 UMIs and 974 isoforms per 55-micrometre spot: the section's anchor.
+- `sec-sc-limits:1312-1315`, 158,786 against 25,879 junctions for an abundant against a 68-cell type: the cell-number bound itself. **Note this sits just past the B5 cut; do not take it with it.**
+- `sec-exclusive-choice:737-740`, 3.2 of 14 against 3.0 of 12: the "real but partial" finding.
+- `sec-bimodality:617-618`, nine per cent and twenty per cent above the binomial minimum: the contested measurement.
 
 ---
 
@@ -508,7 +590,7 @@ handoff. **Keep:** synthesis that sets sources against each other, such as
 | D7 | 830 | "One software stack of those authors' own called both sets." | 10 | Already said at 822-823 ("across four datasets from one group, and those four share sections with one another"). End on 149 of 2,907. |
 | D8 | 838 | "That assessment comes from the same preprint." | 7 | "Both of those counts were read from a preprint" appears at 814. End on the mixed model controlling inflation only in part. |
 | D9 | 931 | "A spatial isoform result measured on spots carries two unknowns the section cannot resolve: how many cells the unit held, and which of them the isoform came from." | 28 | "Both tests were run by one group on its own data." The cut sentence restates the section heading, its opening sentence at 877, and its own 903-908. |
-| D10 | 947 | "What the panel found there belongs to @sec-spatial." | 7 | `sec-spatial:851` already points here. A two-way handoff needs one direction. |
+| D10 | 947 | "What the panel found there belongs to @sec-spatial." | 7 | `sec-spatial:861` already points here. A two-way handoff needs one direction. |
 | D11 | 1149 | "The same logic covers isoform heterogeneity reported inside an annotated type." | 11 | **This sentence is SCS-112's `note:`, nearly word for word**, and a note is not citable. It is the extension by analogy that justifies a gene-level paragraph in an isoform chapter, so it should be *promoted to a claim*, not asserted. Until then, end on "Most of the apparent dropout was unresolved cell-type structure." |
 | D12 | 1163 | "A zero is more often a lost molecule than an absence. Reading one as an isoform the cell does not make needs enough recovered molecules of that gene," | 28 | A whole closing paragraph restating the section's own opening sentence ("Every single-cell number begins with a loss") and the threshold already given at 1076-1083. Keep only the handoff clause. |
 | D13 | 1341 | "That comparison is reported in a preprint too." | 8 | Attach "in a preprint" to the sentence it qualifies. The trailing "too" is the register. |
@@ -575,7 +657,7 @@ half left over" (164).
 
 ### The figure block and its lead-in
 
-**602-609** goes whole. The figure block itself:
+**602-609** stays whole. The figure block itself:
 
 ```
 ![Three illustrative populations of cells, each with the same population mean.

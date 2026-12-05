@@ -14,7 +14,7 @@ needs to be rebuilt from a session transcript.
 | 5 long reads | 128 | yes | yes | 6,634 words |
 | 6 cancer | 163 | yes | yes | 10,465 words |
 | 7 neuro, Mendelian | 388 | yes, 6 blocks | yes | 13,446 words |
-| **8 single-cell, spatial** | **226** | **yes, 3 blocks** | **yes** | **writing pass running** |
+| **8 single-cell, spatial** | **226** | **yes, 3 blocks + 5 prose** | **yes** | **13,461 words, in revision** |
 | 9 catalogues | 318 | no | no | 1,892 words (old) |
 | 10 variants, QTL | 355 | no | no | 2,010 words (old) |
 | 11 transcript to protein | 316 | no | no | 2,548 words (old) |
