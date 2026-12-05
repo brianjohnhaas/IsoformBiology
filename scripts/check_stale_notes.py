@@ -153,6 +153,19 @@ def main() -> int:
                 bare = re.sub(r"\b(?:research|scripts|chapters|figures)/[\w./-]+",
                               " ", bare)
                 bare = re.sub(r"\bch\d\d\b", " ", bare)
+                # Character offsets inside a shared-anchor declaration. SCHEMA's
+                # both-sides rule asks each record to declare the pair, and the
+                # honest way to declare it is to say where in the line each
+                # quote sits, having checked. Those offsets are not figures from
+                # any paper, so this gate and that rule pulled against each
+                # other: every careful declaration tripped it. Predicted by the
+                # pass that wrote the declarations, which is why it is here.
+                bare = re.sub(r"\b(?:offsets?|characters?\s+into|at)\s+"
+                              r"\d[\d,]*(?:\s*(?:and|,)\s*\d[\d,]*)*", " ",
+                              bare, flags=re.I)
+                bare = re.sub(r"\b(?:by|overlapping by|run to)\s+\d[\d,]*\s+"
+                              r"(?:of their\s+)?characters?\b", " ", bare,
+                              flags=re.I)
                 bare = re.sub(r"\b(?:pmid|pmcid|doi|accession)\b[^.;]{0,20}?"
                               r"\b[\d.]{4,}\b", " ", bare, flags=re.I)
                 bare = re.sub(r"\breferences?\s+\d+", " ", bare, flags=re.I)
@@ -168,8 +181,12 @@ def main() -> int:
                 for other in sorted(named):
                     target = everything.get(other)
                     if target is None:
-                        found.append((c["id"], other, "names a record that does "
-                                      "not exist in any research file", sent))
+                        # A note recording that a record WAS dropped names a
+                        # dropped id on purpose, which is the opposite of stale.
+                        if not NEGATED.search(sent):
+                            found.append((c["id"], other,
+                                          "names a record that does not exist "
+                                          "in any research file", sent))
                         continue
                     have = {t.strip(".,") for t in NUM.findall(target.get("claim") or "")}
                     have |= {t.replace(",", "") for t in have}
