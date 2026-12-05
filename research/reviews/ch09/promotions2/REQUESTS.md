@@ -6,8 +6,16 @@ and they did. Four of the nine hand-backs are recorded here verbatim in
 substance; the other five writers' requests must be recovered by reading the
 notes, which the promotion pass does anyway.
 
-**The four marked LOAD-BEARING change what the chapter argues, not just what it
-mentions.**
+**The ten marked LOAD-BEARING change what the chapter argues, not just what it
+mentions.** This heading said "four" until 2026-12-05, which was true when the
+file held one writer's requests and stale for the rest of the session. The
+promotion agent counted the markers rather than trusting the heading, found ten
+where I had told it eleven, and said so. Requests 24 and 30 each name two
+records, which is probably where my eleven came from.
+
+**Two of these requests rest on a note that is wrong about its own paper, and I
+relayed both as findings before they were checked. See the corrections section
+at the end of this file.**
 
 ## From the writer of sec-gencode, sec-annotation-growth, sec-churn
 
@@ -292,3 +300,37 @@ them in separate sections or paragraphs, and wrote no sentence treating any two
 as one quantity. **A reader may still think they are the same number, and no
 record licenses saying either way.** This is the kind of thing the book can only
 fix in its own voice.
+
+
+# Corrections: two of these requests were wrong, and I had already repeated them
+
+The promotion pass went to the papers and found that two notes misdescribe the
+studies they name. Both had been reported upward as findings before anyone read
+the lines.
+
+**Request 1, the roughly 82,000 further models, does not exist in the paper.**
+The cited line prints five category counts and no total for any subset, so the
+82,000 was the lead-writer's own addition. It is worse than an unsourced total:
+the three counts sum to 81,892, which **exceeds** the 78,225 gap it was offered
+as "most of", and the two sides of that subtraction are different projects'
+releases, so the subtraction was never licensed. The line also never says those
+transcripts sit at protein-coding genes, which is the step the explanation
+needs. **So the chapter's biggest trap has no quantitative explanation in this
+corpus, and the record now carries the five printed counts and nothing more.**
+
+**Request 7's mitigation is weaker than its note claimed.** The note said the
+ranking of all three annotations held when a different aligner was used. The
+line says only that **the winner held**, and makes no comparison between the
+other two. The note also called that aligner "a third party's", which the
+document does not support either way, because the name appears on that one line
+and nowhere else in its corpus text, so there is no reference entry to check.
+The promoted record carries the narrow form.
+
+The pattern is the one this project has already recorded twice: a note can be
+wrong about the very study it names, and promoting it verbatim writes a false
+characterisation into a claim. The fix is that promotion means reading the
+paper, not transcribing the note.
+
+**A third note was wrong in my own agent's first draft**, scoped off a single
+grep, and it widened the search and opened three further lines before narrowing
+the claim to "not found". That is the behaviour to copy.
