@@ -3758,8 +3758,13 @@ claims:
     partly a product of the aligner''s prior over splice signals, which is the chapter''s point: change the
     aligner''s splice model and some junctions move. Pairs with TECH-191, which is the later paper on the same
     program pair; both abstracts give Iowa State University web addresses for GeneSeqer and SplicePredictor,
-    so the two are the same group''s work. Neither author list was readable in this corpus, so that is established
-    from the URLs in the abstracts and not from a byline.'
+    so the two are the same group''s work. Neither author list was readable in this corpus when that was written;
+    resolve_metadata.py has since filled both from Crossref and they corroborate the URL evidence directly.
+    Two of the three names here, Zhu, W. second and Brendel, V. third, are on TECH-191''s three-name list,
+    where Brendel, V. is first and Zhu, W. last. Two of three authors recur on each side, which is a much stronger
+    relation than a shared web address, though it is not a shared last author: this record''s last author Brendel,
+    V. is that paper''s first. Both lists are Crossref-filled metadata for abstract-only records, so this is
+    a name-string match and no document was opened.'
 - id: TECH-191
   claim: 'Those authors state the identity assumption that earlier spliced aligners carried: the tools available
     before theirs were inadequate for aligning ESTs from a related species because they relied on very high
@@ -3789,9 +3794,12 @@ claims:
     an interested one, and the assessment reported in the abstract is against a standard Arabidopsis thaliana
     gene set, not a human one. The chapter''s use is the mechanism rather than the species: when an aligner
     requires high identity, a real EST carrying sequencing errors or polymorphism fails to align across its
-    junction and the variant it would have supported is never counted. Same program pair as TECH-190, on the
-    evidence of the shared Iowa State University URLs in both abstracts rather than a byline; the two are not
-    independent sources.'
+    junction and the variant it would have supported is never counted. Same program pair as TECH-190, and the
+    author lists now say so too: resolve_metadata.py has filled both abstract-only records from Crossref, and
+    this three-name list shares two names with that paper''s, Brendel, V. first here against third there and
+    Zhu, W. last here against second there. So the URL inference is corroborated by two of three authors on
+    each side. The last authors differ, so it is a shared-name relation and not a shared senior author, and
+    it is Crossref-filled metadata rather than a byline read here. The two are not independent sources.'
 - id: TECH-192
   claim: The era's spliced aligners were eventually benchmarked against each other on one dataset. Six programs
     - Sim4, Spidey, BLAT, GMAP, SPA and Splign - were each run over 218,641 human mRNA sequences against human
@@ -4664,11 +4672,16 @@ claims:
     reported to have multiple isoforms'' in the same abstract is these authors summarising other groups'' published
     estimates, not a result of this work, and must not be cited to this paper. Pairs with TECH-217, the later
     release of the same project. That the two are the same project is stated by the later paper itself, which
-    opens by saying it has expanded the ASAP database; this paper''s own author list was not readable in this
-    corpus. The two are not independent sources. Claim restated 2026-11-23 to remove an 8-word span shared
-    with its own audit quote; content unchanged. Corrected 2026-11-23 against a records review: the note no
-    longer implies that this release counted a different unit from the later one, because the later paper calls
-    one figure both ''events'' and ''relationships'' a sentence apart.'
+    opens by saying it has expanded the ASAP database. On authorship the filled field adds little and the reason
+    must travel with it: resolve_metadata.py filled this record''s authors with the single entry Lee, C., which
+    is a one-name byline for a database paper and is incomplete on its face, so neither a shared last author
+    nor an absence of overlap may be read off it. What can be said is that Lee, C. is also the last author
+    of the four-name list of TECH-217. Taken with the later paper''s own statement that it expanded this database,
+    the two are not independent sources, and the authorship half of that rests on an incomplete Crossref field
+    rather than on a byline read here. The two are not independent sources. Claim restated 2026-11-23 to remove
+    an 8-word span shared with its own audit quote; content unchanged. Corrected 2026-11-23 against a records
+    review: the note no longer implies that this release counted a different unit from the later one, because
+    the later paper calls one figure both ''events'' and ''relationships'' a sentence apart.'
 - id: TECH-217
   claim: Three years later the same project reported nearly 90,000 distinct human alternative-splicing events,
     about a threefold expansion over its own previous release, on top of genome-wide analyses for 15 animal
@@ -4699,9 +4712,14 @@ claims:
     own two releases and the chapter should say so. The introduction of this paper cites 40 to 70 per cent
     as the then-current range for the fraction of alternatively spliced human genes, attributed to three other
     studies, which is background and is not a finding of this work. Same project as TECH-216, by this paper''s
-    own statement. Corrected 2026-11-23 against a records review: the claim''s closing sentence asserting a
-    unit mismatch against TECH-216 is removed and the variation in wording is recorded here instead, because
-    the paper itself calls one figure both ''events'' and ''relationships''.'
+    own statement. Byline declaration, added 2026-12-05 so the authorship half of that relation is on this
+    side too, with its limit: Lee, C. is the last author of this four-name Crossref-filled list, and Lee, C.
+    is the whole of TECH-216''s authors field, which is a one-name byline for a database paper and is incomplete
+    on its face. So the name recurs, but no statement about a shared last author or an absence of overlap may
+    rest on that field. TECH-216 carries the same caution. The project relation rests on this paper''s own
+    statement, which is the stronger evidence. Corrected 2026-11-23 against a records review: the claim''s
+    closing sentence asserting a unit mismatch against TECH-216 is removed and the variation in wording is
+    recorded here instead, because the paper itself calls one figure both ''events'' and ''relationships''.'
   figure_idea: A timeline of one resource's successive releases with its reported event total at each, and
     underneath, the size of the expressed-sequence collection it was built from, so the reader sees the catalogue
     tracking the archive.
@@ -4740,10 +4758,14 @@ claims:
     would be needed for a complete catalogue. This line gives the expansion as 89,078 alternative splicing
     relationships where L6 gives the same figure as nearly 90,000 distinct alternative splicing events, so
     the two words name one unit and not two. Second of two records on this document (TECH-217 L6, TECH-218
-    L20); different lines, different findings. Corrected 2026-11-23 against a records review: the at-least-one-mRNA
-    rule is given both of the properties the source attaches to it, the ''and nothing else'' is removed, and
-    the comparison is no longer described as a controlled threshold comparison, since the second gene set is
-    a subset of the first.'
+    L20); different lines, different findings. Byline declaration, added 2026-12-05: this document and the
+    earlier release recorded at TECH-216 are one project by this paper''s own statement, and on authorship
+    Lee, C. is the last author of this four-name Crossref-filled list and is the whole of TECH-216''s authors
+    field, a one-name byline for a database paper and incomplete on its face, so no shared-last-author or absence-of-overlap
+    statement may rest on that field. TECH-216 and TECH-217 carry the same caution. Corrected 2026-11-23 against
+    a records review: the at-least-one-mRNA rule is given both of the properties the source attaches to it,
+    the ''and nothing else'' is removed, and the comparison is no longer described as a controlled threshold
+    comparison, since the second gene set is a subset of the first.'
   figure_idea: Two bars from one paper, 53 and 75 per cent, each labelled with its gene-set size and the one
     requirement that separates them, placed beside the chapter's 1999-to-2008 column so the reader sees a within-study
     spread as wide as the between-study one.

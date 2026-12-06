@@ -1,0 +1,105 @@
+area: byline-overlap note corrections, 04-technology-arc
+researcher: byline-recheck pass 2026-12-05
+date: '2026-12-05'
+note: 'Note patches only: every entry carries id and note and nothing else, so merge_blocks.py treats
+  each as a patch and merges it over the old note field, leaving source, evidence, claim and quote untouched.
+  Each rewrite replaces a sentence that said a byline, author-list, laboratory or group overlap could
+  not be checked, with the result of the check, now that resolve_metadata.py has filled the author fields.
+  Every byline compared is the Crossref-filled source.authors field (metadata_source: crossref on every
+  record touched); no document was opened by this pass, so every match is of name strings in metadata.'
+claims:
+- id: TECH-190
+  note: 'tier: none of the three tiers applies; this is a measurement or method record, not an isoform
+    case, and none of the three tier phrases in the brief fits it. Abstract-only; authors and journal
+    are RESOLVE_FROM_DOI. The algorithm is the one in SplicePredictor and GeneSeqer. No accuracy number
+    is in the abstract: the authors say only that the combined approach ''appears to improve gene prediction
+    accuracy compared with current methods'' and demonstrate it by example, so this record is about the
+    design of the scoring function and not about a measured gain. It is the clearest statement available
+    that an EST-derived exon boundary is partly a product of the aligner''s prior over splice signals,
+    which is the chapter''s point: change the aligner''s splice model and some junctions move. Pairs with
+    TECH-191, which is the later paper on the same program pair; both abstracts give Iowa State University
+    web addresses for GeneSeqer and SplicePredictor, so the two are the same group''s work. Neither author
+    list was readable in this corpus when that was written; resolve_metadata.py has since filled both
+    from Crossref and they corroborate the URL evidence directly. Two of the three names here, Zhu, W.
+    second and Brendel, V. third, are on TECH-191''s three-name list, where Brendel, V. is first and Zhu,
+    W. last. Two of three authors recur on each side, which is a much stronger relation than a shared
+    web address, though it is not a shared last author: this record''s last author Brendel, V. is that
+    paper''s first. Both lists are Crossref-filled metadata for abstract-only records, so this is a name-string
+    match and no document was opened.'
+- id: TECH-191
+  note: 'tier: none of the three tiers applies; this is a measurement or method record, not an isoform
+    case, and none of the three tier phrases in the brief fits it. Abstract-only; authors and journal
+    are RESOLVE_FROM_DOI. The limitation is stated as a reason for building a new tool, which is a practitioner''s
+    account but also an interested one, and the assessment reported in the abstract is against a standard
+    Arabidopsis thaliana gene set, not a human one. The chapter''s use is the mechanism rather than the
+    species: when an aligner requires high identity, a real EST carrying sequencing errors or polymorphism
+    fails to align across its junction and the variant it would have supported is never counted. Same
+    program pair as TECH-190, and the author lists now say so too: resolve_metadata.py has filled both
+    abstract-only records from Crossref, and this three-name list shares two names with that paper''s,
+    Brendel, V. first here against third there and Zhu, W. last here against second there. So the URL
+    inference is corroborated by two of three authors on each side. The last authors differ, so it is
+    a shared-name relation and not a shared senior author, and it is Crossref-filled metadata rather than
+    a byline read here. The two are not independent sources.'
+- id: TECH-216
+  note: 'tier: none of the three tiers applies; this is a measurement or method record, not an isoform
+    case, and none of the three tier phrases in the brief fits it. Abstract-only; authors and journal
+    are RESOLVE_FROM_DOI. The unit is an alternative splice relationship, which the abstract does not
+    define further and does not tie to a gene count, so the 30,793 cannot be converted into genes. It
+    must not be read as a different unit from the ''events'' of TECH-217: that later paper uses both words
+    for one figure, ''nearly 90 000 distinct alternative splicing events'' at L6 and ''89 078 distinct
+    alternative splicing relationships'' at L20, so the apparent difference of unit between the two releases
+    is a wording variation. The ''30-60% of genes reported to have multiple isoforms'' in the same abstract
+    is these authors summarising other groups'' published estimates, not a result of this work, and must
+    not be cited to this paper. Pairs with TECH-217, the later release of the same project. That the two
+    are the same project is stated by the later paper itself, which opens by saying it has expanded the
+    ASAP database. On authorship the filled field adds little and the reason must travel with it: resolve_metadata.py
+    filled this record''s authors with the single entry Lee, C., which is a one-name byline for a database
+    paper and is incomplete on its face, so neither a shared last author nor an absence of overlap may
+    be read off it. What can be said is that Lee, C. is also the last author of the four-name list of
+    TECH-217. Taken with the later paper''s own statement that it expanded this database, the two are
+    not independent sources, and the authorship half of that rests on an incomplete Crossref field rather
+    than on a byline read here. The two are not independent sources. Claim restated 2026-11-23 to remove
+    an 8-word span shared with its own audit quote; content unchanged. Corrected 2026-11-23 against a
+    records review: the note no longer implies that this release counted a different unit from the later
+    one, because the later paper calls one figure both ''events'' and ''relationships'' a sentence apart.'
+- id: TECH-217
+  note: 'tier: none of the three tiers applies; this is a measurement or method record, not an isoform
+    case, and none of the three tier phrases in the brief fits it. Full text. The number moved but the
+    unit did not: this paper calls the figure ''distinct alternative splicing events'' at L6 and ''89
+    078 distinct alternative splicing relationships'' within 11,717 UniGene clusters at L20, which is
+    the wording the first release used (TECH-216), so the two records count the same unit and the wording
+    difference between the releases is a variation and not a change of unit. The threefold figure is these
+    authors'' own comparison of their own two releases and the chapter should say so. The introduction
+    of this paper cites 40 to 70 per cent as the then-current range for the fraction of alternatively
+    spliced human genes, attributed to three other studies, which is background and is not a finding of
+    this work. Same project as TECH-216, by this paper''s own statement. Byline declaration, added 2026-12-05
+    so the authorship half of that relation is on this side too, with its limit: Lee, C. is the last author
+    of this four-name Crossref-filled list, and Lee, C. is the whole of TECH-216''s authors field, which
+    is a one-name byline for a database paper and is incomplete on its face. So the name recurs, but no
+    statement about a shared last author or an absence of overlap may rest on that field. TECH-216 carries
+    the same caution. The project relation rests on this paper''s own statement, which is the stronger
+    evidence. Corrected 2026-11-23 against a records review: the claim''s closing sentence asserting a
+    unit mismatch against TECH-216 is removed and the variation in wording is recorded here instead, because
+    the paper itself calls one figure both ''events'' and ''relationships''.'
+- id: TECH-218
+  note: 'tier: none of the three tiers applies; this is a measurement or method record, not an isoform
+    case, and none of the three tier phrases in the brief fits it. Full text. This is the cleanest demonstration
+    in the file of the chapter''s argument, because the two figures are in one sentence of one paper over
+    one dataset: what changes between 53 and 75 per cent is the gene set, narrowed to genes required to
+    carry at least one mRNA sequence, which the authors give as a proxy both for a likely full-length
+    gene model and for higher EST coverage, and the narrowed set is a subset of the wider one rather than
+    the same set under a moved threshold. Both denominators are stated and are different, 22,220 and 13,690,
+    so neither percentage can be quoted without its gene set. The authors draw the conclusion themselves
+    on the same line: detection keeps growing with EST and mRNA counts, the field is far from saturation,
+    and far more experimental data would be needed for a complete catalogue. This line gives the expansion
+    as 89,078 alternative splicing relationships where L6 gives the same figure as nearly 90,000 distinct
+    alternative splicing events, so the two words name one unit and not two. Second of two records on
+    this document (TECH-217 L6, TECH-218 L20); different lines, different findings. Byline declaration,
+    added 2026-12-05: this document and the earlier release recorded at TECH-216 are one project by this
+    paper''s own statement, and on authorship Lee, C. is the last author of this four-name Crossref-filled
+    list and is the whole of TECH-216''s authors field, a one-name byline for a database paper and incomplete
+    on its face, so no shared-last-author or absence-of-overlap statement may rest on that field. TECH-216
+    and TECH-217 carry the same caution. Corrected 2026-11-23 against a records review: the at-least-one-mRNA
+    rule is given both of the properties the source attaches to it, the ''and nothing else'' is removed,
+    and the comparison is no longer described as a controlled threshold comparison, since the second gene
+    set is a subset of the first.'

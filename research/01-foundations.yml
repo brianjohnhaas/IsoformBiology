@@ -2569,7 +2569,14 @@ claims:
   note: 'no tier applies: this is a computational or population-genetic estimate, not an isoform-specific
     perturbation. The corpus holds only the abstract, which names neither the training data nor an accuracy
     figure nor an exact exon count, so this record states the design and the authors'' qualitative conclusions
-    and no performance number. The quantitative counterpart is FND-155, whose document cites this one.'
+    and no performance number. The quantitative counterpart is FND-155, whose document cites this one.
+    Byline declaration, added 2026-12-05 so both sides of each relation carry it. This document''s Crossref-filled
+    list shares no surname with rosenberg2015determinants (FND-157), whose additive result FND-157''s
+    note reads against the large-feature-combination conclusion recorded here, so those two readings rest
+    on disjoint name lists. It does share its last author, Frey, B. J., with leung2014deepsplicingcode
+    (FND-155, FND-156), where he is also last of four: a shared last author, which is why the deep-network
+    record is not an independent assessment of this code. Name strings in Crossref metadata; no document
+    was opened for either comparison.'
 - id: FND-155
   claim: 'A splicing code predicts the extremes of inclusion better than the middle: a deep network evaluated
     by five-fold cross-validation on exons drawn from a set of 11,019 mouse alternative exons, each described
@@ -2639,7 +2646,13 @@ claims:
     so overlap cannot be checked either way. What those authors attribute the drop to is on L125, which
     is not among the cited lines: differences in percent-spliced-in estimates arising from variations
     in the experimental setup, together with the heterogeneity of brain tissue; L27 says the second dataset
-    was processed in the same manner. Corrected 2026-11-23 against a records review: "independently generated"
+    was processed in the same manner. Byline declaration, added 2026-12-05 so this record carries the
+    relation its sibling FND-155 already states: this document''s Crossref-filled list ends on Frey, B.
+    J., who is also the last author of barash2010deciphering (FND-154), the earlier splicing code this
+    model succeeds, so the two share a last author and the successor reading rather than an independent-test
+    reading is the right one. FND-154''s side is Crossref metadata for an abstract-only record. The clause
+    above about the second dataset is a different question and remains unanswerable, that dataset''s paper
+    not being a record here. Corrected 2026-11-23 against a records review: "independently generated"
     becomes the source''s "a different experiment", and the note''s attribution for the performance drop
     is replaced by what L125 actually says.'
 - id: FND-157
@@ -2668,8 +2681,13 @@ claims:
     abstract states only that splicing patterns of synthetic mini-genes were measured, without naming
     the cell type or the readout. The corpus holds only the abstract, so the fraction of variance the
     resulting model explained cannot be quoted. The additive reading sits uneasily beside the large-feature-combination
-    reading in FND-154, but neither source states a disagreement with the other, and neither document
-    carries an author list in corpus metadata, so whether they share authors cannot be checked here.'
+    reading in FND-154, but neither source states a disagreement with the other, and the author lists
+    resolve_metadata.py has since filled settle the remaining question: the two share no surname at all.
+    Rosenberg, Patwardhan, Shendure and Seelig here against Barash, Calarco, Gao, Pan, Wang, Shai, Blencowe
+    and Frey at FND-154, with no name in common, so the tension between the additive reading and the large-feature-combination
+    reading is one between disjoint bylines and not one group revising itself. Both lists are Crossref-filled
+    metadata, metadata_source: crossref, and no document was opened for the check, so disjoint name lists
+    are what is established and two laboratories are not.'
 - id: FND-158
   claim: 'Splicing predictors are not merely memorising natural genomes: with eleven predictors scored
     on thousands of heavily recoded synthetic GFP variants whose splicing was measured per position by
@@ -8149,8 +8167,10 @@ claims:
     as potentially representing that fraction, which is why the claim no longer calls it a further 14.9
     per cent: that wording licensed adding it to the 73 per cent, which the source does not do. The denominators
     are expressed-sequence-tag era and human, and the 73 per cent is a property of that tag-supported
-    set, not of all human poly(A) sites. FND-318 cites the same line for a different finding. Corrected
-    2026-11-23 against a records review: "a further" becomes the source''s "potentially representing",
+    set, not of all human poly(A) sites. FND-318 cites the same line for a different finding, and it now
+    carries the byline comparison with FND-330, the other side of the alternative-polyadenylation prevalence
+    dispute: no surname is shared between the two lists, checked 2026-12-05 from the Crossref-filled fields.
+    Corrected 2026-11-23 against a records review: "a further" becomes the source''s "potentially representing",
     so the 14.9 per cent is no longer additive to the 73 per cent, and the note stops saying the byline
     is missing.'
 - id: FND-318
@@ -8180,11 +8200,16 @@ claims:
     isoform case. Shares the anchor with FND-317 and quotes a different span. This is one side of a dispute
     the chapter should report rather than resolve: FND-330 puts the figure near 79 per cent of mouse messenger
     RNA genes using a method built to avoid the artefact that limits tag-based surveys. The two differ
-    in species, in era and in method, and the abstract-only record carries no author list, so whether
-    the two sets of authors overlap cannot be checked here. Corrected 2026-11-23 against a records review:
-    the unit is corrected to messenger RNAs rather than genes in the claim''s framing clause, topic: being
-    left alone because claims_digest.py groups records on it and two other records share this string,
-    and the confounds that make the comparison with FND-330 unsafe move from the note into the claim.'
+    in species, in era and in method, and the overlap question this note used to decline is answerable
+    from the list resolve_metadata.py has filled: there is no overlap. Beaudoing, Freier, Wyatt, Claverie
+    and Gautheret here share no surname with Hoque, Ji, Zheng, Luo, Li, You, Park, Yehia and Tian at FND-330.
+    So the two sides of this dispute are disjoint name lists, which is worth more to the chapter than
+    the stale caveat was. Both lists are Crossref-filled metadata and no document was opened, so what
+    is established is that no named author recurs, not that two laboratories are involved. Corrected 2026-11-23
+    against a records review: the unit is corrected to messenger RNAs rather than genes in the claim''s
+    framing clause, topic: being left alone because claims_digest.py groups records on it and two other
+    records share this string, and the confounds that make the comparison with FND-330 unsafe move from
+    the note into the claim.'
   figure_idea: 'The same question answered by four methods on one axis: expressed sequence tags, 3'' end
     sequencing, an atlas and a long-read set, with each bar labelled by its denominator and its inclusion
     rule rather than by its year.'
@@ -8545,7 +8570,10 @@ claims:
     in 05-long-reads LR-038, LR-041 and LR-043, which own internal priming as a technology problem; this
     record is the prevalence and location of sites, which is the opposite side of the dispute recorded
     in FND-318. Author list in meta.json shares Hoque, Zheng, Li, You, Park and Tian with FND-324 and
-    FND-325.'
+    FND-325. Byline declaration, added 2026-12-05 so the other side of the prevalence dispute carries
+    it: this list shares no surname with beaudoing2000signalusage (FND-317, FND-318), the tag-era estimate
+    FND-318 sets against this one, so those two figures rest on disjoint name lists. That side is a Crossref-filled
+    field for an abstract-only record and no document was opened for the comparison.'
 - id: FND-331
   claim: Intronic poly(A) sites split into two annotated shapes plus a third that neither shape explains.
     Defining an intronic site as a poly(A) site cluster more than 200 base pairs from the nearest annotated

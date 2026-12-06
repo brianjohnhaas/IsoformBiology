@@ -1,0 +1,558 @@
+area: byline-overlap note corrections, 03-plants-fungi-other
+researcher: byline-recheck pass 2026-12-05
+date: '2026-12-05'
+note: 'Note patches only: every entry carries id and note and nothing else, so merge_blocks.py treats
+  each as a patch and merges it over the old note field, leaving source, evidence, claim and quote untouched.
+  Each rewrite replaces a sentence that said a byline, author-list, laboratory or group overlap could
+  not be checked, with the result of the check, now that resolve_metadata.py has filled the author fields.
+  Every byline compared is the Crossref-filled source.authors field (metadata_source: crossref on every
+  record touched); no document was opened by this pass, so every match is of name strings in metadata.'
+claims:
+- id: PFO-100
+  note: 'tier: isoform-specific perturbation with phenotype. One half of a dispute internal to a single
+    paper: PFO-101 records the same paper''s native-expression result pointing the other way, and the
+    chapter should report the pair as dose dependence rather than pick a side. The construct carries the
+    FLM-delta open reading frame, not the genomic locus, so the comparison is to a transgenic control.
+    Bylines checked 2026-12-05, resolve_metadata.py having filled the fields this note used to wait on.
+    With flm2013antagonisticvariants (PFO-102, PFO-103) the relation is the strong one: both bylines end
+    on Schmid, M., so the two share a last author, which is what this book means by a senior author. With
+    lutz2015flmnatural (PFO-110 to PFO-112, PFO-140) it is weaker than an earlier version of this note
+    said: Schmid, M. stands ninth of ten on that byline and Schwechheimer, C. stands last, so Schmid is
+    a named author on both lists and not a shared senior author, and no chapter sentence may call him
+    one. With flm2016asnmd (PFO-106, PFO-107) there is no shared surname at all. Every list compared here
+    is the Crossref-filled source field, metadata_source: crossref on both sides, and this pass opened
+    no document, so these are matches of name strings in metadata.'
+- id: PFO-102
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. Abstract-only.
+    The abstract does not say how the two isoforms were distinguished experimentally, what the SVP interaction
+    and DNA-binding assays were, or at what expression level the delta effect was seen; none of that may
+    be asserted, and a lead records it as unretrievable from this corpus. Sibling record PFO-103 quotes
+    a different span of the same single-line abstract. Author list and journal are absent from this document''s
+    corpus metadata and resolve_metadata.py has since filled both from Crossref, so the byline is a metadata
+    byline rather than one read here, and the shared-authorship statement this note used to withhold can
+    now be made. This byline ends on Schmid, M., and so does capovilla2017flm''s (PFO-004, PFO-005, PFO-100,
+    PFO-101): a shared last author, the relation this book calls a shared senior author. Against lutz2015flmnatural
+    (PFO-110 to PFO-112, PFO-140) two named authors recur, Posé, D. first of eight here against second
+    of ten there and Schmid, M. last of eight here against ninth of ten there, which is a shared-name
+    relation and not a shared last author. Against flm2013madsboxrepressors (PFO-104, PFO-105) the same
+    two recur, Posé, D. fourth of seven and Schmid, M. sixth of seven there, so those two 2013 papers
+    are not independent of each other. Against flm2016asnmd (PFO-106, PFO-107) there is no shared surname.'
+- id: PFO-103
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. Abstract-only;
+    sibling of PFO-102 on the same single-line abstract, quoting a different span and stating a different
+    finding. This is the claim that capovilla2017flm (PFO-101) and lutz2015flmnatural (PFO-112) both decline
+    to support at native expression, and that flm2016asnmd (PFO-106, PFO-107) replaces with a different
+    mechanism. Authorship is no longer unresolved: resolve_metadata.py has filled this document''s byline
+    from Crossref, and PFO-102, which cites the same document, sets out the comparisons it licenses. In
+    short, a shared last author, Schmid, M., with capovilla2017flm; two shared names, Posé, D. and Schmid,
+    M., with both lutz2015flmnatural and flm2013madsboxrepressors; and no shared surname with flm2016asnmd,
+    so the nonsense-mediated-decay challenge at PFO-106 and PFO-107 is the one disjoint byline in this
+    dispute. All of it is Crossref-filled metadata, not a byline read in this corpus.'
+- id: PFO-106
+  note: 'tier: correlation of isoform ratio with a phenotype only. Abstract-only, and the abstract describes
+    no isoform-restricted allele, so the tier cannot be raised from this text. The mechanism is alternative
+    splicing coupled to nonsense-mediated decay, the general process chapter 1 already records. Sibling
+    record PFO-107 quotes a different span of the same L1. This is the position capovilla2017flm cites
+    as the challenge to the dominant-negative model; it does come from a different byline, which resolve_metadata.py
+    has made checkable: Sureshkumar, Dent, Seleznev, Tasset and Balasubramanian here share no surname
+    at all with flm2013antagonisticvariants (PFO-102, PFO-103), nor with capovilla2017flm, flm2013madsboxrepressors
+    or lutz2015flmnatural, so this is the one position in the FLM dispute whose author list is disjoint
+    from the Schmid and Posé series. Both sides are Crossref-filled metadata rather than bylines read
+    here, and disjoint lists are not by themselves proof of two laboratories; what may be stated is that
+    no named author is shared.'
+- id: PFO-112
+  note: 'tier: correlation of isoform ratio with a phenotype only, and the reason to carry it is that
+    it lands against the dominant-negative model of PFO-103. The discriminating evidence between the two
+    isoforms here is a correlation across lines rather than an isoform-restricted allele, which is why
+    the tier is what it is; the supporting allele panel is PFO-140, where lines with very different FLM-delta
+    levels all flowered early. The authors qualify the conclusion themselves, since FLM-delta may have
+    fallen below a level at which its contribution was measurable. Bylines checked 2026-12-05 against
+    the fields resolve_metadata.py has since filled. David Posé did also author flm2013antagonisticvariants:
+    he is its first author of eight and stands second of ten here. Markus Schmid is on that list too,
+    last of eight there against ninth of ten here, so the relation with flm2013antagonisticvariants is
+    two shared names. The relation with capovilla2017flm is one shared name, Schmid, M., who is that paper''s
+    last author but not this one''s, whose last author is Schwechheimer, C.; so no chapter sentence may
+    describe Schmid as the shared senior author of this paper. All three lists are Crossref-filled metadata,
+    metadata_source: crossref, and no document was opened for the check.'
+- id: PFO-150
+  note: 'tier: isoform-specific perturbation with phenotype. The corpus holds only the abstract, which
+    states the transgene comparison and the resistance outcome but no quantitative resistance measure,
+    so the book cannot put a number on "complete" versus "incomplete". The abstract''s own wording is
+    predicted for both protein products; the truncated protein N(tr) was not shown acting. Record PFO-151
+    draws a second, non-overlapping finding from the same L1 line, as the abstract-only exception in SCHEMA.md
+    allows. A confound the chapter must state: the rescuing construct carried 3-prime N-genomic sequence
+    as well as intron III, so it differs from the cDNA transgene in more than the alternative exon. Companion
+    records on the same gene: PFO-152 (temperature), PFO-153 (intron effects separated from splicing effects)
+    and PFO-184, which contradicts this record. The 2000 and 2006 papers share no named author, which
+    resolve_metadata.py has made checkable: Dinesh-Kumar and Baker here against Takabatake, Seo, Mitsuhara,
+    Tsuda and Ohashi at PFO-152 and PFO-154, with no surname in common, and no surname in common with
+    Ikeda and colleagues at PFO-153, PFO-184, PFO-403 and PFO-404 either. So the temperature bound and
+    the intron dissection rest on disjoint bylines from this record rather than on one programme. Both
+    sides are Crossref-filled metadata and not bylines read in this corpus, and a disjoint list is weaker
+    evidence than a checked laboratory.
+
+    '
+- id: PFO-152
+  note: 'tier: correlation of isoform ratio with a phenotype only. This is the temperature bound on PFO-150:
+    the temperature that switches N-mediated resistance off also switches off accumulation of both transcripts,
+    so the permissive condition is not isoform-selective and does not by itself show the short form doing
+    anything. The corpus holds only the abstract. Author lists were absent from both corpus records and
+    resolve_metadata.py has filled both from Crossref, so the comparison this note used to decline can
+    be made and it comes out negative: Takabatake, Seo, Mitsuhara, Tsuda and Ohashi here share no surname
+    with Dinesh-Kumar and Baker at PFO-150 and PFO-151. These are metadata lists rather than bylines read
+    here; the 2000 paper is PNAS and this one Plant and Cell Physiology. PFO-154 draws a second, non-overlapping
+    finding from this same L1 line.
+
+    '
+- id: PFO-162
+  note: 'tier: isoform-specific perturbation with phenotype, as stated; but the abstract does not name
+    the constructs, so which isoform-specific transgenes were used cannot be put in the book from this
+    record. The isoform-restricted rescue evidence that does name its construct is in PFO-164, PFO-165
+    and PFO-192; the overlaps are now checkable, resolve_metadata.py having filled this byline, and they
+    are mixed. The byline of PFO-164 ends on Wang, Z., who is also this record''s first author of eight,
+    so one named author recurs; Wang, Z. is a common name string and this pass could corroborate it with
+    nothing but the two metadata fields, so it must be reported as a name-string match and never as one
+    person. With PFO-165 and with PFO-192 there is no exact surname-and-initials match and no prefix-compatible
+    candidate either: the Wang and Zhao surnames recur with initials that contradict rather than extend
+    each other, Wang, Z. and Wang, S. here against Wang, T., Wang, X., Wang, H. and Wang, P. there, and
+    Zhao, H. here against Zhao, S. and Zhao, Y., so those two comparisons are negative and not merely
+    unresolved. PFO-192 is the companion paper: its DOI is 10.1038/ncomms9139 against this record''s 10.1038/ncomms9138,
+    consecutive numbers in the same journal and year, so the two were published together and should not
+    be counted as independent replication without checking. The corpus holds only the abstract. PFO-163
+    draws a second, non-overlapping finding from the same L1 line.
+
+    '
+- id: PFO-163
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype, for this record.
+    This is a competitive-inhibitor mechanism of the kind the chapter can use to explain why a non-functional-looking
+    isoform is not noise: the binding surface survives the splice change and the active site does not.
+    The brief''s description of HAB1.1 and HAB1.2 acting oppositely through the chromatin remodelling
+    subunit SWI3B is not supported by this abstract, which gives OST1 as the partner; SWI3B does not appear
+    in it. Shares the L1 anchor with PFO-162 under the abstract-only exception; the quotes do not overlap.
+    Byline declaration, added 2026-12-05 so that a reviewer meeting this side of the relation is told
+    of it: this document''s Crossref-filled byline has Wang, Z. first of eight, and Wang, Z. is also the
+    last author of the six-name byline of hong2021smeb (PFO-164). That is one recurring name string in
+    metadata, not a corroborated person and not a shared last author. There is no exact surname-and-initials
+    match with hab12026srpkii (PFO-165, PFO-166) or with rbm252015pwirrm (PFO-192).
+
+    '
+- id: PFO-164
+  note: 'tier: isoform-specific perturbation with phenotype. This is the cleanest isoform-specific test
+    in the plant hormone set, because the two overexpression constructs differ only in which splice variant
+    they carry and the phenotype is a whole-plant one. It is also the right record to cite for the general
+    point that a splicing factor''s pleiotropic mutant can be pinned to one target, since the rescue identifies
+    HAB1.1 as the relevant target among all the genes a spliceosomal protein touches. The DOI is from
+    meta.json; authors read from L3 of the document. The overlap with PFO-162 is now checkable and it
+    exists: this byline''s last author, Wang, Z., is also the first author of the eight-name list behind
+    PFO-162 and PFO-163. Both sides are Crossref-filled metadata and Wang, Z. is a common name string
+    this pass could corroborate against nothing else, so the statement available is that one named author
+    appears on both lists, not that the two are one person or one laboratory. The same comparison against
+    rbm252015pwirrm (PFO-192) returns one exact match, Zhu, J. K., fifth of six here and eleventh of twelve
+    there. Against hab12026srpkii (PFO-165, PFO-166) the relation is UNDETERMINED rather than absent:
+    the nearest candidate is Zhu, J. K. here against Zhu, J. there, and a single initial is a prefix of
+    two, so the two strings may or may not be one person and the depth to which initials are recorded
+    can differ between two Crossref deposits. PFO-192''s list happens to carry both Zhu, J. K. and Zhu,
+    J., which shows that two people bear that surname on that paper but does not say which of them PFO-165''s
+    Zhu, J. is. Everything else is incompatible: Shi, H. against Shi, X., and Wang, Z. against Wang, T.,
+    Wang, X., Wang, H. and Wang, P.
+
+    '
+- id: PFO-165
+  note: 'tier: isoform-specific perturbation with phenotype. Read against PFO-164 and PFO-192 this is
+    the same rescue in a third mutant background, which is the strongest thing the HAB1 case has: three
+    different splicing-machinery mutants, all ABA-hypersensitive, all rescued by supplying HAB1.1. The
+    overlap with those two is now checkable. Against PFO-192 two named authors recur: Wang, P., this record''s
+    last author of twelve and eighth of twelve there, and Zhu, J., ninth of twelve here and the last author
+    there. Against PFO-164 the relation is UNDETERMINED rather than absent: the nearest candidate is Zhu,
+    J. here against Zhu, J. K. there, and one initial is a prefix of two, so the two strings may or may
+    not be one person and the depth to which a Crossref deposit records initials is not a fact about people.
+    Wang, P. and Zhu, J. are common name strings, both sides are Crossref-filled metadata and no document
+    was opened, so what may be stated of PFO-192 is that two named authors appear on both lists, not that
+    either is a shared senior author or that the two papers are one laboratory. The abstract''s direction
+    is internally consistent: the kinases enhance HAB1.1 and suppress HAB1.2, so the mutant makes less
+    HAB1.1, which is why adding HAB1.1 back rescues it. The corpus holds only the abstract, so the mutant''s
+    measured HAB1.1 to HAB1.2 ratio cannot be quoted and the claim states the enzymes'' direction rather
+    than a measured mutant ratio. PFO-166 draws a second, non-overlapping finding from the same L1 line.
+
+    '
+- id: PFO-166
+  note: 'tier: correlation of isoform ratio with a phenotype only. The tier rule applied across this file:
+    a record whose own perturbation is of a regulator rather than of an isoform gets the correlation tier,
+    even when the paper''s other experiments carry the top tier; here the isoform-specific rescue sits
+    in PFO-165 and this record''s content is the mechanism, which the abstract asserts without giving
+    the phospho-site or the assay. Confidence is medium for that reason. This is the record that satisfies
+    the chapter''s demand for a splicing regulator whose loss changes a named target''s isoform ratio
+    rather than a transcriptome-wide count. The same abstract places the AP2-domain repressor ABI4 upstream
+    of the kinases, which the chapter can use but which is not in this quote. Shares the L1 anchor with
+    PFO-165 under the abstract-only exception; the quotes do not overlap. Byline declaration, added 2026-12-05
+    so this side of the relation is not met as an absence: this document''s Crossref-filled byline shares
+    two name strings with rbm252015pwirrm (PFO-192), Wang, P. last of twelve here against eighth of twelve
+    there and Zhu, J. ninth of twelve here against last there, has no exact surname-and-initials match
+    with hong2021smeb (PFO-164), where the nearest candidate, Zhu, J. here against Zhu, J. K. there, is
+    prefix-compatible and so undetermined rather than absent, and has none with hab12015antagonisticvariants
+    (PFO-162, PFO-163). Name strings in metadata, not corroborated people. PFO-165 holds the comparison.
+
+    '
+- id: PFO-192
+  note: 'tier: isoform-specific perturbation with phenotype. The rescue is by a cDNA made from wild-type
+    messages, so it supplies the normal splice product and bypasses the mis-splicing; the word in the
+    abstract is "partially", and the abstract also says RBM25 controls the splicing of many pre-mRNAs,
+    so the rescue is evidence that HAB1 is a major route and not the only one. This paper and PFO-162''s
+    carry consecutive DOIs in the same journal and year, 10.1038/ncomms9139 and 10.1038/ncomms9138, so
+    they were published together and are not an independent replication of each other. Both corpus records
+    are abstract-only and resolve_metadata.py has since filled both bylines from Crossref, so the comparison
+    this note used to decline can be made, and against PFO-162 it is negative: no surname-and-initials
+    match, the only recurring surname being Wang with different initials, Wang, P. here against Wang,
+    Z. and Wang, S. there. The consecutive DOIs are therefore the whole of that relation. Where this list
+    does overlap is with the other two rescue papers: Zhu, J. K., eleventh of twelve here, is fifth of
+    six on hong2021smeb (PFO-164), and Wang, P., eighth of twelve here, is the last author of hab12026srpkii
+    (PFO-165, PFO-166), whose ninth author Zhu, J. is this paper''s last author. This byline carries both
+    Zhu, J. K. and Zhu, J., so two people bear that surname on this paper; that does not settle which
+    of them hong2021smeb''s Zhu, J. K. or hab12026srpkii''s Zhu, J. is, and each match above is held to
+    the full initials with the prefix cases left undetermined. All of it is metadata filled from Crossref
+    rather than a byline read here, and Wang, P., Zhu, J. and Zhu, J. K. are common name strings, so what
+    may be stated is that named authors recur across these three papers, not that one person or one laboratory
+    stands behind them. Read with PFO-164 and PFO-165 this makes three different splicing-machinery mutants
+    whose ABA hypersensitivity is relieved by supplying the normal HAB1 product.
+
+    '
+- id: PFO-194
+  note: 'tier: isoform-specific perturbation with phenotype, and the best-controlled one in this file
+    for a hormone pathway, because the construct uses the gene''s own promoter rather than overexpression.
+    The circuit the authors propose is that the hormone induces both transcription and this splice variant,
+    so the variant is a feedback brake; the chapter can say the variant is sufficient to replace the gene
+    for this phenotype, which is a stronger statement than anything the resistance-gene records support.
+    PFO-197 draws a second, non-overlapping finding from the same L1 line. The corpus holds only the abstract,
+    and the author lists resolve_metadata.py has since filled answer the question this note used to leave
+    open: the 2009, 2010 and 2013 JAZ papers share a last author. Howe, G. A. stands last on all three,
+    second of two on jaz102009tifymotif (PFO-193), seventh of seven on jaz2010dominantrepressors (PFO-195,
+    PFO-196) and eighth of eight here, which is the relation this book calls a shared senior author. Chung,
+    H. S. is on all three as well, first of two in 2009, first of seven in 2010 and fifth of eight here,
+    and Patel, L. C. is fourth on both the 2010 and the 2013 list. So the whole JAZ10 case in this chapter
+    is one programme and no chapter sentence may count these papers as separate lines of evidence. The
+    lists are Crossref-filled metadata and no document was opened for the check, so this is a match of
+    name strings, but it is the same name in the same last position on three papers rather than an isolated
+    string.
+
+    '
+- id: PFO-193
+  note: 'tier: isoform-specific perturbation with phenotype. The mechanism is the cleanest in the plant
+    hormone set: the splice choice removes the degradation signal, so the isoform''s job follows from
+    what it no longer has. The phenotype is from overexpression, which is weaker evidence than the native
+    promoter rescue in PFO-194. PFO-195 draws a second, non-overlapping finding from the same L1 line.
+    The corpus holds only the abstract. Byline declaration, added 2026-12-05 so this side of the relation
+    carries it too: Howe, G. A. is the last author of this two-name byline and the last author of both
+    the other JAZ papers recorded here, jaz2010dominantrepressors (PFO-195, PFO-196) and jaz102013negativefeedback
+    (PFO-194, PFO-197), and Chung, H. S., this paper''s first author, is on both of them. PFO-194 sets
+    out the positions. The lists are Crossref-filled metadata, so these are name strings, but they put
+    one shared last author on all three papers and the chapter must not read them as separate lines of
+    evidence.
+
+    '
+- id: PFO-195
+  note: 'tier: isoform-specific perturbation with phenotype. This is the most useful negative qualifier
+    in the whole file and the chapter should carry it: within one gene family, with one shared splicing
+    mechanism and one shared structural consequence, the functional outcome differs between members. It
+    is the direct answer to the objection that papers only report the variants that work. The intron that
+    splits the Jas motif is conserved across most JAZ genes in evolutionarily diverse plants according
+    to the same abstract, which makes the variation in outcome harder rather than easier to explain. The
+    corpus holds only the abstract. Byline declaration, added 2026-12-05: this list''s last author, Howe,
+    G. A., is also the last author of jaz102009tifymotif (PFO-193) and of jaz102013negativefeedback (PFO-194,
+    PFO-197); its first author Chung, H. S. is on both; and Patel, L. C. is fourth here and fourth on
+    the 2013 list. PFO-194 holds the full comparison. Crossref-filled metadata, so name strings rather
+    than bylines read here. The point this bears on is that the family-wide negative recorded here carries
+    the same last author as the positive results it qualifies, so it is that last author''s own qualifier
+    and not an independent check. PFO-196 draws a second, non-overlapping finding from the same L1 line.
+
+    '
+- id: PFO-196
+  note: 'tier: isoform-specific perturbation with phenotype, read loosely, because the construct is the
+    intron-containing gene rather than one isoform; what it establishes is that endogenous splicing of
+    that gene yields a functionally significant amount of variant. Confidence medium: the expression is
+    strong and constitutive, so the result does not show that physiological levels suffice, and the abstract
+    reports no quantification of the resulting isoform ratio. Shares the L1 anchor with PFO-195; the quotes
+    do not overlap. Byline declaration, added 2026-12-05 so no side of this relation is met as an absence:
+    this document''s Crossref-filled byline ends on Howe, G. A., who also ends the lists of jaz102009tifymotif
+    (PFO-193) and jaz102013negativefeedback (PFO-194, PFO-197); Chung, H. S. and Patel, L. C. recur as
+    well. PFO-194 sets out the positions. Name strings in metadata, not bylines opened here.
+
+    '
+- id: PFO-197
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype, for this record;
+    the organismal phenotype is PFO-194. This is the plant parallel to the competitive-inhibitor logic
+    in PFO-163: the splice change removes the part that makes the protein destroyable while leaving, or
+    revealing, a way to bind the same transcription factors. "Associated with" is the abstract''s own
+    hedge on the NINJA mechanism. Shares the L1 anchor with PFO-194; the quotes do not overlap. Byline
+    declaration, added 2026-12-05: the three JAZ papers in this file share a last author, Howe, G. A.,
+    who is eighth of eight on this document''s Crossref-filled byline, seventh of seven on jaz2010dominantrepressors
+    (PFO-195, PFO-196) and second of two on jaz102009tifymotif (PFO-193); Chung, H. S. is on all three
+    and Patel, L. C. on two. PFO-194 holds the counts. Name strings in metadata rather than bylines read
+    here.
+
+    '
+- id: PFO-200
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype (this record
+    carries the splicing mechanism only; the phenotype is in PFO-201). Abstract-only record with no author
+    list or journal in meta.json; resolve_metadata.py has since filled both from Crossref and the bibkey
+    is title-derived. On the filled fields the relation with PFO-201 and PFO-202 can be stated, and it
+    is substantial: all three names on this byline, Colot, H. V., Loros, J. J. and Dunlap, J. C., recur
+    on the 2007 paper''s six-name list, at positions two, four and five. It is not a shared last author,
+    this record''s last author Dunlap, J. C. standing fifth of six there with Brunner, M. last, so the
+    two papers are a shared-name relation and the chapter must not present the 2007 result as an independent
+    test of this one. Crossref-filled metadata on both sides, so name strings rather than bylines read
+    here. The byline can be anchored second-hand: the reference list of PMC10140173 gives it as Colot,
+    Loros and Dunlap, Mol. Biol. Cell 16, 5563-5571 (2005), at https://paperclip.gxl.ai/citations/papers/PMC10140173#L106.
+    The source writes the two proteins LFRQ and SFRQ; later papers write l-FRQ and s-FRQ for the same
+    pair.
+
+    '
+- id: PFO-201
+  note: 'tier: isoform-specific perturbation with phenotype. Pairs with PFO-200 (the splicing mechanism)
+    and PFO-202 (this paper''s own negative result); PFO-202 shares this record''s anchor because the
+    corpus holds only the abstract and it is a single line L1, and the two records quote non-overlapping
+    spans. Abstract-only: no author list and no journal in meta.json, and no corpus document''s reference
+    list names this paper, but resolve_metadata.py has since filled both fields from Crossref, so the
+    bar this note used to place on writing about whose work it is no longer holds. Three of the six names
+    here, Colot, H. V. second, Loros, J. J. fourth and Dunlap, J. C. fifth, are the whole of the three-name
+    list behind PFO-200, whose splicing mechanism this record''s phenotype is read against. The last authors
+    differ, Brunner, M. here against Dunlap, J. C. there, so this is a shared-name relation and not a
+    shared senior author; what the chapter may not do is present this isoform-swap result as an independent
+    group''s test of the 2005 splicing result. Crossref-filled metadata on both sides and no document
+    opened for the check.
+
+    '
+- id: PFO-202
+  note: 'This is the bound, recorded as its own claim rather than as a caveat on PFO-201. Shares the anchor
+    of PFO-201 (abstract-only, single line L1) with a non-overlapping quote. Byline declaration, added
+    2026-12-05 so this side carries it too: this document''s Crossref-filled byline contains all three
+    names of the list behind PFO-200, Colot, H. V., Loros, J. J. and Dunlap, J. C., at positions two,
+    four and five of six. So the negative recorded here is this group''s own negative about the pair whose
+    splicing mechanism PFO-200 carries, not an outside refutation. Name strings in metadata, and the last
+    authors differ. A chapter sentence that says the FRQ isoform pair exists "for temperature compensation"
+    is contradicted by its own primary.
+
+    '
+- id: PFO-220
+  note: 'tier: isoform-specific perturbation with phenotype, but read the qualifier: the perturbation
+    is deletion of the intron, which removes the isoform choice rather than restricting it to one isoform,
+    and the unit is a systematic set rather than a named gene. Abstract-only record, no author list or
+    journal in meta.json, title-derived bibkey. PFO-221 shares this anchor because the corpus holds only
+    the abstract as a single line L1; the two quotes do not overlap. Byline declaration, added 2026-12-05
+    so this side of the relation is declared: this document''s list, filled from Crossref, has Parenteau,
+    J. first of six and Abou Elela, S. last of six, and both hold the same positions on parenteau2025spliceswitch
+    (PFO-224), whose byline an earlier pass read at that document''s L3. First and last author shared,
+    so the 2025 narrowing is the same group''s work and not an independent replication. PFO-224 holds
+    the comparison.
+
+    '
+- id: PFO-221
+  note: 'Shares the anchor of PFO-220 (abstract-only, single line L1) with a non-overlapping quote. Byline
+    declaration, added 2026-12-05: this document''s Crossref-filled list shares its first author, Parenteau,
+    J., and its last author, Abou Elela, S., with parenteau2025spliceswitch (PFO-224), so that record
+    is the same group''s deepening of this one. Against introns2019excisedlinear (PFO-222, PFO-223), the
+    companion 2019 paper, there is no shared surname at all, Morgan, Fink and Bartel against Parenteau,
+    Maignon, Berthoumieux, Catala, Gagnon and Abou Elela, so the two 2019 papers rest on disjoint name
+    lists. The two pathways named in the abstract are TORC1 and PKA. This is the link that joins the intron-function
+    literature to the spliceosome-competition literature recorded at PFO-227 and PFO-228.
+
+    '
+- id: PFO-224
+  note: 'This bounds PFO-220 rather than replicating it: it says the relevant set of introns is smaller
+    than "most" and names the discriminating property. The same line reports that mutating the 5'' splice
+    site, or deleting non-essential U1 components, impairs starvation tolerance. First author Parenteau
+    and senior author Abou Elela carry over from the 2019 paper, so this is the same group; it is a deepening,
+    not an independent replication. Note also that nutrient depletion both raises and lowers splicing
+    of different intron sets, so a chapter sentence saying splicing "improves under starvation" is too
+    simple. The author overlap is anchored rather than assumed: this paper''s byline at L3 runs from Parenteau
+    to Abou Elela, and its own reference list at L138 gives the 2019 paper as Parenteau, Maignon, Berthoumieux
+    and others, so the first author is shared. The 2019 senior author can now be checked, resolve_metadata.py
+    having filled that abstract-only record''s list from Crossref, and it is the same person''s name string:
+    Abou Elela, S. stands last on both, sixth of six on introns2019starvationmediators (PFO-220, PFO-221)
+    and seventh of seven here, with Parenteau, J. first on both. A shared last author is what this book
+    calls a shared senior author, so on the strongest reading available this record and the 2019 one are
+    one programme, which is what the clause above already says. The 2019 side of the match is Crossref-filled
+    metadata rather than a byline read in this corpus; this paper''s own byline was read at L3 by an earlier
+    pass, not by this one.
+
+    '
+- id: PFO-267
+  note: 'tier: regulator-knockdown phenotype, genome-wide; not isoform-specific. Recorded because the
+    brief asked specifically for intron retention coupled to nonsense-mediated decay in Paramecium. The
+    abstract''s own framing is compensation for suboptimal splicing, not regulation, and it extends the
+    same stop-codon bias to the short introns of plants, fungi and animals. Abstract-only record: the
+    corpus holds no author list or journal name, so both fields and the bibkey were filled from Crossref
+    by scripts/resolve_metadata.py. the prose must not name anyone. PFO-268 is the contradiction, or at
+    least the sharper reading, of what this retention means. --- APPENDED BY THE CHAPTER-3 NAMES PROMOTION
+    PASS, 2026-12-05. The framing stated in this note is now a claim of its own, PFO-486, from the closing
+    sentence of the same abstract: the authors suggest that species with many introns rely on decay to
+    make up for splicing they call neither efficient nor accurate enough, and say so independently of
+    alternative splicing. The promotion pass read L1 whole and confirms this note: no regulatory reading
+    appears anywhere in the abstract. PFO-486 quotes that closing sentence and this record quotes the
+    decay-efficacy clause earlier in the line, so the two spans do not overlap. BYLINE DECLARATION, added
+    2026-12-05 so this side of the relation carries it: resolve_metadata.py has filled this abstract-only
+    document''s author field from Crossref, and three of its nineteen names are on the eight-name list
+    of saudemont2017missplicing (PFO-268), the record the chapter sets beside this one. Saudemont, B.
+    is sixth here and first there; Duret, L. is eighteenth here and last there; Meyer, E. is last here
+    and seventh there. So the other paper''s first and last author are both on this one, recounted from
+    both lists by this pass and agreeing with the count on PFO-268. The two are not two independent sources,
+    and neither may be presented as a second study confirming the other. Both lists are Crossref-filled
+    metadata, this document''s meta.json carrying no authors field, so the overlap is of name strings
+    and should be confirmed against the published bylines before any sentence rests on it.'
+- id: PFO-268
+  note: 'tier: not a case -- transcriptome-wide inference, recorded as the contradiction to PFO-267''s
+    regulatory reading in the same organism, and as a bound on every prevalence figure in this chapter.
+    The crucial design point is that the relationship held for variants the decay pathway can see *and*
+    for those it cannot, which is what breaks the regulatory interpretation. The authors report the same
+    pattern in human transcriptomes, so this is not a ciliate peculiarity. The 92 to 98 per cent figure
+    is conditional on median expression; it is not a claim that almost all splicing anywhere is error,
+    and it must not be quoted without that condition. Contradiction pair: PFO-267 against PFO-268. Laurent
+    Duret appears on this paper, and the overlap with PFO-267 that this clause once called unchecked has
+    since been checked; the result is at (b) below and it is that the two are not independent. --- APPENDED
+    BY THE CHAPTER-3 NAMES PROMOTION PASS, 2026-12-05. TWO CORRECTIONS from the promotion pass, which
+    read the abstract behind PFO-267 whole. (a) PFO-267 HAS NO REGULATORY READING to contradict, in the
+    only text this corpus holds for it: that document is abstract-only, so the finding is about its abstract
+    and not about a full text nobody here can read. Its abstract''s only interpretive sentence is compensation
+    for suboptimal splicing, given as a suggestion and explicitly scoped independently of alternative
+    splicing, now recorded as PFO-486. So this record is not the contradiction of PFO-267; on the evidence
+    the two lean the same way, and the regulatory reading is one neither paper takes. Any chapter structure
+    that stages these two as a dispute about regulation against error is staging a dispute neither source
+    joins. (b) THE INDEPENDENCE STATEMENT IN THIS NOTE IS NOW CHECKABLE AND FAILS. This note used to say,
+    until the byline pass of 2026-12-05 struck the sentence out, that the abstract-only record behind
+    PFO-267 carries no author list so overlap could not be checked; resolve_metadata.py has since filled
+    it from Crossref, and it carries three of the eight names on this paper: Saudemont, B., sixth of nineteen
+    there and FIRST here; Duret, L., eighteenth of nineteen there and last here; and Meyer, E., last of
+    nineteen there and seventh here. So the first and the last author of this paper are both on the other,
+    and the two records are not two independent sources at all. An earlier draft of this pass said two
+    shared authors; recounted from both lists, it is three. Those names come from the source blocks of
+    the two research records, filled from Crossref, not from a byline this pass opened: 114226749 is abstract-only
+    and its meta.json has no authors field, so the overlap should be confirmed against the published bylines
+    before any sentence rests on it.'
+- id: PFO-110
+  note: 'tier: none of the three tiers applies; the perturbation is not isoform-specific, and PFO-111
+    is why: the insertion changes transcript elongation as well as splicing, so it is a structural allele
+    with a mixed effect rather than a splicing-only one, and PFO-110, PFO-111 and PFO-140 all carry this
+    same label for this same allele. The reciprocal engineering is what makes this causal rather than
+    associative, but note the asymmetry on this line: the deletion was scored for flowering time while
+    the insertion into the Columbia allele was scored for transcript abundance and splicing, not for flowering.
+    Byline correction, 2026-12-05: Markus Schmid is NOT this paper''s senior author. On the Crossref-filled
+    list he stands ninth of ten and Schwechheimer, C. stands last, so what he is is a named author on
+    this list and on capovilla2017flm''s (PFO-004, PFO-005, PFO-100, PFO-101), where he does stand last.
+    An earlier version of this note called him the shared senior author and no chapter sentence may do
+    so. Posé, D., second here, is also the first author of flm2013antagonisticvariants (PFO-102, PFO-103),
+    whose last author is Schmid, M.; PFO-112 sets out that comparison. Crossref-filled metadata on every
+    side and no document was opened for the check.'
+- id: PFO-101
+  note: 'tier: isoform-specific perturbation with phenotype. Quotes a different span of the same line
+    as the chapter''s existing PFO-004, which records the flowering-time ordering itself; this record
+    is about the inference the ordering does not support. Read against PFO-100, the same paper''s overexpression
+    result in the opposite direction. Byline declaration, added 2026-12-05 so this record is not met as
+    an absence: this document''s Crossref-filled list ends on Schmid, M., and so does flm2013antagonisticvariants''s
+    (PFO-102, PFO-103), which is a shared last author and the relation this book calls a shared senior
+    author. Schmid, M. is also a named author on lutz2015flmnatural (PFO-110 to PFO-112, PFO-140), ninth
+    of ten there, which is not a shared last author. There is no shared surname with flm2016asnmd (PFO-106,
+    PFO-107) or with flm2022svpstability (PFO-108, PFO-109). PFO-100 holds the positions.'
+- id: PFO-104
+  note: 'tier: correlation of isoform ratio with a phenotype only. Abstract-only, and the abstract reports
+    only that levels rise as temperature falls, with no isoform-restricted allele, so this is abundance
+    tracking phenotype rather than a perturbation. The same abstract also credits post-translational control
+    of SVP (PFO-105), so the chapter must not present this paper as choosing splicing over protein stability.
+    The brief that commissioned this record expected the paper in Genes and Development; the corpus metadata
+    gives a Science DOI, 10.1126/science.1241097, and the bibliography should follow the DOI. Sibling
+    record PFO-105 quotes a different span of the same L1. Byline declaration, added 2026-12-05, this
+    file having carried none for this document. Two relations matter. This Crossref-filled list shares
+    Posé, D. (fourth of seven here, first of eight there) and Schmid, M. (sixth of seven here, last of
+    eight there) with flm2013antagonisticvariants (PFO-102, PFO-103), so the two 2013 FLM papers are not
+    independent of each other. And it ends on Ahn, J. H., who also ends the six-name list of flm2022svpstability
+    (PFO-108, PFO-109): a shared last author, so the SVP-stability work is this last author''s own development
+    of the arm recorded here and not an outside line of evidence. Kim, S. here against Kim, S. Y. there
+    is prefix-compatible and therefore undetermined. Crossref-filled metadata throughout and no document
+    was opened.'
+- id: PFO-105
+  note: 'tier: none of the three tiers applies; the perturbation is not isoform-specific: svp and flm
+    are whole-gene mutants, so this record supports the architecture around the FLM isoform claims rather
+    than being one of them. Abstract-only; sibling of PFO-104 on the same single-line abstract with a
+    different span and a different finding. The same abstract attributes the warm-temperature release
+    of repression to degradation of the SVP protein, which is the arm that flm2022svpstability (PFO-108,
+    PFO-109) later developed. Byline declaration, added 2026-12-05: that development is by the same last
+    author. Ahn, J. H. ends this document''s Crossref-filled list of seven and ends that paper''s list
+    of six, so the two are a shared-last-author pair and not two lines of evidence. This list also shares
+    Posé, D. and Schmid, M. with flm2013antagonisticvariants (PFO-102, PFO-103); PFO-104 gives the positions.
+    Metadata filled from Crossref, not bylines read here.'
+- id: PFO-108
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. Abstract-only.
+    This reframes rather than rescues the dominant-negative model: the effect is on partner stability,
+    not on the DNA-binding competition described in PFO-103. Sibling record PFO-109 quotes a different
+    span of the same L1. Byline declaration, added 2026-12-05, this document having carried none. Ahn,
+    J. H. is the last author of this six-name Crossref-filled list and the last author of the seven-name
+    list of flm2013madsboxrepressors (PFO-104, PFO-105), the abundance account of the same system: a shared
+    last author, so this record is that last author''s own later development and not an independent reframing
+    of it. Kim, S. Y. here against Kim, S. there is prefix-compatible and undetermined. There is no shared
+    surname with flm2013antagonisticvariants (PFO-102, PFO-103), capovilla2017flm, flm2016asnmd or lutz2015flmnatural,
+    so this byline is disjoint from the Schmid and Posé series. Metadata from Crossref; no document opened.'
+- id: PFO-109
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. Abstract-only;
+    sibling of PFO-108 on the same single-line abstract with a different span. A localisation difference
+    is a route by which an isoform swap could matter without either protein having to out-compete the
+    other for DNA. Byline declaration, added 2026-12-05 so neither side of the relation is met as an absence:
+    this document''s Crossref-filled list ends on Ahn, J. H., who also ends the list of flm2013madsboxrepressors
+    (PFO-104, PFO-105); PFO-108 sets out the comparison and the disjointness from the Schmid and Posé
+    series. A shared last author, from metadata rather than from a byline read here.'
+- id: PFO-004
+  note: 'Byline declaration, added 2026-12-05 by the byline-recheck pass; this record carried no note.
+    This document''s Crossref-filled author field ends on Schmid, M., and so does that of flm2013antagonisticvariants
+    (PFO-102, PFO-103), the dominant-negative account this record''s flowering-time ordering is read against:
+    a shared last author, which is what this book means by a shared senior author. Schmid, M. is also
+    a named author on lutz2015flmnatural (PFO-110 to PFO-112, PFO-140), ninth of ten there, which is not
+    a shared last author. No surname is shared with flm2016asnmd (PFO-106, PFO-107) or flm2022svpstability
+    (PFO-108, PFO-109). PFO-100 holds the positions. Metadata filled from Crossref; no document was opened
+    for the check.'
+- id: PFO-005
+  note: Byline declaration, added 2026-12-05 by the byline-recheck pass; this record carried no note.
+    This document's Crossref-filled author field ends on Schmid, M., the last author also of flm2013antagonisticvariants
+    (PFO-102, PFO-103), so those two papers share a last author and must not be read as separate lines
+    of evidence; Schmid, M. is a named but non-final author on lutz2015flmnatural (PFO-110 to PFO-112,
+    PFO-140). PFO-100 holds the positions. Crossref metadata, not a byline read here.
+- id: PFO-111
+  note: 'tier: none of the three tiers applies; the perturbation is not isoform-specific. The perturbation
+    is the same engineered allele recorded in PFO-110 and this record carries its mechanism, which is
+    exactly why the label is what it is. It is also the answer to whether the natural insertion changes
+    splicing or transcription, and the honest answer is neither alone: initiation is unaffected, elongation
+    and splicing downstream of the insertion are, and both full-length isoforms are still made. A chapter
+    sentence calling this simply a splicing variant, or simply a low-expression allele, would misstate
+    it; this is the FLM natural allele that fails the inclusion test, and hanemian2020flmpleiotropy (PFO-113)
+    is the one that passes it. Byline declaration, added 2026-12-05: this document''s Crossref-filled
+    list carries Schmid, M. ninth of ten, who is the last author of capovilla2017flm (PFO-004, PFO-005,
+    PFO-100, PFO-101) and of flm2013antagonisticvariants (PFO-102, PFO-103), and Posé, D. second of ten,
+    who is the first author of flm2013antagonisticvariants. So this paper shares named authors with both,
+    but its own last author is Schwechheimer, C. and no chapter sentence may call Schmid its senior author.
+    PFO-110 and PFO-112 hold the comparisons.'
+- id: PFO-140
+  note: 'tier: none of the three tiers applies; the perturbation is not isoform-specific. These are the
+    genuinely independent insertions in this paper; the ten natural accessions described at L37 and L39
+    all share one LINE element at the same position and a recent common ancestor, so they are not independent
+    events. The dissociation between FLM-delta level and flowering time across this panel is the evidence
+    behind PFO-112, and the flowering comparison itself is on L46. The authors found no pleiotropic effect
+    on growth or height for these alleles, which is worth holding against hanemian2020flmpleiotropy (PFO-113),
+    where a different FLM allele does have growth effects. Same label as PFO-110 and PFO-111, since these
+    are structural insertions in the same intron and change transcript level as well as isoform ratio.
+    Byline declaration, added 2026-12-05: this document''s Crossref-filled list shares Schmid, M. with
+    capovilla2017flm (PFO-004, PFO-005, PFO-100, PFO-101) and shares Schmid, M. and Posé, D. with flm2013antagonisticvariants
+    (PFO-102, PFO-103); Schmid stands ninth of ten here and last on both of those, so these are shared
+    names and not a shared senior author for this paper, whose last author is Schwechheimer, C. PFO-110
+    and PFO-112 hold the positions. Crossref metadata, no document opened.'
+- id: PFO-486
+  note: 'Promotion of the note on PFO-267, which the abstract bears out: the closing sentence is compensation
+    for suboptimal splicing, it is given as a suggestion, and it explicitly sets the result aside from
+    alternative splicing. No regulatory reading is offered anywhere in the abstract. tier: the authors''
+    own interpretation of their own knockdown and selection results, stated as a suggestion. Note kinds:
+    kind 1 - the framing, the hedge and the "independently of alternative splicing" scope are all in this
+    abstract line. Kind 2 - the claim must keep "suggestion", and must not be used to say the authors
+    ruled regulation out, which they do not address. Kind 3 - none. Abstract-only document, whole abstract
+    at L1; nothing beyond it may be asserted. Shares the anchor L1 with PFO-267, whose quote is the decay-efficacy
+    clause earlier in the same abstract; the two quotes do not overlap and the findings differ. Byline
+    declaration, added 2026-12-05 so this side of the relation carries it: this document''s Crossref-filled
+    nineteen-name list shares three names with saudemont2017missplicing (PFO-268), Saudemont, B. sixth
+    here and first there, Duret, L. eighteenth here and last there, and Meyer, E. last here and seventh
+    there, so that paper''s first and last author are both on this one and the two are not independent
+    sources. PFO-267 and PFO-268 hold the comparison. Crossref metadata for an abstract-only document,
+    so the overlap is of name strings.'
