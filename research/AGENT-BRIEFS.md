@@ -901,3 +901,52 @@ its figures, which was the right call and should not have been necessary.
 **So: when a correction pass supersedes a figure, amend the record that carries
 it.** A new record beside a stale one leaves the stale one in every digest, and
 the digest is what writers read.
+
+## A Trap can set an impossible instruction, which is a new failure shape
+
+One chapter 11 Trap reads: *"Every one of these is transfected
+in-vitro-transcribed mRNA or a reporter; nothing may be written as 'shown in
+cells' without saying in what."*
+
+A writer took it apart and found **two defects in one sentence**:
+
+1. **The premise is false over the record set.** Four of the twelve records are
+   not constructs at all: one is start-site ribosome profiling, one a cap
+   analysis of transcription start sites, one a reanalysis of cap-analysis data
+   across nine cell lines, one a count from a variant database.
+2. **The instruction cannot be obeyed for the records it does cover.** Of the
+   seven that are constructs, **only two have their system in a claim.** For the
+   other five it is note-only, so a writer told to name the system cannot name
+   it without writing from a note.
+
+So the Trap asserts something untrue and simultaneously orders a sentence the
+claims cannot fund. The writer wrote no system word for those five records and
+filed the promotion request, which is the only correct move available.
+
+**The shape to recognise: an instruction whose precondition is itself a
+note-only fact.** A Trap that says "never write X without saying Y" is safe only
+where Y is in a claim. Where Y lives in a note, the Trap has told a writer to
+choose between two rules the project treats as absolute, and a writer who obeys
+the more visible one writes from a note.
+
+**So a Trap demanding a qualifier must name the record whose claim carries it.**
+
+## And a dispatch of mine was self-cancelling
+
+My dispatch to that writer said: *"A change confined to an untranslated region
+does not change a protein's sequence, and may still change how much protein
+there is, or which start codon is used, or whether the message is translated at
+all."*
+
+**Changing which start codon is used changes the protein's sequence.** A record's
+claim says so outright, and the plan's own clause states it correctly. So my
+sentence listed as a consequence the very thing it had just ruled out.
+
+That is the fourth dispatch error in two chapters and a different kind from the
+other three: not a thesis taken from a section's name, but a chain of reasoning
+that contradicts itself inside one sentence. The writer wrote the plan's version.
+
+Two of that dispatch's four named claims also had **no record in the writer's
+file at all** — nothing in it measures how much protein there is, and nothing
+measures whether a message is translated. It made the first a forward pointer
+and wrote nothing about the second.
