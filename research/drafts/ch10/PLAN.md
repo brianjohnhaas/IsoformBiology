@@ -12,10 +12,26 @@ disagree, the note wins; `research/AGENT-BRIEFS.md` records four dispatches on
 2026-12-05 that asserted what the records did not support, and in each case the
 agent that checked was right. The last planner's errors are listed in
 `research/drafts/ch09/PLAN2-DEFECTS.md` and three of them are self-contradiction
-inside one entry. So: **a `Trap` was written from a record's own limits and is
-the line to trust.** No `Argues` line below computes anything. Where a figure
-appears in an `Argues` or a `Trap`, it appears in a claim routed to that
-section, which was checked by script.
+inside one entry. So: **a `Trap` was written from a record's own limits.**
+No `Argues` line below computes anything.
+
+**CORRECTED 2026-12-05, by the writers working from this plan.** The sentence
+that stood here said a Trap is the line to trust, and that every figure in an
+`Argues` or a `Trap` appears in a claim, checked by script. **The script's
+haystack included the note text** (see the verification section at the end of
+this plan), so **a note-only fact passed that check and was certified as
+claim-backed.** That is how the leaks below got in.
+
+Four writers reported **69 statements in this plan's `Argues` and `Trap`
+paragraphs that appear in no claim**, and two of them were also wrong: one puts
+a record on a paper that is not its bibkey, and one counts a byline overlap at
+twelve where its lead lists eleven.
+
+**So: where this plan and a record's claim disagree, the claim wins, and a Trap
+stating a fact no claim carries must not be written.** The Traps remain
+load-bearing and are not to be deleted: every writer also cited one for
+something it correctly forbade. What changed is who is trusted when they
+conflict.
 
 **Nothing in `research/reviews/ch10/` may be copied into prose.** Those files
 quote the sources. Every line below was written from the claim records and the
@@ -1552,7 +1568,11 @@ cross-block author matrix.
   characters.
 - **Every figure in an `Argues` or `Trap` line was checked by script** against
   the claim, topic and note text of the records routed to that same section: 21
-  figures checked, 0 not found. Record ids, lead numbers and section identifiers
+  figures checked, 0 not found. **This check is unsound and its result means
+  less than it appears.** Including the note text in the haystack means a
+  note-only figure passes, and a note is not citable. The check establishes only
+  that a figure is somewhere in the record set, not that a writer may print it.
+  A sound version searches `claim` and `topic` alone. Record ids, lead numbers and section identifiers
   were excluded from the check.
 - **Every `Records` line was checked by script against `routes.json`**, ranges
   expanded: all 28 agree exactly, with no record named in a section it is not

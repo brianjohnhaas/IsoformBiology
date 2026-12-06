@@ -747,3 +747,36 @@ reads it against the records except a writer who has been told to.
 3. **Do not fix this by thinning the Traps.** They are load-bearing: the same
    three writers each cited a Trap for something it correctly forbade. The fix
    is the reader's instruction, not the warning's deletion.
+
+## The root cause of the Trap leaks: a self-check with notes in the haystack
+
+A writer found why the plans leak, and it is not carelessness. It is a
+verification bug, of exactly the kind this project has fixed twice before.
+
+Chapter 10's plan says every figure in an `Argues` or `Trap` paragraph appears
+in a claim routed to that section, **checked by script**. Its own verification
+section says what the script searched: *the claim, topic and note text*.
+
+**A note is not citable. So a note-only figure passed that check and was
+certified as claim-backed.** The planner then wrote it into a Trap in good
+faith, and the Trap read as a licence to a writer. That single line in the
+haystack is the mechanism behind every leak the writers have reported.
+
+This is the third instance of the same bug shape in this project:
+
+1. `verify_claims.py` searched a haystack that contained **paperclip's own
+   framing** — its `L<n>:` prefixes and hint block — so a quote could match the
+   tool's output rather than the document.
+2. The same gate's padded read let a quote match **an uncited neighbouring
+   line**, so a record could cite one line and be verified against another.
+3. A plan's figure check searched **the notes alongside the claims**, so an
+   uncitable fact was certified as citable.
+
+**The shape to recognise: a gate whose haystack is wider than the thing the gate
+is supposed to license.** In each case the check passed, the number it reported
+was true, and the conclusion drawn from it was false.
+
+**The rule for any future plan: a figure check searches `claim` and `topic`
+only.** And a plan may not instruct that its own Trap is the line to trust over
+a record, which chapter 10's did until a writer contradicted it seven times in
+one block and followed the brief instead.
