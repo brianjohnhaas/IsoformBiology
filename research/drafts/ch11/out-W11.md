@@ -16,8 +16,9 @@ under different numbering is the question @sec-rps24-naming takes up.
 
 ![RPS24's three microexons, drawn to true relative scale between two
 constitutive exons, and separately the three protein ends its published isoform
-names record. No line joins an exon combination to an end, because no source
-read for this book makes that join.](../figures/rps24-microexons.svg){#fig-rps24 width=100%}
+names record. No line joins an exon combination to an end: one group
+states that correspondence and this book reports it as theirs, rather than
+publishing a mapping of its own.](../figures/rps24-microexons.svg){#fig-rps24 width=100%}
 
 That mouse study is where the step from exon to residue starts, and it reports
 seven exons and six introns at the locus

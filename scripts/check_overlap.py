@@ -71,7 +71,14 @@ def load_quotes() -> list[tuple[str, str, str]]:
 
 def strip_markup(text: str) -> str:
     text = re.sub(r"```.*?```", " ", text, flags=re.S)          # code blocks
-    text = re.sub(r"^\s*(?:#|:::).*$", " ", text, flags=re.M)   # headings, callouts
+    # Callout fences carry no prose; drop them whole.
+    text = re.sub(r"^\s*:::.*$", " ", text, flags=re.M)
+    # A heading IS prose and is read first. Blanking the whole line meant no
+    # heading in this book was ever checked against a source quote, and a
+    # review found three defects living in headings. Strip the marker and the
+    # {#id} attribute, keep the words.
+    text = re.sub(r"^\s*#+\s*", " ", text, flags=re.M)
+    text = re.sub(r"\{#[^}]*\}", " ", text)
     text = re.sub(r"\[[^\]]*\]\([^)]*\)", " ", text)            # links
     text = re.sub(r"\[@[^\]]*\]|@[a-z]+-[\w-]+", " ", text)     # citations, xrefs
     text = re.sub(r"\"[^\"]{0,400}\"", " ", text)               # explicit quotations
@@ -118,8 +125,16 @@ def main() -> int:
                 hits.append((" ".join(sh), qshingles[sh]))
         if hits:
             flagged += len(hits)
-            print(f"\n{ch.relative_to(ROOT)}: {len(hits)} overlapping span(s)")
-            for span, (area, cid) in sorted(hits)[:10]:
+            try:
+                label = ch.relative_to(ROOT)
+            except ValueError:
+                # A path given on the command line, or reached through a
+                # different symlink view of the same tree. Before this, the
+                # gate raised here and died in a traceback *only when it had
+                # found something*, which is the worst possible moment.
+                label = ch
+            print(f"\n{label}: {len(hits)} overlapping span(s)")
+            for span, (area, cid) in sorted(hits):
                 print(f'  "{span}"\n    <- {area} {cid}')
 
     if flagged:
