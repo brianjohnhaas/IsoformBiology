@@ -697,3 +697,53 @@ This is the third form of the same mistake in this project, after `tail -3` on a
 verification and `head -200` on a skill's documentation. The shape to recognise
 is **a filter and a producer in one command**, where the producer cannot be
 cheaply re-run.
+
+## A plan's Trap paragraphs leak at scale, and the only detector is the writer
+
+Measured twice, on two chapters, and the second measurement is the alarming one.
+
+**Chapter 3, after the fact.** An audit classified 391 statements across 39
+section entries: 133 were in no claim and no topic, and **34 had reached the
+finished prose, 7 of them under a citation.** It named the mechanism exactly:
+
+> In five of the seven cited cases the Trap states the note-only fact and then
+> says the chapter already carries it, which is the plan recording the leak
+> rather than catching it.
+
+**Chapter 10, before the fact.** Its writer brief made the rule explicit — *a
+Trap paragraph is a warning, not a source; if it states a fact you cannot find
+in a claim, that is the Trap leaking and you must not write it* — and made
+reporting those a named deliverable. Three of eleven writers reported **25, 14
+and 30 of them: 69 in three blocks, with none reaching the prose.**
+
+Extrapolated across the chapter that is on the order of two hundred. **This is
+not a few slips in a plan; it is what a Trap paragraph does by its nature.** A
+warning has to describe the thing it forbids, and a plan writes its description
+in the same prose register as the instructions, so the description reads as a
+licence.
+
+### Two of the leaks were wrong, not merely unanchored
+
+- A Trap put one record on a paper that is **not its bibkey**, and the note it
+  came from repeated the error. What the notes supported was a shared author and
+  different cohorts.
+- A Trap counted a byline overlap at **twelve** names where the lead it rests on
+  lists **eleven**. The writer declined to call that an error and reported it as
+  unverifiable from its own input, which is the right answer.
+
+So a Trap can be both a leak and a defect, and nothing downstream of the plan
+reads it against the records except a writer who has been told to.
+
+### What to do about it
+
+1. **Put the rule in every writer brief**, and make reporting the leaks a named
+   deliverable rather than an aside. It cost three writers nothing and caught 69.
+2. **A heading is prose and a plan can put a claim in one.** Two of this
+   chapter's planned headings asserted more than their records: one read "distal
+   splicing *effects* are scarce" where the consortium declined the
+   absence-of-effects reading, and one said "across *ancestries*" where the
+   record measures pairwise comparisons between populations inside one cohort.
+   Both were retitled by the writers to the claims' own words.
+3. **Do not fix this by thinning the Traps.** They are load-bearing: the same
+   three writers each cited a Trap for something it correctly forbade. The fix
+   is the reader's instruction, not the warning's deletion.

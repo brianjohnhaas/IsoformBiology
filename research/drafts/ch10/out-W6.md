@@ -19,8 +19,9 @@ expression and GWAS data returned high false-positive rates at stringent
 thresholds [@zhao2024confounders]. Colocalisation and probabilistic fine-mapping
 were among them [@zhao2024confounders]. Only the method modelling nearby genes and variants
 jointly held the false discovery proportion down, at a cost in power
-[@zhao2024confounders]. Probabilistic fine-mapping had itself been built for
-exactly that problem [@focus2019finemapping]. None of this makes the failure an exotic one. Co-regulation of genes
+[@zhao2024confounders]. Fine-mapping of that kind was built for exactly
+that problem, and returns a credible set of genes at a locus instead of a single
+association [@focus2019finemapping]. None of this makes the failure an exotic one. Co-regulation of genes
 by shared regulatory elements is ordinary [@zhao2024confounders]. Half of all
 common variants in GTEx are an expression QTL in at least one tissue
 [@zhao2024confounders].
@@ -34,15 +35,15 @@ prediction [@liang2026variancecontrol]. Correcting for polygenicity leaves co-re
 linkage-disequilibrium contamination and pleiotropy larger than the polygenic
 background unaddressed [@liang2026variancecontrol].
 
-Two of the assessments on real data are abstract-only in this book's corpus.
+Two assessments on real data follow, both abstract-only in this book's corpus.
 One tested the design against literature-curated candidate causal genes for
 schizophrenia, low-density lipoprotein cholesterol and Crohn's disease
 [@twas2019opportunities]. It named the likely causal gene at some loci and
 several genes at others, which share expression QTLs [@twas2019opportunities]. Spurious prioritisation was likeliest
 where the expression data came from unrelated tissues or cell types
 [@twas2019opportunities]. Colocalisation and association testing can also
-disagree markedly over one dataset, in two kinds of inconsistency
-[@reconciling2022colocalization].
+disagree markedly over one body of molecular and trait association data, and
+the inconsistent results sort into two kinds [@reconciling2022colocalization].
 
 The gap has been measured on proteins rather than transcripts. Across 1,408
 plasma metabolite GWAS integrated with UK Biobank protein QTLs, a proteome-wide
@@ -105,7 +106,8 @@ Framingham whole-blood samples, yielded over 1.1 million common cis associations
 across 4,971 genes [@liu2025integrating]. A fifth of those had no significant
 link to overall gene expression [@liu2025integrating]. That phenotype is one
 isoform's share of its gene's total, tested for 25,642 transcripts of 10,150
-multi-transcript genes [@liu2025integrating]. The 1.1 million counts variants,
+multi-transcript genes [@liu2025integrating]. The threshold there is a fixed five
+times ten to the minus eight, not a false discovery rate [@liu2025integrating]. The 1.1 million counts variants,
 not the more than 3.5 million variant-isoform pairs they make
 [@liu2025integrating]. The same analysis found
 1,870 sentinel trans associations, a sentinel being the most significant trans
@@ -116,8 +118,8 @@ The isoform-level maps are few, and no two measure the same phenotype. Four of
 the studies here are cited from preprints: the lung, cattle, developing-brain
 and direct long-read work. The lung map is single-cell, from the lungs of 129
 never-smoking Korean women [@li2026lungisoqtl]. It returned 2,016 isoforms in
-1,562 genes across 33 cell types, 27.5 per cent more isoforms than a linear
-model gave on the same data [@li2026lungisoqtl]. One study has mapped isoform abundance and isoform
+1,562 genes with an association in at least one of 33 cell types, 27.5 per cent
+more isoforms than a linear model gave on the same data [@li2026lungisoqtl]. One study has mapped isoform abundance and isoform
 ratio side by side on the same samples, 33,451 isoforms each way, in blood from
 400 to 432 dairy cattle [@zheng2026cattle]. Developing human brain has been
 mapped in a meta-cohort of 654 donor samples [@wen2024crossancestry]. There
@@ -129,8 +131,8 @@ isoform-usage variants at rest were not significant gene-expression variants,
 against 40 per cent in influenza and 41 per cent in interferon-beta
 [@ye2018isoformusage]. Direct native long-read
 sequencing of 60 lymphoblastoid lines returned 105 transcript-level
-associations, 76 of them not detected in a larger published short-read dataset
-of 317 samples [@directlongread2024trqtl].
+associations, 76 of them not detected as expression associations in a larger
+published short-read dataset of 317 samples [@directlongread2024trqtl].
 
 Each of those gains is measured against a comparator that differs in more than
 the phenotype. In the lung study the isoform associations were read from PacBio
