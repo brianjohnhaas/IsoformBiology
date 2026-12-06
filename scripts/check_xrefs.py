@@ -56,10 +56,20 @@ def outside_code(text: str) -> str:
 
 
 def main() -> int:
+    # Paths, for the same reason check_overlap.py takes them: a writer drafting
+    # a block cannot otherwise check its own cross-references, and the only
+    # alternative is to put the draft where the glob looks, inside a file other
+    # writers are using. Several writers reported their pointers as unverified
+    # for exactly this reason. With paths, "defined nowhere" becomes "defined
+    # nowhere in the files given", so the run prints what it searched.
+    import sys
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    files = [pathlib.Path(a) for a in args] if args else qmd_files()
+
     defined: dict[str, list[str]] = collections.defaultdict(list)
     used: dict[str, list[str]] = collections.defaultdict(list)
 
-    for p in qmd_files():
+    for p in files:
         body = outside_code(p.read_text(encoding="utf-8"))
         for m in DEFINE.finditer(body):
             defined[m.group(1)].append(p.name)
@@ -77,7 +87,7 @@ def main() -> int:
             fails.append(f"{{#{ident}}} is defined more than once: {where}")
 
     print(f"  {len(defined)} identifiers defined, {len(used)} referenced, "
-          f"across {len(qmd_files())} files")
+          f"across {len(files)} file(s)")
     if fails:
         for f in fails:
             print(f"FAIL {f}")
