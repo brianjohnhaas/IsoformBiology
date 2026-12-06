@@ -10,10 +10,13 @@ rather than nested because the published numbers do not give their overlap, and
 stacking them would assert an overlap nobody reported.
 
 Right: the colocalization audit (VAR-001, VAR-002). Genes nominated as causal
-on non-expression grounds, then how many have an eQTL in a trait-relevant
+on non-expression grounds, then the subset lying within 1 Mb of a GWAS locus
+for the same trait, then how many of those have an eQTL in a trait-relevant
 tissue, then how many actually colocalize. The collapse is at the last step.
-The middle bar is drawn hatched because its value is reported as "more than
-nine in ten" rather than as a count.
+The eQTL bar is drawn hatched because its 134 belongs to the 147-gene subset
+above it and not to the 220: VAR-002's note forbids computing a figure for the
+full set from that proportion, and an earlier version of this figure did
+exactly that, printing a 200 that is in no record.
 
 Palette: dataviz reference instance, categorical slots 1 and 2. The two panels
 use the same two hues for the same two meanings: an expression explanation and
@@ -34,9 +37,16 @@ import matplotlib.pyplot as plt
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 GTEX = [("colocalizes with\na cis-eQTL", 43, 0), ("colocalizes with\na cis-sQTL", 23, 1)]
+# The middle bar used to read 200, which is in no record. It came from
+# applying VAR-002's 91.1 per cent to the full nominated set, and that
+# record's note forbids exactly this: "The proportion belongs to the
+# near-peak subset and not to the full nominated set ... so no figure for
+# the full set can be computed from it." The funnel now carries the subset
+# step the figure_idea asked for, so every number below is on a line.
 FUNNEL = [
     ("genes nominated as causal\non non-expression grounds", 220, False),
-    ("with an eQTL in at least one\ntrait-relevant tissue", 200, True),
+    ("of those, within 1 Mb of a\nGWAS locus for the same trait", 147, False),
+    ("of those, with an eQTL in a\ntrait-relevant tissue", 134, True),
     ("whose GWAS and eQTL\nsignals colocalize", 18, False),
 ]
 
@@ -96,7 +106,7 @@ def draw(mode: str) -> pathlib.Path:
         if approx:
             # Inside the bar: the value is a bound, not a count, and putting it
             # on the axis beside the others would read as one.
-            axr.text(n / 2, y, "more than nine in ten", va="center",
+            axr.text(n / 2, y, "134 of 147", va="center",
                      ha="center", fontsize=8.2, color=c["muted"],
                      bbox=dict(facecolor=c["surface"], edgecolor="none",
                                boxstyle="square,pad=0.30"), zorder=4)
