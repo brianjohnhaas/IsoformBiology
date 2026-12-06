@@ -861,3 +861,43 @@ Both writers caught it because the brief tells them the plan wins over the
 dispatch and asks them to report the disagreement. **That instruction has now
 paid for itself twice over in one chapter**, and it is cheaper than the
 orchestrator being right.
+
+## One bibkey, two versions: records that disagree about publication status
+
+Three bibkeys in chapter 10 have records that disagree with each other about
+whether the work is a preprint:
+
+- `chang2025isoform` — two records flag `PREPRINT`, four do not.
+- `jerber2021populationscale` — two flag it, one does not.
+- `walker2023application` — eleven flag it, one does not.
+
+**This is not a flag error. It is one key covering two versions of one work.**
+A writer established the shape of it from a record's own correction: the corpus
+holds the preprint in full and the published version as an abstract, and the
+records were read from whichever it had. Two other writers hit the same wall
+independently and both stopped at the same place.
+
+**Ruling. Where a bibkey's own records disagree about publication status, the
+prose assigns no publication adjective to that work.** All three writers did
+exactly this without being told, and one said why: marking it either way means
+calling four records' work a preprint or two records' work published, on no
+evidence either way.
+
+**And the real repair is in the bibliography, not the prose.** One key for two
+versions means a reader following a citation cannot tell which version a figure
+came from, and the versions differ: one of these three disagrees with its own
+other version on a cohort count, 1,052 against 1,284. Separating the versions is
+a bibliography job and it is owed before publication.
+
+**A related record defect, live now.** One record's claim still states three
+figures that three later records on the same bibkey correct: a count that is
+actually a gene count beside a different association count, a locus figure whose
+denominator is 622 linkage blocks, and a heritability figure the later record
+puts at 62.7 per cent. **The corrections were written as new records and the
+original claim was never amended**, so a writer reading the file meets the
+superseded version first. The writer used only that record's scope and none of
+its figures, which was the right call and should not have been necessary.
+
+**So: when a correction pass supersedes a figure, amend the record that carries
+it.** A new record beside a stale one leaves the stale one in every digest, and
+the digest is what writers read.
