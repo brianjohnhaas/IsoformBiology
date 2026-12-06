@@ -1065,3 +1065,42 @@ near-miss rather than the pass.
 
 **The threshold is a floor, not a definition.** A writer that checks at seven as
 well as eight is doing the right thing, and two have now done it unprompted.
+
+## Measured: the eight-word threshold is sound, and lowering it would be wrong
+
+Three writers found source wording reaching their prose through a claim at six
+and seven words, below `check_claim_echo.py`'s eight. That looked like evidence
+the threshold was too high, so the gate now takes `--n` and the book was measured
+at three thresholds:
+
+| threshold | claims flagged, of 3,323 |
+|---|---|
+| 8 words | **0** |
+| 7 words | **108** |
+| 6 words | **290** |
+
+A number like that invites lowering the gate. **Reading the seven-word hits says
+otherwise.** The large majority are vocabulary this field has no synonym for:
+
+- gene lists — "pre mrnas mer2 mer3 ama1 and spo22", "until both esrp1 and esrp2 were deleted"
+- instrument names — "over 900 liquid chromatography tandem mass spectrometry"
+- standard terms — "of one or two rna recognition motifs", "at least in part on nonsense mediated"
+
+A six-word run through "liquid chromatography tandem mass spectrometry" is not
+borrowed phrasing; it is the only name the thing has. **Lowering the gate to six
+would flag 290 spans of which most are innocent, and a gate that cries wolf
+trains people to clear it without reading.**
+
+A minority do read as phrasing rather than terminology — "stronger in exons with
+weak splice sites", "by influencing the recruitment of splicing regulators",
+"tools that ignore long range sequence context". Those are the shape the three
+writers caught.
+
+**So the conclusion is the opposite of the one the counts suggest.** Keep the
+gate at eight, where it reports zero and means it. And keep doing what those
+three writers did, which the gate cannot: **run the check at six on your own new
+prose and read what comes back**, because only a reader can tell an instrument's
+name from a borrowed sentence. Two of the three rewrote on that basis and said so.
+
+`--n` exists for that use and for this kind of measurement. It is not a proposal
+to change the gate.

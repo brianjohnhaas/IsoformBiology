@@ -56,7 +56,18 @@ def words(text: str) -> list[str]:
 
 
 def main() -> int:
-    paths = [pathlib.Path(a) for a in sys.argv[1:]] or sorted(
+    # Three writers on two chapters independently found source wording reaching
+    # their prose through a *claim* at six and seven words, below this gate's
+    # eight. Each rewrote the sentence and reported the near-miss. The threshold
+    # is a floor, not a definition of the defect, so it is now settable: run at
+    # six to see how far the claims have drifted toward the quotes beside them.
+    global N
+    argv = list(sys.argv[1:])
+    if "--n" in argv:
+        i = argv.index("--n")
+        N = int(argv[i + 1])
+        del argv[i:i + 2]
+    paths = [pathlib.Path(a) for a in argv] or sorted(
         (ROOT / "research").glob("*.yml"))
     bad = 0
     checked = 0
