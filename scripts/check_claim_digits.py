@@ -73,12 +73,22 @@ def variants(tok: str) -> set[str]:
     else:
         out.add(bare + ".0")
         # 1683827 -> 1,683,827, for the claim-has-bare, source-has-commas case.
+        # Some journals group with a space instead ("471 196"), so emit that
+        # spelling too. Without it this check reported three figures in one
+        # record as absent from the line that prints all three, and a reviewer
+        # spent a document read establishing that the gate was wrong rather
+        # than the record.
         if len(bare) > 3:
             grouped, rest = [], bare
             while len(rest) > 3:
                 grouped.insert(0, rest[-3:])
                 rest = rest[:-3]
-            out.add(",".join([rest] + grouped))
+            parts = [rest] + grouped
+            out.add(",".join(parts))
+            out.add(" ".join(parts))
+            out.add("\u202f".join(parts))   # narrow no-break space
+            out.add("\u00a0".join(parts))   # no-break space
+    out.discard("")
     return {v for v in out if v}
 
 

@@ -219,10 +219,10 @@ so neither settles the other.
 
 The partition methods carry an assumption of their own. Every functional
 heritability-partition method the stratified partition's authors were aware of
-makes one assumption, theirs included [@hormozdiari2018leveraging]. Causal
-trait effect sizes are taken to be independent and identically distributed
-once allele frequency, linkage disequilibrium and annotation value are
-accounted for [@hormozdiari2018leveraging]. They state that this is violated
-when causal variants are sparse, as QTL annotations make them, and warn that
-their estimates should not be treated as rigorous lower bounds
+shares it, theirs included [@hormozdiari2018leveraging]. Causal trait effect
+sizes are taken to be independent and identically distributed once allele
+frequency, linkage disequilibrium and annotation value are accounted for
+[@hormozdiari2018leveraging]. They state that this is violated when causal
+variants are sparse, as QTL annotations make them, and warn that their
+estimates should not be treated as rigorous lower bounds
 [@hormozdiari2018leveraging].

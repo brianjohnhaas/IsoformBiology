@@ -76,8 +76,9 @@ exists.
 
 The two results are also not quite two. The byline of the joint-likelihood paper
 prints three names that stand on the later audit's byline as well, Sung Chun,
-Shamil R Sunyaev and Chris Cotsapas [@chun2017limited]. Treating them as
-independent lines of evidence is a step this book declines.
+Shamil R Sunyaev and Chris Cotsapas [@chun2017limited]. Cotsapas stands last on
+the earlier paper and Sunyaev last on the audit. Treating them as independent
+lines of evidence is a step this book declines.
 
 Where a shared effect was found, it was mostly confined to one cell population.
 Of the 77 disease-expression QTL pairs with a detectable shared effect, 59 were
