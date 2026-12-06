@@ -780,3 +780,48 @@ was true, and the conclusion drawn from it was false.
 only.** And a plan may not instruct that its own Trap is the line to trust over
 a record, which chapter 10's did until a writer contradicted it seven times in
 one block and followed the brief instead.
+
+## The worst form: a Trap that instructs a false absence
+
+One chapter 10 Trap says, of the design that would settle its section's
+question: *"What the file has not been shown to hold is a study that fixes
+platform while varying phenotype"* — and then tells the writer to assert that in
+the book's voice.
+
+**Four claims in that writer's own input file describe exactly such a design.**
+One built its gene-level comparator by summing the same long reads through the
+same procedure. One reports both phenotypes on the same restricted sample. One
+maps three phenotypes on one reprocessed cohort. One compares gene-level and
+transcript-level mapping of the same samples.
+
+So the plan instructed a writer to print an absence that the records refute. The
+writer wrote the two design facts that are in claims and a paragraph of
+within-dataset comparisons instead, and said this was the leak it most wanted a
+second reader to confirm.
+
+**Three properties make this the worst case.**
+
+1. **It is an absence**, so no gate can check it. A figure can be looked for; "no
+   such study is held" can only be refuted by someone who reads the whole file.
+2. **It is instructed**, not merely stated. A leak a writer may copy is bad; a
+   leak a writer is told to publish is worse.
+3. **It is false**, and falsifiable from the same input the writer was given.
+
+**The rule: a plan may never instruct an absence.** An absence about this book's
+corpus is the orchestrator's to state after a search it can describe, and an
+absence about the literature cannot be stated at all. A `Trap` that says "the
+file does not hold" is making a claim about the file, and the file is the one
+thing a writer can check.
+
+## A claim that reproduces its own stored quote
+
+The same writer's overlap check flagged one span on its first draft, at eight
+words. The span did not come from a source document directly: **a record's claim
+had come to share wording with that record's own audit quote.** The writer
+rewrote it.
+
+This is the hazard already recorded here under corrections copying the source,
+arriving by a new route — not through a reviewer's "source says" quote, but
+through a claim drifting toward the quote stored beside it. **It was invisible to
+every other gate**, and only the shingle check at eight words caught it, which
+is why that check runs on prose and not only on records.
