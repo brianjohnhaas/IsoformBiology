@@ -82,6 +82,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=8, help="shared-word span to flag")
     ap.add_argument("--quiet", action="store_true")
+    # Without this, the only way to check a draft was to put it where the glob
+    # looks, which means appending it to a chapter other agents are using. A
+    # writer did exactly that so it could check its own prose, the orchestrator's
+    # blanket commit swept 241 lines of draft into the chapter stub, and the
+    # chapter was only correct again two commits later. The gate's interface was
+    # the reason: a check that cannot be pointed at a file forces unsafe
+    # behaviour from anyone who wants to be careful.
+    ap.add_argument("paths", nargs="*", type=pathlib.Path,
+                    help="files to check; default is every chapter and index.qmd")
     args = ap.parse_args()
 
     quotes = load_quotes()
@@ -95,7 +104,10 @@ def main() -> int:
             qshingles.setdefault(sh, (area, cid))
 
     flagged = 0
-    chapters = sorted((ROOT / "chapters").glob("*.qmd")) + [ROOT / "index.qmd"]
+    if args.paths:
+        chapters = [pathlib.Path(p) for p in args.paths]
+    else:
+        chapters = sorted((ROOT / "chapters").glob("*.qmd")) + [ROOT / "index.qmd"]
     for ch in chapters:
         if not ch.exists():
             continue

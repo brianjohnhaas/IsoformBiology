@@ -991,3 +991,34 @@ Both are true as methodology and neither was available as prose. The writer
 wrote the claims' own nouns and filed the promotion request, and noted that the
 dispatch "asks for more than the records hold rather than contradicting the
 plan" — which is the distinction I keep failing to make.
+
+## A gate that cannot be pointed at a file forces unsafe behaviour
+
+`check_overlap.py` globbed `chapters/` and took no path argument. So the only way
+for a writer to check its own draft against the stored quotes was **to put the
+draft where the glob looks** — by appending it to the chapter stub that every
+other writer on that chapter was also using.
+
+A chapter 11 writer did exactly that, for about ninety seconds, because it wanted
+to run the plagiarism check on its own prose before handing back. In that window
+**the orchestrator ran `git add -A` and committed 241 lines of unreviewed draft
+into the chapter**, and pushed it. The writer reverted the file immediately from
+a backup and reported the incident in full, including the warning not to
+"restore" the file it had just corrected. The stub was clean again two commits
+later, because the next blanket commit swept the revert.
+
+Two faults, and the orchestrator's is the larger one:
+
+1. **`git add -A` while parallel agents are working commits their working state.**
+   This is the third time in this project and the rule has been written down
+   twice. A blanket add is not a convenience when eleven agents share a tree.
+2. **The gate's interface was the reason the writer touched a shared file at
+   all.** It now takes paths: `check_overlap.py <file> …`, defaulting to the
+   whole book as before. A check that cannot be pointed at a file punishes the
+   agent that wants to verify its own work, which is the opposite of what a gate
+   is for.
+
+**When a careful agent has to do something unsafe to run a check, the check is
+the defect.** Every writer on the two previous chapters rebuilt this gate's
+logic by hand inside its own process to avoid the problem; that is a lot of
+duplicated work caused by one missing argument.
