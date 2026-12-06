@@ -115,3 +115,22 @@ Markdown to `research/drafts/ch11/out-W<n>.md`. No YAML front matter. Headings a
   plan.** Three of eleven chapter 10 dispatches asserted a thesis the section
   does not have, because they were written from the section identifiers rather
   than the entries. Take your thesis from your entry.
+
+# Added mid-chapter: your scratch directory is yours alone
+
+**Use `<scratchpad>/ch11-W<n>/` for every temporary file you write**, where `<n>`
+is your writer number. The directory already exists.
+
+This is not tidiness. A writer on this chapter wrote its overlap-check script to
+a shared scratchpad path, **another writer overwrote it mid-task, and the result
+that writer then read was the other one's.** It caught this and re-ran under a
+unique name, so the numbers it reported are its own. Nothing was lost.
+
+But consider what that failure looks like when it is not caught: **a gate result
+belonging to a different block, read as your own, reported as your own.** The
+number would be true and the conclusion false, which is the same shape as every
+other verification bug this project has found. A shared flat scratchpad silently
+substitutes one agent's evidence for another's.
+
+So: **name every scratch file under your own directory**, and if a result
+surprises you, check you are reading your own file before you report it.
