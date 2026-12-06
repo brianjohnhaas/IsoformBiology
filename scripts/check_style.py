@@ -61,9 +61,17 @@ HEADING = re.compile(r"^(#{1,4}) +(.*?)(?:\s*\{[^}]*\})?\s*$")
 # flagging them sent a cancer chapter back for rewriting sentences that were
 # correct. Hyphenated forms (MHC-I, RIG-I) are already excluded by the
 # surrounding character classes.
+#
+# "stage" and "Stage" were added after this arm flagged "Stage I or II" in a
+# clinical section, and the writer wrote "Stage I-II" to get past it. That is a
+# gate bending prose away from the standard notation its own readers use, which
+# is worse than the thing the gate exists to catch: a reader who meets
+# "Stage I-II" wonders whether the book means something narrower. A check that
+# changes correct domain notation is a defect in the check.
 FIRST_PERSON = re.compile(
     r"(?<![\w-])(?:[Ww]e|[Oo]ur|[Oo]urs|us|my|mine)(?![\w-])"
-    r"|(?<![\w-])(?<!class )(?<!type )(?<!phase )(?<!grade )I(?![\w-])")
+    r"|(?<![\w-])(?<!class )(?<!type )(?<!phase )(?<!grade )"
+    r"(?<!stage )(?<!Stage )I(?![\w-])")
 BANNED_WORDS = re.compile(
     r"\b(delve|delving|leverage[ds]?|landscape|ecosystem|tapestry|nuanced|"
     r"crucially|importantly|notably|quietly|seamless(ly)?|paradigm|"

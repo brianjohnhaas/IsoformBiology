@@ -6,14 +6,13 @@ material, cleared by the FDA, and issued for decentralised use in clinical
 laboratories as a recurrence-risk test [@wallden2015development]. Its subtype
 centroids were fitted on 514 formalin-fixed paraffin-embedded tumour samples, its
 recurrence-risk model on a further 304. The first affiliation on that development
-study is the company that makes the platform, so a developer was verifying its
-own product.
+study is the company that makes the platform.
 
 What the clearance covers is narrower than the test's reputation. The US
 clearance carries two prognostic indications and nothing else. Each is for
 distant recurrence-free survival measured at 10 years, in post-menopausal women
 whose disease is hormone-receptor-positive. The disease is either
-lymph-node-negative Stage I-II or Stage II with one to three positive nodes. Each
+lymph-node-negative Stage I or II or Stage II with one to three positive nodes. Each
 indication is restricted further to women who have already had surgery with
 standard locoregional treatment, and whose planned adjuvant drug treatment is
 endocrine therapy alone. The result is used alongside other clinicopathological
@@ -28,7 +27,7 @@ Nor is the cleared report a subtype call. The regulated output is a
 patient-specific report carrying a single score from 0 to 100 together with a risk
 category. The clearance summary describes the classifier as two or three risk
 groups according to nodal status, writing the low, intermediate and high
-classification as one that applies where indicated. That measurement is a direct
+classification as one that applies where indicated. The measurement behind that report is a direct
 count rather than a sequencing experiment. Coded probes
 hybridise to the messenger RNA of 58 genes, 50 classifier genes plus 8 used for
 normalisation. The input is purified RNA taken from formalin-fixed tumour
@@ -72,19 +71,18 @@ clinicopathological factors. Its cleared claim is also a shorter horizon, a
 narrower population and a centralised service. It is a qualitative in vitro
 diagnostic run in one central laboratory, reading an expression profile off
 formalin-fixed breast tumour tissue to put a figure on the risk of distant
-metastasis inside five years. It is cleared only for disease at Stage I-II, with a
+metastasis inside five years. It is cleared only for disease at Stage I or II, with a
 tumour no larger than 5.0 cm and no nodal involvement
 [@fdamammaprintffpe510k2020].
 
 The gene count for that test comes from a review. A 2023 review describes
 MammaPrint as an FDA-cleared prognostic assay analysing the expression of 70
-genes. It is run on fresh or preserved tissue from biopsy or surgery in
-early-stage disease, and reports the patient as high or low risk
-[@celesnik2023bloodbased]. It is cited here as a review.
+genes. The same review has it run on fresh or preserved tissue from biopsy or
+surgery in early-stage disease, and reporting the patient as high or low risk
+[@celesnik2023bloodbased]. The chapter cites that description as a review's.
 
-Two randomised trials in this book's corpus tested the decision rather than the
-test. In the first, 6,693 women with early breast cancer were scored for both
-genomic and clinical risk. The 1,550 (23.2 per cent) with high clinical and
+A randomised trial tested the decision rather than the test. In it, 6,693 women
+with early breast cancer were scored for both genomic and clinical risk. The 1,550 (23.2 per cent) with high clinical and
 low genomic risk were the primary question. Among those of them given no
 chemotherapy, the five-year rate of survival without distant metastasis was 94.7
 per cent (95 per cent confidence interval 92.5 to 96.2). That is 1.5 percentage
@@ -183,7 +181,7 @@ without ever saying how many specimens were in that group. Its authors present
 the figure as evidence of practicality with formalin-fixed material
 [@jin2025superiority].
 
-The approved panel of @sec-approved-splicing was also measured for RNA fusion
+The approved panel of @sec-approved-splicing was measured for RNA fusion
 accuracy, against a three-method composite rather than a single comparator, and
 one of its two sample groups was chosen by the device itself. Across 255 unique
 RNA samples from 14 tissue types, scored over the panel's 24 fusion genes,
@@ -202,8 +200,8 @@ scored over 24 fusion genes gave 5,280 gene-by-sample outcomes, and the assay ma
 12 true-positive calls, no false-positive calls and one false-negative call
 against the composite reference. In the enriched arm, 35 samples over the same 24
 genes gave 840 outcomes, with 25 true positives, 4 false positives, 2 false
-negatives and 809 true negatives [@fdatsocomprehensivessed2024]. Those four wrong
-calls were made on material the assay itself had nominated.
+negatives and 809 true negatives [@fdatsocomprehensivessed2024]. Those four
+false-positive calls were made on material the assay itself had nominated.
 
 A laboratory-developed RNA-plus-DNA exome assay was measured by its own
 developers, against a different comparator again. The report's byline is listed
@@ -227,7 +225,7 @@ samples. Two NTRK2 fusions were missed by 10 laboratories, because the partner
 genes WNK2 and STRN3 were absent from the Oncomine Comprehensive and Focus panel
 designs [@cantrk2023interlaboratory].
 
-Agreement between laboratories running those panels is partial rather than
+Agreement between laboratories running RNA fusion panels is partial rather than
 complete. Twelve formalin-fixed samples with distinct NTRK fusions, plus two
 non-NTRK control samples, went to 16 laboratories running seven different panels,
 and one sample was withdrawn for quality. Of the 13 remaining, only 6 of the 11
@@ -236,8 +234,7 @@ low-level ETV6::NTRK3 fusion was missed by two laboratories using a pan-cancer R
 panel [@cantrk2023interlaboratory]. That ring study reaches this book as an
 abstract.
 
-Yield has been measured in a referral cohort of children. A cohort of 229 patients
-with rare, treatment-refractory or relapsed paediatric cancers and haematological
+A cohort of 229 patients with rare, treatment-refractory or relapsed paediatric cancers and haematological
 diseases held 138 central nervous system tumours, 73 other solid tumours and 18
 haematological malignancies or disorders. RNA sequencing read by a seven-algorithm
 consensus pipeline with knowledge-based filtering returned 67 fusions judged
@@ -275,8 +272,7 @@ also the three that find least, and the best sensitivity in the table belongs to
 caller averaging 1,134 calls a case [@lahaye2021discovery]. Those 67 fusions are
 what the consensus pipeline itself reported.
 
-A referral series gives the same shape without a reference standard. In a clinical
-series of 517 formalin-fixed solid tumours whose standard treatment options were
+In a clinical series of 517 formalin-fixed solid tumours whose standard treatment options were
 exhausted, tested by two targeted RNA panels, fusions were called in 40 cases (7.7
 per cent). Six of those 40 rested on low transcript abundance, between 5 and 744
 supporting reads, and Sanger sequencing could not confirm them, so the laboratory

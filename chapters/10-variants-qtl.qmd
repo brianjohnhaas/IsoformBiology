@@ -1284,91 +1284,339 @@ mapping rests on the configurations gene-level analysis cannot represent. See
 
 ## The test does as much work as the data {#sec-isoform-phenotype}
 
-How many genes an isoform-aware scan returns depends on which test is run far more than on the data. One comparison put several procedures on kallisto isoform abundances from 87 Yoruban GEUVADIS samples, and the counts ran from 1,294 to 9,364 genes with a cis association [@lapierre2024isoformaware]. Those authors judge the 9,364 and the next-highest 4,500 to reflect inflated false discovery rather than extra signal. Summing the same abundances to a gene total gave 1,552, and gene-level read counting gave 1,718.
+How many genes an isoform-aware scan returns depends on which test is run far
+more than on the data. One comparison put several procedures on kallisto
+isoform abundances from 87 Yoruban GEUVADIS samples, and the counts ran from
+1,294 to 9,364 genes with a cis association [@lapierre2024isoformaware]. Those
+authors judge the 9,364 and the next-highest 4,500 to reflect inflated false
+discovery rather than extra signal. Summing the same abundances to a gene
+total gave 1,552, and gene-level read counting gave 1,718.
 
-Better power narrows that spread without closing it. The same procedures were run on 494 European thyroid samples from GTEx v8, reprocessed so that filtering and normalisation were applied to isoform rather than gene abundances. They returned between 9,659 and 16,975 genes with a cis association. The gene-averaging procedure gave 10,241, and the consortium's own count for that tissue was 13,477 [@lapierre2024isoformaware]. Cohorts of 87 and 494 samples do not make those two ranges one series.
+Better power narrows that spread without closing it. The same procedures were
+run on 494 European thyroid samples from GTEx v8, reprocessed so that
+filtering and normalisation were applied to isoform rather than gene
+abundances. They returned between 9,659 and 16,975 genes with a cis
+association. The gene-averaging procedure gave 10,241, and the consortium's
+own count for that tissue was 13,477 [@lapierre2024isoformaware]. Cohorts of
+87 and 494 samples do not make those two ranges one series.
 
-The cheapest of the procedures compared does not control error. It calls a gene associated whenever any single isoform of it passes an isoform-level permutation threshold. In simulation it carried an empirical false discovery rate of about 20 per cent, even after false-discovery correction. Its authors say anyone meaning to use it should know of the bias [@lapierre2024isoformaware].
+The cheapest of the procedures compared does not control error. It calls a
+gene associated whenever any single isoform of it passes an isoform-level
+permutation threshold. In simulation it carried an empirical false discovery
+rate of about 20 per cent, even after false-discovery correction. Its authors
+say anyone meaning to use it should know of the bias
+[@lapierre2024isoformaware].
 
-The remedy is to permute across a gene's isoforms instead of treating them as separate tests. One scan, reported in a preprint, ran permutations jointly on all isoforms of a gene and called a gene only if its grouped permutation q-value fell below 0.05 [@wen2024crossancestry]. That step keeps an isoform-level scan from being a gene-level scan with more chances to win.
+The remedy is to permute across a gene's isoforms instead of treating them as
+separate tests. One scan, reported in a preprint, ran permutations jointly on
+all isoforms of a gene and called a gene only if its grouped permutation
+q-value fell below 0.05 [@wen2024crossancestry]. That step keeps an
+isoform-level scan from being a gene-level scan with more chances to win.
 
-What a gene total costs has been simulated directly. Built on the genotypes of 87 Yoruban GEUVADIS donors with four isoforms per gene, the simulation varied how many of the SNP-isoform effects within a gene were negatively correlated. Where 10 per cent of them were, methods that sum or average isoform abundances into a gene total matched part of the isoform-aware class for power. They did not match all of it. Power fell to nearly zero where 90 per cent were, at a false discovery threshold of 10 per cent [@lapierre2024isoformaware].
+What a gene total costs has been simulated directly. Built on the genotypes of
+87 Yoruban GEUVADIS donors with four isoforms per gene, the simulation varied
+how many of the SNP-isoform effects within a gene were negatively correlated.
+Where 10 per cent of them were, methods that sum or average isoform abundances
+into a gene total matched part of the isoform-aware class for power. They did
+not match all of it. Power fell to nearly zero where 90 per cent were, at a
+false discovery threshold of 10 per cent [@lapierre2024isoformaware].
 
-A ratio phenotype brings arithmetic of its own, and the next three findings are read from a preprint. Isoform ratios within a gene must sum to one, so they lie on a simplex, and the two standard fixes both have known drawbacks. The additive log-ratio transform gives answers that depend on which isoform is arbitrarily chosen as the reference. The centred log-ratio transform produces vectors that sum to zero, whose estimated covariance matrices are therefore singular. These authors say that hinders the use of the common multivariate tests [@vanburen2020compdtu].
+A ratio phenotype brings arithmetic of its own, and the three paragraphs that
+follow are read from one preprint. Isoform ratios within a gene must sum to
+one, so they lie on a simplex, and the two standard fixes both have known
+drawbacks. The additive log-ratio transform gives answers that depend on which
+isoform is arbitrarily chosen as the reference. The centred log-ratio
+transform produces vectors that sum to zero, whose estimated covariance
+matrices are therefore singular. These authors say that hinders the use of the
+common multivariate tests [@vanburen2020compdtu].
 
-What they offer against that is another transform with a blind spot of its own. The isometric log-ratio coordinates are undefined when a proportion is exactly zero, and they swing wildly when it is merely close to zero. Those authors say proportions at or near zero arise frequently in differential-usage analysis. Their method replaces any isoform below five per cent of its gene's total with five per cent before it can run [@vanburen2020compdtu].
+What they offer against that is another transform with a blind spot of its
+own. The isometric log-ratio coordinates are undefined when a proportion is
+exactly zero, and they swing wildly when it is merely close to zero. Those
+authors say proportions at or near zero arise frequently in differential-usage
+analysis. Their method replaces any isoform below five per cent of its gene's
+total with five per cent before it can run [@vanburen2020compdtu].
 
-Error control on such a phenotype can break outright, though the measurement is not of a QTL scan. One arm of a GEUVADIS E-GEUV-1 simulation gave half of the genes a real difference between the two conditions. In that arm, one differential-transcript-usage test run with bootstrap replicates reached a true false discovery rate of 0.464. That is, 0.464 of its significant calls fell on genes with no real difference. The same authors report that the inflation they measured for a second such test worsens for genes whose transcripts share more of their exonic sequence [@vanburen2020compdtu].
+Error control on such a phenotype can break outright, though the measurement
+is not of a QTL scan. One arm of a GEUVADIS E-GEUV-1 simulation gave half of
+the genes a real difference between the two conditions. In that arm, one
+differential-transcript-usage test run with bootstrap replicates reached a
+true false discovery rate of 0.464. That is, 0.464 of its significant calls
+fell on genes with no real difference. The same authors report that the
+inflation they measured for a second such test worsens for genes whose
+transcripts share more of their exonic sequence [@vanburen2020compdtu].
 
-The gene set behind any isoform-level map is chosen by the annotation. An isoform-ratio phenotype cannot be defined for a gene with one isoform. A cattle study, in preprint, states that it excluded single-isoform genes from both its isoform-abundance and its isoform-ratio mapping [@zheng2026cattle]. The denominator of an isoform-level map is a subset of genes the annotation in use picks out.
+The gene set behind any isoform-level map is chosen by the annotation. An
+isoform-ratio phenotype cannot be defined for a gene with one isoform. A
+cattle study, in preprint, states that it excluded single-isoform genes from
+both its isoform-abundance and its isoform-ratio mapping [@zheng2026cattle].
+The denominator of an isoform-level map is a subset of genes the annotation in
+use picks out.
 
-The oldest transcript-ratio map is also the plainest counterweight. It was built in lymphoblastoid lines from the 462 individuals across five populations who passed quality control for messenger RNA. Of those, 421 were in the 1000 Genomes Phase 1 panel and the rest were imputed from array genotypes, with 67,603 transcripts quantified by FluxCapacitor against GENCODE v12. At a 5 per cent false discovery rate, mapping gave a transcript-ratio association for 639 genes against a total of 7,855. Gene expression gave 3,773 against 13,703, and exon-level quantifications 7,825 against 12,981 [@lappalainen2013transcriptome]. The ratio phenotype had the fewest associations and the smallest set of genes behind it. The three denominators differ because the number of testable features differs by phenotype.
+The oldest transcript-ratio map is also the plainest counterweight. It was
+built in lymphoblastoid lines from the 462 individuals across five populations
+who passed quality control for messenger RNA. Of those, 421 were in the 1000
+Genomes Phase 1 panel and the rest were imputed from array genotypes, with
+67,603 transcripts quantified by FluxCapacitor against GENCODE v12. At a 5 per
+cent false discovery rate, mapping gave a transcript-ratio association for 639
+genes against a total of 7,855. Gene expression gave 3,773 against 13,703, and
+exon-level quantifications 7,825 against 12,981
+[@lappalainen2013transcriptome]. The ratio phenotype had the fewest
+associations and the smallest set of genes behind it. The three denominators
+differ because the number of testable features differs by phenotype.
 
-What those ratio associations changed was mostly not an internal exon. In the European arm of that cohort, the transcript differences they drove involved exon skipping in only 15 per cent of genes. At the five-prime end 48 per cent varied, and at the three-prime end 43 per cent [@lappalainen2013transcriptome]. The categories are not mutually exclusive, so they do not sum and no gene count follows from them.
+What those ratio associations changed was mostly not an internal exon. In the
+European arm of that cohort, the transcript differences they drove involved
+exon skipping in only 15 per cent of genes. At the five-prime end 48 per cent
+varied, and at the three-prime end 43 per cent
+[@lappalainen2013transcriptome]. The categories are not mutually exclusive, so
+they do not sum and no gene count follows from them.
 
 ## More associations, not more signal {#sec-isoform-twas}
 
-Isoform-level association testing does report more than gene-level testing on the same data, and the two counts are in different units. One analysis ran both across six cancers and six subtype classifications [@chang2025isoform]. The isoform-level test returned 11,078 significant isoform associations falling in 6,163 unique genes, while the gene-level test returned 2,336 significant gene associations. The 164 per cent increase the paper reports is the comparison of the two gene counts [@chang2025isoform]. An association count and a gene count are not a before and an after.
+Isoform-level association testing does report more than gene-level testing on
+the same data, and the two counts are in different units. One analysis ran
+both across six cancers and six subtype classifications [@chang2025isoform].
+The isoform-level test returned 11,078 significant isoform associations
+falling in 6,163 unique genes, while the gene-level test returned 2,336
+significant gene associations. The 164 per cent increase the paper reports is
+the comparison of the two gene counts [@chang2025isoform]. An association
+count and a gene count are not a before and an after.
 
-The second headline figure is a share of linkage blocks. Of 622 independent linkage-disequilibrium blocks carrying a genome-wide significant cancer risk SNP, the gene-level analysis tagged 288 and the isoform-level analysis 439, with 249 tagged by both [@chang2025isoform]. That comparison is what the paper reports as 52.4 per cent.
+The second headline figure is a share of linkage blocks. Of 622 independent
+linkage-disequilibrium blocks carrying a genome-wide significant cancer risk
+SNP, the gene-level analysis tagged 288 and the isoform-level analysis 439,
+with 249 tagged by both [@chang2025isoform]. That comparison is what the paper
+reports as 52.4 per cent.
 
-The third is a ratio of two estimates whose stated ranges overlap. Isoform expression was put at mediating 19.2 per cent of cancer risk heritability, plus or minus 10.3. Gene expression was put at 11.8 per cent plus or minus 5.7, both figures coming from mediated expression score regression over GTEx tissues [@chang2025isoform]. The 62.7 per cent gain the paper reports is the ratio of those two point estimates. Each quantity was tested against a null of no mediation rather than against the other. In their own discussion the same authors state that isoform expression alone does not account for most of cancer risk's SNP heritability. They say so even while reporting it mediating nearly twice as much as gene expression [@chang2025isoform].
+The third is a ratio of two estimates whose stated ranges overlap. Isoform
+expression was put at mediating 19.2 per cent of cancer risk heritability,
+plus or minus 10.3. Gene expression was put at 11.8 per cent plus or minus
+5.7, both figures coming from mediated expression score regression over GTEx
+tissues [@chang2025isoform]. The 62.7 per cent gain the paper reports is the
+ratio of those two point estimates. Each quantity was tested against a null of
+no mediation rather than against the other. In their own discussion the same
+authors state that isoform expression alone does not account for most of
+cancer risk's SNP heritability. They say so even while reporting it mediating
+nearly twice as much as gene expression [@chang2025isoform].
 
-Three loci make the gain concrete, and the same analysis names them. They are CLPTM1L in lung, LAMC1 in colorectal and BABAM1 in breast cancer, where the GWAS signal colocalises with an isoform-level association and not with a gene-level one [@chang2025isoform].
+Three loci make the gain concrete, and the same analysis names them. They are
+CLPTM1L in lung, LAMC1 in colorectal and BABAM1 in breast cancer, where the
+GWAS signal colocalises with an isoform-level association and not with a
+gene-level one [@chang2025isoform].
 
-Naming which isoform carries such a signal is the weaker half of the result. In simulation, 90 per cent credible sets from isoform-level fine-mapping contained the true effect isoform less often than their nominal level. They got worse as more QTLs were shared between isoforms of the same gene [@bhattacharya2023isotwas].
+Naming which isoform carries such a signal is the weaker half of the result.
+In simulation, 90 per cent credible sets from isoform-level fine-mapping
+contained the true effect isoform less often than their nominal level. They
+got worse as more QTLs were shared between isoforms of the same gene
+[@bhattacharya2023isotwas].
 
-The design rests on two stated assumptions. One is that variants within the cis window act directly on the expression of individual isoforms. The other is that a gene's abundance is the sum of its isoforms' abundances. The genetic effects are allowed to differ between isoforms, and between isoform and gene [@bhattacharya2023isotwas].
+The design rests on two stated assumptions. One is that variants within the
+cis window act directly on the expression of individual isoforms. The other is
+that a gene's abundance is the sum of its isoforms' abundances. The genetic
+effects are allowed to differ between isoforms, and between isoform and gene
+[@bhattacharya2023isotwas].
 
-Isoform-level testing is not uniformly the more powerful choice. In the method's own simulations, the gene-level test was clearly more powerful when the trait effect ran through total gene expression alone. That advantage shrank as more of the isoform QTLs were causal, and as more of them were shared between isoforms of the same gene. Where two isoforms of a gene had similar effects on the trait, the two tests performed about equally [@bhattacharya2023isotwas].
+Isoform-level testing is not uniformly the more powerful choice. In the
+method's own simulations, the gene-level test was clearly more powerful when
+the trait effect ran through total gene expression alone. That advantage
+shrank as more of the isoform QTLs were causal, and as more of them were
+shared between isoforms of the same gene. Where two isoforms of a gene had
+similar effects on the trait, the two tests performed about equally
+[@bhattacharya2023isotwas].
 
-The gain on a scale other than discovery count is small. The tests ran about four times as numerous, with no detectable difference in test-statistic inflation against gene-level testing. Those authors estimated the gain in effective sample size at 10 to 20 per cent [@bhattacharya2023isotwas]. More associations is not automatically more signal.
+The gain on a scale other than discovery count is small. There were about four
+times as many tests, with no detectable difference in test-statistic inflation
+against gene-level testing. Those authors estimated the gain in effective
+sample size at 10 to 20 per cent [@bhattacharya2023isotwas]. More associations
+is not automatically more signal.
 
-Two further limits come from the same authors. The isoform abundances the method models are maximum-likelihood estimates from short reads, whose accuracy depends on how complete the transcriptome annotation is. And the method can lose power, gain false positives and lose fine-mapping sensitivity when variants have effects on the trait outside the isoforms being modelled [@bhattacharya2023isotwas].
+Two further limits come from the same authors. The isoform abundances the
+method models are maximum-likelihood estimates from short reads, whose
+accuracy depends on how complete the transcriptome annotation is. And the
+method can lose power, gain false positives and lose fine-mapping sensitivity
+when variants have effects on the trait outside the isoforms being modelled
+[@bhattacharya2023isotwas].
 
-Those authors also state where they expect the false positives to fall. They arise inside loci that already carry a GWAS signal, where an expression QTL and the GWAS association sit in overlapping linkage-disequilibrium blocks. The framework adds permutation testing and fine-mapping on top of the association test for that reason [@bhattacharya2023isotwas]. Every bound stated above comes from the paper that introduced the design, whose own application went to 15 neuropsychiatric traits. It reported more imputable genes and more power inside GWAS loci than gene-level testing. It prioritised isoforms of AKT3, CUL3 and HSPD1 in schizophrenia, and of PCLO across several disorders [@bhattacharya2023isotwas].
+Those authors also state where they expect the false positives to fall. They
+arise inside loci that already carry a GWAS signal, where an expression QTL
+and the GWAS association sit in overlapping linkage-disequilibrium blocks. The
+framework adds permutation testing and fine-mapping on top of the association
+test for that reason [@bhattacharya2023isotwas]. Every bound stated above
+comes from the paper that introduced the design, whose own application went to
+15 neuropsychiatric traits. It reported more imputable genes and more power
+inside GWAS loci than gene-level testing. It prioritised isoforms of AKT3,
+CUL3 and HSPD1 in schizophrenia, and of PCLO across several disorders
+[@bhattacharya2023isotwas].
 
-The design has since been rerun on a different kind of data, in a preprint. Isoform expression was imputed per cell type from single-cell long-read lung data, and tested against GWAS summary statistics for lung adenocarcinoma in East Asian populations under the FUSION framework. That analysis yielded 74 significant isoforms at 23 loci, with 11 of the 23, or 47.8 per cent, falling outside the GWAS's own genome-wide significant regions [@li2026lungisoqtl].
+The design has since been rerun on a different kind of data, in a preprint.
+Isoform expression was imputed per cell type from single-cell long-read lung
+data, and tested against GWAS summary statistics for lung adenocarcinoma in
+East Asian populations under the FUSION framework. That analysis yielded 74
+significant isoforms at 23 loci, with 11 of the 23, or 47.8 per cent, falling
+outside the GWAS's own genome-wide significant regions [@li2026lungisoqtl].
 
-Its byline carries an author of the association-test fine-mapping method this chapter cites, and an author of the molecular-QTL heritability partition it cites. It carries no author of either the neuropsychiatric or the six-cancer isoform-level study [@li2026lungisoqtl]. That is a statement about two bylines, and it does not make the lung analysis unconnected to the rest of this literature.
+Its byline carries an author of the association-test fine-mapping method this
+chapter cites, and an author of the molecular-QTL heritability partition it
+cites. It carries no author of either the neuropsychiatric or the six-cancer
+isoform-level study [@li2026lungisoqtl]. That is a statement about two
+bylines, and it does not make the lung analysis unconnected to the rest of
+this literature.
 
 ## Start and end choice map elsewhere {#sec-apa-qtl}
 
-Poly(A) site choice is a mappable molecular phenotype in its own right, and it is not splicing. Three-prime-end sequencing of nuclear RNA from lymphoblastoid lines identified 602 polyadenylation QTLs in 479 genes, at a 10 per cent false discovery rate. The total messenger RNA fraction of the same panel gave 443 in 353 genes [@mittleman2020alternative]. The two counts belong to two fractions and may not be added. The lead variants were enriched near whichever poly(A) site their genotype tracks most closely, and near the three-prime end of the gene body.
+Poly(A) site choice is a mappable molecular phenotype in its own right, and it
+is not splicing. Three-prime-end sequencing of nuclear RNA from lymphoblastoid
+lines identified 602 polyadenylation QTLs in 479 genes, at a 10 per cent false
+discovery rate. The total messenger RNA fraction of the same panel gave 443 in
+353 genes [@mittleman2020alternative]. The two counts belong to two fractions
+and may not be added. The lead variants were enriched near whichever poly(A)
+site their genotype tracks most closely, and near the three-prime end of the
+gene body.
 
-The panel was 52 Yoruba lymphoblastoid lines. Polyadenylation sites were called de novo by peak-calling on three-prime-end sequencing, rather than taken from an annotation. That gave 41,810 nuclear sites in 15,043 genes with at least 5 per cent mean usage. Each site's usage share within its gene was normalised with LeafCutter and tested at a 10 per cent false discovery rate [@mittleman2020alternative]. No annotation release governs a phenotype called that way, so these counts do not line up against the annotation-dependent counts elsewhere in this chapter.
+The panel was 52 Yoruba lymphoblastoid lines. Polyadenylation sites were
+called de novo by peak-calling on three-prime-end sequencing, rather than
+taken from an annotation. That gave 41,810 nuclear sites in 15,043 genes with
+at least 5 per cent mean usage. Each site's usage share within its gene was
+normalised with LeafCutter and tested at a 10 per cent false discovery rate
+[@mittleman2020alternative]. Because the sites were called that way, these
+counts do not line up against the annotation-dependent counts elsewhere in
+this chapter.
 
-Event-level mapping shows how much of transcript usage is not splicing at all. In up to 84 donors of induced-pluripotent-stem-cell derived macrophages, over six conditions, between 1,500 and 3,500 associations were detected at a 10 per cent false discovery rate. The six were three inflammatory stimuli, a metabolic one, and the unstimulated arm that each of the two datasets carried. That range is attributed to the condition and the quantification method together, not to the condition alone. Of the associations found by the event-level method those authors say they developed, 55 per cent affected promoter or three-prime end usage rather than internal exons [@alasoo2019promoter].
+Event-level mapping shows how much of transcript usage is not splicing at all.
+In up to 84 donors of induced-pluripotent-stem-cell derived macrophages, over
+six conditions, between 1,500 and 3,500 associations were detected at a 10 per
+cent false discovery rate. The six were three inflammatory stimuli, a
+metabolic one, and the unstimulated arm that each of the two datasets carried.
+That range is attributed to the condition and the quantification method
+together, not to the condition alone. Of the associations found by the
+event-level method those authors say they developed, 55 per cent affected
+promoter or three-prime end usage rather than internal exons
+[@alasoo2019promoter].
 
-Part of that extra yield is bookkeeping. The event-level method returned about 30 per cent more associations than the others in the same macrophage data. It was also allowed several associations per gene for roughly 24 per cent of genes, while the full-length transcript analysis was restricted to one lead association per gene [@alasoo2019promoter].
+Part of that extra yield is bookkeeping. The event-level method returned about
+30 per cent more associations than the others in the same macrophage data. It
+was also allowed several associations per gene for roughly 24 per cent of
+genes, while the full-length transcript analysis was restricted to one lead
+association per gene [@alasoo2019promoter].
 
-Testing full-length transcript usage can manufacture a mechanism that is not there. Up to 60 per cent of transcripts in the Ensembl annotation are truncated at one end, on these authors' own count. For a second figure they cite an earlier study. Between a quarter and a third of the exon-exon junctions seen in RNA-seq are absent from transcript databases. Reads from an unannotated transcript can therefore be reassigned to an annotated one. A variant that in truth changes only promoter choice can then come out associated with inclusion of an internal exon that no read supports [@alasoo2019promoter].
+Testing full-length transcript usage can manufacture a mechanism that is not
+there. Up to 60 per cent of transcripts in the Ensembl annotation are
+truncated at one end, on these authors' own count. For a second figure they
+cite an earlier study: between a quarter and a third of the exon-exon
+junctions seen in RNA-seq are absent from transcript databases. Reads from an
+unannotated transcript can therefore be reassigned to an annotated one. A
+variant that in truth changes only promoter choice can then come out
+associated with inclusion of an internal exon that no read supports
+[@alasoo2019promoter].
 
-Two technical artefacts can look like isoform-level regulation on their own. A large effect on total gene expression can produce an apparent change in transcript usage. So can positional bias in the read coverage along a transcript. The same authors therefore recommend inspecting read coverage at a candidate locus before following it up [@alasoo2019promoter].
+Two technical artefacts can look like isoform-level regulation on their own. A
+large effect on total gene expression can produce an apparent change in
+transcript usage. So can positional bias in the read coverage along a
+transcript. The same authors therefore recommend inspecting read coverage at a
+candidate locus before following it up [@alasoo2019promoter].
 
-The three classes are mapped by different variants in different places. In the same macrophage data, promoter usage associations were enriched at promoters, with a log enrichment of 2.76. Three-prime end associations were enriched at three-prime untranslated regions, with one of 3.60. Internal-exon and intron-excision associations were enriched at splicing-factor binding sites, with a mean log enrichment of 2.53. Promoter and end associations showed a mean log enrichment of 1.17 at those same sites [@alasoo2019promoter]. These are log enrichments, which is all the source calls them, and no other enrichment figure in this chapter belongs beside them.
+The three classes are mapped by different variants in different places. In the
+same macrophage data, promoter usage associations were enriched at promoters,
+with a log enrichment of 2.76. Three-prime end associations were enriched at
+three-prime untranslated regions, with one of 3.60. Internal-exon and
+intron-excision associations were enriched at splicing-factor binding sites,
+with a mean log enrichment of 2.53. Promoter and end associations showed a
+mean log enrichment of 1.17 at those same sites [@alasoo2019promoter]. The
+source reports these as log enrichments, and no other enrichment figure in
+this chapter belongs beside them.
 
-Promoter usage is the most condition-dependent of the three classes, and only a minority of it has a visible chromatin counterpart. Promoter-usage associations were 50 per cent more likely than what those authors call canonical splicing QTLs to be condition-specific. Of 786 promoter-usage associations, 124, or 15.8 per cent, were in strong linkage with a chromatin-accessibility association measured in 41 of the same individuals. That fell to 46, or 5.8 per cent, when the accessible region was required to lie within a kilobase of a promoter of that gene [@alasoo2019promoter].
+Promoter usage is the most condition-dependent of the three classes, and only
+a minority of it has a visible chromatin counterpart. Promoter-usage
+associations were 50 per cent more likely than what those authors call
+canonical splicing QTLs to be condition-specific. Of 786 promoter-usage
+associations, 124, or 15.8 per cent, were in strong linkage with a
+chromatin-accessibility association measured in 41 of the same individuals.
+That fell to 46, or 5.8 per cent, when the accessible region was required to
+lie within a kilobase of a promoter of that gene [@alasoo2019promoter].
 
-Three-prime end choice has been mapped well beyond one cell line. An atlas built from 46 tissues of 467 GTEx donors reported roughly 0.4 million common variants associated with the three-prime untranslated-region polyadenylation of a target gene. Its authors state that these variants are largely distinct from other quantitative trait loci, including those for expression [@apaqtlatlas2021heritability]. The figure counts variants rather than genes or events, and the record is read from an abstract.
+Three further poly(A) maps reach well beyond one cell line, and all three are
+held in this book's corpus as abstracts alone. That bounds what each of them
+may be said to establish. The first is a multi-tissue atlas built from 46
+tissues of 467 GTEx donors. It reported roughly 0.4 million common variants
+associated with the three-prime untranslated-region polyadenylation of a
+target gene. Its authors state that these variants are largely distinct from
+other quantitative trait loci, including those for expression
+[@apaqtlatlas2021heritability]. The figure counts variants rather than genes
+or events.
 
-The same phenotype has now been mapped per cell type in brain. A single-cell survey of about two million cells from 379 post-mortem human brains identified three-prime untranslated-region polyadenylation associations for 4,288 genes. Of 168 brain-trait association loci that depended on one of them, 17.5 per cent were shared with an expression association [@braincellapa2026singlecell]. That is a share of trait loci, its complement is not an estimate of independence, and this record is read from an abstract as well.
+The same phenotype has now been mapped per cell type in brain. A single-cell
+survey of about two million cells from 379 post-mortem human brains identified
+three-prime untranslated-region polyadenylation associations for 4,288 genes.
+Of 168 brain-trait association loci that depended on one of them, 17.5 per
+cent were shared with an expression association [@braincellapa2026singlecell].
+That is a share of trait loci, and its complement is not an estimate of
+independence.
 
-One gastric cohort maps three phenotypes on a single tissue. It shows that a shared gene is not a shared variant. In gastric biopsies from 262 Chinese individuals, 4,636 genes had an expression association, 1,422 a splicing one and 511 a polyadenylation one. Of the splicing genes 55.3 per cent had no expression association, as did 49.5 per cent of the polyadenylation genes. For the genes that did appear in more than one list, over half the variants were unique to a single phenotype. Those variants sat a median of 25.01 kilobases apart, in weak linkage with a median r-squared of 0.42 [@gastricqtl2026integrative]. That record is read from an abstract too.
+One gastric cohort maps three phenotypes on a single tissue. It shows that a
+shared gene is not a shared variant. In gastric biopsies from 262 Chinese
+individuals, 4,636 genes had an expression association, 1,422 a splicing one
+and 511 a polyadenylation one. Of the splicing genes 55.3 per cent had no
+expression association, as did 49.5 per cent of the polyadenylation genes. For
+the genes that did appear in more than one list, over half the variants were
+unique to a single phenotype. Those variants sat a median of 25.01 kilobases
+apart, in weak linkage with a median r-squared of 0.42
+[@gastricqtl2026integrative].
 
-Four population-scale poly(A) maps are reported above, and three of them are held in this book's corpus as abstracts alone. Their figures for distinctness from expression have three different denominators: variants in one, trait loci in the next, genes in the third. None of the three measures what either of the others measures.
+The brain figure is a share of brain-trait loci, and the gastric figures are
+shares of genes. Neither measures what the other measures, and neither
+measures what the atlas reports.
 
 ## Haplotypes carry what mapping cannot {#sec-variant-phasing}
 
-Where variants cannot be separated the effect belongs to a haplotype rather than to a variant. At ERAP2 two haplotypes differing at forty variants in perfect linkage segregate in every major human population, at 53 and 47 per cent [@ye2018isoformusage]. Those authors propose that at least three of the linked variants on one of them act at different steps. One shifts transcription initiation to exon 9, and one creates the splice site that extends exon 10. The third creates a competing splice site that extends exon 15 in about 40 per cent of transcripts. The assignment is offered as a model consistent with their results and with earlier work, and not as a demonstrated mechanism.
+Where variants cannot be separated the effect belongs to a haplotype rather
+than to a variant. At ERAP2 two haplotypes differing at forty variants in
+perfect linkage segregate in every major human population, at 53 and 47 per
+cent [@ye2018isoformusage]. Those authors propose that at least three of the
+linked variants on one of them act at different steps. One shifts
+transcription initiation to exon 9, and one creates the splice site that
+extends exon 10. The third creates a competing splice site that extends exon
+15 in about 40 per cent of transcripts. The assignment is offered as a model
+consistent with their results and with earlier work, and not as a demonstrated
+mechanism.
 
-Measuring isoform structure on the two haplotypes of one person reaches effects population mapping cannot, because it does not depend on allele frequency. In the cohort behind the oldest transcript-ratio map, allele-specific transcript structure was almost as common as allele-specific expression. It was significant at p below 0.005 in a median of 5.6 per cent of 2,135 testable sites per individual. For expression the figure was 6.5 per cent of 8,420 sites [@lappalainen2013transcriptome]. The two rates have different denominators, so the near-equality is between rates and not between counts. Those authors argue from the overlap that allelic expression is often driven by transcript-structure variation.
+Measuring isoform structure on the two haplotypes of one person reaches
+effects population mapping cannot, because it does not depend on allele
+frequency. In the cohort behind the oldest transcript-ratio map,
+allele-specific transcript structure was almost as common as allele-specific
+expression. It was significant at p below 0.005 in a median of 5.6 per cent of
+2,135 testable sites per individual. For expression the figure was 6.5 per
+cent of 8,420 sites [@lappalainen2013transcriptome]. The two rates have
+different denominators, so the near-equality is between rates and not between
+counts. Those authors argue from the overlap that allelic expression is often
+driven by transcript-structure variation.
 
-Phasing changes what such a measurement can see. Full-length transcripts were sequenced from lymphoblastoid lines of a mother, father and child. Single molecules were assigned to the chromosome they came from, using the heterozygous sites they contained. The differential allelic-isoform calls that followed were largely independent of the distance between the exon in question and the heterozygous site, unlike measurements made on fragmented reads [@personaltranscriptome2014allelespecific]. That is three individuals rather than a cohort, and the record is read from an abstract.
+Phasing changes what such a measurement can see. Full-length transcripts were
+sequenced from lymphoblastoid lines of a mother, father and child. Single
+molecules were assigned to the chromosome they came from, using the
+heterozygous sites they contained. The differential allelic-isoform calls that
+followed were largely independent of the distance between the exon in question
+and the heterozygous site, unlike measurements made on fragmented reads
+[@personaltranscriptome2014allelespecific]. That is three individuals rather
+than a cohort, and the record is read from an abstract.
 
-Isoform-level phasing at scale has been done outside human. Full-length single-molecule cDNA sequencing of two maize inbred lines and their reciprocal crosses phased 6,907 genes in the hybrids, using a phasing method those authors state they developed. Comparing allelic ratios in the hybrids against the parents sorted each gene's divergence into five classes. They are cis only, trans only, cis and trans promoting the same allele, cis and trans counteracting each other, and conserved [@wang2020maizephasing]. The class in which both effects favour the same allele was the commonest across embryo, endosperm and root. The counteracting class came next, and the conserved class was the least common. That is a cross between two genotypes rather than a mapping population.
+Isoform-level phasing at scale has been done outside human. Full-length
+single-molecule cDNA sequencing of two maize inbred lines and their reciprocal
+crosses phased 6,907 genes in the hybrids, using a phasing method those
+authors state they developed. Comparing allelic ratios in the hybrids against
+the parents sorted each gene's divergence into five classes. They are cis
+only, trans only, cis and trans promoting the same allele, cis and trans
+counteracting each other, and conserved [@wang2020maizephasing]. The class in
+which both effects favour the same allele was the commonest across embryo,
+endosperm and root. The counteracting class came next, and the conserved class
+was the least common. That is a cross between two genotypes rather than a
+mapping population.
 
-Four records stand behind this section: one named human locus, a trio, a maize cross, and a within-individual comparison in one human cohort. Each establishes something about what the design can see, and not one of them is a population-scale isoform-level map. The ordering of the maize classes can be given, and their relative frequencies cannot.
+Four records stand behind this section: one named human locus, a trio, a maize
+cross, and a within-individual comparison in one human cohort. Each
+establishes something about what the design can see, and not one of them is a
+population-scale isoform-level map. The ordering of the maize classes can be
+given, and their relative frequencies cannot.
 
 ## Reclassifying variants with RNA evidence {#sec-vus}
 
@@ -1380,15 +1628,16 @@ spreads that question across six evidence codes: PVS1, PS3, PP3, BS3, BP4 and
 BP7. As of the ClinGen Sequence Variant Interpretation splicing subgroup's
 review there was no standardised approach to interpreting such molecular
 information [@walker2023application]. The subgroup says that has contributed to
-the variation between different expert panels' specifications. Seven of this
-section's nine records rest on that paper's preprint, not the published version.
+the variation between different expert panels' specifications. That paper is
+read here as a preprint, and this book holds its published form as an abstract.
 
-The published recommendations assign each kind of splicing observation to a
-named code. Experimental RNA evidence that a variant yields transcripts with
-loss of function is carried by repurposing PVS1_Strength
+The published form of those recommendations assigns each kind of splicing
+observation to a named code. Experimental RNA evidence that a variant yields
+transcripts with loss of function is carried by repurposing PVS1_Strength
 [@walker2023application]. RNA showing no splicing impact for intronic and
-synonymous variants is carried by BP7. PS3 and BS3 are reserved for well-established assays
-measuring functional impact that an RNA splicing assay does not capture. PS1
+synonymous variants is carried by BP7. PS3 and BS3 are reserved for
+well-established assays measuring functional impact that an RNA splicing assay
+does not capture. PS1
 applies when a variant's predicted RNA effect matches that of a known
 pathogenic variant. These are recommendations for an existing framework, and
 not measurements.
@@ -1410,7 +1659,7 @@ or BP7 code resting on an experimental RNA result should be thought of as
 carrying its full weight only where the RNA was patient germline material
 [@walker2023application]. The subgroup names fresh blood, cultured lymphocytes
 and lymphoblastoid lines, or whichever tissue matters where a gene's expression
-is tissue-restricted. The requirement in the same sentence is a control. Any
+is tissue-restricted. The same sentence carries one requirement of its own. Any
 naturally occurring alternative splicing is to be established first in control
 samples of the matching tissue, or a normal isoform can be read as a variant
 effect [@walker2023application].
@@ -1422,12 +1671,12 @@ transcript's relative contribution to total expression, the full-length
 transcript included [@walker2023application].
 
 The subgroup also names the five parts of its own scheme it expects to be
-hardest to implement. Three of the five are judgements of degree. They are
+hardest to implement. Three of the five are matters of judgement. They are
 similarity of predicted effect between a variant and a known pathogenic
 comparator, baseline PVS1 weights, and when partial impact or a complex
 aberration profile should downweight a PVS1 or BP7 code
-[@walker2023application]. The other two are removing PP3 or BP4 once
-RNA data has upgraded a variant to PVS1, and recording splicing data on
+[@walker2023application]. The other two are removing PP3 or BP4 once RNA data
+has upgraded a variant to PVS1, and recording splicing data on
 missense or in-frame insertion-deletion variants without applying any code.
 That last case is the one where the protein functional data needed to account
 for all mechanisms is absent.
@@ -1436,9 +1685,8 @@ The two abstracts of those recommendations do not scope BP7 alike. The preprint
 abstract offers that code for RNA showing no splicing impact in intronic and
 synonymous variants, and in missense variants once an effect on protein
 function has been ruled out [@walker2023application]. The published abstract
-names intronic and synonymous variants and stops there. This book's corpus
-holds the published version as that abstract alone, so what moved between the
-two, and what moved it, cannot be read here.
+names intronic and synonymous variants and stops there. What moved between the
+two abstracts, and what moved it, cannot be read in this book's corpus.
 
 One diagnostic laboratory working on monogenic diabetes mapped the same
 observations onto different codes. It combined the generic ACMG/AMP criteria
@@ -1446,8 +1694,7 @@ with the Australasian consortium's RNA recommendations, and recorded RNA
 evidence under PS3 rather than PVS1 [@bouvet2023monogenic]. PS3 went in place
 of PP3 where the aberrant transcript was out of frame, and PM4 where it was in
 frame. The exception was in-frame skipping of exons the monogenic-diabetes
-expert panel calls essential, where PS3 was applied. PM1 went in where the splice
-shift hit a well-established functional domain, and PP2 was withdrawn for GCK
+expert panel calls essential, where PS3 was applied. PM1 went in where the splice shift hit a well-established functional domain, and PP2 was withdrawn for GCK
 missense variants shown to act by splicing [@bouvet2023monogenic]. The two
 schemes assign an RNA result to different codes.
 
@@ -1455,11 +1702,11 @@ schemes assign an RNA result to different codes.
 
 What RNA evidence would do to a backlog has been modelled, by a clinical
 laboratory that is the single affiliation on the paper. It modelled the evidence
-as one point in the Sherloc classification framework [@truty2021spectrum]. Its pool
-held 16,965 unique splicing variants of uncertain significance. It set an upper
+as one point in the Sherloc classification framework [@truty2021spectrum]. Its
+pool held 16,965 unique splicing variants of uncertain significance. It set an upper
 bound of 5,200 of them, 31 per cent, that might be classified likely pathogenic
-or likely benign on that evidence. Of those reclassifications,
-4,851, or 93 per cent, would land on the benign side, against 389, or 7 per
+or likely benign on that evidence. Of those reclassifications, 4,851, or 93 per
+cent, would land on the benign side, against 389, or 7 per
 cent, on the pathogenic side [@truty2021spectrum]. That describes where
 variants sit relative to thresholds, rather than observed RNA results. By this
 book's own arithmetic the two arms add to more than that bound, so neither
@@ -1472,7 +1719,7 @@ category existed to combine with the RNA result [@truty2021spectrum].
 
 The series below counted movement instead of projecting it. Each counts
 variants picked out for testing under its own rule, so their shares are not one
-quantity.
+quantity measured several times.
 
 One diagnostic laboratory has published what its own RNA testing did to 202
 suspected splice-altering variants, referred between 2015 and 2023 and
@@ -1489,13 +1736,14 @@ greater-than-10-per-cent change in two of the four predictions in one
 commercial software package. Patient tissue was assayed for 179 of them. Of
 those, 71, or 40 per cent, were skin-biopsy fibroblasts cultured with and
 without cycloheximide to inhibit nonsense-mediated decay, 105, or 58 per cent,
-PAXgene blood, and 3 amniotic fluid. Exon trapping was used in 37 cases, 14 of them alongside
-patient RNA. Results came back between two weeks and four months after the
+PAXgene blood, and 3 amniotic fluid. Exon trapping was used in 37 cases, 14 of
+them alongside patient RNA. Results came back between two weeks and four months after the
 initial genomic test [@drost2025routinerna].
 
 The decision path there was shared rather than a laboratory's. The specialist
 flagged the variant, the clinical geneticist requested the analysis and
-counselled the patient, and a multidisciplinary team discussed the findings [@drost2025routinerna].
+counselled the patient, and a multidisciplinary team discussed the
+findings [@drost2025routinerna].
 
 A second diagnostic series, in neurogenetic disorders, ran targeted RNA
 analysis on whole blood. It reclassified 79 per cent, 30 of 38, of potentially
@@ -1508,13 +1756,12 @@ standards and guidelines, whose version the lines read do not name.
 That series also counted what settled nothing. Of the 38 variants, 21 per cent,
 8 of them, did not change classification [@ichikawa2026targeted]. In 3 the RNA
 data were inconclusive, and in 5 the other lines of evidence were absent or too
-weak. One of the inconclusive three was a canonical acceptor
-variant at a NAGNAG tandem site. Either motif can serve as the splice site
+weak. One of the inconclusive three was a canonical acceptor variant at a NAGNAG tandem site. Either motif can serve as the splice site
 there, and the single-amino-acid difference that results left no evidence that
 could be assigned at all.
 
-One series classified by the subgroup's own recommendations and shows its
-codes. @sec-rnaseq-diagnosis gives that protocol and its cohort. In nine
+One series states that it classified by the subgroup's recommendations, and
+shows its codes. @sec-rnaseq-diagnosis gives that protocol and its cohort. In nine
 individuals with a candidate splice variant, blood-mononuclear-cell RNA
 sequencing let PVS1 be applied for three of them, moving those variants to
 class 5 [@decock2025pbmc]. For a fourth, in-frame aberrant splicing allowed a
@@ -1549,8 +1796,7 @@ missense variant's protein [@oneill2024parseseq]. That is one gene, and a
 construct rather than patient RNA.
 
 A consortium series recorded both the informative rate and the reclassification
-rate. Across 74 families with diverse monogenic conditions triaged to
-PCR-based RNA testing on blood, fibroblasts, urothelia or biopsy, the assay
+rate. Across 74 families with diverse monogenic conditions triaged to PCR-based RNA testing on blood, fibroblasts, urothelia or biopsy, the assay
 returned interpretable data in 96 per cent of cases
 [@standardized2022rnadiagnostics]. Reclassification followed for 75 per cent of
 variants, and a genetic diagnosis was provided for 64 per cent of recruited
@@ -1576,8 +1822,7 @@ taxonomy [@kim2023asoframework]. Of those events, 22 per cent, 8 of 36, had
 previously been classified pathogenic or likely pathogenic in ClinVar as that
 study read it. A further 50 per cent, 18 of 36, stood as likely benign,
 uncertain or conflicting. Another 28 per cent, 10 of 36, were absent from
-ClinVar altogether [@kim2023asoframework]. About 17 per cent were absent among the
-events that study did not rate amenable. Those are database statuses rather
+ClinVar altogether [@kim2023asoframework]. About 17 per cent were absent among the events that study did not rate amenable. Those are database statuses rather
 than reclassifications, and the denominator is events.
 
 ## Evidence strength derived, not assigned {#sec-rna-calibration}
@@ -1872,14 +2117,13 @@ material, cleared by the FDA, and issued for decentralised use in clinical
 laboratories as a recurrence-risk test [@wallden2015development]. Its subtype
 centroids were fitted on 514 formalin-fixed paraffin-embedded tumour samples, its
 recurrence-risk model on a further 304. The first affiliation on that development
-study is the company that makes the platform, so a developer was verifying its
-own product.
+study is the company that makes the platform.
 
 What the clearance covers is narrower than the test's reputation. The US
 clearance carries two prognostic indications and nothing else. Each is for
 distant recurrence-free survival measured at 10 years, in post-menopausal women
 whose disease is hormone-receptor-positive. The disease is either
-lymph-node-negative Stage I-II or Stage II with one to three positive nodes. Each
+lymph-node-negative Stage I or II or Stage II with one to three positive nodes. Each
 indication is restricted further to women who have already had surgery with
 standard locoregional treatment, and whose planned adjuvant drug treatment is
 endocrine therapy alone. The result is used alongside other clinicopathological
@@ -1894,7 +2138,7 @@ Nor is the cleared report a subtype call. The regulated output is a
 patient-specific report carrying a single score from 0 to 100 together with a risk
 category. The clearance summary describes the classifier as two or three risk
 groups according to nodal status, writing the low, intermediate and high
-classification as one that applies where indicated. That measurement is a direct
+classification as one that applies where indicated. The measurement behind that report is a direct
 count rather than a sequencing experiment. Coded probes
 hybridise to the messenger RNA of 58 genes, 50 classifier genes plus 8 used for
 normalisation. The input is purified RNA taken from formalin-fixed tumour
@@ -1938,19 +2182,18 @@ clinicopathological factors. Its cleared claim is also a shorter horizon, a
 narrower population and a centralised service. It is a qualitative in vitro
 diagnostic run in one central laboratory, reading an expression profile off
 formalin-fixed breast tumour tissue to put a figure on the risk of distant
-metastasis inside five years. It is cleared only for disease at Stage I-II, with a
+metastasis inside five years. It is cleared only for disease at Stage I or II, with a
 tumour no larger than 5.0 cm and no nodal involvement
 [@fdamammaprintffpe510k2020].
 
 The gene count for that test comes from a review. A 2023 review describes
 MammaPrint as an FDA-cleared prognostic assay analysing the expression of 70
-genes. It is run on fresh or preserved tissue from biopsy or surgery in
-early-stage disease, and reports the patient as high or low risk
-[@celesnik2023bloodbased]. It is cited here as a review.
+genes. The same review has it run on fresh or preserved tissue from biopsy or
+surgery in early-stage disease, and reporting the patient as high or low risk
+[@celesnik2023bloodbased]. The chapter cites that description as a review's.
 
-Two randomised trials in this book's corpus tested the decision rather than the
-test. In the first, 6,693 women with early breast cancer were scored for both
-genomic and clinical risk. The 1,550 (23.2 per cent) with high clinical and
+A randomised trial tested the decision rather than the test. In it, 6,693 women
+with early breast cancer were scored for both genomic and clinical risk. The 1,550 (23.2 per cent) with high clinical and
 low genomic risk were the primary question. Among those of them given no
 chemotherapy, the five-year rate of survival without distant metastasis was 94.7
 per cent (95 per cent confidence interval 92.5 to 96.2). That is 1.5 percentage
@@ -2049,7 +2292,7 @@ without ever saying how many specimens were in that group. Its authors present
 the figure as evidence of practicality with formalin-fixed material
 [@jin2025superiority].
 
-The approved panel of @sec-approved-splicing was also measured for RNA fusion
+The approved panel of @sec-approved-splicing was measured for RNA fusion
 accuracy, against a three-method composite rather than a single comparator, and
 one of its two sample groups was chosen by the device itself. Across 255 unique
 RNA samples from 14 tissue types, scored over the panel's 24 fusion genes,
@@ -2068,8 +2311,8 @@ scored over 24 fusion genes gave 5,280 gene-by-sample outcomes, and the assay ma
 12 true-positive calls, no false-positive calls and one false-negative call
 against the composite reference. In the enriched arm, 35 samples over the same 24
 genes gave 840 outcomes, with 25 true positives, 4 false positives, 2 false
-negatives and 809 true negatives [@fdatsocomprehensivessed2024]. Those four wrong
-calls were made on material the assay itself had nominated.
+negatives and 809 true negatives [@fdatsocomprehensivessed2024]. Those four
+false-positive calls were made on material the assay itself had nominated.
 
 A laboratory-developed RNA-plus-DNA exome assay was measured by its own
 developers, against a different comparator again. The report's byline is listed
@@ -2093,7 +2336,7 @@ samples. Two NTRK2 fusions were missed by 10 laboratories, because the partner
 genes WNK2 and STRN3 were absent from the Oncomine Comprehensive and Focus panel
 designs [@cantrk2023interlaboratory].
 
-Agreement between laboratories running those panels is partial rather than
+Agreement between laboratories running RNA fusion panels is partial rather than
 complete. Twelve formalin-fixed samples with distinct NTRK fusions, plus two
 non-NTRK control samples, went to 16 laboratories running seven different panels,
 and one sample was withdrawn for quality. Of the 13 remaining, only 6 of the 11
@@ -2102,8 +2345,7 @@ low-level ETV6::NTRK3 fusion was missed by two laboratories using a pan-cancer R
 panel [@cantrk2023interlaboratory]. That ring study reaches this book as an
 abstract.
 
-Yield has been measured in a referral cohort of children. A cohort of 229 patients
-with rare, treatment-refractory or relapsed paediatric cancers and haematological
+A cohort of 229 patients with rare, treatment-refractory or relapsed paediatric cancers and haematological
 diseases held 138 central nervous system tumours, 73 other solid tumours and 18
 haematological malignancies or disorders. RNA sequencing read by a seven-algorithm
 consensus pipeline with knowledge-based filtering returned 67 fusions judged
@@ -2141,8 +2383,7 @@ also the three that find least, and the best sensitivity in the table belongs to
 caller averaging 1,134 calls a case [@lahaye2021discovery]. Those 67 fusions are
 what the consensus pipeline itself reported.
 
-A referral series gives the same shape without a reference standard. In a clinical
-series of 517 formalin-fixed solid tumours whose standard treatment options were
+In a clinical series of 517 formalin-fixed solid tumours whose standard treatment options were
 exhausted, tested by two targeted RNA panels, fusions were called in 40 cases (7.7
 per cent). Six of those 40 rested on low transcript abundance, between 5 and 744
 supporting reads, and Sanger sequencing could not confirm them, so the laboratory
