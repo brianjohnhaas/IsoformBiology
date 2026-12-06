@@ -248,7 +248,7 @@ experimentally determined isoform structures were almost non-existent
 ### Localisation differs across a selected panel {#sec-isoform-localisation}
 
 Where a protein ends up is a third axis on which two isoforms can differ. One
-study in this book's corpus has imaged it isoform by isoform. Subcellular
+survey has imaged it isoform by isoform. Subcellular
 localisation and condensate formation were assayed isoform by isoform for 189
 isoforms of 60 transcription factor genes [@lambourne2025tfisoforms]. Each tagged
 protein was imaged in two human cell lines [@lambourne2025tfisoforms]. The

@@ -4,18 +4,20 @@ Most of this chapter reports proportions across thousands of genes. One small
 gene carries the same argument at a single locus.
 
 RPS24 is a ribosomal protein gene, and it holds three very short exons between
-two exons that are always present. Those three measure 3, 18 and 22 base pairs
-[@park2024rps24]. They lie consecutively at the gene's three-prime end, which
-that paper gives as established background and credits to earlier work
-[@park2024rps24]. The lengths are not agreed between sources. A 2014 survey of
-ribosomal protein genes describes short exons of nineteen or twenty-two
-nucleotides here [@gupta2014ribosomeomics]. The 1994 mouse study gives eighteen
-nucleotides for the exon it numbers five
+two exons that are always present [@park2024rps24]. Those three measure 3, 18
+and 22 base pairs [@park2024rps24]. They lie consecutively at the gene's
+three-prime end, which that paper gives as established background and credits to
+earlier work [@park2024rps24]. The lengths are not agreed between sources. A
+2014 survey of ribosomal protein genes describes short exons of nineteen or
+twenty-two nucleotides here [@gupta2014ribosomeomics]. The 1994 mouse study
+gives eighteen nucleotides for the exon it numbers five
 [@molecularcharacterization1994mouserps24]. Whether those are the same exons
 under different numbering is the question @sec-rps24-naming takes up.
 
-![The RPS24 locus and the protein ends its documented isoforms produce. The
-three-base-pair exon is drawn to scale against its neighbours.](../figures/rps24-microexons.svg){#fig-rps24 width=100%}
+![RPS24's three microexons, drawn to true relative scale between two
+constitutive exons, and separately the three protein ends its published isoform
+names record. No line joins an exon combination to an end, because no source
+read for this book makes that join.](../figures/rps24-microexons.svg){#fig-rps24 width=100%}
 
 That mouse study is where the step from exon to residue starts, and it reports
 seven exons and six introns at the locus
@@ -26,8 +28,8 @@ lysine that the full-length transcript encodes
 exons, was found by amplification [@molecularcharacterization1994mouserps24].
 Amplification across multiple human tissues and cell lines in 1996 then found
 two human transcript forms [@geneencoding1996humanrps24]. They differ from each
-other and from the mouse transcripts, in each case by alternative exon splices
-near the three-prime end [@geneencoding1996humanrps24].
+other and from the mouse transcripts, in each case by alternative splices of
+exons close to the three-prime end [@geneencoding1996humanrps24].
 
 The 2014 survey added the tissue dimension. Three alternative splices that
 include or exclude those short exons yield proteins differing in their
@@ -50,14 +52,16 @@ not find eight. Fragment analysis of eleven breast cancer cell lines found that
 every transcript carrying the 3 base pair junction lacked the 18 base pair exon
 [@park2025rps24breast]. Those transcripts always carried the 22 base pair exon,
 so the two junctions differ by exactly three bases, and that paper's isoform
-names were defined on that basis [@park2025rps24breast].
+names were defined on that basis [@park2025rps24breast]. Three base pairs is one
+codon, which is this book's own arithmetic, and @sec-rps24-consequence gives
+what that codon does to the protein's last residues.
 
 A journal version of the hypoxia work is held here, and a 2026 journal version
 of the neurodegeneration work is held as well, so neither is preprint-only
 [@kerry2024rps24hypoxia; @magadi2025rps24]. Both are held as abstracts alone, so
 every figure quoted from either comes from the preprint text. Neither can be
 checked against its published version here. One of the two supplies twenty of
-the sixty-six findings recorded here at this gene, by this book's own count.
+the sixty findings recorded here at this gene, by this book's own count.
 
 ### Conflicting names for the same molecules {#sec-rps24-naming}
 
@@ -76,8 +80,8 @@ were renamed a, b and c [@magadi2025rps24]. So the letter a denotes the
 seven-exon transcript in the new scheme and the six-exon transcript in the old
 one [@magadi2025rps24]. Put beside the pairing above, that swap moves the letter
 across the residue counts as well. The new scheme's a is the lysine-rich form,
-while the old scheme's a is a transcript short of one exon. The 1994 study
-attaches no letters at all, so that reading is this book's own.
+while the old scheme's a is a transcript short of one exon. Nothing read here
+pairs the older letters with residue counts, so that reading is this book's own.
 
 A third group had already relabelled the same exons, calling the three that the
 original study numbered five, six and seven seven, five and six
@@ -191,6 +195,11 @@ so the ratio moved from both ends [@brumwell2020rps12splicing].
 
 ### Consequences under hypoxia and in the brain {#sec-rps24-consequence}
 
+The difference falls on the protein's last residues. The 22 base pair exon
+carries a stop codon, so including it ends the protein three residues early
+[@kerry2024rps24hypoxia]. The form that excludes that exon keeps a proline, a
+lysine and a glutamate which the other lacks [@kerry2024rps24hypoxia].
+
 Both ends are made, rather than one being the real product. Those authors report
 that the short and the long variants are both translated, and that the ribosomal
 protein forms they produce associate with polysomes
@@ -201,17 +210,17 @@ triple-FLAG tag on the short or the long coding sequence
 
 The two protein forms are not equally durable, and the gap opens only when
 oxygen is low. On the protein side the measurement is a cycloheximide chase on
-FLAG-tagged constructs in the U87MG line [@kerry2024rps24hypoxia]. Tagged
-constructs were used because no available antibody can separate the endogenous
-forms, which differ by three amino acids [@kerry2024rps24hypoxia]. Under hypoxia
-the short form lost stability by 12 and 24 hours while the long form held
-steady, and in normal oxygen neither changed [@kerry2024rps24hypoxia].
+FLAG-tagged constructs in the U87MG line [@kerry2024rps24hypoxia]. Those authors
+used tagged constructs because no antibody available to them separated the
+endogenous forms, which differ by three amino acids [@kerry2024rps24hypoxia].
+Under hypoxia the short form lost stability by 12 and 24 hours while the long
+form held steady, and in normal oxygen neither changed [@kerry2024rps24hypoxia].
 
-Cells holding the two forms far apart came apart with them. The ratios, 40-fold
-higher and 30-fold lower, were arrived at by stably overexpressing one tagged
-complementary DNA or the other, and not by altering any splice choice
-[@kerry2024rps24hypoxia]. Under low oxygen the long-form line stayed above 80
-per cent viable and doubled again between 48 and 72 hours
+Cells made to hold the two forms far apart then diverged under low oxygen. The
+ratios, 40-fold higher and 30-fold lower, were arrived at by stably
+overexpressing one tagged complementary DNA or the other, and not by altering
+any splice choice [@kerry2024rps24hypoxia]. Under low oxygen the long-form line
+stayed above 80 per cent viable and doubled again between 48 and 72 hours
 [@kerry2024rps24hypoxia]. The short-form line sank to 50 per cent viability and
 stopped growing [@kerry2024rps24hypoxia]. A further study, held here only as its
 abstract, reports that overexpressing the long form protected cells from serum
@@ -222,11 +231,10 @@ effect size readable there, that is a direction and nothing more.
 
 Each of those functional results rests on constructs put into cells, and in none
 of them was the splice choice itself altered. No experiment read here alters
-that choice and then measures what the two ends do. Where these papers write
-long and short they are naming transcripts and the coding sequences built from
-them. This book does not match those names onto the protein ends that
-@sec-rps24-naming sets out, and one group's own match is reported there as
-theirs.
+that choice and then measures what the two ends do. The words long and short are
+carried here as each paper writes them. This book does not match either onto the
+protein ends that @sec-rps24-naming sets out, and one group's own match is
+reported there as that group's.
 
 In the brain the same gene reports on disease. Within brain, the form those
 authors call Rps24c is the one whose expression sits mostly in microglia
@@ -253,12 +261,12 @@ Parkinson [@magadi2025rps24]. The text therefore implies three Alzheimer
 sections and the legends two, and the immunohistochemistry method gives no donor
 count at all [@magadi2025rps24].
 
-That staining depended on a reagent this book has not needed until now.
-Antibodies were raised that tell the three protein ends apart, binding the
+That staining depended on reagents made for the purpose. Antibodies were
+raised that tell the three protein ends apart, binding the
 proline-lysine-glutamate form and not the ones ending in lysines
 [@magadi2025rps24]. A reagent therefore exists that sees a proteoform rather
-than a gene [@magadi2025rps24]. Chapter 12 returns to reagents of that
-selectivity at @sec-measuring.
+than a gene [@magadi2025rps24]. Chapter 12 takes up reagents of that selectivity
+at @sec-modalities.
 
 Why the identity of the terminal residues might matter is offered as a
 possibility and not demonstrated [@kerry2024rps24hypoxia]. The ground offered is
@@ -277,11 +285,11 @@ Neither falls within the last three residues that the splicing decision changes
 was found by the keyword searches this project ran. Those searches are known to
 miss tokens that documents in this corpus do carry.
 
-Where the protein sits is the other reason offered for interest, and a structure
-is not what sits behind it. A proteomic survey of what lies near an initiation
-factor was enriched for this protein [@brumwell2020rps12splicing]. Those authors
-read that enrichment as a position beside the channel through which messenger
-RNA enters the ribosome [@brumwell2020rps12splicing]. In the neurodegeneration
+The reason given for placing this protein beside the channel through which
+messenger RNA enters the ribosome is not a structure
+[@brumwell2020rps12splicing]. Those authors report that a proteomic survey of
+what lies near an initiation factor was enriched for it, and they read that
+enrichment as a position [@brumwell2020rps12splicing]. In the neurodegeneration
 paper the positional statement carries exactly one reference, and that reference
 is the proximity RNA labelling study rather than a structure [@magadi2025rps24].
 From that position those authors suggest the protein may have a hand in which
@@ -294,16 +302,16 @@ position is held here only as its abstract. What that abstract reports is a
 method for labelling RNA by proximity to a peroxidase, and a matched proximity
 proteomic map, applied to translation initiation complexes and stress granules
 [@proximityrnalabeling2019apexseq]. In 2014 the group that reported the tissue
-proportions reported that the end of this protein was not available to them from
-structure [@gupta2014ribosomeomics]. The human ribosome structure they cite did
-not include its carboxy terminus, and the yeast structure they cite was
+proportions also stated that the end of this protein was not available to them
+from structure [@gupta2014ribosomeomics]. The human ribosome structure they cite
+did not include its carboxy terminus, and the yeast structure they cite was
 uninformative because the sequences differ there [@gupta2014ribosomeomics]. The
 terminus is also not strongly conserved [@gupta2014ribosomeomics]. The human
 ribosome structure named in the hypoxia laboratory's discussion cannot be
 checked here either, being held only as its abstract
 [@structureofthehuman2015ribosome]. That abstract reports an average resolution
-of three point six angstroms, reaching two point nine in the most stable
-regions, and names no individual ribosomal protein
+of three point six angstroms, reaching two point nine angstroms where the
+structure is most stable, and it names no individual ribosomal protein
 [@structureofthehuman2015ribosome]. Neither the surface accessibility of this
 protein's variable terminus nor its absence can be read from it
 [@structureofthehuman2015ribosome].
@@ -324,13 +332,13 @@ reported there [@magadi2025rps24].
 
 ### A proposed readout of KRAS inhibition {#sec-rps24-cancer}
 
-The counts come from 135 non-small-cell lung lines in the Cancer Cell Line
-Encyclopedia panel, measured as junction reads [@nam2025rps24kras]. The ex4:ex6
-and ex4:22bp junctions each turned up in over 98 per cent of those lines
-[@nam2025rps24kras]. The muscle-associated ex4:18bp junction turned up in a
-single line [@nam2025rps24kras]. The ex4:3bp junction was counted in 89 lines,
-or 66 per cent, and it is that count the paper qualifies with a 2 per cent
-expression threshold [@nam2025rps24kras].
+One survey counted this gene's junctions across 135 non-small-cell lung lines in
+the Cancer Cell Line Encyclopedia panel, measured as junction reads
+[@nam2025rps24kras]. The ex4:ex6 and ex4:22bp junctions each turned up in over
+98 per cent of those lines [@nam2025rps24kras]. The muscle-associated ex4:18bp
+junction turned up in a single line [@nam2025rps24kras]. The ex4:3bp junction
+was counted in 89 lines, or 66 per cent, and it is that count the paper
+qualifies with a 2 per cent expression threshold [@nam2025rps24kras].
 
 A second arm of the same paper counted combinations rather than junctions. The
 fragment analysis was run by capillary electrophoresis on ten lung cancer lines
@@ -359,11 +367,11 @@ to one of its counts. In ninety-six prostate cDNA samples an extra-long product
 carrying both the 22 and the 18 base pair exons was a major product
 [@brumwell2020rps12splicing]. Those samples were bought in as two commercial
 tumour panels rather than assembled by those authors
-[@brumwell2020rps12splicing]. It was more abundant there than in the cell lines
-the same study used, which is why two separate inclusion indices had to be
-calculated for the one gene [@brumwell2020rps12splicing]. Put side by side, the
-usage of that exon sorts by tissue and by assay, and nothing here says the form
-it makes does not exist.
+[@brumwell2020rps12splicing]. That product was more abundant there than in the
+cell lines the same study used, which is why two separate inclusion indices had
+to be calculated for the one gene [@brumwell2020rps12splicing]. Put side by
+side, the usage of that exon sorts by tissue and by assay, and nothing here says
+the form it makes does not exist.
 
 The two cell-line panels are also less separate than they look. Those authors
 state that the encyclopedia reads behind the lung counts came from Sequence Read
@@ -394,13 +402,13 @@ day ninety mice [@blue2026cltcmicroexon]. The peptide unique to the
 microexon-containing form came out six point four times more abundant in
 skeletal muscle than in ventricle [@blue2026cltcmicroexon]. It accounted for
 about forty-seven per cent of the immunoprecipitated protein in muscle and about
-three per cent in ventricle [@blue2026cltcmicroexon]. Mass spectrometry was the
-only route open to that question. The four possible forms differ by only four
-kilodaltons across a range of one hundred and eighty-eight to one hundred and
-ninety-two, which a blot cannot separate [@blue2026cltcmicroexon]. No commercial
-antibody recognises the new tail [@blue2026cltcmicroexon]. The work therefore
-paired an antibody to the start of the protein with one to the long end that the
-new tail removes [@blue2026cltcmicroexon].
+three per cent in ventricle [@blue2026cltcmicroexon]. The four possible forms
+differ by only four kilodaltons across a range of one hundred and eighty-eight
+to one hundred and ninety-two, which a blot cannot separate
+[@blue2026cltcmicroexon]. No commercial antibody recognises the new tail
+[@blue2026cltcmicroexon]. The work therefore paired an antibody to the start of
+the protein with one to the long end that the new tail removes
+[@blue2026cltcmicroexon].
 
 Inclusion is restricted by species and by tissue. Among the four species tested,
 only mouse and rat skeletal muscle showed the included product, and in those two
@@ -427,10 +435,10 @@ multiples of three. The eighteen-nucleotide exon of the first case is a multiple
 of three, and the transcript lacking it encodes a protein one carboxy-terminal
 lysine shorter [@molecularcharacterization1994mouserps24].
 
-Against the first case, this one supplies one thing the first lacks. The
-identity of an alternative terminus was established on protein taken from
-tissue, by targeted mass spectrometry against standards, and bounded by a
-measured negative. It rests on one paper, and the included form appeared in
-rodent muscle only among the species tested, so it is not the human counterpart
-of the first case. On tissue distribution, regulation and disease, the first
-case remains the better evidenced of the two.
+Against the first case, this one supplies one thing the first lacks. An
+alternative terminus was identified by targeted mass spectrometry on protein
+taken from tissue, against synthetic standards, and one thing that terminus does
+not change was then measured. It rests on one paper, and the included form
+appeared in rodent muscle only among the species tested, so it is not the human
+counterpart of the first case. On tissue distribution, regulation and disease,
+the first case remains the better evidenced of the two.

@@ -1,323 +1,2762 @@
 # From transcript to protein
 
-::: {.callout-warning}
-## First draft
-Written from `research/11-transcript-to-protein.yml` and not yet reviewed by a
-second reader.
-:::
-
 @sec-ends established where isoform differences sit in a transcript. Most sit at
-the start of
-the coding sequence, at the end, or outside the reading frame, rather than in
-the middle.
+the start of the coding sequence, at the end, or outside the reading frame,
+rather than in the middle.
 
-The next question is what such a difference does to the protein.
-Three answers all turn up often: the protein changes at one end, its sequence
-stays the same while the amount made changes, or the transcript yields no
-protein at all.
+The next question is what such a difference does to the protein. Three answers
+all turn up often: the protein changes at one end, its sequence stays the same
+while the amount made changes, or the transcript yields no protein at all.
 
 ## The two protein ends change by different routes {#sec-what-changes}
 
-The mechanism is largely predictable from the region of the protein affected,
-and establishing that took a systematic comparison. Across
-35,082 pairs of annotated human protein isoforms, differences at the beginning
-of the protein came overwhelmingly from the gene starting transcription
-somewhere else. That accounted for 70 per cent of them. Splicing inside the 5'
-UTR accounted for 9 per cent [@murali2025biosurfer].
+The cause of a difference is not the same at the two ends of a protein, and
+establishing that took one systematic comparison. It covered 35,082 pairs of
+protein isoforms taken from the human reference annotation
+[@murali2025biosurfer]. Differences at the start of the protein were attributed
+mostly to the gene starting transcription somewhere else, which accounted for 70
+per cent of them [@murali2025biosurfer]. Splicing within the 5' UTR accounted
+for 9 per cent [@murali2025biosurfer]. Differences at the other end had a
+different dominant cause. There, 72 per cent arose from a shift in reading frame
+caused by splicing or by a retained intron [@murali2025biosurfer].
 
-Differences at the other end of the protein had a different cause. There, 72 per
-cent involved a shift in reading frame, introduced either by a splice or by a
-retained intron [@murali2025biosurfer]. The two ends of a protein are reached by
-different routes.
+Those pairs are drawn from an annotation, so the proportions describe what has
+been annotated. That reading is this book's own, and so is the point that
+follows. The comparison is one analysis by one group. No second study was found,
+in this book's searches of its own corpus, that sorts amino-terminal,
+carboxy-terminal and internal differences by the mechanism behind each.
 
 ![What produces a difference depends on where in the protein the difference
-sits. Proportions are of annotated isoform pairs, so they describe the
-annotation as much as the
-biology.](../figures/mechanism-by-region.svg){#fig-mechanism-region width=100%}
+sits. The proportions are of pairs of protein isoforms taken from the human
+reference annotation.](../figures/mechanism-by-region.svg){#fig-mechanism-region width=100%}
 
-A third mechanism operates between the two ends. A codon can straddle a splice
-junction, with one or two of its bases in the upstream exon and the rest in the
-downstream one. Splicing to a different partner then rebuilds
-that codon from different pieces and changes a single amino acid, without
-inserting or deleting anything. Those authors found this behind 17 per cent of
-internal sequence changes and called the pattern ragged codons
-[@murali2025biosurfer]. A one-residue difference is not the kind of change an
-event-level metric is built to report; @sec-psi gives what that metric does
-measure.
+The same comparison has been run once more, on a proteome predicted from
+long-read sequencing of one human cell line. It showed trends similar to the
+ones these same authors had found in the annotation. The one divergence was that
+a larger share of transcripts were predicted to be destroyed by
+nonsense-mediated decay [@murali2025biosurfer]. That re-run is not an outside
+check, and the reason for saying so sits in the two papers themselves. Those
+authors state that they put the long-read data through a
+proteogenomics pipeline of their own, built in earlier work, and they cite two
+papers for it [@murali2025biosurfer]. The reference entry for the second of
+those, in their own list, is a long-read proteogenomics study published in
+Genome Biology in 2022 [@murali2025biosurfer]. The group that produced the
+long-read proteome shares its last author with the paper that defines and runs
+the comparison [@miller2022longreadproteogenomics]. This book therefore reads
+the re-run as the same analysis extended, and not as corroboration from
+elsewhere.
 
-Running the same comparison on a proteome predicted from long reads of a human
-cell line showed similar trends, with one difference: more of the transcripts
-were predicted to be destroyed rather than translated [@murali2025biosurfer].
-That is a hint about what long reads add to this question, and
-@sec-is-it-translated takes it up.
+A separate analysis of mammalian transcriptomes partitioned the disorder in
+alternative protein sequence by region. Alternative protein sequences carried a
+significantly greater fraction of predicted intrinsically disordered region than
+constitutive sequences did [@shabalina2014proteinends]. Of the disordered
+regions lying within alternative sequence, over 80 per cent fell in the variable
+five-prime and three-prime regions rather than in the core coding sequence
+[@shabalina2014proteinends].
+
+A second line of the same paper puts the regulatory content in the same place.
+Phosphorylation sites determined by experiment were about four-fold more
+numerous in the variable five-prime and three-prime regions of alternative
+protein sequence, 7,419 sites, than in its core coding sequence, 1,851 sites
+[@shabalina2014proteinends]. Those authors say that ratio is consistent with the
+variable regions being four-fold longer, so the count is not by itself an
+enrichment [@shabalina2014proteinends]. The density of those sites was
+significantly higher in the three-prime variable region than in either the
+five-prime one or the alternative core [@shabalina2014proteinends]. The two
+findings are one paper's two lines rather than two corroborations.
+
+A separate survey counted carboxy-terminal variation across the annotation
+directly. A difference was counted within the last 20 residues of an isoform,
+over the Ensembl GRCh38 human protein set of December 2022 [@chu2026cterminal].
+On that basis up to 62.5 per cent of human genes have isoforms bearing more than
+one type of carboxy-terminus, and 22.4 per cent produce five or more distinct
+ones [@chu2026cterminal]. That share of genes cannot be set against the 35,082
+isoform pairs above, which count a different thing.
+
+The same survey measured the length of those differences. Restricted to
+isoforms whose sequences are identical except at the carboxy-terminus, more than
+3,000 human genes encode a pair differing by fewer than 20 amino acids
+[@chu2026cterminal]. More than 1,000 encode a pair differing by fewer than five
+residues [@chu2026cterminal]. No total number of genes bearing such a difference
+is reported, so neither count can be turned into a proportion
+[@chu2026cterminal].
+
+Run over events the annotation had missed, a partition of the same kind answers
+differently. The events were Arabidopsis intron-retention events whose intron
+was held in 15 per cent or more of transcripts, in wild-type or in acinus pinin
+seedlings
+[@reyes2026arabidopsisproteome]. Of the 1,901 unannotated coding-region
+intron-retention events meeting that cut-off, 1,742, or 91.6 per cent, were
+predicted to produce a truncated protein [@reyes2026arabidopsisproteome]. The
+figure for annotated intron-retention events in the Araport11 annotation was 509
+of 1,265, or 40.2 per cent [@reyes2026arabidopsisproteome]. Both are predictions
+from sequence and not protein measurements. The partition at the head of this
+section is therefore a statement about annotated isoforms.
+
+### Ragged codons and tandem acceptors {#sec-one-codon}
+
+Between the two ends, splicing can change exactly one residue. It does so by two
+mechanisms that are easy to mistake for one.
+
+A codon can be split across a splice junction, so that joining different exons
+changes a single amino acid without adding or removing any. The comparison above
+found this behind 17 per cent of internal sequence changes, and those authors
+named the pattern ragged codons [@murali2025biosurfer]. What an event-level metric does
+measure is set out in @sec-psi.
+
+The second mechanism inserts or deletes a codon instead, and it was quantified
+long before the partition above. Splice acceptors carrying the NAGNAG motif have
+two tandem acceptors sitting three bases apart, and they occur in 30 per cent of
+human genes [@nagnag2004proteomeplasticity]. A ragged codon substitutes a
+residue and leaves
+the protein's length alone, while a tandem acceptor adds or removes one. The two
+are neighbouring mechanisms and not one quantity.
+
+A current catalogue counts the motif against a named genome build. It puts the
+mechanism at 13,236 tandem NAGNAG three-prime splice sites in the GRCh38 human
+reference genome [@navid2026nagnagvariants]. That is roughly 5 to 6 per cent of
+all human three-prime splice sites, each able to yield transcript isoforms
+differing by a single codon [@navid2026nagnagvariants]. That work is a preprint,
+and its denominator is splice sites, where the 30 per cent above is a share of
+genes.
+
+How often splicing changes one residue has also been measured from data rather
+than from annotation. Deep RNA-seq across 16 human tissues put tandem NAGNAG
+acceptors at slightly more than 20 per cent of the alternative splicing events
+in coding regions that preserve the reading frame [@bradley2012rnatriplets].
+On that reckoning, single-codon differences are the second most common
+protein-producing splicing event after exon skipping [@bradley2012rnatriplets]. The denominator
+there is frame-preserving events in coding regions, not isoform pairs. So that
+20 per cent and the 17 per cent above are different quantities.
+
+Whether such a difference is regulated is where the figures diverge most, and
+the design is what moves them. Within the protein-coding regions of human genes,
+more than 2,000 NAGNAG events were found whose two isoforms were both expressed
+at 5 per cent or more in at least one of 16 tissues [@bradley2012rnatriplets].
+Of those, 73 per cent showed evidence of tissue-specific regulation
+[@bradley2012rnatriplets]. About 42 per cent were strongly regulated, meaning
+that the isoform ratio moved by at least 25 percentage points between tissues
+[@bradley2012rnatriplets].
+
+The same paper's mouse arm gives smaller figures. In eight mouse tissues only 28
+per cent of alternatively spliced NAGNAGs showed tissue-specific regulation, and
+8 per cent were strongly regulated [@bradley2012rnatriplets]. Those authors put
+the gap down to three properties of the human side of the comparison
+[@bradley2012rnatriplets]. More tissues were sampled, the donors differed more
+from one another genetically, and read coverage varied more
+[@bradley2012rnatriplets]. They also estimated false discovery rates, from
+technical replicates in human and biological replicates in mouse
+[@bradley2012rnatriplets]. Extrapolating to 16 tissues, they put the strongly
+regulated fraction at between 12 and 37 per cent in mammals
+[@bradley2012rnatriplets]. So the regulated share is 73 per cent in human and 28
+per cent in mouse. The strongly regulated share is 42 per cent, 8 per cent, or
+12 to 37 per cent, depending on which arm and which estimate is named.
+
+Conservation tracks regulation for these one-residue differences. Among NAGNAGs alternatively spliced in human, the strongly regulated ones were
+about ten times more likely than the unregulated ones to be alternatively
+spliced in their mouse orthologs [@bradley2012rnatriplets]. The relation held in
+the other direction too [@bradley2012rnatriplets]. Those authors argue that this
+would not be expected if the splicing were selectively neutral
+[@bradley2012rnatriplets].
+
+Whether a one-residue splicing difference means anything has been disputed in
+print. Before that measurement, several groups had argued that tandem acceptor splicing is purely
+stochastic, not evolutionarily conserved and not physiologically relevant
+[@bradley2012rnatriplets]. Studies of selected genes using PCR and capillary
+electrophoresis had reached differing conclusions about whether it is
+tissue-specific at all [@bradley2012rnatriplets]. That account of the
+disagreement is the measuring laboratory's own summary of work it goes on to
+contradict.
+
+A result in a different animal argues against a protein-level explanation. Deep
+sequencing of
+trans-spliced messenger RNAs in the tunicate Ciona intestinalis found
+substantial use of closely spaced alternative trans-splice acceptors
+[@ciona2010transsplicedmrnas]. Those authors read that as showing that the
+prevalence of three-nucleotide tandem acceptor events is driven by spliceosomal
+mechanism, rather than by nonsense-mediated decay or by selection at the protein
+level [@ciona2010transsplicedmrnas]. That is trans-splicing in a tunicate, read
+here from an abstract, and what it sequenced was messenger RNA.
+
+A one-residue difference can be seen directly in protein, at least where the
+proteome is searched deeply enough. Unique peptides from an aggregated
+Arabidopsis proteome supported the translation of distinct spliced isoforms
+[@reyes2026arabidopsisproteome]. Among the events so captured was an alternative
+three-prime splice site in EIF2 BETA that inserts one extra glutamine
+[@reyes2026arabidopsisproteome]. That event adds a codon rather than rebuilding
+one, so it does not demonstrate the ragged codon at the protein level.
+
+### Alternative segments are predicted disordered {#sec-alt-disorder}
+
+The sequence an alternative segment adds or removes is predicted to be less
+structured than constitutive sequence. Almost all of that evidence is
+prediction, and the exception is the oldest study.
+
+One set of 46 differentially spliced human genes was assembled from proteins
+with experimentally characterised structured and disordered segments
+[@altsplicing2006disorder]. Of the 75 alternatively spliced fragments in them,
+81 per cent fell in regions that were fully or partially disordered, 57 per cent
+and 24 per cent respectively [@altsplicing2006disorder]. A predicted analysis of
+558 SwissProt proteins carrying 1,266 alternatively spliced fragments agreed
+[@altsplicing2006disorder]. Those figures were read here from that paper's
+abstract, and the denominator in each is fragments rather than genes.
+
+Comparing exon classes rather than whole isoforms gives firmer denominators and
+the same direction. Of the 1,426 segments encoded by tissue-specific cassette
+exons, 31 per cent had more than half their residues in predicted disordered
+regions [@buljan2012tissuespecific]. The comparable figures were 22 per cent of
+the 13,755 segments encoded by other cassette exons, and 16 per cent of the
+137,046 encoded by constitutive exons [@buljan2012tissuespecific]. Within the
+same genes the tissue-specific exons still led the others, 31 per cent against
+21 per cent [@buljan2012tissuespecific].
+
+The sequence in those segments is not free to drift. At the protein level both
+the disordered regions and the predicted binding motifs within tissue-specific
+exons showed higher conservation than their counterparts in other cassette exons
+[@buljan2012tissuespecific]. Within a tissue-specific segment, the residues
+forming a binding motif were more conserved than the rest of the segment
+[@buljan2012tissuespecific].
+
+A shifted reading frame points the same way, in a set chosen for the purpose.
+One set of 67 human genes was picked for carrying a dual-coding region of at
+least 75 nucleotides [@dualcoding2010disorder]. For plus-one shifts, predicted
+disorder averaged 47.2 per cent in the ancestral frame against 58.2 per cent in
+the derived frame [@dualcoding2010disorder]. For minus-one shifts the figures
+were 16.7 per cent against 56.3 per cent, where the average for human proteins
+is about 30 per cent [@dualcoding2010disorder]. In that set the shifted frame
+encoded a mostly disordered segment, meaning more than half its residues
+predicted disordered, in 39 of 62 cases [@dualcoding2010disorder]. Those authors
+take that as evidence that such products can exist and function without a folded
+structure [@dualcoding2010disorder]. The 67 genes and the 62 cases are the two
+denominators that abstract gives, and they are not interchangeable.
+
+One further comparison, read as a preprint, puts the difference in residues.
+Alternative isoforms are predicted to be more disordered than the reference
+isoforms of the same genes [@lambourne2025tfisoforms]. The median was 57 per
+cent of residues in intrinsically disordered regions, against 50 per cent for
+reference isoforms [@lambourne2025tfisoforms].
+
+The conservation result above is for segments encoded by tissue-specific cassette
+exons, which are internal segments. Nothing among the studies this section cites
+measures conservation for a tail read out of a shifted frame.
+@sec-frameshift-tails gives what has been measured on those tails instead.
+
+### An alternative tail and what it costs {#sec-frameshift-tails}
+
+A tail can also be read out of a shifted frame, which turns sequence annotated
+as untranslated into protein. How many loci can do that has been counted in
+mouse against a stated threshold. The criterion was that skipping the
+penultimate exon shift the frame and add at least 20 new amino acids, at least
+10 of them read out of sequence annotated as three-prime untranslated region
+[@preussner2020utrcoding]. That identified 3,233 transcripts from 2,860 gene
+loci, which those authors give as more than 10 per cent of all protein-coding
+genes [@preussner2020utrcoding]. The count is of loci where such a tail is
+possible under that criterion, so a shorter threshold would give a different
+number.
+
+The events are not hypothetical, and most of them were not in the annotation. Of
+the 3,233 penultimate exons identified, 2,152, or 66.6 per cent, were not fully
+included in at least one of 22 mouse tissues in public RNA-seq
+[@preussner2020utrcoding]. Not fully included here means a percent-spliced-in
+below 90 [@preussner2020utrcoding]. Of those 2,152 events, 1,844, or 85.7 per
+cent, had not been annotated before [@preussner2020utrcoding]. The second figure
+is a share of the events found skipped, and not of the 3,233 exons or the 2,860
+loci.
+
+The tails do reach protein, and the evidence is peptides from tissue. Mass
+spectrometry of mouse brain lysate found 705 separate peptides, drawn from 482
+separate transcripts, out of the 7,887 tryptic peptides such tails could in
+principle yield [@preussner2020utrcoding]. Of those peptides 461 belong to one
+isoform alone, which fixes the identity of 380 frameshifted forms
+[@preussner2020utrcoding]. Those authors expect the true number to be well above
+this, since peptides of similar mass from more plentiful proteins hide them
+[@preussner2020utrcoding].
+
+What the new tail costs the protein depends on what it is made of. The tails
+read out of three-prime untranslated sequence were enriched in proline
+[@preussner2020utrcoding]. They were also predicted to carry more unstructured
+sequence than the canonical tails they replace, markedly more for the subset
+whose proline content rose most [@preussner2020utrcoding]. In all cases tested,
+those authors report, the extension caused proteasome-dependent destabilisation
+and strongly reduced basal expression while messenger RNA expression was not
+decreased [@preussner2020utrcoding]. A proline-free version of the alternative
+U2AF26 tail was significantly stabilised [@preussner2020utrcoding].
+
+At scale the shortened life held only for the proline-rich subset. Of 564 mouse
+gene loci whose penultimate exon was detectably skipped in 3T3 cells, protein
+half-life was available for 192 [@preussner2020utrcoding]. Those 192 were not
+generally less stable than all 3,573 proteins measured in that dataset
+[@preussner2020utrcoding]. Among the subgroups, only the 80 whose alternative
+frame raised proline content were significantly less stable than all the
+expressed genes [@preussner2020utrcoding]. The 36 whose alternative frame
+lowered it were not [@preussner2020utrcoding]. That comparison is against the
+expressed genes at large rather than between the 80 and the 36. The half-life
+readout also holds no way of telling one of the two protein forms from the
+other, so what it reports is the durability of the gene's whole protein output
+[@preussner2020utrcoding].
+
+A tail read out of a shifted frame is a change in sequence before it is anything
+else. What none of the work above establishes is a function for the new
+terminus, or the loss of one.
+
+A neighbouring question has been asked about isoforms differing only in their
+carboxy-terminal residues, and the answer runs in both directions. Of 11 genes tested beyond the
+known SMN2 case, 7 had isoforms with distinct protein half-lives
+[@chu2026cterminal]. Among ten genes with programmed stop-codon readthrough, the
+readthrough form differed in stability from the canonical form in six
+[@chu2026cterminal]. It was in some of those cases more stable and in others
+less [@chu2026cterminal].
+
+Whether such a terminus looks destabilising turns on the comparator. An earlier
+survey had judged readthrough tails suppressive by comparing a reporter carrying
+the tail with the bare reporter [@chu2026cterminal]. These authors instead
+compared the readthrough tail with the gene's own wild-type tail
+[@chu2026cterminal]. The wild-type tail reduced reporter levels too, more
+strongly than the readthrough tail for some genes and less strongly for others
+[@chu2026cterminal]. Both of those comparisons are of reporter constructs.
+
+These two bodies of work are not two answers to one question. One measures
+extensions read out of three-prime untranslated sequence after a penultimate
+exon is skipped. The other measures isoforms differing only in their last
+residues, programmed readthrough among them. @sec-alt-disorder gives the
+disorder predictions for segments read out of a shifted frame.
 
 ## Differences that touch no amino acid {#sec-utr-only}
 
-An isoform pair can differ in no amino acid whatsoever. This is the common case,
-and the regulatory consequences are real but smaller and less consistent than
-the literature's enthusiasm suggests.
+An isoform pair can differ in no amino acid at all. The two transcripts carry
+the same open reading frame, and what separates them sits in the untranslated
+sequence ahead of it or behind it. A leader can set which start codon the
+ribosome reaches, and so which protein a gene makes. Whether a difference of
+that kind also changes how much protein a gene makes is the question the
+sections below take up. A record that answers one of those questions has not
+answered the other. The leader comes first here, because what moves is the
+identity of the product.
 
-### The five-prime leader
+The length of a 5' UTR, and not only its sequence content, determines which
+start codon the ribosome uses. A change confined to untranslated sequence can
+therefore change the protein that is made [@ly2026utrlength]. The start site
+sets the leader's length, so moving the start site changes the ratio of the two
+protein forms a gene makes, with the coding sequence untouched
+[@ly2026utrlength]. The effect came out of earlier reporter work. That paper's
+introduction credits Kozak with showing that cutting a reporter message's leader
+below 30 nucleotides encourages the ribosome to slide past the first start codon
+[@ly2026utrlength]. The work it cites is from 1991 and from 2022
+[@ly2026utrlength]. Its own open question is whether transcripts in living cells
+make use of the effect [@ly2026utrlength].
 
-Start-site choice changes the length of the untranslated leader, and the leader
-affects how efficiently a ribosome gets going. Measured directly in mouse
-fibroblasts by separating isoforms with different start sites and asking how
-many ribosomes each carried, 4,153 of 9,951 expressed genes initiated at more
-than one site. Of those, 745 translated their isoforms at detectably different
-rates [@wang2016alttss]. The direction was consistent: the isoform with the
-longer leader was generally translated less well. Sequence features inside the
-leaders explained over half the variance in that difference, which leaves a
-substantial remainder unexplained [@wang2016alttss].
+The same mechanism turns up in inherited disease. A deletion inside the VHL
+untranslated leader was found to push translation toward the shorter of that
+gene's two protein forms [@ly2026utrlength]. A variant confined to an
+untranslated region shifted the balance between two proteins, and a pipeline
+filtering variants down to the coding sequence would have discarded it.
+@sec-vus covers how RNA evidence enters clinical variant interpretation.
 
-One result undercuts the premise of this section. The length of the leader can
-set which protein is made as well as how much, by controlling which start codon
-the ribosome uses. A very short
-leader lets the ribosome slide past the first available start codon, so the
-shorter protein form is the one produced [@ly2026utrlength]. Because start-site
-choice sets leader length, moving the start site shifts the ratio between two
-protein forms without altering a single base of coding sequence
-[@ly2026utrlength].
+### Leader length sets which start codon is used {#sec-leader-sets-protein}
 
-That mechanism reaches inherited disease, and a deletion inside the VHL leader
-was found to push translation toward the shorter of that gene's two protein
-forms [@ly2026utrlength]. A variant in an untranslated region changed a protein,
-and any pipeline that filters variants to the coding sequence would discard it.
-@sec-vus covers how clinical interpretation handles variants that act through
-splicing.
+At three genes, altering the length of the leader alone moved initiation between
+two start codons. At two of the three it moved output between two proteins that
+go to different places. At AKR7A2 the native 20-nucleotide leader produced both
+a mitochondrial and a cytosolic protein from one messenger RNA
+[@ly2026utrlength]. Lengthening that leader to 40 nucleotides gave the
+mitochondrial protein alone, and mutating the first start codon removed the
+mitochondrial protein [@ly2026utrlength]. The two destinations are tied to the
+two start codons [@ly2026utrlength].
 
-### The three-prime tail
+ALDH9A1, whose annotated leader is four nucleotides, behaved the same way. Its
+native messenger made both a mitochondrial and a cytosolic protein
+[@ly2026utrlength]. Lengthening that leader to 40 nucleotides pushed output
+toward the mitochondrial form, and shortening it further pushed output the other
+way [@ly2026utrlength]. Strengthening the weak context of the first start codon
+also favoured the mitochondrial one [@ly2026utrlength]. Both changes acted on
+which of the two proteins was made. Alternative transcription can work in the
+lengthening direction too, and an alternative start site extends the ALDH9A1
+leader from 4 to 28 nucleotides [@ly2026utrlength]. The longer-leader messenger
+initiated more at the first start codon and raised the share of the
+mitochondrial protein [@ly2026utrlength].
 
-The three-prime untranslated region is where the field most often asserts
-consequence and most often disagrees about it.
+GUK1 shows the effect with the coding sequence held entirely fixed. The
+annotated transcript has a 28-nucleotide leader and an alternative start site
+gives a 2-nucleotide leader, with the open reading frame identical in both
+[@ly2026utrlength]. A reporter carrying each leader in turn showed more
+ribosomes sliding past the first start codon with the 2-nucleotide leader
+[@ly2026utrlength]. What was measured there is which start codon the ribosome
+used.
 
-Measured genome-wide in one mouse cell line, the choice between a near and a far
-polyadenylation site did very little. Isoforms using the far site were slightly
-less stable and slightly better translated, the effects ran in opposite
-directions, and the strongest element found was the microRNA site, associated
-with 32 per cent repression of stability against only 4 per cent of translation
-[@spies2013utrisoform]. The authors' own summary was that in those cells
-alternative tails mattered less than other parts of the transcript, because the
-two isoforms of a gene behaved alike [@spies2013utrisoform].
+Those authors state that the pattern is consistent with ribosomes sliding past
+the first start codon. They also state that a structural model predicts the same
+thing [@ly2026utrlength]. In that model the ribosome engages the message so that
+the first forty to fifty nucleotides are a blind spot [@ly2026utrlength]. Which
+of the two operates is, by their own account, unsettled [@ly2026utrlength]. The
+way such experiments are usually built destroys the effect as well. The
+doxycycline-inducible promoter those authors used appends about 78 nucleotides
+to the leader, which abolished the effect at AKR7A2 and at ALDH9A1
+[@ly2026utrlength]. Plasmid and transgene systems can therefore report the wrong
+start codon, and those authors treat in vitro transcribed messenger RNA with a
+defined end as the safer assay [@ly2026utrlength].
 
-One gene studied closely gave the opposite answer, and in the opposite direction
-from the obvious prediction. PTEN transcripts carrying the longest tails, and
-therefore the most microRNA sites, were the stable ones, resisted silencing, and
-supplied most of the protein [@thivierge2018ptenapa]. Those authors drew a
-methodological conclusion from it. A microRNA site validated in a gene's
-untranslated region may not act on the isoforms that actually carry that gene's
-output [@thivierge2018ptenapa].
+Two counts describe how far the mechanism reaches, and they are not a fraction
+of each other. Start-site ribosome profiling identified at least 75 human genes
+that have a short leader and make more than one translational isoform
+[@ly2026utrlength]. Annotation lists 2,899 genes carrying at least one
+short-leader messenger RNA. Those authors say plainly that they could not test
+the rest, because not all of them are expressed in the single cell line they
+profiled [@ly2026utrlength]. Across a panel of nine cell lines the ratio of
+long-leader to short-leader transcript varied by 48-fold at ALDH9A1 and by
+31-fold at GUK1 [@ly2026utrlength]. That is a difference in transcript and not
+in protein. Mining ClinVar for alleles predicted to change leader length
+returned 988 across 519 genes [@ly2026utrlength].
 
-A third result suggests when the choice matters, though it does not settle the
-disagreement. Arsenic exposure shortened tails across the transcriptome by two
-separate routes, a shift toward the near site during the stress and selective
-destruction of the long forms during recovery [@zheng2018stressapa]. TIA1 binds
-uracil-rich stretches that exist only in the extended part of the tail, and that
-binding correlates with stress granule association and with decay of the long
-forms [@zheng2018stressapa]. The consequence inverts the usual intuition about
-regulatory elements. Carrying fewer of them is protective, because a transcript
-that had already switched to the near site survived the clean-up
+Complement factor D is the contrast rather than another instance. Its two start
+codons send the protein to different places, the annotated one to the Golgi and
+the downstream one to the cytosol and nucleus [@ly2026utrlength]. The annotated
+transcript makes only the Golgi form, and a separate downstream transcription
+start site deletes the annotated start codon altogether and forces the truncated
+form [@ly2026utrlength]. Deleting a start codon removes coding sequence, so that
+difference is not confined to the leader. Immunoprecipitation with quantitative
+mass spectrometry also recovered only two secretory-pathway partners for the
+annotated form, and a broad network for the truncated one [@ly2026utrlength].
+Mapping transcription start sites by cap analysis in HeLa cells found 81,079
+sites, with 86 per cent of genes, 7,714 of 8,314, using more than one
+[@ly2026utrlength]. Of those sites, 8,468 lay downstream of the gene's annotated
+start codon, which those authors predict would force production of a shortened
+protein [@ly2026utrlength].
+
+### The measured strength of a start codon's context {#sec-start-codon-context}
+
+The strength of a start codon's surrounding sequence has been measured
+exhaustively. A reporter library covered all 65,536 variants of the eight
+positions around the start codon, the six bases immediately before the AUG and
+the two immediately after it. It was sorted by fluorescence and sequenced
+[@noderer2014facsseq]. Interactions between neighbouring positions mattered
+beyond anything a single consensus motif could express [@noderer2014facsseq].
+
+A scanning model built on those measured context strengths paired each annotated
+start codon with the nearest in-frame AUG downstream of it. It predicted 1,341
+human genes in which a downstream start codon would be used at least half as
+often as the annotated one [@noderer2014facsseq]. Of those, 1,023 fell between a
+half and parity and 318 sat at parity or above [@noderer2014facsseq]. Each
+figure counts the genes that met a threshold of predicted usage. The predictions
+were then checked against initiation mapped by ribosome footprints in mouse
+embryonic stem cells, over 980 transcripts that passed the filters
+[@noderer2014facsseq]. Of the transcripts predicted to initiate downstream at
+least as often as at the annotated start, 93 per cent showed footprint evidence
+of it [@noderer2014facsseq]. The older rule of thumb, which rests on two
+positions of the context, gave 63 per cent [@noderer2014facsseq].
+
+Reporters were built from ten human genes whose annotated start codon sits in a
+weak context that is itself conserved. All of them initiated more productively
+at the next AUG downstream than at the annotated start, and at CMPK1 initiation
+at the annotated start was below detection [@benitezcantos2020downstream].
+Putting the annotated codon into a strong context then failed to stop initiation
+at the downstream codon in eight of those ten genes
+[@benitezcantos2020downstream]. ISL2 and LIMK1 were the two where it worked
+[@benitezcantos2020downstream]. At CMPK1 initiation stayed predominantly
+downstream even in a perfect context [@benitezcantos2020downstream]. Those
+authors read that as evidence that something besides the immediate context can
+override it [@benitezcantos2020downstream].
+
+Switching the annotated start of the LIMK1 and ISL2 cassettes into a strong
+context changed where the reporter protein ended up, though not equally at the
+two genes [@benitezcantos2020downstream]. LIMK1 product from the optimised
+construct gathered at cell contacts and the cell edge and sat with F-actin. The
+wild-type LIMK1 product was spread evenly through the cytosol
+[@benitezcantos2020downstream]. At ISL2 the only change was that less of the
+signal sat in the nucleus relative to the cytosol
+[@benitezcantos2020downstream]. Those authors offer that as support for an idea
+rather than as a demonstration of it [@benitezcantos2020downstream]. The idea is
+that proteoforms begun at different start codons can be directed to different
+compartments [@benitezcantos2020downstream].
+
+The arrangement of these codons is not uniform across the genome. Among human
+messenger RNAs in the weakest measured tenth of start-codon contexts, the next
+in-frame AUG lies closer to the annotated start than it does in the strongest
+tenth, and it sits in a stronger context [@benitezcantos2020downstream]. No such
+pattern holds for out-of-frame downstream AUGs [@benitezcantos2020downstream].
+
+An element in the leader can also act on one protein form and leave the others
+alone. A short reading frame encoding three amino acids begins 186 nucleotides
+upstream of the main start codon of VEGF-A, and is conserved between species
+[@bastide2008vegfuorf]. It decides which VEGF-A protein is made
+[@bastide2008vegfuorf]. Destroying its start codon raised AUG-initiated
+translation of the VEGF 121 form and left the 165 and 189 forms untouched
+[@bastide2008vegfuorf]. A minigene that had to be spliced first gave the same
+answer as the cDNA constructs [@bastide2008vegfuorf]. That upstream frame lies
+inside one of the internal ribosome entry sites of the leader, and is itself
+translated mostly without a cap [@bastide2008vegfuorf].
+
+### Leader features track translation efficiency {#sec-leader-efficiency}
+
+Choosing between two start sites gives two isoforms of one gene with a
+distinguishing stretch of leader [@wang2016alttss]. Measuring how hard each
+start-site isoform was being translated in mouse fibroblasts found 4,153 of
+9,951 expressed genes initiating at more than one site [@wang2016alttss]. Of
+those genes, 745 translated their isoforms at detectably different rates
+[@wang2016alttss]. The direction of the difference was consistent. The isoform
+carrying the longer untranslated leader was generally the one translated less
+efficiently [@wang2016alttss].
+
+Among mouse fibroblast gene pairs whose longer start-site isoform was
+translated less efficiently, an upstream open reading frame sat in the leader
+segment that distinguishes the two isoforms in 85.5 per cent of cases
+[@wang2016alttss]. The comparison was with the remaining pairs in the same
+data, where the figure was 30.2 per cent [@wang2016alttss]. The shortfall
+deepened as the number of such reading frames rose [@wang2016alttss]. The
+repression was confined to canonical start codons. Upstream reading frames
+beginning at AUG and out-of-frame upstream AUGs depressed the main frame, and
+in-frame upstream AUGs did not [@wang2016alttss]. Upstream frames beginning at
+CUG, GUG or UUG had no detectable effect at all [@wang2016alttss]. Those codons
+accounted for more of the upstream initiation the footprints found
+[@wang2016alttss].
+
+Structure in the leader pointed the same way. The feature was a stable fold in
+the first fifty nucleotides after the start site, present in only one of a
+gene's two isoforms [@wang2016alttss]. The isoform carrying it was translated
+less well [@wang2016alttss]. A fold further from the cap had a much weaker
+association [@wang2016alttss]. The features were then ranked as single
+predictors of how differently two start-site isoforms of a gene were translated
+[@wang2016alttss]. The count of upstream reading frames explained 35.5 per cent
+of the variance, and the difference in leader length 35.1 per cent
+[@wang2016alttss]. Out-of-frame upstream AUGs managed 3.7 per cent and cap-
+proximal structure 3.5 per cent [@wang2016alttss]. All the features together
+reached 57 per cent on the training pairs, but only 45 per cent on average on
+held-out pairs [@wang2016alttss]. The lower figure is the one measured on pairs
+the model had not been fitted to, and it leaves the rest of the difference
+between two isoforms unexplained.
+
+Every leader feature that study identified acted to repress rather than to
+enhance [@wang2016alttss]. Those authors stated that the work was done in fast-
+growing fibroblasts [@wang2016alttss]. Whether the result generalises they left
+to later work in other cell types and conditions [@wang2016alttss]. They also
+checked the other end of the transcript. Splitting the multi-start genes by
+whether they also had one or several poly(A) sites gave 1,841 single-site and
+1,767 multi-site genes [@wang2016alttss]. A similar share of each, 353 and 289,
+showed significantly different translation between their start-site isoforms
+[@wang2016alttss]. Every figure above comes from how leader features and
+translation rates line up across gene pairs in one cell type, and none of them
+measures protein.
+
+### One system where the tail outweighed the leader {#sec-tail-against-leader}
+
+The sharpest result in the other direction comes from one human study. Except
+where another study is named, everything in this part is that one study's, so
+its findings are not separate confirmations of one another. Transcript isoforms
+were separated by how many ribosomes they carried, by fractionating a polysome
+profile and reconstructing the isoforms in each fraction [@floor2016tripseq].
+In a human cell line, with the isoforms resolved by a different method, the
+leader features ran the other way [@floor2016tripseq]. There was no significant
+relationship between leader length and ribosome loading [@floor2016tripseq].
+Predicted structure at the cap was higher, not lower, in the better-loaded
+isoform of a gene [@floor2016tripseq]. Upstream reading frames behaved
+inconsistently in that dataset as well. Ones starting at AUG were enriched
+among both the best and the worst loaded isoform clusters [@floor2016tripseq].
+Ones starting at other codons were enriched only among well-loaded isoforms
+[@floor2016tripseq]. Those authors called the pattern complex and idiosyncratic
+[@floor2016tripseq].
+
+The two sets of leader results are not two values of one quantity. One ranks
+leader features against a difference in translation efficiency between start-
+site isoforms of a mouse gene. The other ranks them against ribosome loading on
+isoforms reconstructed from polysome fractions of a human line.
+
+In those human cells the tail carried the strongest signal rather than the
+leader [@floor2016tripseq]. The poorly loaded isoforms had a mean three-prime
+untranslated region of 1,551 nucleotides, against 982 for the well-loaded ones
+[@floor2016tripseq]. Each feature was tested over a set of between 569 and
+6,491 same-gene isoform pairs [@floor2016tripseq]. AU-rich elements, and sites
+for microRNAs actually expressed in that cell line, were enriched in the poorly
+loaded isoform too [@floor2016tripseq].
+
+A panel of five-prime and three-prime untranslated regions taken from those
+isoforms controlled protein production from an unrelated gene in cells over a
+hundred-fold range [@floor2016tripseq]. Two of four tested pairs of three-prime
+untranslated regions, grafted onto an unrelated reporter, reproduced the
+difference seen in the sequencing data [@floor2016tripseq]. The two that did
+differed by factors of 35 and 44, for NAB1 and RICTOR [@floor2016tripseq]. The
+other two pairs also differed by about two kilobases each, yet gave protein
+output that could not be told apart [@floor2016tripseq]. Four pairs is a small
+test, and within it length alone did not decide the outcome.
+
+The same reporters then separated the two ends of the transcript. Tested in
+five cell lines, luciferase output from the leader reporters was alike in kind
+across all six conditions [@floor2016tripseq]. The one stated exception was a
+narrowed gap between the two RICTOR leaders [@floor2016tripseq]. Output from
+the tail reporters varied considerably between those cell lines
+[@floor2016tripseq]. Those authors attribute that to microRNAs and other tail-
+binding factors differing between cell types, where initiation factors are
+uniformly abundant [@floor2016tripseq]. The five-prime regions that exerted
+robust control between cell lines were a selected subset of that panel, while
+the three-prime regions could confer cell-type-specific expression
+[@floor2016tripseq].
+
+Wang and colleagues addressed the conflict head on [@wang2016alttss]. The
+polysome-profiling study's conclusion that the tail dominates agreed with
+neither their own mouse fibroblast result nor the earlier fibroblast survey of
+tails [@wang2016alttss]. They noted that the cell types differ
+[@wang2016alttss]. They judged the likelier cause to be how the isoforms were
+quantified [@wang2016alttss]. The two fibroblast studies measured isoform
+abundance directly from the transcript ends, where the polysome study inferred
+isoforms computationally [@wang2016alttss]. That explanation comes from one of
+the laboratories whose results are in dispute.
+
+### The tail choice does little genome-wide {#sec-tail-genomewide}
+
+Measured genome-wide in one mouse cell line, the choice between a near and a
+far polyadenylation site shifted stability and translation only slightly, and
+in opposite directions [@spies2013utrisoform]. Significant stability
+differences between a gene's near and far isoforms turned up for 318 genes
+favouring the near isoform and 215 favouring the far one
+[@spies2013utrisoform]. The median half-life of near isoforms exceeded that of
+far isoforms by only 7.5 per cent [@spies2013utrisoform]. The half-lives of a
+gene's two isoforms correlated at a Spearman coefficient of 0.74 overall, and
+0.80 among the better-expressed half [@spies2013utrisoform].
+
+Translation ran the opposite way and was smaller still. Far isoforms were
+significantly better translated across 4,298 tandem pairs, and across the 851
+most highly expressed of them [@spies2013utrisoform]. Median translation rates
+for near and far isoforms differed by less than 3 per cent
+[@spies2013utrisoform].
+
+Those authors put the share of genes affected at roughly 15 per cent of tandem-
+tail genes with significantly different stabilities [@spies2013utrisoform].
+They said that the large consequences reported for selected genes in particular
+contexts are real, but are not the norm in those fibroblasts
+[@spies2013utrisoform]. Within the same data the element of greatest implied
+influence was the microRNA complementary site [@spies2013utrisoform]. Its
+presence went with 32 per cent repression at the level of stability, and 4 per
+cent at the level of translation [@spies2013utrisoform]. That influence is
+inferred from the range of alternative tails rather than measured one element
+at a time [@spies2013utrisoform].
+
+The negative arrives with an argument for taking it seriously. Those authors
+argued that it is not a failure of detection [@spies2013utrisoform]. It rests
+on the measured correlation between the half-lives of a gene's two isoforms,
+they say, rather than on an absence of signal [@spies2013utrisoform]. Any
+imperfection in the method, they argued, would have made the two isoforms look
+less alike [@spies2013utrisoform]. On their account that would have overstated
+rather than understated the consequence of the choice [@spies2013utrisoform].
+
+They then extrapolated from a structural fact about the tails themselves. Less
+than 35 per cent of three-prime untranslated region sequence in those cells is
+shared across all of a gene's tandem isoforms [@spies2013utrisoform]. They saw
+no reason to think regulatory elements concentrate in the shared part
+[@spies2013utrisoform]. On that premise the small effect of the unshared part
+implied something larger [@spies2013utrisoform]. Most control of stability and
+translation in those cells would then sit in the leader or the coding sequence
+instead [@spies2013utrisoform]. That is an inference from the measurement
+rather than a second measurement. Their own summary of the measurement was
+deflationary in the same direction. In that cell type the part played by three-
+prime untranslated sequence, where it differs between a gene's isoforms, was
+small beside the contribution of other regions of the transcript
+[@spies2013utrisoform]. The reason they give is that both decay rate and
+translation rate came out highly correlated between a gene's near-site and far-
+site isoforms [@spies2013utrisoform].
+
+The same paper also set its result against the two earlier reports it
+contradicted. At both of the two genes it shared with the earlier human report
+the near isoform was better translated [@spies2013utrisoform]. Those authors
+call that agreement in kind [@spies2013utrisoform]. Only one of the two also
+had the more stable near isoform [@spies2013utrisoform]. Agreement with the
+earlier lymphocyte report was poor for four of the five genes the two had in
+common [@spies2013utrisoform]. They attributed the mismatch to the cell types,
+fibroblasts against primary lymphocytes [@spies2013utrisoform]. They raised the
+possibility too that the human and mouse versions of a gene are regulated
+differently [@spies2013utrisoform]. Two genes and five genes are what those two
+comparisons rest on.
+
+One further measurement at scale belongs here only with its own scope attached.
+Naive and activated T cells from mouse and human were measured by three-prime
+end sequencing together with quantitative mass spectrometry
+[@shortening2014tcells]. The shortening of three-prime untranslated regions
+there was generally not matched by a corresponding change in messenger RNA or
+protein level [@shortening2014tcells]. The shortening itself was conserved
+between the two species, but the particular isoforms were not
+[@shortening2014tcells]. Orthologous genes did not express similar mixtures of
+them [@shortening2014tcells]. Those are T cells of two species, not the one
+mouse cell line measured above, and the two do not form one series.
+
+### Reporters and endogenous loci disagree {#sec-tail-reporter}
+
+Two kinds of experiment ask what a three-prime tail does, and they sit on
+different rungs. One puts the tail into a reporter, where the tail varies and
+the rest of the message belongs to the construct. The other removes the tail
+from the gene's own copy. At TP53 one study did both, and the two answers did
+not agree.
+
+The tail did repress when it was tested on its own. An isolated TP53
+three-prime untranslated region repressed a reporter, reproducing the earlier
+literature [@mitschka2021p53utr]. That repression vanished once the TP53 coding
+region was present in the same messenger RNA [@mitschka2021p53utr]. Those
+authors note that most studies test untranslated regions in isolation, so how
+often this masking happens is unknown [@mitschka2021p53utr].
+
+Deleting the region at the endogenous locus found nothing. The deletion removed
+1,048 nucleotides, 88 per cent of the region and almost every previously
+reported site for microRNAs, long non-coding RNAs and RNA-binding proteins
+[@mitschka2021p53utr]. TP53 messenger RNA level was unchanged and its half-life
+was unchanged [@mitschka2021p53utr]. p53 protein level was unchanged as well,
+and labelling newly made protein directly showed no difference in synthesis
+[@mitschka2021p53utr].
+
+The absence then held under stress and in an animal, which is a third rung
+rather than a repeat of the second. p53 protein rose to the same extent in
+edited and control cells after etoposide, fluorouracil or ultraviolet light
+[@mitschka2021p53utr]. Mice carrying a smaller analogous deletion, 295
+nucleotides of the Trp53 tail against the 1,048 removed from the human locus,
+were viable and fertile [@mitschka2021p53utr]. Those mice showed no difference
+in Trp53 messenger RNA across ten tissues. They raised p53 and its target p21
+normally in spleen, liver and colon after whole-body irradiation
+[@mitschka2021p53utr].
+
+Those authors put a bound on their own negative result. Although the conditions
+they tested were close to those of the earlier work, they cannot rule out that
+the three-prime untranslated region does regulate expression in some cell types
+or under some conditions [@mitschka2021p53utr]. That bound belongs beside both
+nulls above. They also report that this is not the only published case of its
+kind. They point to a study which removed three-prime untranslated sequence
+from the endogenous copies of several cytokine genes, and which on their
+account likewise found reporter assays disagreeing with expression in the
+native setting [@mitschka2021p53utr]. That is their account of another paper,
+so it is not a second confirmation, and the cytokine finding itself is not
+reported here.
+
+One study drew a methodological conclusion from a result of its own at a single
+gene. A validated microRNA site in a gene's untranslated region may not act on
+the isoforms that actually carry the gene's output [@thivierge2018ptenapa].
+
+### Three genes point in two directions {#sec-tail-endogenous}
+
+Gene by gene, the effect of a tail on how much protein a gene makes does not
+point one way.
+
+At mouse Pten the longer transcripts carry several validated microRNA sites,
+and they resisted silencing, were the more stable, and accounted for most PTEN
+protein output [@thivierge2018ptenapa]. In a decay time course in NMuMG cells
+the 3.3 kb and the 5.5/6.1 kb tails had statistically indistinguishable
+half-lives of 258 and 254 minutes, against 186 minutes for the 300 nucleotide
+tail [@thivierge2018ptenapa]. The two larger size classes come out level, so no
+one tail length here was the most stable. Those two readouts, decay and share
+of output, are measurements of the transcripts the cells already make.
+
+At SERPINA1 the answer runs the other way, and the tail itself was changed.
+Mutating the near poly(A) signal at the endogenous locus in a liver cell line
+raised SERPINA1 messenger RNA, yet it sharply lowered alpha-1-antitrypsin
+protein inside the cell and in the medium [@serpina12025stressapa]. The
+long-tailed transcript therefore yielded less protein per message. Those
+figures were read from a preprint.
+
+Cebpg points the same way as SERPINA1. Removing about 500 base pairs covering
+the proximal poly(A) signal of Cebpg, in mouse fibroblasts with hyperactive
+mTOR, forced the transcript onto the distal site [@chang2018intmap].
+C/EBP-gamma protein fell significantly, while Cebpg messenger RNA fell by only
+about 20 per cent [@chang2018intmap].
+
+The long-tailed Cebpg transcript was the poorly translated one. In the
+mTOR-hyperactive cells the short-tail transcripts were concentrated in polysome
+fractions while the long-tail transcripts spread almost evenly across them
+[@chang2018intmap]. In
+the deletion clone the heavier polysome fractions lost most of their Cebpg
+[@chang2018intmap].
+
+Forcing the long tail made those cells more vulnerable, but only to some
+stresses. The deletion clones died more than controls under tunicamycin or
+kifunensine, the only two of the five stressors for which a difference between
+the genotypes is reported at all [@chang2018intmap]. Brefeldin A, a calcium
+ionophore and thapsigargin are reported only as raising death above mock
+treatment in control and deletion clones alike [@chang2018intmap]. Knocking
+Cebpg down also reproduced the vulnerability [@chang2018intmap], but a
+knockdown of the gene takes away its product rather than choosing between its
+tails, so that arm does not sit on the same rung as the deletion.
+
+Each of the three is one gene in one system.
+
+### Stress shifts the tail choice in some systems {#sec-tail-stress}
+
+A stress is a condition and not a background. Where a record reports what a
+tail does under one, the stress, its duration and the cell type are part of the
+finding, and what happens without the stress is a separate finding. The
+results below come from different stresses in different systems, and they do
+not answer one question.
+
+In mouse NIH3T3 cells given 250 micromolar sodium arsenite for one hour and
+then sampled through 24 hours of recovery, three-prime untranslated regions
+shortened across the transcriptome by two separate routes
+[@zheng2018stressapa]. One was a shift toward the nearer polyadenylation site
+during the stress itself. The other was preferential destruction of the long
+forms afterwards [@zheng2018stressapa].
+
+A protein is implicated in the second route. TIA1 showed a preference for the
+isoform-specific stretch of untranslated region, binding uracil-rich motifs
+there, and that binding went with stress granule association and with decay of
+the long forms [@zheng2018stressapa]. Both statements are associations, and the
+binding itself is described as preferential. The consequence is that shortening
+the untranslated region is protective, since a transcript that had already
+switched to the near site survived the clean-up that removed the long forms
 [@zheng2018stressapa].
 
-The summary is therefore conditional, and rests on few systems. In unstressed
-mouse fibroblasts, which tail a gene uses was mostly inconsequential. Under
-stress, and at one gene whose dosage is tightly held, it mattered a great
-deal. @sec-sc-apa gives the cell-type
-dimension of the same choice.
+Inside the same study the length dependence reverses with the condition. Mouse
+fibroblast genes were sorted into five bins by the length of the region unique
+to the far isoform. The stability gap between the shortest and longest bins was
+significant in growing cells at P = 5.5e-5, and wider during recovery from
+stress at P = 9.4e-9 [@zheng2018stressapa]. During the arsenic exposure itself
+the far isoforms were the more stable ones in every bin, and no longer tracked
+extension length at all [@zheng2018stressapa]. The length dependence is
+therefore a result about growing cells and about recovery.
+
+The same paper measured how much shortening that stress produced in two cell
+states. In C2C12 cells the median shift during recovery was -0.48 in
+proliferating myoblasts against -0.31 in differentiated myotubes, and both
+exceeded the -0.19 shift that differentiation itself produces
+[@zheng2018stressapa]. Being the same paper and the same stress, that extends
+the measurement rather than confirming it.
+
+A second system puts a cytokine in place of a toxin and reads out protein.
+Interleukin 6 for twenty-four hours raised SERPINA1 messenger RNA 1.24-fold and
+alpha-1-antitrypsin protein 2.62-fold in wild-type cells
+[@serpina12025stressapa]. In the poly(A)-signal mutant the messenger RNA rose a
+similar 1.18-fold and the protein only 1.32-fold [@serpina12025stressapa]. The
+denominator behind that stimulus is small. Across the acute-phase genes
+expressed in that cell line, interleukin 6 left the poly(A) choice unchanged in
+11 of 14, and those authors put the affected share at about 20 per cent
+[@serpina12025stressapa]. Two of the affected genes turned up only on manual
+inspection, because the annotation of transcript ends was incomplete
+[@serpina12025stressapa]. All of those figures were read from a preprint.
+
+Two of the three stresses tested in it did nothing at this gene. Neither
+ethanol nor hydrogen peroxide produced a significant change in SERPINA1
+expression [@serpina12025stressapa]. The peroxide arm carried a working positive control,
+since the oxidative-response gene GPX2 rose significantly under it
+[@serpina12025stressapa].
+
+A second series of stresses sits in @sec-tail-endogenous. At Cebpg a difference
+between the genotypes was reported for two of the five stressors tested, and
+for the other three no comparison between the genotypes is reported at all
+[@chang2018intmap].
+
+One result scores an animal, and the perturbation sits in the virus rather than
+in a host tail. A recombinant influenza A virus carrying a single NS1
+substitution that cannot induce host tail lengthening gave significantly more
+interleukin 6 and interferon gamma in mouse airway fluid at three days
+[@bergant2023iavapa]. It also gave less bronchiolitis and pneumonia, and longer
+survival [@bergant2023iavapa]. Viral loads in the lung did not differ between
+the two viruses [@bergant2023iavapa]. What the substitution removes is the
+virus's ability to lengthen host tails, so this is not an experiment on one
+host isoform.
+
+### A tail can set a protein's location or partners {#sec-tail-scaffold}
+
+The sections above ask what a tail does to a message. A different proposal is
+that a tail acts on the protein being made from it, and at one gene that
+proposal has been tested rather than only offered.
+
+At CD47 the evidence has two arms. Knocking down only the long-tailed CD47
+transcript cut the amount of CD47 protein at the cell surface without changing
+the amount inside the cell [@berkovits2015udpl]. A reporter carrying the long
+tail reached the surface, while the same reporter carrying the short tail
+stayed in the endoplasmic reticulum [@berkovits2015udpl]. The two transcripts
+sat in the same place, so the sorting happened to the protein and not to the
+message [@berkovits2015udpl]. One arm knocks down a transcript in the cell, and
+the other measures a reporter.
+
+The route was traced by knockdown and by tethering. Depleting the RNA-binding
+protein HuR, or SET, or RAC1 each reduced surface CD47 without changing total
+CD47 [@berkovits2015udpl]. Tethering SET or HuR artificially to the short tail
+was enough to move the reporter from the endoplasmic reticulum to the plasma
+membrane [@berkovits2015udpl]. That tethering is a test of the route rather
+than only a model of it, and it ran in the reporter.
+
+The two forms of the protein behaved differently in cells. Expressed at matched
+total amounts in CD47-deficient Jurkat cells, the long-tail form fully
+protected against macrophage engulfment while the short-tail form protected
+only partly [@berkovits2015udpl]. The short-tail form restored
+irradiation-induced apoptosis in those cells while the long-tail form did not
+[@berkovits2015udpl]. The two arms run in opposite directions, so neither tail
+is the functional one.
+
+Three further genes were tested with reporters. The long tails of CD44,
+ITGA1 and TNFRSF13C also raised surface expression of the matching reporter,
+and the dependence varied in degree [@berkovits2015udpl]. The receptor encoded
+by TNFRSF13C gained only 1.2-fold from its own extracellular domain, and so
+relied almost entirely on the tail-dependent route [@berkovits2015udpl]. That
+is four genes in all, and no record here gives a share of genes that behave
+this way.
+
+Those authors also made a point about the literature. Work on alternative
+three-prime untranslated regions had concentrated on message stability and
+translation, while a tail can instead act as a scaffold that recruits a factor
+to the place where the protein is being made [@berkovits2015udpl]. That
+framing is theirs, and it is a framing rather than a count.
+
+At BIRC3 a long tail changed neither the amount of protein nor where it went,
+and still mattered. The long BIRC3 tail was not required for BIRC3 protein
+localisation or abundance [@birc32019utrcomplex]. It was required for
+CXCR4-driven B cell migration, because only protein made from the long-tailed
+message acquired a particular set of interactors [@birc32019utrcomplex]. That
+record is abstract-only in this book's corpus, so no effect size and no count
+of interactors travels with it.
+
+Two of these results read as one laboratory's work: the negative that bounds
+reporter-based tail work, and the positive that a tail acts on its own protein.
+That reading is this book's own, taken from those papers' author lists and
+stated by no document. A group bounding its own method counts in that group's
+favour. Nothing in these records tests whether the negative reaches these
+reporters, and the readouts differ, so the negative is not an answer to the
+positive.
 
 ## Deep proteomics detects alternative junctions {#sec-is-it-translated}
 
 @sec-how-functional sets out the three-way disagreement about how much
-alternative splicing matters. Protein-level evidence bears on it directly, and
-it has arrived from two independent directions.
+alternative splicing matters. Protein-level evidence bears on that disagreement
+directly. Two routes have asked whether an alternative isoform exists as
+protein, and the two do not observe the same thing. Ribosome footprints record
+occupancy by the translation machinery. Mass spectrometry records a peptide, a
+piece of a protein that survived a digest and reached an instrument. A sentence
+that calls both observations "translated" has thrown away the difference.
 
-Ribosome footprints assigned to individual isoforms rather than pooled per gene
-found evidence of translation for 40 to 50 per cent of expressed isoforms. More
-than one isoform was translated at 53 per cent of expressed human genes and 33
-per cent of mouse genes [@reixachs2020orqas]. Agreement between the two levels
-was partial: about 40 per cent of the splicing changes visible in RNA were
-matched by a change in translation [@reixachs2020orqas]. The changes that did
-carry through were disproportionately microexons, and for exons that correspond
-between human and mouse the direction of change was preserved
-[@reixachs2020orqas]. That microexon result matters later, because @sec-rps24 is
-a microexon case.
+Ribosome footprints assigned to individual isoforms rather than to genes gave
+evidence of translation for 40 to 50 per cent of expressed isoforms. The same
+analysis put more than one translated isoform on 53 per cent of expressed human
+genes and 33 per cent of mouse genes [@reixachs2020orqas]. The material was
+previously published ribosome profiling with matched RNA-seq. It covered glia
+and glioma in both species and, in mouse only, hippocampus and embryonic stem
+cells [@reixachs2020orqas]. On the human side the measurement therefore rests on
+glia and glioma alone [@reixachs2020orqas]. Those isoform-level footprint figures
+all come from one study, working on data that had been published before it.
 
-Mass spectrometry reached the question by a different route, and had to be
-pushed unusually hard to do it. A routine proteomics run reads only a fraction
-of each protein, which is why it cannot tell two isoforms apart
-[@sinitcyn2023deepproteome]. The depth required came from splitting six cell
-lines with six different enzymes and reading the fragments three ways, which
-yielded a million peptides from 17,717 protein groups and covered a median of
-about 80 per cent of each protein's length [@sinitcyn2023deepproteome].
+Agreement between the RNA level and the ribosome level was partial. The abstract
+of that work puts about 40 per cent of the splicing changes seen in RNA as
+matched by a change in translation [@reixachs2020orqas]. The analysis behind it
+is reported as counts. Between human glia and glioma, 856 events changed
+significantly in RNA splicing and 363 of those also in ribosome space, and in
+mouse the overlap was 179 of 471 [@reixachs2020orqas]. Among the cassette exons
+that correspond between human and mouse the direction of change was preserved,
+and microexons were over-represented in one comparison, glia against glioma
+[@reixachs2020orqas].
+
+Mass spectrometry reached the question differently, and had to be pushed hard.
+A routine proteomics run reads only a small part of each
+protein, and so cannot tell two isoforms apart [@sinitcyn2023deepproteome]. The
+depth came from splitting six cell lines with six different enzymes and reading
+the pieces three ways. That gave a million unique peptides spanning 17,717
+protein groups, at a median coverage of approximately 80 per cent of each
+protein's length [@sinitcyn2023deepproteome].
 
 ![The same measurement supports two different headlines depending on which genes
 are counted. Detection of alternative junctions in protein rises with how well
 the gene is covered.](../figures/translated-denominator.svg){#fig-translated width=100%}
 
-The result is usually quoted as settling whether splicing diversity reaches the
-proteome, and that quotation needs its denominator. Across everything
-compared against RNA, about 80 per cent of single-residue variants were seen in
-protein but only about 20 per cent of the junctions expected from splicing
-[@sinitcyn2023deepproteome]. Restricted to genes expressed highly enough to be
-read end to end, detection of frame-preserving splicing events rose to about 64
-per cent [@sinitcyn2023deepproteome].
+The headline result depends on which genes are counted. Set against quantitative
+RNA-seq data, about 80 per cent of single-amino-acid variants were seen in
+protein. Only about 20 per cent of the exon-exon junctions created by
+frame-preserving alternative splicing were, on a denominator that counts the
+skipped forms as well as the included ones [@sinitcyn2023deepproteome]. The
+paper picks out the proteins its proteomics covered best as those whose genes
+reach a transcript-level log2 RPKM of 7 or more. Restricted to those, detection
+of frame-preserving splicing events rose to about 64 per cent
+[@sinitcyn2023deepproteome]. Within that subset, peptides spanning exon-exon
+junctions were detected at comparable rates whether the junction was a
+constitutive one or the product of alternative splicing
+[@sinitcyn2023deepproteome]. The 20 per cent is a proportion of junctions and
+the 64 per cent a proportion of events. Neither figure is a proportion of
+isoforms.
 
-The load-bearing comparison is a different one. In those well-covered genes,
-alternative junctions were detected about as often as constitutive ones
-[@sinitcyn2023deepproteome]. An alternative isoform is harder to find only
-because it is scarcer. On that reading the low overall rate measures the assay,
-and the conclusion that most frame-preserving alternative isoforms are
-translated follows [@sinitcyn2023deepproteome].
+That study also accounts for the isoforms it could not see, and names more than
+one mechanism. Low transcript abundance, decay triggered by frameshifting events
+and low inclusion levels are all offered, and retained introns were the class
+most rarely seen, 9 of 105 [@sinitcyn2023deepproteome]. For the single-residue
+changes that went undetected the same paper offers two explanations rather than
+one. Enrichment analysis of that undetected set returned membrane protein
+families, whose peptides those same authors had already concluded are poorly
+suited to mass spectrometry [@sinitcyn2023deepproteome]. Two prediction tools
+also classified its mutations as deleterious significantly more often, which
+those authors read as instability in at least a subset
+[@sinitcyn2023deepproteome]. The second explanation is a prediction, and the
+step from it to instability is those authors' own.
 
-::: {.callout-note collapse="true"}
-## Why some variants never appear in protein
+A separate line of evidence for absence comes from the ribosome side. Isoforms
+with RNA expression that failed the translation test were enriched in the
+monosome fraction. The isoforms called translated were enriched in polysomes at
+every length range tested [@reixachs2020orqas]. Those authors read the monosome
+signal as also fitting a minority of their own translated set being
+nonsense-mediated-decay substrates, which tend to sit on single ribosomes rather
+than polysomes [@reixachs2020orqas].
 
-For the single-residue variants that were expected from RNA and never seen in
-protein, those authors offered a mechanism rather than filing them as a
-measurement failure. Those variants were predicted more often to destabilise the
-protein [@sinitcyn2023deepproteome]. If that is right, absence from the proteome
-is a biological result about protein stability and not a gap in coverage. It also
-means the proteome is not a straightforward readout of the transcriptome even
-when both are measured well.
-:::
+A 2016 survey asked the question the other way round, looking at which splicing
+events the ribosome engages rather than quantifying isoforms. At least 75 per
+cent of the exon-skipping events seen in human transcripts of medium to high RNA
+abundance also showed up in ribosome-profiling data
+[@ribosomeengaged2016splicing]. Small sets of functionally related variants were
+engaged at levels out of proportion to their abundance
+[@ribosomeengaged2016splicing]. That figure was read here from an abstract
+alone. Its denominator is exon-skipping events in transcripts of medium to high
+RNA abundance, which is not the denominator of any figure above, so it cannot be
+set beside them.
+
+The deep-proteomics study reports its own results as largely consistent with
+earlier ribosome-profiling work, and the single study it cites for that is a
+2016 ribosome-profiling survey. The reference entry for that survey names
+Weatheritt and Blencowe, both of whom are also authors of the deep-proteomics
+study itself [@sinitcyn2023deepproteome]. So the two routes are not independent
+at the point where they are said to agree. Two methods converging is evidence in
+proportion to how separate they are, and two of the names here sit on both
+sides. @sec-footprint-assignment sets out how a footprint comes to be assigned to one
+isoform, which bears on how separate the two routes are.
+
+### Agreement between the two routes {#sec-two-routes-agree}
+
+How far footprint-based translation estimates agree with protein at the isoform
+level has been measured once among the sources read for this chapter. That
+measurement draws on the same six human cell lines on both sides. It reports one
+coefficient at a time [@calviello2020orfquant].
+
+What it compared was each reading frame's share of its gene's translation
+against that frame's share of the same gene's protein abundance
+[@calviello2020orfquant]. Across the few dozen genes in which mass
+spectrometry matched more than one protein isoform, the correlation was 0.58
+[@calviello2020orfquant]. That is the figure in the later of the two revisions of
+this preprint, read here at medium confidence. The paper does not say which of
+the six lines the coefficient belongs to, reporting only that the others showed
+the same pattern [@calviello2020orfquant]. So it is one line's figure and not a
+pooled one. Dropping the step that apportions signal between a gene's reading
+frames lowered the correlation there and in the other lines examined
+[@calviello2020orfquant]. The protein side of the comparison is a share of
+abundance rather than a tally of peptide calls.
+
+Two nearer misses are worth stating with their limits. The pipeline behind the
+footprint calls above also had its predictions checked against
+mass-spectrometry peptides [@reixachs2020orqas]. A region sitting in a distinct
+reading frame in one isoform lets a peptide be assigned to it unambiguously, and
+such regions exist in 44,299 human and 34,329 mouse annotated isoforms under
+Ensembl release 85 [@reixachs2020orqas]. Of those tested, 48 to 73 per cent were
+validated by footprint P-site density or by peptides [@reixachs2020orqas]. The
+peptides were 328,200 drawn from seven public mouse brain, hippocampus and
+embryonic-cell datasets [@reixachs2020orqas]. One percentage therefore covers
+two kinds of evidence, and the peptides are mouse.
+
+The second near miss starts from long reads rather than from footprints. Across
+GTEx tissues the proteome was used to test long-read transcript models directly
+[@glinos2021transcriptome]. Of 29,759 transcripts expressed above 5 transcripts
+per million in a sample of the matching tissue, 61 per cent of them novel, 2,397
+were validated by peptide matches in mass-spectrometry data from 32 GTEx samples
+[@glinos2021transcriptome]. Of those validated transcripts, 1,367 were novel
+ones, and annotated and novel transcripts were validated at comparable
+proportions [@glinos2021transcriptome]. Validated transcripts were enriched for
+exon skipping, which the novel ones drove, while both annotated and novel
+intron-retention events validated at lower rates [@glinos2021transcriptome]. For
+201 genes more than one transcript was validated, 445 transcripts in all, of
+which 294 were novel [@glinos2021transcriptome]. That work is read here as a
+preprint.
+
+Nor was that validation run from outside. The paper cites one earlier study for
+the proteome it tested against. Its own statement of who did what assigns both
+the supply and the analysis of those validation data to four sets of initials
+from its own byline [@glinos2021transcriptome]. Reading that as a check made
+from inside the study is this book's step rather than the paper's.
+@sec-rna-against-protein takes up how transcript and protein abundance compare
+per isoform.
+
+Among the sources read for this chapter, none cross-tabulated isoform-level
+translation calls against peptide identifications in the same samples. That is
+the comparison a claim of two converging routes would want. The searches behind
+this paragraph were by keyword and are not exhaustive, so it describes what was
+looked for and not what exists. Why the agreement the deep proteome reports with
+earlier footprint work is not an independent convergence is set out in
+@sec-is-it-translated.
+
+### The sceptical case and whose it is {#sec-sceptical-pole}
+
+The sceptical reading has been put most strongly in a review. A 2017 review
+argues that reliable large-scale proteomics identifies only a small fraction of
+annotated alternative isoforms, and that the ones it does identify tend to be
+the conserved ones that leave functional domains intact
+[@proteomecomplexity2017review]. Since most alternative exons appear not to be
+under selection, those authors infer that the bulk of the predicted alternative
+transcript catalogue may never be translated at all
+[@proteomecomplexity2017review]. That is a review's synthesis of the proteomics
+evidence rather than a primary result.
+
+The earliest of these sources is a 2007 assessment. It covered the alternatively
+spliced gene products annotated across the pilot regions of one genome project,
+and concluded that many of them would have markedly different structure and
+function from the gene's constitutive product [@encode2007proteincomplement]. It
+also concluded that for
+the great majority almost no evidence existed that they act as proteins at all
+[@encode2007proteincomplement]. Those authors then went beyond the evidence to a
+prediction about the whole class. Their prediction was that alternative splicing
+is improbable as a route to any large extension of the conventional enzymatic
+and structural repertoire of proteins [@encode2007proteincomplement]. That
+prediction belongs to those authors and not to this chapter. Both statements
+come from one paper, and from one abstract of it.
+
+A protein-level survey eight years later reported something adjacent. It
+interrogated peptides from eight large-scale human proteomics experiments and
+databases [@dominantisoform2015proteomics]. It found that among the
+protein-coding genes detected in them the vast majority had a single dominant
+protein isoform, and that it was the same isoform irrespective of tissue or cell
+type [@dominantisoform2015proteomics]. Those authors call that result only partly
+in agreement with the large-scale RNA sequencing work then most recent
+[@dominantisoform2015proteomics]. The denominator is the protein-coding genes
+detected in those eight experiments, and not all human genes.
+
+The same survey reported that the forms it found dominant matched, almost
+without exception, the representative transcripts picked out by two reference
+sets those authors presented as wholly independent
+[@dominantisoform2015proteomics]. One set is the consensus coding sequences
+agreed between manual curation teams. The other is the principal isoforms
+APPRIS predicts from protein sequence, structure and conservation
+[@dominantisoform2015proteomics]. The word independent in that sentence is those
+authors' own. A reference entry for the 2013 paper describing APPRIS lists eight
+authors, three of whom, Ezkurdia, Valencia and Tress, also stand in that
+survey's own author list [@murali2025biosurfer]. Agreement with a standard is
+not corroboration until the prose says whose standard it was.
+
+A method published in 2018 rests on a matching assumption. Using
+transcript-level RNA-seq from the same sample to set prior
+likelihoods, it identified a principal isoform for more than 80 per cent of gene
+products in what those authors call homogeneous HEK293 cell culture
+[@isoformlevel2018rnaseqpriors]. For what they call complex human brain tissue
+the figure was more than 70 per cent of the proteins detected
+[@isoformlevel2018rnaseqpriors]. Both figures are stated as open lower bounds,
+and the two denominators differ. The approach starts from the assumption that a
+gene usually makes one isoform in preference to the rest within any one cell
+type or tissue [@isoformlevel2018rnaseqpriors]. That assumption is what the
+survey above concluded, so the two cannot be offered as support for each other.
+
+Three of these sources are joined by more than a shared position. One document's
+reference list prints the author lists of two of them, the 2015 survey under six
+names and the 2017 review under three [@wang2017trypsinjunctions]. Valencia and
+Tress, each with the same initials in both entries, stand in both of those lists
+[@wang2017trypsinjunctions]. A reference entry for the 2007 assessment lists ten
+names, Tress at the head, and stops there, with no Valencia among them
+[@hegyi2010domainintegrity]. So one surname spans all three entries and a second
+spans two of them. Treating those printed names as one group of people is this
+book's reading. On that reading the sceptical pole is one line of work rather
+than three. The consequence is narrow: it should be weighed once rather than
+three times, and that is not in itself a reason to think the position wrong.
+
+What each source says is also narrower than the position they are cited for. Of
+these sources only the 2017 review states that the bulk of the annotated
+catalogue may never be translated [@proteomecomplexity2017review]. The 2007
+assessment speaks to how much evidence existed for those products, not to how
+much translation happens [@encode2007proteincomplement]. The dominant-isoform
+survey and the method that shares its assumption address which form predominates
+where detection succeeds, which is a third question
+[@dominantisoform2015proteomics; @isoformlevel2018rnaseqpriors]. Every one of
+these sources was read here as an abstract, so none of the counts behind them
+has been checked against a full text.
+
+### Assigning a footprint to one isoform {#sec-footprint-assignment}
+
+A ribosome footprint is a short read. The sequence it lands on may belong to
+more than one isoform of its gene. Attributing it to one of them is a step in
+the analysis rather than an observation. Ribomap, the tool used to place
+footprints on individual transcript isoforms, does not decide which isoform a
+footprint on shared sequence came from [@wang2016ribomap]. It divides a
+footprint that could have come from several isoforms between them, in
+proportion to the transcript abundance estimated from RNA sequencing
+[@wang2016ribomap]. Those authors present that as a gain in accuracy over
+mapping that ignores the ambiguity [@wang2016ribomap]. The example they work
+through is a HeLa ribosome profiling dataset [@wang2016ribomap]. In it, 14 per
+cent of the mapped reads sat uniquely on one place in one isoform
+[@wang2016ribomap]. Another 64 per cent sat on several messages because of
+alternative splicing [@wang2016ribomap]. Keeping the ambiguous reads lifted the
+share of reads the tool could use from 7 per cent to 50 per cent
+[@wang2016ribomap].
+
+The rival isoform-level method makes the opposite assumption about shared
+sequence [@calviello2020orfquant]. ORFquant, read here as a preprint, marks
+each exonic bin and each splice junction as unique to one annotated transcript
+isoform or shared between several [@calviello2020orfquant]. It takes a reading
+frame's scaling factor from the coverage on its unique features where it has
+any [@calviello2020orfquant]. Only where a frame has no unique feature at all
+does it estimate coverage by subtracting the signal expected from the frames
+that overlap it [@calviello2020orfquant]. One rule spreads the ambiguous signal
+across the isoforms it could belong to; the other reaches for that signal last.
+A third convention appears in the benchmark below, where every tool was fed
+only the uniquely mapping reads [@tong2024riboseqtools].
+
+Assigning a footprint to one isoform needs sequence that belongs to that
+isoform alone, and the annotation does not supply it everywhere
+[@reixachs2020orqas]. Under Ensembl release 85 such a region exists for 34,554
+of the 84,024 annotated human protein-coding isoforms, and for 29,447 of the
+48,928 mouse ones [@reixachs2020orqas]. Between 56 and 80 per cent of those
+regions were validated by footprint density or by uniquely mapping reads
+[@reixachs2020orqas].
+
+A reference that holds one transcript per gene can rule the question out before
+a single footprint is placed [@nguyen2026riboflowv2]. The human transcriptome
+reference one 2026 preprint pipeline reused was built on GENCODE v34 and
+GRCh38.p13 [@nguyen2026riboflowv2]. It keeps transcripts flagged APPRIS
+principal in a protein-coding gene whose start and stop codons are both intact,
+and the longest of them where a gene had several [@nguyen2026riboflowv2]. That
+step reduced 27,315 candidate transcripts to 19,736 [@nguyen2026riboflowv2].
+
+The same preprint measured where footprints go under the two routes
+[@nguyen2026riboflowv2]. The measurement runs across 24 human
+ribosome-profiling libraries [@nguyen2026riboflowv2]. A median 75.4 per cent of
+footprints were found by both the genome and the transcript-set route, and
+mapped uniquely to the genome [@nguyen2026riboflowv2]. A median 9.3 per cent
+were found by both but multi-mapped in the genome [@nguyen2026riboflowv2].
+Another 9.2 per cent were genome-only and unique, 4.5 per cent genome-only and
+multi-mapping, and 1.0 per cent were found only by the transcript route
+[@nguyen2026riboflowv2]. That last route admitted a read on a mapping quality
+of at least 10 rather than on a uniqueness call [@nguyen2026riboflowv2]. That
+is a threshold standing where a flag appears to stand. A median 52.4 per cent
+of the shared multi-mappers tie, at equal alignment score, between a processed
+pseudogene and a protein-coding gene [@nguyen2026riboflowv2]. A median 28.8 per
+cent of the genome-only unique reads sit on exons the chosen reference
+transcript does not contain [@nguyen2026riboflowv2]. Those figures describe
+where a read was placed in the genome, not which isoform of a gene it came
+from.
+
+Whether an isoform counted as translated at all turned on thresholds. In the
+ORQAS pipeline an isoform was only put to the test if at least ten ribosome
+footprints had been assigned to it after replicates were pooled, and if its
+average RNA abundance exceeded 0.1 transcripts per million
+[@reixachs2020orqas]. The test was then the evenness of footprint coverage and
+the three-nucleotide periodicity along the frame [@reixachs2020orqas]. The
+threshold separating translated from untranslated was not derived from first
+principles [@reixachs2020orqas]. It was drawn around 929 human genes that carry
+a single annotated reading frame and that the Human Protein Atlas reports as
+protein-expressed in all 37 of its tissues [@reixachs2020orqas]. The mouse
+threshold used 802 one-to-one mouse orthologues [@reixachs2020orqas]. An
+isoform counted as translated if it fell within 90 per cent of that reference
+group's coverage and periodicity distribution [@reixachs2020orqas]. The
+calibration group is genes with one reading frame each. The threshold it fixes
+is then applied to genes with several.
+
+That pipeline reports no false-positive rate as such. The nearest figure it
+gives is the share of isoforms with little or no RNA expression that
+nonetheless landed inside the translation thresholds [@reixachs2020orqas]. Over
+isoforms of Ensembl release 85, that was 0.7 to 0.9 per cent in the human
+samples and 0.1 to 1.5 per cent in the mouse samples [@reixachs2020orqas]. That
+bounds one kind of mistake and not the other. An isoform that is expressed and
+untranslated is the harder case, and the figure does not reach it.
+
+Carried back to the annotation, the proportion of isoforms with translation
+evidence shrinks twice [@reixachs2020orqas]. The denominators are 84,024 human
+and 48,928 mouse protein-coding isoforms, taken from Ensembl release 85
+[@reixachs2020orqas]. Of those, 58 to 59 per cent in human and 63 to 65 per
+cent in mouse reached 0.1 transcripts per million [@reixachs2020orqas]. About
+40 per cent of the expressed human isoforms and 41 to 54 per cent of the mouse
+ones were called translated [@reixachs2020orqas]. The alternative isoforms
+carrying independent translation evidence amounted to roughly 10 per cent of
+all annotated alternative isoforms in either species [@reixachs2020orqas]. The
+estimates behind those proportions were computed for human on hg19 and mouse on
+mm10, after pseudogenes, isoforms under 200 nucleotides and isoforms with
+incomplete ends had been thrown out [@reixachs2020orqas]. The
+footprint-to-isoform step was a modified Ribomap, with RNA abundances estimated
+by Salmon serving as the prior [@reixachs2020orqas].
+
+Three similar-looking proportions on one line of that paper have three
+different denominators [@reixachs2020orqas]. Between 52.3 and 54.9 per cent of
+expressed human protein-coding genes had more than one translated isoform
+[@reixachs2020orqas]. Between 3,471 and 3,570 human genes had an alternative
+isoform translated [@reixachs2020orqas]. That is 52.6 to 55.5 per cent of the
+genes whose multiple isoforms were expressed at RNA level [@reixachs2020orqas].
+And 47.3 to 49.2 per cent of all translated human isoforms were alternative
+rather than main isoforms [@reixachs2020orqas]. All three are under Ensembl
+release 85 [@reixachs2020orqas]. The mouse figures on the same line are 29.1 to
+35.9 per cent, 577 to 898 genes at 27.6 to 34 per cent, and 28.3 to 34.9 per
+cent [@reixachs2020orqas].
+
+Run on the same samples, the two isoform-level methods agreed better about
+which genes are translated than about which isoforms are, measured as a Jaccard
+index [@reixachs2020orqas]. Some reading frames were called translated by only
+one of the two, and those turned out to have little or no RNA expression
+[@reixachs2020orqas]. The discrepancy is largest where the microexon result
+lives [@reixachs2020orqas]. The isoforms ORQAS called translated included more
+cases whose isoform-specific region ran under 51 nucleotides and under 29
+nucleotides than ORFquant's did [@reixachs2020orqas]. In every sample tested it
+also called more microexons translated than ORFquant did [@reixachs2020orqas].
+Both comparisons are reported by ORQAS's own authors [@reixachs2020orqas].
+
+The rival method, reported in a preprint, gives its headline over denominators
+of its own [@calviello2020orfquant]. In HEK293, ORFquant quantified translation
+for about 20,800 reading frames in about 12,300 genes [@calviello2020orfquant].
+Of those genes, 7,732 had exactly one translated frame and more than 5,000 had
+several [@calviello2020orfquant]. For about 80 per cent of genes the most
+translated frame accounted for more than 80 per cent of the gene's translation
+[@calviello2020orfquant]. In only 444 genes did it account for less than half
+[@calviello2020orfquant]. Across six human cell lines the same frame was the
+most translated one in every line for about 77 per cent of quantified genes
+[@calviello2020orfquant]. For about 20 per cent of translated genes, different
+frames take the majority of a gene's translation in different cell lines
+[@calviello2020orfquant]. Those last two figures run over different
+denominators, quantified genes and translated genes [@calviello2020orfquant].
+Neither is the complement of the other.
+
+A separate benchmark changes the object from isoforms to reading frames. It
+shows how far a call can move with the data. On high-quality ribosome-profiling
+data from HeLa-S3, five widely used reading-frame callers agreed well about
+annotated genes and barely at all about frames the annotation does not contain
+[@tong2024riboseqtools]. All five called 8,781 annotated genes translated, put
+at 74.1 per cent [@tong2024riboseqtools]. All five called only 235 unannotated
+small frames, put at 2.3 per cent, while at least three called 1,549, put at
+15.4 per cent [@tong2024riboseqtools]. Three of the tools called between 2.3
+and 4.8 times as many small frames as the other two [@tong2024riboseqtools].
+
+Analysed on lower-quality footprint data from the same cell line, the number of
+annotated genes all five agreed on fell to 2,104, put at 19 per cent
+[@tong2024riboseqtools]. One tool dropped to 3,525 genes and another to 5,894
+[@tong2024riboseqtools]. Their counts of unannotated small frames called
+translated fell to 203 and 13 respectively [@tong2024riboseqtools]. The quality
+difference that moved those calls was a change from more than 70 per cent of
+footprints in frame with known coding sequence to about 50 per cent
+[@tong2024riboseqtools].
+
+The same tool run at the two qualities also disagreed with itself
+[@tong2024riboseqtools]. Three tools recaptured 87 to 91 per cent of the
+annotated genes they had called translated on the better data
+[@tong2024riboseqtools]. The other two recaptured only 32 to 53 per cent
+[@tong2024riboseqtools]. For unannotated small frames the recapture was 17 to
+25 per cent for the first three [@tong2024riboseqtools]. It was about 5 per
+cent for one of the others, and three frames in total for the last
+[@tong2024riboseqtools]. Each of those figures is one tool measured against its
+own earlier calls. None of them is agreement between tools.
+
+Extending the annotation moved the calls as well. Merging a transcriptome
+assembled from the sample's own long reads into the reference added 1,106
+transcripts that GENCODE did not hold, against 141 from short reads
+[@tong2024riboseqtools]. Run with RibORFv0.1 on the high-resolution HeLa-S3
+data, that merge yielded 241 translated small frames found only with the
+long-read assembly and 169 only with the short-read one
+[@tong2024riboseqtools]. The overall overlap was about 89 per cent
+[@tong2024riboseqtools]. Those authors judged the gain over the reference alone
+marginal, and report that RiboCode gave similar results
+[@tong2024riboseqtools].
+
+Those five-tool figures come with a disclosure the paper makes itself. The
+benchmark states that the Ribo-seq libraries it analyses were generated in its
+authors' own previous study [@tong2024riboseqtools]. The entry for that study
+is headed by Martinez, the third of the three names on its byline
+[@tong2024riboseqtools]. It also states of the oldest of the five tools it
+compares that its authors have themselves used it, in their own earlier
+studies, to annotate the small coding frames of microproteins
+[@tong2024riboseqtools]. So the comparison runs on libraries the group itself
+generated, and one of the five compared tools is one the group had used.
+
+One benchmark uses simulated footprints whose transcript of origin is given
+[@ueda2026ribotxalign]. In a 2026 preprint, a reference built from the sample's
+own long-read RNA sequencing placed 98.70 per cent of footprints at the right
+genomic position in HEK293T and 95.38 per cent in mouse brain
+[@ueda2026ribotxalign]. Those figures run 17.22 and 19.61 percentage points
+above a standard genome aligner [@ueda2026ribotxalign]. Short-read references
+are reported as giving similar primary placement accuracy
+[@ueda2026ribotxalign]. Placement in the genome is not the same question as
+credit to an isoform. The isoform-level comparison is the abundance estimate,
+and there the ordering reverses between species. Those transcript-level
+abundances correlated with the simulated truth at a Pearson coefficient of
+0.9784 on log abundances, against Ribomap's 0.9702 in human
+[@ueda2026ribotxalign]. In mouse the figures are 0.9771 against Ribomap's
+0.9848 [@ueda2026ribotxalign].
+
+So a figure for isoform-resolved translation carries the rule that produced it,
+the threshold that admitted the isoform, and the annotation release it was
+computed over.
+
+### Frames the annotation does not hold {#sec-unannotated-frames}
+
+Footprint data can also be asked where the annotation holds no reading frame at
+all. A survey mapped ribosome positions in six kinds of primary human cell and
+in five tissues, and called 7,767 small reading frames translated on the
+strength of profiles resembling those of known proteins
+[@translationmap2022smorfs]. It also reports 603 small peptides confirmed at
+the protein level, by integrating 456 mass-spectrometry datasets
+[@translationmap2022smorfs]. The only text this corpus holds does not state how
+the 603 relate to the 7,767 [@translationmap2022smorfs]. A frame called from
+the shape of its occupancy is a candidate. What follows is what happened when
+peptides were asked for.
+
+The reference catalogue of frames outside the annotation grew sharply. It went
+from 7,264 frames to 28,359 once length and start-codon filters were lifted and
+nine studies were pooled [@chothani2026ncorfcatalog]. Of those 28,359, only
+10,127 carried translation-signature scores in the same range as canonical
+coding sequences [@chothani2026ncorfcatalog]. All of them were mapped onto
+GENCODE v45 [@chothani2026ncorfcatalog]. The larger set is not the smaller one
+plus additions [@chothani2026ncorfcatalog]. Of the 28,359, only 7,092 had
+already been in the first catalogue, and the other 21,267 are new
+[@chothani2026ncorfcatalog]. So no subtraction runs between the two totals.
+
+Two of the catalogue's own statements bear on how it may be read. It says it
+built the enlarged set by taking the seven datasets of its first catalogue and
+adding two later ones, published in 2022 and 2023 [@chothani2026ncorfcatalog].
+The entry for the 2022 addition is the high-resolution human translation map
+just described [@chothani2026ncorfcatalog]. The scores it grades frames with
+were not devised for it either, and the catalogue states that they had already
+been put to use in the body-map translation project
+[@chothani2026ncorfcatalog]. So one of the pooled datasets is a study this
+chapter cites on its own account, and that study is not an outside count
+against the catalogue.
+
+The boundary between the two catalogues matters in both directions. The seven
+earlier datasets are the first catalogue [@chothani2026ncorfcatalog], and the
+peptide work below assesses a 7,264-frame set under that same catalogue's name
+[@deutsch2026ncorfpeptides]. The 2022 survey enters only with the later
+additions [@chothani2026ncorfcatalog]. So the peptide figures below were not
+computed on that survey's call set.
+
+The peptide assessment of that first catalogue is itself read here as a
+preprint. Searched against ordinary enzymatic digests, of which 96.3 per cent
+were tryptic, the 7,264 frames yielded 484 peptides mapping to 183 of them,
+about 2.5 per cent [@deutsch2026ncorfpeptides]. Only 37 reached the
+two-unique-peptide standard the Human Proteome Project requires
+[@deutsch2026ncorfpeptides]. That standard is met by 16,888 of 20,359 canonical
+human proteins, or 83.0 per cent [@deutsch2026ncorfpeptides].
+
+Short proteins are close to undetectable by that standard whether or not they
+are annotated [@deutsch2026ncorfpeptides]. Of 36 curated small human proteins
+under 50 amino acids that GENCODE already accepts, only two, 5.6 per cent, meet
+the Human Proteome Project's verification requirements
+[@deutsch2026ncorfpeptides].
+
+A different assay found far more of the same frames. Peptides presented on the
+cell surface reached 1,785 of the 7,264 frames, 24.6 per cent
+[@deutsch2026ncorfpeptides]. They came from 3,116 peptides in an aggregated HLA
+immunopeptidomics build [@deutsch2026ncorfpeptides]. Those authors' own
+headline is that at least 25 per cent of the catalogued frames give rise to a
+translation product [@deutsch2026ncorfpeptides]. They attribute it primarily to
+immunopeptidomics rather than to protease-digested samples
+[@deutsch2026ncorfpeptides]. The 2.5 per cent and the 24.6 per cent therefore
+share a denominator and differ in assay.
+
+Which kinds of frame reach the protein level is not uniform
+[@deutsch2026ncorfpeptides]. Against that 24.6 per cent average over the
+7,264-frame catalogue, frames overlapping an upstream region and frames inside
+coding sequence were detected more often than expected
+[@deutsch2026ncorfpeptides]. Frames lying downstream in 3' untranslated
+regions, and frames in long non-coding RNAs, were detected less often
+[@deutsch2026ncorfpeptides]. Frames of 16 to 30 amino acids were 29.3 per cent
+less likely to be detected than longer ones, 19.9 per cent against 28.1 per
+cent [@deutsch2026ncorfpeptides].
+
+In the HLA immunopeptidomics arm the false-discovery control on those
+identifications was better than 0.1 per cent [@deutsch2026ncorfpeptides]. It
+was estimated by giving each of the 7,264 frames its own matched decoy sequence
+[@deutsch2026ncorfpeptides]. That arm also carries an agreement figure between
+footprints and peptides, and it runs peptide-first. For the 691 frames the HLA
+build matched with two or more unique peptides, the ribosome-profiling data
+were inspected by hand [@deutsch2026ncorfpeptides]. Of those, 613, or 88.7 per
+cent, had enough footprint signal to support translation at that locus
+[@deutsch2026ncorfpeptides]. That rate ran from 96.1 per cent in the group
+those authors label high-confidence to 76.1 per cent in the low-confidence
+group [@deutsch2026ncorfpeptides]. The two groups were split by how many
+studies had reported each frame [@deutsch2026ncorfpeptides]. The denominator
+there is frames that already had two peptides. So the figure is not the share
+of catalogued frames with protein evidence.
+
+Hand inspection thinned the conventional-proteomics evidence sharply
+[@deutsch2026ncorfpeptides]. Of 42 frames with two supporting peptides and 141
+with one, 30 and 36 respectively survived inspection of the spectra together
+with the footprint data [@deutsch2026ncorfpeptides]. Those authors concluded
+that only about 0.9 per cent of the 7,264 catalogued frames yield high-quality
+peptide evidence [@deutsch2026ncorfpeptides].
+
+A second chain of attrition runs through the annotation tiers. Of the 7,264
+frames, 37, or 0.5 per cent, had enough conventional peptide and footprint
+support for the top annotation tier [@deutsch2026ncorfpeptides]. Inspecting the
+spectra cut that to 20 candidates [@deutsch2026ncorfpeptides]. Inspecting the
+gene models and the footprint signal cut it to 15, which those authors would
+put forward for annotation as protein-coding genes [@deutsch2026ncorfpeptides].
+The count of 37 at the two-unique-peptide standard and the 37 at the top tier
+are stated against different criteria.
+
+The statistical control behind a false-discovery rate for unannotated frames
+can itself be biased [@wacholder2023noncanonicaldetection]. In yeast,
+reversed-sequence decoys tend to end in methionine
+[@wacholder2023noncanonicaldetection]. Predicted peptides from short
+unannotated frames tend to begin with the initiator methionine
+[@wacholder2023noncanonicaldetection]. So targets outnumbered decoys at every
+match rank for unannotated frames, while behaving normally for canonical ones
+[@wacholder2023noncanonicaldetection]. Those authors warn that a biased control
+gives a misleading rate and may let spurious identifications through
+[@wacholder2023noncanonicaldetection]. With decoys reversed only after the
+leading methionine, no list of unannotated proteins could be assembled at a 10
+per cent false-discovery threshold at all
+[@wacholder2023noncanonicaldetection]. After weighing evolutionary and
+translation evidence, that study reported strong support for four unannotated
+yeast proteins [@wacholder2023noncanonicaldetection]. Both halves of that are
+in yeast, and in unannotated frames rather than in annotated human isoforms.
+
+So a frame called from footprint occupancy is a candidate. The candidate list
+shortens at every stage of inspection. How far it shortens depends on which
+assay asked, and on which direction the question ran.
+
+### The enzyme largely sets which junctions appear {#sec-digest-reach}
+
+On its own, trypsin cannot reach every residue of a protein. A digest presents
+the fragments an enzyme leaves, and trypsin leaves fragments that end in lysine
+or arginine. One study digested about 21,030 reviewed canonical human protein
+sequences in silico. The release those sequences came from is not stated. Inside
+a detectable window of 7 to 35 amino acids, allowing up to two missed cleavages,
+trypsin yielded 2.3 million peptides [@sinitcyn2023deepproteome]. Those peptides
+reach 9.9 of the proteome's 11.5 million residues, or 86 per cent. The six
+enzymes of that study together yield 7.4 million peptides and reach 99 per cent
+[@sinitcyn2023deepproteome]. Both of those coverage figures count residues of
+the reviewed canonical proteome. A residue is not a junction, and the
+distinction does the work in what follows.
+
+Junction-spanning peptides are a minority of what any digest leaves. About 30
+per cent of the peptide sequences identified across six cell lines spanned a
+junction between coding exons [@sinitcyn2023deepproteome]. Trypsin gave the
+lowest share of the six enzymes used there, roughly 25 per cent against 28 to 32
+per cent [@sinitcyn2023deepproteome]. That shortfall has a cause in the sequence
+itself. Lysine and arginine are the two residues trypsin cleaves after. Both are
+over-represented among the residues encoded at the ends of coding exons and
+across junctions, lysine by 2.37-fold and arginine by 1.94-fold against the
+composition of all human coding transcripts [@wang2017trypsinjunctions]. One of
+the two sits at that position in 24.9 per cent of all distinct junctions in the
+human coding genome [@wang2017trypsinjunctions]. The enzyme cuts where the
+evidence would have to be.
+
+Covering a proteome and covering its junctions are therefore different
+achievements. A second in-silico digest shows how different. It cut the human
+proteome with six enzymes of its own, keeping only fully cleaved peptides of 8
+to 25 residues that map uniquely to the genome [@wang2017trypsinjunctions]. On
+that basis trypsin covers 46.9 per cent of the proteome. It covers only 38.8 per
+cent of junctions, 70,726 of them, and just 3.2 per cent of the
+lysine-or-arginine junctions, 1,454 [@wang2017trypsinjunctions]. Chymotrypsin
+covers almost the same share of the proteome, 46.8 per cent. It covers 49.0 per
+cent of junctions, 89,371, and 49.5 per cent of the difficult ones, 22,564
+[@wang2017trypsinjunctions]. Between those two, the enzyme covering slightly
+more of the proteome covers far fewer of its junctions.
+
+Nor do the enzymes reach the same junctions. That study's six proteases between
+them make 161,125 junctions detectable in principle, and only 1,029 of those are
+detectable with all six, so the sets barely overlap [@wang2017trypsinjunctions].
+Those two counts are possibilities rather than observations. Adding a
+chymotrypsin analysis to a tryptic one raised junction-spanning peptide
+detection by 37 per cent, and reached over a thousand junctions fully tryptic
+digestion cannot produce [@wang2017trypsinjunctions]. The same paper ran two of
+the enzymes on one cell line. Trypsin verified 10,168 junctions there and
+chymotrypsin 6,131 [@wang2017trypsinjunctions]. Chymotrypsin nevertheless
+reached 1,581 lysine-or-arginine junctions against trypsin's 743. Of the 3,686
+junctions seen only with chymotrypsin, 1,362, or 37 per cent of them, could not
+have been produced by a fully cleaved tryptic peptide at all
+[@wang2017trypsinjunctions]. Those counts belong to one cell line. The two
+figures of 37 per cent are different quantities: one is a rise in peptide
+detection, the other a share of junctions.
+
+The study that digested six cell lines measured two further properties. The
+first of them is transcript abundance. Detection rates for junctions present in
+every isoform of a gene and for junctions present in only some were comparable
+across transcript abundance [@sinitcyn2023deepproteome]. Both levelled off near
+40 per cent of total junctions detected at the highest abundances, and that
+maximum required all six of its proteases together [@sinitcyn2023deepproteome].
+The second property is the direction of the event, and the reason is arithmetic.
+An isoform that includes an exon presents two junctions to the digest. The
+isoform that skips it presents one. At equal abundance, inclusion is therefore
+twice as likely to be caught [@sinitcyn2023deepproteome]. That puts the most
+favourable inclusion level for detecting the skipped form at about 33 per cent,
+close to the observed peak near 30 per cent [@sinitcyn2023deepproteome]. Whether
+a skipped form is caught therefore depends in part on how many junctions it
+presents.
+
+Whether a junction can be seen is a different question from whether an isoform
+can be told apart from its siblings. No study read for this book answers the
+second question on a single denominator. Three figures in this chapter's sources
+come near it, and no two of them are measured on the same thing. The first was
+measured on one human cell line against GENCODE v35. Peptide evidence alone
+could not separate the isoforms in 2,600 protein groups there
+[@miller2022longreadproteogenomics]. Of those groups, 1,434 were resolved to one
+isoform by noting that it carried more than 90 per cent of the transcript
+abundance. A further 295 held two or more isoforms each above 30 per cent and
+could not be reduced at all [@miller2022longreadproteogenomics]. Of the isoforms
+that were resolved, 73 per cent cannot produce a uniquely assignable peptide
+between 7 and 50 residues long. That holds under any one of Arg-C, Asp-N,
+chymotrypsin, Glu-C, trypsin or Lys-C [@miller2022longreadproteogenomics]. Of
+the 387 that could, 86, or 22 per cent, were confirmed by a unique peptide
+turning up in the multi-protease dataset those authors used for validation
+[@miller2022longreadproteogenomics]. That 73 per cent describes isoforms drawn
+from the groups peptide evidence had already failed to separate. It is not a
+property of annotated isoforms in general.
+
+The second figure was measured in one tissue. Heart mass spectra were searched
+against a database built from that tissue's own splice junctions. In that search
+6,351 genes had translated isoform sequences, and 5,731 of them, or 90.4 per
+cent, could be confirmed by at least one isoform [@lau2019junctionmapping]. But
+of all the translated isoform entries in the same database, only 23 per cent
+were pinned down by a peptide mapping to exactly one entry
+[@lau2019junctionmapping]. The gene-level figure and the entry-level figure are
+not two readings of one quantity. That database was built under rules the paper
+states. The reads were aligned to an Ensembl GRCh38.89 index with the matching
+annotation file. The translation frame, and the transcript start and end of
+every splice pair, were then taken from that same annotation
+[@lau2019junctionmapping]. A translated peptide was admitted if it read through
+in the annotated frame without a frameshift or a premature stop. Three stated
+fallbacks allowed other readings, one of them a frame other than the annotated
+one. In every case the peptide was admitted only if it could be joined back onto
+a SwissProt canonical sequence across a ten-residue overlap
+[@lau2019junctionmapping].
+
+The third figure is database-wide rather than sample-based. Of 148,042 sequences
+in the whole human UniProt collection at release 2012_10, only 81,444, or 55.0
+per cent, carry even one tryptic peptide unique to them
+[@alpi2014trypticsearchspace]. Of those 81,444, some 8,603 are Swiss-Prot
+isoform entries. Isoform-specific peptides made up 6 per cent of the unique
+peptides available [@alpi2014trypticsearchspace]. Among the 1,302 entries whose
+unique peptides had evidence in every mass-spectrometry repository checked, just
+10 were isoform entries [@alpi2014trypticsearchspace]. The three figures point
+in three directions. One counts isoforms that cannot be distinguished, one
+counts database entries that were, and one counts sequences carrying any unique
+peptide at all, so no arithmetic runs between them.
+
+What does reach the protein level is skewed by event type. It is not a uniform
+sample of what RNA shows. Of the non-canonical peptides identified across 12
+human tissues, 64.6 per cent came from exon skipping, against 64.8 per cent of
+the RNA-detected events [@lau2019junctionmapping]. Mutually exclusive exons
+supplied 16.3 per cent of peptides against 7.2 per cent of RNA events. Retained
+introns supplied 5.6 per cent against 10.0 per cent [@lau2019junctionmapping].
+In total 3,418 uniquely mapping peptides at 1 per cent false-discovery pointed
+to as many as 1,555 non-canonical isoforms across 1,189 genes
+[@lau2019junctionmapping].
+
+That study also reports a proportion across the human tissues it analysed. Only
+1 to 3 per cent of uniquely mapping distinct peptide sequences corresponded to a
+non-canonical isoform [@lau2019junctionmapping]. Those authors read that as
+consistent with most genes having one principal protein form. They explicitly do
+not rule out regulated alternative forms [@lau2019junctionmapping].
+
+The same study is candid about how fragile its novel identifications are. Of the
+peptides it reported, 1,385 in 681 genes were absent from the reviewed UniProt
+entries, including their isoforms. Of those, 566 were absent from the unreviewed
+set as well, and 453 peptides in 366 genes were absent from RefSeq
+[@lau2019junctionmapping]. Those sequences scored worse on average than
+non-canonical peptides already in the databases. Those authors say that may mean
+some are false positives. They also allow two other readings of the same scores:
+that alternative isoforms are simply scarcer, and that the miscleaved peptides
+which lysine-rich junctions tend to yield are penalised by the scoring tool
+[@lau2019junctionmapping].
+
+One study has put numbers on detection itself. It worked in yeast, over frames
+the annotation does not hold. Of 18,947 proteins predicted from unannotated
+yeast frames, 2,496, or 13 per cent, yield no tryptic peptide of detectable size
+[@wacholder2023noncanonicaldetection]. The comparison figure is 11 canonical
+yeast proteins, or 0.2 per cent. The average unannotated protein offers 6.7 such
+peptides and the average canonical one 62 [@wacholder2023noncanonicaldetection].
+Simulation at the observed 6 per cent per-peptide detection rate predicts that
+only 22 per cent of the unannotated proteins would be seen even so
+[@wacholder2023noncanonicaldetection]. A narrower calculation took only the
+frames with a real chance of being seen. Restricted to the 448 unannotated yeast
+frames long enough and translated hard enough to stand a chance, the expected
+yield at a strict score threshold was 5.41 detected peptides
+[@wacholder2023noncanonicaldetection]. One was observed, inside a simulated 95
+per cent interval of one to ten. The statistics therefore predicted how little
+peptide evidence would turn up.
+
+Those authors then draw an explicit negative conclusion, and they draw it for
+unannotated yeast frames. Short length, low translation rate, amino-acid
+composition and transmembrane content together account for the detection gap.
+Canonical yeast proteins of the same size and translation rate are equally
+rarely seen [@wacholder2023noncanonicaldetection]. On that basis, those authors
+say, not finding a protein in mass-spectrometry data supports no inference that
+it is unstable, preferentially degraded or non-functional, beyond what its low
+expression already implies [@wacholder2023noncanonicaldetection]. The scope of
+that conclusion is yeast and unannotated frames. The argument cuts the other way
+as well. Nothing above is evidence that an undetected isoform is present.
+
+One aggregated proteome has been read for how often two protein isoforms of a
+locus are seen at once. The peptide set was filtered from 471,196 peptides down
+to the 32,110 that map to one isoform or to a subset of a locus's isoforms
+[@reyes2026arabidopsisproteome]. On that set, more than one protein variant was
+supported at 950 loci, out of the 22,479 loci where any peptide was found at
+all. The 950 break down as 923 loci with two isoforms, 26 with three and one
+with four [@reyes2026arabidopsisproteome]. Those authors read that count as
+higher than had previously been documented. Its denominator is loci with a
+peptide, not isoforms, junctions or database entries. So it does not stand
+beside the figures above.
+
+### Sample-specific databases shift the count {#sec-search-database}
+
+Both studies below changed the list of sequences the spectra were compared
+against. The first built that list from the sample's own long-read
+transcriptome, and very little new sequence came of it. Jurkat spectra were
+searched against the sample-derived database, and the candidate spectra were
+inspected by hand [@miller2022longreadproteogenomics]. That yielded 14 novel
+peptides, each reporting a distinct event such as an upstream start codon, a
+retained intron or a new exon. Of those 14, 6 mapped to a single isoform, and so
+identified a full-length protein isoform outright
+[@miller2022longreadproteogenomics]. That is the same study whose unique-peptide
+figures sit in @sec-digest-reach, where a database built from one tissue's own
+junctions also appears.
+
+A second study built its list from the splice-junction usage of the cells it
+then searched. That junction-trained list was added to the reference databases
+rather than put in their place. Searching the junction-trained, reviewed-protein
+and RefSeq databases together improved identification of splicing-derived
+proteoforms by 28 per cent over the reviewed-protein database alone
+[@agosto2019customdatabases]. The same search gave peptide evidence for 554
+alternate proteoforms across 274 genes in one T-cell line. Of those 554, 92, or
+about 16 per cent, were identified with confidence only by the junction-trained
+database, and about 10 per cent only by RefSeq [@agosto2019customdatabases]. The
+junction-trained database reached 140 proteoforms RefSeq did not. The 28 per
+cent is the gain of all three databases together over the reviewed-protein
+database alone, and not of the junction-trained database by itself.
+
+No database rescues a peptide the instrument will not weigh. Skipping exon 6 of
+LEF1 is a splicing event those authors had studied for years, and they could not
+measure its protein consequence at all. Tryptic digestion of the skipped form
+yields a 55-amino-acid peptide whose mass-to-charge ratio falls outside the
+instrument's scan range [@agosto2019customdatabases].
+
+## Isoform pairs against paralogs and strangers {#sec-interactome}
+
+One systematic comparison of protein function worked isoform by isoform rather
+than gene by gene. It cloned full-length reading frames of alternatively spliced
+human transcripts, and compared isoform pairs by protein interaction profiling
+[@widespread2016interactionexpansion]. Most isoform pairs tested shared fewer
+than half of their interaction partners [@widespread2016interactionexpansion].
+The abstract states that proportion without giving the number of pairs it is
+taken over [@widespread2016interactionexpansion]. Those authors read the result
+as placing alternative isoforms in an interaction network like separate
+proteins, rather than like variants of one protein
+[@widespread2016interactionexpansion]. That is an interpretation of network
+position, not a separate measurement [@widespread2016interactionexpansion].
+
+A later study used the same experimental interaction data to assess its own
+prediction method. It described that dataset as 985 interactions and 763
+non-interactions [@ghadie2017isoforminteractome]. Each was between a protein
+from a human open reading frame library and a newly cloned isoform sequence
+[@ghadie2017isoforminteractome]. Of the interactions, 310 involved a gene's
+reference isoform and the rest an alternative isoform
+[@ghadie2017isoforminteractome]. Those are counts of protein-to-isoform tests,
+so they do not say how many isoform pairs were compared with each other.
+
+One further comparison, read here from a preprint, built a clone collection of
+693 protein-coding isoforms from 246 human transcription factor genes
+[@lambourne2025tfisoforms]. One panel of assays was applied to them: DNA
+binding, protein binding, transcriptional activation or repression, subcellular
+localisation and condensate formation [@lambourne2025tfisoforms]. The
+interaction arm covers less of that collection than the clone count suggests.
+Its isoform-resolved binding data cover 253 isoforms drawn from 87 transcription
+factor genes, tested against 538 distinct protein partners
+[@lambourne2025tfisoforms].
+
+Protein binding was tested one isoform at a time rather than one gene at a time
+[@lambourne2025tfisoforms]. In total 3,509 isoform-resolved protein pairs were
+successfully assayed [@lambourne2025tfisoforms]. In every one of those pairs, at
+least one isoform of the gene had bound the partner in this screen rather than
+in the earlier literature [@lambourne2025tfisoforms]. So the set of tested pairs
+is a product of the screen itself. Collapsed to the gene level the same screen
+found 936 interactions [@lambourne2025tfisoforms]. Of those, 684, or 73 per cent
+of gene-level interactions tested, were not shared by all isoforms of the gene
+[@lambourne2025tfisoforms].
+
+Measured on the same assays, two isoforms of one gene resemble each other more
+than two duplicated genes do [@lambourne2025tfisoforms]. Two duplicated genes in
+turn resemble each other more than two unrelated proteins
+[@lambourne2025tfisoforms]. That ordering places isoform pairs at the similar
+end rather than the random end [@lambourne2025tfisoforms]. The comparison
+changes once it is matched for how much of the amino acid sequence actually
+differs. Matched that way, two isoforms of one gene diverge about as much as two
+duplicated genes do [@lambourne2025tfisoforms]. They also diverge more than
+duplicated genes in which DNA sequences they bind [@lambourne2025tfisoforms]. So
+whether two isoforms look like two proteins or like two versions of one turns on
+whether the comparison is matched for sequence difference. Read together, the
+two results are a conditional answer and not a verdict.
+
+The 2016 reading and the preprint's comparison share authors. The 2025
+transcription-factor isoform study carries Gloria Sheynkman and Tong Hao on its
+own byline [@lambourne2025tfisoforms]. Its own reference entry for the 2016
+interaction-expansion study names Sheynkman and Hao among the first ten authors
+of that paper too [@lambourne2025tfisoforms]. On this book's reading, the later
+measurement is one line of work revisiting its own earlier reading, rather than
+an outside group correcting it. Neither paper states as much, and the step from
+printed names to one line of work is the book's own.
+
+Those authors call their own two-thirds figure a floor rather than an estimate
+[@lambourne2025tfisoforms]. They name what their assays cannot see: a wider
+panel of DNA baits, interactions that need a post-translational modification,
+cell-type-specific transcriptional effects, and the behaviour of mixed dimers
+made from one reference and one alternative subunit [@lambourne2025tfisoforms].
+@sec-functional-evidence states that two-thirds figure in full. Each proportion
+from this survey counts what its assays detected, and the four limits just given
+are what those authors say those assays cannot reach.
+
+### Negative regulators are a threshold, not a test {#sec-negative-regulators}
+
+The classification that produced that label rested on an operational threshold
+rather than a competition experiment. An isoform counted as a negative regulator
+if it completely lost one of DNA binding, transcriptional activity or protein
+binding while keeping another [@lambourne2025tfisoforms].
+
+In that preprint 174 alternative isoforms had usable data in at least two of the
+three molecular assays [@lambourne2025tfisoforms]. Of those, 103, or 59 per
+cent, completely lost one function while keeping another
+[@lambourne2025tfisoforms]. A further 56, or 32 per cent, differed in DNA
+binding, protein binding, reporter activity or localisation without completely
+losing any of them [@lambourne2025tfisoforms]. The remaining 15, or 9 per cent,
+met the study's definition of similar to the reference isoform
+[@lambourne2025tfisoforms]. Taken together, those authors put 91 per cent of the
+174 as differing from their reference isoform in at least one property
+[@lambourne2025tfisoforms].
+
+Those authors state plainly that they have not shown their negative regulators
+to be dominant negatives [@lambourne2025tfisoforms]. That would require
+measuring whether an isoform outcompetes the reference isoform for a shared
+partner inside a cell [@lambourne2025tfisoforms]. So the 59 per cent records a
+threshold crossed, and not a contest between two isoforms for a shared partner.
+@sec-functional-evidence sets the figure beside the other standards applied to
+the same question.
+
+### The standard decides how much differs {#sec-functional-evidence}
+
+How widespread isoform divergence is has several answers, and they answer
+different questions. Each rests on its own standard of evidence and its own
+denominator. The figures are not competing estimates of one quantity.
+
+One answer comes from the assay panel above. Across the whole panel, two-thirds
+of the alternative isoforms tested differed from their gene's reference isoform
+in at least one measured molecular activity [@lambourne2025tfisoforms]. That
+preprint gives the figure as a fraction, with no isoform count beside it on the
+line that states it [@lambourne2025tfisoforms]. The counted figure from the same
+work, 91 per cent over 174 classified isoforms, is in @sec-negative-regulators.
+The two rest on different denominators and do not form one series.
+
+A second standard counts something else: whether the alternative protein exists
+at all. Counted over a protein sequence database rather than over the
+literature, only 505 minor isoforms of human proteins carried experimental
+evidence in the literature that they exist at all [@hegyi2010domainintegrity].
+Those authors put that at under 5 per cent of every minor variant of a human
+protein annotated in the 2008 Swissprot release [@hegyi2010domainintegrity].
+That is evidence that a protein is there, not evidence that two isoforms do
+different things.
+
+A curation of the experimental literature asked instead whether two isoforms of
+a gene are functionally distinct. It was deliberately aimed at the genes most
+prominent in the splicing field, and covered 903 human studies across 555 genes
+[@bhuiyan2018fdsi]. The mouse side was 272 studies across 227 genes
+[@bhuiyan2018fdsi]. On the standard it set, 23 human genes and 20 mouse genes
+qualified [@bhuiyan2018fdsi]. Those are about 4 per cent of the 555 curated
+human genes and 9 per cent of the 227 curated mouse genes [@bhuiyan2018fdsi].
+They rest on 64 of the 1,127 curated studies [@bhuiyan2018fdsi].
+
+In many of the curated cases only one isoform was ever tested. In 138 of the
+curated studies a single isoform of the gene was depleted, and no other curated
+study had depleted any other isoform of that same gene [@bhuiyan2018fdsi]. A
+randomly chosen gene set gave a lower figure again. Of 100 randomly selected
+human genes with at least one splicing-related publication, two had evidence
+that two of their isoforms are functionally distinct [@bhuiyan2018fdsi].
+
+Loosening the standard to admit over-expression experiments adds 50 human genes
+and 14 mouse genes [@bhuiyan2018fdsi]. That paper prints those as about 9 and
+about 4 per cent of the 555 human and 227 mouse genes it had curated
+[@bhuiyan2018fdsi]. The human figure follows and the mouse one does not. The
+mouse figure of 14 of 227 is 6.2 per cent on this book's own arithmetic, so the
+printed percentage does not match the denominator beside it [@bhuiyan2018fdsi].
+That paper reports the relaxed rule lifting the overall fraction of genes with
+any evidence of functionally distinct isoforms only to about 12 or 13 per cent
+[@bhuiyan2018fdsi]. The 4 per cent and the 12 or 13 per cent come from one
+curated set, read under two rules.
+
+That curation also classified 43 genes by the kind of difference between their
+isoforms [@bhuiyan2018fdsi]. Among those 43 the difference was more often
+biochemical than expressional, 27 of 43 against 17 genes whose isoforms differ
+by where or when they are expressed [@bhuiyan2018fdsi]. Within the biochemical
+group a dominant-negative relationship was the commonest single mechanism, in 12
+of 31 genes [@bhuiyan2018fdsi]. That count rests on a curated literature rather
+than on one assay panel. It is not the 59 per cent of @sec-negative-regulators
+measured a second time.
+
+Even where the function of two isoforms is established, the isoforms often
+cannot be matched to the annotation. The curators could link the functionally
+distinct isoforms back to reference transcript identifiers in only 25 of 43
+cases [@bhuiyan2018fdsi]. That paper does not say whether a case is a gene or an
+isoform [@bhuiyan2018fdsi].
+
+Behind all of those fractions is a larger silence. Those authors estimate from
+their literature searches that a third of human protein-coding genes have no
+experimental study of any kind comparing their isoforms [@bhuiyan2018fdsi].
+@sec-sceptical-pole takes up the sceptical case and whose it is.
+
+### Domain loss as the mechanism under test {#sec-domain-loss}
+
+One way to ask whether an isoform does something different is to ask what it has
+lost. That question has been put to a whole interactome as a rule. A
+computational method predicted isoform-level interactions from interactions
+measured experimentally between the reference proteins
+[@ghadie2017isoforminteractome]. Its single rule was that an isoform keeps an
+interaction only if it keeps a domain known to mediate it
+[@ghadie2017isoforminteractome]. That makes domain loss the explicit mechanism
+under test. Run on the systematically mapped HI-II-14 interactome, the method
+produced 2,185 retained and 303 lost interactions [@ghadie2017isoforminteractome].
+Those counts cover 917 reference proteins and their 1,227 UniProt-annotated
+alternative isoforms [@ghadie2017isoforminteractome].
+
+On that rule, 130 of the 580 genes with two or more UniProt isoforms inside the
+predicted HI-II-14 network, 22.4 per cent, had at least one isoform predicted to
+lose an interaction [@ghadie2017isoforminteractome]. The interaction lost is one
+the gene's reference protein makes. Counted by isoform pair rather than by gene,
+18.8 per cent of same-gene UniProt isoform pairs in that network were expected to
+have different interaction profiles [@ghadie2017isoforminteractome]. Both
+denominators sit inside one predicted network. Neither is a count of human genes
+or of human isoform pairs.
+
+Whether the rule is right is a separate measurement, and it has been made. Tested
+against the experimental isoform interaction data, the rule correctly predicted
+only 53 of 171 observed interaction losses, a true positive rate of 0.31
+[@ghadie2017isoforminteractome]. The test ran over 260 reference interactions
+that carried a full or partial domain annotation
+[@ghadie2017isoforminteractome]. So roughly two thirds of observed
+isoform-specific interaction losses were not predicted by domain loss
+[@ghadie2017isoforminteractome]. What that bears on is the rule's predictions
+rather than the cause of any one loss.
+
+Those authors read the same test as a success rather than a failure. The rule
+wrongly predicted loss for only 12 of 117 interactions the isoform actually kept,
+a false positive rate of 0.10 [@ghadie2017isoforminteractome]. That puts the true
+positive rate at three times the false positive rate
+[@ghadie2017isoforminteractome]. The reported p value is 2.6 times ten to the
+minus five by Fisher's exact test [@ghadie2017isoforminteractome]. One test
+supports both readings, so the chapter carries both. The rule rarely predicts a
+loss that did not happen, and it misses most of the losses that did.
+
+How much rewiring the method finds depends on which interaction dataset it runs
+over. One quantity is the ratio of protein pairs binding different subsets of a
+gene's isoforms to pairs binding the same subset. That ratio was 12.9 per cent on
+a literature-curated interactome and 4.4 per cent on a systematically mapped one
+[@ghadie2017isoforminteractome]. The gap all but closes, to 6.1 against 5.2 per
+cent, once the protein hubs above vertex degree 5 are taken out
+[@ghadie2017isoforminteractome]. Those authors say it does not meaningfully bias
+their isoform-level predictions [@ghadie2017isoforminteractome]. This book treats
+the pair of figures as its clearest case of a proportion describing the dataset
+as much as the biology.
+
+What the predicted rewiring separates is not arbitrary. Partners that bind
+different subsets of a gene's isoforms are more unlike each other than partners
+that bind the same subset [@ghadie2017isoforminteractome]. The three properties
+compared were biological function, tissue expression and disease association
+[@ghadie2017isoforminteractome]. That is the same direction the experimental
+isoform interactome reported, and @sec-interactome gives that experiment
+[@ghadie2017isoforminteractome].
+
+A second route counts how often an isoform difference lands inside an annotated
+element at all. It does not ask what the protein then does. Measured over
+GENCODE's annotation of human transcription factor genes, 1,707 of the annotated
+alternative isoforms, 74 per cent of them, differ from their gene's MANE
+reference isoform by at least one amino acid inside an annotated functional
+element [@lambourne2025tfisoforms]. The elements counted were Pfam domains,
+experimentally mapped activation or repression domains, and nuclear import or
+export signals [@lambourne2025tfisoforms]. The surrounding annotation holds 4,144
+high-confidence protein-coding transcripts across 1,635 such genes, reference
+isoforms included [@lambourne2025tfisoforms]. That total is not the denominator of
+the 74 per cent [@lambourne2025tfisoforms]. The survey was read here as a
+preprint.
+
+Where the difference falls is not random. DNA-binding domains and effector
+domains were hit slightly less often than chance would place them, a shortfall
+those authors report as statistically significant [@lambourne2025tfisoforms].
+Nuclear import and export signals and other Pfam domains showed no such
+statistically significant effect [@lambourne2025tfisoforms].
+
+The differences are large rather than cosmetic. Across annotated alternative
+transcription factor isoforms the median alternative isoform is missing 18.8 per
+cent of its reference isoform's amino acids [@lambourne2025tfisoforms].
+Insertions and frameshifts are rare by comparison. Insertions affect more than a
+tenth of the protein in 195 isoforms, 8.5 per cent, and frameshifts do so in 68
+isoforms, 3 per cent [@lambourne2025tfisoforms].
+
+A measured version of the same question comes from the transcription factor
+survey. The two mediating domains of an interaction could be
+inferred from a database of domain-domain pairings for 152 of the 936 gene-level
+interactions, 16 per cent [@lambourne2025tfisoforms]. That was possible only for
+interactions involving the gene's reference isoform [@lambourne2025tfisoforms].
+Within that subset, losing the whole binding domain always destroyed the
+interaction [@lambourne2025tfisoforms]. Changes outside that domain frequently
+destroyed it too [@lambourne2025tfisoforms]. Always and frequently are that
+paper's words, and the chapter attaches no frequency to either.
+
+That result and the predictive test above are not two readings of one finding.
+They are different papers, and their conditionals run in opposite directions. One
+says what follows when a whole domain goes. The other asks how often an observed
+loss was predicted by a domain going. Neither corroborates the other, and the
+chapter keeps them apart.
+
+Two single-gene cases show that domain annotation is not enough on its own. Of two GRHL3 isoforms that both failed to bind the partner
+GRHL2, only one was actually missing the annotated dimerisation domain
+[@lambourne2025tfisoforms]. An alternative CREB1 isoform differs from the
+reference only by a 14-amino-acid in-frame exon [@lambourne2025tfisoforms]. That
+exon lies in a predicted disordered region 165 residues from the DNA-binding
+domain [@lambourne2025tfisoforms]. The isoform nonetheless bound none of the DNA
+targets the reference bound in the yeast one-hybrid assay
+[@lambourne2025tfisoforms]. On a protein-binding microarray its affinity for DNA
+was only subtly lower, so the two assays disagree about the same isoform
+[@lambourne2025tfisoforms].
+
+An isoform difference can also remove a modification site rather than a domain.
+One measured case shows it at a single gene. An alternative CREB5 isoform is
+missing two conserved threonine-proline motifs that are known kinase substrates
+[@lambourne2025tfisoforms]. It loses its interaction with the kinase JNK2, and
+its transcriptional activity falls [@lambourne2025tfisoforms].
+
+Both routes have been annotated at catalogue scale. One structure-resolved
+database was built over the reference annotation plus two cancer long-read
+transcriptomes [@steuer2026splisoforms]. It annotated 49,856 of its non-canonical
+isoforms as having lost a Pfam domain relative to their gene's canonical isoform
+[@steuer2026splisoforms]. In the same catalogue, 82,343 non-canonical isoforms
+carried a change in how accessible a known post-translational modification site
+was [@steuer2026splisoforms]. Neither count comes with a share of anything. The
+catalogue holds 131,507 unique isoform protein sequences at 22,054 genes with the
+canonical isoforms included, and how many non-canonical isoforms it holds is not
+printed [@steuer2026splisoforms]. That work was read here as a preprint. The
+catalogue it counts over is one of predicted models, which
+@sec-predicted-structures takes up.
+
+A further measurement asks the question of splice sites rather than of isoforms.
+Across the annotated human splice variants in one protein sequence database,
+7,146 of 33,223 splice sites, about 22 per cent, fall inside an annotated
+globular domain [@hegyi2010domainintegrity]. Randomising the sites along the
+protein puts 11,576 of the same 33,223, about 35 per cent, inside one
+[@hegyi2010domainintegrity]. Among the variants whose transcripts have been
+independently confirmed the figure falls to about 9 per cent
+[@hegyi2010domainintegrity]. That last figure is reported as 1,019 of 10,743
+domains [@hegyi2010domainintegrity]. It counts domains where the first two count
+splice sites, so the three are not one series.
+
+What the work cited here measures is whether an isoform difference lands in an
+annotated element. The second thing it measures is whether a lost domain predicts
+a lost interaction. What a partially removed domain still does is a different
+question, and none of the work cited here answers it.
+
+### A confidence score cannot stand alone {#sec-predicted-structures}
+
+Comparing two isoforms as structures mostly means comparing two predictions. One
+survey, read here as a preprint, reports that structures of alternative isoforms
+determined by experiment were almost non-existent [@lambourne2025tfisoforms]. That is why its own
+structural comparison rested on predicted models instead
+[@lambourne2025tfisoforms].
+
+The authors of one isoform-structure catalogue describe the resources they built
+on as a poor fit for the isoform question. They say the AlphaFold database is
+organised around a single canonical sequence for each protein
+[@steuer2026splisoforms]. Its isoform coverage they call partial and recent
+[@steuer2026splisoforms]. They fault the other large predicted-structure
+resource, the ESM Atlas, on separate grounds
+[@steuer2026splisoforms]. What that resource models is metagenomic diversity
+rather than the diversity of human transcripts [@steuer2026splisoforms]. Those
+authors build a catalogue of their own, so the assessment is attributed here
+rather than adopted.
+
+Two such catalogues are cited here, and they are separate efforts. One predicted
+structures for every viable isoform rather than one per gene
+[@steuer2026splisoforms]. It produced 124,687 models covering a catalogue of
+131,507 unique isoform protein sequences at 22,054 human genes
+[@steuer2026splisoforms]. The other predicted structures for every
+protein-coding isoform of 1,000 residues or fewer in a large assembled human
+transcript catalogue [@sommer2022structureguided]. That came to 127,398 distinct
+protein isoforms, drawn from 233,973 transcripts across 20,666 gene loci
+[@sommer2022structureguided]. Most of its isoforms were assembled from the GTEx
+RNA sequencing collection, a small number of reference proteins aside
+[@sommer2022structureguided]. Those authors call that collection a deep,
+high-quality body of work spanning many human tissues
+[@sommer2022structureguided]. The two totals are close in size and belong to
+different catalogues, so neither checks the other. The first of the two was read
+here as a preprint.
+
+The first catalogue reports what confidence its models carried across isoform
+classes.
+Canonical and annotated alternative isoforms were modelled at similar
+self-reported confidence in a single modelling run over both
+[@steuer2026splisoforms]. It was the novel long-read isoforms rather than the
+annotated alternative ones that carried the largest low-confidence tail
+[@steuer2026splisoforms]. Put in numbers, 45 per cent of the novel long-read
+isoforms fell below a mean confidence score of 70, against 39 per cent of
+canonical proteins [@steuer2026splisoforms]. That paper gives the two
+proportions and no difference between them, so this book names no gap either
+[@steuer2026splisoforms]. Those two proportions compare novel long-read isoforms
+with canonical proteins. They are not the comparison between annotated
+alternative isoforms and canonical ones. The score is the modelling run's own,
+which is why it is reported here as a confidence measure and not as an accuracy.
+
+The second catalogue asked how often an alternative isoform scores better than
+the annotated one. Over that catalogue, 22,644 transcripts, 9.7 per cent of those
+examined, encoded an isoform whose predicted structure scored higher confidence
+than the gene's reference isoform [@sommer2022structureguided]. After filtering
+on expression, 940 isoforms at 632 loci, 3.4 per cent of reference loci, looked
+more stably folded than the annotated primary product
+[@sommer2022structureguided]. The first figure is a share of the transcripts
+examined and the second a share of reference loci, so the two percentages have
+different denominators.
+
+That paper also states what its own confidence threshold means. At 35
+per cent of the human protein-coding gene loci that analysis covered, the isoform
+observed most often scored under 70 on the predictor's confidence measure
+[@sommer2022structureguided]. That paper takes 70 as the point below which a
+predicted structure cannot generally be relied on
+[@sommer2022structureguided]. It also says a lower score may mean the prediction
+failed or the protein is disordered [@sommer2022structureguided]. Both readings
+stay open, and the score on its own does not separate them.
+
+Two named cases show what the score cannot settle. At VEGFB, two isoforms that
+are both well characterised and both functional score 81.7 and 69.5
+[@sommer2022structureguided]. A threshold on the score would have discarded one
+of them [@sommer2022structureguided]. So a folding confidence score is not
+sufficient on its own to pick the real isoform
+[@sommer2022structureguided]. The conclusion those authors draw is that several
+kinds of information have to be combined, not that the score is unusable
+[@sommer2022structureguided].
+
+Those authors also name the direction the error runs. An isoform that is not
+functional can score better than one that is
+[@sommer2022structureguided]. Leaving out a short disordered stretch that the
+functional protein needs is enough to do it [@sommer2022structureguided]. That is
+a stated limitation rather than a case.
+
+The second case comes from the other catalogue. One frameshifted isoform of
+ZNF268 destroys the gene's effector domain and never reaches its DNA-binding
+array [@steuer2026splisoforms]. Its novel C-terminus is nonetheless predicted as
+a confidently folded helix, at a mean score of about 80
+[@steuer2026splisoforms]. Confidence in a predicted structure is not evidence of
+preserved function [@steuer2026splisoforms].
+
+How closely such models match solved structures of alternative isoforms has not
+been assessed at scale in anything the keyword searches this project ran turned
+up. Those searches are known to miss tokens that documents in this corpus do
+carry. The nearest statement available is one survey's own report that
+experimentally determined isoform structures were almost non-existent
+[@lambourne2025tfisoforms].
+
+### Localisation differs across a selected panel {#sec-isoform-localisation}
+
+Where a protein ends up is a third axis on which two isoforms can differ. One
+survey has imaged it isoform by isoform. Subcellular
+localisation and condensate formation were assayed isoform by isoform for 189
+isoforms of 60 transcription factor genes [@lambourne2025tfisoforms]. Each tagged
+protein was imaged in two human cell lines [@lambourne2025tfisoforms]. The
+observation is therefore of a tagged protein, and the work was read here as a
+preprint.
+
+The 60 genes were chosen because their isoforms had already shown a functional
+difference, and in each cell line about half of the alternative isoforms differed
+from their gene's reference isoform in where the protein sat or whether it formed
+condensates [@lambourne2025tfisoforms]. That proportion is a property of the
+panel, and the panel was assembled from genes already known to differ.
+
+Of the two properties, where the protein goes changed more often than whether the
+protein formed condensates [@lambourne2025tfisoforms]. FOXP2 shows one way that
+this can happen. Its isoforms all form condensates, but the ones lacking the nuclear
+localisation signal form them in the cytoplasm instead of the nucleus
+[@lambourne2025tfisoforms].
+
+Across the collection, where a protein ended up could not be predicted from the annotated
+nuclear localisation signals [@lambourne2025tfisoforms]. So few signals were
+annotated in the cloned isoforms that no clear association with localisation
+could be found [@lambourne2025tfisoforms]. FOXP2 is an exception those authors
+name on that point, its isoforms' localisation being explained by the annotated
+signal [@lambourne2025tfisoforms]. The negative is a failure of the annotation
+rather than a result about signals. What was tested was the association with the
+annotated nuclear localisation signals.
+
+Localisation also failed to line up with which partners an isoform binds. Where
+an isoform's protein goes was not significantly associated with
+which partners it binds [@lambourne2025tfisoforms]. Isoform pairs differing in
+localisation or condensate behaviour were no more likely than others to differ in
+protein or DNA binding [@lambourne2025tfisoforms]. They did tend to differ in
+transcriptional activity [@lambourne2025tfisoforms]. An absence of significant
+association in one dataset of this size is not a demonstration that the two
+properties are independent.
+
+## One isoform's share of a gene's protein output {#sec-how-much-protein}
+
+How much of a gene's protein output one isoform supplies has been measured
+absolutely, at one gene. Absolute mass spectrometry with isoform-specific
+heavy-isotope peptide standards put numbers on the two PKM forms in unaffected
+human tissue [@bluemlein2011pkmnoshift]. In kidney, lung, liver and thyroid the
+PKM2 form accounted for at least 93 per cent of total PKM protein
+[@bluemlein2011pkmnoshift]. In colon the PKM2 share of total PKM protein was
+79.8 to 96.2 per cent, and in bladder 54.7 to 60.6 per cent
+[@bluemlein2011pkmnoshift]. The denominator
+in every case is the PKM1 plus PKM2 protein measured in that same tissue sample.
+That is one gene, two isoforms, and the six tissues just named.
+
+The same measurement in cell lines gave a narrower and higher answer than tissue
+did. PKM2 accounted for 98.6 per cent of total PKM protein in MCF10a and 98.4
+per cent in HeLa [@bluemlein2011pkmnoshift]. The same share was 98.9 to 99.0 per
+cent in A549 and 95.8 to 97.5 per cent in HEK293 [@bluemlein2011pkmnoshift]. A
+reader
+who knew only the cell-line values would have placed the minor isoform at one to
+four per cent of the gene's output, when in bladder tissue it was closer to
+forty. That comparison is arithmetic on the two ranges, not a statement those
+authors make.
+
+A fraction also hides how much protein there is. Total PKM varied about
+five-fold between unaffected human tissues, from 12.5 to 16.0 femtomoles per
+microgram of protein in lung to 70.8 to 72.9 femtomoles per microgram in colon
+[@bluemlein2011pkmnoshift]. The five-fold ratio is arithmetic on those ranges,
+not a figure the paper prints. Those authors give the spread as the reason
+tissue-matched controls are required before any change in isoform expression can
+be called [@bluemlein2011pkmnoshift]. Their further conclusion is that tissue
+rather than malignancy is the prime determinant of which PKM isoform is
+expressed [@bluemlein2011pkmnoshift]. That one rests on something else:
+fibroblasts held a higher relative PKM1 than other cell lines whether or not
+those lines were transformed [@bluemlein2011pkmnoshift].
+
+In the malignant samples the same assay put PKM2 at no less than 94 per cent of
+total PKM [@bluemlein2011pkmnoshift]. The denominator of that figure does not
+hold still. The results text of that paper gives 22 malignant cancers
+[@bluemlein2011pkmnoshift]. The abstract and the cohort description both say 25
+were analysed, so the per cent and the count come from sentences that do not
+agree [@bluemlein2011pkmnoshift]. This gene is one case measured absolutely;
+see @sec-sceptical-pole for the sceptical case and whose it is.
+
+### The two levels agree weakly per isoform {#sec-rna-against-protein}
+
+The share of output is one question, and agreement between the two levels is
+another. Across 7,107 reliably estimated isoforms in 103 post-mortem human
+dorsal anterior cingulate cortex samples, the distribution of per-isoform
+Pearson correlations was centred on 0.067 [@testa2026paqu]. Of those samples, 53
+came from people diagnosed with schizophrenia [@testa2026paqu]. The protein side
+was measured by tandem-mass-tag proteomics. Of the 7,107 pairs, 417, or 5.9 per
+cent, exceeded 0.3, and 19, or 0.3 per cent, fell below minus 0.3
+[@testa2026paqu].
+
+What the correlation is taken over decides what it shows. The
+transcript-informed method behind those protein isoform estimates gave the
+conversion weight between a transcript and its protein isoform a prior mean of
+one [@testa2026paqu]. Those authors describe that prior as a theoretical
+assumption, that transcript level and protein isoform abundance are perfectly
+proportional [@testa2026paqu]. A figure produced under that prior is not a test
+of whether transcript predicts protein. The step from the stated prior to that
+limit is this book's own.
+
+The same method could not separate many isoforms at all. Of 9,169 isoforms
+covered by 79,040 peptides in 103 brain samples, some shared exactly the same
+measured peptides [@testa2026paqu]. Those had to be collapsed into 1,440 groups
+standing for 3,338 isoforms, and the analysis then ran on 7,271 units that mixed
+single isoforms with groups [@testa2026paqu]. The 7,271 counts units analysed
+and the 7,107 counts reliably estimated isoforms, so the two figures are
+different quantities from one paper.
+
+Splitting the same isoforms by whether any peptide was unique to them separates
+the measurement limit from the biology. The 4,056 isoforms with a uniquely
+mapping peptide gave correlations centred on 0.087, with 316 of them, or 7.8 per
+cent, above 0.3 [@testa2026paqu]. The 3,051 whose peptides could have come from
+more than one isoform gave correlations centred on 0.041, with 101, or 3.3 per
+cent, above 0.3 [@testa2026paqu]. The half with unique peptides is the higher of
+the two, and is still centred on 0.087. Peptide ambiguity therefore accounts for
+part of the weak agreement and not for all of it, which is this book's reading
+of the two halves.
+
+Part of the smallness is arithmetic rather than biology. In that cohort, a
+case-control difference of half a standard deviation in both the transcript and
+its protein isoform would induce a correlation of only about 0.053 across
+individuals [@testa2026paqu]. Those authors call a difference that size
+unusually large [@testa2026paqu]. Correlations above 0.3 therefore require large
+variation between samples at both levels [@testa2026paqu].
+
+What isoform-level protein evidence can rest on shows in that study's headline
+result. Of 38 C4 peptides measured, 36 mapped to both C4A and C4B and two mapped
+only to C4B, so no peptide was specific to C4A [@testa2026paqu]. Those authors
+nonetheless report both C4A transcript and C4A protein isoform levels as
+significantly increased in schizophrenia [@testa2026paqu]. One named gene in the
+same cohort ran in opposite directions at the two levels [@testa2026paqu]. The
+CASKIN2 transcript ENST00000321617 was decreased in schizophrenia while the
+protein isoform Q8WXE0 it corresponds to was significantly elevated
+[@testa2026paqu]. Compensation is raised there as a possibility and is not
+tested [@testa2026paqu].
+
+The same comparison has been made across many more tissues. A preprint atlas
+of protein and transcript abundance covers 29 paired healthy human tissues and
+reaches 17,615 transcripts and 13,664 proteins [@abundanceatlas2018tissues].
+Read from its abstract, that atlas found few proteins to be truly
+tissue-specific [@abundanceatlas2018tissues]. It found mRNA and protein
+quantities differing substantially within and across tissues, and protein levels
+often more stable across tissues than the levels of the transcripts encoding
+them [@abundanceatlas2018tissues].
+
+The same atlas paper separately reports how many of the variants called from
+exome and mRNA are visible in protein, and that part of it rests on one tissue.
+The
+exome sequencing, the RNA sequencing and the very deep proteomics behind those
+rates were all run on tonsil [@abundanceatlas2019tissues]. Validation against
+synthetic reference peptides left 238 variants standing
+[@abundanceatlas2019tissues]. That paper puts the 238 at 2.4 per cent of the
+variants it detected at the exome level and 6.7 per cent of those detected at
+the mRNA level [@abundanceatlas2019tissues]. The exome call set is 9,848
+non-synonymous point mutations across 5,527 genes [@abundanceatlas2019tissues].
+Of those, 3,524 were covered deeply enough in the RNA data to have their
+genotype assessed [@abundanceatlas2019tissues]. Those authors take the low share
+visible in protein as a difficulty of the method rather than as evidence that
+the variants are not there [@abundanceatlas2018tissues]. Neither rate is a rate
+over isoforms, and neither belongs to the paired-tissue panel. Any protein-level
+detection share set beside them needs its own denominator stated with it, and
+@sec-is-it-translated states one.
+
+A second survey compared relative protein levels for more than 12,000 genes
+across 32 normal human tissues against transcriptome data
+[@proteomemap2020humanbody]. Read from its abstract, it found many ubiquitously
+transcribed genes encoding proteins that are in fact tissue-specific
+[@proteomemap2020humanbody]. Tissue restriction seen in protein therefore need
+not be visible in RNA at all [@proteomemap2020humanbody]. Discordance between
+the two levels is not peculiar to isoforms. See @sec-two-routes-agree for
+agreement between the two routes.
+
+## Where this chapter leaves the protein question {#sec-protein-gap}
+
+Three questions about the protein have already been taken up in this chapter.
+@sec-what-changes asks where an isoform difference lands in the
+protein. @sec-utr-only asks what a difference outside the reading frame does to
+the amount of protein made, and to which protein is made.
+@sec-is-it-translated asks whether an alternative product is detected as protein
+at all, and at what depth.
+
+A fourth question is how much of a gene's protein one isoform contributes
+across tissues. Three measurements in this chapter bear on it, and each covers
+one axis. The absolute quantification covers one gene, with its denominator
+measured in the same sample
+[@bluemlein2011pkmnoshift]. The per-isoform correlation covers one brain region
+and 103 post-mortem samples [@testa2026paqu]. The multi-tissue comparison covers
+more than 12,000 genes rather than isoforms [@proteomemap2020humanbody]. None of
+the three is many isoforms quantified in protein across many tissues, and the
+three cannot be added into one. Setting the one-gene multi-tissue quantification
+beside a many-gene atlas would produce that sentence without measuring it.
+
+What a developer needs before treating a tissue is narrower than any of this,
+and harder: whether the isoform is present there, in enough copies, with its
+epitope intact. @sec-measuring takes up the distance between an estimate and a
+measurement, and @sec-modalities takes up the reagents that would have to tell
+two forms apart.
 
 ## RPS24: one codon at the end of a ribosomal protein {#sec-rps24}
 
-Most of this chapter is about proportions across thousands of genes. One small
-gene shows the whole argument at once.
+Most of this chapter reports proportions across thousands of genes. One small
+gene carries the same argument at a single locus.
 
-The RPS24 gene contributes a protein to the small ribosomal subunit. Between two
-exons that are always present, it carries three very short exons of 3, 18 and 22
-base pairs [@park2024rps24]. They sit at the end of the coding sequence, so
-including or excluding them changes the last few amino acids rather than an
-internal domain [@park2024rps24]. The three-base-pair exon is one codon, so a
-gene can add or remove a single residue by a splicing decision.
+RPS24 is a ribosomal protein gene, and it holds three very short exons between
+two exons that are always present [@park2024rps24]. Those three measure 3, 18
+and 22 base pairs [@park2024rps24]. They lie consecutively at the gene's
+three-prime end, which that paper gives as established background and credits to
+earlier work [@park2024rps24]. The lengths are not agreed between sources. A
+2014 survey of ribosomal protein genes describes short exons of nineteen or
+twenty-two nucleotides here [@gupta2014ribosomeomics]. The 1994 mouse study
+gives eighteen nucleotides for the exon it numbers five
+[@molecularcharacterization1994mouserps24]. Whether those are the same exons
+under different numbering is the question @sec-rps24-naming takes up.
 
-![The RPS24 locus and the protein ends its documented isoforms produce. The
-three-base-pair exon is drawn to scale against its neighbours.](../figures/rps24-microexons.svg){#fig-rps24 width=100%}
+![RPS24's three microexons, drawn to true relative scale between two
+constitutive exons, and separately the three protein ends its published isoform
+names record. No line joins an exon combination to an end, because no source
+read for this book makes that join.](../figures/rps24-microexons.svg){#fig-rps24 width=100%}
 
-The difference falls on the protein's last few residues. The exon of 22 base
-pairs carries a stop codon, so a transcript including it ends the protein
-three residues early. The form that excludes it keeps a proline, a lysine and a
-glutamate that the other lacks [@kerry2024rps24hypoxia]. The published naming
-scheme labels the protein forms by what they end in, which is two lysines, three
-lysines, or proline-lysine-glutamate [@magadi2025rps24].
+That mouse study is where the step from exon to residue starts, and it reports
+seven exons and six introns at the locus
+[@molecularcharacterization1994mouserps24]. The transcript lacking the entire
+eighteen-nucleotide exon five encodes a protein missing one carboxy-terminal
+lysine that the full-length transcript encodes
+[@molecularcharacterization1994mouserps24]. A third form, lacking both short
+exons, was found by amplification [@molecularcharacterization1994mouserps24].
+Amplification across multiple human tissues and cell lines in 1996 then found
+two human transcript forms [@geneencoding1996humanrps24]. They differ from each
+other and from the mouse transcripts, in each case by alternative splices of
+exons close to the three-prime end [@geneencoding1996humanrps24].
 
-Lysine is a plausible place for this to matter, because lysines are where cells
-attach the tags that control a protein's fate. Those authors raise
-ubiquitination and acetylation as possibilities and do not demonstrate either
-[@kerry2024rps24hypoxia]. Where the protein sits gives a second reason for
-interest. It lies beside the channel through which messenger RNA enters the
-ribosome [@magadi2025rps24].
+The 2014 survey added the tissue dimension. Three alternative splices that
+include or exclude those short exons yield proteins differing in their
+carboxy-terminal residues [@gupta2014ribosomeomics]. Muscle and heart use mostly
+one form, and liver and kidney split evenly between the other two
+[@gupta2014ribosomeomics]. Among the ribosomal protein genes this was the only
+one those authors found with tissue-specific alternative splicing
+[@gupta2014ribosomeomics]. Of three hundred and seventy-six introns in those
+genes, only fourteen were alternatively spliced above the one per cent level
+[@gupta2014ribosomeomics]. Their caveat about depth is a separate statement
+about the rest of the family. Apart from this gene those authors see no
+significant tissue specificity in the alternative splicing, and in most cases
+their data are not deep enough for confident conclusions
+[@gupta2014ribosomeomics]. The reference protein, by contrast, is the same
+length in both species, each reviewed entry displaying a single sequence of one
+hundred and thirty-three residues [@uniprotkb2026rs24mouse].
+
+Three freely combinable exons would give eight transcripts, and the assays do
+not find eight. Fragment analysis of eleven breast cancer cell lines found that
+every transcript carrying the 3 base pair junction lacked the 18 base pair exon
+[@park2025rps24breast]. Those transcripts always carried the 22 base pair exon,
+so the two junctions differ by exactly three bases, and that paper's isoform
+names were defined on that basis [@park2025rps24breast]. Three base pairs is one
+codon, which is this book's own arithmetic, and @sec-rps24-consequence gives
+what that codon does to the protein's last residues.
+
+A journal version of the hypoxia work is held here, and a 2026 journal version
+of the neurodegeneration work is held as well, so neither is preprint-only
+[@kerry2024rps24hypoxia; @magadi2025rps24]. Both are held as abstracts alone, so
+every figure quoted from either comes from the preprint text. Neither can be
+checked against its published version here. One of the two supplies twenty of
+the sixty findings recorded here at this gene, by this book's own count.
 
 ### Conflicting names for the same molecules {#sec-rps24-naming}
 
-Reading these papers together runs into a wall. The groups do not label the gene
-the same way. Junction names
-and transcript names and protein names were each introduced by different authors
-for the same molecules, and a scheme published specifically to reconcile them
-reports that no previous system distinguished the proteins at all
-[@magadi2025rps24].
+These papers do not label the same molecules the same way. The group that
+published a scheme to reduce the confusion gives its reason. The schemes already
+in use disagree, and those authors describe a systematic way of telling the
+protein forms apart as having been essentially absent [@magadi2025rps24].
 
-Part of the problem is not editorial, since the reference databases number this
-gene's exons differently from one transcript to the next [@magadi2025rps24].
-Transcript length and protein length also run in opposite directions here, and
-the shortest transcript encodes the longest protein [@magadi2025rps24].
+Their scheme pairs each transcript with the protein it encodes. It puts a with
+the three-lysine form, b with the two-lysine form and c with the
+proline-lysine-glutamate form [@magadi2025rps24]. It gives an isoform the same
+designation in mouse and in human [@magadi2025rps24]. The same paper states its
+own relabelling explicitly. The three transcripts that the original mouse study
+called b, a and c contained seven, six and five exons respectively, and they
+were renamed a, b and c [@magadi2025rps24]. So the letter a denotes the
+seven-exon transcript in the new scheme and the six-exon transcript in the old
+one [@magadi2025rps24]. Put beside the pairing above, that swap moves the letter
+across the residue counts as well. The new scheme's a is the lysine-rich form,
+while the old scheme's a is a transcript short of one exon. Nothing read here
+pairs the older letters with residue counts, so that reading is this book's own.
 
-This book does not assert a single table mapping each exon combination to each
-protein end. Reconciling the schemes means tracking the exon numbering each
-paper used, and the published reconciliation cannot be followed unambiguously
-from its own text. Settling it would take the annotated transcript and protein
-sequences rather than the papers. Each result below is therefore reported in its
-own paper's labels.
+A third group had already relabelled the same exons, calling the three that the
+original study numbered five, six and seven seven, five and six
+[@magadi2025rps24]. It numbered its transcripts one, two and three for the forms
+the original study called a, c and b, and that account comes at second hand,
+inside the reconciliation [@magadi2025rps24]. The reconciliation itself cannot
+be followed from its own text. Within one paragraph it equates the exon labelled
+five in the original scheme with the 18 base pair exon [@magadi2025rps24]. Two
+sentences later the same paragraph equates that label with the 22 base pair exon
+[@magadi2025rps24]. Part of the trouble is structural rather than editorial.
+Those authors point to Ensembl as a case where some of this gene's exons are
+numbered one way in one transcript and another way in the next
+[@magadi2025rps24]. In the same database a single transcript is given one number
+in mouse and a different number in human [@magadi2025rps24].
 
-### Tissue proportions that are conserved between species {#sec-rps24-regulation}
+A second trap catches readers who reason from length. Transcript length and
+protein length run in opposite directions here, and the shortest transcript
+encodes the longest protein [@magadi2025rps24]. One group does state the
+exon-to-terminus correspondence directly. The transcript lacking all three short
+exons makes a protein ending in proline, lysine and glutamate
+[@park2025rps24breast]. The two transcripts that carry the 22 base pair exon
+share a stop codon inside it, and one of those two carries the 3 base pair exon
+as well [@park2025rps24breast]. Those two forms differ from each other by a
+single lysine [@park2025rps24breast].
 
-The proportions differ by tissue, and by tumour type within a tissue
-[@park2024rps24]. One combination behaves like a tissue marker that disease
-removes: abundant in muscle, present in normal brain, absent from glioma
-[@park2024rps24]. Across the three forms, one predominates in heart, another in
-brain, and the third across blood and the solid organs [@magadi2025rps24].
+The unifying scheme does not reach those human forms. It covers only three
+isoforms and leaves out the 3 base pair exon reported in humans
+[@magadi2025rps24]. The stated ground is that the exon was absent from those
+authors' own mouse transcriptome data [@magadi2025rps24]. In human the
+one-lysine difference between two forms comes with the 3 base pair exon
+[@park2025rps24breast], while in mouse a one-lysine difference was tied to the
+eighteen-nucleotide exon [@molecularcharacterization1994mouserps24]. The scheme
+that gives an isoform one designation in both species is the scheme that leaves
+the 3 base pair exon out [@magadi2025rps24]. Two different exons would then sit
+under one designation, which is this book's reading.
 
-Two independent lines of evidence say this is held in place. The
-proportions in brain are nearly identical in mouse and human
-[@magadi2025rps24]. In a survey of splicing across twelve human tissues, RPS24
-was one of a small minority of genes whose splicing tracked tissue
-compartment consistently, with one of the largest such effects measured
-[@olivieri2021splicing].
+One identification across two papers does exist, and it is its authors'. The
+neurodegeneration group reads the hypoxia group's more stable long isoform as
+the form ending in two lysines, and the proline-lysine-glutamate form as the
+shorter-lived one [@magadi2025rps24]. The link between those two papers' labels
+is therefore that group's reading [@magadi2025rps24].
 
-The same survey produced a sharper result. The splicing of RPS24 and one other
-gene was enough on its own, with no use of
-expression level, to sort individual human cells into the right tissue
-compartment [@olivieri2021splicing]. @sec-sc-structure gives the accuracies, the
-two genes behind that result are RPS24 and ATP5F1C, and the same compartment
-pattern was found again in mouse and in mouse lemur [@olivieri2021splicing].
+This book publishes no single table mapping each exon combination to each
+protein end, and its reasons are listed rather than ranked. The published
+reconciliation contradicts itself within one paragraph. The exon numbers are not
+stable between papers, nor between one database's own transcripts. The
+cross-species scheme excludes the exon that makes the difference in humans. And
+no paper read here ties its own exon labels to a transcript or protein
+accession, which was checked by searching each of these documents for such
+identifiers. Each result below is reported in its own paper's labels.
+
+### Tissue proportions and what holds them {#sec-rps24-regulation}
+
+Which combination a tissue uses differs between tissues, and the proportions
+differ between tumour types as well [@park2024rps24]. One combination behaves
+like a tissue marker that disease removes, being abundant in muscle, present in
+normal brain and absent from glioma [@park2024rps24]. A later cell-line survey
+counts a junction it calls muscle-associated, reported in @sec-rps24-cancer, and
+taking that for the same exon as this combination is this book's reading.
+
+Droplet digital PCR put each of three forms on top in different tissues
+[@magadi2025rps24]. Form a led in heart, b in brain, and c in blood, spleen,
+kidney, liver and lung [@magadi2025rps24]. The RNA came from mouse heart, brain,
+lung, spleen, kidney and blood, and on the human side from heart, brain, spleen
+and blood only [@magadi2025rps24]. Those letters belong to that paper's own
+scheme, and @sec-rps24-naming is why they are not carried across to another's.
+
+In brain the three forms sit at closely matching proportions in the two species.
+The figures are 11.8 against 13.5 per cent for Rps24a, 85.4 against 85.3 for
+Rps24b, and 2.8 against 1.2 for Rps24c [@magadi2025rps24]. Those authors take
+that match, together with the identical protein sequences, as suggesting
+selection to hold the proportions where they are [@magadi2025rps24]. The
+suggestion stays theirs and stays hedged. The two figures for the third form
+differ by more than a factor of two, which a phrase such as nearly identical
+would hide. That comparison is this book's own arithmetic.
+
+A single-cell survey put the same gene among the strongest cases of its kind.
+Splicing measured across twelve tissues of one human donor put RPS24 among the
+22 of 1,353 genes with computable splicing scores whose splicing tracked tissue
+compartment consistently [@olivieri2021splicing]. It was also among the three
+genes with the largest such effect [@olivieri2021splicing]. Clustering single
+cells on the splicing scores of RPS24 and one other gene alone, with no use of
+expression level, then sorted them into three tissue compartments
+[@olivieri2021splicing]. That sorting was 78, 84 and 95 per cent correct in one
+human individual, and 70, 100 and 49 per cent in a second
+[@olivieri2021splicing]. The endothelial compartment was left out for holding
+too few cells [@olivieri2021splicing]. @sec-sc-structure reports the same result
+from the single-cell side.
+
+The conservation of that pattern is partial. RPS24's compartment-specific
+splicing is reported as conserved in both mouse and mouse lemur
+[@olivieri2021splicing]. The part of it that marks human epithelium is not
+conserved [@olivieri2021splicing]. The isoform whose dominance defines
+epithelial cells in human sits at only very low levels in either of the other
+two species [@olivieri2021splicing].
+
+Oxygen moves the proportions, and how far depends on how the cells are grown. Of
+sixty-eight alternative splicing events examined across ribosomal protein
+transcripts in HEK293 cells, those authors report sixty-three as conserved
+between normal and low oxygen [@brumwell2020rps12splicing]. That sixty-three is
+the complement of the five they took forward, and not a count of events below
+their threshold. Six events in all cleared the ten per cent difference they
+treat as a change, and forty of the sixty-eight moved not at all
+[@brumwell2020rps12splicing]. This gene was singled out among the five because
+its event alters the coding sequence rather than the amount of transcript
+[@brumwell2020rps12splicing]. In low oxygen the long form carrying the 22 base
+pair exon rose one point four to two point one fold, in all four cell lines
+tested [@brumwell2020rps12splicing]. In spheroids of all four it rose at least
+fourfold [@brumwell2020rps12splicing]. The short form fell in two of the four,
+so the ratio moved from both ends [@brumwell2020rps12splicing].
 
 ### Consequences under hypoxia and in the brain {#sec-rps24-consequence}
 
-The two protein forms are not equally durable, and the difference appears only
-under stress. They lasted equally long in normal oxygen and unequally when
-oxygen was short [@kerry2024rps24hypoxia]. Shifting the ratio toward the more
-durable form helped cells survive and grow without enough oxygen, which makes
-the splice choice consequential and not merely correlated
-[@kerry2024rps24hypoxia].
+The difference falls on the protein's last residues. The 22 base pair exon
+carries a stop codon, so including it ends the protein three residues early
+[@kerry2024rps24hypoxia]. The form that excludes that exon keeps a proline, a
+lysine and a glutamate which the other lacks [@kerry2024rps24hypoxia].
 
-In the brain the same gene reports on disease. One of the three forms is largely
-confined to microglia and rises with age, with neurodegeneration, and after a
-deliberate inflammatory challenge [@magadi2025rps24]. The increase was confirmed
-at the protein level in human post-mortem brain from Alzheimer's disease,
-Parkinson's disease and Huntington's disease, and in mouse models of them
-[@magadi2025rps24].
+Both ends are made, rather than one being the real product. Those authors report
+that the short and the long variants are both translated, and that the ribosomal
+protein forms they produce associate with polysomes
+[@brumwell2020rps12splicing]. The isoform-restricted constructs behind that work
+are stable cell lines made in U87MG glioblastoma. Each carries an amino-terminal
+triple-FLAG tag on the short or the long coding sequence
+[@brumwell2020rps12splicing].
 
-That confirmation depended on a reagent this book has not needed until now.
-Antibodies were raised that tell the three protein ends apart, binding the
+The two protein forms are not equally durable, and the gap opens only when
+oxygen is low. On the protein side the measurement is a cycloheximide chase on
+FLAG-tagged constructs in the U87MG line [@kerry2024rps24hypoxia]. Those authors
+used tagged constructs because no antibody available to them separated the
+endogenous forms, which differ by three amino acids [@kerry2024rps24hypoxia].
+Under hypoxia the short form lost stability by 12 and 24 hours while the long
+form held steady, and in normal oxygen neither changed [@kerry2024rps24hypoxia].
+
+Cells made to hold the two forms far apart then diverged under low oxygen. The
+ratios, 40-fold higher and 30-fold lower, were arrived at by stably
+overexpressing one tagged complementary DNA or the other, and not by altering
+any splice choice [@kerry2024rps24hypoxia]. Under low oxygen the long-form line
+stayed above 80 per cent viable and doubled again between 48 and 72 hours
+[@kerry2024rps24hypoxia]. The short-form line sank to 50 per cent viability and
+stopped growing [@kerry2024rps24hypoxia]. A further study, held here only as its
+abstract, reports that overexpressing the long form protected cells from serum
+withdrawal and from low oxygen [@longsplicevariant2026rps24l]. Overexpressing
+the short form during stress impaired both autophagy and survival relative to
+controls [@longsplicevariant2026rps24l]. With no cell line, denominator or
+effect size readable there, that is a direction and nothing more.
+
+Each of those functional results rests on constructs put into cells, and in none
+of them was the splice choice itself altered. No experiment read here alters
+that choice and then measures what the two ends do. The words long and short are
+carried here as each paper writes them. This book does not match either onto the
+protein ends that @sec-rps24-naming sets out, and one group's own match is
+reported there as that group's.
+
+In the brain the same gene reports on disease. Within brain, the form those
+authors call Rps24c is the one whose expression sits mostly in microglia
+[@magadi2025rps24]. The percentages reported for it rise with age and after an
+inflammatory challenge, in RiboTag data from an earlier study that those authors
+reanalysed [@magadi2025rps24]. They run from 22.7 to 29.5 per cent at three
+months to 36.0 to 39.0 per cent at twenty-four months [@magadi2025rps24]. Across
+two mouse models of neurodegeneration only one moved. A virus-based tauopathy
+model rose from 29.3 to 37.0 per cent, while nine-month-old APP/PS1 amyloid mice
+showed no significant change [@magadi2025rps24].
+
+Post-mortem human brain was fixed in formalin, embedded in paraffin and stained
+with the antibody specific to the proline-lysine-glutamate end
+[@magadi2025rps24]. Every Huntington's and every Parkinson's section examined
+was positive, and two of three Alzheimer's sections were [@magadi2025rps24].
+Signal sat in cells of microglial morphology and in some vascular structures,
+while control sections showed minimal immunoreactivity [@magadi2025rps24]. That
+paper's abstract reports the increase in mouse models of those diseases as well,
+measured with isoform-selective antibodies [@magadi2025rps24]. The Alzheimer
+denominator cannot be settled from the source. Its results text gives two of
+three Alzheimer sections positive, while the legends of both human-tissue
+figures put the numbers examined at two Alzheimer, three Huntington and two
+Parkinson [@magadi2025rps24]. The text therefore implies three Alzheimer
+sections and the legends two, and the immunohistochemistry method gives no donor
+count at all [@magadi2025rps24].
+
+That staining depended on reagents made for the purpose. Antibodies were
+raised that tell the three protein ends apart, binding the
 proline-lysine-glutamate form and not the ones ending in lysines
-[@magadi2025rps24]. An antibody that distinguishes two proteins differing by
-three residues is a proteoform-level reagent, and @sec-measuring explains why
-such things are rare.
+[@magadi2025rps24]. A reagent therefore exists that sees a proteoform rather
+than a gene [@magadi2025rps24]. Chapter 12 takes up reagents of that selectivity
+at @sec-modalities.
+
+Why the identity of the terminal residues might matter is offered as a
+possibility and not demonstrated [@kerry2024rps24hypoxia]. The ground offered is
+that lysines are the residues cells tag to control a protein's fate
+[@kerry2024rps24hypoxia]. The same suggestion is four years older and comes from
+the same laboratory, which raised it in the same conditional form
+[@brumwell2020rps12splicing]. It rested there on the observation that the long
+transcript's protein loses a lysine [@brumwell2020rps12splicing]. The curated
+human entry lists acetylation, an isopeptide bond and a ubiquitin-like
+conjugation for this protein, rather than treating them as merely possible
+[@uniprotkb2026rs24human]. Its keywords do not say which residues carry them
+[@uniprotkb2026rs24human]. Its two modified-residue entries are both at the
+start of the protein, on residue one and residue nine [@uniprotkb2026rs24human].
+Neither falls within the last three residues that the splicing decision changes
+[@uniprotkb2026rs24human]. No measurement of a modification at the variable end
+was found by the keyword searches this project ran. Those searches are known to
+miss tokens that documents in this corpus do carry.
+
+The reason given for placing this protein beside the channel through which
+messenger RNA enters the ribosome is not a structure
+[@brumwell2020rps12splicing]. Those authors report that a proteomic survey of
+what lies near an initiation factor was enriched for it, and they read that
+enrichment as a position [@brumwell2020rps12splicing]. In the neurodegeneration
+paper the positional statement carries exactly one reference, and that reference
+is the proximity RNA labelling study rather than a structure [@magadi2025rps24].
+From that position those authors suggest the protein may have a hand in which
+transcripts get selected, a suggestion their sentence carries on a single
+reference [@magadi2025rps24]. That suggestion is about the whole protein, and
+this book does not use it as a reason the last three residues matter.
+
+What the structures show is thinner still. The study both papers rely on for the
+position is held here only as its abstract. What that abstract reports is a
+method for labelling RNA by proximity to a peroxidase, and a matched proximity
+proteomic map, applied to translation initiation complexes and stress granules
+[@proximityrnalabeling2019apexseq]. In 2014 the group that reported the tissue
+proportions also stated that the end of this protein was not available to them
+from structure [@gupta2014ribosomeomics]. The human ribosome structure they cite
+did not include its carboxy terminus, and the yeast structure they cite was
+uninformative because the sequences differ there [@gupta2014ribosomeomics]. The
+terminus is also not strongly conserved [@gupta2014ribosomeomics]. The human
+ribosome structure named in the hypoxia laboratory's discussion cannot be
+checked here either, being held only as its abstract
+[@structureofthehuman2015ribosome]. That abstract reports an average resolution
+of three point six angstroms, reaching two point nine angstroms where the
+structure is most stable, and it names no individual ribosomal protein
+[@structureofthehuman2015ribosome]. Neither the surface accessibility of this
+protein's variable terminus nor its absence can be read from it
+[@structureofthehuman2015ribosome].
+
+One result ties the splice choice to protein amount rather than to protein
+identity. The proportion of transcripts carrying the 3 base pair junction did
+not correlate with this gene's RNA level, and correlated negatively with its
+protein level [@park2025rps24breast]. That was measured in thirty breast cancer
+cell lines with matched transcriptome and proteome data, and in one hundred and
+seven breast cancer patients [@park2025rps24breast]. Those resources report
+protein for the gene rather than for either end, so the correlation cannot say
+which form is depleted, and that reading is this book's own.
+
+The gene has a separate claim on clinical attention. The introduction of the
+neurodegeneration paper describes mutations in it as linked to Diamond-Blackfan
+anaemia, on two earlier references rather than on anything measured in the work
+reported there [@magadi2025rps24].
 
 ### A proposed readout of KRAS inhibition {#sec-rps24-cancer}
 
-Across 135 lung cancer cell lines, two of the four junctions were present in
-over 98 per cent of them, a third appeared in 89 lines, or 66 per cent, and the
-muscle-associated one turned up in a single line [@nam2025rps24kras]. Most of
-the arithmetically possible combinations are never built. Eight could be made
-from three optional exons; three were found [@nam2025rps24kras].
+One survey counted this gene's junctions across 135 non-small-cell lung lines in
+the Cancer Cell Line Encyclopedia panel, measured as junction reads
+[@nam2025rps24kras]. The ex4:ex6 and ex4:22bp junctions each turned up in over
+98 per cent of those lines [@nam2025rps24kras]. The muscle-associated ex4:18bp
+junction turned up in a single line [@nam2025rps24kras]. The ex4:3bp junction
+was counted in 89 lines, or 66 per cent, and it is that count the paper
+qualifies with a 2 per cent expression threshold [@nam2025rps24kras].
+
+A second arm of the same paper counted combinations rather than junctions. The
+fragment analysis was run by capillary electrophoresis on ten lung cancer lines
+picked from that panel [@nam2025rps24kras]. It detected only three of the eight
+combinations the three short exons could in principle produce
+[@nam2025rps24kras]. The 18 base pair exon was absent throughout, and the 3 base
+pair exon never appeared without the 22 base pair one [@nam2025rps24kras]. Among
+the advantages those authors claim for fragment analysis is that one primer set
+can separate two isoforms whose lengths differ by a single base pair
+[@nam2025rps24kras]. In their isoform-specific qPCR arm the three base pairs
+between the two closest junctions were difficult, and they report designing and
+sequence-validating junction-specific primers to get past it
+[@nam2025rps24kras]. The single-base-pair separation is a capability claimed in
+discussion, not a measurement that paper reports making.
+
+Other panels and other tissues put the 18 base pair exon somewhere else. Across
+fifty-one breast cancer cell lines in one public panel, two junctions were each
+detected above five per cent in forty-nine of fifty-one lines
+[@park2025rps24breast]. Those two are the 22 base pair junction and the
+all-microexons-skipped junction [@park2025rps24breast]. The 3 base pair junction
+was detected in thirty-four of fifty-one lines [@park2025rps24breast]. The 18
+base pair junction was not detected at all, and that exon showed no expression
+in the read-level profiles [@park2025rps24breast]. The five per cent floor is
+that paper's own, and the 2 per cent floor above belongs to the other paper and
+to one of its counts. In ninety-six prostate cDNA samples an extra-long product
+carrying both the 22 and the 18 base pair exons was a major product
+[@brumwell2020rps12splicing]. Those samples were bought in as two commercial
+tumour panels rather than assembled by those authors
+[@brumwell2020rps12splicing]. That product was more abundant there than in the
+cell lines the same study used, which is why two separate inclusion indices had
+to be calculated for the one gene [@brumwell2020rps12splicing]. Put side by
+side, the usage of that exon sorts by tissue and by assay, and nothing here says
+the form it makes does not exist.
+
+The two cell-line panels are also less separate than they look. Those authors
+state that the encyclopedia reads behind the lung counts came from Sequence Read
+Archive project PRJNA523380 [@nam2025rps24kras]. The breast-line paper states
+the same project for its own cell-line reads [@park2025rps24breast]. Reading the
+two sets of counts as two independent samplings would therefore be wrong, and
+that step from one accession to one sampling is this book's own.
 
 Blocking KRAS in mutant lung cancer lines shifted the balance toward the form
 carrying the three-base-pair exon, which those authors propose as a readout of
-whether the drug is acting [@nam2025rps24kras]. That is in cell lines, and
-nothing here shows it works in patients.
+whether the drug is working [@nam2025rps24kras]. That is cell lines, and nothing
+here shows the readout working in patients.
 
-Resolving a three-base-pair difference took a deliberate method rather than a
-standard pipeline. Separating the fragments by size distinguished isoforms
-differing by a single base [@nam2025rps24kras]. The gene has a separate claim on
-clinical attention too, since mutations in it are linked to Diamond-Blackfan
-anaemia [@magadi2025rps24].
+## CLTC: a microexon that truncates the protein {#sec-cltc-microexon}
 
-::: {.callout-note collapse="true"}
-## Both RPS24 sources need re-checking
+The same pattern turns up at a second gene, at a different scale. A thirty-eight
+nucleotide exon in the mouse clathrin heavy chain gene sits in the penultimate
+position and carries a premature stop codon [@blue2026cltcmicroexon].
+Transcripts carrying it get past nonsense-mediated decay rather than being
+destroyed by it [@blue2026cltcmicroexon]. Including that exon replaces the last
+forty-one residues of the usual protein with a distinct ten-residue tail
+[@blue2026cltcmicroexon].
 
-The hypoxia work was read here as its bioRxiv preprint, although a version
-exists in FEBS Letters, and the neurodegeneration work is preprint-only in this
-corpus. Every number taken from either should be checked against the published
-version. The microglial staining result is reported without a denominator here on
-purpose: the text and the figure legend give different counts for the
-Alzheimer's sections, and neither can be preferred from what was read.
-:::
+The new terminus was demonstrated rather than predicted. Targeted mass
+spectrometry against synthetic peptide standards was run on protein
+immunoprecipitated from gastrocnemius muscle and cardiac ventricle of postnatal
+day ninety mice [@blue2026cltcmicroexon]. The peptide unique to the
+microexon-containing form came out six point four times more abundant in
+skeletal muscle than in ventricle [@blue2026cltcmicroexon]. It accounted for
+about forty-seven per cent of the immunoprecipitated protein in muscle and about
+three per cent in ventricle [@blue2026cltcmicroexon]. The four possible forms
+differ by only four kilodaltons across a range of one hundred and eighty-eight
+to one hundred and ninety-two, which a blot cannot separate
+[@blue2026cltcmicroexon]. No commercial antibody recognises the new tail
+[@blue2026cltcmicroexon]. The work therefore paired an antibody to the start of
+the protein with one to the long end that the new tail removes
+[@blue2026cltcmicroexon].
 
-## Where this chapter leaves the protein question
+Inclusion is restricted by species and by tissue. Among the four species tested,
+only mouse and rat skeletal muscle showed the included product, and in those two
+only weakly before adulthood [@blue2026cltcmicroexon]. The assay was
+amplification across the flanking constitutive exons [@blue2026cltcmicroexon].
+Human and chicken muscle showed only the skipped product
+[@blue2026cltcmicroexon]. In mouse gastrocnemius, inclusion rose through
+postnatal development to a plateau [@blue2026cltcmicroexon]. That plateau was
+sixty-nine per cent of transcripts at day ninety and sixty-six per cent at day
+one hundred and twenty [@blue2026cltcmicroexon].
 
-Three things are now on firmer ground. The mechanism that produces an isoform
-difference predicts which part of the protein changes. A difference confined to
-untranslated sequence can change how much protein is made, and can change which
-protein is made by moving the start codon the ribosome uses, though neither
-follows reliably enough to be assumed. When the measurement is good enough to
-see a gene's main product, it sees the gene's alternative products about as
-often.
+One consequence of the changed terminus was measured, and it came out negative.
+In adult mouse skeletal muscle an antibody that sees every form and one that
+sees only the long end gave the same striated arrangement in nearly all fibres
+[@blue2026cltcmicroexon]. The spacing between striations matched closely between
+the two antibodies, in the same fibres from serial sections
+[@blue2026cltcmicroexon].
 
-One thing remains unresolved, and it is
-the thing a drug developer most needs. Knowing that an
-isoform is translated somewhere, in some cell line, at some abundance, does not
-establish that it is present in the tissue being treated, in enough copies, with
-the epitope intact. That is the subject of @sec-measuring, and it is the gap
-between this chapter and a therapy.
+Length decides the kind of change at this gene, and its two short exons show it.
+The twenty-one-nucleotide one keeps the reading frame and inserts seven residues
+into an interior domain, while the thirty-eight-nucleotide one breaks the frame
+and truncates the protein [@blue2026cltcmicroexon]. That is not a rule about
+multiples of three. The eighteen-nucleotide exon of the first case is a multiple
+of three, and the transcript lacking it encodes a protein one carboxy-terminal
+lysine shorter [@molecularcharacterization1994mouserps24].
+
+Against the first case, this one supplies one thing the first lacks. An
+alternative terminus was identified by targeted mass spectrometry on protein
+taken from tissue, against synthetic standards, and one thing that terminus does
+not change was then measured. It rests on one paper, and the included form
+appeared in rodent muscle only among the species tested, so it is not the human
+counterpart of the first case. On tissue distribution, regulation and disease,
+the first case remains the better evidenced of the two.
