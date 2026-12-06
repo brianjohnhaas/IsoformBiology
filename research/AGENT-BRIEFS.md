@@ -1104,3 +1104,34 @@ name from a borrowed sentence. Two of the three rewrote on that basis and said s
 
 `--n` exists for that use and for this kind of measurement. It is not a proposal
 to change the gate.
+
+## The cross-reference gate caught the orchestrator's own mistake, two hours after being written
+
+One CI failure in the last forty runs, and it is mine. The commit where a
+blanket `git add -A` swept 241 lines of a writer's draft into a chapter stub
+**failed the build**, and what failed it was `check_xrefs.py`:
+
+```
+FAIL @sec-footprint-assignment is referenced in 11-transcript-to-protein.qmd and defined nowhere
+FAIL @sec-rna-against-protein is referenced in 11-transcript-to-protein.qmd and defined nowhere
+FAIL {#sec-is-it-translated} is defined more than once
+```
+
+The draft carried pointers to sections that did not exist yet and an identifier
+the stub already defined. **No other gate objected.** The overlap, echo,
+citation, figure, style and accounting checks all passed on a chapter with a
+half-written block glued to the end of it, because none of them has any reason
+to care about a duplicate identifier or a dangling pointer.
+
+Two things worth keeping.
+
+**The gate was written at 18:48 and caught this at 20:44.** It was added because
+three broken references had already shipped, and its first live catch was the
+orchestrator's own error, a thing nobody designed it for. That is the argument
+for adding a check when you find the gap rather than noting it for later.
+
+**And the build failing is how the author finds out.** The user is emailed when
+CI fails, and had already asked about failing builds earlier the same day. A
+mistake that fails the build costs the author an email; a mistake that passes
+every gate costs them a reader's trust. Of the two, the loud failure is the one
+to prefer, which is the whole case for gates that are cheap and specific.
