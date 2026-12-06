@@ -950,3 +950,44 @@ Two of that dispatch's four named claims also had **no record in the writer's
 file at all** — nothing in it measures how much protein there is, and nothing
 measures whether a message is translated. It made the first a forward pointer
 and wrote nothing about the second.
+
+## A budget line can encode a leak, which is the quietest form yet
+
+A chapter 11 writer found two budget lines that price a passage the records
+cannot fund, and one of them is worse than that:
+
+> Budget line: "~90 connective **including the shared-dataset pointer**". That
+> fact is note-only, and item 8 of the plan's own promotion list says so. **This
+> budget line asks for a sentence the plan elsewhere forbids.**
+
+The other prices "~90 connective to establish what a start-site isoform pair
+holds constant before any number means anything" — and the thing held constant,
+the shared coding sequence, is note-only on every record that carries it.
+
+**So the plan allocated words for sentences it had itself ruled unwritable.** A
+writer reading only the budget sees a word count to fill; a writer reading only
+the promotion list sees a prohibition. The two are in different parts of one
+document and they contradict each other.
+
+This is quieter than a Trap leak. A Trap states the fact, so a careful writer
+can at least see what it is being asked to assert. **A budget states only a
+number, and the sentence it is paying for is invisible** — so the pressure it
+creates is to write something, and the only available something is the note.
+
+**So: a budget line naming its content must name the record whose claim carries
+it.** And when a plan's promotion list declares a fact unwritable, every budget
+that priced that fact needs reducing in the same pass.
+
+## Two more dispatch instructions that asked for what no record holds
+
+Mine again, on the same writer. "Efficiency is a ratio and needs both its
+terms" — **no claim in that writer's file gives the terms of any efficiency
+figure**; the assays are note-only. And "a survey gives a distribution with a
+detection floor" — **no record gives a floor, and one of them is those authors
+arguing the reverse**, that their negative is not a detection failure and that
+method imperfection would have overstated the effect.
+
+Both are true as methodology and neither was available as prose. The writer
+wrote the claims' own nouns and filed the promotion request, and noted that the
+dispatch "asks for more than the records hold rather than contradicting the
+plan" — which is the distinction I keep failing to make.
