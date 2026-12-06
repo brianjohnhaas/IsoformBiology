@@ -44,8 +44,8 @@ the comparison [@miller2022longreadproteogenomics]. This book therefore reads
 the re-run as the same analysis extended, and not as corroboration from
 elsewhere.
 
-What the sequence at those ends is made of has been partitioned too, by an
-analysis of mammalian transcriptomes. Alternative protein sequences carried a
+A separate analysis of mammalian transcriptomes partitioned the disorder in
+alternative protein sequence by region. Alternative protein sequences carried a
 significantly greater fraction of predicted intrinsically disordered region than
 constitutive sequences did [@shabalina2014proteinends]. Of the disordered
 regions lying within alternative sequence, over 80 per cent fell in the variable
@@ -71,7 +71,7 @@ one type of carboxy-terminus, and 22.4 per cent produce five or more distinct
 ones [@chu2026cterminal]. That share of genes cannot be set against the 35,082
 isoform pairs above, which count a different thing.
 
-The same survey measured how large such a difference tends to be. Restricted to
+The same survey measured the length of those differences. Restricted to
 isoforms whose sequences are identical except at the carboxy-terminus, more than
 3,000 human genes encode a pair differing by fewer than 20 amino acids
 [@chu2026cterminal]. More than 1,000 encode a pair differing by fewer than five
@@ -105,9 +105,8 @@ measure is set out in @sec-psi.
 The second mechanism inserts or deletes a codon instead, and it was quantified
 long before the partition above. Splice acceptors carrying the NAGNAG motif have
 two tandem acceptors sitting three bases apart, and they occur in 30 per cent of
-human genes [@nagnag2004proteomeplasticity]. Those authors report the
-distribution to be non-random, evolutionarily conserved and tissue-specific
-[@nagnag2004proteomeplasticity]. A ragged codon substitutes a residue and leaves
+human genes [@nagnag2004proteomeplasticity]. A ragged codon substitutes a
+residue and leaves
 the protein's length alone, while a tandem acceptor adds or removes one. The two
 are neighbouring mechanisms and not one quantity.
 
@@ -151,16 +150,15 @@ regulated fraction at between 12 and 37 per cent in mammals
 per cent in mouse. The strongly regulated share is 42 per cent, 8 per cent, or
 12 to 37 per cent, depending on which arm and which estimate is named.
 
-Conservation tracks the regulated minority rather than the class as a whole.
-Among NAGNAGs alternatively spliced in human, the strongly regulated ones were
+Conservation tracks regulation for these one-residue differences. Among NAGNAGs alternatively spliced in human, the strongly regulated ones were
 about ten times more likely than the unregulated ones to be alternatively
 spliced in their mouse orthologs [@bradley2012rnatriplets]. The relation held in
 the other direction too [@bradley2012rnatriplets]. Those authors argue that this
 would not be expected if the splicing were selectively neutral
 [@bradley2012rnatriplets].
 
-None of it is settled, and the disagreement is in print. Before that
-measurement, several groups had argued that tandem acceptor splicing is purely
+Whether a one-residue splicing difference means anything has been disputed in
+print. Before that measurement, several groups had argued that tandem acceptor splicing is purely
 stochastic, not evolutionarily conserved and not physiologically relevant
 [@bradley2012rnatriplets]. Studies of selected genes using PCR and capillary
 electrophoresis had reached differing conclusions about whether it is
@@ -168,14 +166,15 @@ tissue-specific at all [@bradley2012rnatriplets]. That account of the
 disagreement is the measuring laboratory's own summary of work it goes on to
 contradict.
 
-A result in a different animal argues the other way. Deep sequencing of
+A result in a different animal argues against a protein-level explanation. Deep
+sequencing of
 trans-spliced messenger RNAs in the tunicate Ciona intestinalis found
 substantial use of closely spaced alternative trans-splice acceptors
 [@ciona2010transsplicedmrnas]. Those authors read that as showing that the
 prevalence of three-nucleotide tandem acceptor events is driven by spliceosomal
 mechanism, rather than by nonsense-mediated decay or by selection at the protein
 level [@ciona2010transsplicedmrnas]. That is trans-splicing in a tunicate, read
-here from an abstract, and no protein was measured.
+here from an abstract, and what it sequenced was messenger RNA.
 
 A one-residue difference can be seen directly in protein, at least where the
 proteome is searched deeply enough. Unique peptides from an aggregated
@@ -187,7 +186,7 @@ one, so it does not demonstrate the ragged codon at the protein level.
 
 ### Alternative segments are predicted disordered {#sec-alt-disorder}
 
-What an alternative segment adds or removes is, on the evidence available, less
+The sequence an alternative segment adds or removes is predicted to be less
 structured than constitutive sequence. Almost all of that evidence is
 prediction, and the exception is the oldest study.
 
@@ -236,10 +235,9 @@ cent of residues in intrinsically disordered regions, against 50 per cent for
 reference isoforms [@lambourne2025tfisoforms].
 
 The conservation result above is for segments encoded by tissue-specific cassette
-exons, which are internal segments. Nothing among the studies this chapter cites
-measures conservation for a tail read out of a shifted frame. This book's
-searches of its own corpus found no such measurement either.
-@sec-frameshift-tails gives what those tails are known to do instead.
+exons, which are internal segments. Nothing among the studies this section cites
+measures conservation for a tail read out of a shifted frame.
+@sec-frameshift-tails gives what has been measured on those tails instead.
 
 ### An alternative tail and what it costs {#sec-frameshift-tails}
 
@@ -296,14 +294,11 @@ other, so what it reports is the durability of the gene's whole protein output
 [@preussner2020utrcoding].
 
 A tail read out of a shifted frame is a change in sequence before it is anything
-else. The splicing that produces such a tail happens at thousands of exons, and
-peptides fix the identity of 380 of the resulting forms [@preussner2020utrcoding].
-Where the new frame raises proline content, the gene's protein output is
-shorter-lived. What none of this establishes is a function for the new terminus,
-or the loss of one.
+else. What none of the work above establishes is a function for the new
+terminus, or the loss of one.
 
-A neighbouring question has been asked about alternative carboxy-termini of any
-origin, and the answer runs in both directions. Of 11 genes tested beyond the
+A neighbouring question has been asked about isoforms differing only in their
+carboxy-terminal residues, and the answer runs in both directions. Of 11 genes tested beyond the
 known SMN2 case, 7 had isoforms with distinct protein half-lives
 [@chu2026cterminal]. Among ten genes with programmed stop-codon readthrough, the
 readthrough form differed in stability from the canonical form in six
@@ -321,5 +316,5 @@ strongly than the readthrough tail for some genes and less strongly for others
 These two bodies of work are not two answers to one question. One measures
 extensions read out of three-prime untranslated sequence after a penultimate
 exon is skipped. The other measures isoforms differing only in their last
-residues, programmed readthrough among them. @sec-alt-disorder holds what is
-known about how structured either kind of segment is.
+residues, programmed readthrough among them. @sec-alt-disorder gives the
+disorder predictions for segments read out of a shifted frame.

@@ -1022,3 +1022,46 @@ Two faults, and the orchestrator's is the larger one:
 the defect.** Every writer on the two previous chapters rebuilt this gate's
 logic by hand inside its own process to avoid the problem; that is a lot of
 duplicated work caused by one missing argument.
+
+## A cross-reference can promise what the target cannot deliver
+
+Chapter 13 said: *"Start-site and terminal-exon choice reach the protein ends far
+more often than internal splicing does, as `@sec-what-changes` sets out."*
+
+A writer assigned that section reported that **it cannot write prose to support
+the sentence**, and was exact about why. The records partition causes *within*
+each end separately: at the start, start-site choice against splicing in the
+leader, 70 per cent to 9. At the end, the dominant cause is a frame shift caused
+by splicing or a retained intron — **which is splicing**. And
+**"terminal-exon choice" appears in no claim in the chapter at all.**
+
+So the sentence invented a category, and then compared it against the thing it
+is made of, across a partition no record makes.
+
+**The defect is a new shape and the cross-reference gate cannot see it.**
+`check_xrefs.py` confirms the identifier resolves. Nothing checks whether the
+target section can support the sentence that points at it. A promise made in one
+chapter about another is a claim, and it needs the same evidence as any other.
+
+Repaired to what the records fund: the two ends change by different routes, and
+at the start the choice of transcription start site dominates splicing within
+the leader.
+
+**So: when a chapter asserts what another chapter shows, the assertion is owed a
+record in that other chapter's file.** Grep forward from every `as @sec-… sets
+out` and every `which @sec-… establishes`; each is a claim about evidence
+elsewhere, and this one survived into a pushed chapter.
+
+## A claim drifting into its own quote, at seven words
+
+A writer found a seven-word run shared between its prose and a stored audit
+quote, arriving **through that record's claim wording** rather than from any
+source document. The gate's threshold is eight. **Nothing would have caught it.**
+
+That is the second instance today of a claim drifting toward the quote stored
+beside it; the first was caught at eight words by a writer running the shingle
+check on its own prose. Both writers rewrote the sentence and both reported the
+near-miss rather than the pass.
+
+**The threshold is a floor, not a definition.** A writer that checks at seven as
+well as eight is doing the right thing, and two have now done it unprompted.
