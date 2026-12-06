@@ -78,11 +78,10 @@ only the intron-excision test found 3,489. Of the 5,113 genes found by both,
 expression QTLs called statistically distinct, at posterior probability above
 0.8. The same test and threshold put 4,377 of the 9,389 genes carrying both a
 splicing and an expression QTL on the distinct side. The union of the two
-splicing phenotypes is 12,794 genes. That analysis was restricted to
-individuals of European ancestry, which @sec-qtl-ancestry takes up. Two
-splicing phenotypes disagree about as often as splicing and expression do, on
-this book's reading of those two pairs of counts rather than on those
-authors'.
+splicing phenotypes is 12,794 genes. Two splicing phenotypes disagree about as
+often as splicing and expression do, on this book's reading of those two pairs
+of counts rather than on those authors'. That analysis was restricted to
+individuals of European ancestry, which @sec-qtl-ancestry takes up.
 
 The authors of one of these pipelines draw the general conclusion themselves.
 They write that the choice of splicing phenotype is a major determinant of the

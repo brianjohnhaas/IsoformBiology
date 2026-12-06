@@ -57,17 +57,19 @@ Every fraction here belongs to its own denominator. Counted over genes, the GTEx
 v8 companion analysis found 15 per cent of 23,963 genes colocalising with a GWAS
 hit above a regional probability of 0.5 [@barbeira2021exploiting]. Counted over
 associations, a GTEx v8 preprint colocalised 43 per cent of 5,385 GWAS
-associations from 87 complex traits with a cis-eQTL, and 23 per cent with a
-cis-splicing QTL. That line gives no overlap between the two sets, so neither
-their union nor the share of loci with no expression explanation follows
-[@aguet2019gtex].
+associations, spread across 1,167 loci from 87 complex traits, with a cis-eQTL,
+and 23 per cent with a cis-splicing QTL. The passage reporting them gives no
+overlap between the two sets, so neither their union nor the share of those
+1,167 loci with no expression explanation follows [@aguet2019gtex].
 
-That direction of result arrived five years earlier. Joint likelihood mapping of
+Five years before that audit, a different test pointed the same way. Joint
+likelihood mapping of
 seven autoimmune diseases against expression QTLs in lymphoblastoid lines,
 CD4-positive T cells and CD14-positive monocytes found a shared causal effect in
 55 of 260 loci [@chun2017limited]. Those authors then tested their own power.
 Even among expression QTLs at nominal p below ten to the minus five, fewer than
-25 per cent showed a shared effect with the disease. That is a measurement in
+25 per cent showed evidence of a shared effect with the disease. That is a
+measurement in
 three cell populations with its own power, not a finding that no relationship
 exists.
 
@@ -90,29 +92,33 @@ Four things enter that verdict before any biology: the prior, the power of each
 input study, the number of causal variants allowed, and the phenotype's
 resolution.
 
-Of 25 papers citing coloc whose full text could be examined, 22 used the default
-priors, and only four allowed more than one causal variant
-[@wallace2020eliciting]. The prior for two
-distinct variants grows with the square of a region's variant count, the
-shared-variant prior only linearly, so window width alone can favour either
-answer [@wallace2020eliciting]. Simulations by the method's author call that
-default of ten to the minus five possibly too liberal, and suggest five times ten
-to the minus six [@wallace2020eliciting].
+Of 25 applied papers citing coloc whose full text could be examined, 22 used the
+default prior values, and only four allowed more than one causal variant
+[@wallace2020eliciting]. The prior for two distinct variants grows with the
+square of a region's variant count, the shared-variant prior only linearly, so
+window width alone can favour either answer [@wallace2020eliciting]. Simulations
+by the method's author call that default shared-variant prior of ten to the minus
+five possibly too liberal, and suggest five times ten to the minus six
+[@wallace2020eliciting]. The GTEx v8 cell-type interaction QTL analysis, a
+preprint, states in its own methods that colocalisation results are highly
+sensitive to the choice of prior, and that it replaced coloc's defaults with
+priors estimated by enloc [@kimhellmuth2020celltype].
 
-Most of what such a test misses, it misses before the prior is reached. In one
-simulation, 59.0 per cent of truly colocalised signals were missed because at
-least one of the two associations went undetected. A further 22.0 per cent were
-missed for want of single-variant resolution. For the better-powered of 200,459
-trait-tissue pairs from GTEx v8, the same framework recovered on average 10.7 per
-cent of the colocalisations its enrichment analysis expects. Those authors
-isolate the prior enrichment level as the one choice capable of severely
-inflating false positives; the others they tested cost power
-[@hukku2021probabilistic]. Those three results come from a preprint.
+In one simulation the losses came mostly before the prior mattered. There, 59.0
+per cent of truly colocalised signals were missed because at least one of the two
+associations went undetected. A further 22.0 per cent were missed for want of
+single-variant resolution. For the better-powered of 200,459 trait-tissue pairs
+from GTEx v8, those authors estimate what they recovered at on average 10.7 per
+cent of the colocalisations their enrichment analysis expects. They isolate the
+prior enrichment level as the one choice capable of severely inflating false
+positives; the others they tested cost power [@hukku2021probabilistic]. That
+paper is a preprint.
 
-The single-causal-variant assumption has a measured cost. Where a locus carried
-more than one causal expression QTL, coloc recovered roughly half as many true
-colocalisations as fastENLOC, which models the multiple signals explicitly
-[@hukku2021probabilistic]. Where a shared variant sits among unshared ones, coloc
+The number of causal variants a locus is allowed changes the answer too. In
+simulations where a locus carried more than one causal expression QTL, coloc
+recovered roughly half as many true colocalisations as fastENLOC, which models
+the multiple signals explicitly [@hukku2021probabilistic]. Where a shared variant
+sits among unshared ones, coloc
 neither accepted nor rejected colocalisation for peak pairs arising from distinct
 variants, which fine-mapping each trait first reduces [@wallace2021accurate]. A
 published false-negative rate belongs to a setting rather than to a method. SMR
@@ -120,24 +126,23 @@ with HEIDI missed a shared variant at 15 per cent of simulated shared loci, in a
 run whose expression QTL selection threshold had been moved off its default to
 0.01 [@chun2017limited].
 
-The choice between methods was not made at arm's length. The companion analysis
-behind those GTEx v8 figures chose enloc over coloc, holding coloc's
-single-variant assumption to reduce performance drastically in data as large and
-as allelically heterogeneous as GTEx. For the fuller comparison it sends the reader
-to a preprint, three of whose six listed surnames stand on its own byline
-[@barbeira2021exploiting]. The GTEx v8 cell-type interaction QTL analysis, also a
-preprint, states in its methods that colocalisation results are highly sensitive
-to the prior, and replaced coloc's defaults with enloc-estimated ones
-[@kimhellmuth2020celltype].
+The choice between methods was not made at arm's length, as this book reads it.
+The companion analysis behind those GTEx v8 figures chose enloc over coloc,
+holding coloc's single-variant assumption to reduce performance drastically in
+data as large and as allelically heterogeneous as GTEx. For the fuller
+comparison it sends the reader to one cited work, a preprint with six authors,
+three of whose surnames stand on the analysis's own byline
+[@barbeira2021exploiting].
 
 Quantification resolution moves the fraction as well. One joint likelihood test
 was re-run on 373 Geuvadis lymphoblastoid transcriptomes at five resolutions. The
 share of 38 systemic lupus erythematosus loci with a shared causal expression QTL
 rose from 2 loci at gene level to 4 at junction and intron level and 7 at exon
-level [@odhams2017profiling]. Combining all five, 9 of the 38 loci were driven by
-the same causal variant as an expression QTL in lymphoblastoid lines alone
-[@odhams2017profiling]. Those authors note that this is close to the earlier
-three-cell-type figure. See @sec-sqtl-phenotype on phenotype definition.
+level [@odhams2017profiling]. Combining all five, 9 of the 38 loci, 24 per cent,
+were driven by the same causal variant as an expression QTL in lymphoblastoid
+lines alone [@odhams2017profiling]. Those authors note that 24 per cent is close
+to the figure the earlier joint likelihood study reached across three different
+cell types. See @sec-sqtl-phenotype on phenotype definition.
 
 One check has its answer known in advance. Colocalising height with height, using
 two large European-ancestry GWAS of it, failed on most loci. Of the 1,069

@@ -129,3 +129,50 @@ the heading level the plan specifies. Then hand back:
   claim**, which is the audit finding above and the thing I most need;
 - any place two records conflict in a way the prose could not resolve;
 - **any place this brief disagrees with the plan.**
+
+# Added after the first writers reported
+
+## The orchestrator invented a section's thesis, and a writer caught it
+
+My dispatch to one writer said its block "carries the chapter's central
+structural claim: that a map of expression QTLs and a map of splicing QTLs are
+two different maps, not one map at two resolutions."
+
+**That is not what its section is.** The plan's section is trait-associated
+variants against expression QTLs. The expression-against-splicing comparison is
+a different section, belonging to a different writer. **None of that writer's 36
+records supports an expression-against-splicing two-maps claim**, and it said so:
+
+> Had I followed the dispatch, the section would have asserted its central
+> sentence from no record.
+
+So the per-writer framing in a dispatch is the orchestrator's reading and can be
+wrong about what a section even argues. **Read your section's entry in the plan
+and let that set your thesis.** Where my dispatch names a central claim you
+cannot find in your entry or your records, write the entry's and tell me.
+
+## The rule is working, so keep doing it
+
+Two writers between them reported **39 places where a Trap or Argues paragraph
+stated a fact in no claim.** That is the defect the previous chapter shipped 34
+times. Two were not merely unanchored but wrong:
+
+- A Trap says one record shares a paper with five others. **Its bibkey is a
+  different paper**, and the note it came from repeats the error. What the notes
+  support is a shared author and different cohorts.
+- A Trap says a byline overlap runs to twelve names. **The lead it rests on
+  lists eleven.** The writer declined to call that an error and reported it as
+  unverifiable from its own input, which is the right answer.
+
+## Two measures that are not an artefact
+
+Both writers reported overshoots near 1.8x and showed they are real rather than
+a measurement difference: their output has no tables or captions, so both
+measures give the same number. Each runs at about 61 words a record, **inside
+the 34.7 to 69.9 the written chapters measure**, against a derived budget near
+35. In both cases the cause is the same and is visible: twenty-one and six of
+their records print three or more figures each, every one needing its
+denominator in the sentence.
+
+**Report the overshoot with the cause and the cuts you declined.** Do not buy a
+budget by dropping a denominator, a cohort, a tissue or a scope.
