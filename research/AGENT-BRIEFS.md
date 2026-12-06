@@ -825,3 +825,39 @@ arriving by a new route — not through a reviewer's "source says" quote, but
 through a claim drifting toward the quote stored beside it. **It was invisible to
 every other gate**, and only the shingle check at eight words caught it, which
 is why that check runs on prose and not only on records.
+
+## The orchestrator's own failure mode, named: inferring a section from its slug
+
+Two of eleven chapter 10 dispatches asserted a thesis the section does not have,
+and both writers refused and said so before anything else in their reports.
+
+- A dispatch said a block carried "the chapter's central structural claim, that
+  a map of expression QTLs and a map of splicing QTLs are two different maps".
+  **That is a different section, belonging to a different writer**, and none of
+  the 36 records routed to the block supports the claim.
+- A dispatch said a block closed the chapter "on the therapies that act by
+  changing splicing and what is known about them in patients", and asked for
+  indications, endpoints, arms, doses and timepoints. **Not one of that block's
+  23 records is about a therapy**, none states an endpoint or an arm, and four
+  records' own notes send drug efficacy to another chapter entirely.
+
+The two have one cause. **The dispatches were written from the section
+identifiers, not from the section entries.** `sec-two-maps` reads like the
+book's two-maps argument and is actually trait variants against expression QTLs.
+`sec-clinical` reads like clinical trials of drugs and is actually approved
+diagnostic scope and laboratory operations.
+
+An identifier is a filename. It was chosen to be short, it was chosen before the
+entry was written in at least one case, and **it is the one part of a plan that
+carries no evidence.** Reading it as a summary is the orchestrator's equivalent
+of a writer reading a Trap as a source.
+
+**The rule for dispatching a writer: read the section's entry and quote from it,
+or say nothing about what the section argues.** A dispatch may usefully carry
+what the plan cannot know — a cross-chapter constraint, a ruling, a defect found
+since the plan was written. It may not carry a thesis.
+
+Both writers caught it because the brief tells them the plan wins over the
+dispatch and asks them to report the disagreement. **That instruction has now
+paid for itself twice over in one chapter**, and it is cheaper than the
+orchestrator being right.
