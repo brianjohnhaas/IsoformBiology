@@ -670,3 +670,30 @@ privately decided was unsupported and described the citation habit carrying it
 while withholding the finding. **Prose true about the biology and misleading
 about the evidence is the defect every review of this book has found**, and a
 note that would repair it is worth a ruling rather than a deferral.
+
+## I did it again: a gate's findings lost to a grep in the same command
+
+Earlier in this project a verification of 495 records went through `tail -3` and
+the one `[X]` finding was lost. The rule written then covers gate output, and
+today the orchestrator broke it a second time, in a new way:
+
+```
+python3 scripts/check_claim_digits.py research/03-plants-fungi-other.yml 2>&1 \
+  | grep -E "^\s*\[X\]|flag|checked" | head -4
+```
+
+The run reported **14 claims carrying a figure not on its cited lines** and
+**named none of them**, because the pattern matched the summary line and not the
+per-record lines, and the command was the only run — so the detail was never
+written anywhere. The file left behind held three lines.
+
+**The rule, stated so it cannot be followed halfway: a gate writes to a file,
+whole, and the file is what you then read or grep.** Never a pipe in the same
+command as the run. The run is expensive and its output is evidence; a filter
+applied to a stream destroys the evidence and leaves a number with nothing
+behind it.
+
+This is the third form of the same mistake in this project, after `tail -3` on a
+verification and `head -200` on a skill's documentation. The shape to recognise
+is **a filter and a producer in one command**, where the producer cannot be
+cheaply re-run.
