@@ -209,7 +209,13 @@ not that non-co-linear junctions are all artefacts.
 Removing reverse transcription does not remove the problem. Internal sequencing
 adapters, the mark of two molecules joined during library preparation, were found
 inside 0.67 to 1.25 per cent of reads in each of five human cell lines from one
-public nanopore direct-RNA dataset [@li2026genomic]. Those adapter-bridged joins
+public nanopore direct-RNA dataset, whose kit that source does not name
+[@li2026genomic]. The rate depends on which kit was used. One prostate
+cancer cell line was sequenced on both. The same detector found internal
+adapters in 1.62 per cent of reads from the RNA002 kit on R9.4.1 flow cells,
+against 0.33 per cent of the RNA004 reads on R10.4.1 [@li2026genomic]. Those
+authors read the fall as a consequence of chemistry changes meant to reduce the
+artefact [@li2026genomic]. Those adapter-bridged joins
 were the dominant source of apparent rearrangement rather than a minor one,
 accounting for 63 to 85 per cent of all chimeric reads in those samples
 [@li2026genomic]. Direct RNA is the right control for an artefact of reverse
@@ -396,9 +402,16 @@ Minimising the number of transcripts does not pick a single answer. Several
 smallest path covers can explain the same fragments, so the approach needs a
 second criterion, and uneven coverage along the locus supplies it. Per-fragment
 inclusion ratios weight the choice among equally parsimonious assemblies
-[@trapnell2010transcript]. That tie-break is the practical face of the formal
-result in @sec-short-read-limit. Where the likelihood has a flat optimum, the
-answer reported is whichever one the secondary criterion prefers.
+[@trapnell2010transcript]. That tie is a choice among transcript structures
+under a parsimony objective, with no likelihood in it.
+
+A second kind of under-determination does involve one. For a worked
+four-transcript gene with 200 base-pair exons, the matrix relating isoform
+abundances to expected read counts stays rank-deficient below 600 base pairs
+[@zhang2026quantifying]. The maximum-likelihood solution is then a line of
+equally good answers rather than a point. Both kinds leave the data short of an
+answer, so each method supplies a criterion the data do not contain. The two
+are not one result, and neither is the practical face of the other.
 
 Parsimony need not be applied everywhere in a splice graph. At least one design applies it only
 where the reads leave a branch point undetermined, following the reads where they
@@ -434,8 +447,10 @@ not [@tung2019quantifying].
 
 Collapsing also needs a tolerance, since exact agreement is unattainable at
 long-read error rates. One rule merges predicted transcripts carrying the same
-number of splice positions when each position agrees to within ten base pairs,
-trading structural resolution for precision [@tung2019quantifying]. A consensus
+number of splice positions when a position's start error and end error, each in
+absolute value, add to no more than ten base pairs [@tung2019quantifying]. The
+two errors trade against each other rather than each getting its own ten bases,
+which is tighter than a per-coordinate window and reads as looser. A consensus
 across reads is required rather than optional. Alignments of reads from one locus
 routinely disagree about where the splice sites are, and about whether short
 exons are present at all [@kovaka2019stringtie2].
