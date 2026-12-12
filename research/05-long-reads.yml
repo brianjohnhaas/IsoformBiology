@@ -1139,9 +1139,14 @@ claims:
     quote: 5,392 identified pAs (7.6% of total) were surrounded by genomic A-rich sequences, which would
       have been filtered out as internal priming candidates
   confidence: high
-  note: The evidence that these sites are real is at L28 of the same paper, where crosslinking of the
+  note: 'The evidence that these sites are real is at L28 of the same paper, where crosslinking of the
     cleavage factor CstF64 is enriched around them relative to randomly chosen regions in the same genes;
     that enrichment figure belongs to its own line and is not restated in this claim.
+
+
+    PROMOTED 2026-12-12: the CstF64 enrichment this note describes is now a claim of its own at LR-129,
+    anchored on L28 of this document with the >13-fold figure, so the chapter may state it with a citation
+    instead of from this note.'
 - id: LR-044
   claim: 'The routine correction is both incomplete and lossy: discarding read ends that lie upstream
     of genome-encoded A-rich tracts does not exclude every internal-priming event, and it removes authentic
@@ -1272,7 +1277,14 @@ claims:
   confidence: high
   note: 'Those authors read the 71 per cent as a mixture of alternative start sites, unannotated isoforms
     and recapped transcripts rather than as pure artefact, which is the point: a cap-positive 5'' end
-    downstream of the annotation is not by itself evidence of truncation.'
+    downstream of the annotation is not by itself evidence of truncation.
+
+
+    PROMOTED 2026-12-12: the authors'' reading of the 71 per cent is now a claim at LR-145, which shares
+    this record''s L64 anchor and quotes a span that does not overlap the one stored here. The closing
+    sentence here, that a cap-positive 5'' end downstream of the annotation is not by itself evidence
+    of truncation, is this project''s restatement and was not promoted; it belongs in the book''s own
+    voice.'
 - id: LR-049
   claim: 'Selecting on the cap raises the share of reads whose ends are both independently corroborated:
     across ONT libraries from the same human brain and heart RNA, cap-trapping protocols led, with 43
@@ -1299,7 +1311,15 @@ claims:
   note: 'Support means a CAGE cluster near the 5'' end and an unmapped poly(A) tail at the 3'' end. The
     ranking reverses once unspliced reads are set aside: the same line reports 88 per cent spliced reads
     for CapTrap-seq against 52 per cent for TeloPrime, and 33 per cent against 24 per cent for 5''-and-3''-supported
-    spliced reads.'
+    spliced reads.
+
+
+    PROMOTED 2026-12-12: the reversal in this note is now a claim at LR-143, which shares this record''s
+    L30 anchor and quotes a span that does not overlap the one stored here. L30 also carries a third arm
+    the note omits, 16 per cent for SMARTer, and the authors'' reason for preferring spliced reads. One
+    caution LR-143 records: L30 does not say what those three percentages are proportions of, so the ranking
+    reverses holds for the figures as printed and the chapter must not derive a per-spliced-read rate
+    from them.'
 - id: LR-050
   claim: 'The corroborating evidence has its own bound: the CAGE clusters used to certify these 5'' ends
     came from samples other than the ones sequenced, so a read without CAGE support is not thereby shown
@@ -1466,9 +1486,14 @@ claims:
     quote: 'DeepChopper detected internal adapters in 0.67–1.25% of reads across these datasets (A549:
       0.92%, MCF7: 0.67%, HCT116: 1.22%, K562: 0.96%, HepG2: 1.25%)'
   confidence: high
-  note: Per-sample values were A549 0.92, MCF7 0.67, HCT116 1.22, K562 0.96 and HepG2 1.25 per cent, representing
-    15,690 to 57,122 affected reads per sample. The same paper reports 1.62 per cent on the older RNA002
-    chemistry against 0.33 per cent on RNA004, so the rate is chemistry-dependent.
+  note: 'Per-sample values were A549 0.92, MCF7 0.67, HCT116 1.22, K562 0.96 and HepG2 1.25 per cent,
+    representing 15,690 to 57,122 affected reads per sample. The same paper reports 1.62 per cent on the
+    older RNA002 chemistry against 0.33 per cent on RNA004, so the rate is chemistry-dependent.
+
+
+    PROMOTED 2026-12-12: the chemistry comparison in this note is now a claim at LR-132, on L42 and L44
+    of this document. Note that it is a different dataset from this record''s five cell lines, being the
+    authors'' own VCaP data on both kits, so the two must not be read as one series.'
 - id: LR-057
   claim: Those adapter-bridged joins were the dominant source of apparent rearrangement rather than a
     minor one, accounting for 63 to 85 per cent of all chimeric reads across the same five cell lines.
@@ -1515,9 +1540,16 @@ claims:
     anchor: https://paperclip.gxl.ai/citations/papers/PMC8599856#L61
     quote: This synthetic RNA was not detected upon ONT sequencing (data not shown)
   confidence: medium
-  note: The spike-in result is reported on this line as data not shown, so it has no figure or supplementary
+  note: 'The spike-in result is reported on this line as data not shown, so it has no figure or supplementary
     panel behind it; the 98 per cent figure is measured and shown. Treat the spike-in as a qualitative
     demonstration.
+
+
+    PROMOTED 2026-12-12: the reporting status of the spike-in is now a claim at LR-133, which shares this
+    record''s L61 anchor and quotes the design sentence, since the data-not-shown parenthesis sits inside
+    the span stored here. LR-133 also narrows this note: L61 gives the 98 per cent figure no figure or
+    supplementary reference either, so measured and shown overstates it. The instruction to treat the
+    spike-in as qualitative is a rule for the prose, SCHEMA''s kind 2, and stays here.'
 - id: LR-059
   claim: 'Removing ribosomal RNA instead of selecting for poly(A) changes which transcripts exist in the
     data: in blood libraries, only the ribosomal-depleted ones detected any transcript longer than 50
@@ -1713,7 +1745,12 @@ claims:
     feeding the aligner error-free annotated coding sequences instead of reads still returned only 96.4
     per cent of GT-AG introns, so part of the shortfall is the aligner rather than the reads.
 
-    '
+
+    PROMOTED 2026-12-12: the aligner floor this note describes is now a claim of its own at LR-130, which
+    shares this record''s L51 anchor and quotes a span that does not overlap the one stored here. LR-130
+    also corrects this note on one word: L51 calls those inputs high-quality and identifies them as one
+    Ensembl release''s coding genes, never error-free, so this note overstates them. The legacy ids in
+    this note resolve as PLT-018 = LR-077 and PLT-021 = LR-080.'
   figure_idea: 'Four bars on one axis - annotated introns, error-free sequences put through the aligner,
     native-RNA reads, cDNA reads - showing the share of introns called canonical, so the reader can see
     how much of the gap is the aligner, how much the read error, and how much the library.
@@ -2008,7 +2045,14 @@ claims:
     that Kinnex libraries carry size-selection and loading bias toward shorter molecules (L3). Claim restated
     2026-11-23 to remove an 8-word span shared with its own audit quote; content unchanged.
 
-    '
+
+    PROMOTED 2026-12-12: the nanopore chemistry figures in this note are now a claim at LR-146, which
+    shares this record''s L9 anchor and quotes a span that does not overlap the one stored here. Two other
+    things in this note were checked and not promoted: the L8 sample counts are a figure caption, which
+    SCHEMA forbids as a sole anchor, and the caption does not itself say they are cohort totals; and the
+    L3 size-selection and loading bias is an introduction sentence citing three earlier works, so this
+    paper is a secondary source for it while its measured form is already in this record''s own read-length
+    figures.'
 - id: LR-073
   claim: 'Reading both strands of the same molecule raises nanopore accuracy for only a small share of
     molecules: on the 2022 Q20+ ligation kit with R10.4 flow cells, duplex reads were 3.33 per cent of
@@ -2110,7 +2154,10 @@ claims:
     thresholds, so this is a detection comparison under their definition rather than a validated-transcript
     count.
 
-    '
+
+    PROMOTED 2026-12-12: the confidence-tier definition in this note is now a claim at LR-134, anchored
+    on the methods line L73 that states the thresholds, so the chapter can name whose definition high-confidence
+    is. The legacy id in this record''s neighbourhood resolves as PLT-016 = LR-075, this record itself.'
 - id: LR-076
   claim: 'The choice between native RNA and cDNA changes the biological answer, not only the read statistics:
     on the same stimulated cells, the two protocols shared only 173 differentially expressed genes out
@@ -2327,7 +2374,12 @@ claims:
     reads per replicate. The same line reports that the best long-read protocol was only comparable to
     short-read cDNA on Illumina, not better.
 
-    '
+
+    PROMOTED 2026-12-12, with a scope correction: the depth attribution this note describes is now a claim
+    at LR-131, on L115 and L119. Opening those lines shows the attribution belongs to the four replicate-based
+    metrics, IM, ACVC, CM and ACC, not to the cell-mixing mean Spearman correlation this record reports
+    from L120, where the authors give no depth explanation. A chapter sentence explaining the sub-0.60
+    figure by depth therefore goes beyond the source.'
   figure_idea: 'Per-read accuracy against quantification accuracy, one point per protocol-platform pair,
     with the short-read point marked. The absence of a trend is the point: accuracy buys structures, depth
     buys abundances.
@@ -2489,7 +2541,13 @@ claims:
     classes.'
   note: 'Three caveats, all from the same paper: the reads were 2019 nanopore chemistry, they were matched
     with a short-read quasi-mapper at k=31 so sequencing error inflates class membership, and duplicate
-    transcripts were deliberately retained in the index (L66).'
+    transcripts were deliberately retained in the index (L66).
+
+
+    PROMOTED 2026-12-12: the mapper behind this measurement is now a claim at LR-138, on L40 and L66,
+    which shares this record''s L40 anchor and quotes a span of L66 instead. The second half of the chapter''s
+    different-mappers point is LR-140, on the other paper''s own methods lines, and LR-139 shares both
+    of LR-138''s cited lines with a span of its own.'
   topic: does the non-identifiability problem survive long reads
   source:
     doc_id: PMC6668388
@@ -2516,9 +2574,17 @@ claims:
     transcript sequences were used as idealised reads, 87 per cent fell into equivalence classes holding
     a single transcript, leaving about an eighth of them compatible with more than one annotated isoform
     even in that ideal case.'
-  note: The cited line does not state how many transcript sequences were used as read proxies, so the
+  note: 'The cited line does not state how many transcript sequences were used as read proxies, so the
     87 per cent has no stated denominator; duplicate transcripts retained in the index (L66) inflate the
     remaining 13 per cent.
+
+
+    PROMOTED 2026-12-12: what the 87 per cent is a share of is now a claim at LR-139, on L40 and L66,
+    which shares this record''s L40 anchor and quotes a span of L66. The absence of a count was not promoted,
+    because an absence cannot be anchored; LR-139 states the positive fact, that the read proxies were
+    the entries of the Ensembl cDNA-plus-ncRNA index with duplicates retained, and scopes the missing
+    number as not found by within-document grep. LR-138 shares both of LR-139''s cited lines with a span
+    of its own.'
   topic: does the non-identifiability problem survive long reads
   source:
     doc_id: PMC6668388
@@ -2541,9 +2607,14 @@ claims:
   claim: 'By a variance-based measure of assignment ambiguity, long reads do collapse the problem: in
     matched libraries from the same cell lines, every transcript in the nanopore data had an over-dispersion
     coefficient between 1 and 1.15, while two-thirds of transcripts in the Illumina data exceeded 3.56.'
-  note: Over-dispersion here is edgeR's catchSalmon estimate of the extra variance introduced when reads
+  note: 'Over-dispersion here is edgeR''s catchSalmon estimate of the extra variance introduced when reads
     are assigned to transcripts, computed from bootstrap resampling; it measures uncertainty in the estimate
     rather than the rank of the underlying system.
+
+
+    PROMOTED 2026-12-12: the route behind this measure is now a claim at LR-140, on L97, L99 and L101,
+    which also records that the long-read and short-read arms inside this paper differ in mapping mode.
+    It pairs with LR-138 on the other paper.'
   topic: does the non-identifiability problem survive long reads
   source:
     doc_id: bio_5ad22e916d23
@@ -2568,10 +2639,16 @@ claims:
     gene with 200 base-pair exons, the matrix relating isoform abundances to expected read counts stays
     rank-deficient at every read length below 600 base pairs, and the maximum-likelihood solution is then
     a line of equally good answers rather than a point.'
-  note: The quantity is computed from annotation and read length alone, with no data, so it bounds what
-    any quantifier could recover rather than describing one tool's error. The framework takes a single
+  note: 'The quantity is computed from annotation and read length alone, with no data, so it bounds what
+    any quantifier could recover rather than describing one tool''s error. The framework takes a single
     fixed read length as its parameter (L49, and 300 base pairs in the tests at L76 and L79) and was validated
     against short-read tools, so it does not model reads that are truncated from one end.
+
+
+    PROMOTED 2026-12-12: the single-fixed-read-length premise in this note is now a claim at LR-141, on
+    L76 and L79, where the authors state that real read lengths follow a distribution and that they approximated
+    it with 300 bp. The second half of this note, that the framework does not model reads truncated from
+    one end, is an absence and was not promoted. QNT-010 in this file''s notes is this record, LR-091.'
   topic: non-identifiability as a function of read length
   source:
     doc_id: PMC13023374
@@ -2597,7 +2674,12 @@ claims:
     has a unique optimum that is unstable, while the rank-deficient case in QNT-010 has no unique optimum
     at all. The paper''s illustrative range at L91 reads ''the CN decreases from 109 to 1'' in the corpus
     text, which is almost certainly 10 to the ninth with the exponent lost in conversion, so that figure
-    was not recorded. Here too one fixed read length parametrises the matrix.'
+    was not recorded. Here too one fixed read length parametrises the matrix.
+
+
+    PROMOTED 2026-12-12: the fixed-read-length premise this note shares with LR-091 is now a claim at
+    LR-141. QNT-010 in this note resolves to LR-091 in this file, the rank-deficiency record, which is
+    what the note means.'
   topic: non-identifiability as a function of read length
   source:
     doc_id: PMC13023374
@@ -2833,9 +2915,13 @@ claims:
     input proportions, raising the minimum mapping quality progressively over-represented single-isoform
     genes and under-represented genes with four annotated isoforms, which is the direction that makes
     a complex locus look quieter than it is.'
-  note: Measured on eight PCR-cDNA samples carrying one sequin spike-in panel whose genes carry at most
+  note: 'Measured on eight PCR-cDNA samples carrying one sequin spike-in panel whose genes carry at most
     four isoforms and which is shorter than the endogenous transcriptome, a limitation the authors state
     at L16.
+
+
+    PROMOTED 2026-12-12: the sequin panel''s limits are now a claim at LR-142, on L16, where the authors
+    state the four-isoform cap, the 3.9 against 27.9 per cent comparison and the length medians themselves.'
   topic: what a quality threshold costs an abundance estimate
   source:
     doc_id: bio_92d1de4e4802
@@ -2858,9 +2944,17 @@ claims:
   claim: Against spike-ins with known abundances, a short-read quantifier recovered the truth better than
     any long-read method entered, with an average Spearman correlation of 0.84 against 0.29 to 0.78 and
     a median relative difference of 0.12 against 0.13 to 1.00.
-  note: Chapter 9 owns this consortium's design; recorded here only for the quantification result. L113
+  note: 'Chapter 9 owns this consortium''s design; recorded here only for the quantification result. L113
     states that the short-read tool was run as a control on cDNA-Illumina datasets with the GENCODE annotation,
     so this compares a platform-and-tool pair rather than two tools on one dataset.
+
+
+    CHECKED 2026-12-12, NOT PROMOTED, because the fact is already a claim elsewhere in the book. The L113
+    control sentence this note describes verifies exactly, and it is the stored quote of CAT-491 in research/09-catalogs.yml,
+    whose claim states that the long-read results arrived as submitted datasets while the short-read comparator
+    was run by the paper''s own authors as a control with a reference annotation. A chapter 5 record on
+    the same line with the same span would double-count it, so the prose fix is to state the control design
+    citing CAT-491, as this note''s own first sentence already says chapter 9 owns the design.'
   topic: quantification accuracy benchmarks
   source:
     doc_id: PMC11543605
@@ -2957,10 +3051,26 @@ claims:
     path covers can explain the same fragments, so this approach needs a second criterion, and uneven
     coverage along the locus supplies it: per-fragment inclusion ratios weight the choice among equally
     parsimonious assemblies.'
-  note: Cufflinks again. The same line states that the tie-break cost is built from the percent-spliced-in
+  note: 'Cufflinks again. The same line states that the tie-break cost is built from the percent-spliced-in
     metric and that the assembler selects the minimum-cost maximum matching. This is where a reconstruction
     result starts depending on an assumption about coverage, which research/04-technology-arc.yml TECH-032
     states formally as non-identifiability.
+
+
+    KIND 3, NOT PROMOTED, 2026-12-12, and the equation this note makes does not hold. L43 verifies: the
+    minimum cardinality chain decomposition is not guaranteed to be unique and the assembler breaks the
+    tie with a percent-spliced-in cost and a minimum-cost maximum matching. But that is non-uniqueness
+    of the reported transcript set under a parsimony objective, a discrete choice among structures, whereas
+    TECH-032 in research/04-technology-arc.yml states non-uniqueness of the abundance vector that maximises
+    a likelihood with the transcript set already given. No line of either document links them, and the
+    record in this file that is the same object as TECH-032 is LR-091, whose rank-deficient matrix is
+    the linear-algebraic form of a flat likelihood optimum. L6 of TECH-032''s own document was opened
+    to check this: its non-identifiability is of abundance estimates under a probabilistic model, and
+    where it does reach beyond a fixed transcript set, by graph quantification over unannotated transcripts,
+    it is still abundances that are non-unique and still a likelihood that is flat. So a tie among parsimonious
+    path covers is not a flat likelihood optimum, and the chapter must not say it is; what it may say
+    in its own voice is that both are forms of under-determination, each method having to supply a criterion
+    the data do not.'
   topic: 'short-read reconstruction: choosing among equally parsimonious answers'
   source:
     doc_id: PMC3146043
@@ -3139,7 +3249,13 @@ claims:
     mismatches and non-canonical junctions from alignments in a variant-aware way, and a separate labelling
     step that records the fraction of adenines following each alignment so internal-priming artefacts
     can be filtered later. Read as a preprint. Note the conflict flagged at MTH-023: a later benchmark
-    classes TALON among the methods lacking an error correction step.'
+    classes TALON among the methods lacking an error correction step.
+
+
+    ID CORRECTION 2026-12-12: MTH-023 in this note does not resolve to the record the note describes.
+    The benchmark that classes TALON among the methods lacking an error correction step is LR-128 in this
+    file, su2024assessment, which is MTH-025 under the identification block''s numbering; MTH-023 is LR-126,
+    a different paper. Read the conflict against LR-128.'
   topic: 'long-read identification: reference-guided splice-site correction and what it costs'
   source:
     doc_id: bio_768dce506cd0
@@ -3287,11 +3403,18 @@ claims:
     exact agreement is unattainable at long-read error rates; one such rule merges predicted transcripts
     carrying the same number of splice positions when each position agrees to within a default of ten
     base pairs, trading structural resolution for precision.
-  note: Scallop-LR again, read as a preprint. The ten base pair default is stated on the same line and
+  note: 'Scallop-LR again, read as a preprint. The ten base pair default is stated on the same line and
     applies to the sum of the absolute start and end differences at a splice position, not to each separately.
     The same work defines a transcript boundary only where at least three boundary-bearing reads agree
     within a tolerance (L29), which is the matching rule for ends rather than for junctions. MTH-024 measures
     what such a tolerance is absorbing.
+
+
+    PROMOTED 2026-12-12: the sum-not-each rule in this note is now a claim at LR-144, which shares this
+    record''s L32 anchor and quotes the sentence that states the rule. RECOMMENDED AMENDMENT, not applied
+    by that pass: this record''s own claim says each position agrees to within a default of ten base pairs,
+    which the line does not support, and the chapter inherits that wording. MTH-024 in this note is LR-127
+    in this file.'
   topic: 'long-read identification: when two reads become one isoform'
   source:
     doc_id: bio_2bf435c36c09
@@ -3563,7 +3686,15 @@ claims:
     contig set was built by pooling four assemblers and then clustering at 95 per cent identity to 906,566
     contigs (L42) against 107,598 long-read isoforms. The open-reading-frame percentages are on the cited
     line. The source attributes 38 per cent of long-read-only and 33 per cent of assembly-only transcripts
-    to library and RNA-class differences rather than to reconstruction error (L158).'
+    to library and RNA-class differences rather than to reconstruction error (L158).
+
+
+    PROMOTED 2026-12-12 into two claims: LR-136 carries the two library descriptions, on L11 and L184,
+    and LR-137 carries what the authors make of the platform-only transcripts, on L158. Both correct this
+    note. The note omits the short-read side''s variety count: L167 puts the whole collection at 22 varieties,
+    and Table 8 lists 2 leaf and 20 stalk varieties, so the 40 internodal libraries come from the 20 stalk
+    varieties of the same panel rather than from a different one. And the long-read library was not simply
+    normalised: L24 puts it at six SMRT cells over four non-normalized size bins and two normalized ones.'
   topic: short-read against long-read reconstruction without a reference genome
   source:
     doc_id: PMC5440902
@@ -3591,12 +3722,20 @@ claims:
     capture each other only partly even once coordinate tolerance is allowed: with a twenty-base tolerance
     a short-read assembly held 64.6 per cent of the PacBio long-read chains from the same sample, while
     a nanopore sample and its short-read assembly held 83.5 and 72.3 per cent of each other.'
-  note: Read as a bioRxiv preprint. The percentages are directional, each the fraction of one set captured
+  note: 'Read as a bioRxiv preprint. The percentages are directional, each the fraction of one set captured
     by the other, not a single overlap figure, and the authors attribute the low PacBio figures partly
     to that read set being much smaller, so this carries the same depth caveat as MTH-021. The same line
     reports 61.4 and 87.6 per cent cross-capture between the two long-read platforms at exact matching,
     both rising to about 94 per cent with the tolerance. L63 adds that even without tolerance both long-read
     samples captured more annotated intron chains than their short-read assembled counterparts.
+
+
+    PROMOTED 2026-12-12: the authors'' depth attribution in this note is now a claim at LR-135, on L63
+    and L64, sharing this record''s L64 anchor with a span that does not overlap the one stored here.
+    MTH-021 in this note is LR-124 in this file, a different paper, so the note means the same kind of
+    caveat rather than the same measurement. LR-135 also narrows this note: the authors'' attribution
+    covers the figures in which PacBio is the capturing side, 61.4 and 46.8 per cent, and L64 offers the
+    64.6 per cent figure this record prints as the contrast to those rather than as something depth explains.'
   topic: 'short-read against long-read reconstruction: how much structure each misses'
   source:
     doc_id: bio_841a781f7079
@@ -3680,6 +3819,772 @@ claims:
   confidence: high
   figure_idea: Precision against sequencing depth for methods with and without a read-correction step,
     so the reader sees one family flat and the other falling as depth rises.
+- id: LR-129
+  claim: Those A-rich sites carry an independent mark of genuine processing. In the same mouse cells,
+    cross-linking of the cleavage factor CstF64 was more than thirteen-fold stronger in the regions flanking
+    both A-rich and ordinary poly(A) sites than in randomly chosen regions of the same genes, and the
+    two classes of site were alike in that respect, which is the result the authors treat as showing that
+    the A-rich sites are real.
+  topic: when an artefact filter removes real transcripts - the independent evidence that the filtered
+    sites are genuine
+  source:
+    doc_id: PMC3560312
+    title: Analysis of alterative cleavage and polyadenylation by 3′ region extraction and deep sequencing
+    authors: Hoque, M.; Ji, Z.; Zheng, D.; Luo, W.; Li, W.; You, B.; Park, J. Y.; Yehia, G.; Tian, B.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2288
+    bibkey: hoque2012analysis
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L28
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3560312#L28
+    quote: both types had significantly stronger (>13-fold) CstF64 association than did randomly selected
+      regions in genes
+  confidence: high
+  note: 'tier: a validation experiment reported in the body of the paper that recorded the measurement
+    it validates. Promoted 2026-12-12 by the chapter 5 note-promotion pass, from the note on LR-043, which
+    the chapter 5 prose review found the prose leaning on where no claim carried it. Built against base
+    05-long-reads.yml at 128 records, maximum id LR-128; rebuild rather than merge if the base has moved.
+    Every line cited here was opened with paperclip cat and dumped whole before anything was written from
+    it, and the audit quote is a slice of that dump, never retyped. The note said the evidence is at L28,
+    that it is CstF64 cross-linking, and that it is enrichment relative to randomly chosen regions in
+    the same genes; all three hold on that line, which is a different line from LR-043''s L27, so no anchor
+    is shared. The experiment is CLIP-seq on C2C12 cells with an antibody against CstF64, and the thirteen-fold
+    figure is a lower bound as the line prints it (>13-fold), so the claim says more than thirteen-fold
+    and not thirteen-fold. The line puts the comparison figure in Figure 3d; the fold change and the statement
+    that both site classes behave alike are in the body text, so this record does not rest on a caption.
+    WHAT THIS LICENSES: the chapter may now state the cross-linking support as a result with a citation,
+    which the prose review found it already doing on the strength of a note. Use with LR-038, LR-041 and
+    LR-043.'
+- id: LR-130
+  claim: Part of that shortfall belongs to the aligner rather than to the reads. Given the annotated coding
+    sequences of the same genome instead of sequencing reads, the same spliced aligner still returned
+    96.4 per cent of introns as canonical GT-AG, short of the 98.5 per cent the annotation itself carries,
+    and the authors close the paragraph by saying that long-read aligners still need improvement.
+  topic: error profile and canonical-junction recovery - where the junction gap sits, in the reads or
+    in the aligner
+  source:
+    doc_id: PMC6797730
+    title: Transcriptome profiling of mouse samples using nanopore sequencing of cDNA and RNA molecules
+    authors: Sessegolo, C.; Cruaud, C.; Da Silva, C.; Cologne, A.; Dubarry, M.; Derrien, T.; Lacroix,
+      V.; Aury, J. M.
+    journal: Scientific Reports
+    year: 2019
+    doi: 10.1038/s41598-019-51470-9
+    bibkey: sessegolo2019transcriptome
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L51
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6797730#L51
+    quote: When using high quality sequences (coding genes from Ensembl 94) instead of reads, minimap2
+      retrieved 96.4% of GT-AG introns.
+  confidence: high
+  note: 'tier: a control the authors ran on their own data, reported in the body. Promoted 2026-12-12
+    by the chapter 5 note-promotion pass, from the note on LR-064, which the chapter 5 prose review found
+    the prose leaning on where no claim carried it. Built against base 05-long-reads.yml at 128 records,
+    maximum id LR-128; rebuild rather than merge if the base has moved. Every line cited here was opened
+    with paperclip cat and dumped whole before anything was written from it, and the audit quote is a
+    slice of that dump, never retyped. CORRECTION TO THE NOTE IT CAME FROM: LR-064''s note calls these
+    inputs error-free annotated coding sequences. The line does not call them error-free; it calls them
+    high-quality and identifies them as the coding genes of one Ensembl release, which is the wording
+    stored as this record''s quote, so this claim says annotated coding sequences and leaves the error
+    rate unstated. The 98.5 per cent figure on the same line is measured with a different aligner, BLAT,
+    on the same annotation, so the 96.4 against 98.5 comparison crosses aligners as well as inputs; the
+    claim therefore attributes part, not a quantified part, of the gap to the aligner. Shares the L51
+    anchor with LR-064, whose quote is the 80.7 per cent read-based figure; the two spans do not overlap
+    and the findings differ, and the reciprocal declaration is owed on LR-064. WHAT THIS LICENSES: the
+    chapter''s topic sentence that some of the gap belongs to the aligner.'
+- id: LR-131
+  claim: Two of the consortium's seven library types are depth-limited, and they are the two that trail.
+    Direct-RNA and rolling-circle-consensus nanopore libraries were outperformed by the other four protocol-platform
+    combinations on the four replicate-based reproducibility and consistency metrics, the authors give
+    their lower sequencing depth as the likely reason, and the direct-RNA libraries held under one million
+    reads per replicate.
+  topic: counter-evidence on accuracy gains - what the consortium itself attributes the weak protocols
+    to
+  source:
+    doc_id: PMC11543605
+    title: Systematic assessment of long-read RNA-seq methods for transcript identification and quantification
+    authors: Pardo-Palacios, F. J.; Wang, D.; Reese, F.; Diekhans, M.; Carbonell-Sala, S.; Williams, B.;
+      Loveland, J. E.; De María, M.; Adams, M. S.; Balderrama-Gutierrez, G.; Behera, A. K.; Gonzalez Martinez,
+      J. M.; Hunt, T.; Lagarde, J.; Liang, C. E.; Li, H.; Meade, M. J.; Moraga Amador, D. A.; Prjibelski,
+      A. D.; Birol, I.; Bostan, H.; Brooks, A. M.; Çelik, M. H.; Chen, Y.; Du, M. R. M.; Felton, C.; Göke,
+      J.; Hafezqorani, S.; Herwig, R.; Kawaji, H.; Lee, J.; Li, J. L.; Lienhard, M.; Mikheenko, A.; Mulligan,
+      D.; Nip, K. M.; Pertea, M.; Ritchie, M. E.; Sim, A. D.; Tang, A. D.; Wan, Y. K.; Wang, C.; Wong,
+      B. Y.; Yang, C.; Barnes, I.; Berry, A. E.; Capella-Gutierrez, S.; Cousineau, A.; Dhillon, N.; Fernandez-Gonzalez,
+      J. M.; Ferrández-Peral, L.; Garcia-Reyero, N.; Götz, S.; Hernández-Ferrer, C.; Kondratova, L.; Liu,
+      T.; Martinez-Martin, A.; Menor, C.; Mestre-Tomás, J.; Mudge, J. M.; Panayotova, N. G.; Paniagua,
+      A.; Repchevsky, D.; Ren, X.; Rouchka, E.; Saint-John, B.; Sapena, E.; Sheynkman, L.; Smith, M. L.;
+      Suner, M. M.; Takahashi, H.; Youngworth, I. A.; Carninci, P.; Denslow, N. D.; Guigó, R.; Hunter,
+      M. E.; Maehr, R.; Shen, Y.; Tilgner, H. U.; Wold, B. J.; Vollmers, C.; Frankish, A.; Au, K. F.;
+      Sheynkman, G. M.; Mortazavi, A.; Conesa, A.; Brooks, A. N.
+    journal: Nature Methods
+    year: 2024
+    doi: 10.1038/s41592-024-02298-3
+    bibkey: pardopalacios2024lrgasp
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L115,L119
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11543605#L115,L119
+    quote: outperforming dRNA-ONT and R2C2-ONT likely due to their lower sequencing depths
+  confidence: high
+  note: 'tier: the authors'' own stated explanation for a result of their own benchmark, read on the two
+    lines that carry it. Promoted 2026-12-12 by the chapter 5 note-promotion pass, from the note on LR-081,
+    which the chapter 5 prose review found the prose leaning on where no claim carried it. Built against
+    base 05-long-reads.yml at 128 records, maximum id LR-128; rebuild rather than merge if the base has
+    moved. Every line cited here was opened with paperclip cat and dumped whole before anything was written
+    from it, and the audit quote is a slice of that dump, never retyped. SCOPE CORRECTION, and it matters
+    for the chapter. LR-081''s note is right that L119 attributes the poor showing to lower sequencing
+    depths and that L115 puts direct RNA below one million reads per replicate; both verify. But the attribution
+    on both lines belongs to the four replicate-based metrics, IM, ACVC, CM and ACC, whereas LR-081''s
+    claim reports the mean Spearman correlation from the cell-mixing experiment, which is L120. L120 offers
+    no depth explanation for the sub-0.60 figure. So a chapter sentence that explains the cell-mixing
+    correlation by depth goes beyond the source; what the source supports is that the same two library
+    types are depth-limited and that they are the two that trail on reproducibility. Different lines from
+    LR-081 (L120), from LR-102 (L113,L117) and from the two LRGASP records in research/09-catalogs.yml,
+    so no anchor is shared. WHAT THIS LICENSES: a dated, metric-named version of the chapter''s closing
+    verdict that accuracy and depth buy different things, with the metric named inside the sentence. SECOND
+    READING, 2026-12-12: the claim no longer says the authors prefer depth to chemistry as an explanation,
+    which they do not say, and no longer says every metric, since the four named ones are the metric set
+    in question.'
+- id: LR-132
+  claim: That rate depends on the chemistry. In one prostate cancer cell line sequenced on both kits,
+    the same detector found internal adapters in 1.62 per cent of reads from the RNA002 kit on R9.4.1
+    flow cells and in 0.33 per cent of the 11,714,520 reads from RNA004 on R10.4.1, and the authors read
+    the fall as a consequence of chemistry changes meant to reduce the artefact.
+  topic: artefacts that survive removing reverse transcription - the rate depends on the chemistry
+  source:
+    doc_id: PMC12923543
+    title: Genomic language model mitigates chimera artifacts in nanopore direct RNA sequencing
+    authors: Li, Y.; Wang, T. Y.; Guo, Q.; Ren, Y.; Lu, X.; Cao, Q.; Yang, R.
+    journal: Nature Communications
+    year: 2026
+    doi: 10.1038/s41467-026-68571-5
+    bibkey: li2026genomic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L42,L44,L66
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12923543#L42,L44,L66
+    quote: detected internal adapters in 0.33% of VCaP RNA004 reads (38,878 reads out of 11,714,520 total),
+      lower than the 1.62% observed in VCaP RNA002
+  confidence: high
+  note: 'tier: a measurement the authors made on their own new data, with their own interpretation of
+    it on the following line. Promoted 2026-12-12 by the chapter 5 note-promotion pass, from the note
+    on LR-056, which the chapter 5 prose review found the prose leaning on where no claim carried it.
+    Built against base 05-long-reads.yml at 128 records, maximum id LR-128; rebuild rather than merge
+    if the base has moved. Every line cited here was opened with paperclip cat and dumped whole before
+    anything was written from it, and the audit quote is a slice of that dump, never retyped. The note
+    gave the two chemistry rates as 1.62 and 0.33 per cent; both verify on L42, which also gives the RNA004
+    denominator of 11,714,520 reads and the 38,878 affected reads. L44 is where the authors say the lower
+    prevalence is expected given chemistry improvements. The kits are RNA002 on R9.4.1 flow cells against
+    RNA004 on R10.4.1 (L66), so the step changes flow cell as well as kit and the claim says chemistry
+    rather than naming a single component. IMPORTANT SCOPE: this is a different dataset from LR-056''s,
+    whose 0.67 to 1.25 per cent comes from five cell lines of a public RNA002 dataset; the chemistry pair
+    is the authors'' own VCaP data, so the two must not be presented as one series. L54 states the 0.33
+    to 1.62 per cent span as the paper''s own summary across cell lines, species and chemistries. Different
+    line from LR-056 (L36) and LR-057 (L36). WHAT THIS LICENSES: the chapter printing its 0.67 to 1.25
+    per cent figure with a chemistry attached, which the chapter''s own opening callout promises and this
+    section does not do. SECOND READING, 2026-12-12, and it leaves the chapter''s own problem unsolved.
+    The chemistry of LR-056''s five-cell-line figure CANNOT BE ANCHORED from this paper: L36 says only
+    that those data are dRNA-seq from the SG-NEx project, L20 and L69 name the six cell lines and the
+    file format, and no line read here states which kit SG-NEx used. A within-document grep for RNA002
+    returns L23, L30, L41 to L44, L54, L58, L66, L92 to L94, L112 and L114, every one of them about the
+    authors'' own VCaP data. So the kit names in this claim belong to the VCaP pair only, and a chapter
+    sentence must not attach either of them to the 0.67 to 1.25 per cent range. The detector was trained
+    on RNA002 adapter patterns (L41), which is suggestive and is not a statement about SG-NEx.'
+- id: LR-133
+  claim: The spike-in behind that exclusion was one non-polyadenylated synthetic transcript, added to
+    total RNA upstream of the oligo-dT step so that the specificity of both the beads and the sequencing
+    platform was under test, and the paper reports its absence from the sequencing in a single sentence
+    that flags the result as data not shown, with no figure or panel cited for it.
+  topic: what poly(A) selection excludes - what the spike-in demonstration actually consists of
+  source:
+    doc_id: PMC8599856
+    title: 'TERA-Seq: true end-to-end sequencing of native RNA molecules for transcriptome characterization'
+    authors: Ibrahim, F.; Oppelt, J.; Maragkakis, M.; Mourelatos, Z.
+    journal: Nucleic Acids Research
+    year: 2021
+    doi: 10.1093/nar/gkab713
+    bibkey: ibrahim2021teraseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L61
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8599856#L61
+    quote: by spiking in a non-polyadenylated synthetic transcript to total RNA preparations before oligo-dT
+      purification and library generation
+  confidence: medium
+  note: 'tier: the design and the reporting status of one experiment, read on the line that reports it.
+    Promoted 2026-12-12 by the chapter 5 note-promotion pass, from the note on LR-058, which the chapter
+    5 prose review found the prose leaning on where no claim carried it. Built against base 05-long-reads.yml
+    at 128 records, maximum id LR-128; rebuild rather than merge if the base has moved. Every line cited
+    here was opened with paperclip cat and dumped whole before anything was written from it, and the audit
+    quote is a slice of that dump, never retyped. WHY THE QUOTE DOES NOT CARRY THE LOAD-BEARING WORDS:
+    the parenthesis flagging the result as data not shown sits inside LR-058''s own stored quote on this
+    same line, and two records on one line may not quote overlapping spans, so the span stored here is
+    the design sentence instead and the reporting status rests on the rest of L61, which was read whole.
+    The reciprocal declaration is owed on LR-058. NARROWING OF THE NOTE IT CAME FROM: LR-058''s note says
+    the 98 per cent figure is measured and shown. It is measured, but L61 gives it no figure or supplementary
+    reference either, and a within-document grep for 98% returns only this line, so shown is not supported
+    and this record does not claim it. The note''s instruction to treat the spike-in as a qualitative
+    demonstration is a rule for the prose, SCHEMA''s kind 2, and stays a note; what the chapter may state
+    with a citation is this record''s fact, that the result is reported without data. Keeps LR-058''s
+    confidence: medium for the same reason. SECOND READING, 2026-12-12: the claim no longer calls the
+    experiment a demonstration rather than a measurement, which is the kind-2 reading that belongs in
+    a note, and no longer says a detection limit is absent, which was never checked across the whole paper.'
+- id: LR-134
+  claim: 'Those confidence labels are thresholds the authors set themselves, on this one cell line and
+    on read support pooled across its samples: a transcript counted as high-confidence if more than five
+    reads supported it in both the unique and the full-length count, low-confidence if either count was
+    zero, and medium-confidence in every remaining case.'
+  topic: direct RNA against cDNA - what the confidence labels in that comparison are
+  source:
+    doc_id: PMC13647511
+    title: Distinct 5′ and 3′ coverage biases shape transcriptome interpretation in Nanopore direct RNA
+      versus PCR-cDNA sequencing
+    authors: Lane, R. E.; Calcutt, E.; Srinivasan, A.; Gamble, V.; Oppermann, U.; Sun, J.; Cribbs, A.
+      P.
+    journal: BMC Genomics
+    year: 2026
+    doi: 10.1186/s12864-026-13184-x
+    bibkey: lane2026distinct
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L73
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13647511#L73
+    quote: Transcripts were classified as high-confidence if they had > 5 total reads in both unique and
+      full-length counts.
+  confidence: high
+  note: 'tier: a threshold definition read in the paper''s own methods. Promoted 2026-12-12 by the chapter
+    5 note-promotion pass, from the note on LR-075, which the chapter 5 prose review found the prose leaning
+    on where no claim carried it. Built against base 05-long-reads.yml at 128 records, maximum id LR-128;
+    rebuild rather than merge if the base has moved. Every line cited here was opened with paperclip cat
+    and dumped whole before anything was written from it, and the audit quote is a slice of that dump,
+    never retyped. The note said the tiers are the authors'' own read-support thresholds; L73 states them,
+    and the check that the 12,047 figure is itself labelled as being at high confidence holds: L24 attaches
+    that label to it explicitly. So the comparison LR-075 reports is a detection comparison under a read-support
+    definition and not a count of validated transcripts, which is what the note said and what the chapter
+    states without an owner. Methods line of its own; LR-075 and LR-076 both cite L24, so no anchor is
+    shared. WHAT THIS LICENSES: the chapter naming whose definition high-confidence is, in the sentence
+    that prints the number.'
+- id: LR-135
+  claim: 'The paper charges its own lowest cross-capture figures to library size, and both of them are
+    figures in which the PacBio set is the one doing the capturing: 61.4 per cent of the nanopore intron
+    chains at exact matching, and 46.8 per cent of the short-read assembly''s chains even with the coordinate
+    tolerance allowed. The authors give the much smaller size of that read set as the likely reason, in
+    three hedged sentences across two lines.'
+  topic: short-read against long-read reconstruction - the depth caveat the paper states about its own
+    figures
+  source:
+    doc_id: bio_841a781f7079
+    title: 'LongTron: Automated Analysis of Long Read Spliced Alignment Accuracy'
+    authors: Wilks, C.; Schatz, M. C.
+    journal: bioRxiv
+    year: 2020
+    doi: 10.1101/2020.11.10.376871
+    bibkey: wilks2020longtron
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L63,L64
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_841a781f7079#L63,L64
+    quote: The lower percent of Oxford captured by PacBio is most likely due to the much smaller size
+      of the PacBio read set.
+  confidence: high
+  note: 'tier: the authors'' own stated explanation for their own figures, read on both lines that give
+    it. Promoted 2026-12-12 by the chapter 5 note-promotion pass, from the note on LR-126, which the chapter
+    5 prose review found the prose leaning on where no claim carried it. Built against base 05-long-reads.yml
+    at 128 records, maximum id LR-128; rebuild rather than merge if the base has moved. Every line cited
+    here was opened with paperclip cat and dumped whole before anything was written from it, and the audit
+    quote is a slice of that dump, never retyped. The note said the authors charge the low PacBio figures
+    partly to the smaller read set; L64 says it of the Oxford-captured-by-PacBio figure and of the 46.8
+    per cent Illumina-chains figure, and L63 says it of the annotated-chain comparison, so the attribution
+    is stated twice and the note holds. The note adds that this carries the same depth caveat as MTH-021,
+    a legacy id from the identification block: MTH-021 is LR-124 in this file, the seventy-two-fold depth
+    confound in a different paper, so the note means the same kind of caveat and not the same measurement.
+    No read counts for the two long-read samples are given on either line, so the claim says much smaller
+    rather than a factor. Shares the L64 anchor with LR-126, whose quote is the 64.6 per cent capture
+    figure; the spans do not overlap and the reciprocal declaration is owed on LR-126. WHAT THIS LICENSES:
+    the chapter carrying the depth caveat here as it already does for the other platform comparison. SECOND
+    READING, 2026-12-12, and this corrects both the first draft of this record and the note it came from.
+    The attribution covers only the figures in which the PacBio set is the capturing side: 61.4 per cent
+    of nanopore chains at exact matching, and 46.8 per cent of the short-read assembly''s chains with
+    tolerance. THE 64.6 PER CENT FIGURE THAT LR-126 AND THE CHAPTER PRINT RUNS THE OTHER WAY, being PacBio
+    chains captured by the short-read assembly, and L64 presents it as the contrast to the 46.8 rather
+    than as something depth explains. So the depth caveat belongs beside the 64.6 as a statement about
+    the library, and must not be used to discount that figure. LR-126''s note, which says the authors
+    attribute the low PacBio figures to the smaller read set, is true of the capturing-direction figures
+    and loose about which ones they are. The three sentences are hedged most likely, probably and may
+    be, which is why this claim says likely reason.'
+- id: LR-136
+  claim: The two sugarcane sets were not built from the same RNA. The long-read library was a single pool
+    of leaf, internode and root tissue across developmental stages drawn from the whole twenty-two-variety
+    panel, while the short-read library was forty internode samples from the twenty stalk varieties of
+    that panel, prepared as ribosome-depleted total RNA rather than selected on the poly(A) tail.
+  topic: short-read against long-read reconstruction without a reference genome - the two libraries were
+    not the same RNA
+  source:
+    doc_id: PMC5440902
+    title: A survey of the complex transcriptome from the highly polyploid sugarcane genome using full-length
+      isoform sequencing and de novo assembly from short read sequencing
+    authors: Hoang, N. V.; Furtado, A.; Mason, P. J.; Marquardt, A.; Kasirajan, L.; Thirugnanasambandam,
+      P. P.; Botha, F. C.; Henry, R. J.
+    journal: BMC Genomics
+    year: 2017
+    doi: 10.1186/s12864-017-3757-8
+    bibkey: hoang2017survey
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L11,L167,L184
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5440902#L11,L167,L184
+    quote: About 3 μg of each of 40 internodal RNA samples (1 top and 1 bottom internodal samples from
+      each of 20 varieties
+  confidence: high
+  note: 'tier: the two library descriptions, read in the results and the methods. Promoted 2026-12-12
+    by the chapter 5 note-promotion pass, from the note on LR-125, which the chapter 5 prose review found
+    the prose leaning on where no claim carried it. Built against base 05-long-reads.yml at 128 records,
+    maximum id LR-128; rebuild rather than merge if the base has moved. Every line cited here was opened
+    with paperclip cat and dumped whole before anything was written from it, and the audit quote is a
+    slice of that dump, never retyped. CORRECTIONS TO THE NOTE IT CAME FROM, both found by opening the
+    lines. First, the variety counts differ between the two sides and the note gives only one: L11 puts
+    the Iso-Seq pool at 22 varieties across three tissues, L184 puts the Illumina libraries at 40 internodal
+    samples from 20 varieties, so the sets are not even drawn from the same panel. Second, the note says
+    the long-read library was normalised. L24 says the 290,393 reads of inserts came from six SMRT cells
+    covering four non-normalized size bins and two normalized ones, so the pool was partly normalised
+    and partly not, and the claim does not use the word. The poly(A) against total-RNA difference is in
+    both places: L184 names a Ribo-Zero total RNA kit and L158 says the PacBio cDNAs were produced from
+    poly(A) RNA only. Paired with LR-137, which carries what the authors make of those differences; LR-125
+    cites L160, so no anchor is shared with it. WHAT THIS LICENSES: the chapter''s own hedge that the
+    two datasets were not matched, which the prose review found taken from a note. SECOND READING, 2026-12-12,
+    which withdraws a finding of the first draft. The two sides are NOT from different panels: L167 puts
+    the whole collection at 22 commercial and introgressed varieties, and Table 8 at L170 and L171 lists
+    2 leaf varieties and 20 stalk varieties, which is where the 22 comes from. So the short-read set is
+    the stalk subset of the same panel, and LR-125''s note omitted the 20 rather than stating a wrong
+    number. L167 is also where the developmental stages are described, which is why it is now cited. What
+    remains wrong in LR-125''s note is was normalised, and what remains missing from it is the ribodepleted-total-RNA
+    against poly(A) difference.'
+- id: LR-137
+  claim: The authors offer those library differences as the explanation for the platform-specific transcripts.
+    They suggest the 38 per cent found only by long reads could be rare transcripts reached through normalisation
+    and the wider tissue sampling, and the 33 per cent found only by assembly other classes of RNA present
+    in a library that was not selected on the poly(A) tail.
+  topic: short-read against long-read reconstruction without a reference genome - what the authors attribute
+    the platform-only transcripts to
+  source:
+    doc_id: PMC5440902
+    title: A survey of the complex transcriptome from the highly polyploid sugarcane genome using full-length
+      isoform sequencing and de novo assembly from short read sequencing
+    authors: Hoang, N. V.; Furtado, A.; Mason, P. J.; Marquardt, A.; Kasirajan, L.; Thirugnanasambandam,
+      P. P.; Botha, F. C.; Henry, R. J.
+    journal: BMC Genomics
+    year: 2017
+    doi: 10.1186/s12864-017-3757-8
+    bibkey: hoang2017survey
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L158
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5440902#L158
+    quote: the transcripts unique to PacBio (38%) could be rare transcripts that come from the normalization
+      process and wider tissue coverage
+  confidence: medium
+  note: 'tier: the authors'' own interpretation of their own comparison, in the discussion. Promoted 2026-12-12
+    by the chapter 5 note-promotion pass, from the note on LR-125, which the chapter 5 prose review found
+    the prose leaning on where no claim carried it. Built against base 05-long-reads.yml at 128 records,
+    maximum id LR-128; rebuild rather than merge if the base has moved. Every line cited here was opened
+    with paperclip cat and dumped whole before anything was written from it, and the audit quote is a
+    slice of that dump, never retyped. The note said the source attributes 38 per cent of long-read-only
+    and 33 per cent of assembly-only transcripts to library and RNA-class differences rather than to reconstruction
+    error, and L158 says exactly that, with the poly(A)-only PacBio library preparation named on the same
+    line. This is a discussion line and the attribution is the authors'' reading rather than a measurement,
+    which is why the claim says the authors put it down to and not that it is so; confidence medium for
+    that reason. Paired with LR-136, which carries the library descriptions the attribution rests on.
+    LR-125 cites L160 and the note''s other figures are at L42 and L160, so no anchor is shared. WHAT
+    THIS LICENSES: the chapter saying why the two datasets are not comparable, in the authors'' own terms,
+    instead of hedging from a note. SECOND READING, 2026-12-12: the claim now keeps the authors'' own
+    hedge, could be, and no longer says the attribution is to library differences rather than to reconstruction,
+    which is the reading and not the sentence.'
+- id: LR-138
+  claim: That equivalence-class comparison was made with a short-read tool on both sides. The nanopore
+    and the Illumina reads were matched against the same index of Ensembl cDNA and non-coding RNA sequences
+    by the quasi-mapping mode of a short-read quantifier at its default k-mer length of thirty-one bases,
+    with GC-content and sequence-bias adjustments applied on the Illumina side and not on the nanopore
+    one.
+  topic: does the non-identifiability problem survive long reads - the measurement was made with a short-read
+    mapper
+  source:
+    doc_id: PMC6668388
+    title: A comprehensive examination of Nanopore native RNA sequencing for characterization of complex
+      transcriptomes
+    authors: Soneson, C.; Yao, Y.; Bratus-Neuenschwander, A.; Patrignani, A.; Robinson, M. D.; Hussain,
+      S.
+    journal: Nature Communications
+    year: 2019
+    doi: 10.1038/s41467-019-11272-z
+    bibkey: soneson2019comprehensive
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L40,L66,L72
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6668388#L40,L66,L72
+    quote: we applied Salmon v0.11.0[34] in quasi-mapping mode, with an index generated from the combined
+      Ensembl cDNA and ncRNA reference fasta files
+  confidence: high
+  note: 'tier: the mapping method behind a measurement, read in the paper''s methods. Promoted 2026-12-12
+    by the chapter 5 note-promotion pass, from the note on LR-088, which the chapter 5 prose review found
+    the prose leaning on where no claim carried it. Built against base 05-long-reads.yml at 128 records,
+    maximum id LR-128; rebuild rather than merge if the base has moved. Every line cited here was opened
+    with paperclip cat and dumped whole before anything was written from it, and the audit quote is a
+    slice of that dump, never retyped. The note said a short-read quasi-mapper was used at k=31 with duplicate
+    transcripts deliberately kept, citing L66; the tool, the mode and that default k are all on that line,
+    and L40 is where the equivalence-class tabulation says it was run in quasi-mapping mode. This is the
+    different-mappers half of a comparison the chapter draws between this result and the over-dispersion
+    result at LR-090; the other half is LR-140, which anchors the second paper''s route on its own methods
+    lines. Shares the L40 anchor with LR-088 and LR-089, whose quotes are the almost-identical-average
+    span and the 87 per cent span; this record''s quote is from L66 and overlaps neither, and the reciprocal
+    declaration is owed on both. WHAT THIS LICENSES: the chapter saying that the two results used different
+    mappers as well as different measures. SECOND READING, 2026-12-12: L72 was opened whole, and it settles
+    a question the first draft left open. The Illumina libraries were quantified with the same quasi-mapper
+    on the same index, so both sides really are matched by a short-read tool, but with GC-content and
+    sequence-bias adjustments that the ONT side does not get. That asymmetry is in the claim. The claim
+    no longer characterises the tool as built for accurate short fragments, which is this project''s gloss.
+    Shares L40 and L66 with LR-139, which quotes the duplicate-retention sentence of L66; no span is shared.'
+- id: LR-139
+  claim: That 87 per cent is a share of the annotation, not of sequenced reads. The error-free read proxies
+    were the entries of the annotated transcript catalogue the index itself was built from, Ensembl cDNA
+    together with non-coding RNA, and the authors say they kept duplicate transcripts in that index on
+    purpose.
+  topic: does the non-identifiability problem survive long reads - what the 87 per cent is a share of
+  source:
+    doc_id: PMC6668388
+    title: A comprehensive examination of Nanopore native RNA sequencing for characterization of complex
+      transcriptomes
+    authors: Soneson, C.; Yao, Y.; Bratus-Neuenschwander, A.; Patrignani, A.; Robinson, M. D.; Hussain,
+      S.
+    journal: Nature Communications
+    year: 2019
+    doi: 10.1038/s41467-019-11272-z
+    bibkey: soneson2019comprehensive
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L40,L66
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6668388#L40,L66
+    quote: For comparability across pipelines, we retained any duplicate transcripts in the index generation.
+  confidence: high
+  note: 'tier: the composition of a reference set, read in the paper''s methods. Promoted 2026-12-12 by
+    the chapter 5 note-promotion pass, from the note on LR-089, which the chapter 5 prose review found
+    the prose leaning on where no claim carried it. Built against base 05-long-reads.yml at 128 records,
+    maximum id LR-128; rebuild rather than merge if the base has moved. Every line cited here was opened
+    with paperclip cat and dumped whole before anything was written from it, and the audit quote is a
+    slice of that dump, never retyped. The note said the cited line gives no count of the sequences used
+    as read proxies, and that holds: L40 names that catalogue as the proxy set and gives no count. The
+    positive fact was promoted instead of the absence. The index was built from the Ensembl GRCh38.90
+    cDNA and ncRNA fasta files (L61), with duplicates retained (L66), and L40 is where that same index
+    is reused with the catalogue as input, which is what makes the denominator the catalogue. NEGATIVE,
+    SCOPED: a within-document grep for a transcript or annotation count found none, so the absence of
+    a number is not found by within-document grep rather than established. Shares L40 with LR-088 and
+    LR-089 and L66 with LR-138; the quote here is the duplicate-retention sentence and overlaps none of
+    theirs. WHAT THIS LICENSES: the chapter printing 87 per cent and about an eighth with the denominator
+    named as annotated transcripts rather than reads. SECOND READING, 2026-12-12: the claim no longer
+    says the figure has no denominator in number, which is the absence rather than the fact. Shares L40
+    and L66 with LR-138, which quotes the index-construction span of L66; no span is shared.'
+- id: LR-140
+  claim: The other side of that disagreement was computed a third way. The nanopore reads were aligned
+    to transcript sequences and quantified in alignment-based mode while the Illumina reads were quantified
+    by selective alignment, one hundred bootstrap resamples were drawn in each case, and the over-dispersion
+    coefficient was then estimated from those resamples by a separate package rather than by the quantifier
+    itself.
+  topic: does the non-identifiability problem survive long reads - how the over-dispersion measure was
+    computed
+  source:
+    doc_id: bio_5ad22e916d23
+    title: Benchmarking long-read RNA-sequencing analysis tools using in silico mixtures
+    authors: Dong, X.; Du, M. R. M.; Gouil, Q.; Tian, L.; Jabbari, J. S.; Bowden, R.; Baldoni, P. L.;
+      Chen, Y.; Smyth, G. K.; Amarasinghe, S. L.; Law, C. W.; Ritchie, M. E.
+    journal: bioRxiv
+    year: 2022
+    doi: 10.1101/2022.07.22.501076
+    bibkey: dong2022benchmarking
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L97,L99,L101
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_5ad22e916d23#L97,L99,L101
+    quote: The function  catchSalmon  from R/Bioconductor package  edgeR [ 19 ] (version 3.34.0) was used
+      to read transcript-level counts and estimate transcriptome mapping ambiguity
+  confidence: high
+  note: 'tier: the pipeline behind a measurement, read in the paper''s methods. Promoted 2026-12-12 by
+    the chapter 5 note-promotion pass, from the note on LR-090, which the chapter 5 prose review found
+    the prose leaning on where no claim carried it. Built against base 05-long-reads.yml at 128 records,
+    maximum id LR-128; rebuild rather than merge if the base has moved. Every line cited here was opened
+    with paperclip cat and dumped whole before anything was written from it, and the audit quote is a
+    slice of that dump, never retyped. LR-090''s note describes the measure as edgeR''s catchSalmon estimate
+    computed from bootstrap resampling; L101 names the package and the function and says it works from
+    the resamples the quantifier wrote, L97 gives the long-read route of minimap2 onto transcript sequences
+    and then alignment-based quantification with one hundred resamples, and L99 gives the short-read route
+    of selective alignment with the same number. So the two arms inside this one paper also differ in
+    mapping mode, which the note did not say and which the claim states. Different lines from LR-090 (L31),
+    so no anchor is shared. Pairs with LR-138 as the second half of the different-mappers point. WHAT
+    THIS LICENSES: the chapter saying what each of the two results measured and with what, rather than
+    resting that on a note and a lead.'
+- id: LR-141
+  claim: The framework is parametrised by a single read length rather than by a distribution of them.
+    Its simulations fixed reads at 300 base pairs, and on real data the authors state that read lengths
+    are not fixed but run roughly between 200 and 400 base pairs and that they approximated them by one
+    300-base-pair value when building each gene's matrix.
+  topic: non-identifiability as a function of read length - the framework takes one read length, not a
+    distribution
+  source:
+    doc_id: PMC13023374
+    title: Quantifying transcript complexity via the condition number of gene-specific random matrix
+    authors: Zhang, B.; Guo, Y.; Liu, G.; Zou, M.
+    journal: Briefings in Bioinformatics
+    year: 2026
+    doi: 10.1093/bib/bbag134
+    bibkey: zhang2026quantifying
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L76,L79
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13023374#L76,L79
+    quote: read lengths in real datasets are not fixed but follow a distribution roughly between 200 and
+      400 bp
+  confidence: high
+  note: 'tier: a modelling assumption the authors state in their own words while applying it. Promoted
+    2026-12-12 by the chapter 5 note-promotion pass, from the note on LR-091, which the chapter 5 prose
+    review found the prose leaning on where no claim carried it. Built against base 05-long-reads.yml
+    at 128 records, maximum id LR-128; rebuild rather than merge if the base has moved. Every line cited
+    here was opened with paperclip cat and dumped whole before anything was written from it, and the audit
+    quote is a slice of that dump, never retyped. The note on LR-091 said one fixed read length parametrises
+    the framework, citing L49, L76 and L79. L76 holds the simulated reads at 300 bp and L79 is the stronger
+    line, because there the authors say outright that real read lengths follow a distribution and that
+    they approximated it with 300 bp. L49 describes a step that removes regions shorter than the read
+    length, which is consistent with one parameter but does not state it, so this record rests on L76
+    and L79. The tools the condition number was validated against on both lines, StringTie, featureCounts,
+    Cufflinks and RSEM, are all short-read quantifiers, which is the other half of LR-091''s note. NOT
+    PROMOTED, and deliberately: that the framework therefore does not model reads truncated from one end
+    is an absence, not a statement in the paper, so it stays out of the claim; the chapter''s corpus sentence
+    about nothing re-deriving it for long truncated reads is sanctioned separately. Different lines from
+    LR-091 (L64) and LR-092 (L18). WHAT THIS LICENSES: the premise under that corpus sentence.'
+- id: LR-142
+  claim: The authors say what their own panel cannot reach. Only 3.9 per cent of its genes hold four or
+    more annotated isoforms, against 27.9 per cent of annotated protein-coding genes, because the panel's
+    design admits no more than four per gene; its transcripts are also shorter, a median of 1,076 base
+    pairs against 2,297.
+  topic: what a quality threshold costs an abundance estimate - what the spike-in panel cannot reach
+  source:
+    doc_id: bio_92d1de4e4802
+    title: Transcript quantification using context-aware MAPQ modeling
+    authors: Parthiban, S.; Hicks, S. C.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.10.26.761703
+    bibkey: parthiban2026transcript
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L16
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_92d1de4e4802#L16
+    quote: the design caps at four isoforms per gene and therefore severely under-samples the highly multi-isoform
+      loci that drive the strongest filtering biases at scale
+  confidence: high
+  note: 'tier: a limitation the authors state about their own measurement, in the body. Promoted 2026-12-12
+    by the chapter 5 note-promotion pass, from the note on LR-101, which the chapter 5 prose review found
+    the prose leaning on where no claim carried it. Built against base 05-long-reads.yml at 128 records,
+    maximum id LR-128; rebuild rather than merge if the base has moved. Every line cited here was opened
+    with paperclip cat and dumped whole before anything was written from it, and the audit quote is a
+    slice of that dump, never retyped. The note said the panel''s genes hold no more than four isoforms
+    each and that its transcripts are shorter than endogenous ones, citing L16 as the authors'' own statement
+    of the limit, and L16 bears all of it out with the three percentages and the two medians. The authors
+    go further than the note on one point: they say the cap leaves out precisely the loci where the filtering
+    bias is strongest, which is the sentence stored as this record''s quote, and they call the panel a
+    complement to their transcriptome-wide trends. The note''s other detail, eight PCR-cDNA samples, was
+    not re-checked here and is not part of this claim. Different line from LR-101 (L15) and LR-085. WHAT
+    THIS LICENSES: the chapter stating the panel''s limits where it currently generalises to a complex
+    locus looking quieter than it is. SECOND READING, 2026-12-12: the claim says four or more again. An
+    earlier rewrite had made it as many as four, which is right for a panel capped at four and wrong for
+    the uncapped protein-coding comparator on the other side of the same sentence.'
+- id: LR-143
+  claim: That ranking turns over when only spliced reads are counted. On the same brain and heart RNA
+    the protocol with the lower share of doubly supported reads, CapTrap-seq, had the higher share of
+    doubly supported spliced reads, 33 per cent against 24 for TeloPrime and 16 for SMARTer, and the authors
+    note that an unspliced read can come from genomic contamination.
+  topic: positive evidence for a 5' end - what the ranking does when only spliced reads are counted
+  source:
+    doc_id: PMC11211341
+    title: 'CapTrap-seq: a platform-agnostic and quantitative approach for high-fidelity full-length RNA
+      sequencing'
+    authors: Carbonell-Sala, S.; Perteghella, T.; Lagarde, J.; Nishiyori, H.; Palumbo, E.; Arnan, C.;
+      Takahashi, H.; Carninci, P.; Uszczynska-Ratajczak, B.; Guigó, R.
+    journal: Nature Communications
+    year: 2024
+    doi: 10.1038/s41467-024-49523-3
+    bibkey: carbonellsala2024captrapseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L30
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11211341#L30
+    quote: the proportion of 5′ + 3′ supported spliced reads was greater for CapTrap-seq compared to the
+      other protocols (33% compared to 24%
+  confidence: high
+  note: 'tier: a second measurement on the same line as the first, with the authors'' reason for preferring
+    it. Promoted 2026-12-12 by the chapter 5 note-promotion pass, from the note on LR-049, which the chapter
+    5 prose review found the prose leaning on where no claim carried it. Built against base 05-long-reads.yml
+    at 128 records, maximum id LR-128; rebuild rather than merge if the base has moved. Every line cited
+    here was opened with paperclip cat and dumped whole before anything was written from it, and the audit
+    quote is a slice of that dump, never retyped. The note said the ranking turns over when unspliced
+    reads are dropped, and gave 88 against 52 per cent spliced reads and 33 against 24 per cent for doubly
+    supported spliced reads. All four figures verify on L30, which adds a third arm the note omits: 16
+    per cent for SMARTer. The authors'' reason for treating spliced reads as the better measure, that
+    unspliced reads can originate from genomic contamination, is on the same line, so the reversal is
+    not this project''s preference. Shares the L30 anchor with LR-049, whose quote is the 43 against 34
+    per cent span; the spans do not overlap, the findings differ, and the reciprocal declaration is owed
+    on LR-049. WHAT THIS LICENSES: the chapter printing the ranking that reverses, which it currently
+    prints in one direction only. SECOND READING, 2026-12-12. The third protocol is named SMARTer, as
+    L30 names it; the first draft called it a template-switching protocol, which is this project''s knowledge
+    and is not on the line. A RULE FOR THE PROSE, kind 2, which this record cannot state and the chapter
+    must obey: L30 does not say what the 33, 24 and 16 per cent are proportions of. If they are shares
+    of all reads, then dividing by each protocol''s spliced share, 88 against 52 per cent, would put TeloPrime
+    back ahead on a per-spliced-read basis. So the chapter may print these three figures as the line gives
+    them and must not derive a rate per spliced read from them, and LR-049''s note, which says the ranking
+    reverses, is sound only for the figures as printed.'
+- id: LR-144
+  claim: The ten-base-pair default is not a window on each coordinate. The allowance is measured on one
+    splice position's start error and end error added together, each taken in absolute value, so the two
+    trade against each other instead of each getting its own ten bases; the merge additionally requires
+    the two transcripts to have equally many splice positions.
+  topic: 'long-read identification: when two reads become one isoform - what the ten base pair tolerance
+    is measured on'
+  source:
+    doc_id: bio_2bf435c36c09
+    title: Quantifying the Benefit Offered by Transcript Assembly on Single-Molecule Long Reads
+    authors: Tung, L. H.; Shao, M.; Kingsford, C.
+    journal: Genome Biology
+    year: 2019
+    doi: 10.1186/s13059-019-1883-0
+    bibkey: tung2019quantifying
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L32
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_2bf435c36c09#L32
+    quote: This allowance is for the sum of the difference (absolute value) of starting position and the
+      difference of ending position for a splice position.
+  confidence: high
+  note: 'tier: a parameter definition read on the line that defines it. Promoted 2026-12-12 by the chapter
+    5 note-promotion pass, from the note on LR-116, which the chapter 5 prose review found the prose leaning
+    on where no claim carried it. Built against base 05-long-reads.yml at 128 records, maximum id LR-128;
+    rebuild rather than merge if the base has moved. Every line cited here was opened with paperclip cat
+    and dumped whole before anything was written from it, and the audit quote is a slice of that dump,
+    never retyped. The note said the default applies to the two differences added together rather than
+    to each on its own, and L32 says exactly that in a sentence of its own. RECOMMENDED AMENDMENT, for
+    the orchestrator and not done here: LR-116''s own claim says when each position agrees to within a
+    default of ten base pairs, which is the loose reading this record corrects, and the chapter''s each
+    position agrees to within ten base pairs is that claim''s wording; both should be narrowed to the
+    sum. The same line also makes the equal-count-of-splice-positions condition explicit, and L29 carries
+    a separate rule for transcript ends, three boundary-bearing reads agreeing within an allowance, which
+    is not what this tolerance is. Shares the L32 anchor with LR-116, whose quote is the clustering sentence;
+    the spans do not overlap and the reciprocal declaration is owed on LR-116. WHAT THIS LICENSES: a chapter
+    sentence that states the tolerance correctly.'
+- id: LR-145
+  claim: Those authors do not read the shortfall as artefact. In their reading the capped molecules whose
+    5' ends sit downstream of the annotated start site, about 71 per cent of them, are molecules from
+    alternative start sites, from isoforms the annotation does not hold, or recapped transcripts, and
+    they check the picture against an orthogonal cap assay that puts about 36 per cent of its signals
+    close to annotated 5' ends.
+  topic: positive evidence for a 5' end - how those authors read the shortfall
+  source:
+    doc_id: PMC8599856
+    title: 'TERA-Seq: true end-to-end sequencing of native RNA molecules for transcriptome characterization'
+    authors: Ibrahim, F.; Oppelt, J.; Maragkakis, M.; Mourelatos, Z.
+    journal: Nucleic Acids Research
+    year: 2021
+    doi: 10.1093/nar/gkab713
+    bibkey: ibrahim2021teraseq
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L64
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8599856#L64
+    quote: The remainder (∼71%), whose 5′ ends are downstream of the TSS, are indicative of mRNA molecules
+      derived from alternative TSSs
+  confidence: high
+  note: 'tier: the authors'' own interpretation of their own figure, on the line that reports it. Promoted
+    2026-12-12 by the chapter 5 note-promotion pass, from the note on LR-048, which the chapter 5 prose
+    review found the prose leaning on where no claim carried it. Built against base 05-long-reads.yml
+    at 128 records, maximum id LR-128; rebuild rather than merge if the base has moved. Every line cited
+    here was opened with paperclip cat and dumped whole before anything was written from it, and the audit
+    quote is a slice of that dump, never retyped. The note said those authors treat the 71 per cent as
+    a mix of alternative starts, isoforms outside the annotation and recapping rather than as artefact
+    alone, and L64 bears that out, each of the three with its own citation. The CAGE comparison at about
+    36 per cent is on the same line and is the authors'' own corroboration, which is why it is in the
+    claim. The note''s closing sentence, that a cap-positive 5'' end downstream of the annotation is not
+    by itself evidence of truncation, is this project''s restatement rather than a sentence of the paper''s,
+    so it is not promoted and belongs in the book''s own voice if the chapter wants it. Shares the L64
+    anchor with LR-048, whose quote is the 29 per cent span; the spans do not overlap and the reciprocal
+    declaration is owed on LR-048. WHAT THIS LICENSES: the chapter framing the 29 and 71 per cent without
+    calling the remainder incompleteness.'
+- id: LR-146
+  claim: Which long-read platform returns more reads depends on the nanopore chemistry. In the human cell
+    cohort sequenced on R10.4.1, nanopore cDNA returned a median 50.6 million reads per library against
+    22.5 million for the Kinnex concatenation protocol; in the mouse tissue cohort sequenced on R9.4.1
+    it returned a median 8.6 million, against the 45.3 million Kinnex reached there.
+  topic: accuracy-raising strategies and their cost - the throughput comparison reverses on current nanopore
+    chemistry
+  source:
+    doc_id: bio_fc171bff3556
+    title: Systematic evaluation of transcript normalization methods and quantification pipelines across
+      long-read sequencing platforms
+    authors: Paniagua, A.; Jetzinger, F.; Tarazona, S.; Conesa, A.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.10.10.757893
+    bibkey: paniagua2026systematic
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L9
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_fc171bff3556#L9
+    quote: The R10.4.1 chemistry in the human iNeuron cohort resulted in a substantial throughput expansion,
+      yielding a median of 50.6 million reads for ONT cDNA
+  confidence: high
+  note: 'tier: three medians read off one results line, with the cohort and chemistry each belongs to
+    on the same line. Promoted 2026-12-12 by the chapter 5 note-promotion pass, from the note on LR-072,
+    which the chapter 5 prose review found the prose leaning on where no claim carried it. Built against
+    base 05-long-reads.yml at 128 records, maximum id LR-128; rebuild rather than merge if the base has
+    moved. Every line cited here was opened with paperclip cat and dumped whole before anything was written
+    from it, and the audit quote is a slice of that dump, never retyped. All three figures verify on L9,
+    and the cohorts were re-derived from that line rather than carried from the note: the mouse tissue
+    cohort is the R9.4.1 one, where nanopore cDNA has a median of 8.6 million and a 4.4 to 11.7 million
+    spread, and the R10.4.1 figures of 50.6 million for nanopore cDNA against 22.5 million for Kinnex
+    are the human iNeuron cohort. The 45.3 against 4.3 million tenfold figure LR-072 states is the mouse
+    cohort too. TWO THINGS THE NOTE CARRIES THAT ARE NOT PROMOTED, with reasons. The per-platform sample
+    counts the note cites at L8 are printed in a figure caption, which SCHEMA forbids as a sole anchor,
+    and the caption does not say they are totals across cohorts, so the note''s reading of them is this
+    project''s inference; a later pass should look for them in the methods. The Kinnex size-selection
+    and loading bias at L3 is a background sentence in the introduction citing three earlier works, so
+    this paper is a secondary source for it, and the measured form of the same point is already a claim
+    in LR-072 and LR-066, the fall in median mapped read length from 2,338 to 1,677 bp. Shares the L9
+    anchor with LR-072, whose quote is the Kinnex median span; the spans do not overlap and the reciprocal
+    declaration is owed on LR-072. WHAT THIS LICENSES: the chapter printing the nanopore throughput figures
+    with their chemistry, as its opening callout promises. SECOND READING, 2026-12-12: the claim now names
+    Kinnex and carries the mouse-cohort 45.3 million beside the 8.6, because without it the comparison
+    that reverses is not on the page, and the closing clause about what a platform figure is a statement
+    about has gone, that being this project''s reading rather than the paper''s.'
 leads:
 - note: 'The ENCODE4 long-read collection (LR-021, LR-022) exists in this corpus only as the 2023 bioRxiv
     preprint. Its meta.json and a lookup by exact title both return only the preprint DOI, so no journal
