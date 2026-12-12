@@ -24,15 +24,9 @@ The highest-value remaining work, in order:
    comparison"; two denominators on one axis in the figure whose point is
    denominators.
 
-4. **Two verified chapter 10 defects, checked against their claims, not yet
-   edited.**
-   - `chapters/10-variants-qtl.qmd:870` reads "so the per-variant enrichment
-     favours splicing". VAR-007's claim says the enrichments "were similar and
-     not significantly different under the robust QTLEnrich and LD-score
-     analyses".
-   - Elsewhere in the same chapter, "the genes found to carry a splicing QTL
-     depended on which transcriptome reference". VAR-168's claim says **the
-     number of** genes depended on it.
+4. ~~Two verified chapter 10 defects.~~ **Both repaired 2026-12-12** in
+   `4b09834`: the per-variant inference VAR-006 does not carry is gone, and
+   VAR-168's "number of genes" is restored.
 
 5. **Two of chapter 10's medium findings do not reproduce.** The chapter already
    carries the claim's wording at both sites: `L2533` reads "at the lower
@@ -40,7 +34,17 @@ The highest-value remaining work, in order:
    are tested" appears nowhere. Reviewers are wrong sometimes too; check the
    file before editing.
 
-6. The remaining medium findings, in `research/reviews/ch11/prose/REPORT.md`.
+6. The remaining medium findings. **Both reviewers' full reports are now in the
+   repo**, extracted from the session transcript on 2026-12-12:
+   `research/reviews/ch10/prose/HANDBACK.md` and
+   `research/reviews/ch11/prose/HANDBACK.md`. `REPORT.md` beside the latter is
+   only my own summary of it and carries no sites or record IDs; repair from the
+   hand-back, which quotes both sides of every finding.
+
+7. **Read `research/reviews/LEDGER.md` before choosing what to do.** This list
+   covers chapters 10 and 11 only. The ledger is measured from the repo and
+   names the larger gaps: chapter 5 was never deepened, chapter 13 is a stub
+   that is now unblocked, and five chapters have had no prose review.
 
 ## Longstanding, unchanged
 
