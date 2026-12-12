@@ -42,9 +42,13 @@ The highest-value remaining work, in order:
    hand-back, which quotes both sides of every finding.
 
 7. **Read `research/reviews/LEDGER.md` before choosing what to do.** This list
-   covers chapters 10 and 11 only. The ledger is measured from the repo and
-   names the larger gaps: chapter 5 was never deepened, chapter 13 is a stub
-   that is now unblocked, and five chapters have had no prose review.
+   covers chapters 10 and 11 only. The ledger holds the book as the repository
+   actually shows it, and names the larger gaps: four chapters have had no prose
+   review (1, 4, 5, 13), chapter 6's review was never saved out of the
+   transcript and may never have been applied, seven chapters still tell the
+   reader they are unreviewed when two of them are not, chapter 13's tally rows
+   predate the rebuilding of chapters 10 and 11, and chapter 2 has gained
+   roughly 70 records without the prose growing to match.
 
 ## Longstanding, unchanged
 
