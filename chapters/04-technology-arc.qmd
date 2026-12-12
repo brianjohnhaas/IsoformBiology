@@ -877,10 +877,12 @@ libraries rose with transcription length [@natrajgayathri2026polya]. Coverage
 along a transcript is not uniform either, and the non-uniformity is set by the
 same step. Ribosomal-depleted libraries showed a lower coefficient of
 variation than poly(A)-selected ones for transcripts above 5 kilobases
-[@natrajgayathri2026polya]. On four muscle biopsies split between the two
-protocols, the poly(A)-selected libraries missed many of the novel and cryptic
-events in one long gene. The depleted libraries of the same patients reported
-them [@natrajgayathri2026polya]. Measured directly on reconstruction accuracy, the same in vitro transcribed
+[@natrajgayathri2026polya]. On four muscle biopsies split between the two protocols, the poly(A)-selected
+libraries missed many of the novel and cryptic events in one long gene that
+the ribosomal-depleted libraries of the same patients reported. The two arms
+were not sequenced to the same depth, at about 100 million reads per depleted
+library against about 52 million per selected one, so part of the difference
+is depth [@natrajgayathri2026polya]. Measured directly on reconstruction accuracy, the same in vitro transcribed
 RNA gave different accuracy under the two routes. In those authors' own words
 poly(A) selection apparently caused more problems across the board than
 Ribo-Zero, and the cited line gives no breakdown by algorithm
@@ -902,9 +904,9 @@ the false discovery rate by about two percentage points in the two TruSeq
 datasets [@parekh2016impact].
 
 Strand information is a fourth, and it is what an unstranded library does not
-have. Measured as leakage onto the wrong strand, the four best protocols in
-one compendium put 0.47 to 0.63 per cent of reads antisense to known
-transcripts. Those authors name resolving overlapping transcripts, and the
+have. Measured as leakage onto the wrong strand, the four best protocols in one
+compendium of libraries built from budding yeast RNA put 0.47 to 0.63 per cent
+of reads antisense to known transcripts. Those authors name resolving overlapping transcripts, and the
 boundaries of adjacent genes on opposite strands, as what strand information
 buys [@levin2010comprehensive].
 
@@ -935,9 +937,10 @@ than failing on it places more of the library, at the cost of placing it
 partially. The program that does not truncate had a lower yield for that
 reason [@engstrom2013systematic].
 
-Right locus is not right boundary: between 96.3 and 98.4 per cent of spliced
-reads were placed at the correct location. Every base was correct for only
-60.3 to 89.3 per cent [@engstrom2013systematic]. Accuracy improves when the
+Right locus is not right boundary: the four best-performing aligners placed
+96.3 to 98.4 per cent of spliced reads at the correct locus, and aligned every
+base correctly for only 60.3 to 89.3 per cent of them
+[@engstrom2013systematic]. Accuracy improves when the
 splice sits away from a read's ends, and most protocols lose sensitivity below
 about five supporting reads, so a junction count is a thresholded quantity
 rather than an observation [@engstrom2013systematic]. Novel junctions are also
@@ -946,9 +949,8 @@ junctions absent from every other mapper [@engstrom2013systematic]. Annotation
 changes the picture in both directions. It recovers nearly all expressed known
 junctions, while also placing reads at thousands of annotated junctions that
 most protocols reported where the simulated transcriptome never expressed them
-[@engstrom2013systematic]. Linking more than two exons inside one read was
-recovered at 79.3 per cent with annotation, and 72.1 per cent as the best
-annotation-free figure. Two programs never reported more than one splice at
+[@engstrom2013systematic]. Reporting three or more splices inside one read was recovered at 79.3 per cent
+with annotation, and 72.1 per cent as the best annotation-free figure. Two programs never reported more than one splice at
 all [@engstrom2013systematic].
 
 Reads also disperse, and every protocol placed primary alignments across more
@@ -974,7 +976,8 @@ to those genes, which those authors report as a surprise
 [@chhangawala2015impact]. Equal totals are consistent with equally wrong
 placement, so what that measures is read count rather than correct assignment.
 Read length does change the junction catalogue. Only 8 to 9 per cent of known
-and 1 to 2 per cent of novel junctions were found at all four lengths tested
+and 1 to 2 per cent of novel junctions were found at all four lengths tested,
+rising above 50 and above 20 per cent once the shortest set was dropped
 [@chhangawala2015impact].
 
 Assembly is where the reads become models, and the step is not determinate.
@@ -1042,8 +1045,9 @@ would have missed the novel start site that dominates before differentiation
 [@trapnell2010transcript]. And of roughly 105,000 catalogued events of eight
 types, reads supporting both alternative forms were observed for more than a
 third in the library behind the near-universality estimate
-[@wang2008alternative]. That leaves fewer than two thirds, and is a statement
-about what was observed rather than about what was resolvable.
+[@wang2008alternative]. That fraction is a lower bound on what was observed, so it supports no
+statement about the rest in either direction, and what it reports is
+non-observation rather than an inability to resolve.
 
 Depth does not substitute for length, since reads that map to several places
 stay common however deeply a library is sequenced, so more data does not remove
