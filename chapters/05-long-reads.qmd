@@ -320,8 +320,11 @@ reconcile them.
 Raising accuracy also did not improve quantification. In a cell-mixing benchmark
 the rolling-circle consensus protocol scored below 0.60 mean Spearman correlation
 against expected abundances, while five ordinary cDNA and direct-RNA combinations
-reached 0.73 to 0.83 [@pardopalacios2024lrgasp]. Accuracy and depth buy different
-things, and the protocols that buy one spend the other.
+reached 0.73 to 0.83 [@pardopalacios2024lrgasp]. Whatever the consensus protocol
+buys, abundance accuracy in that benchmark is not it. Those authors do offer a
+depth explanation in the same paper, but for four replicate-based
+reproducibility measures rather than for this correlation
+[@pardopalacios2024lrgasp].
 
 ## Direct RNA sequencing {#sec-direct-rna}
 
@@ -675,9 +678,13 @@ book's corpus re-derives it for reads that are long but truncated from one end,
 which is the actual long-read case.
 
 Two benchmarks keep the practical claim modest. Against spike-ins with known
-abundances, a short-read quantifier recovered the truth better than any long-read
-method entered, with an average Spearman correlation of 0.84 against 0.29 to
-0.78 [@pardopalacios2024lrgasp]. And across three long-read protocols run on the
+abundances, a short-read quantifier recovered the truth better than any
+long-read method entered, with an average Spearman correlation of 0.84 against
+0.29 to 0.78 [@pardopalacios2024lrgasp]. The long-read results arrived as
+submitted datasets. That short-read comparator was run by the organisers
+themselves as a control, with a reference annotation
+[@pardopalacios2024lrgasp]. So it is a platform-and-tool pair, not two tools on
+one footing. And across three long-read protocols run on the
 same eight cell lines, the protocols picked the same major isoform for only 67 to
 69 per cent of multi-isoform genes [@you2025longbench].
 
