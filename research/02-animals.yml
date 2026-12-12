@@ -5829,6 +5829,895 @@ claims:
     ANM-070 also sit on. authors and journal are RESOLVE_FROM_DOI with a title-derived bibkey because that
     meta.json carries neither; the reference list of PMC11923317 at L99 gives a byline and a journal for resolve_metadata.py
     to confirm against Crossref, and they were deliberately not copied into this record.'
+- id: CEL-029
+  claim: Neither of the two reports that answer the Bcl-x mechanism question in opposite directions is held
+    in this corpus as anything but an abstract, so neither carries a byline of its own, but a later review
+    of splicing-mediated drug resistance prints in adjacent reference entries a three-name author list for
+    the 1996 report and a nine-name list for the 1993 report that established the antagonism, each matching
+    in length the list this project holds for that work from Crossref, so neither entry is truncated. The 1996
+    entry runs Minn, Boise and Thompson, and the 1993 entry begins on Boise and ends on Thompson, ninth and
+    last, so the report behind the phenotype and the first of the two mechanism reports share two printed name
+    strings, read from one document.
+  topic: Bcl-x mechanism - the author lists of the 1993 and 1996 reports, printed in a third paper
+  source:
+    doc_id: PMC12732648
+    title: 'Alternative Splicing-Mediated Resistance to Antibody-Based Therapies: Mechanisms and Emerging Therapeutic
+      Strategies'
+    authors: Choi, S.; Kang, J.; Kim, J. H.
+    journal: International Journal of Molecular Sciences
+    year: 2025
+    doi: 10.3390/ijms262411918
+    bibkey: choi2025asresistance
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L180,L181
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12732648#L180,L181
+    quote: Minn A.J. Boise L.H. Thompson C.B. Bcl-xS Antagonizes the Protective Effects of Bcl-xL J. Biol.
+      Chem. 1996
+  confidence: high
+  note: 'tier: who signed a paper, read from the author lists the documents themselves print. THE QUOTE IS
+    A BYLINE OR A REFERENCE-LIST ENTRY, which is unusual but is the right anchor for a claim about authorship,
+    on the precedent of FND-340 to FND-359 in 01-foundations.yml and PRO-418 to PRO-424 in 11-transcript-to-protein.yml.
+    Matching is on name strings as the lines print them. No document in this corpus maps an individual author
+    to an individual affiliation line, so reading one repeated name string as one person, and two papers sharing
+    names as one laboratory, is this project''s inference and not either document''s statement: that step is
+    SCHEMA note kind 3, for the chapter to make in its own voice or not make. This claim stops at the printed
+    names and their printed positions, every one of which was counted off the dumped line in this pass and
+    not carried from any other document or note. WHY A THIRD PAPER IS THE SOURCE. All three Bcl-x reports this
+    chapter cites are abstract-only records in this corpus: 135912696 (1993), 152858487 (1996) and 62878572
+    (1999). Each meta.json carries title, doi, pmid and pub_year and NO author field at all, so the author
+    lists in ANM-019, ANM-020, CEL-014 and CEL-015 are Crossref-filled metadata, metadata_source: crossref
+    on all four, and no paper''s own byline exists in the corpus to open. 62878572''s meta.json advertises
+    pmcid PMC84651, which raised the hope of a full text; there is none. I tried ls on PMC84651, lookup pmc
+    PMC84651, lookup pmid 10490606, a sql title ILIKE over the three titles and a keyword search of /papers/
+    for the 1999 title, and all five came back empty, so the negative is as well scoped as this corpus allows.
+    What IS available is other papers'' reference entries, and L180 and L181 of this document are reference
+    35 and reference 36, adjacent, printing both author lists in full: nine names on the 1993 entry, matching
+    the nine in ANM-019''s metadata, and three on the 1996 entry, matching the three in ANM-020''s and CEL-014''s.
+    The entries therefore corroborate this project''s Crossref metadata on a document rather than resting on
+    it. Both lines were dumped with paperclip cat --lines and read whole, and the positions in the claim were
+    counted off them here. A reference entry is a third party''s transcription of a byline and not the byline
+    itself, which is the limit of what this record establishes; it is also why the count of names matters,
+    because a truncated entry would hide the shared name. Two such truncations were found while searching:
+    PMC6743414 L79, the Bcl-x splicing review of ANM-021, stops the 1993 entry at six names, before Thompson,
+    and PMC6384907 L114 prints the 1999 entry as its first author alone. WHAT THIS LICENSES is a sentence disclosing
+    that the 1993 report and the 1996 report share two names. The 1999 side is in CEL-030, which needed a different
+    document. SHARED ANCHOR DECLARATION: no record in 02-animals.yml or 12-proteoforms-drugs.yml cites L180
+    or L181 of this document; DRG-037, DRG-038 and DRG-039 cite L5 and L27, and this record quotes neither.
+    This document is cited here only as the place where two author lists are printed and is not a source for
+    any statement about Bcl-x biology. Use with ANM-019, ANM-020, CEL-014, CEL-015 and CEL-030. WRITTEN 2026-12-12
+    by the chapter 2 byline and source-kind pass, dispatched from the severity-1 list of research/reviews/ch02/prose/HANDBACK.md. '
+- id: CEL-030
+  claim: A review of Bcl-xL structural biology prints in its reference list a six-name author list for the
+    1999 report that found the heterodimer, Chang first and Thompson sixth and last, and a nine-name list for
+    the 1993 report, where the same Thompson name string stands ninth and last, each matching in length what
+    this project holds for that work from Crossref. Set beside the three-name entry for the earlier of the
+    two mechanism reports, which a different later paper prints and which this pass recorded separately, that
+    puts one shared name string on all three Bcl-x reports this chapter cites, each half read from a reference
+    entry in a later paper because none of the three is held here with a byline of its own. Searches of this
+    corpus turned up no one document printing both mechanism reports' author lists.
+  topic: Bcl-x mechanism - the 1999 report's author list, and the one name string common to all three reports
+  source:
+    doc_id: PMC6540150
+    title: The Structural Biology of Bcl-xL
+    authors: Lee, E. F.; Fairlie, W. D.
+    journal: International Journal of Molecular Sciences
+    year: 2019
+    doi: 10.3390/ijms20092234
+    bibkey: lee2019bclxlstructure
+    metadata_source: corpus meta.json
+  evidence:
+    text_access: full_text
+    lines: L168,L194
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6540150#L168,L194
+    quote: Chang B.S. Kelekar A. Harris M.H. Harlan J.E. Fesik S.W. Thompson C.B. The bh3 domain of bcl-x(s)
+      is required
+  confidence: high
+  note: 'tier: who signed a paper, read from the author lists the documents themselves print. THE QUOTE IS
+    A BYLINE OR A REFERENCE-LIST ENTRY, which is unusual but is the right anchor for a claim about authorship,
+    on the precedent of FND-340 to FND-359 in 01-foundations.yml and PRO-418 to PRO-424 in 11-transcript-to-protein.yml.
+    Matching is on name strings as the lines print them. No document in this corpus maps an individual author
+    to an individual affiliation line, so reading one repeated name string as one person, and two papers sharing
+    names as one laboratory, is this project''s inference and not either document''s statement: that step is
+    SCHEMA note kind 3, for the chapter to make in its own voice or not make. This claim stops at the printed
+    names and their printed positions, every one of which was counted off the dumped line in this pass and
+    not carried from any other document or note. L194 is this document''s reference 78 and prints six names,
+    matching the six in CEL-015''s Crossref metadata for 62878572; L168 is its reference 52 and prints nine,
+    matching ANM-019''s. Both lines were dumped with paperclip cat --lines and read whole, and both ordinals
+    were counted off them in this pass. THE SEARCH FOR ONE DOCUMENT CARRYING BOTH MECHANISM REPORTS, and why
+    this record needs CEL-029 beside it: a corpus grep for the 1996 title phrase found four documents printing
+    its three names (PMC2156214, PMC8005942, PMC8759570, PMC12732648) and a grep for the 1999 title phrase
+    found two printing its six (this document and PMC8196531). The sets do not meet. A boolean grep on the
+    two PMIDs, 8626425 and 10490606, which are format-stable where titles are not, returned exactly one document,
+    PMC6384907, and its 1999 entry at L114 prints Chang BS alone, so it cannot carry this half. A boolean grep
+    on the two DOI tails returned none. Scoped as corpus grep found no such document rather than as absence.
+    THREE OTHER DOCUMENTS READ AND NOT CITED HERE, each of which would serve as a second witness: PMC2156214
+    L102 and L154 print the 1993 and 1996 lists in full in one document, PMC8196531 L158 and L250 print the
+    1993 and 1999 lists in full, and PMC6384907 L112 prints the 1996 list. CAUTION FOR THE WRITER: this document
+    is NOT the 2019 review the chapter already cites at ANM-021, which is PMC6743414, stevens2019bclxsplicing,
+    a different review of the same locus by different authors. Two 2019 reviews in one section will read as
+    one unless the prose distinguishes them, and the prose does not need to cite this one at all: the names
+    it prints are visible in any reference list, so the chapter can attribute them to the 1993, 1996 and 1999
+    papers themselves. This is a new source in the book; its bibkey is minted here and its title, authors,
+    doi and pub_year come from the corpus meta.json, with the journal name from the same file''s journal field,
+    so metadata_source is corpus meta.json and not crossref. WHAT THIS LICENSES is a sentence saying the two
+    reports that answer the mechanism question in opposite directions share an author, and that the report
+    behind the phenotype shares that name too. It does not license calling them one laboratory, or one person:
+    that is kind 3. SHARED ANCHOR DECLARATION: no other record in the book cites this document at all. Use
+    with ANM-019, ANM-020, ANM-021, CEL-014, CEL-015 and CEL-029. WRITTEN 2026-12-12 by the chapter 2 byline
+    and source-kind pass, dispatched from the severity-1 list of research/reviews/ch02/prose/HANDBACK.md. '
+- id: SWI-038
+  claim: 'Of the two mouse experiments reporting no requirement for the tumour-associated pyruvate kinase isoform,
+    both author lists are in documents rather than in metadata, and they overlap heavily: five of the seven
+    names on the pancreatic paper''s own byline also stand on the colon paper''s own eleven-name byline: Hillis
+    first here and seventh there, Lau second here and first there, Dayton fourth and sixth, Di Vizio sixth
+    and ninth, and Vander Heiden last on both. The pancreatic paper''s own reference entry for the colon paper
+    prints the first six of those eleven names, which covers Lau and Dayton, so two of the five overlaps are
+    established inside one document and the other three from the colon paper''s own byline, opened as well.'
+  topic: Counter-evidence on isoform switches - the two PKM2 nulls share five of seven names
+  source:
+    doc_id: PMC6198443
+    title: PKM2 is not required for pancreatic ductal adenocarcinoma
+    authors: Hillis, A. L.; Lau, A. N.; Devoe, C. X.; Dayton, T. L.; Danai, L. V.; Di Vizio, D.; Vander Heiden,
+      M. G.
+    journal: Cancer & Metabolism
+    year: 2018
+    doi: 10.1186/s40170-018-0188-1
+    bibkey: hillis2018pkm2pdac
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L64
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6198443#L3,L64
+    quote: Lau AN Israelsen WJ Roper J Sinnamon MJ Georgeon L Dayton TL PKM2 is not required for colon cancer
+  confidence: high
+  note: 'tier: who signed a paper, read from the author lists the documents themselves print. THE QUOTE IS
+    A BYLINE OR A REFERENCE-LIST ENTRY, which is unusual but is the right anchor for a claim about authorship,
+    on the precedent of FND-340 to FND-359 in 01-foundations.yml and PRO-418 to PRO-424 in 11-transcript-to-protein.yml.
+    Matching is on name strings as the lines print them. No document in this corpus maps an individual author
+    to an individual affiliation line, so reading one repeated name string as one person, and two papers sharing
+    names as one laboratory, is this project''s inference and not either document''s statement: that step is
+    SCHEMA note kind 3, for the chapter to make in its own voice or not make. This claim stops at the printed
+    names and their printed positions, every one of which was counted off the dumped line in this pass and
+    not carried from any other document or note. THIS PROMOTES SWI-026''s NOTE AND CONFIRMS IT. That note says
+    five of this paper''s seven authors also appear on SWI-025, and the count is right: I dumped L3 of PMC6198443
+    (seven names) and L3 of PMC5707917 (eleven names) and compared them name by name, getting Hillis, Lau,
+    Dayton, Di Vizio and Vander Heiden, five of seven, with the positions in the claim counted off the two
+    lines. The note''s phrasing is narrowed in two ways here. It says authors where what two lines establish
+    is name strings, the two bylines punctuating initials differently (Alissandra L Hillis here against Alissandra
+    L. Hillis there), and its conclusion that the two nulls are therefore not independent groups is kind 3,
+    this project''s judgement, which the chapter must own in its own voice if it says it. THE CHAPTER''S CURRENT
+    SENTENCE CAN BE STRENGTHENED: chapters/02-animals.qmd says the five-of-seven overlap was read from the
+    author lists this project records rather than from either document, and that is no longer the best available.
+    Both bylines are in the corpus as full text and were opened for this record, and L64, this paper''s reference
+    12, is its own entry for the colon paper. L64 was read with grep and then re-read with paperclip cat --lines
+    63-65, which agreed, because the two can disagree on line numbers in one document. The entry stops after
+    six names, so Hillis, Di Vizio and Vander Heiden lie beyond it and that part of the comparison rests on
+    PMC5707917 L3, a line this record does not cite. WHAT THIS DOCUMENT DOES NOT SAY: it does not present the
+    colon null as its own group''s earlier work. L34, read with grep and then re-read with paperclip cat --lines
+    34-34, which agreed on the label, names the colon result as one of eight cancer types in which PKM2 has
+    been reported not to be required, and names it in the third person like the other seven, so the relation
+    is in the bylines and nowhere in the prose of either paper. NOT ESTABLISHED: a shared laboratory. L4 of
+    each paper opens an affiliation block naming the Koch Institute at MIT, but I read only L4 of each and
+    no document here ties an individual author to an individual affiliation line, so a one-laboratory claim
+    is not available from these lines. WHAT THIS LICENSES is a sentence putting the two nulls at one group
+    of authors on the documents'' own printing, with the third experiment''s independence in SWI-039. SHARED
+    ANCHOR DECLARATION: SWI-026 cites L11 of this document and quotes from it; this record cites L3 and L64
+    and quotes a span of L64, so the spans do not overlap, and SWI-026 is owed the reciprocal declaration.
+    Use with SWI-025, SWI-026, SWI-027 and SWI-039. WRITTEN 2026-12-12 by the chapter 2 byline and source-kind
+    pass, dispatched from the severity-1 list of research/reviews/ch02/prose/HANDBACK.md. '
+- id: SWI-039
+  claim: The third mouse experiment, the one whose deletion made tumours worse, carries a twelve-name byline
+    that shares no name string with the pancreatic paper's seven names or the colon paper's eleven, and the
+    one place its own text names either of them is a reference entry for the colon null that prints that paper's
+    first author only, a name absent from this byline. All three bylines were opened. What two documents establish
+    is that no printed name recurs, which is as far as a reference entry truncated to one name can reach on
+    its own.
+  topic: Counter-evidence on isoform switches - the colitis-associated PKM2 deletion is an independent byline
+  source:
+    doc_id: PMC6470145
+    title: Loss of PKM2 in Lgr5+ intestinal stem cells promotes colitis-associated colorectal cancer
+    authors: Kim, Y.; Lee, Y. S.; Kang, S. W.; Kim, S.; Kim, T. Y.; Lee, S. H.; Hwang, S. W.; Kim, J.; Kim,
+      E. N.; Ju, J. S.; Park, Y. Y.; Kweon, M. N.
+    journal: Scientific Reports
+    year: 2019
+    doi: 10.1038/s41598-019-42707-8
+    bibkey: kim2019pkm2colitis
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L110
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6470145#L3,L110
+    quote: Yeji Kim, Yong-Soo Lee, Sung Wan Kang, Seungil Kim, Tae-Young Kim, Su-Hyun Lee, Sung Wook Hwang,
+      Jihun Kim, Eun Na Kim, Jin-Sung Ju, Yun-Yong Park
+  confidence: high
+  note: 'tier: who signed a paper, read from the author lists the documents themselves print. THE QUOTE IS
+    A BYLINE OR A REFERENCE-LIST ENTRY, which is unusual but is the right anchor for a claim about authorship,
+    on the precedent of FND-340 to FND-359 in 01-foundations.yml and PRO-418 to PRO-424 in 11-transcript-to-protein.yml.
+    Matching is on name strings as the lines print them. No document in this corpus maps an individual author
+    to an individual affiliation line, so reading one repeated name string as one person, and two papers sharing
+    names as one laboratory, is this project''s inference and not either document''s statement: that step is
+    SCHEMA note kind 3, for the chapter to make in its own voice or not make. This claim stops at the printed
+    names and their printed positions, every one of which was counted off the dumped line in this pass and
+    not carried from any other document or note. WRITTEN BECAUSE THE PASS WAS ASKED TO CHECK THIS PAPER AGAINST
+    THE OTHER TWO, and it is the disjointness rather than an overlap. L3 was dumped and read whole: twelve
+    names, counted one at a time, the quote slicing the first eleven of them and Mi-Na Kweon completing the
+    line beyond the 25-word limit. I compared all twelve by surname against the seven on PMC6198443 L3 and
+    the eleven on PMC5707917 L3, both dumped and read whole for SWI-038, and none recurs. L110 is this paper''s
+    reference 37, its entry for the colon null, and prints Lau AN and then stops, so the entry alone would
+    not show the colon paper''s remaining ten names; the claim says so rather than calling the two lists disjoint
+    in full, on the model of FND-359. This paper does not cite the pancreatic null at all: a within-document
+    grep for Hillis, Lau, Vander Heiden and Israelsen returned L75, L83 and L110 and nothing else, so that
+    half of the comparison rests on PMC6198443 L3, a line this record does not cite. A HAZARD IN THE SAME REFERENCE
+    LIST: L75 is this paper''s reference 2, the Warburg-effect review, and prints Vander Heiden MG; a search
+    of the reference list rather than of the byline would therefore report an overlap that does not exist.
+    WHAT THIS LICENSES is the sentence the chapter needs beside SWI-038: that of the three in vivo experiments,
+    two carry one set of authors and the third carries none of them, so the count of independent results behind
+    the section''s lesson is two and not three. Whether two results from one author list are one line of evidence
+    is kind 3. SHARED ANCHOR DECLARATION: SWI-027 cites L8 of this document and quotes from it; this record
+    cites L3 and L110 and quotes a span of L3, so the spans do not overlap, and SWI-027 is owed the reciprocal
+    declaration. Use with SWI-025, SWI-026, SWI-027 and SWI-038. WRITTEN 2026-12-12 by the chapter 2 byline
+    and source-kind pass, dispatched from the severity-1 list of research/reviews/ch02/prose/HANDBACK.md. '
+- id: ANM-106
+  claim: 'The Journal of Nucleic Acids paper the chapter cites for three separate FGFR findings is a review,
+    and says so in three places of its own: the line after its abstract carries the article-type label Review
+    Article, the abstract itself says the paper sets out to summarise expression patterns across tumour types
+    and to outline possibilities for further analysis, and the closing sentences of its introduction say the
+    review will focus on the IIIb and IIIc variants, their function and the regulation of their formation.
+    It does carry work of its own: an adenoma cell line its authors established, their own preliminary receptor-variant
+    measurements in human and canine soft-tissue sarcoma material, unpublished feline data, and the splice-variant
+    assays they built for other species. All of that concerns sarcoma, other receptors or methods, and none
+    of it is the source of the three findings taken from this paper elsewhere.'
+  topic: FGFR2 IIIb/IIIc switch - what kind of paper the chapter's FGFR source is
+  source:
+    doc_id: PMC3238399
+    title: Alternative Splicing of Fibroblast Growth Factor Receptor IgIII Loops in Cancer
+    authors: Holzmann, K.; Grunt, T.; Heinzle, C.; Sampl, S.; Steinhoff, H.; Reichmann, N.; Kleiter, M.; Hauck,
+      M.; Marian, B.
+    journal: Journal of Nucleic Acids
+    year: 2012
+    doi: 10.1155/2012/950508
+    bibkey: holzmann2011fgfrigiiisplicing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L8,L9,L11,L21,L29,L30,L44
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3238399#L8,L9,L11,L21,L29,L30,L44
+    quote: This review will therefore focus on the IIIb/IIIc splice variants, their biological function, and
+      the regulation of their formation especially in cancer.
+  confidence: high
+  note: 'tier: what kind of paper a cited source is, and what that paper itself credits a statement to, read
+    from the document''s own lines. The anchor is the document''s own article-type line, its own statement
+    about its own scope, or the reference entry its citation marker points to; reference numbers were resolved
+    by counting the reference list from its first numbered entry and then confirming the entry''s own printed
+    number on the line. That the chapter may not cite a review for a primary finding is CONTRIBUTING.md''s
+    rule, not this document''s statement. THE DOCUMENT IS A REVIEW, which ANM-106 records from its own lines;
+    the three records ANM-107, ANM-108 and ANM-109 then say, one per finding, what the review credits that
+    finding to, so the chapter can attribute each where CONTRIBUTING.md requires. Reference numbers resolve
+    by position: reference 1 is at L78 and the list runs one entry per line, and each entry''s own printed
+    number was checked on the line before it was used. The reference range L71 to L199 was dumped with paperclip
+    cat --lines 71-199 to a scratch file and read there, so no read was truncated. YEAR HAZARD: this document''s
+    own header line L2 prints 2011 and its bibkey carries 2011, while the source block''s year, from Crossref,
+    is 2012; no claim in this block states a year for it. L9 is the document''s own article-type line and reads
+    Review Article; the same string is in this document''s meta.json article_type field, which is corroboration
+    and not the anchor. L8 is the abstract, read whole, and its last sentence is the summarise-and-outline
+    statement. L11 is the end of the introduction and carries the quote. L44 is where the authors describe
+    their own RT-PCR strategies and the splice-variant-specific tools they built. The claim''s own-work clause
+    rests on four cited body lines, each read whole: L21 (the LT97 adenoma line this group established, and
+    a CD44-positive subpopulation, one observation there marked unpublished), L29 (preliminary data from their
+    own human and canine sarcoma cell lines and tumour samples, pointing at the review''s Figure 3), L30 (feline
+    sarcomas, marked unpublished data) and L44. L45 adds the canine and feline assay development and refers
+    back to L29 as the expression studies described above; it is read and named rather than cited. The sarcoma
+    figure at L69 is a caption and is not cited: SCHEMA forbids building a claim on one. I dumped and read
+    L26 to L43 as well, the sections on malignant progression and on exogenous and endogenous regulation, to
+    be sure no part of the document reports a measurement behind the chapter''s three findings, and none does.
+    WHAT THIS LICENSES is marking this source as a review wherever the chapter cites it, which it currently
+    does at none of its three sites while doing it correctly for the other review in the same chapter. It does
+    not license calling the paper''s own contribution nil. SHARED ANCHOR DECLARATION: ANM-025 cites L16, ANM-026
+    cites L18 and ANM-027 cites L19 and L24 of this document; no record cites L8, L9, L11 or L44. Use with
+    ANM-025, ANM-026, ANM-027, ANM-107, ANM-108, ANM-109 and CEL-018, whose note names the Esrp primary the
+    chapter needs in place of this review for the regulation material. WRITTEN 2026-12-12 by the chapter 2
+    byline and source-kind pass, dispatched from the severity-1 list of research/reviews/ch02/prose/HANDBACK.md. '
+- id: ANM-107
+  claim: The review did not measure where the alternative exons sit or what they do to the ligand range. Its
+    sentence giving the IIIa segment as the N-terminal half of immunoglobulin loop III and the IIIb or IIIc
+    segment as the C-terminal half sends the reader to a figure in two earlier papers, a 2005 account of cellular
+    signalling by these receptors and a 1992 account of their structural diversity, and its statement that
+    the IIIb variants bind a much more restricted set of ligands than the IIIc variants credits a single 2006
+    study of receptor specificity across the mammalian ligand family. The sentence between those two, the one
+    putting this loop where the receptor binds its ligands, carries no reference marker at all, and points
+    instead at a table of the review's own.
+  topic: FGFR2 IIIb/IIIc switch - what the review credits the exon position and ligand range to
+  source:
+    doc_id: PMC3238399
+    title: Alternative Splicing of Fibroblast Growth Factor Receptor IgIII Loops in Cancer
+    authors: Holzmann, K.; Grunt, T.; Heinzle, C.; Sampl, S.; Steinhoff, H.; Reichmann, N.; Kleiter, M.; Hauck,
+      M.; Marian, B.
+    journal: Journal of Nucleic Acids
+    year: 2012
+    doi: 10.1155/2012/950508
+    bibkey: holzmann2011fgfrigiiisplicing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L16,L79,L80,L85
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3238399#L16,L79,L80,L85
+    quote: creating the IIIb and IIIc isoforms of each receptor (see Figure 1 in [2, 3])
+  confidence: high
+  note: 'tier: what kind of paper a cited source is, and what that paper itself credits a statement to, read
+    from the document''s own lines. The anchor is the document''s own article-type line, its own statement
+    about its own scope, or the reference entry its citation marker points to; reference numbers were resolved
+    by counting the reference list from its first numbered entry and then confirming the entry''s own printed
+    number on the line. That the chapter may not cite a review for a primary finding is CONTRIBUTING.md''s
+    rule, not this document''s statement. THE DOCUMENT IS A REVIEW, which ANM-106 records from its own lines;
+    the three records ANM-107, ANM-108 and ANM-109 then say, one per finding, what the review credits that
+    finding to, so the chapter can attribute each where CONTRIBUTING.md requires. Reference numbers resolve
+    by position: reference 1 is at L78 and the list runs one entry per line, and each entry''s own printed
+    number was checked on the line before it was used. The reference range L71 to L199 was dumped with paperclip
+    cat --lines 71-199 to a scratch file and read there, so no read was truncated. YEAR HAZARD: this document''s
+    own header line L2 prints 2011 and its bibkey carries 2011, while the source block''s year, from Crossref,
+    is 2012; no claim in this block states a year for it. THIS IS THE PROVENANCE OF ANM-025. L16 was dumped
+    and read whole. It carries three statements with three different sourcings, and the distinction matters
+    because ANM-025 runs two of them together: the loop architecture, which points to Figure 1 of references
+    2 and 3; the core-of-the-binding-site sentence, which ANM-025 quotes and which carries no marker at all,
+    only a pointer to this review''s own Table 1; and the restricted-range comparison, which carries reference
+    8. L79 is reference 2, Eswarakumar VP, Lax I and Schlessinger J, Cytokine and Growth Factor Reviews 2005,
+    which is itself a review by its journal and its title, which is the only basis for calling it one, since
+    I did not open it. L80 is reference 3, Givol D and Yayon A, FASEB Journal 1992. L85 is reference 8, Zhang
+    X and five co-authors, Journal of Biological Chemistry 2006. So the exon-position half of the chapter''s
+    sentence traces to two review-level sources and not to a measurement, and the ligand-range half traces
+    to one paper, named here so the chapter can cite it instead; what it measured is not stated by any line
+    read here. Table 1 itself is at L71 to L76 and its title line credits reference 8. That credit is in this
+    note and NOT in the claim, because a table title is a caption and SCHEMA will not let a claim rest on one.
+    AS PRINTED, AMBIGUOUSLY: the pointer on L16 reads see Figure 1 in [2, 3], and this review has a Figure
+    1 of its own at L67, so whether the reader is sent to the two earlier papers'' figures or to this one cannot
+    be settled from the line; the claim says the sentence sends the reader to a figure in two earlier papers
+    because that is the reading the printed words support, and a writer should not sharpen it further. WHAT
+    THIS LICENSES is attributing the exon-position and ligand-range statements to earlier literature, with
+    the 2006 specificity study named as the primary for the ligand sets. It does not license a claim about
+    what that 2006 study measured, which no line read here states. SHARED ANCHOR DECLARATION: ANM-025 also
+    cites L16 and quotes the core-of-the-binding-site sentence; this record quotes a span earlier on the same
+    line, so the two spans do not overlap, and ANM-025 is owed the reciprocal declaration. ANM-107 and ANM-106
+    both cite lines of this document but share none. Use with ANM-025 and ANM-106. WRITTEN 2026-12-12 by the
+    chapter 2 byline and source-kind pass, dispatched from the severity-1 list of research/reviews/ch02/prose/HANDBACK.md. '
+- id: ANM-108
+  claim: 'The two mouse deletion phenotypes the chapter takes from the review are not the review''s measurements,
+    and the review does not say which of its sources produced which phenotype: the sentence giving loss of
+    the IIIb variant as lethal and deletion of the IIIc as causing skeletal malformations cites a block of
+    four earlier papers at once. Two of the four are titled for the receptor in question, a 2000 study of the
+    IIIb isoform''s role in mesenchymal-epithelial signalling during mouse organogenesis and a 2002 study of
+    the IIIc alternative as a positive regulator of bone formation, while the other two are titled for the
+    third and fourth receptors of the family rather than the second, so the four entries do not divide evenly
+    into the two phenotypes stated.'
+  topic: FGFR2 IIIb/IIIc switch - what the review credits the two deletion phenotypes to
+  source:
+    doc_id: PMC3238399
+    title: Alternative Splicing of Fibroblast Growth Factor Receptor IgIII Loops in Cancer
+    authors: Holzmann, K.; Grunt, T.; Heinzle, C.; Sampl, S.; Steinhoff, H.; Reichmann, N.; Kleiter, M.; Hauck,
+      M.; Marian, B.
+    journal: Journal of Nucleic Acids
+    year: 2012
+    doi: 10.1155/2012/950508
+    bibkey: holzmann2011fgfrigiiisplicing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L18,L94,L95,L96,L97
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3238399#L18,L94,L95,L96,L97
+    quote: de Moerlooze L Spencer-Dene B Revest JM Hajihosseini M Rosewell I Dickson C An important role for
+      the IIIb isoform
+  confidence: high
+  note: 'tier: what kind of paper a cited source is, and what that paper itself credits a statement to, read
+    from the document''s own lines. The anchor is the document''s own article-type line, its own statement
+    about its own scope, or the reference entry its citation marker points to; reference numbers were resolved
+    by counting the reference list from its first numbered entry and then confirming the entry''s own printed
+    number on the line. That the chapter may not cite a review for a primary finding is CONTRIBUTING.md''s
+    rule, not this document''s statement. THE DOCUMENT IS A REVIEW, which ANM-106 records from its own lines;
+    the three records ANM-107, ANM-108 and ANM-109 then say, one per finding, what the review credits that
+    finding to, so the chapter can attribute each where CONTRIBUTING.md requires. Reference numbers resolve
+    by position: reference 1 is at L78 and the list runs one entry per line, and each entry''s own printed
+    number was checked on the line before it was used. The reference range L71 to L199 was dumped with paperclip
+    cat --lines 71-199 to a scratch file and read there, so no read was truncated. YEAR HAZARD: this document''s
+    own header line L2 prints 2011 and its bibkey carries 2011, while the source block''s year, from Crossref,
+    is 2012; no claim in this block states a year for it. THIS IS THE PROVENANCE OF ANM-026, and it also shows
+    how the defect stayed invisible: ANM-026''s stored quote ends at malformations, one character before the
+    citation marker that makes the sentence a relay. L18 was dumped and read whole. The marker is a range,
+    printed as 17 to 20 with an en dash, and the four entries are L94 (de Moerlooze L and five co-authors,
+    Development 2000, titled for the IIIb isoform of FGFR2 in mesenchymal-epithelial signalling during mouse
+    organogenesis), L95 (Eswarakumar VP and five co-authors, Development 2002, titled for the IIIc alternative
+    of Fgfr2 as a positive regulator of bone formation), L96 (Colvin JS and four co-authors, Nature Genetics
+    1996, titled for skeletal overgrowth and deafness in mice lacking fibroblast growth factor receptor 3)
+    and L97 (Weinstein M and three co-authors, Development 1998, on receptors 3 and 4 in murine lung alveogenesis).
+    Because the citation is a block, mapping the lethality to the 2000 paper and the skeletal phenotype to
+    the 2002 one would be this project''s inference and not the document''s, so the claim stops at what the
+    entries are titled for. The same line L18 also states a DIFFERENT pairing for the first receptor of the
+    family, where it is deletion of the IIIc exon that is embryonic lethal and loss of the IIIb that has no
+    obvious phenotype, credited to one earlier paper at L93 (Partanen J, Schwartz L and Rossant J, Genes and
+    Development 1998); a chapter sentence that generalises the IIIb-lethal direction across the family would
+    contradict its own source. WHAT THIS LICENSES is attributing the two phenotypes to earlier literature and
+    naming the two Development papers as the candidates, with the mapping left unstated. SHARED ANCHOR DECLARATION:
+    ANM-026 also cites L18 and quotes the phenotype sentence; this record quotes a span of L94, so the spans
+    do not overlap, and ANM-026 is owed the reciprocal declaration. No record cites L93 to L97. Use with ANM-026
+    and ANM-106. WRITTEN 2026-12-12 by the chapter 2 byline and source-kind pass, dispatched from the severity-1
+    list of research/reviews/ch02/prose/HANDBACK.md. '
+- id: ANM-109
+  claim: 'The tumour association is relayed as well, and the relayed sentence is broader than the entry it
+    cites: the review''s statement that a IIIb-to-IIIc switch goes with increased invasiveness in bladder and
+    prostate cancer carries one reference marker, and that entry is a 2006 Cancer Research paper whose own
+    title names bladder cancer only. The prostate half of the review''s paragraph is carried by two further
+    entries named in the next sentence, a 1998 Cancer Research report on restoring the receptor in malignant
+    rat prostate tumour cells and a 1999 Oncogene report on tumour-suppressive properties of the IIIb form
+    in human bladder cancer. So the entry carrying the two-cancer sentence is titled for one of the two cancers,
+    and the prostate evidence sits on a different sentence with different sources.'
+  topic: FGFR2 IIIb/IIIc switch - what the review credits the tumour invasiveness association to
+  source:
+    doc_id: PMC3238399
+    title: Alternative Splicing of Fibroblast Growth Factor Receptor IgIII Loops in Cancer
+    authors: Holzmann, K.; Grunt, T.; Heinzle, C.; Sampl, S.; Steinhoff, H.; Reichmann, N.; Kleiter, M.; Hauck,
+      M.; Marian, B.
+    journal: Journal of Nucleic Acids
+    year: 2012
+    doi: 10.1155/2012/950508
+    bibkey: holzmann2011fgfrigiiisplicing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L24,L120,L121,L122
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3238399#L24,L120,L121,L122
+    quote: Chaffer CL Brennan JP Slavin JL Blick T Thompson EW Williams ED Mesenchymal-to-epithelial transition
+      facilitates bladder cancer metastasis
+  confidence: high
+  note: 'tier: what kind of paper a cited source is, and what that paper itself credits a statement to, read
+    from the document''s own lines. The anchor is the document''s own article-type line, its own statement
+    about its own scope, or the reference entry its citation marker points to; reference numbers were resolved
+    by counting the reference list from its first numbered entry and then confirming the entry''s own printed
+    number on the line. That the chapter may not cite a review for a primary finding is CONTRIBUTING.md''s
+    rule, not this document''s statement. THE DOCUMENT IS A REVIEW, which ANM-106 records from its own lines;
+    the three records ANM-107, ANM-108 and ANM-109 then say, one per finding, what the review credits that
+    finding to, so the chapter can attribute each where CONTRIBUTING.md requires. Reference numbers resolve
+    by position: reference 1 is at L78 and the list runs one entry per line, and each entry''s own printed
+    number was checked on the line before it was used. The reference range L71 to L199 was dumped with paperclip
+    cat --lines 71-199 to a scratch file and read there, so no read was truncated. YEAR HAZARD: this document''s
+    own header line L2 prints 2011 and its bibkey carries 2011, while the source block''s year, from Crossref,
+    is 2012; no claim in this block states a year for it. THIS IS THE PROVENANCE OF ANM-027. L24 was dumped
+    and read whole. Its first sentence is the one ANM-027 quotes, and the marker on it is reference 43, which
+    is L120 (Chaffer CL and five co-authors, Cancer Research 2006, titled for mesenchymal-to-epithelial transition
+    facilitating bladder cancer metastasis). Its second sentence is where prostate is argued, and it carries
+    references 44 and 45, which are L121 (Matsubara A, Kan M, Feng S and McKeehan WL, Cancer Research 1998)
+    and L122 (Ricol D, Cappellen D, El Marjou A, three names printed, Oncogene 1999). The prostate mismatch
+    is why this record exists beside ANM-106: the chapter''s sentence names two cancers and the entry carrying
+    it names one. Also on L24, and not in any record: the review attributes the switch''s place among the criteria
+    of epithelial-mesenchymal transition to reference 46, a 2006 Nature Reviews Molecular Cell Biology review
+    at L123, which is a review citing a review and is the weakest leg of the paragraph. The epithelium-and-mesenchyme
+    compartment split that ANM-027 also states sits on L19, not on L24, and is credited there to references
+    21 and 24, which are L98 (Wuechner C and four co-authors, 1996, on splicing variants of the third receptor
+    in mouse) and L101 (Orr-Urtreger A, Bedford MT and Burakova T, Developmental Biology 1993, on the developmental
+    localisation of the second receptor''s splicing alternatives); those two lines were read and are named
+    here rather than cited, because this claim is about the tumour half. WHAT THIS LICENSES is attributing
+    the tumour association to earlier literature and saying which cancer each named source is titled for. SHARED
+    ANCHOR DECLARATION: ANM-027 cites L19 and L24 and quotes from L24; this record quotes a span of L120, so
+    the spans do not overlap, and ANM-027 is owed the reciprocal declaration. Use with ANM-027 and ANM-106.
+    WRITTEN 2026-12-12 by the chapter 2 byline and source-kind pass, dispatched from the severity-1 list of
+    research/reviews/ch02/prose/HANDBACK.md. '
+- id: ANM-110
+  claim: 'The single source behind the chapter''s titin section labels itself a review in three places of its
+    own, each in the first person: its abstract calls the piece a minor review and says it drew together what
+    is known about the splicing factors that set the ratio between the two titin isoforms, the end of its introduction
+    says the authors summarised and analysed that subject in this review, and its closing paragraph calls the
+    work a mini review. It reports no measurement of its own, and no section of the document is headed methods
+    or results.'
+  topic: Titin isoforms and tissue mechanics - what kind of paper the chapter's only titin source is
+  source:
+    doc_id: PMC9243441
+    title: RBM20, a Therapeutic Target to Alleviate Myocardial Stiffness via Titin Isoforms Switching in HFpEF
+    authors: Li, N.; Hang, W.; Shu, H.; Zhou, N.
+    journal: Frontiers in Cardiovascular Medicine
+    year: 2022
+    doi: 10.3389/fcvm.2022.928244
+    bibkey: li2022rbm20titinstiffness
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L5,L12,L50
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9243441#L5,L12,L50
+    quote: In this review, we summarized and analyzed the role of RBM20 and its co-operators in alternative
+      splicing to regulate titin isoforms ratio
+  confidence: high
+  note: 'tier: what kind of paper a cited source is, and what that paper itself credits a statement to, read
+    from the document''s own lines. The anchor is the document''s own article-type line, its own statement
+    about its own scope, or the reference entry its citation marker points to; reference numbers were resolved
+    by counting the reference list from its first numbered entry and then confirming the entry''s own printed
+    number on the line. That the chapter may not cite a review for a primary finding is CONTRIBUTING.md''s
+    rule, not this document''s statement. THE DOCUMENT IS A SELF-DECLARED MINI REVIEW, which ANM-110 records
+    from its own lines; ANM-111, ANM-112 and ANM-113 then say what it credits each of the chapter''s three
+    titin statements to. Reference numbers resolve by position: reference 1 is at L59 and the list runs one
+    entry per line, and each entry''s own printed number was checked on the line before it was used. L59 to
+    L148 were dumped with paperclip cat --lines 59-148 to a scratch file and read there, so no read was truncated.
+    THIS CONFIRMS THE CHAPTER''S OWN DISCLOSURE. chapters/02-animals.qmd says everything the titin section
+    states is relayed from that review, which measured none of it, and I checked both halves. The relayed half:
+    the section cites one bibkey, li2022rbm20titinstiffness, at both of its citation sites, and the only other
+    prose in the section is an explanatory callout that carries no citation and no figure; the three records
+    behind it, ANM-022, ANM-023 and ANM-024, all cite this document and no other. The measured-none-of-it half:
+    I dumped the document''s body, L5 to L50, to this pass''s scratch directory and read every one of those
+    lines there whole, after a first pass in which the display had been truncated to the first 160 and 200
+    characters of each line, which is a method defect I disclose rather than leave implicit. Its section headings
+    are Introduction, Myocardial Stiffness, The Relationship Between Titin and Cardiac Stiffness, Splicing
+    Factors Play an Essential Role in Modulating Titin Isoforms with four subsections, Titin Isoforms Switching
+    Is Modulated by Hormone Stimuli, Conclusion, and then author contributions, conflict of interest, publisher''s
+    note and funding. There is no methods or results section and no data statement. L18 and L41, the document''s
+    two figure captions, describe schematics of titin in the sarcomere and of RBM20''s binding site and domains;
+    they are in this note and not in the claim, because SCHEMA will not let a claim rest on a caption. So the
+    chapter''s disclosure stands as written. The three self-labels are L5, the abstract, whose last sentence
+    calls the piece a minor review, L12, which carries the quote, and L50, the closing paragraph, which calls
+    it a mini review; the earlier version of this record said twice and undercounted, which is why the claim
+    now says three. WHAT THIS LICENSES is the chapter''s existing sentence, now citable rather than resting
+    on the project''s own reading, plus marking the source as a review at the first citation site instead of
+    only in the second paragraph''s prose. SHARED ANCHOR DECLARATION: ANM-022 cites L17 and L20, ANM-023 cites
+    L11 and ANM-024 cites L24; no record cites L5 or L12. Use with ANM-022, ANM-023, ANM-024, ANM-111, ANM-112
+    and ANM-113. WRITTEN 2026-12-12 by the chapter 2 byline and source-kind pass, dispatched from the severity-1
+    list of research/reviews/ch02/prose/HANDBACK.md. '
+- id: ANM-111
+  claim: The two facts in the chapter's opening titin sentence are sourced differently inside the review, and
+    one of them is sourced not at all. Its statement that one TTN gene of 364 exons is what titin comes from
+    carries two reference markers, a 2000 study of a series of exon-skipping events in titin's elastic spring
+    region and a 2005 article on titin-based modulation of the Frank-Starling mechanism. The sentence giving
+    the masses of the compliant and the stiff isoform carries no reference marker at all and points only to
+    the review's own schematic figure, so the review names no source for the two masses the chapter prints.
+  topic: Titin isoforms and tissue mechanics - what the review credits the exon count to, and the masses it
+    credits to nothing
+  source:
+    doc_id: PMC9243441
+    title: RBM20, a Therapeutic Target to Alleviate Myocardial Stiffness via Titin Isoforms Switching in HFpEF
+    authors: Li, N.; Hang, W.; Shu, H.; Zhou, N.
+    journal: Frontiers in Cardiovascular Medicine
+    year: 2022
+    doi: 10.3389/fcvm.2022.928244
+    bibkey: li2022rbm20titinstiffness
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L17,L20,L66,L90
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9243441#L17,L20,L66,L90
+    quote: Freiburg A Trombitas K Hell W Cazorla O Fougerousse F Centner T Series of exon-skipping events in
+      the elastic spring region of titin
+  confidence: high
+  note: 'tier: what kind of paper a cited source is, and what that paper itself credits a statement to, read
+    from the document''s own lines. The anchor is the document''s own article-type line, its own statement
+    about its own scope, or the reference entry its citation marker points to; reference numbers were resolved
+    by counting the reference list from its first numbered entry and then confirming the entry''s own printed
+    number on the line. That the chapter may not cite a review for a primary finding is CONTRIBUTING.md''s
+    rule, not this document''s statement. THE DOCUMENT IS A SELF-DECLARED MINI REVIEW, which ANM-110 records
+    from its own lines; ANM-111, ANM-112 and ANM-113 then say what it credits each of the chapter''s three
+    titin statements to. Reference numbers resolve by position: reference 1 is at L59 and the list runs one
+    entry per line, and each entry''s own printed number was checked on the line before it was used. L59 to
+    L148 were dumped with paperclip cat --lines 59-148 to a scratch file and read there, so no read was truncated.
+    THIS IS THE PROVENANCE OF ANM-022, and it adds the fact that record cannot supply: ANM-022 carries both
+    the exon count and the two masses on one anchor pair, and the two are not equally sourced in the review.
+    L17 and L20 were both dumped and read whole. The exon-count sentence on L17 carries markers 8 and 32, which
+    are L66 (Freiburg A and five co-authors, Circulation Research 2000, titled for a series of exon-skipping
+    events in the elastic spring region of titin as the structural basis of myofibrillar elastic diversity)
+    and L90 (Fukuda N and Granzier HL, Journal of Muscle Research and Cell Motility 2005, titled for titin-based
+    modulation of the Frank-Starling mechanism of the heart). The mass sentence on L20, which is the sentence
+    ANM-022 quotes, ends with a pointer to the review''s own Figure 1A and carries no numbered marker, which
+    I checked by reading the whole line: every marker on L20 sits on another of its sentences, 28 and 29 on
+    the passive-tension sentence earlier on the line and 39 on the distensibility sentence that follows the
+    mass sentence, and the sentence immediately before the mass sentence has no marker either. So the two masses
+    are a review''s unsourced statement, and a chapter sentence that cites them to this paper is citing the
+    only source there is. WHAT THIS LICENSES is naming the 2000 exon-skipping study as the primary behind the
+    exon count, and saying plainly that the masses come from a review that names no source for them. It does
+    not license attributing the masses to either named paper. SHARED ANCHOR DECLARATION: ANM-022 cites L17
+    and L20 and quotes the mass sentence from L20; this record quotes a span of L66, so the spans do not overlap,
+    and ANM-022 is owed the reciprocal declaration. Use with ANM-022 and ANM-110. WRITTEN 2026-12-12 by the
+    chapter 2 byline and source-kind pass, dispatched from the severity-1 list of research/reviews/ch02/prose/HANDBACK.md. '
+- id: ANM-112
+  claim: 'The review''s explanation of why the compliant titin isoform is the more elastic one, that it keeps
+    a greater share of PEVK and immunoglobulin-like spring elements in the I-band, is credited there to a single
+    earlier work, and that work is itself a review: a 2019 FEBS Journal survey of post-translational modifications
+    of cardiac titin, which the same paragraph cites earlier, there as one of two reviews that have already
+    covered modifications well. The chapter''s spring-element explanation therefore reaches it through two
+    reviews in series, with no measurement named at either step.'
+  topic: Titin isoforms and tissue mechanics - the spring-element explanation is credited to a second review
+  source:
+    doc_id: PMC9243441
+    title: RBM20, a Therapeutic Target to Alleviate Myocardial Stiffness via Titin Isoforms Switching in HFpEF
+    authors: Li, N.; Hang, W.; Shu, H.; Zhou, N.
+    journal: Frontiers in Cardiovascular Medicine
+    year: 2022
+    doi: 10.3389/fcvm.2022.928244
+    bibkey: li2022rbm20titinstiffness
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L11,L73
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9243441#L11,L73
+    quote: 'Koser F Loescher C Linke WA . Posttranslational modifications of titin from cardiac muscle: how,
+      where, and what for?'
+  confidence: high
+  note: 'tier: what kind of paper a cited source is, and what that paper itself credits a statement to, read
+    from the document''s own lines. The anchor is the document''s own article-type line, its own statement
+    about its own scope, or the reference entry its citation marker points to; reference numbers were resolved
+    by counting the reference list from its first numbered entry and then confirming the entry''s own printed
+    number on the line. That the chapter may not cite a review for a primary finding is CONTRIBUTING.md''s
+    rule, not this document''s statement. THE DOCUMENT IS A SELF-DECLARED MINI REVIEW, which ANM-110 records
+    from its own lines; ANM-111, ANM-112 and ANM-113 then say what it credits each of the chapter''s three
+    titin statements to. Reference numbers resolve by position: reference 1 is at L59 and the list runs one
+    entry per line, and each entry''s own printed number was checked on the line before it was used. L59 to
+    L148 were dumped with paperclip cat --lines 59-148 to a scratch file and read there, so no read was truncated.
+    THIS IS THE PROVENANCE OF ANM-023, whose claim states the explanation with no source qualifier at all while
+    its sibling ANM-024 says the review describes. L11 was dumped and read whole. The elasticity sentence there,
+    which is the sentence ANM-023 quotes, carries marker 15, and the same marker appears twice earlier on the
+    line, on the sentence saying post-translational modifications have been well summarised in previous reviews,
+    markers 14 and 15 together, and on the sentence saying the two isoforms differ in extensibility through
+    their domain composition. Reference 15 is L73, Koser F, Loescher C and Linke WA, FEBS Journal 2019, whose
+    title is a question about how, where and what for, and whose subject is modifications rather than splicing;
+    its being a review is read from its title and from the citing sentence that calls it one, not from that
+    paper itself, which I did not open. The same line L11 carries three other statements this pass needed:
+    that titin''s pre-mRNA is mainly modulated by RBM20, marker 16, which ANM-113 records; that RBM20 is one
+    of the splicing factors regulating the isoform switch, markers 17 and 18; WHAT THIS LICENSES is attributing
+    the spring-element explanation to earlier literature and saying that the named source is a review of modifications.
+    It does not license any statement about what that 2019 survey measured. SHARED ANCHOR DECLARATION: ANM-023
+    cites L11 and quotes the elasticity sentence, and ANM-113 in this block also cites L11; this record quotes
+    a span of L73 and ANM-113 quotes a span of L113, so no two of the three quoted spans overlap, and ANM-023
+    is owed the reciprocal declaration. Use with ANM-023, ANM-110 and ANM-113. WRITTEN 2026-12-12 by the chapter
+    2 byline and source-kind pass, dispatched from the severity-1 list of research/reviews/ch02/prose/HANDBACK.md. '
+- id: ANM-113
+  claim: 'The two halves of the chapter''s RBM20 sentence sit on different lines of the review and rest on
+    different kinds of source. That RBM20 is the main regulator of titin pre-mRNA is an introduction statement
+    credited to a 2018 Biophysical Reviews piece on RBM20 as a treatment target by way of titin isoform switching,
+    whose journal and title are those of a review. The haploinsufficiency result is in the RBM20 section and
+    is credited to one 2016 Cardiovascular Research report, whose own title names a mutation in the protein''s
+    glutamate-rich region rather than the loss of a copy. The review words that one source both ways in three
+    further places, and its conclusion reconciles them: there it attributes the compliant-isoform shift to
+    a heart carrying a glutamate-rich region mutation on one allele, so the dose language and the mutation
+    language are two descriptions of one heterozygous animal rather than two results.'
+  topic: Titin isoforms and tissue mechanics - what the review credits the RBM20 statements to
+  source:
+    doc_id: PMC9243441
+    title: RBM20, a Therapeutic Target to Alleviate Myocardial Stiffness via Titin Isoforms Switching in HFpEF
+    authors: Li, N.; Hang, W.; Shu, H.; Zhou, N.
+    journal: Frontiers in Cardiovascular Medicine
+    year: 2022
+    doi: 10.3389/fcvm.2022.928244
+    bibkey: li2022rbm20titinstiffness
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L11,L24,L25,L48,L74,L113
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9243441#L11,L24,L25,L48,L74,L113
+    quote: Beqqali A Bollen IA Rasmussen TB van den Hoogenhof MM van Deutekom HW Schafer S A mutation in the
+      glutamate-rich region
+  confidence: high
+  note: 'tier: what kind of paper a cited source is, and what that paper itself credits a statement to, read
+    from the document''s own lines. The anchor is the document''s own article-type line, its own statement
+    about its own scope, or the reference entry its citation marker points to; reference numbers were resolved
+    by counting the reference list from its first numbered entry and then confirming the entry''s own printed
+    number on the line. That the chapter may not cite a review for a primary finding is CONTRIBUTING.md''s
+    rule, not this document''s statement. THE DOCUMENT IS A SELF-DECLARED MINI REVIEW, which ANM-110 records
+    from its own lines; ANM-111, ANM-112 and ANM-113 then say what it credits each of the chapter''s three
+    titin statements to. Reference numbers resolve by position: reference 1 is at L59 and the list runs one
+    entry per line, and each entry''s own printed number was checked on the line before it was used. L59 to
+    L148 were dumped with paperclip cat --lines 59-148 to a scratch file and read there, so no read was truncated.
+    THIS IS THE PROVENANCE OF ANM-024 AND IT CORRECTS ITS ANCHOR. ANM-024 cites L24 alone and its claim opens
+    on the review describing RBM20 as the main regulator of titin pre-mRNA. That statement is not on L24. I
+    dumped and read L24 whole: it opens on mis-splicing of titin in heart disease, markers 50 and 51, then
+    gives the gene''s location, exon count and protein length, its domains, its binding to introns near splice
+    sites, and the haploinsufficiency sentence ANM-024 quotes, marker 55. The main-regulator statement is on
+    L11, in the introduction, with marker 16, and the abstract at L5 puts it more weakly still, calling RBM20
+    a well-studied splicing factor of titin. So ANM-024''s first clause is anchored on a line that does not
+    carry it, and L11 is cited here. Reference 16 is L74, Guo W and Sun M, Biophysical Reviews 2018, titled
+    for RBM20 as a potential target for treatment of cardiomyopathy via titin isoform switching; calling it
+    a review is read from its journal and its title, not from that paper, which I did not open. Reference 55
+    is L113, Beqqali A and five co-authors, Cardiovascular Research 2016, named here so the chapter can cite
+    it. THE WORDING, RESOLVED INSIDE THE DOCUMENT, and an earlier version of this record got it wrong. That
+    version said the review''s two renderings of reference 55 do not agree, which was my reading and not a
+    finding: a heterozygous point mutation can perfectly well be described as haploinsufficiency. The document
+    settles it. Reference 55 appears four times: L24 calls it haploinsufficiency of RBM20; L25 calls it a mutation
+    in the glutamate-rich region causing dilated cardiomyopathy; and L48, in the conclusion, does both in consecutive
+    sentences and names the allele, attributing the shift from the less compliant to the highly compliant isoform
+    to a heart carrying a glutamate-rich region mutation on one of its two alleles. So the two phrasings describe
+    one heterozygous animal. What the 2016 paper measured is still not established here, because I did not
+    open it, and the lead in this block now asks for that rather than for a contradiction to be resolved. WHAT
+    THIS LICENSES is attributing the dose statement to a named report and the main-regulator framing to a review,
+    and saying that the dose language in the chapter''s source describes a heterozygous mutant. It does not
+    license calling the 2016 work a null allele. SHARED ANCHOR DECLARATION: ANM-024 cites L24 and quotes the
+    haploinsufficiency sentence, ANM-023 cites L11, and ANM-112 in this block cites L11; this record quotes
+    a span of L113, so no two quoted spans overlap, and ANM-024 is owed the reciprocal declaration. No record
+    cites L25 or L48. Use with ANM-024, ANM-110, ANM-112 and ANM-114. WRITTEN 2026-12-12 by the chapter 2 byline
+    and source-kind pass, dispatched from the severity-1 list of research/reviews/ch02/prose/HANDBACK.md. '
+- id: ANM-114
+  claim: The same review cites three further sources for the proposition that lowering the splicing factor's
+    level or activity changes cardiac mechanics, and they are not the report its dose sentence names. Its conclusion
+    credits an improvement in titin-based stiffness and diastolic function jointly to a heterozygous mouse
+    and to reduced activity in a mouse lacking the stiff isoform, and its body credits improved diastolic function
+    to antisense inhibition in a mouse and in engineered human heart tissue. Of the two entries behind the
+    conclusion's sentence, one is titled for reduced activity of the factor improving diastolic dysfunction
+    and cardiac atrophy, while the other is titled for a volume-overload mouse in which the two titin isoforms
+    switch and stiffen the myocardium, naming no splicing factor at all, so the review's own pairing of sources
+    to that sentence is partly mismatched.
+  topic: Titin isoforms and tissue mechanics - the review's three other sources for a dose effect
+  source:
+    doc_id: PMC9243441
+    title: RBM20, a Therapeutic Target to Alleviate Myocardial Stiffness via Titin Isoforms Switching in HFpEF
+    authors: Li, N.; Hang, W.; Shu, H.; Zhou, N.
+    journal: Frontiers in Cardiovascular Medicine
+    year: 2022
+    doi: 10.3389/fcvm.2022.928244
+    bibkey: li2022rbm20titinstiffness
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L27,L48,L78,L122,L144
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9243441#L27,L48,L78,L122,L144
+    quote: Hinze F Dieterich C Radke MH Granzier H Gotthardt M . Reducing RBM20 activity improves diastolic
+      dysfunction and cardiac atrophy.
+  confidence: high
+  note: 'tier: what kind of paper a cited source is, and what that paper itself credits a statement to, read
+    from the document''s own lines. The anchor is the document''s own article-type line, its own statement
+    about its own scope, or the reference entry its citation marker points to; reference numbers were resolved
+    by counting the reference list from its first numbered entry and then confirming the entry''s own printed
+    number on the line. That the chapter may not cite a review for a primary finding is CONTRIBUTING.md''s
+    rule, not this document''s statement. THE DOCUMENT IS A SELF-DECLARED MINI REVIEW, which ANM-110 records
+    from its own lines; ANM-111, ANM-112 and ANM-113 then say what it credits each of the chapter''s three
+    titin statements to. Reference numbers resolve by position: reference 1 is at L59 and the list runs one
+    entry per line, and each entry''s own printed number was checked on the line before it was used. L59 to
+    L148 were dumped with paperclip cat --lines 59-148 to a scratch file and read there, so no read was truncated.
+    WRITTEN BECAUSE THE CHAPTER''S DOSE SENTENCE HAS BETTER CANDIDATES THAN THE ONE RECORD BEHIND IT. ANM-024
+    and ANM-113 rest on the review''s reference 55, and the chapter turns that into a sentence saying a splice-factor
+    dose change is enough to alter cardiac mechanics. Reading the whole body of the review showed three other
+    sources it cites for the same proposition, and they are closer to what that sentence asserts. L48, the
+    conclusion, credits a heterozygous mouse model and reduced activity in an N2B-knockout mouse with inhibiting
+    titin-based stiffness and diastolic dysfunction, markers 86 and 64. L27 credits antisense inhibition of
+    the factor in an HFpEF mouse and in engineered human heart tissue with improved diastolic function, marker
+    20. The entries are L122 (Hinze F, Dieterich C, Radke MH, Granzier H and Gotthardt M, Journal of Molecular
+    Medicine 2016, titled for reducing the factor''s activity improving diastolic dysfunction and cardiac atrophy),
+    L144 (Hutchinson KR, Saripalli C, Chung CS and Granzier H, Journal of Molecular and Cellular Cardiology
+    2015, titled for increased myocardial stiffness from titin isoform switching in a mouse model of volume
+    overload) and L78 (Radke MH and five co-authors, Science Translational Medicine 2021, titled for therapeutic
+    inhibition of the factor improving diastolic function in a murine heart failure model and human engineered
+    heart tissue). THE MISMATCH is on L48: the sentence says heterozygous mouse model and cites marker 86,
+    whose entry at L144 is titled for volume overload and does not name the factor, while marker 64 at L122
+    is the one titled for reduced activity. I did not open either paper, so the claim stops at what the entries
+    are titled for and does not say what either measured. I checked that the three entries are distinct works
+    from reference 55 by their titles, journals, years and DOIs as printed. WHAT THIS LICENSES is a chapter
+    sentence that cites a dose or inhibition primary of its own choosing instead of resting the whole proposition
+    on one relayed sentence, and a note to a writer that the review''s own sourcing on this point is loose.
+    It does not license any statement about those three papers'' results. SHARED ANCHOR DECLARATION: ANM-113
+    in this block also cites L48 and quotes a span of L113, so the spans do not overlap; no other record cites
+    L27, L48, L78, L122 or L144. Use with ANM-024, ANM-110 and ANM-113. WRITTEN 2026-12-12 by the chapter 2
+    byline and source-kind pass, dispatched from the severity-1 list of research/reviews/ch02/prose/HANDBACK.md. '
+- id: DSC-029
+  claim: The three results behind the intronic pairing model's confirmation carry heavily overlapping bylines.
+    The most recent, on conserved long-range structures, has eighteen names ending on Yongfeng Jin; the genome-mutation
+    study has nineteen ending on the same name string and shares six further full name strings with it, including
+    the first and second author of each; the minigene study has sixteen, also ending on that name string, and
+    shares two with each of the other two. The recent paper's own reference entry for the genome-mutation study
+    prints three names whose first two are the first two on this paper's own byline, so two of those overlaps
+    are established inside one document; its entry for the minigene study prints three names, none of them
+    shared. Its entry for the work that proposed the model prints one name, Graveley BR, matching in length
+    the list this project holds for that work, and that name stands on none of the three bylines.
+  topic: Dscam1 splicing mechanism - the three confirmations of the pairing model share an author list
+  source:
+    doc_id: PMC12962786
+    title: Regulatory paradigm of Dscam1 stochastic alternative splicing through conserved long-range RNA structures
+    authors: Dong, H.; Xu, B.; Wu, L.; Wang, Z.; Li, Z.; Xie, J.; Lv, J.; Yang, W.; Bao, N.; Qu, H.; Fu, J.;
+      Yan, R.; Wang, Y.; Li, L.; Shi, F.; Huang, J.; Yang, X.; Jin, Y.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag157
+    bibkey: dong2026dscamrnastructures
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L128,L136,L139
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12962786#L3,L128,L136,L139
+    quote: Graveley BR . Mutually exclusive splicing of the insect Dscam pre-mRNA directed by competing intronic
+      RNA secondary structures
+  confidence: high
+  note: 'tier: who signed a paper, read from the author lists the documents themselves print. THE QUOTE IS
+    A BYLINE OR A REFERENCE-LIST ENTRY, which is unusual but is the right anchor for a claim about authorship,
+    on the precedent of FND-340 to FND-359 in 01-foundations.yml and PRO-418 to PRO-424 in 11-transcript-to-protein.yml.
+    Matching is on name strings as the lines print them. No document in this corpus maps an individual author
+    to an individual affiliation line, so reading one repeated name string as one person, and two papers sharing
+    names as one laboratory, is this project''s inference and not either document''s statement: that step is
+    SCHEMA note kind 3, for the chapter to make in its own voice or not make. This claim stops at the printed
+    names and their printed positions, every one of which was counted off the dumped line in this pass and
+    not carried from any other document or note. WRITTEN FOR THE SEVERITY-2 FINDING 5 of the chapter 2 prose
+    review, which says every confirmatory experiment behind the mechanism comes from sources sharing one last-author
+    name string and that the subsection discloses it nowhere, ninety lines before a subsection that exists
+    to make exactly that disclosure. THE REVIEW UNDERSTATES THE OVERLAP, and this is the correction: it is
+    not one name. I dumped L3 of this document (eighteen names, Yongfeng Jin eighteenth and last), L3 of PMC8791459
+    (nineteen names, Jin nineteenth and last) and L3 of PMC3535345 (sixteen names, Jin sixteenth and last),
+    read all three whole and compared them on full name strings as printed. This document and PMC8791459 share
+    seven, which I counted off the two lines: Haiyang Dong first on both, Bingbing Xu second on both, Lei Li,
+    Feng Shi, Xiaofeng Yang, Jianhua Huang and Yongfeng Jin. This document and PMC3535345 share two, Feng Shi
+    and Yongfeng Jin, and PMC8791459 and PMC3535345 share the same two. So the relation between the two later
+    papers is far closer than a shared senior author, and the minigene paper of a decade earlier shares two
+    names with each. WHAT THE REFERENCE ENTRIES DO AND DO NOT CARRY, and an earlier version of this record
+    was wrong about it. It said the bylines are the only place the overlap shows. They are not. L139 is this
+    document''s reference 29 for the genome-mutation paper and prints Dong H, Xu B and Guo P before et al.,
+    and Haiyang Dong and Bingbing Xu are first and second on this document''s own L3, so that one document
+    establishes two of the seven overlaps by itself. L130, its reference 20 for the preprint named below, prints
+    Hong W, Zhang J and Dong H, so Dong is on that entry too. What the entries cannot carry is the shared last
+    name: both stop at three names, so Yongfeng Jin is beyond them, and that leg rests on the other two papers''
+    own bylines, which the corpus holds as full text and which were dumped and read whole. L136, reference
+    26 for the minigene paper, prints Wang X, Li G and Yang Y, none of them a shared name. L128 is reference
+    18, for the paper that proposed the model, and prints Graveley BR with no et al.; the corpus holds that
+    work as the abstract-only record 128751140 behind ANM-006, whose Crossref metadata gives it one author,
+    so the entry is complete rather than truncated and the model''s origin is document-established on this
+    side as well. All four cited lines were read with grep and re-read with paperclip cat --lines, which agreed
+    on every label. A FOURTH SOURCE IN THE SAME SECTION shares the name, and it is document-established too:
+    I dumped the byline of the preprint behind ANM-012 and DSC-001 to DSC-008, bio_e869b38c6c03, which sits
+    at its L2 rather than L3, and read it whole. It prints fourteen names ending on Yongfeng Jin, counted off
+    the line. It is left out of the claim because it is a fourth paper and the claim is about the three the
+    mechanism rests on, not because the fact is weak. A VERSION DIVERGENCE FOUND WHILE I WAS THERE, for the
+    orchestrator: that record carries preprint: true with the journal version''s DOI, and its Crossref author
+    list runs to twenty names while the preprint byline prints fourteen, both ending on the same name, so the
+    two versions of that work do not agree on how many people wrote it. research/ALLOCATION.md tracks preprint
+    and journal divergence and should carry this one. WHAT THIS LICENSES is a sentence giving the sizes of
+    the three bylines, the name they share and the count they share pairwise, with the model''s proposer outside
+    all three. Whether that makes them one line of evidence, or one laboratory, is kind 3. Note also that DSC-010
+    and DSC-011 are two results of ONE paper, PMC8791459. WHAT THE CHAPTER NOW SAYS, read at chapters/02-animals.qmd
+    lines 71 to 105 in this pass: the prose has already been revised since the review that dispatched me. It
+    calls the genome-level work one study supporting the mechanism twice, which is right; it discloses that
+    the confirmations are not independent and that the author lists end on the same name; and it adds that
+    this is read from metadata rather than from a byline in a document. That last clause is what this record
+    retires. SHARED ANCHOR DECLARATION: DSC-012 cites L68 of this document; no record cites L3, L128, L136
+    or L139. Use with DSC-009, DSC-010, DSC-011, DSC-012, DSC-030 and ANM-006. WRITTEN 2026-12-12 by the chapter
+    2 byline and source-kind pass, dispatched from the severity-1 list of research/reviews/ch02/prose/HANDBACK.md. '
+- id: DSC-030
+  claim: 'The source that disputes the pairing model for the cluster it examined is a different author list:
+    its byline is seven names ending on Matthias Soller, and not one of them appears, by full name or by surname,
+    on any of the three bylines behind the confirmations. That document also prints the complete author list
+    of the paper that proposed the model, the same single name the newest confirmation prints, so both sides
+    of the dispute credit the model to one author that neither of them shares. Two other sources this chapter
+    cites elsewhere do share names with the disputing byline, four of them with one and one with the other,
+    so it is a third party to this dispute and not to the chapter.'
+  topic: Dscam1 splicing mechanism - the dispute comes from a byline disjoint from the confirmations
+  source:
+    doc_id: PMC6800468
+    title: Srrm234, but not canonical SR and hnRNP proteins, drive inclusion of Dscam exon 9 variable exons
+    authors: Ustaoglu, P.; Haussmann, I. U.; Liao, H.; Torres-Mendez, A.; Arnold, R.; Irimia, M.; Soller, M.
+    journal: RNA
+    year: 2019
+    doi: 10.1261/rna.071316.119
+    bibkey: ustaoglu2019dscamsrrm234
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L103
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6800468#L3,L103
+    quote: Pinar Ustaoglu, Irmgard U. Haussmann, Hongzhi Liao, Antonio Torres-Mendez, Roland Arnold, Manuel
+      Irimia, Matthias Soller
+  confidence: high
+  note: 'tier: who signed a paper, read from the author lists the documents themselves print. THE QUOTE IS
+    A BYLINE OR A REFERENCE-LIST ENTRY, which is unusual but is the right anchor for a claim about authorship,
+    on the precedent of FND-340 to FND-359 in 01-foundations.yml and PRO-418 to PRO-424 in 11-transcript-to-protein.yml.
+    Matching is on name strings as the lines print them. No document in this corpus maps an individual author
+    to an individual affiliation line, so reading one repeated name string as one person, and two papers sharing
+    names as one laboratory, is this project''s inference and not either document''s statement: that step is
+    SCHEMA note kind 3, for the chapter to make in its own voice or not make. This claim stops at the printed
+    names and their printed positions, every one of which was counted off the dumped line in this pass and
+    not carried from any other document or note. THE OTHER HALF OF DSC-029, written for the same severity-2
+    finding. L3 was dumped and read whole: Pinar Ustaoglu, Irmgard U. Haussmann, Hongzhi Liao, Antonio Torres-Mendez,
+    Roland Arnold, Manuel Irimia, Matthias Soller, seven names, Soller seventh and last. I compared all seven
+    against the three bylines dumped for DSC-029, on full names and again on surnames alone, and nothing recurs.
+    L103 is this document''s reference 27 for the model paper and prints Graveley BR with no et al., which
+    is the same complete one-name list that PMC12962786 L128 prints, so the two opposed parties agree on the
+    model''s authorship; both lines were re-read with paperclip cat --lines and the labels agreed. THE OVERLAP
+    THIS BYLINE DOES HAVE, and the reason the claim says third party to the dispute rather than to the chapter:
+    I dumped L3 of PMC8797185, the paper behind ANM-061 to ANM-063, and it carries seventeen names sharing
+    four with this one, Torres-Mendez, Haussmann, Soller and Irimia, Irimia seventeenth and last there and
+    sixth here; and L3 of PMC6142364, behind ANM-036 to ANM-045 and ANM-071 to ANM-072, which carries three
+    names ending on Manuel Irimia. A SPELLING HAZARD inside that comparison: PMC8797185 prints Torres-Méndez
+    with an acute accent where this byline prints Torres-Mendez without one, so a byte-exact comparison would
+    miss it and only a surname match catches it; the same two papers'' records in 02-animals.yml carry the
+    two spellings too. WHAT THIS LICENSES is saying that the dispute is another group''s, and that the same
+    group stands behind two of the chapter''s other animal sources. It does not license calling the disputing
+    paper independent of the chapter as a whole. SHARED ANCHOR DECLARATION: DSC-013 cites L33 and DSC-014 cites
+    L47 of this document; no record cites L3 or L103. Use with DSC-009 to DSC-014, DSC-029, ANM-006, ANM-036
+    to ANM-045 and ANM-061 to ANM-063. WRITTEN 2026-12-12 by the chapter 2 byline and source-kind pass, dispatched
+    from the severity-1 list of research/reviews/ch02/prose/HANDBACK.md. '
 leads:
 - note: 'CONFLICT TO RESOLVE IN THE BOOK (PKM). ANM-034 and ANM-035 disagree about whether a PKM1-to-PKM2 switch
     accompanies tumorigenesis. PMC3498831 L8 states that exon 10 use is crucial for aerobic glycolysis and
@@ -6527,3 +7416,25 @@ leads:
     measurements with no worked case behind any of them.'
   why: The tree's remaining holes should be stated once rather than re-derived by each pass, and the non-bilaterian
     hole is the one the chapter's title makes most visible.
+- note: The report behind the titin dose result, Beqqali A and five co-authors, Cardiovascular Research 2016,
+    printed at PMC9243441 L113 with doi 10.1093/cvr/cvw192 and pmid 27496873, was not opened in this pass.
+    ANM-113 establishes from the review's own conclusion that its haploinsufficiency wording and its glutamate-rich-region-mutation
+    wording describe one heterozygous animal, so there is no contradiction to resolve; what is still unread
+    is the paper itself. Someone should open it and record what the allele was and what was measured, because
+    the chapter's sentence about a splice-factor dose change turns on it, and ANM-114 names three other candidate
+    sources the same review cites for the same proposition.
+  why: the chapter's one claim that a splicing-factor dose change alters cardiac mechanics rests on this paper,
+    reached only through a review, where better-titled candidates for the same claim also sit
+- note: 'No document in this corpus prints the author lists of the 1996 and the 1999 Bcl-x mechanism reports
+    together, so CEL-029 and CEL-030 each carry one half. Searched: corpus grep for each title phrase, a boolean
+    grep on both PMIDs (8626425 and 10490606), which found only PMC6384907, whose 1999 entry prints one name,
+    and a boolean grep on both DOI tails, which found none. If a full text of either paper is ever ingested,
+    one record on its own byline would replace both halves.'
+  why: an authorship fact resting on two third-party reference entries is weaker than one resting on a byline,
+    and the chapter's Thompson disclosure is the fact at issue
+- note: PMC2156214 L102 and L154 print the 1993 and 1996 Bcl-x author lists in full in one document, and PMC8196531
+    L158 and L250 print the 1993 and 1999 lists in full. Both were read in this pass and neither is cited by
+    any record; either would serve as a second witness if a reviewer wants one that is not the document CEL-029
+    or CEL-030 uses.
+  why: a reviewer checking a reference-entry anchor will want a second document, and finding these again costs
+    two corpus greps
