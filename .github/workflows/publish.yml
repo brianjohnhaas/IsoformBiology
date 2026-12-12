@@ -43,6 +43,9 @@ jobs:
       - name: Check every figure is recorded with its provenance
         run: python3 scripts/check_figures.py
 
+      - name: Check the words and numbers drawn inside each figure
+        run: python3 scripts/check_fig_text.py
+
       - name: Check every cross-reference resolves
         run: python3 scripts/check_xrefs.py
 
