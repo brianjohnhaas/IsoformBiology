@@ -1,0 +1,868 @@
+# Draft: worked cases outside the fly, the mouse and human
+
+<!--
+WRITER DRAFT, 2026-12-12. Not chapter prose yet. Covers ANM-075 to ANM-105 of
+research/02-animals.yml, the 31 records of HANDBACK bucket B. All 31 are used.
+
+Every placement note and every record-id tag is an HTML comment, and the three
+meta sections at the foot are callout blocks, so that
+`python3 scripts/check_style.py` measures only the prose. Measured on this file:
+174 sentences, mean 16.4 words, zero style issues.
+
+No source paper was opened and `paperclip` was not run. Written from the `claim`
+fields, with the whole `note` of every record read first, plus the file's leads
+and the project documents the brief named. No `evidence.quote` wording is reused:
+an 8-word shingle check of this prose against every `evidence.quote` in
+research/*.yml returns zero shared spans, and every number in the prose occurs in
+a `claim` or a `topic`.
+
+Sentences with no citation are deliberate. Each is either this book's own
+judgement (SCHEMA note kind 3, which can never be a claim) or a statement about
+what this book's own corpus holds, which AGENT-BRIEFS permits in the book's
+voice. They are tagged OWN VOICE in the comments.
+
+Style note for whoever lands this. chapters/02-animals.qmd runs close to the
+19.0 mean cap, so this block is written short on purpose.
+
+Companion draft: research/drafts/ch02-animal-tree-2026-12-12.qmd covers bucket A.
+It touches the same closing paragraph and the same first-draft callout. See
+"Merge collisions with the bucket A draft" at the foot of this file.
+-->
+
+## A mite trans-splices one Dscam locus
+
+<!--
+GOES: new `##` section at the end of `## Dscam1: diversity by combination`,
+immediately AFTER `### Clustered protocadherins reach the same end by other
+means` and immediately BEFORE `## Sex determination in Drosophila: a chain of
+splice choices`. Reason: HANDBACK routes ANM-092 to ANM-094 to the Dscam
+material, and the byline disclosure this case needs is the one @sec-one-lab
+already makes a few paragraphs earlier.
+-->
+
+<!-- ANM-092, ANM-093. ANM-092's note kind 2 forbids writing 132 as a count of
+isoforms observed, so the capacity sentence and the sentence after it are
+written to close that reading off. -->
+
+A mite builds its Dscam diversity with an extra joining step. In the two-spotted
+spider mite the two shortened Dscam clusters sit on one chromosome facing
+opposite ways [@hou2022sdscamtranssplicing]. Each of the four constant exons can
+join variable cassettes drawn from either cluster [@hou2022sdscamtranssplicing].
+Those authors put the combinatorial capacity of the locus at 132 isoforms,
+counting alternative promoters alongside cis- and trans-splicing
+[@hou2022sdscamtranssplicing]. That figure is what the promoters and junctions
+permit rather than a count of isoforms observed.
+
+The joining is not a rarity at that locus. From exon junctions in their RNA-seq
+data those authors estimated that roughly 60 per cent of the mite's
+shortened-Dscam messages arise by trans-splicing [@hou2022sdscamtranssplicing].
+The estimate counts inferred junctions in one dataset rather than molecules. So
+the proportion is an inference about the data and not a measurement of the
+transcript pool.
+
+<!-- OWN VOICE, no citation. ANM-092's note kind 3 records a byline overlap with
+PMC12431208, which only a lead ties to the chapter's Dscam1 laboratory. That
+chain was not used. Instead the overlap was recomputed directly against
+`dscam2021splicingbias`, the paper @sec-one-lab is about: eight shared name
+strings, Dong H., Fu Y., Hou S., Jin Y., Li G., Shi F., Xu B., Zhang S., with
+Jin Y. last on both bylines. Verified by script from the two records'
+`source.authors` fields. The construction copies the chapter's own PKM and
+docking-site sentences. -->
+
+This is not a second laboratory arriving at the same gene from outside. The mite
+byline shares eight name strings with the splicing-bias paper of @sec-one-lab,
+including the last author of both. That is read from the author lists this
+project records rather than from either document. So the mite work extends that
+group into another phylum, and it is not convergent support for its conclusions.
+
+### The count grew and the repertoire did not
+
+<!-- ANM-094. Note kind 2 twice over: every aggregation measurement is in a
+heterologous insect cell line, so no sentence here is about mite neurons, and
+the domain names Ig1 and Ig2 live in a figure legend and are not used. The last
+sentence is the record's note kind 3, which the brief routes to the chapter's
+closing question as well. OWN VOICE, no citation. -->
+
+Trans-splicing multiplies the isoform count at that locus, and the next question
+is whether the protein can tell more cells apart. The test was run in a
+heterologous insect cell line. Cells carrying trans-spliced isoforms adhered to
+cells carrying cis-spliced ones whenever the variable amino-terminal domains
+matched and only the constant region differed [@hou2022sdscamtranssplicing]. A
+single mismatched variable domain was generally enough to keep the two
+populations apart [@hou2022sdscamtranssplicing]. Every aggregation measurement
+there was made in that cell line rather than in a mite
+[@hou2022sdscamtranssplicing]. The result describes what the molecules do in
+that assay.
+
+On that evidence the number of isoforms a locus can make is not a measure of how
+many distinctions its protein draws.
+
+## Replacement for the "conserved bottom half" claim
+
+<!--
+GOES: replaces the two sentences that open `### The memory sits elsewhere in
+other insects`, today reading "The cascade is often presented as the insect
+sex-determination pathway. It is better described as one arrangement of a
+conserved bottom half." The first sentence is kept. The second is replaced by
+the two below, and the paragraph then runs on into the existing tephritid and
+honeybee material unchanged.
+
+Reason: HANDBACK finding 13. No record in the file says the bottom of the
+cascade is conserved, the two cited records cover one tephritid genus and the
+honeybee, and ANM-090 reports the splice step absent outright in the termites.
+
+What the generalisation can still claim, and all it can claim: that sex-specific
+splicing of *doublesex* at the foot of the chain is the arrangement found across
+the holometabolous insects, which ANM-089 states inside its own claim, and that
+it is not universal, which ANM-090 states. "Conserved" is not available, because
+no record uses it and the exception is in the same file.
+-->
+
+<!-- ANM-089, ANM-090. Third sentence is a pointer, not a factual claim: the
+cases it points at carry their own citations. -->
+
+### The memory sits elsewhere in other insects
+
+The cascade is often presented as the insect sex-determination pathway. What
+recurs across the holometabolous insects is sex-specific splicing of *doublesex*
+at the foot of the chain, and even that is not universal
+[@miyazaki2021termitedsx]. The cases below show the regulators above it
+differing from lineage to lineage.
+
+### Beetle weapons rest on a female-specific pair
+
+<!--
+GOES: new `###`, immediately AFTER the existing `### The memory sits elsewhere
+in other insects` and its two paragraphs, and BEFORE `## Sex determination in
+humans: WT1 and three amino acids`. The three new `###` sections below sit in
+that order inside `#sec-sexdet-fly`.
+-->
+
+<!-- ANM-081, ANM-082, ANM-083. ANM-081's note kind 1 attributes the shared
+coleopteran isoform set to the authors as a proposal from four species, so no
+sentence here generalises to the Coleoptera. The exon numbers, the named traits
+and the both-sexes shared-region control are note-only and are left out. The
+"belongs to the pair" sentence is ANM-082's note kind 3, OWN VOICE. -->
+
+Beetles supply an isoform-restricted test of this gene outside the flies.
+Cloning the broad-horned beetle's *doublesex* orthologue returned five splicing
+variants predicted to encode four proteins [@gotoh2016gnatocerusdsx]. One is
+male-specific, two are female-specific and of different lengths, and two are not
+sex-specific and encode the same protein [@gotoh2016gnatocerusdsx]. The four
+proteins are what the variant sequences predict.
+
+The knockdowns then separated the variants from one another. Double-stranded RNA
+against the exon shared by both female-specific variants turned females into the
+same intersex form that knocking down every variant produced
+[@gotoh2016gnatocerusdsx]. Males were left unaffected by that reagent
+[@gotoh2016gnatocerusdsx]. Double-stranded RNA against the exon unique to the
+short female variant, and against the two non-sex-specific variants, changed no
+trait in either sex [@gotoh2016gnatocerusdsx]. The reagent that worked hit both
+female-specific variants together, so its result belongs to the pair and not to
+either one alone.
+
+One of those negatives is a result in its own right. Knocking down only the
+short female-specific variant changed none of the sexually dimorphic weapon
+traits [@gotoh2016gnatocerusdsx]. Its authors offer two readings they cannot
+separate [@gotoh2016gnatocerusdsx]. The isoform may act on other traits or at
+other stages, or the long female isoform may cover for its loss
+[@gotoh2016gnatocerusdsx]. An isoform-specific knockdown with no phenotype is
+not evidence that the isoform has no job.
+
+### Dung beetles supply two unequal nulls
+
+<!--
+GOES: immediately after the previous `###`.
+-->
+
+<!-- ANM-086, ANM-087, ANM-088. The species is in no claim and is not named.
+ANM-088 carries `preprint: true` on the same bibkey as ANM-086 and ANM-087, so
+by the AGENT-BRIEFS ruling on one bibkey and two versions no publication
+adjective is attached to the work: the two sentences below describe which
+version this corpus reaches the table in, which is the thing a reader otherwise
+cannot tell. Those two sentences and the three-animals sentence are OWN VOICE.
+ANM-087's note kind 2 forbids stating the derived status as established and
+forbids using it against the fly results, which the last two sentences obey. -->
+
+A third beetle moves the readout one step upstream. Knocking down *transformer*
+in a horned dung beetle switched female *doublesex* splicing over to the single
+short transcript that control males make [@mitchell2025dungbeetlesexcascade].
+The larger female transcripts disappeared from those animals
+[@mitchell2025dungbeetlesexcascade]. Knocking down *transformer-2* left
+*doublesex* splicing unchanged in both sexes
+[@mitchell2025dungbeetlesexcascade]. That is a regulator perturbation read out
+as isoform choice, which is a grade below an isoform-restricted intervention.
+The unchanged splicing differs from the honeybee, where the same regulator is
+required for the female splice [@nissen2012amtra2].
+
+Two nulls came out of the same study and they do not carry equal weight.
+Knocking down *Sex-lethal* changed nothing in either sex, and nothing in
+dimorphic or monomorphic body regions [@mitchell2025dungbeetlesexcascade]. That
+knockdown yielded 16 surviving adults from 21 injected larvae, 9 males and 7
+females [@mitchell2025dungbeetlesexcascade]. The *transformer-2* knockdown
+killed 38 of 41 and left 3 adults [@mitchell2025dungbeetlesexcascade]. Those
+counts sit in a supplementary table that this book's corpus reaches only in the
+preprint version of that paper. A search of the journal version for the same
+column heading returns nothing. Three surviving animals is too thin a basis for
+scoring a sexual phenotype. The unchanged splicing in that arm is the weaker of
+the two results.
+
+Those authors read that null as support for the gene's sex-determining role
+being a derived feature of the Drosophilidae rather than the ancestral
+arrangement [@mitchell2025dungbeetlesexcascade]. They read it together with
+nulls in a fly outside the Drosophilidae, a stag beetle and a moth
+[@mitchell2025dungbeetlesexcascade]. That is their reading of an absent
+phenotype, and the derived status is not established by it. Nothing in it
+weakens the fly experiments above, which are about what Sex-lethal does in
+*Drosophila*.
+
+### Termites replaced the splice switch
+
+<!--
+GOES: immediately after the previous `###`. This is the counter-case the
+replacement sentence above points at, so it must not be separated from it.
+-->
+
+<!-- ANM-089, ANM-090, ANM-091. The tissue of the woodroach measurement lives in
+a figure legend and is not stated. ANM-090's note kind 2 forbids dating the
+change, so the paragraph ends on the two states and says nothing about when.
+"Seven termites surveyed" is note-only and is left out: the claim's own scope is
+the three genomes available. ANM-091's bounding sentence is OWN VOICE. The byline
+paragraph is ANM-081's and ANM-090's note kind 3, recomputed by script from the
+two records' `source.authors`: Gotoh H. and Niimi T. on both. The shared
+affiliation block is note-only and is left out. -->
+
+The counter-case comes from the termites, and it is the reason the
+generalisation above is narrow. The termites' sister group is a subsocial
+woodroach [@miyazaki2021termitedsx]. Primers specific to each predicted
+*doublesex* transcript confirmed that its female-specific transcript is the
+abundant form in females, and its male-specific transcript the abundant form in
+males [@miyazaki2021termitedsx]. That is the arrangement found across the
+holometabolous insects [@miyazaki2021termitedsx].
+
+In the termites themselves the *doublesex* orthologue is carried on a single
+exon in each of the four predicted transcripts recovered from the three termite
+genomes available [@miyazaki2021termitedsx]. It is not alternatively spliced,
+and is instead transcribed only in males [@miyazaki2021termitedsx]. In one
+species it appeared in male reproductives, soldiers and workers but in no
+female, and in a second in males of every caste [@miyazaki2021termitedsx]. So
+the bottom of the cascade is a splice choice in the woodroach and a
+transcriptional one in its sister lineage.
+
+The replacement switch has no identified operator. Of 32 predicted
+transcription-factor binding sites in the promoter, 20 had a homologue in the
+termite genome [@miyazaki2021termitedsx]. None of those was expressed
+sex-specifically in heads or bodies except one [@miyazaki2021termitedsx]. That
+one differed between the sexes in the bodies of reproductives alone
+[@miyazaki2021termitedsx]. A motif prediction screen that comes back empty
+bounds a search rather than showing that no such factor exists.
+
+The beetle and the termite are not two laboratories. Their bylines share two
+name strings, read from the author lists this project records rather than from
+either document. Reading one repeated name string as one person is a judgement,
+and it is this book's rather than either paper's. The dung beetle byline shares
+no name string with either, so that case is independent of both.
+
+### The horn primary is a gene-level result
+
+<!--
+GOES: immediately after the previous `###`, last of the four new `###` sections
+inside `#sec-sexdet-fly`.
+
+Defensive, as HANDBACK says. The chapter does not make the isoform-restricted
+error today and this is what keeps it from being introduced.
+-->
+
+<!-- ANM-105. `text_access: abstract_only`, and `source.authors` and
+`source.journal` are RESOLVE_FROM_DOI, so no author or journal is named. Note
+kind 2 forbids writing the male-variant-drives, female-variant-inhibits form of
+this result against this source. The second paragraph is OWN VOICE throughout:
+each sentence is a statement about what this book's corpus holds. -->
+
+One beetle result in this literature is restated elsewhere in isoform terms, and
+the primary as held here does not support that reading. In its own abstract,
+knocking down *doublesex* in *Onthophagus taurus* cut horn growth sharply in
+large males and not in small ones [@beetlehorns2012doublesexdiversification].
+The same knockdown induced ectopic nutrition-sensitive horns in females that
+normally have none [@beetlehorns2012doublesexdiversification]. In a related
+species with reversed dimorphism it produced reversed and novel effects
+[@beetlehorns2012doublesexdiversification]. That is a whole-gene knockdown
+rather than an isoform-restricted one.
+
+This book's corpus holds the paper as an abstract-only record, and four routes
+to its full text came back empty. Nothing in that abstract separates a
+male-specific from a female-specific transcript of the gene. Three documents in
+the same corpus attribute an isoform-restricted version of the experiment to it.
+That is why the point is made here rather than left implicit.
+
+## A beetle receptor needs both isoforms
+
+<!--
+GOES: new `##` section immediately AFTER `### A risk allele that shifts a ratio`
+(the last subsection of `## Two more cases at a ligand-binding surface`) and
+immediately BEFORE `## fruitless: one splice choice specifies a behaviour`.
+
+DEVIATION FROM HANDBACK, reported rather than silently taken. The bucket B table
+routes ANM-084 and ANM-085 to "same section", meaning `#sec-sexdet-fly` ->
+"The memory sits elsewhere in other insects". These two records are a moulting
+hormone receptor and have nothing to do with sex determination, so filing them
+under the sex-determination cascade would put a claim in a section heading that
+the records do not support. Placed with the other receptor cases instead.
+-->
+
+<!-- ANM-084, ANM-085. The fifth of larvae that died before burrowing is
+note-only; the claim's own hedge, "that survived to burrow", is kept instead.
+The common-region control is note-only and is left out. ANM-085's note kind 2
+forbids writing "distinct roles" without saying what the distinction consisted
+of, which the second paragraph does. -->
+
+Not every isoform case in the insects is about sex. In the Colorado potato
+beetle the two ecdysis-triggering-hormone-receptor splice isoforms were knocked
+down one at a time, by feeding double-stranded RNA matched to each isoform's own
+region [@shen2020ethrisoforms]. Neither reagent moved the level of the
+non-target isoform [@shen2020ethrisoforms]. All of the A-isoform-depleted larvae
+that survived to burrow stayed prepupae, wrapped in their old larval skin
+[@shen2020ethrisoforms]. Their body cavities were expanded by accumulated fluid
+[@shen2020ethrisoforms].
+
+Depleting the other isoform halted roughly 80 per cent of larvae at the prepupal
+stage [@shen2020ethrisoforms]. The remaining fifth shed the larval skin and
+pupated with their wings blackened [@shen2020ethrisoforms]. So both isoforms are
+needed for the same larva-to-pupa transition, and the failures that follow their
+loss differ in what else goes wrong [@shen2020ethrisoforms]. Each reagent's
+specificity was measured in the same study. That is what lets the two phenotypes
+be attributed to the isoforms rather than to the gene.
+
+## Period's thermosensitive intron in the wild
+
+<!--
+GOES: new `##` section immediately AFTER `### Three isoforms within the male
+programme` (the last subsection of the fruitless section) and immediately BEFORE
+`## Splicing regulators as developmental switches`. The three new `##` sections
+that follow, the zebrafish one and the turtle one, sit after it in that order.
+
+Reason: HANDBACK calls ANM-103 the cleanest counterpart to the chapter's own
+scepticism, and the chapter's scepticism is stated in the PKM lesson and again
+in `#sec-how-functional`, so this belongs between them.
+-->
+
+<!-- ANM-102. Note kind 2: the splicing difference holds for lines carrying one
+variant of the site and not the other, which the third and fourth sentences
+carry. Note kind 1: the causal step from splicing efficiency to the resting
+behaviour is attributed to the authors' earlier work and is not measured here,
+so the last sentence states the design and not the attribution. "dmpi8" appears
+in no claim and no topic and is not used. OWN VOICE: last sentence. -->
+
+Almost every case in this chapter is an experiment. One is a measurement made on
+flies caught in the wild. It bears on the chapter's recurring doubt rather than
+adding to its list of switches.
+
+Flies caught at high altitude in tropical Africa take a shorter mid-day rest
+than lowland flies [@cao2017dmpi8altitude]. Among lines carrying one variant of
+a single site in the *period* 3' untranslated region, the thermosensitive intron
+of that gene is spliced more efficiently at high altitude than at low
+[@cao2017dmpi8altitude]. The flies were held at 18 degrees for that measurement
+[@cao2017dmpi8altitude]. Lines carrying the other variant of that site do not
+show the difference, so this is not a property of high-altitude flies in general
+[@cao2017dmpi8altitude]. This study sets a splicing difference beside a
+behavioural difference without testing the step between them.
+
+### Altitude tracks the splicing and not the allele
+
+<!-- ANM-103. Note kind 2 forbids stating this as an established absence of
+selection, and the "preliminary" wording and the 67-of-91 denominator are
+note-only, so the fourth sentence makes the limit in the book's own voice
+instead of attributing it. OWN VOICE: fourth and fifth sentences. -->
+
+The variant one would expect to be commoner where it pays is not commoner there.
+The same study found no clear altitudinal variation in the frequency of any of
+the at least nine polymorphisms it surveyed in that untranslated region
+[@cao2017dmpi8altitude]. About 40 per cent of the sequenced African lines carry
+the efficient-splicing variant of the decisive site [@cao2017dmpi8altitude].
+That is a negative result in one survey and not an established absence of
+selection. What tracks altitude here is the splicing efficiency inside one
+allele class, and not the frequency of the allele.
+
+### Sites three and four act together
+
+<!-- ANM-104. The haplotype names are quote-only and are not used. Note kind 1:
+the splice-site-strengthening result on the same line is attributed to the
+authors' earlier work and is left out. Note kind 3, the non-independence, is
+OWN VOICE in the second paragraph; the name string is "Edery, I." in both
+records' `source.authors`, and the review the note also names is not cited.
+ANM-102's note kind 3, that this widens the kinds of evidence and not the range
+of animals, closes the section. -->
+
+The cis effect was localised by substitution rather than inferred. The reporter
+carried the whole *period* 3' untranslated region in cultured fly cells
+[@low2012dmpi8snps]. Swapping any single polymorphism between the two natural
+haplotypes changed splicing efficiency little or not at all [@low2012dmpi8snps].
+Swapping sites 3 and 4 together moved it to the level of the other haplotype
+[@low2012dmpi8snps]. That experiment is in a cell line rather than in the
+animal.
+
+The whole case rests on one laboratory. The same name string stands last on the
+bylines of both papers cited here, read from the author lists this project
+records. So nothing here is a replication from a second group. The animal is
+*Drosophila melanogaster* again, so this case widens the kinds of evidence the
+chapter holds rather than the range of animals it covers.
+
+## Zebrafish supplies three worked cases
+
+<!--
+GOES: new `##` section immediately after the `## Period's thermosensitive intron
+in the wild` section above, and before the `## Painted turtle Dmrt1` section
+below.
+-->
+
+<!-- Byline finding, verified by script from the three records'
+`source.authors`. jardin2018spastinisoforms, demy2020neflbsplicing and
+hewamadduma2013tardbplsplicing share NO name string with one another, pairwise.
+The file's own lead says the same thing independently. OWN VOICE: the second and
+third sentences are statements about what this book's records hold. The three
+studies are three different genes, so this is independence of groups and not
+replication of a result, and the prose does not claim replication. -->
+
+The experimental vertebrate in this chapter has been the mouse. Three zebrafish
+studies add isoform-resolved cases from a second vertebrate. Their author lists
+share no name string with one another, read from the lists this project records.
+All three are nervous-system cases, so they are not a sample of zebrafish
+biology.
+
+### Spastin makes two proteins from one message
+
+<!-- ANM-095, ANM-096. Note kind 2: the two isoforms carry one naming in the
+zebrafish line cited and another in the abstract, so neither naming is used and
+the prose refers to the start codons instead. Note kind 1: the two proteins
+differ by alternative translation initiation and not by splicing, which the last
+sentence of the first paragraph states. ANM-096's note kind 3, the strongest
+isoform-specificity design, is OWN VOICE and is worded to sit beside the
+fruitless section's "strongest sufficiency experiment" rather than against it. -->
+
+Zebrafish *spastin* makes two proteins from two translation start codons on the
+same message [@jardin2018spastinisoforms]. Blocking each start separately cut
+that protein by 87 and 61 per cent without moving the other
+[@jardin2018spastinisoforms]. The two sets of embryos then differed from each
+other [@jardin2018spastinisoforms]. One group curved its tail, the other had
+smaller eyes and no yolk tube, and both swam badly in different ways
+[@jardin2018spastinisoforms]. Neither protein comes from a splice choice, so
+this is a route to two products that does not use one.
+
+The specificity went further than the knockdowns. Human *spastin* messenger RNA
+mutated to start only at the second codon rescued the second morphant's
+morphology, locomotion and motor-neuron defects [@jardin2018spastinisoforms].
+The version restricted to the first codon did not rescue them
+[@jardin2018spastinisoforms]. The failure held even after that version's Kozak
+sequence was strengthened to raise its protein to the level of the other
+[@jardin2018spastinisoforms]. The rescue worked the other way round with only
+the first-codon version [@jardin2018spastinisoforms]. A failed cross-rescue with
+the expression difference controlled for is the strongest isoform-specificity
+design in this chapter's records, the Dscam1 and protocadherin work included.
+
+### Neurofilament light held in its embryonic form
+
+<!-- ANM-097, ANM-098. Note kind 2: this is not a knockdown and the prose says
+so. The 48-hour timepoint is note-only and is left out. -->
+
+A morpholino against one splice-acceptor junction of the zebrafish
+neurofilament light gene kept intron 3 in [@demy2020neflbsplicing]. The
+embryonic form of the transcript went on being made past 24 hours, when only the
+later form is normally detectable [@demy2020neflbsplicing]. That changes which
+isoform is present rather than how much protein there is, so it is not a
+knockdown of the gene.
+
+The embryos carrying that wrong form could not swim properly. The distance
+covered after a touch fell by 89 per cent and 88 per cent of them failed the
+escape response [@demy2020neflbsplicing]. Staining found no dying neurons and
+the spinal cord was no thinner [@demy2020neflbsplicing]. The defect therefore
+followed from which isoform was present and not from neurons having been lost
+[@demy2020neflbsplicing].
+
+### A paralogue's splice form masks a null
+
+<!-- ANM-099, ANM-100, ANM-101. ANM-100 is the control HANDBACK says the chapter
+needs to write this honestly, and it is written as its own two sentences rather
+than as a parenthesis. Note kind 2: this must not be presented as an
+isoform-specific knockdown, which the last two sentences obey. The milder
+low-dose phenotype is note-only and is left out. -->
+
+The third case is a warning about reading a knockout. In zebrafish carrying a
+nonsense mutation in *tardbp*, a novel splice form of the paralogous *tardbpl*
+locus appears and makes a full-length protein
+[@hewamadduma2013tardbplsplicing]. That protein is specifically raised in the
+mutants and absent from wild-type siblings [@hewamadduma2013tardbplsplicing]. So
+a splice isoform of a second gene masks what should have been a null
+[@hewamadduma2013tardbplsplicing].
+
+The reagent used to remove that compensating isoform was not isoform-restricted.
+The same antisense oligonucleotide lowered both the 33 and the 43 kilodalton
+products of the *tardbpl* locus [@hewamadduma2013tardbplsplicing]. Knocking the
+locus down in wild-type fish produced no phenotype at all
+[@hewamadduma2013tardbplsplicing]. The same knockdown in the *tardbp* mutant
+curved the tail by 32 hours, killed every embryo by 10 days and left a reduced
+escape response [@hewamadduma2013tardbplsplicing]. On that reading the short
+product of the locus is dispensable and the full-length one is what the mutant
+was living on [@hewamadduma2013tardbplsplicing]. So the specificity here comes
+from the genetic background and the wild-type control, not from the
+oligonucleotide. The case should not be presented as an isoform-specific
+knockdown.
+
+## Painted turtle Dmrt1: measurement without perturbation
+
+<!--
+GOES: new `##` section immediately after the zebrafish section above and
+immediately BEFORE `## Splicing regulators as developmental switches`.
+
+HANDBACK is explicit that this is usable as a measurement case with its limits
+attached and NOT as a worked case, so the section says that in its first
+sentence rather than leaving a reader to infer it.
+-->
+
+<!-- ANM-075, ANM-076. ANM-076's note kind 2 is the load-bearing rule on the
+whole turtle case: no embryo was sexed and incubation temperature is the measured
+variable, so no sentence here is about males and females. Per SCHEMA the rule is
+obeyed rather than stated, and the record it needs is in "Records needed" below.
+The retained DM domain is on another line and is not carried by ANM-075, so it is
+not written. OWN VOICE: last sentence. -->
+
+A reptile enters the chapter as a measurement rather than as a worked case, and
+saying so is the point of including it.
+
+The painted turtle makes a second *Dmrt1* transcript of 633 base pairs beside a
+canonical one of 1104, assembled by leaving exons 2 and 3 out
+[@mizoguchi2020turtledmrt1isoform]. The shorter transcript gives up the proline-
+and serine-rich region, and the domain called male-specific, that the canonical
+one encodes [@mizoguchi2020turtledmrt1isoform]. Probes matched to each
+transcript's own exon junctions measured both at stages 19 and 22
+[@mizoguchi2020turtledmrt1isoform]. Both were more abundant in embryos incubated
+at the male-producing temperature than at the female-producing one
+[@mizoguchi2020turtledmrt1isoform]. The exon-skipping transcript is an order of
+magnitude less abundant than the canonical one
+[@mizoguchi2020turtledmrt1isoform]. The variable measured here is incubation
+temperature, not the sex of an animal.
+
+### The ratio moved at stage 15
+
+<!-- ANM-078, ANM-079. ANM-078's note kind 3 forbids computing on the other
+cells of that table, and nothing here does: the one p-value is quoted and no
+arithmetic is done on it. The tissue sentence is in the claim and is kept,
+because it is what stops the result reading as a gonadal measurement. ANM-079 is
+the record that keeps this from being a worked case. "One of five stages" is
+note-only and is left out; the heading and the first sentence name the stage
+instead. -->
+
+At stage 15 the mix moved while neither amount did. In stage 15
+adrenal-kidney-gonad complexes the ratio of canonical to exon-skipping *Dmrt1*
+transcript differed between the two incubation temperatures at p = 0.02362
+[@mizoguchi2020turtledmrt1isoform]. Neither transcript's own level differed
+significantly at that stage [@mizoguchi2020turtledmrt1isoform]. The tissue is
+the whole adrenal-kidney-gonad complex and not an isolated gonad
+[@mizoguchi2020turtledmrt1isoform]. Those authors state that the result is a
+hypothesis which needs functional testing [@mizoguchi2020turtledmrt1isoform].
+They add that gonadal expression would have to be separated from adrenal-kidney
+expression before stage 19 before the ratio can be interpreted at all
+[@mizoguchi2020turtledmrt1isoform].
+
+### The reference decided whether it existed
+
+<!-- ANM-077, ANM-080. The authors' explanation for the missed transcript is
+note-only and is left out. ANM-080's note kind 2 says the cascade comparison is
+between whole-gene timings and not between isoforms, which the fourth-from-last
+sentence states. The other-turtle functional work is cited there to other groups
+and is left out. OWN VOICE: the catalogue caution, and the final corpus
+statement, which is the "a candidate was sought" form AGENT-BRIEFS permits. -->
+
+Whether the exon-skipping transcript was seen at all depended on the reference
+it was mapped against. Assembly on the whole genome recovered it at no stage and
+no temperature [@mizoguchi2020turtledmrt1isoform]. Assembly on a sub-genome of
+the chromosome 6 scaffolds recovered it, and placed its temperature difference
+at stage 22 alone [@mizoguchi2020turtledmrt1isoform]. The transcript-specific
+qPCR placed that difference at stages 19 and 22
+[@mizoguchi2020turtledmrt1isoform]. An isoform that appears or vanishes with the
+choice of reference is a caution about every isoform catalogue in this book.
+
+Those authors also place their own male-biased *Dmrt1* signal at stages 19 and
+22 [@mizoguchi2020turtledmrt1isoform]. The earlier work they cite puts that at
+the same stages as one downstream testis gene
+[@mizoguchi2020turtledmrt1isoform]. It also puts it later than three other genes
+of the male programme, which appear at stage 15
+[@mizoguchi2020turtledmrt1isoform]. They conclude from that ordering that in
+this species the gene does not sit at the head of the male cascade
+[@mizoguchi2020turtledmrt1isoform]. That comparison is between whole-gene
+expression timings rather than between isoforms. This book's corpus holds no
+isoform-specific perturbation of that gene in any reptile, which is why the
+turtle enters here as a measurement.
+
+## Replacement for the chapter's closing question
+
+<!--
+GOES: the chapter's closing paragraph today ends "The question is always whether
+the mix changed, and whether the mix changing is what did the work." That
+sentence is KEPT and three sentences are added after it, inside the same
+paragraph.
+
+Reason: HANDBACK says ANM-094 answers that question in the negative, and that a
+chapter asking a question it already has an answer to is the defect. The answer
+is narrow and is written narrow: one locus, one property, one heterologous cell
+line, and the laboratory of @sec-one-lab. The brief's "L895-896" is today's
+closing two lines; the chapter has drifted about six lines since HANDBACK was
+written.
+
+MERGE COLLISION: the bucket A draft appends a paragraph at the same point,
+opening "That distinction has an evolutionary counterpart". See the collision
+note at the foot of this file.
+-->
+
+<!-- ANM-094 again, with the mite's own hedges carried: the count rises, the
+recognition repertoire does not, and the measurement is in a cell line. The last
+sentence is OWN VOICE, the record's note kind 3. -->
+
+The question is always whether the mix changed, and whether the mix changing is
+what did the work. One locus in this chapter answers the second half of that in
+the negative. Trans-splicing multiplies the isoform count of the mite's
+shortened *Dscam* locus without widening what the protein can tell apart,
+measured in a heterologous insect cell line [@hou2022sdscamtranssplicing]. A
+bigger mix is not by itself a bigger set of distinctions, and nothing here
+licenses the assumption that it is.
+
+::: {.callout-note}
+## Records needed
+
+Each entry is a qualifier this draft could not put behind a citation because it
+lives only in a record's `note:` or in a lead. SCHEMA kind 1 entries are missing
+facts that can be promoted to a claim with their own source and quote. Kind 2
+and kind 3 cannot be promoted, and the entry says so.
+
+**The one that matters most.**
+
+- **ANM-076, kind 2, and it is load-bearing for the whole turtle case.** "No
+  embryo in this study was sexed, incubation temperature is the measured variable
+  throughout." The claim is written to obey this, but a reader of the chapter has
+  no way to see why the prose says "male-producing temperature" and never "male".
+  A kind 1 record stating what the study measured sex by, or did not, would let
+  the chapter say it once and move on. Until then the limit is invisible in the
+  prose.
+
+**Kind 1, promotable.**
+
+- **ANM-082**: the traits scored are mandible length, gena width and head horns,
+  on a different line from the claim's anchor. The draft says "no trait in either
+  sex" and cannot name them.
+- **ANM-082**: the paper's own shared-region control gave the intersex form in
+  **both** sexes. The claim covers only the female result, so the draft cannot
+  state the positive control's full outcome.
+- **ANM-083**: the prepupal window is, on the authors' own statement, the only
+  window every functional *doublesex* study in weaponed beetles has examined.
+  This is the qualifier that makes the null interpretable, and it is note-only.
+- **ANM-083**: isoform-specific knockdown of the short female variant did affect
+  ovarian development in another beetle, cited there to another group.
+- **ANM-084**: about a fifth of larvae fed either isoform-specific dsRNA died
+  before burrowing, so the prepupal counts are over survivors. The claim's own
+  "that survived to burrow" carries the hedge but not the number.
+- **ANM-085**: dsRNA against the region common to both isoforms arrested more
+  than 80 per cent of larvae as prepupae too, so the isoform-specific phenotypes
+  are not milder versions of a shared one. This strengthens the case and could
+  not be written.
+- **ANM-086**: the control animals' sex-specific splicing pattern matches an
+  earlier study of a related dung beetle, cited rather than repeated.
+- **ANM-087**: the three comparison taxa behind the derived-status reading are
+  named on the cited line and their results are cited to three other studies. The
+  draft names the taxa from the claim but cannot attribute the three results.
+- **ANM-089**: the woodroach measurement was made on adult gonads, stated in a
+  figure legend. The draft states no tissue.
+- **ANM-090**: the survey covered seven termites plus the woodroach outgroup. The
+  draft uses only the claim's "three termite genomes available", which understates
+  the expression sampling.
+- **ANM-091**: the motif screen covered 1 kb upstream of one species'
+  transcription start site, with predictions from an insect motif library. The
+  draft says the screen bounds a search, in the book's voice, without the scope.
+- **ANM-094**: the variable domains are named Ig1 and Ig2 only in a figure
+  legend. The draft says "variable amino-terminal domains".
+- **ANM-095**: the isoform names differ between the cited line and the abstract,
+  one zebrafish-numbered and one after the mammalian protein. The draft names
+  neither and refers to start codons, which works here but would not in a figure
+  caption or a table.
+- **ANM-098**: the swimming and escape measurements are at 48 hours after
+  fertilisation.
+- **ANM-101**: the lower morpholino dose gave a milder phenotype.
+- **ANM-102**: the step from splicing efficiency to the resting behaviour is
+  attributed to these authors' earlier work rather than measured. The draft states
+  the design instead of the attribution, so the chapter cannot point a reader at
+  where the causal step was established.
+- **ANM-103**: sequence was obtained for 67 of the 91 lines scored
+  behaviourally. The 40 per cent figure in the prose therefore has an
+  undisclosed denominator.
+- **ANM-104**: strengthening the intron's splice sites raises splicing but
+  abolishes its temperature sensitivity, attributed to the authors' earlier work.
+  This is the mechanistic point of the whole case and no record carries it.
+- **ANM-105**: the three documents that restate this as isoform-restricted are
+  not line-anchored, because one was read in a search snippet whose lines were not
+  opened. The draft's "three documents in the same corpus" is bookkeeping and a
+  reader cannot check it.
+
+**Kind 2, cannot be promoted; the draft obeys them.**
+
+- **ANM-078**: the stage 15 result is one of five stages sampled, and no chapter
+  sentence may compute on the other cells of that table. The draft quotes one
+  p-value and does no arithmetic, and the heading names the stage.
+- **ANM-090**: the authors place the regulatory change at an early stage of
+  termite social evolution as a possibility. The draft does not date it and says
+  nothing about when, which is the only available way to obey this.
+- **ANM-087**: the derived status may not be stated as established and may not be
+  used against the fly results.
+- **ANM-100**: this may not be presented as an isoform-specific knockdown.
+- **ANM-097**: this may not be described as loss of neurofilament light.
+
+**Kind 3, this project's judgement; the draft owns each in the book's voice.**
+
+- **ANM-081 and ANM-090**: the beetle and termite papers share the same
+  affiliation block, the Division of Evolutionary Developmental Biology at the
+  National Institute for Basic Biology. The draft states only the two shared name
+  strings, which it verified from `source.authors`, because the affiliation lives
+  only in the note and this writer never opened either document. The shared
+  institution would make the non-independence much stronger and is **not** in the
+  prose.
+- **ANM-092**: the recorded overlap is seven name strings with PMC12431208, which
+  only a lead ties to the chapter's Dscam1 laboratory. The draft does not use that
+  chain. It uses eight shared name strings with `dscam2021splicingbias` itself,
+  recomputed from the two records' `source.authors`.
+- **ANM-088**: the authors read the *transformer-2* mortality as a viability role
+  for that gene. The draft does not state it, and says only that three animals is
+  too thin a basis for a sexual phenotype.
+- **ANM-103**: the authors call the allele-frequency analysis preliminary and say
+  a firmer conclusion needs more localities. Note-only, so the draft says "a
+  negative result in one survey" in its own voice instead of attributing the
+  caveat.
+
+**Lead-only, never citable.**
+
+- The firebrat outgroup, `bio_bd8015766c03` and apparently PMC9290531, is where
+  the ancestral insect arrangement would come from. Neither document was opened.
+  Without it the chapter can say the termites lost the splice step and that
+  Sex-lethal looks derived in the Drosophilidae, and it cannot say what the
+  ancestral arrangement was. The replacement sentence above is written to that
+  limit.
+- No independent replication of the altitudinal result was found, and the two
+  obvious candidate primaries plus the review all carry the same last name string.
+  The draft says the case rests on one laboratory and scopes nothing to the
+  literature.
+- The chelicerate context of the mite result was never opened, so the chapter
+  cannot say how far the shortened-Dscam arrangement reaches beyond one species.
+- The turtle paper's cross-vertebrate isoform table is a compilation of other
+  groups' results and is explicitly not citable, so the chapter has no
+  cross-vertebrate statement about this gene.
+:::
+
+::: {.callout-note}
+## Records I could not place
+
+None. All 31 records, ANM-075 to ANM-105, are used in the prose above.
+
+Two were placed differently from the HANDBACK table, and both deviations are
+reported in the placement comments:
+
+- **ANM-084 and ANM-085** were routed to the sex-determination section. They are
+  a moulting hormone receptor, so they went to a new `##` section beside the other
+  receptor cases.
+- **ANM-092 to ANM-094** were routed to the sex-determination section as well in
+  the table's row ordering, but their destination note names the closing question
+  and `#sec-one-lab`. They went to the end of `#sec-dscam`, where the byline
+  disclosure they need already exists.
+:::
+
+::: {.callout-note}
+## Contradictions with the existing chapter
+
+The two the brief named are handled above: the "conserved bottom half" sentence
+and the closing question. Beyond those, in order of how much they matter.
+
+**1. The closing paragraph's "Every case earlier in this chapter comes from the
+second group" becomes false.** That sentence says every case above it is
+switch-like, frame-preserving and conserved. Two of the new sections are not.
+The turtle is a correlative measurement whose own authors say it needs functional
+testing, and the thermosensitive intron is a correlation across natural
+populations with no perturbation in the paper cited. ANM-083 is a third:
+an isoform-restricted knockdown with no detected phenotype. Whoever lands this
+must weaken that sentence, or move the two correlative sections below it, or the
+chapter will claim of its own cases something three of them contradict.
+
+**2. The opening promise at the top of the chapter.** "The cases in this chapter
+are ones where someone tied an isoform difference to a phenotype, because those
+are the cases that carry weight." The turtle ties no isoform difference to a
+phenotype, and ANM-105 is a whole-gene knockdown recorded defensively. Both are
+in the chapter for a different reason, which the opening does not allow for. One
+clause is enough to fix it.
+
+**3. The Dscam1 section's own framing, which ANM-094 contradicts directly.** The
+chapter says "the repertoire size sets how many distinguishable labels exist".
+ANM-094 is a locus where the isoform count rises and the set of distinctions does
+not. The two are reconcilable, since the mite's extra isoforms differ only in the
+constant region, but the chapter's sentence as written is unqualified and the
+counter-example now sits in the same section. This is the same defect as the
+closing question and nobody flagged it.
+
+**4. The honeybee needs Tra2 and the dung beetle does not.** The chapter states
+that Am-Tra2 is required for the female splice of *fem*, demonstrated by
+injection. ANM-086 reports that knocking down *transformer-2* left *doublesex*
+splicing unchanged in both sexes of a dung beetle. That is a genuine
+between-lineage disagreement about one regulator, and its resolution is the
+sample size: ANM-088 puts that arm at three surviving adults out of 41 injected.
+The draft states the disagreement and the three animals in the same paragraph.
+
+**5. `#sec-one-lab` says a corpus search for independent tests "found one primary
+study from another group".** The mite paper is now cited in the chapter and shares
+eight name strings with the splicing-bias paper, including its last author. The
+sentence stays true only because the mite section says so explicitly. If anyone
+later trims that disclosure, `#sec-one-lab` becomes wrong.
+
+**6. The first-draft callout's abstract count and its preprint sentence.** The
+callout says thirty-eight sources were read as abstracts and that several Dscam1
+records are anchored on preprints. This half adds one abstract-only cited source,
+`beetlehorns2012doublesexdiversification`, and one number reachable only in a
+preprint, the dung-beetle sample sizes on the `mitchell2025dungbeetlesexcascade`
+bibkey. The bucket A draft adds three abstract-only sources and one preprint and
+leaves the count as `NN`. The number is left for whoever lands both halves; it is
+not guessed here. The preprint sentence needs widening past Dscam1 either way.
+
+**7. The PKM lesson applies to two of the new results and should not be
+undercut.** The chapter's lesson from PKM is that forcing an isoform ratio in
+culture does not establish the job the ratio does naturally. ANM-094 is measured
+in a heterologous insect cell line and ANM-104 in a reporter in cultured fly
+cells, and the draft says so in both places. The turtle has the mirror
+deficiency: a natural correlation with nothing forced. Neither new section may be
+written as settling what happens in the animal, and both are written not to.
+
+**8. "A repertoire can be both redundant in expression and non-redundant in
+function", at the end of the fruitless section.** ANM-083 is an isoform-specific
+knockdown where redundancy is one of two readings its authors cannot separate.
+Not a contradiction, but the chapter asserts the generalisation more confidently
+than the new record supports, and the two now sit in the same chapter.
+:::
+
+::: {.callout-note}
+## Merge collisions with the bucket A draft
+
+`research/drafts/ch02-animal-tree-2026-12-12.qmd` was written the same day from
+the other half of the same handback. Two of its destinations are also mine.
+
+**The closing paragraph.** Both drafts add material immediately after "whether
+the mix changing is what did the work". The bucket A paragraph opens "That
+distinction has an evolutionary counterpart", which refers back to the
+mix-versus-amount distinction. If my three sentences land between that sentence
+and their paragraph, their "That distinction" can be misread as pointing at my
+count-versus-repertoire distinction. Recommended landing: my three sentences
+close the existing paragraph, their paragraph follows as its own paragraph, and
+their opening phrase becomes "The mix-versus-amount distinction has an
+evolutionary counterpart". I did not edit their draft.
+
+**The first-draft callout.** They rewrote it and left the abstract-only count as
+`NN`. My delta is in contradiction 6 above.
+
+**The heading budget is chapter-wide and shared.** With both halves landed,
+`check_style.py` counts one Wh-opener, which is the existing "How much of this is
+functional". No heading in either draft opens with a Wh-word. The first-word cap
+of three is reached by "Splicing", so this draft renamed one heading off it, and
+by "One", so this draft renamed a second. A third writer must check both drafts
+before adding a heading that opens with "Splicing", "One", "Two", "Three",
+"Recoding" or "Dscam1".
+:::
