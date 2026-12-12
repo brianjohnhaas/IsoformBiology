@@ -1224,3 +1224,92 @@ book's own voice what two author lists share. Chapter 10 has eleven and they
 work. The facts themselves are already written down, in notes, where nothing can
 cite them. **A byline pass that writes its findings into notes has not finished
 the job**, and one did exactly that for chapter 1 on 2026-12-05.
+
+## A record written to fix a finding is not a fix until prose cites it
+
+On 2026-12-12 a byline pass wrote 35 records for chapter 1 in the morning. By
+evening, three of them had never been cited: FND-342, FND-345 and FND-357. The
+three sites still carrying no disclosure were exactly the three those records
+were written for. Nobody had failed at anything; the pass ended, the writing
+pass started from a review's finding list, and three findings whose records
+existed were not on the list in a form that matched.
+
+**Close the loop by id, not by finding.** After a promotion or byline pass,
+list the new ids, grep the chapters for each, and treat an id cited nowhere as
+unfinished work. `scripts/uncited_records.py` does this across the whole book.
+
+One further trap in that pass: **the review's description of a fix can be wider
+than the record's licence.** The chapter 1 review said a benchmark was "not
+independent of the tools in it"; FND-342's own note says that is not what it
+licenses, because the benchmark names the tool in question once, as an
+alternative approach, and not among the six it ranks. Write the prose from the
+claim, never from the review's paraphrase of it.
+
+## Nothing in this repository could see a chapter two research passes out of date
+
+Chapter 2's prose was last written 2026-11-22. Two research passes landed
+2026-12-05, adding 70 records. On 2026-12-12 a reviewer reading the chapter end
+to end found that **none of the 70 was cited anywhere**, a contiguous block
+`ANM-036` to `ANM-105`. Three weeks, and no gate, no script and no index could
+have told anyone.
+
+The reason is structural and worth stating: **every gate here checks that what
+the prose says is supported by a record, and none checked that what the records
+support has been said.** The ten gates are all one-directional.
+
+`scripts/uncited_records.py` now reports the other direction. It prints
+contiguous id runs rather than a flat list, because the run is the signal: an
+unbroken block means one pass that no writer has seen, which is a writing job,
+while scattered singletons mean ordinary unused material, which is a triage
+job. Chapter 7 has 35 of the second kind and chapter 2 had 70 of the first.
+Bibkeys are collected across every chapter rather than per chapter, because a
+record's source may legitimately be cited from elsewhere, and scoping it per
+chapter reported dozens of false positives.
+
+`scripts/accounting_candidates.py` is the same shape for chapter 13:
+`check_accounting.py` verifies every row that is present and cannot see a row
+that ought to exist and does not. Six belonged in the tables after chapters 10
+and 11 were rebuilt.
+
+## Prose written from records needs its own review, and one hour is enough
+
+The chapter 1 disclosures written on 2026-12-12 were audited the same afternoon,
+a few hours after they were committed. The audit found a wrong count ("seven of
+the twelve bounds", where the cohort paper supplies six, because the counting
+script split the section on bold leads and the last piece swallowed a paragraph
+that is not a bound), a wrong referent, a note's wording placed behind a
+citation, and three sentences asserting of a whole what held of a part.
+
+Every one of those is **a smaller version of the defect the paragraph was
+written to fix**. "The map and the method behind it are one group's" over five
+of thirty-nine names is the same move as the benchmark presented as an outside
+verdict. The lesson is not that the writing was careless. It is that prose about
+the standing of evidence is the hardest prose in this book to get right, and the
+writer is the worst reader of it.
+
+**Dispatch the audit in the same session as the writing.** It cost one agent and
+it found six defects in nine paragraphs.
+
+## A disclosure naming one of two reads as a partial disclosure
+
+Chapter 5 named LRAA and disclosed that the book's director is an author of it.
+The same name stands second on the author list of the reference-free assembler
+the chapter also describes, and that went undisclosed. The research file's own
+lead had already named the problem in those words.
+
+The repair keeps the distinction the records insist on: what this project
+records is that its director is an author of one method, and what the two author
+lists establish is that they carry the same name. Those are different strengths
+of evidence and the callout now states each as what it is.
+
+## Do not `git add -A` while agents are writing into the repository
+
+On 2026-12-12 five agents were writing hand-backs and merge blocks under
+`research/reviews/` while the orchestrator committed a chapter change with `git
+add -A`. The commit swept up four agents' half-finished files under a message
+about something else. Nothing was lost, and nothing was corrupted, but the
+history says the wrong thing in that commit and a reader cannot tell which
+version of those files was committed.
+
+**Name the paths.** `git add chapters/01-foundations.qmd research/01-foundations.yml`
+is two more seconds and it cannot do this.
