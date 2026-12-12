@@ -71,11 +71,13 @@ of charge states, so its signal-to-noise ratio falls sharply in a complex sample
 That ceiling is not absolute, and the exception shows what it depends on. In
 single muscle fibres dissected from rats, proteoforms above 200 kDa were
 resolved, including myosin heavy chain at about 223 kDa, well enough to classify
-each fibre by type [@melby2023singlemuscle]. The two studies differ in more than one way.
-One sample was a complex human lysate and the other a single fibre from another
-species, and the lower ceiling is reported as a property of the instrument used
-rather than of the molecules [@mccool2022topdown]. Which of those differences
-sets the window is not settled by anything read for this book.
+each fibre by type [@melby2023singlemuscle]. The two studies differ in three ways. One
+sample was a complex human lysate and the other a single fibre from another
+species. They also ran on different instruments from different makers: a Thermo
+Q-Exactive HF for the survey that stopped at 30 kDa [@mccool2022topdown],
+against a Bruker maXis II quadrupole time-of-flight for the single fibres
+[@melby2023singlemuscle]. Which of the three sets the window is not settled by
+anything read for this book.
 
 Depth at this resolution is bought with instrument time, and the price has been
 reported. Obtaining 13,975 proteoforms from 2,720 proteins in human Caco-2 cells
@@ -129,9 +131,13 @@ A named drug target shows how complete that failure can be. A targeted assay
 using isotope-labelled whole-protein standards measured about 290,000 Ras copies
 per cell in a colorectal line. It returned no signal for the KRAS4A-specific
 peptide at endogenous levels. Those authors read that as KRAS being almost
-entirely KRAS4B in those cells [@mageean2015rasisoform]. No limit of detection
-is stated for that peptide, so nothing here separates a genuine absence from an
-assay floor. The gene is abundant, the assay was targeted, and one of its two
+entirely KRAS4B in those cells [@mageean2015rasisoform]. Their reason is not an assay
+limit but a transcript one: the paper says the most likely explanation is that
+the line carries little or no message for that form, citing a tissue survey
+whose printed authors include none of its own [@mageean2015rasisoform]. No limit
+of detection for that peptide appears anywhere in the main text held here, so
+nothing separates a genuine absence from an assay floor
+[@mageean2015rasisoform]. The gene is abundant, the assay was targeted, and one of its two
 forms did not appear.
 
 ### Prediction aimed at the instrument
@@ -151,9 +157,14 @@ long-read-derived ones, for the 6,653 genes where transcript sampling was
 confident. Run against Jurkat spectra, that changed 3,199 protein groups. In 673
 of those, 21 per cent, the identification became more specific about which
 isoform was present [@miller2022longreadproteogenomics]. Both results point the
-same way, and they are also one laboratory's. The author lists this project
-records for the two papers end on the same name and share two others, read from
-metadata rather than from either document. Both are the protein-side return on
+same way, and one document establishes that they are one laboratory's. The
+targeted paper above prints its own nine-name byline and, in its own reference
+list, the complete author lists of both long-read papers, sixteen names and ten
+[@korchak2024isprm]. All three end on the same name, and two further people
+stand on all three [@korchak2024isprm]. That paper also names the laboratory
+rather than leaving it to a match of names: it says the tool it used to call
+novel isoforms was developed in the Sheynkman laboratory, and records the study's
+grant as held by the same person [@korchak2024isprm]. Both are the protein-side return on
 @sec-three-axes, and neither is corroboration of the other from elsewhere.
 
 What the resulting numbers look like for one important gene is sobering. The
@@ -193,6 +204,11 @@ built from bulk runs [@kanchustambham2026snpims]. Spatial measurement sits at a
 similar depth. Imaging of human kidney detected about 400 proteoforms below 70
 kDa at better than 80-micrometre resolution, and named 169 of them from a
 precompiled list of roughly 1,000 candidates [@su2022pims].
+
+Those two results also carry four of the same people. The single-nucleus survey
+prints twelve names and the tissue-imaging paper seventeen, each ending on the
+same name, and four people stand on both [@kanchustambham2026snpims]. Both
+bylines were read in their own documents.
 
 Both work by matching against a list made elsewhere, which is the honest answer
 to whether single-cell proteoform biology is available. The throughput exists and
@@ -469,7 +485,12 @@ therapy and left it standing for another.
 
 The splicing step can be pushed back the other way. A vivo-morpholino aimed at
 the junction between intron 2 and exon 3a shifted transcripts away from V1 and
-V2 and toward V3 and V4 in three B-cell lines, and raised CD20 protein. Knockout cells re-supplied with
+V2 and toward V3 and V4 in three B-cell lines, and raised CD20 protein. The
+control for that experiment was not inert either. An oligomer carrying the same
+sequence reversed raised
+the V4 message and CD20 protein by itself, so the treated samples were
+normalised to it before any shift was read, and the shift survived that
+normalisation [@ang2023cd20utr]. Knockout cells re-supplied with
 an intron-free V3 cassette regained rituximab sensitivity and stopped
 responding to the morpholino, which ties the effect to splicing rather than to
 anything else the oligomer does [@ang2023cd20utr].
@@ -588,6 +609,14 @@ engineered colon adenocarcinoma tumours, a mixture in which only one cell in a
 hundred expressed the soluble form was already resistant, the rest expressing
 normal membrane protein [@gong2019spdl1]. A resistance mechanism that works at
 one per cent of cells does not need to sweep a tumour.
+
+Losing the anchor is not by itself enough to make a decoy, which the same paper
+shows. A third truncated form of the gene also lacks the transmembrane region,
+yet it was barely detectable in culture supernatant where the two forms from the
+relapsed tumours were strongly detected [@gong2019spdl1]. It had lost three of
+the four glycosylation sites outside the cell, and was neither stable nor
+secreted in half-life and pulse-chase assays [@gong2019spdl1]. So the route to
+resistance needs more than the absence of a membrane domain.
 
 Not every anchorless form comes from splicing, which bounds the generalisation.
 A second soluble PD-L1 form is thought to arise when transcription terminates
