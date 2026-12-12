@@ -5,11 +5,13 @@
 
 Of this chapter's sources, many are pre-2000 and are held in this project's
 corpus as abstracts rather than as full text, which bounds what can be claimed
-from them. Every record behind the chapter was read against its cited lines by a
-reviewer who had not written it, and the review changed forty-two of them. Not one was
-an arithmetic error. The corrections were hedges that had hardened, scopes that
-had widened past the source, a reversed direction, and two fields that asserted
-what their own claim denied.
+from them. Every record behind the chapter was read against its cited lines by a reviewer
+who had not written it, and the review changed seventy-three of them. Most of
+those corrections were verbal: hedges that had hardened, scopes that had
+widened past the source, a reversed direction, and at least one field that
+asserted what its own claim denied. Some were not verbal. A few corrected the
+tier a record claimed for its own evidence, or extended a line range so that
+the anchor covered what the claim said, and at least four changed a figure.
 :::
 
 Every claim about alternative splicing has an assay behind it, and the assay
@@ -79,9 +81,10 @@ to find it [@fry2024anomaly].
 ## Sequence fixed the boundaries and left an ambiguity {#sec-sequence-arbiter}
 
 Hybridisation geometry bounded a region and sequencing named positions inside
-it. At the adenovirus E4 locus the 5' termini were resolved to nucleotides
-325, 326, 327 and 329. Microscopy and S1-nuclease gel mapping had been able to
-map that region only as the message's 5' end [@hashimoto1981termini].
+it. For one adenovirus 2 early message the 5' termini were resolved to nucleotides
+325, 326, 327 and 329. Those positions lie inside the region that electron
+microscopy and S1-nuclease gel mapping had mapped as the message's 5' end
+[@hashimoto1981termini].
 
 Sequencing also settled less than the sharp version of this story suggests.
 The authors who sequenced the ovalbumin splice boundaries state that
@@ -208,13 +211,12 @@ were present in normal pituitaries [@denoto1981growthhormone]. The phrase
 account, for families of messages sharing their 5' and 3' ends
 [@broker1981visualization]. Those are the earliest uses located here, under
 searches of abstract text, so an earlier use inside a paper's body would not
-have surfaced. By 1987 a paper could open on a definition rather than an
-introduction. That one called the process ubiquitous and described single
-genes encoding multiple protein isoforms [@breitbart1987transfactors]. Two
-years later the asymmetry was stated plainly. A good deal of information was
-accumulating about constitutive splicing, and very little was known about
-alternative RNA processing in complex transcription units
-[@emeson1989spliceacceptor].
+have surfaced. One 1987 paper opens on a definition rather than an introduction of the term.
+It called the process ubiquitous and described single genes encoding multiple
+protein isoforms [@breitbart1987transfactors]. Two years later one group
+stated the asymmetry plainly. Information about constitutive splicing had been
+increasing, and very little was known about alternative RNA processing in
+complex transcription units [@emeson1989spliceacceptor].
 
 ## RT-PCR and one locus at a time {#sec-low-throughput}
 
@@ -573,9 +575,9 @@ Conservation was offered as the arbiter, and its yield was low. Combining mRNA
 and EST evidence with whole-genome alignment found at least one event
 conserved in both the human and mouse transcriptome at 1,964 of 19,156 loci,
 10 per cent. Those authors call that a lower bound [@sugnet2003humanmouse].
-The statistical and conservation filters broadly agreed. Variants surviving
-the five-per-cent selection were conserved in mouse ESTs and validated against
-GenBank mRNAs at significantly higher rates than the rest [@kan2002selecting].
+The statistical and conservation filters broadly agreed. Variants surviving the five-per-cent selection showed a significantly higher
+rate of conservation in mouse ESTs and of validation against GenBank mRNAs,
+against a comparison group the cited line does not name [@kan2002selecting].
 
 The filter's own chance pass rate was then measured. Random intronic regions
 bounded by canonical dinucleotides were taken as pseudoexons and run through
@@ -765,8 +767,8 @@ gave false-positive rates of 0.063 and 0.057 under linear response. They rose
 to 0.165 and 0.194 once a logistic response spanning the array's dynamic range
 was imposed. A rank-based alternative gave 0.000 to 0.010
 [@gelfond2011rankchange]. The same confounding then appeared on real data from
-a different platform. The evidence that test reported rose with a gene's
-estimated fold change, while the rank-based method's did not
+a different platform. The evidence that test reported rose with a gene's estimated fold change,
+while the rank-based method's showed little dependency on it
 [@gelfond2011rankchange].
 
 Head to head, the methods separate mainly by how many exons of a gene are
@@ -876,9 +878,10 @@ variation than poly(A)-selected ones for transcripts above 5 kilobases
 [@natrajgayathri2026polya]. On four muscle biopsies split between the two
 protocols, the poly(A)-selected libraries missed many of the novel and cryptic
 events in one long gene. The depleted libraries of the same patients reported
-them [@natrajgayathri2026polya]. Measured directly on reconstruction accuracy,
-the same in vitro transcribed RNA gave different accuracy under the two
-routes, with poly(A) selection worse across every algorithm tested
+them [@natrajgayathri2026polya]. Measured directly on reconstruction accuracy, the same in vitro transcribed
+RNA gave different accuracy under the two routes. In those authors' own words
+poly(A) selection apparently caused more problems across the board than
+Ribo-Zero, and the cited line gives no breakdown by algorithm
 [@hayer2015benchmark].
 
 Three more preparation choices leave signatures in the data. Random-hexamer
@@ -917,13 +920,14 @@ earlier work. That was to quantify genes without allocating reads among
 alternative isoforms, while still reporting evidence that several forms were
 co-expressed [@trapnell2010transcript].
 
-Before any of that, a read has to be placed. A community assessment of spliced
-alignment ran 26 protocols from nine development teams, with two further
-versions added by the assessors themselves. The input was 76-nucleotide
-paired-end data from a human cell line, mouse brain and two simulated
-transcriptomes [@engstrom2013systematic]. On identical input, yield ranged
-from 68.4 to 95.1 per cent of read pairs, mean 91.5 with a standard deviation
-of 5.4 [@engstrom2013systematic]. A program that truncates a read end rather
+Before any of that, a read has to be placed. A community assessment of spliced alignment ran 26 protocols over the same
+data: 76-nucleotide paired-end reads from a human cell line, mouse brain and
+two simulated transcriptomes. Nine development teams contributed alignments
+and the assessors added two versions of one program themselves, so not all 26
+came from the nine teams [@engstrom2013systematic]. Yield ranged from 68.4 to
+95.1 per cent of read pairs, mean 91.5 with a standard deviation of 5.4,
+averaged over six samples of which a subset was not processed by two of the
+protocols [@engstrom2013systematic]. A program that truncates a read end rather
 than failing on it places more of the library, at the cost of placing it
 partially. The program that does not truncate had a lower yield for that
 reason [@engstrom2013systematic].
