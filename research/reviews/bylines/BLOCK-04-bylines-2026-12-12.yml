@@ -1,0 +1,699 @@
+area: byline and independence records, 04-technology-arc
+researcher: ch04-byline-pass 2026-12-12
+date: '2026-12-12'
+corpus: paperclip, read 2026-12-12
+note: 'Full records, not note patches: every entry carries id, claim, topic, source, evidence, confidence
+  and note, so merge_blocks.py adds each as a new record above the current maximum TECH-300 and touches
+  nothing already in research/04-technology-arc.yml. Each one promotes an independence relation that until
+  now lived only in a record''s note, where it was uncitable, and which the chapter 4 prose review listed
+  as a severity-2 finding. ELEVEN RECORDS COVER SEVEN OF THE EIGHT SEVERITY-2 FINDINGS. Every quote is
+  sliced from the cited line read with paperclip cat, never retyped, and every ordinal and count is re-derived
+  from the dumped line. Where one document carries both sides of a relation, its own byline, its own reference
+  entry or its own first-person sentence is the anchor. FOUR RECORDS CITE A DOCUMENT THAT IS NEITHER OF
+  THE TWO COMPARED PAPERS — TECH-306, TECH-309, TECH-310 and TECH-311 — because for those pairs both compared
+  papers are held in this corpus as abstracts with no byline of their own, and a later paper''s reference
+  list prints both author lists in full. That is a better anchor than two Crossref metadata halves and
+  it adds four bibkeys the chapter does not otherwise use: foissac2005integratingsplicing, picardi2009easycluster,
+  abebrese2017shortintrons and albaqami2018plantextractassay. No record in this block rests on metadata
+  alone. SEVEN NOTES ARE CORRECTED OR NARROWED: TECH-190 and TECH-191 (the overlap is not metadata-only,
+  a document prints both lists), TECH-192 (what L30 says about Sim4 and Spidey), TECH-198 (its cited line
+  carries none of the three quote kinds and does not say its authors built the system), TECH-295 (the
+  other paper is cited twice, not once), TECH-157 and TECH-158 (''group'' and ''laboratory'' are this
+  project''s reading of printed names). FOUR NOTES ARE VERIFIED AS STATED and needed no change: TECH-169,
+  TECH-161, TECH-215 and TECH-110. ONE UNCORRECTED NOTE FOUND ON A RECORD NO FINDING NAMED: TECH-123 still
+  calls TECH-125 ''an independent replication'', which the 2026-11-23 review removed from TECH-125 itself;
+  see TECH-311. Five records share a cited line with an existing record, declare it and quote a span that
+  does not overlap; the reciprocal declaration is owed on TECH-169, TECH-190 and TECH-191.'
+claims:
+- id: TECH-301
+  claim: "The six-program spliced-alignment comparison the chapter draws its false-terminal-exon\n   \
+    \ spread from is published in the paper of one of the six programs. The document states in\n    the\
+    \ first person that these authors developed the tool called Splign, its own four-name\n    byline\
+    \ stands above that statement, and it says separately that for every input sequence\n    the authors\
+    \ gave two of the other five programs, Sim4 and Spidey, only the genomic\n    scaffolds on which Splign\
+    \ had already reported at least a partial alignment, because\n    those two require genomic sequence\
+    \ supplied from outside and running them on whole human\n    chromosomes would often make them crash.\n"
+  topic: the six-program aligner benchmark is published by one of the six, and two rivals were run on
+    input the publishing program selected
+  source:
+    doc_id: PMC2440734
+    title: 'Splign: algorithms for computing spliced alignments with identification of paralogs'
+    authors: Kapustin, Y.; Souvorov, A.; Tatusova, T.; Lipman, D.
+    journal: Biology Direct
+    year: 2008
+    doi: 10.1186/1745-6150-3-20
+    bibkey: kapustin2008splign
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L17,L30
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC2440734#L3,L17,L30
+    quote: We developed a tool called Splign for accurate and fast alignment of spliced cDNA sequences
+      against their genomic counterparts.
+  confidence: high
+  note: 'tier: who wrote the paper, or what it says about its own tool, read from the document''s own
+    lines. THE QUOTE IS ONE OF THREE UNUSUAL KINDS, named per record below: a byline, a reference-list
+    entry, or the document''s own first-person sentence about its own method. Each is the right anchor
+    here, on the precedent of VAR-037, VAR-038 and VAR-275 to VAR-278 in 10-variants-qtl.yml, PRO-390
+    in 11-transcript-to-protein.yml and FND-340 to FND-359 in 01-foundations.yml: the claim is about authorship
+    or about a paper''s interest in its own tool, and those lines are where a document records them. Matching
+    is on distinctive names as the lines print them, and every ordinal and count in this record was re-derived
+    from the dumped line rather than carried from the note it replaces. No document in this corpus maps
+    an individual author to an individual affiliation line, so reading one name string as one person,
+    and a repeated name as one laboratory, is this project''s inference and not either document''s statement.
+    THIS RECORD''S QUOTE IS THE DOCUMENT''S OWN FIRST-PERSON SENTENCE ABOUT ITS OWN METHOD, at L17; L3
+    is the byline, read whole, and gives four names, Yuri Kapustin, Alexander Souvorov, Tatiana Tatusova
+    and David Lipman; L30, read whole, carries the scaffold arrangement and the crash statement. Promoted
+    out of TECH-192''s and TECH-202''s notes, which say the comparison was run by the authors of Splign,
+    one of the six, which makes it interested, and that two of the programs were handicapped by the test
+    design. The self-publication half is now document-established three times over: L17 says ''We developed
+    a tool called Splign'', L8 says ''We describe a set of algorithms behind a tool called Splign'', and
+    L21, which TECH-192 cites and quotes, says ''we compared it with five other spliced alignment programs''.
+    IT NARROWS TECH-192''S NOTE on the two handicapped programs. That note says Sim4 and Spidey ''cannot
+    align against a whole genome and often crashed on full-length human chromosomes''. What L30 actually
+    says is that four of the programs are able to align a cDNA against the whole genome, that Sim4 and
+    Spidey ''require externally specified genomic sequence'', and that running these two on full-length
+    human chromosomes ''will often cause them to crash'' — a statement about what would happen, not a
+    report of crashes observed in this run, and an inability to take a whole genome as input rather than
+    an inability to align against one. The claim is written to the document''s weaker form. ''Handicapped''
+    and ''interested'' are kind 3, this project''s judgement, and stay out of the claim. TECH-202''s note
+    also calls Splign ''the best-performing program'': that ranking is this document''s own self-report
+    at L37, L72 and L99, where it says Splign aligned more sequences than any other tool at the higher
+    identity levels, so it is not an independent ranking and the chapter should not present it as one.
+    WHAT THIS LICENSES is a sentence disclosing that the aligner spread the chapter quotes comes from
+    the publishing program''s own benchmark, and that two of the compared programs were given input the
+    publishing program had chosen. Use with TECH-192, TECH-193 and TECH-202. No record cites L3, L17 or
+    L30 of this document: TECH-192 cites L21, TECH-193 cites L6 and L8, TECH-202 cites L32 to L36, so
+    this record shares no anchor with any of them. WRITTEN 2026-12-12 by the chapter 4 byline pass, because
+    the independence fact this record states lived only in a note, and a note is not citable, so no writer
+    working from the digest could use it and the chapter 4 prose review found the prose either omitting
+    it or contradicting it. The judgement that an overlap makes two results something other than independent
+    lines of evidence is kind 3, this project''s own, for the chapter to state in its own voice or not
+    write; this claim stops at the printed names, their positions and the document''s own statements about
+    its own tool or data.'
+- id: TECH-302
+  claim: "The 2009 paper arguing that conservation between two close species may not be enough to\n  \
+    \  call an exon functional shares two of its three authors with the 1999 EST analysis that\n    produced\
+    \ the chapter's 35-per-cent figure, and one document prints both lists. Its own\n    byline reads\
+    \ Nurtdinov, Mironov and Gelfand, three names, and its own reference list gives\n    the 1999 analysis\
+    \ as Mironov AA, Fickett JW and Gelfand MS in Genome Research, also three.\n    Mironov stands second\
+    \ on the 2009 list and first on the 1999 one, Gelfand stands last on\n    both, and only the remaining\
+    \ name differs.\n"
+  topic: the first genome-scale EST estimate and the critique of conservation filtering, two of three
+    names shared, both lists printed in one document
+  source:
+    doc_id: PMC2711938
+    title: Rodent-specific alternative exons are more frequent in rapidly evolving genes and in paralogs
+    authors: Nurtdinov, R. N.; Mironov, A. A.; Gelfand, M. S.
+    journal: BMC Evolutionary Biology
+    year: 2009
+    doi: 10.1186/1471-2148-9-142
+    bibkey: nurtdinov2009rodentexons
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L86
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC2711938#L3,L86
+    quote: Mironov AA Fickett JW Gelfand MS Frequent alternative splicing of human genes Genome Res 1999
+  confidence: high
+  note: 'tier: who wrote the paper, or what it says about its own tool, read from the document''s own
+    lines. THE QUOTE IS ONE OF THREE UNUSUAL KINDS, named per record below: a byline, a reference-list
+    entry, or the document''s own first-person sentence about its own method. Each is the right anchor
+    here, on the precedent of VAR-037, VAR-038 and VAR-275 to VAR-278 in 10-variants-qtl.yml, PRO-390
+    in 11-transcript-to-protein.yml and FND-340 to FND-359 in 01-foundations.yml: the claim is about authorship
+    or about a paper''s interest in its own tool, and those lines are where a document records them. Matching
+    is on distinctive names as the lines print them, and every ordinal and count in this record was re-derived
+    from the dumped line rather than carried from the note it replaces. No document in this corpus maps
+    an individual author to an individual affiliation line, so reading one name string as one person,
+    and a repeated name as one laboratory, is this project''s inference and not either document''s statement.
+    THIS RECORD''S QUOTE IS A REFERENCE-LIST ENTRY, this document''s reference 31 at L86, and the other
+    half of the comparison is this document''s own byline at L3. Both were read whole and the ordinals
+    counted off the dumped lines: L3 gives Ramil N Nurtdinov, Andrey A Mironov, Mikhail S Gelfand, and
+    L86 gives Mironov AA, Fickett JW, Gelfand MS with the DOI 10.1101/gr.9.12.1288, which is the DOI in
+    TECH-010''s source block, so the entry is the chapter''s 35-per-cent paper and not another paper of
+    the same group. Promoted out of TECH-215''s note, which says Mironov and Gelfand are authors here
+    and also authors of the 1999 analysis that produced the chapter''s 35 per cent figure, so the first
+    genome-scale EST estimate and this critique of conservation filtering are not independent. VERIFIED
+    AS STATED: the note names no ordinal and no count, and the two names it names are the two that recur.
+    What it does not say, and what the claim therefore adds, is that Gelfand is last on both lists, which
+    is the stronger form of the overlap. The note''s own conclusion, that the two are ''not independent'',
+    is kind 3 and stays where it is. WHAT THIS LICENSES is a sentence in the chapter''s prevalence series
+    disclosing that the 1999 estimate and the 2009 critique of the filter share two authors including
+    their last. Use with TECH-010, TECH-213, TECH-214 and TECH-215, whose own note already says all three
+    2009 records come from one group. No record cites L3 or L86 of this document: TECH-213 cites L28,
+    TECH-214 cites L18 and TECH-215 cites L32 and L43. WRITTEN 2026-12-12 by the chapter 4 byline pass,
+    because the independence fact this record states lived only in a note, and a note is not citable,
+    so no writer working from the digest could use it and the chapter 4 prose review found the prose either
+    omitting it or contradicting it. The judgement that an overlap makes two results something other than
+    independent lines of evidence is kind 3, this project''s own, for the chapter to state in its own
+    voice or not write; this claim stops at the printed names, their positions and the document''s own
+    statements about its own tool or data.'
+- id: TECH-303
+  claim: "The single-molecule splicing paper does not report the correlation between the splice\n    choices\
+    \ made at separate sites as its own finding. The sentence that states it carries two\n    citations,\
+    \ and the paper's own reference list resolves them to two earlier papers on one\n    calcium-channel\
+    \ gene, printing the first as three names, Emerick M, Parmigiani G and\n    Agnew W, and the second\
+    \ as seven, beginning Emerick MC and ending Agnew WS. None of those\n    names stands on this paper's\
+    \ own byline, which is eight names long and begins Conze.\n"
+  topic: the correlation of splice choices is attributed by the single-molecule paper to two cited papers,
+    whose names its own byline does not share
+  source:
+    doc_id: PMC2938221
+    title: Single molecule analysis of combinatorial splicing
+    authors: Conze, T.; Göransson, J.; Razzaghian, H. R.; Ericsson, O.; Öberg, D.; Akusjärvi, G.; Landegren,
+      U.; Nilsson, M.
+    journal: Nucleic Acids Research
+    year: 2010
+    doi: 10.1093/nar/gkq581
+    bibkey: conze2010singlemolecule
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L57,L79,L92
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC2938221#L3,L57,L79,L92
+    quote: Emerick MC Stein R Kunze R McNulty MM Regan MR Hanck DA Agnew WS Profiling the array of Ca(v)3.1
+      variants
+  confidence: high
+  note: 'tier: who wrote the paper, or what it says about its own tool, read from the document''s own
+    lines. THE QUOTE IS ONE OF THREE UNUSUAL KINDS, named per record below: a byline, a reference-list
+    entry, or the document''s own first-person sentence about its own method. Each is the right anchor
+    here, on the precedent of VAR-037, VAR-038 and VAR-275 to VAR-278 in 10-variants-qtl.yml, PRO-390
+    in 11-transcript-to-protein.yml and FND-340 to FND-359 in 01-foundations.yml: the claim is about authorship
+    or about a paper''s interest in its own tool, and those lines are where a document records them. Matching
+    is on distinctive names as the lines print them, and every ordinal and count in this record was re-derived
+    from the dumped line rather than carried from the note it replaces. No document in this corpus maps
+    an individual author to an individual affiliation line, so reading one name string as one person,
+    and a repeated name as one laboratory, is this project''s inference and not either document''s statement.
+    THIS RECORD''S QUOTE IS A REFERENCE-LIST ENTRY, this document''s reference 22 at L92. The other three
+    cited lines were read whole: L3 is this document''s own byline and gives eight names, Tim Conze, Jenny
+    Göransson, Hamid Reza Razzaghian, Olle Ericsson, Daniel Öberg, Göran Akusjärvi, Ulf Landegren and
+    Mats Nilsson; L57 is the sentence that states the correlation and ends on the citation pair ''(9,22)'';
+    L79 is reference 9. Promoted out of TECH-169''s note, which says the correlation is not this paper''s
+    own result, that the line carries two citations which the reference list at L79 and L92 resolves to
+    the two Agnew-group papers, and that the chapter must attribute it that way. VERIFIED AS STATED, down
+    to both line numbers: L79 prints the 2007 paper with the DOI 10.1186/1471-2105-8-16 and the PMCID
+    PMC1785386, which is TECH-158 to TECH-161''s source document, and L92 prints the 2006 paper with the
+    DOI 10.1002/prot.20877, which is TECH-157''s. Nothing in that note needed correcting. The byline disjointness
+    is new here and is the part the chapter''s sentence turns on: the chapter currently presents the correlation
+    as what ''the authors of a single-molecule assay note'', and these authors share no name with either
+    paper they are citing for it, so the attribution is reporting and not agreement between two groups.
+    WHAT THIS LICENSES is a sentence attributing the correlation to the two cited papers rather than to
+    the single-molecule assay, while saying the single-molecule authors are a separate set of people reporting
+    it. Use with TECH-157, TECH-158, TECH-161, TECH-169 and TECH-304. SHARED ANCHOR DECLARATION: TECH-169
+    also cites L57 of this document and quotes a span of L57; this record quotes a span of L92, so the
+    spans do not overlap and the findings differ. TECH-169 should be amended to declare this record on
+    its side. TECH-009 cites L11 and TECH-170 cites L61; no record cites L3, L79 or L92. WRITTEN 2026-12-12
+    by the chapter 4 byline pass, because the independence fact this record states lived only in a note,
+    and a note is not citable, so no writer working from the digest could use it and the chapter 4 prose
+    review found the prose either omitting it or contradicting it. The judgement that an overlap makes
+    two results something other than independent lines of evidence is kind 3, this project''s own, for
+    the chapter to state in its own voice or not write; this claim stops at the printed names, their positions
+    and the document''s own statements about its own tool or data.'
+- id: TECH-304
+  claim: "The three papers the chapter uses for the joint distribution of splice choices at one\n    calcium-channel\
+    \ gene share two name strings as one of those three papers prints them. The\n    2007 multivariate-analysis\
+    \ paper's own byline reads Emerick, Parmigiani and Agnew; its own\n    reference list prints the 2006\
+    \ variant survey as a seven-name entry beginning Emerick MC\n    and ending Agnew WS, and the 2000\
+    \ full-length cDNA-library methods paper as three names,\n    Regan MR, Emerick MC and Agnew WS. Emerick\
+    \ and Agnew appear on all three lists as that\n    document prints them, Agnew last on two of the\
+    \ three, and Parmigiani on the 2007 list\n    alone.\n"
+  topic: the three single-gene transcriptome papers, their two shared name strings and their positions,
+    printed inside one of the three
+  source:
+    doc_id: PMC1785386
+    title: Multivariate Analysis and Visualization of Splicing Correlations in Single-Gene Transcriptomes
+    authors: Emerick, M. C.; Parmigiani, G.; Agnew, W. S.
+    journal: BMC Bioinformatics
+    year: 2007
+    doi: 10.1186/1471-2105-8-16
+    bibkey: emerick2007correlations
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L120,L130
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC1785386#L3,L120,L130
+    quote: 'Regan MR Emerick MC Agnew WS Full-length single-gene cDNA libraries: Applications in splice
+      variant analysis Anal Biochem 2000'
+  confidence: high
+  note: 'tier: who wrote the paper, or what it says about its own tool, read from the document''s own
+    lines. THE QUOTE IS ONE OF THREE UNUSUAL KINDS, named per record below: a byline, a reference-list
+    entry, or the document''s own first-person sentence about its own method. Each is the right anchor
+    here, on the precedent of VAR-037, VAR-038 and VAR-275 to VAR-278 in 10-variants-qtl.yml, PRO-390
+    in 11-transcript-to-protein.yml and FND-340 to FND-359 in 01-foundations.yml: the claim is about authorship
+    or about a paper''s interest in its own tool, and those lines are where a document records them. Matching
+    is on distinctive names as the lines print them, and every ordinal and count in this record was re-derived
+    from the dumped line rather than carried from the note it replaces. No document in this corpus maps
+    an individual author to an individual affiliation line, so reading one name string as one person,
+    and a repeated name as one laboratory, is this project''s inference and not either document''s statement.
+    THIS RECORD''S QUOTE IS A REFERENCE-LIST ENTRY, this document''s reference 18 at L130. All three cited
+    lines were read whole: L3 gives Mark C Emerick, Giovanni Parmigiani and William S Agnew, three names;
+    L120 is reference 8 and prints Emerick MC, Stein R, Kunze R, McNulty MM, Regan MR, Hanck DA, Agnew
+    WS, seven names, with the DOI 10.1002/prot.20877, which is TECH-157''s source; L130 prints the DOI
+    10.1006/abio.2000.4819, which is TECH-167''s and TECH-168''s source. So one document establishes the
+    whole chain, and the chain did not have to be inferred from one pair at a time. Promoted out of TECH-157''s
+    note, which says three papers in this file come from the Agnew group and must not be treated as independent
+    lines of evidence, naming this document and 143275462, and out of TECH-158''s note, which says ''Same
+    laboratory as TECH-157''. VERIFIED AS TO THE PAPERS AND THE NAMES: the three documents TECH-157''s
+    note names are the three the reference entries resolve to, by DOI. IT NARROWS BOTH NOTES ON ''group''
+    AND ''laboratory'': what the document prints is two recurring name strings and their positions, and
+    nothing in this corpus maps an author to an affiliation line for these papers, so one laboratory is
+    this project''s reading. The claim says name strings and positions only. ONE FURTHER NOTE VERIFIED
+    WHILE HERE, and it needed no change: TECH-161''s note says the near-independence line attributes its
+    observation to three citations resolving at L120, L129 and L131 to these authors'' own earlier paper,
+    a Dscam paper not recorded, and a further paper of the same group. L72, read whole, carries the bracket
+    ''[8,[17],19]''; L120 is reference 8, the 2006 survey; L129 is reference 17 and prints Neves G, Zucker
+    J, Daly M, Chess A, the Dscam paper; L131 is reference 19 and prints Regan MR, Lin DD, Emerick MC,
+    Agnew WS. All three resolve exactly as that note says. WHAT THIS LICENSES is a sentence saying the
+    single-gene combinatorial results come from papers sharing their first and senior names, so they are
+    one line of work rather than three. Use with TECH-157, TECH-158, TECH-161, TECH-167, TECH-168 and
+    TECH-303. No record cites L3, L120 or L130 of this document: TECH-158 cites L24, TECH-159 cites L57
+    and L90, TECH-160 cites L97 and TECH-161 cites L72. WRITTEN 2026-12-12 by the chapter 4 byline pass,
+    because the independence fact this record states lived only in a note, and a note is not citable,
+    so no writer working from the digest could use it and the chapter 4 prose review found the prose either
+    omitting it or contradicting it. The judgement that an overlap makes two results something other than
+    independent lines of evidence is kind 3, this project''s own, for the chapter to state in its own
+    voice or not write; this claim stops at the printed names, their positions and the document''s own
+    statements about its own tool or data.'
+- id: TECH-305
+  claim: "The two short-read tool comparisons the chapter sets side by side share no author, and both\n\
+    \    bylines were read from their own papers rather than from metadata. The event-based\n    comparison\
+    \ carries ten names and begins Muller; the ten-tool evaluation it is set against\n    carries six\
+    \ and begins Mehmood; no name recurs between them. The event-based paper cites\n    the other twice,\
+    \ once inside a three-reference span saying that comparisons between such\n    tools have often been\
+    \ made at the isoform level, and once for a memory result it says\n    confirms its own; its reference\
+    \ entry for that paper prints the first author's name and\n    then stops.\n"
+  topic: the two differential-splicing tool comparisons, disjoint bylines read from both documents, and
+    the two places one cites the other
+  source:
+    doc_id: PMC8236165
+    title: 'Computational comparison of common event-based differential splicing tools: practical considerations
+      for laboratory researchers'
+    authors: Muller, I. B.; Meijers, S.; Kampstra, P.; van Dijk, S.; van Elswijk, M.; Lin, M.; Wojtuszkiewicz,
+      A. M.; Jansen, G.; de Jonge, R.; Cloos, J.
+    journal: BMC Bioinformatics
+    year: 2021
+    doi: 10.1186/s12859-021-04263-9
+    bibkey: muller2021computational
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L21,L66,L117
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8236165#L3,L21,L66,L117
+    quote: Mehmood A, et al. Systematic evaluation of differential splicing tools for RNA-seq studies.
+  confidence: high
+  note: 'tier: who wrote the paper, or what it says about its own tool, read from the document''s own
+    lines. THE QUOTE IS ONE OF THREE UNUSUAL KINDS, named per record below: a byline, a reference-list
+    entry, or the document''s own first-person sentence about its own method. Each is the right anchor
+    here, on the precedent of VAR-037, VAR-038 and VAR-275 to VAR-278 in 10-variants-qtl.yml, PRO-390
+    in 11-transcript-to-protein.yml and FND-340 to FND-359 in 01-foundations.yml: the claim is about authorship
+    or about a paper''s interest in its own tool, and those lines are where a document records them. Matching
+    is on distinctive names as the lines print them, and every ordinal and count in this record was re-derived
+    from the dumped line rather than carried from the note it replaces. No document in this corpus maps
+    an individual author to an individual affiliation line, so reading one name string as one person,
+    and a repeated name as one laboratory, is this project''s inference and not either document''s statement.
+    THIS RECORD''S QUOTE IS A REFERENCE-LIST ENTRY, this document''s reference 18 at L117, which prints
+    ''Mehmood A, et al.'' and no second name, so the entry alone establishes one name of the other list.
+    The disjointness therefore rests on TWO documents, both opened: L3 of this document, read whole, gives
+    Ittai B. Muller, Stijn Meijers, Peter Kampstra, Steven van Dijk, Michel van Elswijk, Marry Lin, Anna
+    M. Wojtuszkiewicz, Gerrit Jansen, Robert de Jonge and Jacqueline Cloos, ten names counted off the
+    line, and L3 of PMC7711265, TECH-294''s source, read whole, gives Arfa Mehmood, Asta Laiho, Mikko
+    S Venäläinen, Aidan J McGlinchey, Ning Wang and Laura L Elo, six. I compared all sixteen and no surname
+    recurs. Promoted out of TECH-295''s note, which says ''No shared authors; these authors cite the Mehmood
+    comparison (L66)''. The disjointness is verified as stated and is now document-established on both
+    sides rather than resting on two Crossref author lists. IT CORRECTS THE PARENTHESIS: L66 is not the
+    only citation site. L21, read whole, cites the span ''[16–18]'' for the statement that comparisons
+    between differential-splicing tools ''were often on the isoform-level, and also lacked in-depth analysis
+    of unbiased output concordance'', and reference 18 is the Mehmood paper, so this document cites it
+    twice and the second use is a criticism of its scope rather than a report of its result. A surname
+    grep cannot see the numeric form, which is why the note had only one site. NO YEAR IS IN THE CLAIM,
+    deliberately: TECH-294''s source block carries year 2020 while PMC7711265''s own L2 prints Briefings
+    in Bioinformatics (2019) and this document''s reference entry prints 2019, so a year in a claim sentence
+    would give the chapter two dates for one work. WHAT THIS LICENSES is a sentence saying the two comparisons
+    are by disjoint sets of people and that the later one read and cited the earlier, which is what makes
+    their different answers a difference of question rather than of camp. It does NOT license the chapter''s
+    ''the one thing both agree on is that retained intron is where everything falls apart'': only one
+    of the two reports an event-class breakdown, and that defect is TECH-294''s and TECH-295''s scopes,
+    not an authorship fact. Use with TECH-294 and TECH-295. No record cites L3, L21, L66 or L117 of this
+    document: TECH-295 cites L41, L78 and L80. WRITTEN 2026-12-12 by the chapter 4 byline pass, because
+    the independence fact this record states lived only in a note, and a note is not citable, so no writer
+    working from the digest could use it and the chapter 4 prose review found the prose either omitting
+    it or contradicting it. The judgement that an overlap makes two results something other than independent
+    lines of evidence is kind 3, this project''s own, for the chapter to state in its own voice or not
+    write; this claim stops at the printed names, their positions and the document''s own statements about
+    its own tool or data.'
+- id: TECH-306
+  claim: "The two spliced-alignment papers the chapter presents as a second and a third approach\n   \
+    \ share two of their three authors, and one later paper's reference list prints both lists\n    side\
+    \ by side: the 2000 paper as Usuka J, Zhu W and Brendel V, the 2004 paper as Brendel V,\n    Xing\
+    \ L and Zhu W. Brendel stands last on the first list and first on the second, Zhu\n    stands second\
+    \ on the first and last on the second, and only the third name differs. The\n    paper printing them\
+    \ shares no name with either.\n"
+  topic: the two spliced aligners' author lists, two of three names shared, printed side by side in a
+    later paper's reference list
+  source:
+    doc_id: PMC550657
+    title: Integrating alternative splicing detection into gene prediction
+    authors: Foissac, S.; Schiex, T.
+    journal: BMC Bioinformatics
+    year: 2005
+    doi: 10.1186/1471-2105-6-25
+    bibkey: foissac2005integratingsplicing
+    metadata_source: corpus meta.json
+  evidence:
+    text_access: full_text
+    lines: L3,L109,L120
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC550657#L3,L109,L120
+    quote: Brendel V Xing L Zhu W Gene structure prediction from consensus spliced alignment of multiple
+      ESTs matching the same genomic locus
+  confidence: high
+  note: 'tier: who wrote the paper, or what it says about its own tool, read from the document''s own
+    lines. THE QUOTE IS ONE OF THREE UNUSUAL KINDS, named per record below: a byline, a reference-list
+    entry, or the document''s own first-person sentence about its own method. Each is the right anchor
+    here, on the precedent of VAR-037, VAR-038 and VAR-275 to VAR-278 in 10-variants-qtl.yml, PRO-390
+    in 11-transcript-to-protein.yml and FND-340 to FND-359 in 01-foundations.yml: the claim is about authorship
+    or about a paper''s interest in its own tool, and those lines are where a document records them. Matching
+    is on distinctive names as the lines print them, and every ordinal and count in this record was re-derived
+    from the dumped line rather than carried from the note it replaces. No document in this corpus maps
+    an individual author to an individual affiliation line, so reading one name string as one person,
+    and a repeated name as one laboratory, is this project''s inference and not either document''s statement.
+    THIS RECORD''S QUOTE IS A REFERENCE-LIST ENTRY, this document''s reference 25 at L120. All three cited
+    lines were read whole. L109 is reference 14 and prints Usuka J, Zhu W, Brendel V with the DOI 10.1093/bioinformatics/16.3.203,
+    which is TECH-190''s source; L120 prints Brendel V, Xing L, Zhu W with the DOI 10.1093/bioinformatics/bth058,
+    which is TECH-191''s; L3 is this document''s own byline and gives two names, Sylvain Foissac and Thomas
+    Schiex, neither of which stands on either entry, so the document printing the comparison is not a
+    party to it. Promoted out of TECH-190''s and TECH-191''s notes. IT CORRECTS THE PROVENANCE BOTH NOTES
+    CLAIM FOR THE OVERLAP. TECH-190''s note ends ''Both lists are Crossref-filled metadata for abstract-only
+    records, so this is a name-string match and no document was opened'', and TECH-191''s ends ''it is
+    Crossref-filled metadata rather than a byline read here''. A document does print both lists, and this
+    is it, so the overlap is no longer metadata-only. The counts and ordinals in those notes are VERIFIED
+    AS STATED against the printed entries: two of three names recur, Brendel third on the 2000 list and
+    first on the 2004 one, Zhu second and last, and the last authors differ, so it is a shared-name relation
+    and not a shared senior author. What remains unestablished by any document is TECH-190''s ''the two
+    are the same group''s work'' and TECH-191''s ''The two are not independent sources'': a reference
+    entry prints names, not groups, and these are kind 3. WHAT THIS LICENSES is a sentence disclosing
+    that the chapter''s second and third aligner are two papers with two authors in common, which is the
+    defect the prose review found: the chapter presents them as three practitioners'' approaches. Use
+    with TECH-190, TECH-191 and TECH-307. This is the first record in this file on this document, so it
+    shares no anchor with anything. WRITTEN 2026-12-12 by the chapter 4 byline pass, because the independence
+    fact this record states lived only in a note, and a note is not citable, so no writer working from
+    the digest could use it and the chapter 4 prose review found the prose either omitting it or contradicting
+    it. The judgement that an overlap makes two results something other than independent lines of evidence
+    is kind 3, this project''s own, for the chapter to state in its own voice or not write; this claim
+    stops at the printed names, their positions and the document''s own statements about its own tool
+    or data.'
+- id: TECH-307
+  claim: "The earlier of the two spliced-alignment papers ties itself to a named pair of programs:\n \
+    \   its abstract says the algorithm it describes is available as a C subroutine and is\n    implemented\
+    \ in the SplicePredictor and GeneSeqer programs, gives web addresses for both at\n    one university,\
+    \ and names a contact address under the name Brendel at that same\n    university.\n"
+  topic: the 2000 aligner paper names the program pair its algorithm went into, and a contact under the
+    name shared with the 2004 paper
+  source:
+    doc_id: '150663158'
+    title: Optimal spliced alignment of homologous cDNA to a genomic DNA template
+    authors: Usuka, J.; Zhu, W.; Brendel, V.
+    journal: Bioinformatics
+    year: 2000
+    doi: 10.1093/bioinformatics/16.3.203
+    bibkey: usuka2000optimalcdna
+    metadata_source: crossref
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/150663158#L1
+    quote: The algorithm is available as a C subroutine and is implemented in the SplicePredictor and
+      GeneSeqer programs.
+  confidence: high
+  note: 'tier: who wrote the paper, or what it says about its own tool, read from the document''s own
+    lines. THE QUOTE IS ONE OF THREE UNUSUAL KINDS, named per record below: a byline, a reference-list
+    entry, or the document''s own first-person sentence about its own method. Each is the right anchor
+    here, on the precedent of VAR-037, VAR-038 and VAR-275 to VAR-278 in 10-variants-qtl.yml, PRO-390
+    in 11-transcript-to-protein.yml and FND-340 to FND-359 in 01-foundations.yml: the claim is about authorship
+    or about a paper''s interest in its own tool, and those lines are where a document records them. Matching
+    is on distinctive names as the lines print them, and every ordinal and count in this record was re-derived
+    from the dumped line rather than carried from the note it replaces. No document in this corpus maps
+    an individual author to an individual affiliation line, so reading one name string as one person,
+    and a repeated name as one laboratory, is this project''s inference and not either document''s statement.
+    THIS RECORD''S QUOTE IS THE DOCUMENT''S OWN STATEMENT ABOUT ITS OWN METHOD, the availability sentence
+    of its abstract. This is an abstract-only record and L1 is the whole abstract, read whole: besides
+    the quoted sentence it gives two gremlin1.zool.iastate.edu web addresses for the two programs, an
+    iastate.edu ftp address for the source, and ''CONTACT: vbrendel@iastate.edu''. Promoted out of TECH-190''s
+    note, which says ''The algorithm is the one in SplicePredictor and GeneSeqer'' and that ''both abstracts
+    give Iowa State University web addresses for GeneSeqer and SplicePredictor, so the two are the same
+    group''s work''. VERIFIED AS STATED on this side, and the note UNDERSTATES what the document gives:
+    it reports the web addresses but not the contact line, which carries the one name the two papers''
+    author lists share in first or last place and is the strongest in-document link between them. IT NARROWS
+    the note''s inference: a shared institutional web address does not make two papers one group''s work,
+    and what the documents support is a shared program pair plus a contact name, with the author-list
+    overlap document-printed in TECH-306. The claim does not print the address itself. WHAT THIS LICENSES
+    is a sentence saying the chapter''s second aligner and its third are papers about one pair of programs.
+    Use with TECH-190, TECH-191, TECH-306 and TECH-308. SHARED ANCHOR DECLARATION: TECH-190 also cites
+    L1 of this document, the only other record on it, and quotes the weakly-predicted-splice-sites span
+    from the RESULTS half of the abstract; this record quotes the AVAILABILITY sentence, so the spans
+    do not overlap and the findings differ. TECH-190 should be amended to declare this record on its side.
+    WRITTEN 2026-12-12 by the chapter 4 byline pass, because the independence fact this record states
+    lived only in a note, and a note is not citable, so no writer working from the digest could use it
+    and the chapter 4 prose review found the prose either omitting it or contradicting it. The judgement
+    that an overlap makes two results something other than independent lines of evidence is kind 3, this
+    project''s own, for the chapter to state in its own voice or not write; this claim stops at the printed
+    names, their positions and the document''s own statements about its own tool or data.'
+- id: TECH-308
+  claim: "The later of the two spliced-alignment papers claims the same program pair as its authors'\n\
+    \    own: its abstract says in the first person that they developed the computer program\n    GeneSeqer,\
+    \ and says that the splice-site prediction tool SplicePredictor is distributed\n    with the GeneSeqer\
+    \ code. The chapter's statement of the identity assumption that earlier\n    aligners carried therefore\
+    \ comes from a paper about the program the earlier of the two\n    papers had put its algorithm into.\n"
+  topic: the 2004 aligner paper claims GeneSeqer as its authors' own and ships SplicePredictor with it,
+    which is the same program pair as the 2000 paper's
+  source:
+    doc_id: '136407847'
+    title: Gene structure prediction from consensus spliced alignment of multiple ESTs matching the same
+      genomic locus
+    authors: Brendel, V.; Xing, L.; Zhu, W.
+    journal: Bioinformatics
+    year: 2004
+    doi: 10.1093/bioinformatics/bth058
+    bibkey: brendel2004consensusalignment
+    metadata_source: crossref
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/136407847#L1
+    quote: We have developed a computer program, GeneSeqer, which is capable of aligning thousands of
+      ESTs with a long genomic sequence
+  confidence: high
+  note: 'tier: who wrote the paper, or what it says about its own tool, read from the document''s own
+    lines. THE QUOTE IS ONE OF THREE UNUSUAL KINDS, named per record below: a byline, a reference-list
+    entry, or the document''s own first-person sentence about its own method. Each is the right anchor
+    here, on the precedent of VAR-037, VAR-038 and VAR-275 to VAR-278 in 10-variants-qtl.yml, PRO-390
+    in 11-transcript-to-protein.yml and FND-340 to FND-359 in 01-foundations.yml: the claim is about authorship
+    or about a paper''s interest in its own tool, and those lines are where a document records them. Matching
+    is on distinctive names as the lines print them, and every ordinal and count in this record was re-derived
+    from the dumped line rather than carried from the note it replaces. No document in this corpus maps
+    an individual author to an individual affiliation line, so reading one name string as one person,
+    and a repeated name as one laboratory, is this project''s inference and not either document''s statement.
+    THIS RECORD''S QUOTE IS THE DOCUMENT''S OWN FIRST-PERSON SENTENCE ABOUT ITS OWN METHOD. This is an
+    abstract-only record and L1 is the whole abstract, read whole: it also says ''The splice site prediction
+    tool (SplicePredictor) is distributed with the GeneSeqer code'', gives plantgdb.org and bioinformatics.iastate.edu
+    web servers for GeneSeqer and a bioinformatics.iastate.edu server for SplicePredictor. Promoted out
+    of TECH-191''s note, which says ''Same program pair as TECH-190''. VERIFIED AS STATED, and from each
+    paper''s own words rather than from the shared web host: this abstract claims GeneSeqer in the first
+    person, and the 2000 abstract says its algorithm is implemented in SplicePredictor and GeneSeqer,
+    which is TECH-307. A STALE SENTENCE IN THE SAME NOTE, worth a corrections pass''s attention but not
+    a factual error: TECH-190''s, TECH-191''s and TECH-198''s notes all still open with ''Abstract-only;
+    authors and journal are RESOLVE_FROM_DOI'' while their source blocks carry Crossref-filled lists and
+    the later half of each note says resolve_metadata.py has since filled them. WHAT THIS LICENSES is
+    a sentence saying the practitioners who state the identity assumption are the authors of the program
+    the previous sentence''s aligner fed into, which is what the chapter''s ''practitioners of a third''
+    presently obscures. Use with TECH-190, TECH-191, TECH-306 and TECH-307. SHARED ANCHOR DECLARATION:
+    TECH-191 also cites L1 of this document, the only other record on it, and quotes the previous-tools-inadequate
+    span from the MOTIVATION half of the abstract; this record quotes the opening of the RESULTS half,
+    so the spans do not overlap and the findings differ. TECH-191 should be amended to declare this record
+    on its side. WRITTEN 2026-12-12 by the chapter 4 byline pass, because the independence fact this record
+    states lived only in a note, and a note is not citable, so no writer working from the digest could
+    use it and the chapter 4 prose review found the prose either omitting it or contradicting it. The
+    judgement that an overlap makes two results something other than independent lines of evidence is
+    kind 3, this project''s own, for the chapter to state in its own voice or not write; this claim stops
+    at the printed names, their positions and the document''s own statements about its own tool or data.'
+- id: TECH-309
+  claim: "The 1.86-fold EST consolidation the chapter sets against the other project's corresponding\n\
+    \    build is reported in the clustering system's own paper, and a later tool paper shows it\n   \
+    \ from outside. That paper names the StackPack system by citing the 1999 clustering paper,\n    and\
+    \ its own reference list prints that paper's seven names, beginning Miller RT and ending\n    Hide\
+    \ WA. Its own three-name byline shares none of them.\n"
+  topic: the STACK-against-UniGene consolidation factor is reported in the system's own paper, shown by
+    a later paper's citation and reference entry
+  source:
+    doc_id: PMC2697633
+    title: 'EasyCluster: a fast and efficient gene-oriented clustering tool for large-scale transcriptome
+      data'
+    authors: Picardi, E.; Mignone, F.; Pesole, G.
+    journal: BMC Bioinformatics
+    year: 2009
+    doi: 10.1186/1471-2105-10-S6-S10
+    bibkey: picardi2009easycluster
+    metadata_source: corpus meta.json
+  evidence:
+    text_access: full_text
+    lines: L3,L22,L123
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC2697633#L3,L22,L123
+    quote: Miller RT Christoffels AG Gopalakrishnan C Burke J Ptitsyn AA Broveak TR Hide WA A comprehensive
+      approach to clustering
+  confidence: high
+  note: 'tier: who wrote the paper, or what it says about its own tool, read from the document''s own
+    lines. THE QUOTE IS ONE OF THREE UNUSUAL KINDS, named per record below: a byline, a reference-list
+    entry, or the document''s own first-person sentence about its own method. Each is the right anchor
+    here, on the precedent of VAR-037, VAR-038 and VAR-275 to VAR-278 in 10-variants-qtl.yml, PRO-390
+    in 11-transcript-to-protein.yml and FND-340 to FND-359 in 01-foundations.yml: the claim is about authorship
+    or about a paper''s interest in its own tool, and those lines are where a document records them. Matching
+    is on distinctive names as the lines print them, and every ordinal and count in this record was re-derived
+    from the dumped line rather than carried from the note it replaces. No document in this corpus maps
+    an individual author to an individual affiliation line, so reading one name string as one person,
+    and a repeated name as one laboratory, is this project''s inference and not either document''s statement.
+    THIS RECORD''S QUOTE IS A REFERENCE-LIST ENTRY, this document''s reference 2 at L123, which prints
+    the DOI 10.1101/gr.9.11.1143 — TECH-197''s and TECH-198''s source. All three cited lines were read
+    whole. L22 is the sentence that attaches the label: it describes a new clustering algorithm ''optionally
+    replacing the d2_cluster [25] software within the StackPack system [2]'', and reference 2 is that
+    entry. L3 is this document''s own byline, Ernesto Picardi, Flavio Mignone and Graziano Pesole, three
+    names, none of which stands on the seven-name entry, so the identification is made from outside. Promoted
+    out of TECH-198''s note, which says ''This is the STACK authors comparing their own build with UniGene''s,
+    so it is not an independent assessment''. IT NARROWS THAT NOTE, and this is the one finding in this
+    pass where the note asserts more than any document says. TECH-198''s own cited line, L1 of 22470486,
+    is the whole abstract and is passive throughout: it says ''The STACK_PACK clustering system has been
+    applied to dbEST release 121598'' and ''Statistics of a staggered release whole body index build of
+    STACK v.2.0 are presented'', and it carries no byline, no reference entry and no first-person sentence,
+    so NONE of the three quote kinds exists on it and the document does not state that its own authors
+    built the system. That paper is held in this corpus as an abstract only; lookup title and a corpus
+    search found no full text, so no byline of its own was available to read. What a document does establish
+    is the weaker and still useful thing in the claim: a later, unrelated tool paper treats the 1999 paper
+    as the StackPack system''s own paper and prints its author list. Whether that makes the 1.86 factor
+    ''not an independent assessment'' is kind 3, for the chapter''s own voice. WHAT THIS LICENSES is a
+    sentence disclosing that the consolidation factor comes from the system''s own paper rather than from
+    a third party, which is what the chapter''s ''Neither source states whether the inputs were identical''
+    presently hides by implying two sources where one record carries the comparison. Use with TECH-197
+    and TECH-198. This is the first record in this file on this document, so it shares no anchor with
+    anything. WRITTEN 2026-12-12 by the chapter 4 byline pass, because the independence fact this record
+    states lived only in a note, and a note is not citable, so no writer working from the digest could
+    use it and the chapter 4 prose review found the prose either omitting it or contradicting it. The
+    judgement that an overlap makes two results something other than independent lines of evidence is
+    kind 3, this project''s own, for the chapter to state in its own voice or not write; this claim stops
+    at the printed names, their positions and the document''s own statements about its own tool or data.'
+- id: TECH-310
+  claim: "The two 1978 ovalbumin papers the chapter puts side by side have no author in common, and a\n\
+    \    later paper's reference list prints both lists in full as consecutive entries: five names\n \
+    \   for the boundary-sequencing paper, beginning Breathnach R and ending Chambon P, and six for\n\
+    \    the junction-homology survey, beginning Catterall JF and ending Brownlee GG. No name\n    recurs\
+    \ between them, and the paper printing them shares no name with either.\n"
+  topic: the two 1978 ovalbumin junction papers, both author lists printed in full in one later paper's
+    reference list, with no name in common
+  source:
+    doc_id: PMC5435141
+    title: Identification of human short introns
+    authors: Abebrese, E. L.; Ali, S. H.; Arnold, Z. R.; Andrews, V. M.; Armstrong, K.; Burns, L.; Crowder,
+      H. R.; Day, R. T.; Hsu, D. G.; Jarrell, K.; Lee, G.; Luo, Y.; Mugayo, D.; Raza, Z.; Friend, K.
+    journal: PLoS ONE
+    year: 2017
+    doi: 10.1371/journal.pone.0175393
+    bibkey: abebrese2017shortintrons
+    metadata_source: corpus meta.json
+  evidence:
+    text_access: full_text
+    lines: L3,L91,L92
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5435141#L3,L91,L92
+    quote: Catterall JF , O’Malley BW , Robertson MA , Staden R , Tanaka Y , Brownlee GG .
+  confidence: high
+  note: 'tier: who wrote the paper, or what it says about its own tool, read from the document''s own
+    lines. THE QUOTE IS ONE OF THREE UNUSUAL KINDS, named per record below: a byline, a reference-list
+    entry, or the document''s own first-person sentence about its own method. Each is the right anchor
+    here, on the precedent of VAR-037, VAR-038 and VAR-275 to VAR-278 in 10-variants-qtl.yml, PRO-390
+    in 11-transcript-to-protein.yml and FND-340 to FND-359 in 01-foundations.yml: the claim is about authorship
+    or about a paper''s interest in its own tool, and those lines are where a document records them. Matching
+    is on distinctive names as the lines print them, and every ordinal and count in this record was re-derived
+    from the dumped line rather than carried from the note it replaces. No document in this corpus maps
+    an individual author to an individual affiliation line, so reading one name string as one person,
+    and a repeated name as one laboratory, is this project''s inference and not either document''s statement.
+    THIS RECORD''S QUOTE IS A REFERENCE-LIST ENTRY, this document''s reference 4 at L92, and it is sliced
+    between ASCII anchors so the curly apostrophe in O''Malley and the spacing around the commas survive
+    byte-exact. All three cited lines were read whole. L91 is reference 3 and prints Breathnach R, Benoist
+    C, O''Hare K, Gannon F, Chambon P, five names, with the DOI 10.1073/pnas.75.10.4853, which is TECH-110''s
+    source; L92 prints Catterall JF, O''Malley BW, Robertson MA, Staden R, Tanaka Y, Brownlee GG, six
+    names, with the DOI 10.1038/275510a0, which is TECH-111''s; L3 is this document''s own byline and
+    gives fifteen names, none of which stands on either entry. I compared all eleven names of the two
+    1978 lists one against the other and none recurs. Promoted out of TECH-110''s note, which says TECH-111
+    is a second group on the same gene''s junctions in the same year with no shared authors per Crossref,
+    and TECH-111''s, which says that whether two disjoint bylines are two laboratories cannot be read
+    off an abstract, so it is a byline comparison and not an established independence. BOTH VERIFIED AS
+    STATED, and the provenance is now better than either note claims: the disjointness no longer rests
+    on two Crossref lists for two abstract-only records, because one document prints both lists in full.
+    The caution in TECH-111''s note survives intact — the entries print names and not affiliations, so
+    two name lists that do not meet are still not two established laboratories, and the claim says names.
+    WHAT THIS LICENSES is the word the chapter currently uses without support: it calls the second survey
+    ''An independent survey of the same gene''s junctions'', and what can now be said is that the two
+    papers'' author lists have no name in common as one later paper prints them. Use with TECH-110 and
+    TECH-111. This is the first record in this file on this document, so it shares no anchor with anything.
+    WRITTEN 2026-12-12 by the chapter 4 byline pass, because the independence fact this record states
+    lived only in a note, and a note is not citable, so no writer working from the digest could use it
+    and the chapter 4 prose review found the prose either omitting it or contradicting it. The judgement
+    that an overlap makes two results something other than independent lines of evidence is kind 3, this
+    project''s own, for the chapter to state in its own voice or not write; this claim stops at the printed
+    names, their positions and the document''s own statements about its own tool or data.'
+- id: TECH-311
+  claim: "The two 1986 papers that spliced plant introns in a human nuclear extract have no author in\n\
+    \    common, and a later methods paper's reference list prints both lists as consecutive\n    entries:\
+    \ three names, Brown JW, Feix G and Frendewey D, for the study of two introns from\n    a wheat and\
+    \ a pea gene, and two, Hartmuth K and Barta A, for the study of the single\n    precursor carrying\
+    \ both its introns. No name recurs between them, and the paper printing\n    them shares no name with\
+    \ either.\n"
+  topic: the two 1986 plant-intron splicing papers, both author lists printed in one later paper's reference
+    list, with no name in common
+  source:
+    doc_id: PMC5757305
+    title: Development of an in vitro pre-mRNA splicing assay using plant nuclear extract
+    authors: Albaqami, M.; Reddy, A. S. N.
+    journal: Plant Methods
+    year: 2018
+    doi: 10.1186/s13007-017-0271-6
+    bibkey: albaqami2018plantextractassay
+    metadata_source: corpus meta.json
+  evidence:
+    text_access: full_text
+    lines: L3,L124,L125
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5757305#L3,L124,L125
+    quote: Hartmuth K Barta A In vitro processing of a plant pre-mRNA in a HeLa cell nuclear extract Nucleic
+      Acids Res 1986
+  confidence: high
+  note: 'tier: who wrote the paper, or what it says about its own tool, read from the document''s own
+    lines. THE QUOTE IS ONE OF THREE UNUSUAL KINDS, named per record below: a byline, a reference-list
+    entry, or the document''s own first-person sentence about its own method. Each is the right anchor
+    here, on the precedent of VAR-037, VAR-038 and VAR-275 to VAR-278 in 10-variants-qtl.yml, PRO-390
+    in 11-transcript-to-protein.yml and FND-340 to FND-359 in 01-foundations.yml: the claim is about authorship
+    or about a paper''s interest in its own tool, and those lines are where a document records them. Matching
+    is on distinctive names as the lines print them, and every ordinal and count in this record was re-derived
+    from the dumped line rather than carried from the note it replaces. No document in this corpus maps
+    an individual author to an individual affiliation line, so reading one name string as one person,
+    and a repeated name as one laboratory, is this project''s inference and not either document''s statement.
+    THIS RECORD''S QUOTE IS A REFERENCE-LIST ENTRY, this document''s reference 46 at L125. All three cited
+    lines were read whole. L124 is reference 45 and prints Brown JW, Feix G, Frendewey D with the DOI
+    10.1002/j.1460-2075.1986.tb04563.x, which is TECH-125''s source; L125 prints Hartmuth K, Barta A with
+    the DOI 10.1093/nar/14.19.7513, which is TECH-123''s and TECH-124''s; L3 is this document''s own byline,
+    Mohammed Albaqami and Anireddy S. N. Reddy, two names, on neither entry. I compared the three names
+    against the two and none recurs. Promoted out of TECH-125''s note, which says the recorded author
+    strings here and in TECH-123 and TECH-124 share no name, compared entry by entry, and that whether
+    two disjoint bylines are two laboratories cannot be read off an abstract, so it should be treated
+    as a byline comparison rather than an established independence. VERIFIED AS STATED and upgraded from
+    metadata to two printed entries; the caution about laboratories stands, because the entries print
+    names and not affiliations. IT ALSO EXPOSES AN UNCORRECTED NOTE ON THE OTHER SIDE OF THE PAIR: the
+    2026-11-23 records review restated the independence assertion as a byline comparison in TECH-125''s
+    claim, topic and note, but TECH-123''s note still reads ''Paired with TECH-125, an independent replication
+    on different plant introns'', so the pre-correction wording survives on the record the correction
+    did not touch, and the chapter''s ''An independent group reached the same conclusion'' matches that
+    surviving wording rather than TECH-125''s. TECH-123''s note needs the same narrowing. WHAT THIS LICENSES
+    is a sentence saying the replication was by people whose names do not appear on the first study, as
+    one later paper prints both lists. Use with TECH-123, TECH-124 and TECH-125. This is the first record
+    in this file on this document, so it shares no anchor with anything. WRITTEN 2026-12-12 by the chapter
+    4 byline pass, because the independence fact this record states lived only in a note, and a note is
+    not citable, so no writer working from the digest could use it and the chapter 4 prose review found
+    the prose either omitting it or contradicting it. The judgement that an overlap makes two results
+    something other than independent lines of evidence is kind 3, this project''s own, for the chapter
+    to state in its own voice or not write; this claim stops at the printed names, their positions and
+    the document''s own statements about its own tool or data.'
