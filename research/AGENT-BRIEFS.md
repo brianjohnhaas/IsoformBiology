@@ -1236,7 +1236,12 @@ existed were not on the list in a form that matched.
 
 **Close the loop by id, not by finding.** After a promotion or byline pass,
 list the new ids, grep the chapters for each, and treat an id cited nowhere as
-unfinished work. `scripts/uncited_records.py` does this across the whole book.
+unfinished work. Do this by hand, per id. `scripts/uncited_records.py` will not
+catch it: it matches **bibkeys**, so a new record on a source the chapter
+already cites reads as covered. It would have reported chapter 1 clean while
+FND-342, FND-345 and FND-357 sat unused, because all three sit on sources the
+chapter cites elsewhere. The tool finds a pass no writer has seen; only a
+per-id grep finds a record no sentence uses.
 
 One further trap in that pass: **the review's description of a fix can be wider
 than the record's licence.** The chapter 1 review said a benchmark was "not
