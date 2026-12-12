@@ -500,8 +500,17 @@ widely used aligner works in stages, which can miss small internal exons on
 its first pass. It moves gap boundaries onto canonical sites where feasible
 [@kent2002alignmenttool]. Another scores splice-site strength jointly with
 sequence identity rather than treating the two separately
-[@usuka2000optimalcdna]. Practitioners of a third state the identity
-assumption their predecessors had needed [@brendel2004consensusalignment]. The
+[@usuka2000optimalcdna]. A later paper states the identity assumption its
+predecessors had needed [@brendel2004consensusalignment].
+
+Those two are one program lineage rather than two approaches. Their author
+lists share two of three names, printed side by side in a later paper's
+reference list, with Brendel last on the earlier list and first on the later
+one and Zhu second and last [@foissac2005integratingsplicing]. The earlier
+paper reports its algorithm going into a named pair of programs, GeneSeqer and
+SplicePredictor [@usuka2000optimalcdna]. The later one says in the first person
+that its authors developed GeneSeqer, and names SplicePredictor as shipping
+with its code [@brendel2004consensusalignment]. The
 group that runs GenBank named the failure modes: loci with paralogues,
 polymorphic sites, sequencing errors, splice signals departing from the
 consensus, and small exons [@kapustin2008splign].
@@ -516,7 +525,16 @@ per cent of all mRNA sequences and 22.1 per cent of the RefSeq subset under the
 worst program. The figures were
 2.12 and 2.72 per cent for the next worst, and 0.01 and 0.00 for the best
 [@kapustin2008splign]. That is a spread of about three orders of magnitude
-between programs on identical input. Those authors describe the segments as
+between programs on identical input.
+
+The comparison is published by one of the six. Its document says in the first
+person that these authors developed the program called Splign, and its own
+four-name byline stands above that statement [@kapustin2008splign]. Two of the
+other five were also run on input that Splign had selected. Sim4 and Spidey
+were given only those genomic scaffolds where Splign had already reported an
+alignment of its own, because both take genomic sequence supplied from outside
+and the authors report that whole human chromosomes will often make them crash
+[@kapustin2008splign]. Those authors describe the segments as
 ones they suspect are poly(A) tails, rather than demonstrating it.
 
 The splice-site assumption underneath all of it was quantified. Of 22,489
@@ -593,6 +611,13 @@ inside an already-conserved region manufactures a conserved-looking exon.
 Their second is that an exon missing from a sparse outgroup EST collection
 cannot be inferred absent from its genome [@nurtdinov2009rodentexons]. Both
 errors would over-estimate the number of functional rodent-specific exons.
+
+That critique is not independent of the prevalence figure it bears on. The 2009
+byline is three names, Nurtdinov, Mironov and Gelfand, and the same paper's
+reference list gives the 1999 analysis as three names too
+[@nurtdinov2009rodentexons]. Mironov stands second on the later list and first
+on the earlier one, Gelfand stands last on both, and only the third name
+differs.
 
 They also separate the two kinds of species-specific exon, and the direction
 matters. Exons found only in mouse occur at the same frequency across every group of
@@ -1033,8 +1058,12 @@ matching events by coordinate and comparing the inclusion values of events both
 tools had called, and found exon skipping agreeing above 0.8 while retained
 intron fell below 0.5 [@muller2021computational]. Those two results are not in
 conflict, because ranked gene lists and the values of jointly called events are
-different comparisons, and the one thing both agree on is that retained intron
-is where everything falls apart. Structure agreement does not give abundance
+different comparisons. Only one of the two reports an event class breakdown, so
+retained intron being the worst class is that paper's result rather than a point
+of agreement. The two comparisons do share no author: the event-based one
+carries ten names and begins Muller, the ten-tool evaluation carries six and
+begins Mehmood, and no name recurs between them, each byline read in its own
+paper [@muller2021computational]. Structure agreement does not give abundance
 agreement either, with correlations against an orthogonal platform running from
 0.34 to 0.68 across methods [@steijger2013assessment].
 
