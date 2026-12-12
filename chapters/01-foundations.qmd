@@ -418,9 +418,12 @@ from an earlier review it cites rather than measuring any of them
 
 The authors of a replacement metric state that the estimators then in use
 suffer from biases and artefacts severe enough to impair the analysis of
-retention. They report that their own stabilised ratio agreed better with
-retention computed from long reads of the same cell line. On their account it
-was also more consistent between technical replicates [@broseus2020sirfinder].
+retention. They report that their own stabilised ratio agreed better with retention
+computed from long reads, and on their account was also more consistent
+between technical replicates [@broseus2020sirfinder]. The estimator they are
+improving on is their own earlier algorithm, which that preprint says in its
+own voice, and its asterisked author stands last on the earlier paper's eleven
+names [@broseus2020sirfinder].
 
 The benchmark, when it came, was severe. Retained introns called from short
 reads were compared against a reference set called persistent in long reads
@@ -470,10 +473,11 @@ neural tissues [@head2021srrm4].
 The reason they were invisible is mechanical. On simulated reads a
 general-purpose spliced aligner lost sensitivity sharply below 10 nucleotides
 of exon and two others below 8. Run with default settings the three produced
-false discovery rates of 0.43, 0.33 and 0.13. The last of those is
-indistinguishable from the 0.12 and 0.10 of two pipelines written for the
-purpose [@parada2021microexonator]. The problem was the aligner, not the
-biology.
+false discovery rates of 0.43, 0.33 and 0.13. The last of those is indistinguishable from the 0.12 and 0.10 of two pipelines
+written for the purpose [@parada2021microexonator]. The better-scoring of
+those two is the benchmarking paper's own, introduced in the first person, and
+the outcome is worded there as its own result [@parada2021microexonator]. The
+problem was the aligner, not the biology.
 
 A purpose-built pipeline over 289 datasets from eighteen mouse tissues across
 nine embryonic and postnatal stages returned 2,984 microexons. Of those, 37 per
@@ -1536,7 +1540,13 @@ discovery rate at the 1, 5 and 10 per cent targets. A rank-based method
 ignoring quantification uncertainty tended to exceed the 5 and 10 per cent
 targets for transcripts of medium-to-high uncertainty. From nine samples per
 group upward a bootstrap-based competitor failed to hold the 5 and 10 per cent
-targets. From fifteen upward it failed the 1 per cent target as well
+targets. From fifteen upward it failed the 1 per cent target as well [@zhu2019swish].
+That benchmark is the proposing method's own: the paper names the winning
+method as its work in the first person and lists it among the six it compares
+[@zhu2019swish]. The bootstrap-based competitor it reports failing shares no
+name with it, by that paper's own printed reference entry, but the quantifier
+whose posterior samples the winning method consumes does: two of that
+quantifier's five authors stand fourth and fifth on this byline
 [@zhu2019swish].
 
 ### The annotation bounds the question
