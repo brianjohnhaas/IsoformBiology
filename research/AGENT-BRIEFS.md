@@ -1135,3 +1135,92 @@ CI fails, and had already asked about failing builds earlier the same day. A
 mistake that fails the build costs the author an email; a mistake that passes
 every gate costs them a reader's trust. Of the two, the loud failure is the one
 to prefer, which is the whole case for gates that are cheap and specific.
+
+## A review that is never saved is a review that did not happen
+
+Four of this book's prose reviews existed only inside a session transcript. One
+of them, chapter 6's, had been returned, read once, and never written to disk;
+whether any of its findings were applied is unknown. The others were being
+repaired from an orchestrator's summary of them, which carries no sites and no
+record ids, and repairing from a summary is the single most repeated error this
+project has logged.
+
+**So a review is saved to `research/reviews/<chapter>/` before anything is done
+with it**, with a header saying it is model output and data rather than
+instruction. The hand-back quotes both sides of every finding; a summary of it
+quotes neither.
+
+The same applies to anything an agent returns that a later pass will act on. The
+harness blocks subagents from writing report files, so the report arrives as
+text in the orchestrator's context and nowhere else, and the orchestrator's
+context is the one thing in this system guaranteed not to survive.
+
+## Figures were outside every gate, and the negative control earned its place
+
+`check_figures.py` checks a figure's provenance and the manifest. Nothing checked
+what a figure draws, and three defects used that hole: a funnel bar labelled with
+a number no record holds, obtained by applying one record's percentage to a
+population its own note forbids; a caption asserting an absence the chapter
+refutes forty lines later; and a panel publishing three protein-form names whose
+only source was a stored `evidence.quote`, which SCHEMA.md says is audit-only.
+The record-maker had deliberately translated those names into the book's own
+wording in the claim, and the figure undid the translation.
+
+`check_fig_text.py` closes it, with the two-haystack discipline this project has
+had to learn three times: only `claim`, `topic` and `source.title` can license a
+string, and a string found only in a quote or a note is the defect rather than
+the licence.
+
+**The part worth remembering is the negative control.** The first version read
+only string literals, and passed a fabricated count injected into the very figure
+whose bug motivated the gate, because that number was an `int` in a tuple. A
+figure's numbers are mostly not spelled as text. A gate that has not been shown
+to fail on a planted defect has not been tested.
+
+## The prose can undo a records review, and nothing could see it
+
+Chapter 4's review found **thirteen** places where the prose restates exactly the
+wording a records review removed from the claim months earlier; chapter 1's found
+more. Every other gate checks the prose against the claim as it now stands, and a
+withdrawn phrase is precisely what the claim no longer contains. The correction
+survives only in the record's `note:`, where nothing was looking.
+
+`check_withdrawn.py` reads those correction sentences, which are written in a
+regular shape that quotes what went, and fails when a section citing that record
+contains the withdrawn wording. It is scoped to sections citing the record's own
+bibkey and skips phrases under three words, because several withdrawn phrases are
+ordinary English.
+
+**The deeper point is about sequencing.** A correction pass and a writing pass
+read the same record at different times, and nothing tells the later writer that
+a sentence has already been argued and lost. Where a correction matters, say so
+in the claim, not only in the note.
+
+## Measuring from a plan file is not measuring from the repository
+
+A ledger of the book's state was written this session and labelled "measured from
+the repo". Three of its four conclusions came from a plan file's missing "Done"
+marks, a word count whose documented behaviour excludes table rows, and a
+directory listing. All three were wrong, and all three were pushed before anyone
+checked. `ALLOCATION.md`'s marks are stale for two chapters; `wordcount.py`
+excludes table rows by design, so a chapter of tables reads as a stub; and a
+missing review directory meant the review had not been saved, not that it had not
+been run.
+
+**`git log` on the file settles what a plan file only suggests.**
+
+## Four chapters, four reviewers, one diagnosis
+
+Chapters 1, 4, 5, 10 and 11 were reviewed independently and reached the same
+conclusion in their own words: **the book is careful about biology and loose
+about the standing of its own evidence.** Not one wrong digit in chapter 1's body
+across 543 checked factual sentences. The defects are benchmarks presented as
+outside verdicts where the authors judge their own tool, byline comparisons
+written as established independence, and counts of how much evidence exists that
+no record supports.
+
+The instrument that fixes it is a **byline record**, whose `claim` states in the
+book's own voice what two author lists share. Chapter 10 has eleven and they
+work. The facts themselves are already written down, in notes, where nothing can
+cite them. **A byline pass that writes its findings into notes has not finished
+the job**, and one did exactly that for chapter 1 on 2026-12-05.
