@@ -46,13 +46,23 @@ M22 = M18 + 18 + GAP
 X6 = M22 + 22 + GAP
 
 MICRO = [(M3, 3, "3 bp"), (M18, 18, "18 bp"), (M22, 22, "22 bp")]
-# The published names state the terminal residues; they do not state how the
-# three whole proteins compare in length, and one source reports a length
-# relationship that cannot be assigned to these names from what was read. So the
-# terminal residues are spelled out and NO bar length is drawn.
-TERMINI = [("S24-3K", "K-K-K"),
-           ("S24-2K", "K-K"),
-           ("S24-PKE", "P-K-E")]
+# Each end is named the way this book's own prose names it, and that is a
+# correctness matter rather than a style one. The three forms have published
+# short names, but those names appear in this project's records only inside
+# stored evidence quotes, and SCHEMA.md says a stored quote is audit-only and
+# is never published. PRO-052's claim does the translation deliberately -- "a
+# with the three-lysine form, b with the two-lysine form and c with the
+# proline-lysine-glutamate form" -- and an earlier version of this figure undid
+# it, putting three strings on the page that no claim holds. check_fig_text.py
+# now catches that.
+#
+# The names state the terminal residues; they do not state how the three whole
+# proteins compare in length, and one source reports a length relationship that
+# cannot be assigned to these forms from what was read. So the terminal
+# residues are spelled out and NO bar length is drawn.
+TERMINI = [("the three-lysine form", "K-K-K"),
+           ("the two-lysine form", "K-K"),
+           ("the proline-lysine-glutamate form", "P-K-E")]
 
 THEME = {
     "light": {"surface": "#fcfcfb", "series": "#2a78d6", "neutral": "#c3c9ce",
@@ -109,17 +119,20 @@ def draw(mode: str) -> None:
     ax.set_ylim(-1.5, 1.5)
 
     # ---- protein ends ------------------------------------------------
+    # The book's names are sentences rather than tokens, so the name column is
+    # left-aligned and the residue boxes sit at a fixed x beyond the longest.
+    BOX_X = 0.42
     for i, (name, residues) in enumerate(TERMINI):
         yy = len(TERMINI) - 1 - i
-        bx.text(0.30, yy, name, va="center", ha="right", color=c["ink"],
-                fontsize=10.5, fontweight="medium")
-        bx.text(0.36, yy, "\u2026", va="center", ha="left", color=c["muted"],
-                fontsize=11)
+        bx.text(0.02, yy, name, va="center", ha="left", color=c["ink"],
+                fontsize=9.6, fontweight="medium")
+        bx.text(BOX_X - 0.045, yy, "\u2026", va="center", ha="left",
+                color=c["muted"], fontsize=11)
         for j, r in enumerate(residues.split("-")):
-            bx.add_patch(plt.Rectangle((0.41 + j * 0.055, yy - 0.22), 0.045,
+            bx.add_patch(plt.Rectangle((BOX_X + j * 0.055, yy - 0.22), 0.045,
                                        0.44, facecolor=c["series"],
                                        edgecolor="none", zorder=3))
-            bx.text(0.41 + j * 0.055 + 0.0225, yy, r, va="center",
+            bx.text(BOX_X + j * 0.055 + 0.0225, yy, r, va="center",
                     ha="center", color=c["surface"], fontsize=9.5,
                     fontweight="bold", zorder=4)
     bx.text(0.06, -0.92,

@@ -14,9 +14,13 @@ The highest-value remaining work, in order:
    four have no home in its plan's dependence table, so **what needs fixing is
    whatever assigns dependences to sections**, not the writers.
 
-2. **Chapter 11's figure labels.** One figure publishes five label strings whose
-   only source is a stored audit quote, which SCHEMA.md says is never published.
-   Three of the five are protein-form names.
+2. ~~Chapter 11's figure labels.~~ **Repaired 2026-12-12.** The three
+   protein-form names are gone from `fig_rps24_microexons.py`, replaced by the
+   names PRO-052's own claim uses, which is the translation the record-maker had
+   already done and the figure had undone. The caption no longer promises
+   published isoform names. The residue boxes stay: a one-letter amino acid code
+   is standard notation, not a source's words. **`scripts/check_fig_text.py` is
+   the ninth gate and now catches this class**, in CI before the render.
 
 3. **Chapter 11's HIGH items not yet repaired.** A transcription-factor-only
    disorder figure stated for alternative isoforms at large (now citable from
