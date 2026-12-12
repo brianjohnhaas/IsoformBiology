@@ -46,6 +46,9 @@ jobs:
       - name: Check the words and numbers drawn inside each figure
         run: python3 scripts/check_fig_text.py
 
+      - name: Check no prose restates wording a records review withdrew
+        run: python3 scripts/check_withdrawn.py
+
       - name: Check every cross-reference resolves
         run: python3 scripts/check_xrefs.py
 
