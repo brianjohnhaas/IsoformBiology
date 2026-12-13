@@ -20,8 +20,13 @@ stops, to start proximity for 12 per cent, to long exons for 12 per cent, and to
 the 50-nucleotide window for 3 per cent.
 
 **The two panels do not share a denominator and are not the same kind of
-number.** The left panel is a measured efficiency per class of stop codon; the
-right is a model's attribution of escapes over every possible stop codon. The
+number.** The left panel is a measured decay efficiency per class of stop codon:
+how completely transcripts carrying such a stop are degraded. The right is a
+model's attribution of escapes, and 18 per cent there really is a per cent of
+stop codons. An earlier version of this figure labelled the left axis "per cent
+of stop codons of that class followed by decay", which converts an efficiency
+into a proportion of stop codons and makes the two panels look like one quantity
+measured twice. The
 translated-denominator figure in this book was once wrong in exactly that way,
 carrying one axis label across two denominators, so each panel here states its
 own and the figure carries no shared axis label.
@@ -53,7 +58,7 @@ MEASURED = [
     ("within the final\n50 nucleotides", 2.2),
     ("further\nupstream", 84.7),
 ]
-MEASURED_DENOM = ("per cent of stop codons of that class followed by decay,\n"
+MEASURED_DENOM = ("decay efficiency for stop codons of that class,\n"
                   "across 9,769 human tumours, no decay inhibited")
 
 # Right panel: where a model attributes escape, over every possible stop
