@@ -1394,3 +1394,41 @@ left the identical fault in the five rows beside them.
 A table cell is prose that does not read like prose. When you repair a sentence,
 grep the chapter for the figure, the phrase and the claim id, and fix every
 instance, including headings, captions and table cells.
+
+## When the book may state a byline fact, settled 2026-12-12
+
+A chapter 6 reader found this project asserting byline facts at six sites in one
+chapter and refusing them at a seventh **for the same reason**, and was right to
+say that needed a ruling rather than another agent's judgement. Here it is.
+
+**Behind a citation, a byline fact needs a claim.** "Those two papers share
+three authors [@key]" is a statement about what that source says, and a source
+that prints an author list is saying it. If no claim carries the relation, the
+sentence may not be written that way, however true it is.
+
+**In the book's own voice, it does not, provided the voice is audible.** The
+book may say: *the author lists this project records for the two papers share
+three names, read from metadata rather than from a byline in a document.* That
+is the book reporting its own reading of its own records, which it is entitled
+to do and which `## The book may state what its own corpus holds, in its own
+voice` already allows. What it may not do is say it flatly, as though a source
+had said it.
+
+**So the test is not whether a claim exists. It is whether the sentence
+attributes the reading to a source or to this book.** Six of the seven chapter 6
+sites are fine on that test and the seventh is fine too; the inconsistency was
+never about what could be said, only about where the sentence put the
+responsibility.
+
+**And a note is not a third option.** A byline relation sitting in a `note:` is
+a kind-1 fact, anchorable in the author lists themselves, so the answer is to
+promote it rather than to write it or to stay silent. Two chapter 6 records,
+`CAN-120` and `CAN-121`, both carry the CD44 relation in their notes, which
+makes it promotable and makes the chapter's silence a gap rather than a
+restraint.
+
+**The strongest form, still preferred where it is available:** one document that
+prints both its own byline and its own reference entry for the other paper. Then
+a single source establishes the whole relation and the sentence can cite it.
+That is the `PRO-390` shape, and the byline passes of 2026-12-12 reached it for
+most of their records.
