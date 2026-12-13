@@ -27,6 +27,17 @@ stop codons. An earlier version of this figure labelled the left axis "per cent
 of stop codons of that class followed by decay", which converts an efficiency
 into a proportion of stop codons and makes the two panels look like one quantity
 measured twice. The
+
+Two more things the figure gate licensed and a reader caught. The 9,769 is the
+cohort the source compiled and NOT the denominator of the efficiencies, which
+FND-267's note puts at 2,840 stops in 1,900 genes from 1,271 patients, so the
+label reads "in a cohort of" rather than "across". And the footer used to
+contrast "a measured efficiency against a model's attribution", where the same
+note records that the left panel's percentages are themselves normalised against
+the authors' own model of the maximum observable. Neither panel is a raw count,
+which is what the footer now says. Every token in both wordings was licensed by
+a claim: check_fig_text.py checks words against claims and cannot check what the
+words assemble into.
 translated-denominator figure in this book was once wrong in exactly that way,
 carrying one axis label across two denominators, so each panel here states its
 own and the figure carries no shared axis label.
@@ -59,7 +70,7 @@ MEASURED = [
     ("further\nupstream", 84.7),
 ]
 MEASURED_DENOM = ("decay efficiency for stop codons of that class,\n"
-                  "across 9,769 human tumours, no decay inhibited")
+                  "in a cohort of 9,769 tumours, no decay inhibited")
 
 # Right panel: where a model attributes escape, over every possible stop
 # codon (FND-274).
@@ -70,7 +81,7 @@ ATTRIBUTED = [
     ("the 50-nucleotide\nwindow", 3),
 ]
 ATTRIBUTED_DENOM = ("per cent of all possible stop codons, escape attributed,\n"
-                    "a model applied to 101,781 transcripts rather than measured")
+                    "a model applied to 101,781 protein-coding transcripts")
 
 THEME = {
     "light": {"surface": "#fcfcfb", "series": "#2a78d6", "ink": "#1a1a19",
@@ -127,8 +138,8 @@ def draw(mode: str) -> None:
              ha="left", va="center", color=c["muted"], fontsize=8.8,
              style="italic")
     fig.text(0.035, 0.040,
-             "The panels do not share a denominator: a measured efficiency "
-             "against a model's attribution.",
+             "The panels do not share a denominator, and neither is a raw "
+             "count of anything.",
              ha="left", va="center", color=c["muted"], fontsize=8.8,
              style="italic")
 

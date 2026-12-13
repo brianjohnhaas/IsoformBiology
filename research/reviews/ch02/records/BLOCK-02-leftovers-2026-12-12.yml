@@ -1,0 +1,471 @@
+area: leftovers from the chapter 2 records review, research/reviews/ch02/records/REVIEW-2026-12-12.md
+researcher: ch02-records-leftovers-pass 2026-12-12
+date: '2026-12-12'
+corpus: paperclip 0.9.11, read 2026-12-12
+note: 'The sixteen leftover items from research/reviews/ch02/records/REVIEW-2026-12-12.md that the corrections
+  pass of the same day deliberately did not reach, listed in its own closing section, plus one record that
+  pass did not list. Every amendment here was written from the cited line, dumped once with paperclip cat --full
+  and read whole from the dump, and not from the review''s proposed wording, which that review declares to
+  be reviewer model output supplied against the standing brief. One claim: field changes, ANM-090''s, by two
+  words and no digit, and no stored quote is altered anywhere. PATCHES AND WHOLE RECORDS: the thirteen entries
+  carrying only id and note are patches, so merge_blocks.py leaves source, evidence, claim and quote untouched;
+  the five entries that carry source and evidence are whole records, sent that way because their lines: and
+  anchor: change, and every other field in them is the base file''s own text unchanged except ANM-090''s claim.
+  LINES WIDENED on five records: ANM-044 to L34,L43,L47,L48,L74; ANM-047 to L87,L92; ANM-064 to L9,L13; ANM-088
+  to L193,L194,L197,L198,L199; ANM-090 to L13,L27,L40. Each of the six newly cited lines was checked against
+  every record in every research/*.yml file in the book first, and all six are free, so this block creates
+  no shared anchor and needs no reciprocal declaration. RE-TIERED: ANM-058 and ANM-070 each filed this project''s
+  own reading as a SCHEMA kind 1 missing fact, which would send a promotion pass hunting for a line that does
+  not exist; both are now kind 3 and both say in the note what is the project''s reading and what is the line''s.
+  COLLISION SURFACE: every note in this block is written by this block, and fifteen of the eighteen are in-place
+  edits rather than appends: only ANM-071, ANM-086 and ANM-087 contain their base note verbatim, which was
+  tested mechanically against merge_blocks.py''s own subsumption rule rather than assumed. So if another pass
+  also writes one of the other fifteen notes, merge_blocks.py will refuse unless one value contains the other
+  verbatim, and by the ruling in research/AGENT-BRIEFS.md the later pass folds this block''s note in whole
+  and appends.'
+claims:
+- id: ANM-038
+  note: 'tier: comparative frame-divisibility test (Fisher''s exact) on skipped against unskipped exons within
+    each genome. SCHEMA note kind 1 with the one exception stated at the end of this note: the 23 animal species
+    are only the ones whose exon counts reached eleven or more in each of the categories compared, a threshold
+    this paper puts in its Fig. 3 legend at L38, not every animal in the 65-species survey, and I re-counted
+    both ordinals from L37 itself rather than from any report. This record shares its cited line L37 with ANM-039;
+    the two quote non-overlapping spans of that line and state different findings, the sponge result being
+    ANM-039''s. The exception is that threshold itself. L38 is a figure legend, SCHEMA bars a legend from being
+    the sole anchor for a fact, and a search of the whole document on 2026-12-12 found it stated there and
+    in no other line: searches for the word ten and for the phrases all categories, each category and every
+    category each return L38 alone, and every occurrence of the numeral 10 in the document was inspected and
+    is a skipping or retention rate, a read count, a sequencing depth, an address or a citation. The Methods
+    do set numeric cut-offs of their own, at L105 and L111, both read whole, but those are read counts per
+    junction that classify an exon or an intron and not exon counts that admit a species. So the floor cannot
+    be promoted to a claim however much it reads like a missing fact: a chapter sentence may give 23 as this
+    measurement''s denominator and may say the denominator is not every animal in the survey, but it may not
+    state the threshold as something the paper reports.'
+- id: ANM-039
+  note: 'tier: comparative frame-divisibility test within one genome, restricted to the subset of exons skipped
+    at 30 to 70 per cent. SCHEMA note kind 1: that subset definition is what makes the result true, because
+    L37 lists the species with a significant whole-transcriptome frame bias and neither sponge is among them,
+    naming the sponges instead among the non-bilaterians whose increase appears only in this subset, which
+    is why the claim is scoped to the highly alternative exons; the Sycon ciliatum figure is reported at this
+    line with its supporting panel in the paper''s Additional file. Shares its cited line L37 with ANM-038
+    on non-overlapping spans. Species overlap to declare, with the species now named because this claim covers
+    two of them: of the two sponges L37 names, it is Amphimedon queenslandica that ANM-046, ANM-047 and ANM-048
+    also rest on, and those three come from a different group reading PMC4432959, which studies that species
+    alone. So they and the Amphimedon side of this claim are a second measurement on one species rather than
+    an independent sample of sponges, while the Sycon ciliatum side of it has no counterpart among them.'
+- id: ANM-043
+  note: 'tier: authors'' conclusion drawn from their own 65-genome survey plus a projection of a trained classifier
+    onto reconstructed ancestral genomes. SCHEMA note kind 1: the projection is set out at L88, which this
+    record cites alongside the conclusion at L93, and the classifier behind it is a binomial logistic regression
+    that sorts exons by the architecture of the gene around them, with an area under the ROC curve of 0.752
+    and a 95 per cent interval of 0.743 to 0.762, which L77 states along with the count of the species it was
+    built from, 24. The Methods at L130 give that same count over the dataset itself: 18,678 skipping events
+    of known gene architecture from 24 representative eukaryotic species, split two thirds to one third into
+    12,452 events for fitting and 6,226 for testing. One line of the paper disagrees with those two: the Fig.
+    7 legend at L78 describes a model with the same area under the curve and the same 0.522 threshold, so the
+    same model over the same 18,678 events, as resting on 22 species. The count is 24, and this is firmer than
+    a preference between two numbers: 24 is in the Results at L77 and in the Methods at L130, SCHEMA bars a
+    legend from being the sole anchor for a fact, and 22 stands only in that legend. A SCHEMA note kind 2 rule
+    follows and cannot become a claim: a chapter sentence that gives the training set a size gives 24, anchored
+    at L77 or L130, and never 22. The remaining kind 1 facts: the ancestral intron densities it consumes are
+    taken from two earlier comparative-genomics papers listed in the paper''s Table 1 at L51 to L66, not estimated
+    here, and the ancestral intron lengths come from phylogenetically independent contrasts among living species
+    (L67). SCHEMA note kind 3, this project''s reading: one of those two earlier sources is credited in Table
+    1 to this paper''s own first author, so the ancestral densities for the holozoan nodes are not independent
+    of this group. This is the evolutionary counterpart of the distinction chapter 2 already ends on, between
+    a change in the proportions of event types and that change being what produced the biology.'
+- id: ANM-044
+  claim: Across the eukaryotes in that survey the exons that were skipped were generally shorter than those
+    that were not and sat between longer introns, the pattern expected when splice sites are recognised across
+    the exon rather than across the intron; the ratio of intron to exon length tracked species-level architecture
+    most closely in bilaterians, and three species, a brown alga, a charophyte and a chlorarachniophyte, had
+    their skipped exons between short introns instead.
+  topic: Gene architecture and the lineage distribution
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L34,L43,L47,L48,L74
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L34,L43,L47,L48,L74
+    quote: ES-positive exons are widely associated with longer flanking introns, both upstream and downstream
+  confidence: high
+  note: 'tier: within-species association between gene architecture and event mode, measured across 65 genomes
+    with no perturbation. SCHEMA note kind 3, this project''s reading rather than the paper''s: the causal
+    direction is the authors'' suggestion, phrased at L47 as architectures that may have driven the increases,
+    so the claim states the association and attributes the direction. Kind 1 facts: the exon-definition model
+    itself is cited by these authors to earlier work and not established here; the three exceptions are the
+    ones L48 names, re-counted from that line as three and all of them non-animals, and L48 is now cited for
+    them: the phaeophyte the line writes as E. siliculosus, whose full binomial is at L39; Klebsormidium netis,
+    which the line calls a charophyte; and B. natans, which it gives with no group attached at all. Two of
+    the three labels in this claim are therefore not L48''s. Brown alga is this book''s rendering of the line''s
+    phaeophyte, and chlorarachniophyte for B. natans is at L22 and L34, so L34 is now cited for it; L34 was
+    checked against every record in the book first and no other record anchors it. L34 brings a caveat with
+    it that a writer needs: those authors report there that their own skipping frequencies for B. natans came
+    out significantly lower than the figure its genome paper gave, from two later transcriptome datasets, and
+    say they cannot account for the difference. So this species is an exception to the architecture pattern
+    in a paper that also holds its skipping frequency to be unsettled, and no chapter sentence should lean
+    on it alone; the 65-genome comparison set is stated at L43 and the summary of the association at L74, both
+    of which this record cites alongside L47. The mirror-image expectation for intron retention does not hold,
+    which is ANM-071, and no chapter sentence should state the mechanism symmetrically for the two event types.
+    research/reviews/BOUNDARY-ch02-ch03.md puts the establishment of intron definition against exon definition
+    in chapters 1 and 11 and leaves chapter 2 only with why its distribution across lineages takes the shape
+    it does, so chapter 2 should cross-reference those chapters rather than re-derive the mechanism.'
+- id: ANM-046
+  note: 'tier: conservative census from assembled transcripts, which counted an event only where at least three
+    of the assembled transcripts carried it (L83, L95). Caveats are SCHEMA note kind 1: the denominator is
+    transcripts detected in this study''s four developmental stages, so it is neither a share of genes nor
+    a share of the genome''s transcripts, and the abstract at L8 gives no percentage for it at all, so there
+    is no abstract-level figure to set against this one. What L8 does state over genes is that intron retention
+    is the mode most of this sponge''s alternatively spliced genes undergo, which is the unquantified counterpart
+    of the 57.1 per cent in this claim rather than a second value for it, and no chapter sentence may present
+    the two as one measurement; this is one species of one genus, and it is the Amphimedon of the two sponges
+    ANM-039 covers, that record being the frame-preservation result from the 65-genome survey, so for this
+    species the two are a second measurement rather than an independent sample of sponges; the other sponge
+    there, Sycon ciliatum, has no counterpart in this paper.'
+- id: ANM-047
+  claim: 'Exon skipping was marginal in Amphimedon queenslandica: 513 skipping events spread over 500 transcripts,
+    which is 1.8 per cent of that study''s alternative-splicing events and 1.0 per cent of all the transcripts
+    it detected.'
+  topic: Exon skipping in a sponge
+  source:
+    doc_id: PMC4432959
+    title: Deep developmental transcriptome sequencing uncovers numerous new genes and enhances gene annotation
+      in the sponge Amphimedon queenslandica
+    authors: Fernandez-Valverde, S. L.; Calcino, A. D.; Degnan, B. M.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/s12864-015-1588-z
+    bibkey: fernandezvalverde2015amphimedon
+  evidence:
+    text_access: full_text
+    lines: L87,L92
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4432959#L87,L92
+    quote: ExSk | Exon skipping | 513 | 500 | 1.8% | 3.3% | 1.0%
+  confidence: high
+  note: 'tier: conservative census from assembled transcripts. SCHEMA note kind 1: these figures are a row
+    of the paper''s Table 3, a data table rather than a figure legend, and the body corroborates them only
+    qualitatively at L103; an event was counted only where at least three assembled transcripts carried it,
+    which is the asterisk on the header''s third column, explained at L95. The row at L92 is bare of labels,
+    so the header is now cited with it. L87 names seven columns, and the two this claim uses are the fifth,
+    a share of the study''s alternative-splicing events, and the seventh, a share of all the transcripts it
+    detected; the header says all transcripts without saying all of what, and it is the body at L84 that scopes
+    that denominator to the transcripts detected in this study, which is the wording the claim carries. SCHEMA
+    note kind 3, this project''s arithmetic and on no line, so not one of these three figures is citable and
+    not one is in the claim: the table''s seven event counts sum to 27,999, of which 513 is 1.8 per cent, and
+    that is what identifies the fifth column; 500 transcripts is 1.0 per cent of about 48,000, the detected
+    total that the four largest rows'' seventh-column percentages imply, and that is what identifies the seventh;
+    and the sixth column implies about 15,100 alternatively spliced transcripts, which is 31.5 per cent of
+    that 48,000 and so agrees with the under-32-per-cent figure L84 states and ANM-046 carries. Back to kind
+    1: the sixth column, 3.3 per cent, is deliberately left out of the claim, because carrying it would give
+    one sentence three denominators, and its plus marker is explained at L96 as transcripts that carry more
+    than one kind of event, which is why that column does not sum to 100. A second kind 1 fact, readable from
+    the same table and promotable to its own claim: the abstract at L8 calls exon skipping the least common
+    mode, while rows L93 and L94 of the same table put intronic-start and intronic-end events lower at 0.5
+    per cent of events each. One SCHEMA note kind 2 rule follows and cannot become a claim: the chapter should
+    give the figures rather than repeat the words least common. The intron-retention share this result should
+    be read against is in ANM-046, from L84, and is deliberately not restated here so that this record''s figures
+    all sit on the lines it cites.'
+- id: ANM-058
+  note: 'tier: transcriptome-wide survey of trans-splicing events in one species, with a motif comparison against
+    the C. elegans requirement. SCHEMA note kind 1: L6 states both this species'' repertoire of fifteen spliced
+    leaders and the method that worked over it, a systematic comparison of the genomic setting of the trans-splicing
+    events of each leader, from which the SL2-type subset was picked out; the required motif is stem-loop 3,
+    named in the paper''s discussion at L48. SCHEMA note kind 3, this project''s reading and stated by neither
+    line, re-tiered on 2026-12-12 from the kind 1 it was filed as: that the size of that repertoire is what
+    made the comparison possible, and that it is the reason SL2-type leaders were reported in this species
+    before any other outside the Rhabditina, are both inferences from the method rather than findings reported
+    in it. Neither is promotable and a promotion pass should not go looking for a line, because there is none;
+    the chapter either says this in the book''s own voice and owns it or leaves it out. Independence to declare:
+    the bylines of ANM-056, ANM-057 (Guiliano and Blaxter) and this record (Wenzel, Johnston, Muller, Pettitt
+    and Connolly) share no name string at all, so the revision comes from a different group. The uncertainty
+    the same paper leaves open is ANM-059.'
+- id: ANM-060
+  note: 'tier: genome-wide operon prediction in one species set against a published figure for another. SCHEMA
+    note kind 1, with L38, L51 and L77 all read whole: the 15 per cent for C. elegans was not measured here
+    but carried from earlier work, which L51 does not say and the Methods at L77 do. L77 attributes that figure,
+    together with a companion one putting 38 per cent of C. elegans germline-expressed genes in operons, to
+    Reinke and Cutter 2009, where L51 gives the figure on its own with no reference marker attached to it at
+    all; so a chapter sentence that uses this contrast must not credit the C. elegans side to this paper. L77
+    is named here rather than added to lines:, because every figure in the claim is on L51 and this is a fact
+    about the record and not a figure in it; they call their operon survey likely incomplete at L38 and separately
+    report that between five and 15 operons in each annotation set had lost an upstream gene to the fragmented
+    genome assembly, so the two statements sit next to each other rather than one causing the other; and the
+    same discussion line reports that synteny between the two species'' operons is poor, with extensive reorganisation
+    since they diverged, so the shared functional pattern is not a shared gene arrangement.'
+- id: ANM-064
+  claim: A benchmark of long-read transcriptome reconstruction drew on data from 17 animal species spanning
+    seven animal phyla, a set assembled to span deep evolutionary divergence and made up mostly of non-model
+    species.
+  topic: How many animal species carry long-read isoform data
+  source:
+    doc_id: bio_06005ced71a3
+    title: An evaluation of clustering and assembly strategies from Iso-Seq data in the absence of reference
+      genomes in non-model animals
+    authors: Eleftheriadi, K.; Vázquez-Valls, M.; Fernández, R.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.18.677004
+    bibkey: eleftheriadi2025isoseqclustering
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L9,L13
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_06005ced71a3#L9,L13
+    quote: comprises 17 species across 7 animal phyla
+  confidence: high
+  note: 'tier: method benchmark on a previously published multi-species dataset, read here as a preprint, so
+    preprint: true on the source. SCHEMA note kind 1: the seven phyla are named only in the paper''s Figure
+    1 caption at L10, so this record does not name them; the paired short-read and long-read sequencing is
+    described at L11 and L12; L13 is now cited alongside L9, because the word mostly in this claim comes from
+    L13 and not from L9: L13 says the majority of the dataset''s species are non-model organisms and describes
+    those as undersampled and poorly characterised at both the genome and the transcriptome level, while L9
+    says only that the set holds numerous non-model species beside two model organisms it names, Caenorhabditis
+    elegans and Schmidtea mediterranea, and numerous is not a majority. The species they ran the splice-junction
+    comparison on is Caenorhabditis elegans, which L24 picks out as a model species of their dataset for which
+    a curated genome assembly and structural annotation already exist; L24 does not say it is the only species
+    of the set that has one, and L9 has already named another model organism, so no chapter sentence may make
+    it unique in that respect. Companion to ANM-065, which gives the method dependence, and to ANM-045, which
+    is the taxon-sampling statement from the biology side. ANM-065 cites this record''s line L9 as well, for
+    the species count inside its claim, so the two share that line while quoting L9 and L28 respectively, with
+    no overlap between the quoted spans.'
+- id: ANM-070
+  note: 'tier: a signature analysis over the alternative exons that the same multi-species comparison found
+    widely conserved, held in this corpus as an abstract only, so what was measured to produce a signature
+    cannot be read here. SCHEMA note kind 3, this project''s reading and not the abstract''s, re-tiered on
+    2026-12-12 from the kind 1 it was filed as: in a comparison of this shape a signature of binding is normally
+    an enrichment of a factor family''s motifs rather than a measurement of binding, but L1 does not say which
+    it was and no other line of this paper is readable here, so no chapter sentence may say which, and a promotion
+    pass should not go looking for a line, because there is none. SCHEMA note kind 1, scoped to what L1 carries:
+    L1 gives no count for the widely conserved exons at all, and its only magnitude is an unquantified thousands
+    over a set that pools exons newly found here, exons confined to one lineage and conserved ones together,
+    which is wider than this claim''s set; the ancestral-regulator reading is the authors'' own inference,
+    which the claim attributes. Shares its cited line L1 with ANM-069 on a non-overlapping span.'
+- id: ANM-071
+  note: 'tier: within-species association between gene architecture and intron retention across the same 65
+    genomes. SCHEMA note kind 1, from L68 read whole: the taxa in which retained introns were the shorter ones
+    are named there as four groups, and all four are now in the claim: the chordates, which L68 gives as the
+    vertebrates plus one tunicate, Ciona intestinalis; S. arctica, named there with no clade attached to it;
+    Vitis vinifera; and five unicellular algae, which L68 lists as Micromonas pusilla, Cyanophora paradoxa,
+    Emiliania huxleyi, B. natans and Guillardia theta. The paper states the intron-definition model as a proposal
+    of earlier work rather than as its own result. A SCHEMA note kind 2 rule that cannot become a claim: no
+    chapter sentence should present intron definition and exon definition as two halves of one symmetrical
+    architectural law, because this line is the paper''s own refusal of that reading. Bounds ANM-044. SCHEMA
+    note kind 1, and the reason L32 is now cited here: the paper places S. arctica among the unicellular holozoans
+    in so many words at L32, as the ichthyosporean with the highest exon-skipping frequency in that group,
+    so the clade label in this claim is a fact on a line. SCHEMA note kind 3, this project''s reading and not
+    either line''s: L68 gives the exclusion list in these words, which are quoted here, inside this note and
+    nowhere else, because the parse turns on them — “but not in most other animals, unicellular holozoans,
+    fungi, or other protists” — and whether most governs only the animals or the whole list is a parse this
+    project cannot settle from the line. On the first reading the list takes in the clade L32 puts S. arctica
+    in, which is one of the groups where the relation does hold; on the second nothing overlaps. The claim
+    therefore reproduces the list unresolved and repairs nothing, because inserting a word would put this project''s
+    parse in those authors'' voice. A SCHEMA kind 2 rule follows either way and cannot become a claim: no chapter
+    sentence may say the pattern failed in the unicellular holozoans as a whole. Shared anchor declaration:
+    ANM-036 also cites L32, and the two records quote non-overlapping spans, that one from L32 and this one
+    from L68. A decision recorded so that it is not reopened. This claim''s rendering of the exclusion list
+    shares a six-word run with L68, from most to fungi, and the run is there on purpose. Nothing mechanical
+    in this repository can see it: check_claim_echo.py reports at eight words, and at six it compares a claim
+    only against stored quotes, of which this record''s is the separate intron-length-and-density span of the
+    same line, so no stored quote anywhere in the book holds this run and this note is the only record of it.
+    Two repairs were available on 2026-12-12 and both were refused. Reordering the list would break the run
+    while changing nothing the claim says, and it would destroy the one thing the claim is preserving, since
+    the parse question is where most stands in relation to the rest of the list. Resolving the list, by putting
+    in a word that fixes what most governs, would speak this project''s parse in those authors'' voice and
+    leave the claim impossible to check against its own line. So the claim carries the list in the order L68
+    prints it, attributed to those authors, and the run stays. On the SCHEMA kinds this is a fact about this
+    record''s own wording and not about the biology, checkable by reading the claim beside L68, and it is not
+    promotable, because no line of any paper states it.'
+- id: ANM-081
+  note: 'tier: transcript inventory by molecular cloning. SCHEMA note kind 1: the authors propose at L49 that
+    one male-specific plus one long and one short female-specific isoform is a shared coleopteran set indicating
+    common ancestry, which L49 supports with four reference markers and no count of species at any point along
+    it, the markers re-counted from the line on 2026-12-12 as four. All four were opened in the reference list,
+    at L102, L103, L104 and L116, and every one of them is a report on beetles other than this paper''s, so
+    the species of this paper would be added to them rather than be one of them, and the proposal rests on
+    cited work and is not a measurement. One of the four, reference 7 at L104, is first-authored by a name
+    string that also stands on this paper''s own byline at L3, so they are not four independent groups either.
+    A chapter sentence generalising to the Coleoptera has to say whose proposal it is and has to keep the authors''
+    own hedge, which L49 states as a shared set of isoforms that may indicate common ancestry. SCHEMA note
+    kind 3, inferred here and asserted by neither document: the byline of this paper and the byline of the
+    termite paper behind ANM-089 to ANM-091 carry the same two strings, Hiroki Gotoh and Teruyuki Niimi, and
+    each paper''s affiliation block includes the Division of Evolutionary Developmental Biology at the National
+    Institute for Basic Biology, at L5 here and L8 there. A chapter that sets the beetle isoform result beside
+    the termite loss of splicing is therefore not citing two groups. Neither byline says which affiliation
+    belongs to which author, so reading one repeated string as one person is a judgement this project makes,
+    and the chapter should make it in its own voice.'
+- id: ANM-083
+  note: 'tier: isoform-specific perturbation with no detected phenotype. SCHEMA note kind 2, a rule this claim
+    is worded to obey: the result is an absence of effect on the traits scored during the prepupal window,
+    which L54 reports as the part of development that functional dsx work in weaponed coleopterans has mostly
+    addressed, inside a wider postembryonic scope the line also states, and not as the only window any such
+    study has examined; so it must not be written as the isoform having no function, and it must not be written
+    as an absence of work elsewhere either, because the line reports a concentration of effort and not an absence.
+    L54 hedges on its own account for the same reason, putting it as the short female isoform looking to have
+    no role in the weapon traits when it is knocked down over the prepupal period, and it names gonad development
+    and the embryonic stage as what is left to test. SCHEMA note kind 1: the authors note on the same line
+    that knocking down the short female isoform did affect ovarian development in another beetle, Tribolium
+    castaneum, cited there as reference 19, which the reference list at L116 of this same paper gives as a
+    byline sharing no name string with this one.'
+- id: ANM-086
+  note: 'tier: upstream-regulator perturbation read out as a change of isoform choice, not an isoform-restricted
+    intervention, so it sits one grade below ANM-082 on the distinction lead 39 of research/02-animals.yml
+    draws. SCHEMA note kind 1: the sex-specific splicing pattern of the control animals on this line is said
+    there to match an earlier study of a related dung beetle, which is cited rather than repeated; the transformer-2
+    result rests on very few survivors, which ANM-088 records. The lines read were the published version; the
+    preprint carries the same passage with the gene named Dg-tra1 instead of Dg-tra. One bibkey, two versions,
+    and the ruling that follows. The bibkey mitchell2025dungbeetlesexcascade covers two documents, and SCHEMA
+    note kind 1 from the two meta.json files, both read on 2026-12-12: the published text is PMC11923317, whose
+    meta.json carries the journal Evolution & Development and the DOI 10.1111/ede.70004; the bioRxiv version
+    is bio_63ab51657247, whose meta.json carries the DOI 10.1101/2024.10.10.617608 and the source biorxiv.
+    This record was read from the published text, which is why it carries no preprint flag, and ANM-088 was
+    read from the preprint, which is why it carries preprint: true. Each record''s flag therefore matches the
+    lines that record was read from, and the disagreement between them is not a flag error. SCHEMA note kind
+    2, the standing ruling for this shape in research/AGENT-BRIEFS.md, and not promotable: where the records
+    on one bibkey disagree about publication status, no chapter sentence gives the work a publication adjective,
+    wherever in the chapter a writer meets it. The versions differ in more than wording, since the table of
+    sample sizes that ANM-088 rests on is reachable only in the preprint, so the real repair is in the bibliography,
+    where one key for two versions leaves a reader following the citation with no way to know which of the
+    two any figure was taken from, and it is owed before publication.'
+- id: ANM-087
+  note: 'tier: gene-level perturbation with no detected phenotype, plus the authors'' evolutionary inference
+    from it. SCHEMA note kind 2, a rule this claim is written to obey: the authors say the null supports a
+    possibility and cite a review for the inference itself, so the chapter must not state the derived status
+    as established, and must not use it to weaken the fly results themselves, which are about what Sex-lethal
+    does in the fly. SCHEMA note kind 1: the three comparison taxa are named on L57 and their results are cited
+    there to three other studies; the number of animals behind this null is in ANM-088. One bibkey, two versions,
+    and the ruling that follows. The bibkey mitchell2025dungbeetlesexcascade covers two documents, and SCHEMA
+    note kind 1 from the two meta.json files, both read on 2026-12-12: the published text is PMC11923317, whose
+    meta.json carries the journal Evolution & Development and the DOI 10.1111/ede.70004; the bioRxiv version
+    is bio_63ab51657247, whose meta.json carries the DOI 10.1101/2024.10.10.617608 and the source biorxiv.
+    This record was read from the published text, which is why it carries no preprint flag, and ANM-088 was
+    read from the preprint, which is why it carries preprint: true. Each record''s flag therefore matches the
+    lines that record was read from, and the disagreement between them is not a flag error. SCHEMA note kind
+    2, the standing ruling for this shape in research/AGENT-BRIEFS.md, and not promotable: where the records
+    on one bibkey disagree about publication status, no chapter sentence gives the work a publication adjective,
+    wherever in the chapter a writer meets it. The versions differ in more than wording, since the table of
+    sample sizes that ANM-088 rests on is reachable only in the preprint, so the real repair is in the bibliography,
+    where one key for two versions leaves a reader following the citation with no way to know which of the
+    two any figure was taken from, and it is owed before publication.'
+- id: ANM-088
+  claim: 'The sample sizes behind those two dung-beetle nulls differ sharply: the Sex-lethal knockdown yielded
+    16 surviving adults from 21 injected larvae, 9 males and 7 females, while the transformer-2 knockdown killed
+    38 of 41 and left 3 adults, so one null is scored on sixteen animals and the other on three.'
+  topic: What the two dung-beetle null results rest on
+  source:
+    doc_id: bio_63ab51657247
+    title: A Conserved Somatic Sex Determination Cascade Instructs Trait-Specific Sexual Dimorphism in Horned
+      Dung Beetles
+    authors: Mitchell, L. C.; Moczek, A. P.; Nadolski, E. M.
+    journal: Evolution & Development
+    year: 2025
+    doi: 10.1111/ede.70004
+    bibkey: mitchell2025dungbeetlesexcascade
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L193,L194,L197,L198,L199
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_63ab51657247#L193,L194,L197,L198,L199
+    quote: <i>Dg-tra2</i>   | 41                | 38     | 3                  | 93%
+  confidence: high
+  note: 'tier: the authors'' own sample sizes for the perturbations recorded in ANM-086 and ANM-087. preprint:
+    true, because these counts are in Supplementary Table S3 reproduced in the body text of the bioRxiv version,
+    at its heading on L193 with its column header on L194, and L194 is now cited with the rows, because the
+    rows are bare numbers without it: L194 names the columns in order as injected larvae, dead, surviving adults,
+    per cent mortality, adult males, adult females and penetrance of the phenotype in females. A search of
+    the published text PMC11923317 on 2026-12-12 for that column heading, and for the word penetrance, returned
+    nothing in either case, so the table is reachable only in the preprint. L197 is the transformer row of
+    the same table and is cited for the table rather than for the claim: no figure in this claim rests on it.
+    The bibkey and DOI are the journal version''s, which is the arrangement research/ALLOCATION.md sets out;
+    as of 2026-12-12 that file''s generated list does not contain this bibkey, and that file says of the list
+    that a script produces it rather than anyone keeping it by hand (its own line 214), and that whoever adds
+    a record read from a preprint is the one to run that script again instead of typing a name into the list
+    (its lines 246 to 248). So the script has yet to be run for this record, and this sentence carries a date
+    because running it will change the answer. Every number here was re-counted from the dumped lines against
+    the column header, not carried from a report. SCHEMA note kind 3, this project''s reading: the authors
+    read the transformer-2 mortality as a viability role for that gene, and three surviving adults is also
+    too few to score a sexual phenotype on, so the chapter should state the two nulls at different strengths
+    rather than listing them together. One bibkey, two versions, and the ruling that follows. The bibkey mitchell2025dungbeetlesexcascade
+    covers two documents, and SCHEMA note kind 1 from the two meta.json files, both read on 2026-12-12: the
+    published text is PMC11923317, whose meta.json carries the journal Evolution & Development and the DOI
+    10.1111/ede.70004; the bioRxiv version is bio_63ab51657247, whose meta.json carries the DOI 10.1101/2024.10.10.617608
+    and the source biorxiv. This record was read from the preprint, which is why it carries preprint: true,
+    while ANM-086 and ANM-087 were read from the published text and carry no preprint flag. Each record''s
+    flag therefore matches the lines that record was read from, and the disagreement between them is not a
+    flag error. SCHEMA note kind 2, the standing ruling for this shape in research/AGENT-BRIEFS.md, and not
+    promotable: where the records on one bibkey disagree about publication status, no chapter sentence gives
+    the work a publication adjective, wherever in the chapter a writer meets it. The versions differ in more
+    than wording, since the table of sample sizes this record rests on is reachable only in the preprint, so
+    the real repair is in the bibliography, where one key for two versions leaves a reader following the citation
+    with no way to know which of the two any figure was taken from, and it is owed before publication.'
+- id: ANM-090
+  claim: 'In the termites themselves the doublesex orthologue is carried on a single exon in each of the four
+    predicted transcripts recovered from three of the termite genomes available, is not alternatively spliced,
+    and is instead transcribed only in males: in one species it appeared in male reproductives, soldiers and
+    workers but in no female, and in a second in males of every caste.'
+  topic: A social lineage that replaced sex-specific splicing with sex-specific transcription
+  source:
+    doc_id: PMC8346542
+    title: Evolutionary transition of doublesex regulation from sex-specific splicing to male-specific transcription
+      in termites
+    authors: Miyazaki, S.; Fujiwara, K.; Kai, K.; Masuoka, Y.; Gotoh, H.; Niimi, T.; Hayashi, Y.; Shigenobu,
+      S.; Maekawa, K.
+    journal: Scientific Reports
+    year: 2021
+    doi: 10.1038/s41598-021-95423-7
+    bibkey: miyazaki2021termitedsx
+  evidence:
+    text_access: full_text
+    lines: L13,L27,L40
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8346542#L13,L27,L40
+    quote: termite dsx was not alternatively spliced, but transcribed in a male-specific manner
+  confidence: high
+  note: 'tier: comparative genomic and expression measurement, covering the seven termites surveyed plus the
+    woodroach outgroup, with no perturbation. Shares the cited line L40 with ANM-089 on non-overlapping spans
+    and a different finding. SCHEMA note kind 1: the four single-exon transcripts are named one by one on L40
+    and re-counted there as four, and the three termite genomes in this claim are L13''s, which is why L13
+    is now cited alongside L40: L13 is where the paper says the orthologues sat on a single exon in the three
+    termites whose genomes were available to them, and L40 gives no genome count at all. The two species with
+    expression data are named on L40 as well, and every count here was re-read from the dumped lines. SCHEMA
+    note kind 3, this project''s reading and on neither line: the four transcripts L40 writes as Rspe_dsx,
+    Mnat_dsx, Csex_dsx1 and Csec_dsx2 come from three species and not four, because Csex_dsx1 reads as Csec_dsx1.
+    Every dsx-clade gene label in the document was listed to establish that: the prefixes are Cfor, Cpun, Csec,
+    Hsjo, Mnat, Ntak and Rspe, one for each species in the survey, and Csex occurs once in the whole paper,
+    on L40, while Table 1 at L27 - now cited for this - gives Cryptotermes secundus two dsx-clade genes and
+    names them Csec_dsx1 and Csec_dsx2 with their accessions. Read that way, one species contributes two of
+    the four transcripts, which is why the claim separates transcripts from genomes; read from L40''s prefixes
+    alone a reader would get four species. A second kind 1 fact, and the reason the claim no longer reads the
+    three termite genomes available: Table 1 at L25 to L31 lists a genome for five of the seven termites surveyed,
+    in the rows for Reticulitermes speratus, Macrotermes natalensis, Cryptotermes secundus, Coptotermes formosanus
+    and Zootermopsis nevadensis, and transcriptome data only for the other two. L13 says of the single-exon
+    finding that it holds in - quoting that line, which is where the difference lies and the only place these
+    words appear in this record - “three termites for which genome information is available”, which is three
+    of those five and not a count of all that exist. So the claim now reads three of the termite genomes available,
+    and no chapter sentence may say only three termite genomes were available. SCHEMA note kind 2: the authors
+    place the change at an early stage of termite social evolution at L13 as a possibility, so the chapter
+    must not write it as a dated event. A publisher correction to this paper exists as a separate corpus document
+    and changes only asterisks mis-set as exclamation marks in one phylogenetic figure, so it affects nothing
+    recorded here. SCHEMA note kind 3, declared on both sides as SCHEMA requires: this paper shares the byline
+    name strings Hiroki Gotoh and Teruyuki Niimi, and the National Institute for Basic Biology affiliation
+    block at L8, with the broad-horned beetle paper behind ANM-081 to ANM-083, so those two cases are not independent
+    of each other.'
+  figure_idea: 'A sister-group pair drawn side by side: on one branch a gene with sex-specific splicing of
+    its last exons, on the other a single-exon gene switched on in one sex only, to show a regulatory step
+    being replaced rather than lost.'
+- id: ANM-104
+  note: 'tier: cis-element substitution in a reporter construct with a splicing-efficiency readout, in a cell
+    line and not in the animal. SCHEMA note kind 1: the same line reports that strengthening the intron''s
+    splice sites raises splicing but abolishes its temperature sensitivity, and attributes that to these authors''
+    earlier work, so the chapter must cite that work rather than this line for it. SCHEMA note kind 3, this
+    project''s reading: this and ANM-102 and ANM-103 are not independent of one another. There are two bylines
+    behind those three records and not three, because ANM-102 and ANM-103 both cite PMC5259850 while this record
+    cites PMC3496713, and the count was re-made from the records and the two bylines on 2026-12-12: Isaac Edery
+    is the last name string on each of them, after Low, Chen and Yildirim at PMC3496713 L3 and after Cao at
+    PMC5259850 L3, and he is the sole author of the review of this literature at PMC10745283 L3, so the whole
+    thermosensitive-intron case in this chapter rests on one laboratory, which is the disclosure the chapter
+    already makes elsewhere in a subsection of its own.'
