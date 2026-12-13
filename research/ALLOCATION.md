@@ -280,8 +280,21 @@ quote against the document it was taken from, which is the preprint, and
 `build_bib.py` emits the journal. Either confirm each number against the
 published text or cite the preprint.
 
-**A hundred and twenty sources are abstract-only**, and none appears with fuller
-access anywhere else in the records. The count more than doubled across the
+**Three hundred and sixteen sources are abstract-only**, and none appears with
+fuller access anywhere else in the records. That figure was a hundred and twenty
+when this paragraph was written and was re-derived on 2026-12-12 by the same
+rule, which is that some record on the bibkey has abstract-only access and no
+record on it has more. **Treat every count in this file as a measurement with a
+date, not a standing fact**, and re-derive before quoting one: chapter 13's
+closing disclosure pointed readers at this file for every source whose
+provenance is weaker than its DOI suggests, which it has never been.
+
+The preprint picture, re-derived the same day, is three numbers and they are
+easy to confuse. **A hundred and thirty-six bibkeys carry the preprint flag.**
+Of those, **fifty-eight were read in one version and are cited as another**,
+which is the generated list below, and the remaining **seventy-eight are
+preprint-only**, with no journal version in the records at all. A reader given
+one of those three numbers without its rule will take it for the others. The count more than doubled across the
 chapter 2 and chapter 3 passes, for the reason given in the deepening table:
 deepening a chapter whose literature is largely pre-PMC adds abstracts. The
 chapter 6 pass added eighteen more, because the classic oncogenic isoform cases
