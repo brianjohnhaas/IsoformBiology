@@ -69,7 +69,7 @@ about single molecules and unavailable from fragments.
 ## One splice chain is not one transcript {#sec-three-axes}
 
 A transcript has three parts that can vary independently: a start site, a
-splice chain, and an end site. Annotation has historically collapsed two of
+splice chain, and an end site. One widely used annotation release collapses two of
 them.
 
 In GENCODE v40 a multi-exon splice chain carries at most three annotated start
@@ -595,7 +595,7 @@ apportioning ambiguous reads and re-estimating abundances.
 Ambiguous reads are not a corner case. Between 13.8 and 49.5 per cent of reads
 matched more than one transcript across the nanopore samples examined in one
 study, and those reads are apportioned rather than discarded
-[@chen2023context]. Truncation is the reason that ambiguity is common. In a deeply sequenced nanopore cDNA
+[@chen2023context]. Reads that stop short are the other half of the picture. In a deeply sequenced nanopore cDNA
 dataset only 25.7 per cent of reads covered at least 95 per cent of the bases of
 the transcript they were assigned to. The mean coverage of a transcript by
 one read was 50.4 per cent [@dong2022benchmarking].
@@ -607,10 +607,11 @@ while also being a subset of longer ones [@chen2023context]. That is precisely
 where a genuinely short isoform and a truncated copy of a long one cannot be
 told apart.
 
-Long reads also lose a term that short-read methods rely on. Short-read
-quantification draws much of its power to separate similar isoforms from a
-transcript-length term. So long-read methods that simply delete that term lose
-discriminating power with it; one replacement favours assignments that make
+Long reads also lose a term that short-read methods rely on. The length term turns a read count into a molecule
+count. It rests on the assumption that an isoform contributes reads in
+proportion to its copies multiplied by its length, and it is the term long-read
+methods remove [@zarejousheghani2025oarfish]. A method that deletes it needs
+something in its place; one replacement favours assignments that make
 coverage along a transcript more uniform [@zarejousheghani2025oarfish].
 
 Two incompatible conventions exist for an ambiguous read. Several quantifiers
@@ -651,7 +652,7 @@ generate the same short-read data with equal likelihood. The honest answer for
 long reads has three layers that point different ways, and the book states them
 separately rather than averaging them.
 
-Per-read ambiguity partly survives the move to long reads. In the one head-to-head test of class size,
+Per-read ambiguity partly survives the move to long reads. In one head-to-head test of class size,
 the mean number of transcripts in the equivalence class a read fell into was
 almost identical for nanopore and for Illumina reads, on the same annotation and
 index [@soneson2019comprehensive]. Part of that belongs to the annotation rather
@@ -726,8 +727,7 @@ no platform delivered both. Ligating cDNAs into composite molecules raised
 PacBio output more than fifteenfold, to roughly 40 million reads per run
 [@alkhafaji2024highthroughput].
 
-@sec-brain-atlas takes up what that throughput bought. It fixes throughput and
-leaves cost where it was, though. Authors applying the same approach to
+Concatenation fixes throughput and leaves cost where it was. Authors applying the same approach to
 Alzheimer brain state the ceiling directly. Even with the gain from
 concatenation, depth per sequencing run remains lower and cost per read higher
 than for short-read sequencing [@shahnaee2026rna].
