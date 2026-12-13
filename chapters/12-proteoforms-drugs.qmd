@@ -57,9 +57,9 @@ colorectal cancer lines reported 23,622 proteoforms mapping to 2,332 distinct
 proteins. That took more than 400 raw files, at a one per cent proteoform-level
 false-discovery rate [@mccool2022topdown]. A survey of five human organs
 reported 11,466 proteoforms from 740 distinct proteins, of which 8,784 were
-unique to a single tissue [@drown2022tissueproteoforms]. Those two counts run in
-opposite directions on proteoforms and on proteins, because the first went deep
-on two cell lines while the second went wide across organs.
+unique to a single tissue [@drown2022tissueproteoforms]. The deeper survey
+reports more on both counts, which is what two cell lines read deeply buy over
+five organs read broadly.
 
 One of those two surveys states the limitation that makes such numbers hard to
 read as coverage. The deep two-cell-line survey was confined to proteoforms
@@ -128,7 +128,7 @@ The specific obstacle is abundance, because the peptide that distinguishes one
 isoform from another is usually the scarce one and isoforms go unrecorded for
 want of signal [@korchak2024isprm].
 
-A named drug target shows how complete that failure can be. A targeted assay
+A named drug target shows how little a missing signal settles. A targeted assay
 using isotope-labelled whole-protein standards measured about 290,000 Ras copies
 per cell in a colorectal line. It returned no signal for the KRAS4A-specific
 peptide at endogenous levels. Those authors read that as KRAS being almost
@@ -136,10 +136,10 @@ entirely KRAS4B in those cells [@mageean2015rasisoform]. Their reason is not an 
 limit but a transcript one: the paper says the most likely explanation is that
 the line carries little or no message for that form, citing a tissue survey
 whose printed authors include none of its own [@mageean2015rasisoform]. No limit
-of detection for that peptide appears anywhere in the main text held here, so
-nothing separates a genuine absence from an assay floor
-[@mageean2015rasisoform]. The gene is abundant, the assay was targeted, and one of its two
-forms did not appear.
+of detection for that peptide, and no other sensitivity figure, appears anywhere
+in the main text held here [@mageean2015rasisoform]. Nothing in it therefore
+separates a genuine absence from an assay floor. The gene is abundant, the assay
+was targeted, and one of its two forms did not appear.
 
 ### Prediction aimed at the instrument
 
@@ -157,16 +157,22 @@ of the instrument. One search replaced reference protein models with
 long-read-derived ones, for the 6,653 genes where transcript sampling was
 confident. Run against Jurkat spectra, that changed 3,199 protein groups. In 673
 of those, 21 per cent, the identification became more specific about which
-isoform was present [@miller2022longreadproteogenomics]. Both results point the
-same way, and one document establishes that they are one laboratory's. The
-targeted paper above prints its own nine-name byline and, in its own reference
-list, the complete author lists of both long-read papers, sixteen names and ten
-[@korchak2024isprm]. All three end on the same name, and two further people
-stand on all three [@korchak2024isprm]. That paper also names the laboratory
-rather than leaving it to a match of names: it says the tool it used to call
-novel isoforms was developed in the Sheynkman laboratory, and records the study's
-grant as held by the same person [@korchak2024isprm]. Both are the protein-side return on
-@sec-three-axes, and neither is corroboration of the other from elsewhere.
+isoform was present [@miller2022longreadproteogenomics]. @sec-search-database
+takes up the same study from the other side, on how much sequence the long reads
+added.
+
+Both results point the same way, and one document shows how much their author
+lists share. The targeted paper above prints its own nine-name byline and, in
+its own reference list, the complete author lists of the two long-read papers
+used here, sixteen names for the search-database result and ten for the
+per-gene shortfall [@korchak2024isprm]. All three lists end on the same name,
+and two further people stand on all three [@korchak2024isprm]. That paper also
+names a laboratory rather than leaving the relation to a match of names: it
+says the tool it used to call novel isoforms was developed in the Sheynkman
+laboratory [@korchak2024isprm]. Reading three author lists that overlap this
+way as one programme's work is this book's own inference and no paper's
+statement. On that reading neither result corroborates the other from
+elsewhere, though both remain the protein-side return on @sec-three-axes.
 
 What the resulting numbers look like for one important gene is sobering. The
 first top-down study to cover both KRAS4A and KRAS4B fully characterised 39
@@ -213,8 +219,8 @@ bylines were read in their own documents.
 
 Both work by matching against a list made elsewhere, which is the honest answer
 to whether single-cell proteoform biology is available. The throughput exists and
-the depth does not. What each record states is how assignment was done, which
-is by matching against a list, and not that nothing outside the list was found.
+the depth does not. Each paper states how its assignments were made, and neither
+states that nothing outside its list was there to be found.
 
 Why this blocks drug discovery in particular has been stated directly. A
 candidate cannot be prioritised when it is unknown whether the splicing event
@@ -275,14 +281,18 @@ was reported at an interim point at which 318 of 507 patients had died, 144 of
 254 on antibody and 174 of 253 on placebo. Median overall survival was 14.39
 against 12.16 months, with a hazard ratio of 0.771 [@shah2023glow].
 
-The isoform selects a large minority of patients rather than a rare subgroup. Of
-2,333 patients screened for that trial, status was assessable in 2,104, and 808
-of them, 38.4 per cent, met the staining threshold. Among HER2-negative tumours
-that rose to 729 of 1,701, or 42.9 per cent [@shah2023glow]. Eligibility is a
-staining rule rather than a measurement of the isoform. A tumour qualifies when
-at least 75 per cent of its cells show moderate to strong membranous claudin-18
-immunohistochemistry. The sponsor justified that cutoff from earlier phase 2
-efficacy data rather than from a prospective comparison [@fdavyloyreview2024].
+The isoform selects a large minority of patients rather than a rare subgroup.
+Of 2,333 patients screened for that trial, status was assessable in 2,104, and
+808 of them, 38.4 per cent, met the staining threshold. Among HER2-negative
+tumours that rose to 729 of 1,701, or 42.9 per cent [@shah2023glow].
+Eligibility is a staining rule rather than a measurement of the isoform. A
+tumour qualifies when at least 75 per cent of the tumour cells in it show
+moderate to strong membranous claudin-18 immunohistochemistry. The sponsor
+justified that cutoff from earlier phase 2 efficacy data rather than from a
+prospective comparison of cutoffs [@fdavyloyreview2024]. How many patients
+qualify therefore depends on which antibody and which cutoff a trial used, and
+a review of this target calls those clinical cutoffs inconsistent between
+trials [@katoh2026cldn18].
 
 ### The companion test cannot see the distinction
 
@@ -347,7 +357,8 @@ prescreening for the confirmatory trial. Of 3,782 evaluable gastric tumours from
 staining in any proportion of tumour cells. Requiring at least a tenth of cells
 brought that to 612, or 16.2 per cent [@rha2025fgfr2bprevalence].
 
-On the measurement question the two programmes differ in the reader's favour.
+On the measurement question the two programmes differ, and the comparison comes
+from the prescreening report itself.
 The antibody clone used to select patients for the receptor programme is
 specific for the IIIb form, whereas the claudin-18 clone recognises both forms
 of that gene [@rha2025fgfr2bprevalence]. An isoform-specific companion assay is
@@ -394,14 +405,14 @@ be stated.
 
 HER2 is among the most studied targets in oncology, and reading its transcripts
 at full length raised its protein-coding isoform count from 13 to 90
-[@guardia2025her2]. Much of that diversity had not been recognised before and is
-not assessed in routine practice, having surfaced only in a survey of 561
+[@guardia2025her2]. Much of that diversity had not been recognised before and
+is not assessed in routine practice, having surfaced only in a survey of 561
 primary breast cancer samples [@guardia2025her2]. Even the two variants already
 well known turned out to be families, since nine isoforms lacking exon 16 were
-found and only one was in the reference annotation [@guardia2025her2]. Lines
-made resistant to the antibody and to antibody-drug conjugates moved their
-expression toward isoforms lacking the region the antibody binds, in cell
-culture rather than in treated patients [@guardia2025her2].
+found and only one was in the reference annotation [@guardia2025her2]. Breast
+cancer lines made resistant to the antibody and to antibody-drug conjugates
+moved their expression toward isoforms lacking the region the antibody binds,
+in cell culture rather than in treated patients [@guardia2025her2].
 
 ### CD19, and three readings of one relapse
 
@@ -421,8 +432,9 @@ childhood leukaemia marrows and in healthy blood and spleen, inclusion of CD19
 exon 2 had a median near 96 to 97 per cent. A few per cent of transcripts
 therefore lack the exon before any drug is given [@dam2026cd19exon2]. In a
 re-analysis of four treated children, pre-treatment reads skipping exon 2 were
-highest in the patient who relapsed fastest, and absent in the one complete
-responder. Four patients support no inference of any kind [@dam2026cd19exon2].
+highest in the patient who relapsed fastest, detectable in the non-responder,
+and absent in the one complete responder. Four patients are too few to support
+any statistical inference [@dam2026cd19exon2].
 Selection of a pre-existing minor form is the supportable description, and
 switching is not.
 
@@ -465,7 +477,7 @@ loss, and the dominant mechanism in the deeply sequenced series read for this
 book was genetic. No study read here shows a drug inducing the splice form
 rather than enriching one already present. How often relapse follows isoform
 loss rather than loss of the whole antigen is not resolved by anything in this
-corpus.
+book's corpus.
 
 ### CD20, the same argument with a cleaner experiment
 
@@ -473,8 +485,9 @@ The neighbouring target gives the mechanism a better test, from partly the same
 authorship. CD20 transcripts differ in which untranslated first exon they carry,
 and that choice decides whether the protein appears at all. Lymphoma cells with
 MS4A1 knocked out and re-supplied with a single variant made CD20 protein only
-from the V3 cassette. Cells given V1 or V2 had no detectable CD20, while
-carrying raised levels of their own transcript [@ang2023cd20utr].
+from the V3 cassette. Cells given V1 or V2 had no CD20 detectable by flow
+cytometry, although all three lines carried raised levels of their own
+transcript [@ang2023cd20utr].
 
 What makes this sharper than CD19 is that the consequence depends on the drug.
 Those same V1 cells, with no CD20 visible by flow cytometry, were killed as
@@ -486,11 +499,10 @@ therapy and left it standing for another.
 The splicing step can be pushed back the other way. A vivo-morpholino aimed at
 the junction between intron 2 and exon 3a shifted transcripts away from V1 and
 V2 and toward V3 and V4 in three B-cell lines, and raised CD20 protein. The
-control for that experiment was not inert either. An oligomer carrying the same
-sequence reversed raised
-the V4 message and CD20 protein by itself, so the treated samples were
-normalised to it before any shift was read, and the shift survived that
-normalisation [@ang2023cd20utr]. Knockout cells re-supplied with
+control for that experiment was not inert. An oligomer carrying the same
+sequence reversed raised the V4 message and CD20 protein by itself, so the
+treated samples were normalised to it before any shift was read, and the shift
+survived that normalisation [@ang2023cd20utr]. Knockout cells re-supplied with
 an intron-free V3 cassette regained rituximab sensitivity and stopped
 responding to the morpholino, which ties the effect to splicing rather than to
 anything else the oligomer does [@ang2023cd20utr].
@@ -518,7 +530,11 @@ from six of nineteen melanoma patients progressing on vemurafenib. None of
 twenty-seven tumours from patients never given the drug carried them, and
 neither did two patients with intrinsic resistance [@poulikakos2011braf]. A
 second group, sharing no author with the first, found the same messages in
-twelve of thirty-eight progressing tumours [@rizos2014brafresistance]. The
+twelve of thirty-eight progressing tumours [@rizos2014brafresistance]. A third
+series put the frequency lower, at six of forty-eight progressing tumours with
+matched pre-treatment RNA, and it shares eight authors with the first report
+[@shi2014acquiredresistance]. The three published counts are therefore not three
+independent cohorts [@shi2014acquiredresistance]. The
 resistance those messages carry was pinned down early. Vemurafenib inhibited the
 shorter kinase and the full-length protein at similar concentrations in vitro,
 so the drug reaches it. Blocking dimerisation restored sensitivity in cells,
@@ -611,11 +627,13 @@ normal membrane protein [@gong2019spdl1]. A resistance mechanism that works at
 one per cent of cells does not need to sweep a tumour.
 
 Losing the anchor is not by itself enough to make a decoy, which the same paper
-shows. A third truncated form of the gene also lacks the transmembrane region,
+shows. Another truncated form of the gene also lacks the transmembrane region,
 yet it was barely detectable in culture supernatant where the two forms from the
 relapsed tumours were strongly detected [@gong2019spdl1]. It had lost three of
 the four glycosylation sites outside the cell, and was neither stable nor
-secreted in half-life and pulse-chase assays [@gong2019spdl1]. So the route to
+secreted in half-life and pulse-chase assays [@gong2019spdl1]. In mice the mouse
+equivalent of that form did not make tumours resistant to the antibody, where
+the equivalent of one secreted form did [@gong2019spdl1]. So the route to
 resistance needs more than the absence of a membrane domain.
 
 Not every anchorless form comes from splicing, which bounds the generalisation.
@@ -668,31 +686,32 @@ circular problem.
 Single-domain antibodies keep full binding capacity at one-tenth the size of a
 conventional antibody [@vanfossen2025nanobodies]. The property that matters here
 is discrimination rather than affinity, since they can distinguish shapes of the
-same protein that differ only slightly [@vanfossen2025nanobodies]. RPS24 showed
-in @sec-rps24-consequence that reagents of this selectivity can be made for a
-difference of
-three residues, and zolbetuximab shows the same for a difference at one protein
-end.
+same protein that differ only slightly [@vanfossen2025nanobodies].
 
 Raising a reagent against one protein form requires having that form in quantity
 and purity first [@vanfossen2025nanobodies], so measurement and reagent
 development are each waiting on the other.
+
+Antibodies that discriminate between a gene's protein forms already exist, which
+is what stops that circle being a dead end. @sec-rps24-consequence has one
+raised against a difference of three residues, and zolbetuximab is another,
+binding a difference at one protein end.
 
 Targeted degradation inherits the same blind spot in a more dangerous form. A
 degrader designed against a protein does not distinguish that protein's forms,
 so it may remove the harmless one and leave the harmful one to take over
 [@cui2026proteoformdegradation]. Stated the other way round, a drug aimed at a
 gene's canonical product may work against some of that gene's protein forms and
-not others. The result is adverse effects, or a failure to achieve what was
-expected [@cui2026proteoformdegradation]. A proteoform-blind drug need not fail
-outright to be failing part of the time.
+not others. The consequence can be adverse effects, or a failure to achieve what
+was expected [@cui2026proteoformdegradation]. A proteoform-blind drug need not
+fail outright to be failing part of the time.
 
 ## Proteoform medicine as a programme {#sec-programme}
 
 The position now being argued is that protein forms sit between genotype and
-phenotype rather than alongside them [@proteoformmedicine2026]. On that account they
-are a therapeutic target and not only a measurement problem, which is that
-argument's own wording for what the placement buys.
+phenotype rather than alongside them [@proteoformmedicine2026]. On that account
+they are a therapeutic target and not only a measurement problem
+[@proteoformmedicine2026].
 
 Two technologies are named as making the programme feasible, and one of them is
 the long-read sequencing of @sec-three-axes [@proteoformmedicine2026]. The claim
@@ -702,12 +721,16 @@ resolution requires measurement at this resolution [@proteoformmedicine2026].
 ::: {.callout-note collapse="true"}
 ## The review is here as an abstract only
 
-The review is in this corpus as an abstract, so only its abstract-level
+The review is in this book's corpus as an abstract, so only its abstract-level
 statements are cited. Its account of the network biology, its treatment of
 specific diseases, and any figure in it have not been read. The primary behind
 its million-proteoform estimate is not in the corpus either, so that figure
-reaches this book secondhand. Readers who want the argument in full should go to
-the paper rather than to this section.
+reaches this book secondhand. Its five-name author list begins and ends on the
+two authors of the targeted peptide experiment of @sec-measuring, and that list
+was read from this book's metadata and from three other papers' reference
+entries rather than from a byline the corpus holds [@korchak2024isprm]. Readers
+who want the argument in full should go to the paper rather than to this
+section.
 :::
 
 ## Where this leaves the argument
@@ -732,16 +755,16 @@ lies.
 Resistance through isoform identity is real and narrower than it is usually
 stated. What holds differs between the two best-known cases. For CD19 the
 exon-skipped form was already present, counted in untreated marrows before any
-drug was given [@dam2026cd19exon2], while the dominant mechanism in the one
-deeply sequenced series was genetic rather than a splicing change
+drug was given [@dam2026cd19exon2], while the dominant mechanism in the deeply
+sequenced series read for this book was genetic rather than a splicing change
 [@chen2022cd19genomic]. For BRAF a 2024 report traced the shortened messages
 to deletions in the DNA of the cell models examined
 [@genomicdeletions2024altbraf]. Its authors think it conceivable that the
 inhibitors promote such rearrangements, which clonal selection would then act
 on [@genomicdeletions2024altbraf]. No general rule about selection covers
 both. What survives is a mechanism seen in soluble PD-L1, in FAS and in CD20,
-where the record set's cleanest experiment sits. No record here grades its own
-evidence, and this book does not grade it for them.
+which supplies the cleanest experiment of the three. No study read here grades
+the strength of its own evidence, and this book does not grade it for them.
 
 The measurement is still not adequate to the ambition. Confirming that a
 particular protein form is present in a particular tissue, in enough copies,
