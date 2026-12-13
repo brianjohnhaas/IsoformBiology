@@ -1,0 +1,988 @@
+area: 'chapter 6 records pass: the four load-bearing records owed by the 2026-12-12 close read, plus the
+  rest of its section F'
+researcher: ch06-records-pass 2026-12-12
+date: '2026-12-12'
+corpus: paperclip, read 2026-12-12
+note: 'Fourteen new records and twenty-one patches, built against research/06-cancer.yml at md5 805a4450329fe8621f3b681df619d8e6.
+  The fourteen carry id, claim, topic, source, evidence, confidence and note, so merge_blocks.py appends
+  each as a new record; nineteen of the patches carry only id and note and two, CAN-126 and CAN-136, carry
+  id, claim and note, so no source, evidence or quote already in the file is touched. Every note patch
+  was built by script as the existing note verbatim plus one appended paragraph, so no tier string and
+  no earlier correction is overwritten. Every source block is copied verbatim from the existing record
+  named in each note, including preprint: true on wan2021srsf1kras and tellier2025met and the PubMed-derived
+  metadata on rudy1993cd44variants. Every quote is sliced by script out of a line dumped with paperclip
+  cat --lines in this pass and never retyped. Ids are allocated above the maximum each hundred-block already
+  uses: 136, 236, 318, 422 and 521. WHAT IS HERE, in the order the brief asked for it. CAN-523 and CAN-524
+  promote the splicing-shortfall figure that lived in CAN-508''s note and was taken out of the prose on
+  2026-12-12, one record per trial. CAN-136 and CAN-126 correct two claims that outran their sources.
+  CAN-137 is the CD44 authorship relation, read out of one document. CAN-138, CAN-237, CAN-238, CAN-319,
+  CAN-525 and CAN-139 are the remaining authorship records section F of the fable read asks for. CAN-423,
+  CAN-320, CAN-321, CAN-322 and CAN-323 promote five further notes. Two leads record what could not be
+  anchored. SIX STATEMENTS BY OTHER RECORDS OR REPORTS ARE CORRECTED HERE, each in the record that corrects
+  it: CAN-508''s ''an order short of the dish'' (80 per cent fewer is a fifth, not a tenth), CAN-506''s
+  claim that CAN-508 shows the opposite pattern (retracted by CAN-508 itself in 2026-11-22), CAN-136''s
+  ''untreated Panc-1 cells'' (L11 says the overexpression attenuated TGF-beta-induced motility, so those
+  cells had the growth factor), CAN-121''s ''Same Heidelberg groups'' (the byline''s addresses are Heidelberg,
+  Karlsruhe and Darmstadt), APPLIED-2026-12-12.md''s CD44 overlap counts of four, six and three (they
+  are five, six and four, and the fourth name on all three is Zoeller), and APPLIED-2026-12-12.md''s two
+  statements about CAN-116 and CAN-123, one stale and one wrong about which line carries a fact. FOUR
+  SHARED ANCHORS ARE DECLARED ON BOTH SIDES, and two of them merge_blocks.py cannot see because it keys
+  on the line string and one side writes a degenerate range: PMC10681888 L55 (CAN-508 and CAN-523), PMC11879867
+  L58 (CAN-506 and CAN-524), PMC2190906 L3 (CAN-121 and CAN-137) and PMC13494073 L10 (CAN-307 and CAN-320).
+  In every case the quoted spans do not overlap. CHECKS NO GATE PERFORMS, run by hand on this block: a
+  line audit confirming every document-and-line label in every field written here was dumped from that
+  document in this pass; a word-diff of the two rewritten claims against their previous text; a shingle
+  check of every claim and every appended note paragraph against the corpus lines dumped in this pass;
+  and a recount, from the dumped lines, of every ordinal and every count stated in a claim or a note.
+  verify_claims.py, check_claim_arithmetic.py, check_claim_echo.py, check_claim_digits.py and check_stale_notes.py
+  were run against a scratch merge of this block and none reports anything this block added. NO NEW SOURCE
+  ENTERS THE BOOK: all fourteen records reuse a source block already in research/06-cancer.yml, so build_bib.py
+  has nothing new to resolve.'
+claims:
+- id: CAN-523
+  claim: The E7820 trial measured how far short of its own laboratory comparison the drug fell once it
+    was given to people. Leukaemia lines carrying splicing factor mutations were treated in culture at
+    one micromolar for a day, a dose chosen because earlier work had it stripping out more than nine tenths
+    of RBM39, and splicing did move in the patients' blood and marrow cells from the middle of the first
+    cycle onward; but the count of splicing changes that reached significance in the patient samples averaged
+    about 80 per cent below the count in those cell lines, and the investigators put that gap forward
+    as something that could account for how little the drug achieved clinically.
+  topic: therapeutics - how large the splicing shortfall between patients and cell lines is
+  source:
+    doc_id: PMC10681888
+    title: 'E7820, an anti-cancer sulfonamide, degrades RBM39 in patients with splicing factor mutant
+      myeloid malignancies: a phase II clinical trial'
+    authors: Bewersdorf, J. P.; Stahl, M.; Taylor, J.; Mi, X.; Chandhok, N. S.; Watts, J.; Derkach, A.;
+      Wysocki, M.; Lu, S. X.; Bourcier, J.; Hogg, S. J.; Rahman, J.; Chaudhry, S.; Totiger, T. M.; Abdel-Wahab,
+      O.; Stein, E. M.
+    journal: Leukemia
+    year: 2023
+    doi: 10.1038/s41375-023-02050-4
+    bibkey: bewersdorf2023e7820
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L55,L57,L59
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10681888#L55,L57,L59
+    quote: the number of statistically significant splicing events induced by E7820 treatment, was on
+      average ~80% less than those seen in cell lines
+  confidence: high
+  note: 'tier: clinical outcome, correlative measurement inside one. PROMOTES A NOTE. Until this record
+    the figure lived only in CAN-508''s note, which is why the chapter could not state it; a repair pass
+    wrote it into the prose twice behind a citation and a reader removed both on 2026-12-12. Verified
+    at the line in this pass: the comparison sits in body text at L57 of PMC10681888, not in the Fig.
+    1 caption at L56, and the paper''s own word for it is an average over the splicing-event counts enumerated
+    in that figure, so this claim must not be read as a per-patient figure and the inclusion-level and
+    false-discovery thresholds, which are stated only in the caption, are deliberately left out of it.
+    CORRECTS CAN-508''S NOTE: that note calls the two trials ''an order short of the dish''. About 80
+    per cent fewer events is roughly a fifth of the cell-line count, not a tenth, so no chapter sentence
+    may turn this into an order of magnitude. L59 is where the authors attribute the limited clinical
+    activity to the smaller splicing disruption, and they do it with ''could be attributed'', so the hedge
+    in this claim is theirs and not a softening. L55 gives the cell-line dose and is SHARED WITH CAN-508,
+    whose quote is the RBM39 degradation span earlier in the same line; the two spans do not overlap and
+    CAN-508 now declares this record. The more-than-nine-tenths degradation figure attached to that dose
+    is the paper''s description of two earlier studies it cites there, not a measurement in this trial.
+    Pairs with CAN-524, which carries the same comparison for PRT543.'
+- id: CAN-524
+  claim: The PRT543 trial measured how far its patients' splicing response fell below what the same drug
+    does in culture. Their blood cells were compared before treatment and on day 25 of the first cycle
+    against leukaemia lines carrying the same splicing factor mutations treated in culture at two to ten
+    micromolar over a day, and the number of splicing changes reaching significance in the patients averaged
+    80 per cent below the number in the cell lines.
+  topic: therapeutics - how large the splicing shortfall between patients and cell lines is
+  source:
+    doc_id: PMC11879867
+    title: Phase Ib study of PRT543, an oral protein arginine methyltransferase 5 (PRMT5) inhibitor, in
+      patients with advanced splicing factor-mutant myeloid malignancies
+    authors: Bewersdorf, J. P.; Mi, X.; Lu, B.; Kuykendall, A.; Sallman, D.; Patel, M.; Stevens, D.; Philipovskiy,
+      A.; Sutamtewagul, G.; Masarova, L.; Keiffer, G.; Verma, A.; Bhagwat, N.; Wang, M.; Moore, A.; Rager,
+      J.; Heiser, D.; Ro, S.; Hong, W. J.; Abdel-Wahab, O.; Stein, E. M.
+    journal: Leukemia
+    year: 2025
+    doi: 10.1038/s41375-025-02515-8
+    bibkey: bewersdorf2025prt543
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L55,L56,L58
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11879867#L55,L56,L58
+    quote: The number of statistically significant RNA splicing events induced by PRT543, was on average
+      80% less than those seen in cell lines
+  confidence: high
+  note: 'tier: clinical outcome, correlative measurement inside one. PROMOTES THE SECOND HALF OF CAN-508''S
+    NOTE, which records that PRT543''s figure matches the E7820 figure and anchors it at L56 of PMC11879867;
+    that line was opened in this pass and carries it. THE SENTENCE AT L56 LEAVES ITS SUBJECT IMPLICIT:
+    it gives the number of events induced by the drug as 80 per cent below the cell lines without naming
+    the patient samples as the smaller side. The sentence before it is about the cell lines and the one
+    after it about patient samples, and L58, which CAN-506 cites, states the comparison explicitly as
+    patient samples against cell lines. So the patients are named as the smaller side on the paper''s
+    own discussion rather than on L56 alone, and both lines are cited here for that reason. L58 is SHARED
+    WITH CAN-506, whose quote is the limited-efficacy sentence later in the same line; the spans do not
+    overlap and CAN-506 now declares this record. L55 gives the sampling timepoint and the cell-line dose
+    range and is cited for those. The paper writes 80 per cent without a tilde here where the E7820 paper
+    writes about 80 per cent, so the two figures are not stated to the same precision and a chapter sentence
+    should not present them as an exact match. Pairs with CAN-523.'
+- id: CAN-508
+  note: "Different line and different finding from CAN-507, same document. Confidence is medium because\
+    \ the western blot is shown for two patients (Fig. 1A and Supplementary Table 3), not for the whole\
+    \ cohort, so 'more than 50 per cent degradation' is a measurement on a handful of patients and the\
+    \ claim should not be generalised past that. CORRECTED 2026-11-22 by a records review: an earlier\
+    \ version of this note claimed the chapter's strongest argument was a CONTRAST between this trial\
+    \ and CAN-506, one engaging its target with nothing following and the other seeing too small a splicing\
+    \ response. That contrast does not exist. This paper reports the same shortfall as the PRT543 paper:\
+    \ splicing events induced in patients were on average about 80 per cent fewer than in cell lines (PMC10681888\
+    \ L57), and PRT543's figure (PMC11879867 L56) is also about 80 per cent. Both trials are one pattern,\
+    \ target engaged and splicing response an order short of the dish. Any chapter sentence built on them\
+    \ disagreeing is built on nothing.\n DECLARATIONS ADDED 2026-12-12 by a records pass. The splicing-shortfall\
+    \ figure this note records at L57 is now a claim of its own, CAN-523, which also cites L55 and quotes\
+    \ a span of it that does not overlap the RBM39 degradation span quoted here. The second half of this\
+    \ note, that PRT543's figure is also about 80 per cent, is now CAN-524. One phrase above is wrong\
+    \ and the two new records say so: 'an order short of the dish' overstates the gap, because about 80\
+    \ per cent fewer events leaves about a fifth of the cell-line count, not a tenth. The 'handful of\
+    \ patients' qualifier in this note could not be promoted in this pass; see the leads entry on the\
+    \ RBM39 western blot."
+- id: CAN-506
+  note: "Different line and different finding from CAN-505, same document. This is the sharpest statement\
+    \ in the therapeutic literature of the gap the chapter's closing argument is about: the mechanism\
+    \ is right, the dose that moves splicing in a dish is not reachable in a person. It is the authors'\
+    \ own interpretation, offered as a possibility (\"might be\"), not a demonstrated cause, and the prose\
+    \ must keep that hedge. Pairs with CAN-508, which shows the opposite pattern for a different drug\
+    \ - target fully engaged, still no responses. tier: clinical outcome.\n CORRECTED 2026-11-22: the\
+    \ source says 'might be an explanation' at L58, so the claim sentence now says possible rather than\
+    \ likely. Target engagement rests on eight paired samples with a mean serum SDMA reduction of 41.9\
+    \ per cent at L55.\n DECLARATIONS AND A CORRECTION ADDED 2026-12-12 by a records pass. This note says\
+    \ CAN-508 'shows the opposite pattern for a different drug - target fully engaged, still no responses',\
+    \ and that reading is the contrast CAN-508's own 2026-11-22 correction retracted: both trials report\
+    \ target engagement and a splicing response far below the cell lines, which is one pattern and not\
+    \ two. CAN-523 and CAN-524 now carry that pattern as claims, one per trial. CAN-524 cites L58 of this\
+    \ document for the explicit patients-against-cell-lines comparison and quotes the enumeration sentence\
+    \ at L56, so it does not overlap the span quoted here."
+- id: CAN-136
+  claim: 'In pancreatic ductal cells the effect ran the other way: silencing RAC1B with a short interfering
+    RNA made H6c7, Colo357 and Panc-1 cells migrate more in response to TGF-beta, while ectopic overexpression
+    of it in Panc-1 cells blunted the motility TGF-beta induced there, and the isoform was higher in chronic
+    pancreatitis than in carcinoma and higher in the patients who survived longer.'
+  note: "tier: isoform-specific perturbation with phenotype, direction opposite to the standard account.\
+    \ This is the sharpest contradiction in the RAC1B set and it is a two-sided one: knockdown and rescue\
+    \ point the same way. It does not contradict CAN-104, because that paper's phenotype was tumour initiation\
+    \ through escape from TGF-beta-driven death, and both papers agree that RAC1B attenuates TGF-beta\
+    \ signalling; what differs is which consequence of that attenuation dominates in which tissue. Prose\
+    \ should say that, not pick a side. Lübeck and Kiel groups, independent of every other RAC1B record\
+    \ here, and the same group's later papers reach the same conclusion in other cell types. The survival\
+    \ observation on the cited line is a comparison of long-surviving against short-surviving pancreatic\
+    \ cancer patients with no denominators given on that line, so it must not be stated as a cohort result.\n\
+    \ CORRECTED 2026-11-22 by a records review against the cited lines: there was no rescue experiment.\
+    \ The paper reports silencing in three lines and, separately, ectopic overexpression in untreated\
+    \ Panc-1 cells, which are two perturbations in opposite directions rather than a knockdown and add-back.\n\
+    \ CORRECTED AGAIN 2026-12-12 by a records pass that reopened L11 and read the body behind it. Three\
+    \ things. First, the claim sentence still said 'putting RAC1B back in reduced their movement' three\
+    \ weeks after the note retracted the rescue design, and the chapter inherited that implied add-back;\
+    \ the claim now stays inside L11, which gives silencing in H6c7, Colo357 and Panc-1 and, as a second\
+    \ clause, ectopic overexpression in Panc-1. Second, the 2026-11-22 paragraph above is wrong on one\
+    \ word: it says the ectopic overexpression was in 'untreated Panc-1 cells', where L11 says it attenuated\
+    \ TGF-beta-INDUCED cell motility, so those cells had the growth factor too. Third, two body lines\
+    \ opened in this pass support more than L11 does and this record's anchor could be widened to carry\
+    \ them. L27 says the knockdown used two short interfering RNAs against the splice insertion sequence\
+    \ of Rac1b and that this knocked Rac1b down without affecting Rac1 levels, so the silencing is isoform-specific,\
+    \ which L11 does not say and the claim therefore does not either. L31 says the overexpression was\
+    \ a separately generated stable line, made in Panc-1 because its basal Rac1b is low, which is what\
+    \ makes the two perturbations two experiments rather than a knockdown and an add-back. A grep of this\
+    \ document for rescue, reconstitut and re-expression returns nothing, so the absence of a combined\
+    \ experiment is a search result rather than a statement by the paper, and should be read that way.\
+    \ The first sentence of this note still calls the pair 'knockdown and rescue'; read it as superseded."
+- id: CAN-126
+  claim: Skipping exon 11 of the RON receptor gene makes a shorter receptor that is active without its
+    ligand, and when the splicing factor SF2/ASF was overexpressed the cells underwent an epithelial to
+    mesenchymal change and moved more, an effect that knocking down the short transcript on its own reversed.
+  note: "tier: isoform-specific perturbation with phenotype. The design is worth the chapter's attention\
+    \ because it is the control that most splicing-factor papers omit: knocking down one target transcript\
+    \ while leaving the factor overexpressed, which attributes the phenotype to the isoform rather than\
+    \ to the factor's whole programme. Abstract-only record, PMID 16364913; no author list or journal\
+    \ in meta.json, so both are RESOLVE_FROM_DOI and the bibkey is title-derived. The phenotype is cell\
+    \ motility and epithelial to mesenchymal change in culture, not tumour growth in an animal, and prose\
+    \ must not upgrade it. The splicing-factor side of this case belongs to the chapter's splicing factor\
+    \ topic, not here.\n UPDATE 2026-11-22: this record's metadata has since been resolved against Crossref,\
+    \ so the RESOLVE_FROM_DOI sentence above is stale and the bibkey is first-author-derived. One detail\
+    \ cannot be checked from the abstract: it says the effect is reverted by specific knockdown of the\
+    \ short transcript, without stating that the factor was left overexpressed.\n CORRECTED 2026-12-12\
+    \ by a records pass that reopened L1. The claim asserted that the short transcript was knocked down\
+    \ 'while the factor stayed overexpressed', which is the design the 2026-11-22 paragraph above says\
+    \ the abstract does not state, so the record outran its own source and the chapter and the case table\
+    \ both followed the claim. The final clause now stops where the abstract stops. The first paragraph\
+    \ of this note describes the same design as 'the control that most splicing-factor papers omit'; read\
+    \ that as this project's expectation of the experiment rather than as something the cited line carries.\
+    \ This record is abstract-only in the corpus, so the design cannot be checked here at all: the detail\
+    \ would be in the paper's figures and this corpus holds no full text for it. Anyone who gets the full\
+    \ text should look for whether SF2/ASF was still overexpressed during the DeltaRon knockdown, because\
+    \ that is what would make this the isoform-attributing control the chapter wants it to be."
+- id: CAN-137
+  claim: 'The three rat CD44 papers behind this chapter''s oldest case are not three separate bylines,
+    and one of the three prints enough to establish that on its own. The 1993 antibody paper carries its
+    own nine-name byline, S. Seiter first and M. Zöller last, over four addresses: two institutes of the
+    German cancer research centre in Heidelberg, one institute of the Karlsruhe research centre, and a
+    company in Darmstadt. Its abstract and its reference list each print the complete ten-name author
+    list of the 1991 transfection paper, six of those names standing on its own byline as well. Its reference
+    list also carries, as in press at Cancer Research in the same year, a seven-name entry headed by W.
+    Rudy which shares four names with that byline and five with the 1991 list, and whose names and order
+    are the ones this project records for the 1993 Cancer Research paper the chapter cites for the two
+    variant proteins. M. Hofmann, M. Zöller, H. Ponta and P. Herrlich stand on all three lists.'
+  topic: CD44 variable exons - the authorship relation among the three rat papers, read from one of them
+  source:
+    doc_id: PMC2190906
+    title: Prevention of tumor metastasis formation by anti-variant CD44
+    authors: Seiter, S.; Arch, R.; Reber, S.; Komitowski, D.; Hofmann, M.; Ponta, H.; Herrlich, P.; Matzku,
+      S.; Zöller, M.
+    journal: The Journal of experimental medicine
+    year: 1993
+    doi: 10.1084/jem.177.2.443
+    bibkey: seiter1993cd44antibody
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L5
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC2190906#L3,L5
+    quote: By S. Seiter,* R. Arch,* S. Reber,* D. Komitowski,~ M. Hofmann,$ H. Ponta,$ P. Herrlich,S S.
+      Matzku, l} and M. Z611er*
+  confidence: high
+  note: 'tier: who signed a paper, read from the author lists the documents themselves print. THE QUOTE
+    IS A BYLINE, which is unusual but is the right anchor for a claim about authorship, on the precedent
+    of FND-340 to FND-359 in 01-foundations.yml, PRO-418 to PRO-424 in 11-transcript-to-protein.yml, DRG-150
+    in 12-proteoforms-drugs.yml and CEL-029 in 02-animals.yml. WHY THIS SHAPE. The 2026-12-12 ruling in
+    AGENT-BRIEFS.md prefers one document that prints both its own byline and its own reference entry for
+    another of the papers, so that a single source establishes the relation; PMC2190906 is that document
+    for all three, and it is already a source of this chapter, so no new bibkey enters the book for this
+    record. COUNTS, EVERY ONE RE-DERIVED IN THIS PASS FROM THE DUMPED LINES AND NOT CARRIED FROM ANY REPORT.
+    The byline at L5 holds nine names in this order: S. Seiter, R. Arch, S. Reber, D. Komitowski, M. Hofmann,
+    H. Ponta, P. Herrlich, S. Matzku, M. Zöller. The 1991 list, printed at L3 and again in the reference
+    list inside L5, holds ten: U. Günthert, M. Hofmann, W. Rudy, S. Reber, M. Zöller, I. Haussmann, S.
+    Matzku, A. Wenzel, H. Ponta, P. Herrlich. The in-press entry inside L5 holds seven: W. Rudy, M. Hofmann,
+    R. Schwartz-Albiez, M. Zöller, K. H. Heider, H. Ponta, P. Herrlich. So the pairwise overlaps are six
+    for the byline against the 1991 list (Hofmann, Reber, Zöller, Matzku, Ponta, Herrlich), five for the
+    1991 list against the in-press entry (Rudy, Hofmann, Zöller, Ponta, Herrlich) and four for the byline
+    against the in-press entry (Hofmann, Zöller, Ponta, Herrlich), with those same four on all three.
+    TWO REPORTS DISAGREE AND ONE IS WRONG. The fable read of 2026-12-12 gives five, six and four with
+    four names on all three, which is what this pass finds. APPLIED-2026-12-12.md gives ''four, six and
+    three'' and names the shared four as ''Herrlich, Ponta, Hofmann and others'': two of its three counts
+    are wrong, and the fourth name is M. Zöller. OCR. L5 is the whole scanned article as a single line,
+    and it renders Zöller twice and differently, as Z611er on the byline and as Z6ller in the in-press
+    entry, Günthert as Gfinthert and Schwartz-Albiez as Sehwartz-Albiez. Reading those strings as those
+    names is an OCR judgement made in this pass; without the Zöller reading the byline and the 1991 list
+    share five names printed identically rather than six, and the all-three set is three rather than four.
+    L3, which is the structured abstract rather than the scan, prints the 1991 list cleanly, which is
+    why it is cited alongside L5. WHAT THE IDENTIFICATION RESTS ON. The in-press entry''s title is not
+    the published title of rudy1993cd44variants; it describes the 85-amino-acid isoform result that CAN-120''s
+    claim carries, and gives the same journal and year and the same seven names in the same order as the
+    list this project holds for that paper. Treating it as that paper is therefore this project''s reading
+    and not the document''s statement, and the claim says it that way. WHAT THIS CLAIM DOES NOT SAY. It
+    stops at printed names, printed positions and printed addresses. No document in this corpus maps an
+    individual author to an individual address, and the OCR markers on this byline are not legible enough
+    to try, so calling the three papers one laboratory is SCHEMA note kind 3, for the chapter to state
+    in its own voice or not state. CORRECTS CAN-121''S NOTE, which says ''Same Heidelberg groups as CAN-119'':
+    the byline''s own addresses are Heidelberg, Karlsruhe and Darmstadt. SHARED ANCHOR: L3 is cited by
+    CAN-121, whose quote is the antibody result later in that line; this record quotes the byline from
+    L5 and the spans do not overlap. CAN-121 and CAN-120 both declare this record. CAN-119 is the third
+    paper and carries nothing about the relation in its own note.'
+- id: CAN-120
+  note: "tier: isoform-specific perturbation with phenotype. Abstract-only record. Cancer Research 1993\
+    \ predates DOI registration and Crossref holds no record for it, so this cites a PubMed URL instead\
+    \ of a DOI; authors, journal and year come from the PubMed summary for PMID 8443806, which is also\
+    \ where the bibkey's first author comes from. The reason to keep this alongside CAN-119 is that it\
+    \ weakens the single-exon reading: two different variant proteins each did the job, so what matters\
+    \ may be the extra extracellular stretch rather than one particular variant exon. Same rat system\
+    \ and overlapping authorship with CAN-119 and CAN-121.\n PROMOTED 2026-12-12 by a records pass. The\
+    \ authorship sentence above is now a claim, CAN-137, read out of one document: PMC2190906 prints its\
+    \ own byline, the complete ten-name author list of CAN-119's paper, and an in-press Cancer Research\
+    \ 1993 entry whose seven names, in the order recorded here, are this paper's. Re-derived there from\
+    \ the dumped lines: this paper's list shares five names with CAN-119's (Rudy, Hofmann, Zöller, Ponta,\
+    \ Herrlich) and four with CAN-121's (Hofmann, Zöller, Ponta, Herrlich). The printed entry gives a\
+    \ pre-publication title rather than this paper's published one, so the identification is this project's\
+    \ reading of matching authors, journal and year, and CAN-137 says so. Nothing above is withdrawn;\
+    \ 'overlapping authorship' is now countable."
+- id: CAN-121
+  note: "tier: isoform-specific perturbation with phenotype, using an isoform-selective antibody rather\
+    \ than a construct, so it is the loss-of-function counterpart to CAN-119. meta.json carries no author\
+    \ list, so authors is RESOLVE_FROM_DOI and the bibkey is title-derived; the journal name is in meta.json\
+    \ and is recorded. Same Heidelberg groups as CAN-119, and the paper cites that work as its starting\
+    \ point, so the two are not independent. The timing restriction is the interesting part and should\
+    \ survive into prose: the antibody worked before colonisation and not after, which says the isoform\
+    \ matters at a particular step rather than throughout. Distinct from the antibody-drug conjugate case\
+    \ that chapter 12 owns; this is a blocking antibody in rats in 1993.\n UPDATE 2026-11-22: this record's\
+    \ metadata has since been resolved against Crossref, so the RESOLVE_FROM_DOI sentence above is stale\
+    \ and the bibkey is first-author-derived.\n PROMOTED AND CORRECTED 2026-12-12 by a records pass. The\
+    \ authorship sentence above is now a claim, CAN-137, which reads the relation out of this document\
+    \ alone, and L3 is SHARED WITH IT: CAN-137 quotes this paper's own byline from L5 and cites L3 for\
+    \ the 1991 author list printed there, so neither span touches the antibody result quoted here. One\
+    \ phrase above is too narrow. 'Same Heidelberg groups as CAN-119' is not what the byline says: L5\
+    \ carries four addresses, two institutes of the Deutsches Krebsforschungszentrum in Heidelberg, the\
+    \ Kernforschungszentrum Karlsruhe and a company in Darmstadt, and the scan's affiliation markers are\
+    \ not legible enough to assign authors to them. The other half of the sentence, that this paper cites\
+    \ the 1991 work as its starting point, is right and is at L3."
+- id: CAN-138
+  claim: Nothing joins the two MDM2 splice-variant results through their authors. The 2017 breast cancer
+    paper prints its own seven-name byline, Johanna Huun first and Stian Knappskog last, over addresses
+    at the University of Bergen and at a Bergen university hospital, and not one of those seven names
+    appears on the thirteen-name author list this project records for the rhabdomyosarcoma mouse model
+    paper, which runs from Daniel F. Comiskey to Dawn S. Chandler. The two lists have no name in common
+    at all, by surname or by surname and initial.
+  topic: MDM2-ALT1 - whether the two MDM2 variant results share any author
+  source:
+    doc_id: PMC5393014
+    title: Impact of the MDM2 splice-variants MDM2-A, MDM2-B and MDM2-C on cytotoxic stress response in
+      breast cancer cells
+    authors: Huun, J.; Gansmo, L. B.; Mannsåker, B.; Iversen, G. T.; Øvrebø, J. I.; Lønning, P. E.; Knappskog,
+      S.
+    journal: BMC Cell Biology
+    year: 2017
+    doi: 10.1186/s12860-017-0134-z
+    bibkey: huun2017mdm2variants
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L4
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5393014#L3,L4
+    quote: Johanna Huun, Liv B. Gansmo, Bård Mannsåker, Gjertrud Titlestad Iversen, Jan Inge Øvrebø, Per
+      E. Lønning, Stian Knappskog
+  confidence: high
+  note: 'tier: who signed a paper, read from the author lists the documents themselves print. THE QUOTE
+    IS A BYLINE, on the precedent cited in CAN-137. PROMOTES A NOTE: CAN-103''s note says ''Bergen group,
+    no shared authors with the Chandler laboratory'', and the chapter asserts ''an independent laboratory''
+    in the body and in the case table on that note''s authority alone. HOW FAR ONE DOCUMENT GETS. No document
+    in this corpus prints both complete lists. PMC11676768 prints the Bergen list complete at its L89
+    and stops the Ohio list after ten of its thirteen names at L110, both of which were opened in this
+    pass; PMC12096895, found by the same search, abbreviates both lists after six names, so neither document
+    can carry an absence. What is cited here is therefore the Bergen paper''s own printed byline, plus
+    the list this project records for the other paper. That second list was checked in this pass against
+    that paper''s own printed byline at L3 of PMC5756115: thirteen names in the same order, the only difference
+    being that the recorded first author carries a Jr suffix the byline does not print, so nothing is
+    hidden behind an abbreviation on either side. L4 is cited with the byline because it is the address
+    line, University of Bergen; the other paper''s own L4 and L5, opened in this pass, give the Ohio State
+    University and Nationwide Children''s Hospital in Columbus. WHAT THIS CLAIM DOES NOT SAY. An empty
+    intersection of two author lists is not independence of two laboratories: people move, and shared
+    supervision leaves no trace in a byline. Reading these lists as two laboratories is SCHEMA note kind
+    3, which the chapter may state in its own voice. The claim stops at the names.'
+- id: CAN-103
+  note: "tier: isoform-specific perturbation with phenotype, phenotype null. The naming has to be handled\
+    \ carefully in prose: this paper calls the exon 4-11 skipping form MDM2-B and states at L24 that MDM2-B\
+    \ is ALT1, so MDM2-B here and MDM2-ALT1 in CAN-101 and CAN-102 are the same isoform. This is a transient\
+    \ overexpression experiment in one cell line, so it bounds rather than refutes the mouse: it says\
+    \ the isoform does not kill or arrest cells on its own in MCF-7, not that it does nothing in an animal.\
+    \ Bergen group, no shared authors with the Chandler laboratory that produced CAN-101 and CAN-102.\
+    \ The same line also records that MDM2-B did not change p21 levels, contradicting an earlier report\
+    \ the authors cite.\n CORRECTED 2026-11-22 by a records review against the cited lines: the three\
+    \ attributions apply to different subsets of the three isoforms (L13, L87).\n PROMOTED 2026-12-12\
+    \ by a records pass. 'Bergen group, no shared authors with the Chandler laboratory' is now a claim,\
+    \ CAN-138, which reads this paper's own byline and compares it with the list this project records\
+    \ for comiskey2018mdm2alt1 after checking that list against that paper's own printed byline. The word\
+    \ 'independent', which the chapter uses in the body and in the case table, is not in CAN-138 either:\
+    \ an empty intersection of author lists is not independence of laboratories, so that step stays the\
+    \ chapter's own."
+- id: CAN-237
+  claim: Three of the four SR-protein papers this section is built on end on the same last author, and
+    the most recent of the three prints all three lists. Its own byline carries eight names and closes
+    on Adrian R. Krainer; its reference list prints the complete eight-name author list of the 2012 mammary
+    acini paper, which closes on the same name, and the complete six-name list of the 2007 SF2/ASF proto-oncogene
+    paper, which closes on it too. Rotem Karni, who is first author of the 2007 paper, is also sixth of
+    the eight on the 2012 paper.
+  topic: splicing factors as proto-oncogenes - the authorship relation across the SRSF1 papers
+  source:
+    doc_id: bio_b9fc24dc6d3b
+    title: Loss of KRAS G12D feedback regulation involving splicing factor SRSF1 accelerates pancreatic
+      cancer
+    authors: Wan, L.; Lin, K. T.; Rahman, M. A.; Ishigami, Y.; Wang, Z.; Jensen, M. A.; Wilkinson, J.
+      E.; Park, Y.; Tuveson, D. A.; Krainer, A. R.
+    journal: Cancer Discovery
+    year: 2023
+    doi: 10.1158/2159-8290.cd-22-1013
+    bibkey: wan2021srsf1kras
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L2,L63,L64
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_b9fc24dc6d3b#L2,L63,L64
+    quote: Ledong Wan, Kuan-Ting Lin, Mohammad Alinoor Rahman, Zhikai Wang, Mads A. Jensen, Youngkyu Park,
+      David A. Tuveson, Adrian R. Krainer
+  confidence: high
+  note: 'tier: who signed a paper, read from the author lists the documents themselves print. THE QUOTE
+    IS A BYLINE, on the precedent cited in CAN-137. PROMOTES THREE NOTES: CAN-203, CAN-205 and CAN-213
+    each say ''same laboratory'' and none of their claims did, which is what left three chapter sentences
+    resting on notes. COUNTS RE-DERIVED IN THIS PASS FROM THE DUMPED LINES. L2 holds eight names: Ledong
+    Wan, Kuan-Ting Lin, Mohammad Alinoor Rahman, Zhikai Wang, Mads A. Jensen, Youngkyu Park, David A.
+    Tuveson, Adrian R. Krainer, with an asterisk on the last. L63 is reference 14 and holds eight: O.
+    Anczukow, A. Z. Rosenberg, M. Akerman, S. Das, L. Zhan, R. Karni, S. K. Muthuswamy, A. R. Krainer.
+    L64 is reference 15 and holds six: R. Karni, E. de Stanchina, S. W. Lowe, R. Sinha, D. Mu, A. R. Krainer.
+    Each of the three ends on Krainer. THE BYLINE AND THIS PROJECT''S RECORDED LIST FOR THE SAME PAPER
+    DIFFER, which matters and is not an error in either. The document is the bioRxiv preprint, preprint:
+    true on this source, and its byline has eight names; the Crossref list this project records for the
+    journal version has ten, adding Y. Ishigami fourth and J. E. Wilkinson seventh. So a count taken off
+    this line is a count of the preprint''s byline, and the claim says eight for that reason. WHAT THIS
+    CLAIM DOES NOT SAY. One repeated name string is one person only by inference, and no document here
+    maps an author to a laboratory, so ''the same laboratory'' is SCHEMA note kind 3 and stays the chapter''s
+    own sentence. The fourth paper, the SRSF6 one, is not in this document''s reference list at all; CAN-238
+    carries its byline.'
+- id: CAN-238
+  claim: The SRSF6 paper is the smallest byline in this section and the whole of it is inside the pancreatic
+    paper's. It prints three names, Mads A. Jensen, John E. Wilkinson and Adrian R. Krainer, and all three
+    stand on the author list this project records for the pancreatic study this chapter cites beside it,
+    although only two of them, Jensen and Krainer, are on the byline that study's preprint prints for
+    itself.
+  topic: splicing factors as proto-oncogenes - the SRSF6 paper's byline against the SRSF1 papers
+  source:
+    doc_id: PMC4118672
+    title: Splicing factor SRSF6 promotes hyperplasia of sensitized skin
+    authors: Jensen, M. A.; Wilkinson, J. E.; Krainer, A. R.
+    journal: Nature Structural & Molecular Biology
+    year: 2014
+    doi: 10.1038/nsmb.2756
+    bibkey: jensen2014srsf6
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4118672#L3
+    quote: Mads A. Jensen, John E. Wilkinson, Adrian R. Krainer
+  confidence: high
+  note: 'tier: who signed a paper, read from the author lists the documents themselves print. THE QUOTE
+    IS A BYLINE, on the precedent cited in CAN-137. WHY A SECOND RECORD. CAN-237 reads three of the four
+    SR-protein papers out of one document, but that document does not cite the SRSF6 paper, and this paper''s
+    own reference entries for the 2007 and 2012 papers print only a first author: L119 and L120, opened
+    in this pass, read ''Karni R'' and ''Anczukow O'' and then go straight to the title, and a grep of
+    this document finds four further duplicate entries in the same form, so they cannot carry a name comparison.
+    This record therefore anchors this paper''s own byline and compares it with the list this project
+    records for wan2021srsf1kras. THE TWO-AGAINST-THREE DIFFERENCE IS REAL AND IS NOT A MISCOUNT: the
+    bioRxiv byline at L2 of bio_b9fc24dc6d3b, which is the text CAN-205 and CAN-237 were read from, holds
+    eight names and does not include J. E. Wilkinson, while the Crossref list for the journal version
+    holds ten and does. Wilkinson is acknowledged by name for pathology consulting at L99 of that preprint,
+    a line opened in this pass; an acknowledgement is not authorship and is not cited here as any. WHAT
+    THIS CLAIM DOES NOT SAY. Containment of one byline in another is not a statement about laboratories;
+    that step is SCHEMA note kind 3 and stays the chapter''s. A NOTE ON check_claim_digits, which asks
+    this record a question: the only figure in the claim that is not on L3 is the digit inside the gene
+    name SRSF6, which that tool reads as a 6. Every count in the claim is written as a word and was taken
+    off the dumped line.'
+- id: CAN-203
+  note: "tier: isoform-specific perturbation with phenotype. Same laboratory as CAN-201/CAN-202 (Krainer);\
+    \ this is the follow-up in epithelial cells, not an independent replication. The same line reports\
+    \ that a newly described BIM isoform, gamma-1, moved the phenotype only partway, so neither isoform\
+    \ accounts for the whole effect.\n PROMOTED 2026-12-12 by a records pass. The 'same laboratory' sentence\
+    \ above is now carried by claims: CAN-237 reads the 2007, 2012 and 2023 author lists out of one document,\
+    \ the bioRxiv preprint behind CAN-205, and CAN-238 carries the SRSF6 byline and its containment in\
+    \ the 2023 list. Neither claim says 'same laboratory': what they establish is which name strings are\
+    \ printed on which list, with A. R. Krainer last on all four. This record is the 2012 mammary acini\
+    \ paper. Note that the preprint byline holds eight names where this project's Crossref list for the\
+    \ journal version holds ten, so counts differ by which text they were taken from."
+- id: CAN-205
+  note: "tier: isoform-specific perturbation with phenotype - but the perturbation here is of the factor,\
+    \ not of an isoform; the isoform-level evidence is in CAN-206. The lines read were the bioRxiv preprint\
+    \ (preprint DOI 10.1101/2021.10.13.464210); the search index reports a 2023 journal version at the\
+    \ DOI recorded here, whose journal name is not in meta.json. Same laboratory as CAN-201 to CAN-204\
+    \ (Krainer), which matters because this result complicates that laboratory's own earlier proto-oncogene\
+    \ framing.\n PROMOTED 2026-12-12 by a records pass. The 'same laboratory' sentence above is now carried\
+    \ by claims: CAN-237 reads the 2007, 2012 and 2023 author lists out of one document, the bioRxiv preprint\
+    \ behind CAN-205, and CAN-238 carries the SRSF6 byline and its containment in the 2023 list. Neither\
+    \ claim says 'same laboratory': what they establish is which name strings are printed on which list,\
+    \ with A. R. Krainer last on all four. This record is the 2023 pancreatic paper. Note that the preprint\
+    \ byline holds eight names where this project's Crossref list for the journal version holds ten, so\
+    \ counts differ by which text they were taken from."
+- id: CAN-213
+  note: "tier: isoform-specific perturbation with phenotype. Krainer laboratory again, as for CAN-201\
+    \ to CAN-206; the chapter should say so once rather than present four independent confirmations of\
+    \ the SR-protein-as-oncogene idea.\n PROMOTED 2026-12-12 by a records pass. The 'same laboratory'\
+    \ sentence above is now carried by claims: CAN-237 reads the 2007, 2012 and 2023 author lists out\
+    \ of one document, the bioRxiv preprint behind CAN-205, and CAN-238 carries the SRSF6 byline and its\
+    \ containment in the 2023 list. Neither claim says 'same laboratory': what they establish is which\
+    \ name strings are printed on which list, with A. R. Krainer last on all four. This record is the\
+    \ SRSF6 paper. Note that the preprint byline holds eight names where this project's Crossref list\
+    \ for the journal version holds ten, so counts differ by which text they were taken from."
+- id: CAN-319
+  claim: The two MaPSy-based results are a continuation rather than two readings. The 2018 hereditary
+    cancer paper prints a seven-name byline running from Christy L. Rhine to William G. Fairbrother, and
+    it cites the 2017 paper that built the assay, printing six of that paper's authors before abbreviating;
+    three of those six, Soemedi, Cygan and Rhine, are on its own byline, and the fourth shared name, Fairbrother,
+    who is last on that byline, is behind the abbreviation and is on the author list this project records
+    for the 2017 paper.
+  topic: computational and assay evidence - the authorship relation between the two MaPSy papers
+  source:
+    doc_id: PMC5854443
+    title: Hereditary cancer genes are highly susceptible to splicing mutations
+    authors: Rhine, C. L.; Cygan, K. J.; Soemedi, R.; Maguire, S.; Murray, M. F.; Monaghan, S. F.; Fairbrother,
+      W. G.
+    journal: PLOS Genetics
+    year: 2018
+    doi: 10.1371/journal.pgen.1007231
+    bibkey: rhine2018hereditary
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L107
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5854443#L3,L107
+    quote: Christy L. Rhine, Kamil J. Cygan, Rachel Soemedi, Samantha Maguire, Michael F. Murray, Sean
+      F. Monaghan, William G. Fairbrother
+  confidence: high
+  note: 'tier: who signed a paper, read from the author lists the documents themselves print. THE QUOTE
+    IS A BYLINE, on the precedent cited in CAN-137. PROMOTES A NOTE AND LICENSES A SENTENCE: the chapter
+    says ''The first two share four authors and an assay platform'', which until now rested on CAN-311''s
+    note and on a byline comparison in a review report. COUNTS RE-DERIVED IN THIS PASS FROM THE DUMPED
+    LINES. L3 holds seven names: Christy L. Rhine, Kamil J. Cygan, Rachel Soemedi, Samantha Maguire, Michael
+    F. Murray, Sean F. Monaghan, William G. Fairbrother. L107 is reference 10 and prints ''Soemedi R ,
+    Cygan KJ , Rhine CL , Wang J , Bulacan C , Yang J , et al'' - six names and then an abbreviation,
+    so only three of the four shared names can be read from this document. The fourth, Fairbrother, is
+    the last of the nine names this project records for the 2017 paper and is the last of the seven on
+    this byline, and that half of the count is a metadata reading, which the claim states as such. WHY
+    NOT A BETTER SOURCE. The 2017 paper cannot cite the 2018 one, and the documents found in this pass
+    that cite both abbreviate at least one list. WHAT THIS CLAIM DOES NOT SAY. It does not say the two
+    papers are one laboratory, and it says nothing about the assay platform; the platform is in CAN-310''s
+    and CAN-311''s own claims.'
+- id: CAN-310
+  note: "Deliberately does NOT re-record the headline result. The 4,964 exonic disease alleles and the\
+    \ ~10 per cent that disrupt splicing are already chapter 7's NEU-026, and the one-third figure is\
+    \ NEU-027; chapter 6 should cite those rather than restate them. Note the denominator throughout this\
+    \ paper is non-synonymous disease-causing mutations drawn from HGMD, mapped into 170-nucleotide genomic\
+    \ windows - germline disease alleles, not somatic tumour mutations, and not synonymous ones. bibkey\
+    \ reused from chapter 7 as required. tier: isoform-specific biochemical or binding difference, no\
+    \ organismal phenotype\n PROMOTED 2026-12-12 by a records pass. The shared-authorship sentence the\
+    \ chapter uses for these two records is now CAN-319, read from the 2018 paper's own byline and its\
+    \ own reference entry for the 2017 paper. Three of the four shared names are printed in that entry;\
+    \ the fourth, Fairbrother, sits behind an 'et al' there and comes from the author list this project\
+    \ records, which CAN-319 says in the claim itself."
+- id: CAN-311
+  note: "Germline cancer-predisposition alleles, not somatic tumour mutations. Shares the senior author\
+    \ (Fairbrother) and three further authors with CAN-310's source and uses the same assay platform,\
+    \ so these two are not independent replications. The 36 tested are a selected set of coding mutations\
+    \ in five MLH1 exons, which is why the 11/36 should be quoted with its exon set attached. tier: isoform-specific\
+    \ biochemical or binding difference, no organismal phenotype\n PROMOTED 2026-12-12 by a records pass.\
+    \ The shared-authorship sentence the chapter uses for these two records is now CAN-319, read from\
+    \ the 2018 paper's own byline and its own reference entry for the 2017 paper. Three of the four shared\
+    \ names are printed in that entry; the fourth, Fairbrother, sits behind an 'et al' there and comes\
+    \ from the author list this project records, which CAN-319 says in the claim itself."
+- id: CAN-525
+  claim: 'The two trials the chapter puts side by side were run by overlapping investigators. The PRT543
+    report prints a twenty-one-name byline, Jan Philipp Bewersdorf first, Xiaoli Mi second and Omar Abdel-Wahab
+    and Eytan M. Stein twentieth and last, and those same four names are on the sixteen-name author list
+    this project records for the E7820 report, where Bewersdorf is again first and Abdel-Wahab and Stein
+    again last. Nothing else is shared: the Lu on one byline is Bin Lu and the Lu on the other is Sydney
+    X. Lu.'
+  topic: therapeutics - whether the two splicing trials are two independent programmes
+  source:
+    doc_id: PMC11879867
+    title: Phase Ib study of PRT543, an oral protein arginine methyltransferase 5 (PRMT5) inhibitor, in
+      patients with advanced splicing factor-mutant myeloid malignancies
+    authors: Bewersdorf, J. P.; Mi, X.; Lu, B.; Kuykendall, A.; Sallman, D.; Patel, M.; Stevens, D.; Philipovskiy,
+      A.; Sutamtewagul, G.; Masarova, L.; Keiffer, G.; Verma, A.; Bhagwat, N.; Wang, M.; Moore, A.; Rager,
+      J.; Heiser, D.; Ro, S.; Hong, W. J.; Abdel-Wahab, O.; Stein, E. M.
+    journal: Leukemia
+    year: 2025
+    doi: 10.1038/s41375-025-02515-8
+    bibkey: bewersdorf2025prt543
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11879867#L3
+    quote: Jan Philipp Bewersdorf, Xiaoli Mi, Bin Lu, Andrew Kuykendall, David Sallman, Manish Patel,
+      Don Stevens, Alexander Philipovskiy
+  confidence: high
+  note: 'tier: who signed a paper, read from the author lists the documents themselves print. THE QUOTE
+    IS A BYLINE, on the precedent cited in CAN-137, and is the first eight names of the line because a
+    quote is capped at twenty-five words. PROMOTES A NOTE: CAN-505''s and CAN-507''s notes both say the
+    same group ran both trials, and the chapter says ''run by the same group'' at two sites on that authority.
+    COUNTS RE-DERIVED IN THIS PASS FROM THE DUMPED LINE. L3 of PMC11879867 holds twenty-one names in this
+    order: Jan Philipp Bewersdorf, Xiaoli Mi, Bin Lu, Andrew Kuykendall, David Sallman, Manish Patel,
+    Don Stevens, Alexander Philipovskiy, Grerk Sutamtewagul, Lucia Masarova, Gina Keiffer, Amit Verma,
+    Neha Bhagwat, Min Wang, Andrew Moore, Joseph Rager, Diane Heiser, Sunhee Ro, Wan-Jen Hong, Omar Abdel-Wahab,
+    Eytan M. Stein. The E7820 report''s own byline, opened in this pass at L3 of PMC10681888, holds sixteen
+    and matches the list this project records name for name and in order, so nothing on that side is hidden.
+    The intersection is four. WHY THE OTHER DOCUMENT IS NOT THE SOURCE. Neither trial report cites the
+    other: the 2023 paper predates the 2025 one, and a grep of PMC11879867 for E7820 returns nothing.
+    The two documents found in this pass that cite both trials, PMC12765304 and PMC13283465, abbreviate
+    both lists after five or six names in the entries that search returned, so neither could carry the
+    count. A SURNAME CHECK THAT WOULD HAVE BEEN WRONG. Both bylines carry a Lu, and they are two people,
+    Bin Lu here and Sydney X. Lu on the E7820 report; this is the same trap AGENT-BRIEFS.md records for
+    the two Bradleys, so the claim states the initials. WHAT THIS CLAIM DOES NOT SAY. Four shared names
+    is not ''the same group'', which is SCHEMA note kind 3 and stays the chapter''s own reading. A NOTE
+    ON check_claim_digits, which asks this record a question: the only figures in the claim that are not
+    on L3 are the digits inside the drug names PRT543 and E7820, which that tool reads as 543 and 7820.
+    Every count in the claim is written as a word and was taken off the dumped line.'
+- id: CAN-505
+  note: "The 40 patients were 18 lower-risk MDS, 11 higher-risk MDS, 7 AML and 4 MDS/MPN overlap (L24);\
+    \ the response sentence at L53 groups the 11 higher-risk MDS with the 4 MDS/MPN as \"15\", which is\
+    \ why the claim says 15. Four patients had no repeat marrow biopsy and were counted as non-responders.\
+    \ Serial testing found no change in splicing-factor mutation allele frequency, so the responses were\
+    \ not clonal clearance. PRMT5 is not a splicing factor; the rationale is that the symmetric dimethylarginine\
+    \ mark PRMT5 writes is needed for spliceosome assembly, which the authors state at L20. Shares a senior\
+    \ author (Abdel-Wahab) with CAN-034 and CAN-507. tier: clinical outcome.\n CORRECTED 2026-11-22: the\
+    \ 40 are escalation plus expansion (L20, L25), not the expansion alone.\n PROMOTED 2026-12-12 by a\
+    \ records pass. The shared-investigator sentence above is now CAN-525, read from the PRT543 report's\
+    \ own twenty-one-name byline against the sixteen-name list this project records for the E7820 report,\
+    \ which was itself checked against that report's own printed byline in that pass. The four names are\
+    \ Bewersdorf, Mi, Abdel-Wahab and Stein. The two Lus are two people."
+- id: CAN-507
+  note: "Simon two-stage design with a null response rate of 10 per cent and a promising rate of 30 per\
+    \ cent; the first-stage rule was that two or more responses were needed to continue. Two of the 12\
+    \ had no repeat marrow and were classed as non-responders; one had a transient marrow complete remission\
+    \ that reversed two cycles later and did not count. Dose was 100 mg daily. This is the clinical end\
+    \ of the indisulam/E7820 aryl-sulfonamide route whose preclinical case is CAN-512. Shares authors\
+    \ (Bewersdorf, Abdel-Wahab, Stein, Mi) with CAN-505 - the same group ran both trials, which the chapter\
+    \ should say when it reports them together. tier: clinical outcome.\n PROMOTED 2026-12-12 by a records\
+    \ pass. The shared-investigator sentence above is now CAN-525, read from the PRT543 report's own twenty-one-name\
+    \ byline against the sixteen-name list this project records for the E7820 report, which was itself\
+    \ checked against that report's own printed byline in that pass. The four names are Bewersdorf, Mi,\
+    \ Abdel-Wahab and Stein. The two Lus are two people."
+- id: CAN-423
+  claim: The soluble PD-1 work is cells all the way through, and its authors say what is missing. Its
+    own summary of its methods lists blood mononuclear cells, a Jurkat T cell line, co-cultures of those
+    T cells with a melanoma and a cholangiocarcinoma line, polymerase chain reaction, western blotting,
+    an interleukin-2 immunoassay, flow cytometry, cloning and sequence analysis by computer; the blood
+    mononuclear cells came from healthy donors, and the results add HEK cells transfected with the short
+    isoform. The discussion then says it remains to be seen whether inhibiting or knocking down the kinase
+    would do anything in an animal, and gives as the reason that the short PD-1 message has not been described
+    in mice.
+  topic: checkpoint molecules as isoforms - what systems the soluble PD-1 case rests on
+  source:
+    doc_id: PMC10700477
+    title: Targeting alternative splicing as a new cancer immunotherapy-phosphorylation of serine arginine-rich
+      splicing factor (SRSF1) by SR protein kinase 1 (SRPK1) regulates alternative splicing of PD1 to
+      generate a soluble antagonistic isoform that prevents T cell exhaustion
+    authors: Wahid, M.; Pratoomthai, B.; Egbuniwe, I. U.; Evans, H. R.; Babaei-Jadidi, R.; Amartey, J.
+      O.; Erdelyi, V.; Yacqub-Usman, K.; Jackson, A. M.; Morris, J. C.; Patel, P. M.; Bates, D. O.
+    journal: Cancer Immunology, Immunotherapy
+    year: 2023
+    doi: 10.1007/s00262-023-03534-z
+    bibkey: wahid2023pd1splicing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L11,L51,L52,L66
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10700477#L11,L51,L52,L66
+    quote: It remains to be seen whether SRPK1 inhibitors or knockdown could be used in in vivo models
+  confidence: high
+  note: 'tier: what kind of system a result comes from. PROMOTES A NOTE: CAN-408''s note says ''Cell culture
+    only: primary blood mononuclear cells, Jurkat cells and co-cultures, no animal and no patient'', and
+    the chapter says ''That work is co-culture throughout, with no animal and no patient'' on that note''s
+    authority. WHY THIS IS NOT AN UNANCHORED ABSENCE, which is the shape AGENT-BRIEFS.md warns about.
+    The claim is built from positive statements on three lines opened in this pass. L11 lists the methods,
+    and they are: polymerase chain reaction and western blots on primary blood mononuclear cells and on
+    Jurkat T cells, an interleukin-2 immunoassay, co-cultures pairing those T cells with a melanoma line
+    and a cholangiocarcinoma line, flow cytometry, cloning, and sequence analysis by computer. That list
+    is the paper''s own abstract-level summary and is not exhaustive, which is why L52 is cited as well:
+    it adds HEK cells, transfected with the short isoform because they do not make it. L51 says the blood
+    mononuclear cells were isolated from healthy donors, which is what settles the patient half: the only
+    human material in this paper is donor blood, not tumour tissue and not trial samples. L66 is the authors''
+    own statement that the in vivo question is open, with their reason, and it is quoted here. A grep
+    of this document for mouse, mice, in vivo and xenograft returns five lines, all opened in this pass
+    and none of them an experiment: L20 and L63 in the introduction and discussion use patient and in
+    vivo in general terms, L61 is about which splice variants have been described, L66 is the quoted statement,
+    and L84 to L87 are reference entries. So the absence of an animal here is read off a complete set
+    of search hits plus the authors'' own sentence, not asserted. RELATED SOURCE DECLARATION: none of
+    these four lines is cited by any other record. CAN-408 cites L13 of the same document.'
+- id: CAN-408
+  note: "tier: isoform-specific biochemical or binding difference, no organismal phenotype. Cell culture\
+    \ only: primary blood mononuclear cells, Jurkat cells and co-cultures, no animal and no patient. Recorded\
+    \ because the direction opposes the soluble PD-L1 decoy story that research/12-proteoforms-drugs.yml\
+    \ records as DRG-081 to DRG-083, and that file's own leads flag the same tension for a soluble PD-L1\
+    \ antagonist (Ng et al., PMC6877088, not read there). Chapter 12 owns soluble PD-L1; this record is\
+    \ about PD-1 and about the opposite sign.\n PROMOTED 2026-12-12 by a records pass. The 'cell culture\
+    \ only, no animal and no patient' sentence above is now CAN-423, built from the methods list at L11,\
+    \ the healthy-donor sourcing of the blood mononuclear cells at L51 and the authors' own statement\
+    \ at L66 that whether the kinase could be hit in vivo remains to be seen, because the short PD-1 message\
+    \ has not been described in mice. The absence is therefore anchored in positive statements rather\
+    \ than asserted."
+- id: CAN-320
+  claim: That MET comparison says how much of itself it could not run. Of the 171 distinct mutations it
+    collected around exon 14, 57 never went through the RNA assay at all, because there was too little
+    material or the RNA was not good enough, and those 57 break down as 18 that earlier reports had called
+    skipping mutations, 30 insertions or deletions at a splice site, and 9 the authors left unclassified.
+  topic: isoform-level inactivation invisible to exome sequencing - what the comparison could not test
+  source:
+    doc_id: PMC13494073
+    title: Pitfalls in Detecting MET Exon 14 Skipping Variants by DNA- and RNA-Based Next-Generation Sequencing
+      Technologies in a Large Real-World Cohort and Results of the First Multinational External Quality
+      Assessment Schemes
+    authors: Heydt, C.; Ihle, M. A.; Ilm, K.; Rehker, J.; Poon, P.; Siemanowski-Hrach, J.; Pappesch, R.;
+      Wagener-Ryczek, S.; Jonas, C.; Fassunke, J.; Riedel, R.; Schultheis, A. M.; Buettner, R.; Merkelbach-Bruse,
+      S.; Siebolts, U.
+    journal: The Journal of Molecular Diagnostics
+    year: 2026
+    doi: 10.1016/j.jmoldx.2026.05.007
+    bibkey: heydt2026metdetection
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L10
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13494073#L10
+    quote: A total of 57 variants could not be analyzed by RNA-based NGS because of insufficient material
+      or RNA quality
+  confidence: high
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype, as CAN-307.
+    PROMOTES A NOTE: CAN-307''s note says the untestable variants make the discordance count a lower bound,
+    and the chapter states the discordance flatly. ARITHMETIC CHECKED ON THE LINE IN THIS PASS, because
+    this record''s numbers have to close against CAN-307''s. L10 gives 171 distinct mutations and says
+    114 were analysed with both a DNA-based and an RNA-based assay; 114 and 57 make 171, so the 57 are
+    the remainder and the 114 are mutations rather than samples, which is what CAN-307''s claim already
+    says. Within the 57, 18 and 30 and 9 also make 57. WHAT THIS CLAIM DOES NOT SAY. It does not call
+    the discordance a lower bound. That the three RNA-only findings in CAN-307 are a floor follows from
+    this record and CAN-307 together, so it is arithmetic over this book''s own claims and the chapter
+    may state it in its own voice; the paper does not draw the inference on this line. SHARED ANCHOR:
+    L10 is cited by CAN-307, which quotes the 171-distinct-mutations span earlier in the same line. The
+    spans do not overlap and CAN-307 declares this record.'
+- id: CAN-307
+  note: "The seven non-skipping exonic variants are the counter-example the chapter needs: being inside\
+    \ the exon near a splice site does not make a variant spliceogenic. A further 57 variants could not\
+    \ be tested by RNA for material or quality reasons, so the discordance count is a lower bound. Pairs\
+    \ with CAN-306; no shared authors. tier: isoform-specific biochemical or binding difference, no organismal\
+    \ phenotype\n PROMOTED 2026-12-12 by a records pass, and L10 IS NOW A SHARED ANCHOR. The sentence\
+    \ above about the 57 variants that could not be tested is a claim of its own, CAN-320, which quotes\
+    \ a span of L10 that does not overlap the one quoted here and adds their breakdown into 18, 30 and\
+    \ 9. The arithmetic was checked on the line in that pass: 114 and 57 make the 171, so the 114 are\
+    \ mutations and not samples. The 'lower bound' reading stays out of both claims and belongs to the\
+    \ chapter's own voice."
+- id: CAN-321
+  claim: 'The tumour experiments behind that MET result only work in a mouse built for them. The edited
+    16HBE cells, including the ones carrying the doxycycline-switchable p40MET fragment whose induction
+    is the result the chapter reports, were grafted under the skin of immunodeficient mice engineered
+    to express human hepatocyte growth factor, and the authors give their own reason for needing those
+    mice: murine growth factor does not switch on the human receptor, and this mutant receptor still depends
+    on its ligand. Inducing the fragment left a mean tumour volume of 76 cubic millimetres against 271
+    with vehicle, and the same treatment did nothing to tumours from the control cells that had not been
+    given the construct.'
+  topic: isoform-level inactivation invisible to exome sequencing - what mouse the MET result needs
+  source:
+    doc_id: bio_a5fc2ab66fbb
+    title: Oncogenic mutations convert MET from a pro-apoptotic tumor suppressor to an oncogenic driver
+    authors: Tellier, R.; Fernandes, M.; Vinchent, A.; Paget, S.; Laratte, A.; Vuillier, C.; Werkmeister,
+      E.; Villenet, C.; Meneboo, J. P.; Chotteau-Lelièvre, A.; Wasielewski, E.; Kherrouche, Z.; Truong,
+      M. J.; Descarpentries, C.; Grumolato, L.; Figeac, M.; Cortot, A. B.; Poulain, L.; Paradisi, A.;
+      Tulasne, D.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.11.10.687614
+    bibkey: tellier2025met
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L41,L64
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_a5fc2ab66fbb#L41,L64
+    quote: p40MET inducible METex14Del cells were injected subcutaneously into NSG-huHGF mice.
+  confidence: high
+  note: 'tier: isoform-specific perturbation with phenotype in an animal. PROMOTES A NOTE OWED SINCE 2026-12-12
+    BY THE EARLIER PASS: CAN-308''s note says ''Tumour growth was measured in HGF-humanised mice, which
+    the chapter should state, because mouse HGF does not activate human MET'', and the chapter states
+    the tumour result unqualified. WHICH LINE CARRIES WHAT, because the first draft of this record cited
+    the wrong experiment. L64, opened in this pass, is the experiment the chapter actually reports: the
+    cells carrying the inducible p40MET fragment were injected subcutaneously into NSG-huHGF mice, and
+    that is the line quoted here. L41 is an earlier xenograft of the same cells into the same strain,
+    and it is cited because it is where the authors state their reason: the use of human-HGF-expressing
+    mice was required, because in contrast to murine HGF the human protein can activate the human receptor,
+    and the mutant receptor''s activation still depends on its ligand. So the qualifier and its justification
+    are both the paper''s and neither is this project''s. THE PAPER DESCRIBES THE SAME RESULT AT THREE
+    STRENGTHS, which a chapter sentence has to choose between: L19 says p40MET re-expression ''suppressed
+    tumor formation'', which is the wording CAN-308''s claim and the chapter use; L29 says ''delayed tumor
+    formation''; and L64, the results line, says the induction markedly inhibited tumour growth and slowed
+    it down, with the volumes this claim gives. Nothing is wrong in CAN-308, which cites L19, but the
+    strongest word is the abstract''s and the measurement is L64''s. This source is a preprint, preprint:
+    true on the source block, and the chapter already says so. Neither L41 nor L64 is cited by any other
+    record; CAN-308 cites L19.'
+- id: CAN-308
+  note: "preprint: the lines read are the bioRxiv version and source.doi is the preprint DOI; no journal\
+    \ version was found in the corpus. This does not contradict the Cbl account in CAN-305 so much as\
+    \ say that account is incomplete - the editing result is that neither site alone is sufficient. Posted\
+    \ 2025-11-10 and not yet peer reviewed, so confidence is medium. Tumour growth was measured in HGF-humanised\
+    \ mice, which the chapter should state, because mouse HGF does not activate human MET. tier: isoform-specific\
+    \ perturbation with phenotype\n PROMOTED 2026-12-12 by a records pass. The HGF-humanised-mouse qualifier\
+    \ above is now CAN-321, anchored at L41, where the paper states both the mouse and its own reason\
+    \ for needing it, and contrasts the partial effect there with a drastic one in ordinary SCID mice\
+    \ on a ligand-independent line. The chapter can now carry the qualifier with the tumour result."
+- id: CAN-322
+  claim: What the BRCA1 saturation screen counts is cells, not transcripts. BRCA1 is one of the repair
+    genes already judged essential in the haploid human line the screen runs in, the editing was done
+    in a ligase-four knockout version of that line, and each variant's score is how much rarer or commoner
+    it had become by day eleven than it was in the plasmid library it arrived on, with the position-dependent
+    part of the editing rate modelled out and the scores normalised across exons so that they can be compared.
+  topic: the silent-mutation gap - what the saturation screen measures
+  source:
+    doc_id: PMC6181777
+    title: Accurate classification of BRCA1 variants with saturation genome editing
+    authors: Findlay, G. M.; Daza, R. M.; Martin, B.; Zhang, M. D.; Leith, A. P.; Gasperini, M.; Janizek,
+      J. D.; Huang, X.; Starita, L. M.; Shendure, J.
+    journal: Nature
+    year: 2018
+    doi: 10.1038/s41586-018-0461-z
+    bibkey: findlay2018brca1
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L17,L20,L22
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6181777#L17,L20,L22
+    quote: we first calculated the log2 ratio of each SNV’s frequency on day 11 vs. in the original plasmid
+      library
+  confidence: high
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. PROMOTES A
+    NOTE OWED SINCE 2026-12-12 BY THE EARLIER PASS: CAN-313''s note says ''The assay reads out cell survival
+    in HAP1 cells, not splicing directly'', and the chapter went as far as ''functional measurement''
+    without it. Each half is on a line opened in this pass. L17 says the repair genes including BRCA1
+    have been deemed essential in the haploid line. L20 says the optimised screen was run in sorted ligase-four
+    knockout cells of that line and speaks of SNV effects on survival in so many words. L22 is the scoring
+    recipe and is quoted. The paper does also sequence RNA from day-5 samples to measure how abundant
+    each variant is in BRCA1 messenger RNA, which L20 states; that is an abundance measurement beside
+    the survival score and not the score itself, and this claim is about the score. L14 and L25, which
+    CAN-313 cites, are not cited here.'
+- id: CAN-313
+  note: "The assay reads out cell survival in HAP1 cells, not splicing directly, so a non-functional score\
+    \ integrates splicing, transcript stability and protein activity; the authors infer splicing for variants\
+    \ additionally depleted in mRNA. That is why the claim says non-functional rather than splice-disrupting.\
+    \ The 13 exons were chosen for the RING and BRCT domains, so this is not all of BRCA1. Germline variants\
+    \ assayed in a haploid cell line, not somatic tumour mutations. tier: isoform-specific perturbation\
+    \ with phenotype\n PROMOTED 2026-12-12 by a records pass. The survival-readout qualifier above is\
+    \ now CAN-322, built from L17 (BRCA1 among the genes deemed essential in the haploid line), L20 (the\
+    \ screen run in ligase-four knockout cells of that line, and the paper's own phrase about effects\
+    \ on survival) and L22 (the score as a day-11 against plasmid-library frequency ratio). The chapter\
+    \ can now say what the measurement is instead of calling it functional."
+- id: CAN-323
+  claim: The 58 TP53 variants that study followed up are a predicted-positive set and not a survey of
+    the gene. It scored every exonic single-nucleotide variant of exons 2 to 11 with a neural network
+    predictor of splice junctions and splice-altering effects, kept those at or above 0.4 on that tool's
+    delta scale, a cut it reports as 97.9 per cent sensitive and 72.4 per cent specific, and the 58 that
+    passed were 40 missense and 18 synonymous.
+  topic: the silent-mutation gap - what set the TP53 splicing variants were drawn from
+  source:
+    doc_id: PMC13424335
+    title: Tumor patterns and cancer risk in carriers of TP53 exonic germline variants that alter mRNA
+      splicing
+    authors: Schönegger, D.; Montellier, E.; Blanchet, S.; Freycon, C.; Monti, P.; Goudie, C.; Bougeard,
+      G.; Kratz, C. P.; Hainaut, P.; Reymer, A.
+    journal: European Journal of Human Genetics
+    year: 2026
+    doi: 10.1038/s41431-026-02061-6
+    bibkey: schonegger2026tp53
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L20
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13424335#L20
+    quote: 'In total, 58 SE-SNVs were identified (Supplementary Table 2): 40 missense and 18 synonymous.'
+  confidence: high
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. PROMOTES THE
+    FIFTH, SMALLER RECORD OWED BY THE EARLIER PASS: CAN-317''s note says the 58 were nominated by SpliceAI
+    first, so that the later confirmation figure is a rate inside a predicted-positive set. The chapter
+    already gives its denominators, so nothing in it is wrong; what it could not do is say where the set
+    came from. 40 and 18 make the 58, checked on the line. The sensitivity and specificity are the paper''s
+    own figures for its threshold and are stated as such, against a reference set the line points to a
+    supplementary figure for, so the claim does not describe that set. The claim stops short of calling
+    the later figure a confirmation rate: that follows from this record and CAN-317 together and is the
+    chapter''s arithmetic over its own claims. L10, which CAN-317 cites, is not cited here.'
+- id: CAN-317
+  note: "Germline TP53 in Li-Fraumeni syndrome, not somatic TP53 in tumours, and the chapter must say\
+    \ so; it is the nearest thing the corpus offers to CAN-302's claim that TP53 synonymous mutations\
+    \ act at splice sites, and it tests that claim rather than repeating it. The 58 were nominated by\
+    \ SpliceAI first, so the 15 of 17 is a confirmation rate within a predicted-positive set, not a rate\
+    \ among all TP53 exonic variants. The clinical comparison is registry-based and not matched, so the\
+    \ age-of-onset difference is an association. tier: isoform-specific perturbation with phenotype\n\
+    \ PROMOTED 2026-12-12 by a records pass. The SpliceAI-nomination sentence above is now CAN-323, anchored\
+    \ at L20, which gives the 0.4 delta-score cut, its reported sensitivity and specificity, and the composition\
+    \ of the 58 as 40 missense and 18 synonymous. The chapter may now say that the tested variants were\
+    \ drawn from a predicted-positive set."
+- id: CAN-139
+  claim: The two cyclin D1b mouse papers share no author, and the surname that looks shared is not. The
+    2015 knock-in paper prints a thirteen-name byline closing on Karen E. Knudsen, while the author list
+    this project records for the skin transgenic paper holds eleven names, closing on C. J. Conti and
+    carrying E. S. Knudsen seventh. No name string appears on both lists, and the one surname they have
+    in common carries different initials on each.
+  topic: cyclin D1b - what the two mouse papers' author lists do and do not settle
+  source:
+    doc_id: PMC4492821
+    title: Consequence of the tumor-associated conversion to cyclin D1b
+    authors: Augello, M. A.; Berman‐Booty, L. D.; Carr, R.; Yoshida, A.; Dean, J. L.; Schiewer, M. J.;
+      Feng, F. Y.; Tomlins, S. A.; Gao, E.; Koch, W. J.; Benovic, J. L.; Diehl, J. A.; Knudsen, K. E.
+    journal: EMBO Molecular Medicine
+    year: 2015
+    doi: 10.15252/emmm.201404242
+    bibkey: augello2015ccnd1b
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4492821#L3
+    quote: Erhe Gao, Walter J Koch, Jeffrey L Benovic, John Alan Diehl, Karen E Knudsen
+  confidence: high
+  note: 'tier: who signed a paper, read from the author lists the documents themselves print. THE QUOTE
+    IS A BYLINE, on the precedent cited in CAN-137, and is the last five names of the line because a quote
+    is capped at twenty-five words and the load-bearing name is the last. PROMOTES THE FIRST RECORD OWED
+    BY THE EARLIER PASS. CAN-116''s note records that a 2026-11-22 review could not confirm independence
+    because the two Knudsens are different initials but known collaborators, and the chapter now says
+    only that the author lists do not settle it. COUNTS RE-DERIVED IN THIS PASS FROM THE DUMPED LINE.
+    L3 of PMC4492821 holds thirteen names: Michael A Augello, Lisa D Berman-Booty, Richard Carr, Akihiro
+    Yoshida, Jeffry L Dean, Matthew J Schiewer, Felix Y Feng, Scott A Tomlins, Erhe Gao, Walter J Koch,
+    Jeffrey L Benovic, John Alan Diehl, Karen E Knudsen. The 2009 paper is abstract-only in this corpus
+    and prints no byline of its own, so its eleven names are the Crossref list this project records, and
+    the claim says so. WHAT THIS CLAIM SETTLES AND WHAT IT DOES NOT. It settles that no person is identifiable
+    on both papers from the lists, which is what the retracted ''independent'' in CAN-116''s old claim
+    had asserted the opposite way round, and it settles that the Knudsen surname is not evidence of one.
+    It does not establish independence: two initials can be two members of one group, and this is exactly
+    the trap AGENT-BRIEFS.md records for the two Bradleys, read in the other direction. Whether these
+    are two independent laboratories is SCHEMA note kind 3 and the chapter''s sentence already says the
+    lists do not settle it. L3 is cited by no other record; CAN-113 cites L44.'
+- id: CAN-116
+  note: "tier: isoform-specific perturbation with phenotype. Abstract-only record, PMID 18942117, no author\
+    \ list or journal in meta.json, so both are RESOLVE_FROM_DOI and the bibkey is title-derived. A records\
+    \ review on 2026-11-22 could not confirm the independence this note used to assert: E. S. Knudsen\
+    \ is an author here and K. E. Knudsen is the senior author of CAN-113 to CAN-115, which are different\
+    \ initials but known collaborators in this field, so the author fields do not establish two independent\
+    \ laboratories. and it agrees with CAN-115 on the central negative: the isoform on its own did not\
+    \ make tumours appear. The failure to rescue the knockout is the limit that should be quoted against\
+    \ any claim that D1b simply substitutes for D1a. Shares the L1 anchor with CAN-117, which quotes a\
+    \ different span of the same abstract and states a different finding.\n UPDATE 2026-11-22: this record's\
+    \ metadata has since been resolved against Crossref, so the RESOLVE_FROM_DOI sentence above is stale\
+    \ and the bibkey is first-author-derived. Claim amended 2026-12-12: it opened \"An independent transgenic\
+    \ line\", which is the reading the 2026-11-22 records review retracted in this very note. The claim\
+    \ was the only place in the pipeline still asserting it, and a chapter 6 repair pass found the chapter\
+    \ had kept the word because the claim still carried it. What the author fields support is that independence\
+    \ is not settled by them.\n PROMOTED 2026-12-12 by a records pass, and one statement about this record\
+    \ is now out of date. The byline question is CAN-139, read from the 2015 paper's own thirteen-name\
+    \ byline against the eleven Crossref names recorded for this paper, which has no byline in this corpus:\
+    \ no name string is on both, and the two Knudsens carry different initials. APPLIED-2026-12-12.md\
+    \ says this record's claim sentence still opens 'An independent transgenic line'; it does not, because\
+    \ the claim was amended earlier the same day, as the paragraph above records. CAN-139 does not assert\
+    \ independence either way."
+- id: CAN-123
+  note: "tier: isoform-specific perturbation with phenotype. One classification point the chapter must\
+    \ get right and chapter 1 owns the vocabulary for: Delta133p53 arises from an alternative promoter\
+    \ inside intron 4, not from an alternative splice of the first exon, and the beta and gamma versions\
+    \ then add alternative splicing in intron 9. The paper states this at L10 of the companion record\
+    \ CAN-124's source and in its own introduction. So this is an alternative-transcript case rather than\
+    \ a pure alternative-splicing case, and prose should say so. The mouse carries Delta122p53, a mouse\
+    \ protein built to model the human isoform rather than the human isoform itself. The tumour-prone\
+    \ phenotype itself is attributed on L14 and L17 to the authors' earlier papers, which are not anchored\
+    \ here. Read with CAN-124, the limit from the same experiment, and CAN-125, the opposite result from\
+    \ the same laboratory.\n CORRECTED 2026-11-22 by a records review against the cited lines: 14 of 20\
+    \ interleukin-6-null animals still developed malignant tumours, and L65 states the authors' own conclusion.\
+    \ The inside-the-cell dichotomy was not theirs.\n NOT PROMOTED 2026-12-12, and the pointer that was\
+    \ supposed to make it promotable is wrong. APPLIED-2026-12-12.md lists the intron-4 promoter fact\
+    \ as 'anchorable at L10 of campbell2018delta133p53'. L10 of PMC5772473 was opened in this pass and\
+    \ is an address line, the Department of Biochemistry at the University of Otago. A grep of that document\
+    \ for 'intron 4', 'alternative promoter' and 'internal promoter' returns one line only, L179, which\
+    \ is reference 53, a 2010 Oncogene paper on the TP53 P2 internal promoter whose entry prints one author,\
+    \ Marcel V. So this paper does not state where Delta133p53 comes from; the work that does is a different\
+    \ paper, and it is not a source of this book. The chapter's 'on this book's classification it is an\
+    \ alternative transcript rather than an alternative splice' therefore has to stand as it is until\
+    \ that paper is read. See the leads entry on the Delta133p53 promoter."
+leads:
+- note: How many patients the RBM39 western blot in the E7820 trial is shown for. CAN-508's note says
+    two, and the chapter says 'in the handful of patients for whom the blot is shown'. The number is in
+    the Fig. 1 caption at L56 of PMC10681888, which says a full-length western blot in cells from two
+    patients; the body at L55 reports the degradation and points at the figure and a supplementary table
+    without giving a count. SCHEMA.md forbids building a claim on a caption alone, so no record was written.
+    The count would be in Supplementary Table 3, which this corpus does not appear to hold. Separately,
+    the Fig. 1 caption says four patients were sequenced for the splicing comparison, which is a different
+    four and is also caption-only.
+  why: The chapter's 'handful' is note-derived and weakening, which is why the earlier pass left it, but
+    it is still uncited. Either a body line or the supplementary table would settle it.
+- note: 'Where Delta133p53 comes from. CAN-123''s note says it arises from an alternative promoter inside
+    intron 4 rather than from an alternative splice of the first exon, and APPLIED-2026-12-12.md says
+    that is anchorable at L10 of campbell2018delta133p53. It is not: L10 of PMC5772473 is an address line,
+    and the only line in that document matching ''intron 4'', ''alternative promoter'' or ''internal promoter''
+    is L179, reference 53, a 2010 Oncogene paper on the TP53 P2 internal promoter, doi 10.1038/onc.2010.26,
+    whose entry prints one author, Marcel V. That paper is not a source of this book and was not read
+    here.'
+  why: The chapter's classification of Delta133p53 is stated as this book's own because no claim carries
+    the mechanism. One record from the Marcel paper would let it state the mechanism instead, and would
+    also settle whether the case belongs in a chapter about splicing.
