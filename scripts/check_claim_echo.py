@@ -15,13 +15,27 @@ That is not hypothetical. When this check was first run across the whole book it
 found 75 such records in nine of the twelve research files. The three files it
 found nothing in are the three whose passes had already run it by hand.
 
-It checks each claim against EVERY quote in its file, not only its own, because
-the narrower check missed the thing it exists to catch. A records editor found a
-claim sharing an eleven-word run with a DIFFERENT record's quote and said so;
-widening the check then found another, and that one turned out to be two records
-of one finding read from a preprint copy and a published copy of the same work.
-A claim carrying another record's quote launders the source's wording exactly as
-efficiently as a claim carrying its own.
+It checks each claim against EVERY quote in EVERY research file, not only its
+own and not only its file's, because each narrower version missed the thing the
+gate exists to catch. A records editor found a claim sharing an eleven-word run
+with a DIFFERENT record's quote and said so; widening the check within the file
+then found another, and that one turned out to be two records of one finding
+read from a preprint copy and a published copy of the same work. The haystack
+was widened again on 2026-12-12, to every file, because sources are cited from
+more than one chapter: chapter 5 relies on a claim recorded in the catalogues
+file, and the chapter 2 and chapter 3 files share surveys. A claim carrying
+another record's quote launders the source's wording exactly as efficiently as
+a claim carrying its own, and the file it sits in makes no difference to that.
+
+The haystack is the whole repository even when one file is named on the command
+line. Narrowing it with the needle would reintroduce the bug: four defects on
+this project have come from a gate whose haystack was scoped to match the thing
+it was checking rather than the thing that could leak.
+
+What it still cannot see is source wording we never stored. A claim can
+reproduce a span of a cited line that no record happens to quote, and nothing
+mechanical here will know. One such span was found by a human reviewer reading
+the line, in `ANM-062`, on 2026-12-12.
 
 A numeral and the noun it counts are exempt in practice rather than in code: a
 list of probe counts cannot be said another way, and the few records that trip
@@ -71,28 +85,48 @@ def main() -> int:
         (ROOT / "research").glob("*.yml"))
     bad = 0
     checked = 0
+
+    # The haystack is every quote in every research file, regardless of which
+    # files were named to check. See the module docstring.
+    #
+    # It is one index rather than a list of per-record sets: checking every
+    # claim against every record's set is quadratic, and widening the haystack
+    # from one file to twelve took the whole-book run past two minutes, which
+    # is long enough that somebody would have narrowed it again to make CI
+    # quick. One dict keyed by n-gram is linear in the corpus.
+    haystack: dict[tuple[str, ...], tuple[str, str]] = {}
+    for qpath in sorted((ROOT / "research").glob("*.yml")):
+        qdoc = yaml.safe_load(qpath.read_text(encoding="utf-8")) or {}
+        for other in qdoc.get("claims") or []:
+            qw = words((other.get("evidence") or {}).get("quote", "") or "")
+            oid = str(other.get("id", "?"))
+            for i in range(len(qw) - N + 1):
+                haystack.setdefault(tuple(qw[i:i + N]), (oid, qpath.name))
+
     for path in paths:
         doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         records = doc.get("claims") or []
-        quotes = []
-        for other in records:
-            qw = words((other.get("evidence") or {}).get("quote", "") or "")
-            quotes.append((str(other.get("id", "?")),
-                           {tuple(qw[i:i + N]) for i in range(len(qw) - N + 1)}))
         for claim in records:
             cid = str(claim.get("id", "?"))
             if cid in EXEMPT:
                 continue
             checked += 1
             cw = words(claim.get("claim", "") or "")
-            cgrams = [tuple(cw[i:i + N]) for i in range(len(cw) - N + 1)]
-            for other_id, qgrams in quotes:
-                hits = [" ".join(g) for g in cgrams if g in qgrams]
-                if not hits:
-                    continue
+            found: dict[tuple[str, str], list[str]] = {}
+            for i in range(len(cw) - N + 1):
+                gram = tuple(cw[i:i + N])
+                owner = haystack.get(gram)
+                if owner is not None:
+                    found.setdefault(owner, []).append(" ".join(gram))
+            for (other_id, other_file), hits in found.items():
                 bad += 1
-                whose = ("its own quote" if other_id == cid
-                         else f"the quote stored against {other_id}")
+                if other_id == cid:
+                    whose = "its own quote"
+                elif other_file == path.name:
+                    whose = f"the quote stored against {other_id}"
+                else:
+                    whose = (f"the quote stored against {other_id} "
+                             f"in {other_file}")
                 print(f"[{path.name} {cid}] claim reuses {len(hits)} "
                       f"{N}-word span(s) from {whose}:")
                 for hit in dict.fromkeys(hits):

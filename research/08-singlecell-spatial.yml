@@ -5595,9 +5595,8 @@ claims:
 - id: SCS-215
   claim: 'In that interneuron cohort 4269 genes with more than one poly(A) site were testable, and SAPAS
     counted a gene as having cell-type-specific polyadenylation if its per-cell site-usage distributions
-    separated one interneuron type from the others with an area under the receiver operating characteristic
-    curve above 0.8; over 80 per cent of the genes that passed did not themselves show high cell-type
-    specificity of expression.
+    separated one interneuron type from the others at a receiver-operating-characteristic area above 0.8;
+    over 80 per cent of the genes that passed did not themselves show high cell-type specificity of expression.
 
     '
   topic: neuronal classes and 3-prime end choice
@@ -5617,13 +5616,14 @@ claims:
     quote: the large majority (> 80%) of genes with cell type-specific APA do not display high cell-type
       expression specificity
   confidence: high
-  note: 'tier: classifier-based definition of a cell-type-specific polyadenylation event, with the testable
-    denominator stated. The 4269 figure and the threshold are at L46. This is a third, incompatible definition
-    of a switch alongside dominant-isoform switching in SCS-202 and an index shift against fixed thresholds
-    in SCS-204, which is why the chapter must give each atlas''s rule when it sets their counts side by
-    side. The expression result agrees in direction with SCS-025.
-
-    '
+  note: "tier: classifier-based definition of a cell-type-specific polyadenylation event, with the testable\
+    \ denominator stated. The 4269 figure and the threshold are at L46. This is a third, incompatible\
+    \ definition of a switch alongside dominant-isoform switching in SCS-202 and an index shift against\
+    \ fixed thresholds in SCS-204, which is why the chapter must give each atlas's rule when it sets their\
+    \ counts side by side. The expression result agrees in direction with SCS-025.\n Claim restated 2026-12-12:\
+    \ an eight-word run, \"an area under the receiver operating characteristic curve\", matched the quote\
+    \ stored against NEU-167 in 07-neuro-mendelian.yml. The gate only began checking claims against quotes\
+    \ in other files that day. The metric is named more compactly now and the threshold is unchanged."
 - id: SCS-216
   claim: 'Long 3-prime UTRs are not a uniform property of neurons: in the section applying one method
     to 10x Visium data from adult mouse brain, 657 significant differential polyadenylation events were
@@ -8414,8 +8414,8 @@ claims:
     to have been captured across an exon''s splice sites, their method picked out 798 exons whose inclusion
     tracked a cell''s position in the expression landscape of a published Smart-seq2 dataset of 1,067
     mouse midbrain dopamine neurons across development, and the exons it labelled cell-state-associated
-    were more likely to preserve the reading frame, and in the 30 nucleotides flanking each splice site
-    their median conservation score was 2.27 against 1.72 for the exons it labelled cell-state-independent,
+    kept the frame more often than the rest, and in the 30 nucleotides flanking each splice site their
+    median conservation score was 2.27 against 1.72 for the exons it labelled cell-state-independent,
     both classes being its own output.
 
     '
@@ -8437,17 +8437,18 @@ claims:
 
       '
   confidence: medium
-  note: 'tier: method assessment against bulk time series, known developmental exons and sequence features,
-    with the sequence comparison made between two classes the method itself assigned. A classification
-    rather than a variance partition, so it does not fill the gap the file''s leads describe; SCS-275
-    does. Three of its four authors wrote SCS-013, so this is the same argument continued and not an independent
-    check. Depth is the crux: on plate-based chemistry the molecules per cell are estimated from transcripts
-    per million rather than counted, by a modified form of a normalisation published by Qiu and colleagues,
-    applied as SCS-013 describes; SCS-013 did not introduce that normalisation. The analysed cell count
-    is on methods line cited with it; the lines read give no count of exons tested, so the 798 has no
-    denominator and must be printed without one.
-
-    '
+  note: "tier: method assessment against bulk time series, known developmental exons and sequence features,\
+    \ with the sequence comparison made between two classes the method itself assigned. A classification\
+    \ rather than a variance partition, so it does not fill the gap the file's leads describe; SCS-275\
+    \ does. Three of its four authors wrote SCS-013, so this is the same argument continued and not an\
+    \ independent check. Depth is the crux: on plate-based chemistry the molecules per cell are estimated\
+    \ from transcripts per million rather than counted, by a modified form of a normalisation published\
+    \ by Qiu and colleagues, applied as SCS-013 describes; SCS-013 did not introduce that normalisation.\
+    \ The analysed cell count is on methods line cited with it; the lines read give no count of exons\
+    \ tested, so the 798 has no denominator and must be printed without one.\n Claim restated 2026-12-12:\
+    \ an eight-word run, \"more likely to preserve the reading frame and\", matched the quote stored against\
+    \ ANM-009 in 02-animals.yml, a different source on the same subject. The direction and the comparison\
+    \ are unchanged."
 - id: SCS-294
   claim: 'An independent stochastic model of splicing puts the per-cell measurement problem in molecules
     rather than reads: the peak cell-to-cell spread of exon inclusion depended only on the total transcript
