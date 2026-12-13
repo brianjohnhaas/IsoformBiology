@@ -8,8 +8,9 @@ not already stated in full somewhere earlier in the book.
 :::
 
 Every chapter so far has argued the same proposition one study at a time, and
-none of them has added the figures up. That is the fault this book charges the prevalence figure with in
-@sec-how-functional, so it is worth not repeating.
+none of them has set figures from different chapters side by side. Doing that
+carelessly repeats the fault this book charges the prevalence figure with in
+@sec-how-functional, which is a number quoted without its denominator.
 The two tables below put the quantities side by side with the unit each one was
 measured in.
 
@@ -19,43 +20,45 @@ bar chart would invite the comparison the numbers cannot support.
 ## Isoform effects with no gene-level signal {#sec-the-tally}
 
 Each row gives a figure in the unit its source used, what that figure counts,
-and the section where the result is stated in full. Nothing in it is averaged or
-pooled. Six rows round a figure into words, and the section named in the row
-gives the figure those words round.
+and the section where the result is stated in full. Nothing is averaged or
+pooled across rows. Four rows give their fraction in words, and the section
+named in each of those rows states it in the same words.
 
 | Figure | What it counts | Assay | Home | Source |
 |---|---|---|---|---|
 | 42 to 46 per cent | genes called as isoform switches that showed no gene-level difference | Barrett's progression cohort | @sec-invisible-switches | [@zhang2022esophageal] |
 | 49 of 229 | isoform pairs separating two breast subtypes with no gene-level difference | TCGA breast subtypes | @sec-invisible-switches | [@zhao2016switching] |
 | roughly a quarter | tumour-side transcripts differentially used but not differentially expressed | twelve TCGA tumour types | @sec-invisible-switches | [@dolgalev2023switching] |
-| about seven in ten | genes carrying isoform variation not explained by the gene's own expression | single-cell long read, five mouse brain regions | @sec-isoform-only | [@joglekar2024singlecell] |
-| about a third | cases of differing isoform proportions with no significant change in gene total | single-cell long read, cross-tissue | @sec-isoform-only | [@mantri2026splice], preprint |
+| about 71.9 per cent | genes carrying isoforms whose variation did not track the gene's own expression | single-cell long read, five mouse brain regions | @sec-isoform-only | [@joglekar2024singlecell] |
+| 34.7 per cent | gene-by-cell-class pairs with differential isoform usage and no differential expression of the gene | single-cell long read, cross-tissue | @sec-isoform-only | [@mantri2026splice], preprint |
 | about half | isoforms differentially expressed in a cluster whose gene was also differentially expressed | single-cell long read, CD8 T cells | @sec-isoform-only | [@tzaban2025rna], preprint |
-| about a tenth | differential three-prime UTR events that coincide with a change in the gene's expression | 3'-end single cell, 474 cell types | @sec-sc-apa | [@fansler2024quantifying] |
+| about a tenth | differential three-prime UTR events that coincide with a change in the gene's expression | single cell, 474 human and mouse cell types | @sec-sc-apa | [@fansler2024quantifying] |
 | 70.6 per cent | isoform-level expression QTLs absent from the gene-level list on the same reads | nanopore long read, 67 B cell lines | @sec-gtex-lr | [@nagura2025longread] |
 | a fifth | cis associations on isoform-to-gene ratios with no significant gene-level association | short read, Framingham whole blood | @sec-isoform-qtl | [@liu2025integrating] |
-| 713 of 4,270 | colocalizations with a complex trait found only by a transcript-level quantification and not by gene-level expression QTLs | reprocessed RNA-seq, 95 datasets, 14 traits | @sec-sqtl-finds | [@kerimov2021compendium] |
+| 713 of 4,270 | colocalisations with a complex trait found only by a transcript-level quantification and not by gene-level expression QTLs | reprocessed RNA-seq, 95 datasets, 14 traits | @sec-sqtl-finds | [@kerimov2021compendium] |
 | 1,383 | multi-isoform genes found by an isoform-aware test and missed by summing isoform abundances into a gene total | GEUVADIS, isoform-aware test | @sec-isoform-qtl | [@lapierre2024isoformaware] |
 | 606 | genes with an isoform-abundance association and no gene-expression association at all | cattle cohort, gene phenotype on short reads and isoform phenotype on long | @sec-isoform-qtl | [@zheng2026cattle], preprint |
-| 684 of 936 | gene-level protein interactions not shared by all isoforms of the gene | isoform-resolved binding screen, transcription factors | @sec-interactome | [@lambourne2025tfisoforms], preprint |
+| 684 of 936 | gene-level protein interactions not shared by all isoforms of the gene | isoform-resolved binding screen, 87 transcription factor genes | @sec-interactome | [@lambourne2025tfisoforms], preprint |
 | 73.0 per cent | protein-coding genes whose top-expressed transcript was not the same one in every sample | long-read RNA-seq, ENCODE4 panel | @sec-encode4 | [@reese2023encode4], preprint |
 | 11 to 25 per cent | gene-level lead variants in linkage disequilibrium above r-squared 0.8 with a transcript-level lead on the same samples | stem-cell derived macrophages | @sec-isoform-qtl | [@alasoo2019promoter] |
 
-Two rows point the opposite way from the rest and are easy to misread. The
+Three rows point the opposite way from the rest and are easy to misread. The
 Fansler figure is the share of three-prime UTR events that *do* coincide with an
 expression change, so it is the small number that makes the point. The Tzaban
 figure is the share that *was* also visible at gene level, so again the
-remainder is the claim.
+remainder is the claim. The Alasoo figure is an overlap, the share of gene-level
+lead variants in strong linkage with a transcript-level lead. Its denominator
+is gene-level leads, so what it shows is two maps of the same samples finding
+different variants.
 
 The configuration that makes a gene total actively misleading is narrower than
 any of these rows. In the B cell data, 1,135 variants had significantly
 different effect sizes on different isoforms of one gene, hitting 661 isoforms
-in 254 genes. Of those, 153 pushed two isoforms in opposite directions, hitting
-75 isoforms in 22 genes [@nagura2025longread]. Without the gene counts the
-variant counts read as touching a far wider part of the transcriptome than they
-do. Summing isoform counts
-into a gene total cancels that second group exactly, and no amount of depth
-recovers it.
+in 254 genes. In the same data, 153 variants pushed two isoforms in opposite
+directions, hitting 75 isoforms in 22 genes [@nagura2025longread]. The gene
+counts are what show how narrow the configuration is. Summing isoform counts
+into a gene total cancels the opposite-direction group exactly, and no amount
+of depth recovers it.
 
 ## The deflationary results {#sec-the-other-side}
 
@@ -64,9 +67,9 @@ collecting them is the only honest way to read the table above.
 
 | Figure | What it counts | Assay | Home | Source |
 |---|---|---|---|---|
-| 1.12 | expressed transcripts against genes, as a ratio of two totals | primary tissues | @sec-scale | [@gonzalezporta2013dominanttranscript] |
+| 1.12 | factor by which expressed transcripts outnumbered genes, on average | primary tissues | @sec-scale | [@gonzalezporta2013dominanttranscript] |
 | roughly 85 per cent | protein-coding mRNA coming from each gene's major transcript | primary tissues | @sec-how-functional | [@gonzalezporta2013dominanttranscript] |
-| about 2,000 | alternatively spliced exons predicted conserved between human and mouse | EST-era comparison | @sec-how-functional | [@conservedas2005humanmouseexons], abstract only |
+| about 2,000 | alternatively spliced exons predicted conserved between human and mouse | human-mouse exon comparison, human EST record | @sec-how-functional | [@conservedas2005humanmouseexons], abstract only |
 | 13.9 against 2.8 per cent | heritability explained by the expression-QTL annotation, over 1.0 per cent of SNPs, against the splicing-QTL annotation, over 0.1 per cent | SBayesRC on blood | @sec-how-much | [@liu2025transcriptional], preprint |
 | 32 against 4 per cent | repression of stability and of translation going with the three-prime UTR element of greatest implied influence, inferred from the range of alternative tails rather than measured one element at a time | one mouse cell line | @sec-utr-only | [@spies2013utrisoform] |
 | two of 7 and two of 36 | patients reaching one interval of eight-week transfusion independence | phase 1 dose expansion | @sec-cancer-therapeutics | [@h3b8800phase1lrmds2025], abstract only |
@@ -74,13 +77,23 @@ collecting them is the only honest way to read the table above.
 | 10 to 20 per cent | gain in effective sample size from isoform-level testing, against about four times as many tests | isoform-level association testing, neuropsychiatric traits | @sec-isoform-twas | [@bhattacharya2023isotwas] |
 | almost 80 per cent | expressed genes whose major transcript is at least twice as abundant as the next | primary tissues | @sec-dtu | [@gonzalezporta2013dominanttranscript] |
 
-One row of this second table is qualified by a row of the first. The major-transcript share is a figure about how much. Which transcript that
-is changes between samples, and the same 2013 study found about 35 per cent of
-genes switching which transcript dominates between tissues
-[@gonzalezporta2013dominanttranscript]. The ENCODE4 panel put the figure higher
-within its own collection, at most protein-coding genes. One gene may express the same dominant form in
-every sample of a panel, while another expresses a different one in each. A
-gene total cannot tell those two apart.
+Two rows of this second table carry a qualification from their own source. The
+major-transcript share and the twofold dominance figure are both about how much
+of a gene's output one transcript carries. Neither says which transcript that
+is, and the same 2013 study found about 35 per cent of genes switching which
+transcript dominates between tissues [@gonzalezporta2013dominanttranscript].
+The ENCODE4 row of the first table counts a neighbouring quantity, the protein-coding genes whose
+top-expressed transcript differed between samples of its own panel
+[@reese2023encode4]. The two counts come from different sample collections with
+different denominators, so they are not one series. One gene may express the
+same top transcript in every sample of a panel, while another expresses a
+different one in each. A gene total cannot tell those two apart.
+
+The heritability row is qualified by its own source as well. Per annotated SNP
+the same SBayesRC partition reverses its order, with splicing QTLs enriched
+27.2-fold and expression QTLs 13.6-fold [@liu2025transcriptional]. On
+shared genes and at one sample size, the classes contributed comparably
+[@liu2025transcriptional].
 
 One result belongs here and carries no number. An annotation-free analysis of two large mouse single-cell atlases found
 splicing strongly tied to cell identity. In those authors' hands it never
@@ -98,16 +111,17 @@ of conditions under which a gene total is the wrong unit.
 A gene total is the wrong unit when two isoforms move in opposite directions,
 because the sum is unchanged by construction and the effect cannot be recovered
 downstream. It is the wrong unit when the question is which protein the gene makes.
-The two protein ends change by
-different routes, and at the start of the protein the choice of transcription
-start site dominates splicing within the leader, as @sec-what-changes sets out. It is the
+The two protein ends change by different routes. In the comparison of
+annotated protein isoforms that @sec-what-changes sets out, the choice of
+transcription start site outweighs splicing within the leader at the start of
+the protein. It is the
 wrong unit when the isoform carries the regulatory elements rather than the
 coding sequence, which is the three-prime UTR case of @sec-utr-only. And it is
 the wrong unit when the phenotype is a ratio held between two forms, as
 @sec-mapt shows for tau.
 
-A gene total is defensible, and often preferable, in the ordinary case. Most
-genes express about one transcript, one transcript carries most of the output,
+A gene total is defensible, and often preferable, in the ordinary case.
+Expressed transcripts barely outnumber genes, one transcript carries most of the output,
 and most annotated splicing is unconserved and probably inconsequential. Two of
 those three are the subject of @sec-how-functional, the transcripts-per-gene
 figure belongs to @sec-scale, and they have not been
@@ -123,12 +137,15 @@ above is really a disagreement about which of the three a given number answers.
 Three gaps are worth stating plainly, because each one bounds how far the
 tables above can be taken.
 
-The fractions cannot be combined with each other. They count genes, isoform
-pairs, transcripts, events, QTLs, associations, colocalizations and protein
-interactions, measured on different assays and in different material. Four of
-the rows are cell lines or exogenous assays rather than tissue, and one record
-says in terms that nothing in it is a measurement made in tissue. The leads behind @sec-isoform-qtl record explicitly that
-they must not be averaged. Anyone wanting one number for how much isoform biology matters
+The fractions cannot be combined with each other. They count genes,
+gene-by-cell-class pairs, isoform pairs, transcripts, events, QTLs, lead
+variants, associations, colocalisations and protein interactions, measured on
+different assays and in different material. Several rows are not tissue at all.
+They are B cell lines, macrophages derived from stem cells, one
+mouse cell line and a collection of cloned isoforms. Two QTL rows that look
+alike differ by design. One counts isoform-level expression QTLs on nanopore reads
+in 67 cell lines [@nagura2025longread]. The other counts associations on isoform-to-gene
+ratios in 2,622 whole-blood samples on short reads [@liu2025integrating]. Anyone wanting one number for how much isoform biology matters
 will have to define the denominator first, and that choice will do more work
 than the data.
 
@@ -138,9 +155,11 @@ splicing are detected about as often as the constitutive ones. @sec-measuring
 explains why confirming a particular proteoform in a particular tissue remains a
 targeted experiment.
 
-Several of the strongest figures above are preprints or abstracts, and the
-table marks each one. There is no list elsewhere in this project that collects
-them all, so the tags in the table are the record. A number from a preprint is
-not wrong. What a preprint tag means here is that these lines were read in a
-preprint, and for three of the eight tagged rows a peer-reviewed version has
-since appeared.
+Eight rows carry a tag, and the two tags mean different things. Six say
+preprint, which means the lines read for this book were a preprint's. A number
+from a preprint is not wrong, and for one of the six, the transcription factor
+screen, the reference list gives the journal version. The other two say
+abstract only, and both are journal papers of which only the abstract could be
+read. Nothing beyond the abstract is asserted for them. There is no list elsewhere in this
+project that collects the tagged sources, so the tags in the table are the
+record.
