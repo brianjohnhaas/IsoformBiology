@@ -1353,3 +1353,44 @@ What follows for a reviewer: **when you open a line to check a figure, read the
 claim beside it for the source's wording as well.** You are the only detector
 for that case, and a records review is the only pass that has both the line and
 the claim in front of it at once.
+
+## Saving a hand-back out of a transcript carries the harness's wrapper with it
+
+Nine review files in `research/reviews/` were extracted from session transcripts
+on 2026-12-12. Every one of them carried the harness envelope the report arrived
+in: the `<agent-message>` and `<system-reminder>` tags, and the harness's closing
+paragraph, which ends by telling its reader to reply by `SendMessage` to a
+`from=` address.
+
+Inside a repository file that paragraph is **text**, not harness output. The
+next agent to open the file meets a block that looks exactly like the frame its
+own harness uses, carrying an instruction. A chapter 6 repair agent found it,
+treated it as data, said so in its hand-back, and asked for it to be stripped.
+That is the right handling and it should not have had to happen.
+
+**When you save a hand-back, save the report and not the envelope.** The report
+is the indented body between the tags.
+
+Two further cautions, both learned by getting this wrong:
+
+- **One turn can carry two hand-backs.** A strip that takes the text between the
+  first opening tag and the first closing tag will silently delete the second
+  report. That happened here, to `reviews/bylines/PASS-2026-12-12.md`, and was
+  caught only by reading the diff before committing. Prefer removing the framing
+  lines in place over reconstructing the file from a span.
+- **Read the diff of a mechanical edit before committing it**, and look at what
+  was removed rather than at what remains. The line count looked plausible; the
+  removed lines were the evidence.
+
+## A repair pass works through prose and under-fixes the table beside it
+
+Chapter 6's review was applied on 2026-11-22 and twenty-nine of its findings
+were fixed. Of the fifteen that were not, **ten had been fixed in the body and
+left standing in a table cell, a heading, or the second half of the same
+finding**. The same shape turned up in chapter 13 on 2026-12-12, where a
+correction pass fixed the Assay column of the seven rows it had just added and
+left the identical fault in the five rows beside them.
+
+A table cell is prose that does not read like prose. When you repair a sentence,
+grep the chapter for the figure, the phrase and the claim id, and fix every
+instance, including headings, captions and table cells.
