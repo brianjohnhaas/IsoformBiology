@@ -4,8 +4,8 @@
 ## First draft
 Written from `research/05-long-reads.yml`, apart from @sec-sc-chemistry, whose
 records sit in the single-cell chapter's file. Three cautions specific to this
-chapter. Many of its sources are preprints, because the quantification and
-benchmarking literature it draws on is largely unreviewed. The platform
+chapter. Many of its sources were read as preprints, and most of its
+benchmark and quantification figures come from them. The platform
 figures below were measured on a range of chemistries and in different years,
 several of them since superseded, so each describes what was measured then
 rather than the present state, and where a chemistry is not named with a
@@ -22,7 +22,7 @@ practical consequence is joint observation of features that sit far apart in a
 transcript. A start site and a poly(A) site, or a splice choice and a chemical
 modification, can be seen on the same molecule or seen to be absent from it.
 Fragmenting the molecule destroys that pairing, which is why a short-read
-protocol cannot substitute for one [@workman2019nanopore]. The same point is
+protocol cannot substitute for a long-read one [@workman2019nanopore]. The same point is
 made bluntly by the authors of an isoform-stability method. Isoform-level
 stability cannot be estimated from short reads, because the reads cannot be
 assigned to isoforms in the first place [@maier2020native].
@@ -30,9 +30,9 @@ assigned to isoforms in the first place [@maier2020native].
 ## SNCA: forty-one isoforms from six exons {#sec-snca}
 
 SNCA is central to Parkinson disease and has six exons. Targeted PacBio
-sequencing resolved 41 distinct full-length isoforms from it. The diversity
-comes from alternative 5' start sites combined with variable 3' UTR lengths,
-on top of the exon-skipping forms already known [@tseng2019landscape].
+sequencing resolved 41 distinct full-length isoforms from it. Its authors attribute
+the diversity to alternative 5' start sites combined with variable 3' UTR
+lengths, on top of the exon-skipping forms already known [@tseng2019landscape].
 
 One of those start sites sits inside intron 4 and had been invisible. It had no
 support in GTEx short-read data and no FANTOM5 CAGE peak. A single transcript
@@ -40,8 +40,8 @@ in a public direct-RNA dataset confirmed it, and the junction joining it to
 exon 5 was separately confirmed by aggregated short-read junction data
 [@tseng2019landscape].
 
-A heavily studied disease gene had most of its transcript structures outside
-the annotation, and they were reachable by reading whole molecules.
+A heavily studied disease gene still held an unannotated start site, and
+reading whole molecules is what reached it.
 
 ## Distant choices on one molecule can be coupled {#sec-one-molecule}
 
@@ -74,7 +74,7 @@ them.
 
 In GENCODE v40 a multi-exon splice chain carries at most three annotated start
 or end sites. It is given exactly one start site in 99.7 per cent of cases and
-one end site in 99.4 per cent. Long-read annotation attaches substantially more
+one end site in 99.4 per cent. The ENCODE4 long-read annotation attaches substantially more
 distinct ends to the same chain [@reese2023encode4].
 
 ![One intron chain, with the ends an annotation gives it and the ends observed
@@ -103,7 +103,7 @@ journal version it later appeared in. A reader following those four citations
 lands on a peer-reviewed paper that is not the text these numbers were read
 from. The affected works are the collapse-tolerance paper of
 @sec-identification, the read-ambiguity study of @sec-quantification, the
-high-throughput protocol of @sec-sc-longread and the rare-disease framework of
+high-throughput protocol of @sec-sc-longread and the bone-density effector study of
 @sec-gtex-lr.
 :::
 
@@ -122,18 +122,27 @@ the long reads themselves.
 
 Part of the reason is where reads actually begin. In a reanalysis of published
 human long-read data from five cell lines, more than 50 per cent of nanopore
-direct-cDNA read starts and more than 40 per cent of direct-RNA read starts fell
-outside the gene's first exon [@calvoroitberg2024challenges]. Measured on the
-same molecules rather than across datasets, about 80 per cent of nanopore
-native-RNA molecules per transcript reached their 3' end while only about 32 per
-cent reached the 5' end [@ibrahim2021teraseq].
+direct-cDNA read starts fell outside the gene's first exon. So did more than 40
+per cent of direct-RNA read starts [@calvoroitberg2024challenges]. The asymmetry
+also shows on the same molecules rather than across datasets. With transcript
+ends re-annotated to the positions covered in that sample, about 80 per cent of
+nanopore native-RNA molecules per transcript reached their 3' end. Only about 32
+per cent reached the 5' end [@ibrahim2021teraseq].
 
 Selecting for the cap helps and does not solve it. Restricting to molecules
 carrying both a cap and a ligated 5' adapter, only about 29 per cent per
-transcript reach the annotated 5' end [@ibrahim2021teraseq]. Across ONT
-libraries from the same human brain and heart RNA, cap-trapping protocols led on
-the share of reads corroborated at both ends, at 43 per cent for one protocol
-against 34 per cent for another [@carbonellsala2024captrapseq].
+transcript reach the annotated 5' end [@ibrahim2021teraseq]. Those authors do
+not read the other 71 per cent as artefact. They read it as alternative start
+sites, isoforms missing from the annotation and recapped transcripts
+[@ibrahim2021teraseq].
+
+Across ONT libraries from the same human brain and heart RNA, cap-trapping
+protocols led on the share of reads corroborated at both ends. TeloPrime had 43
+per cent, against 34 per cent for CapTrap-seq [@carbonellsala2024captrapseq].
+That ranking turns over when only spliced reads are counted. CapTrap-seq then
+had 33 per cent doubly supported spliced reads, against 24 for TeloPrime and 16
+for SMARTer. Those authors note that an unspliced read can come from genomic
+contamination [@carbonellsala2024captrapseq].
 
 Two bounds keep this from becoming a rule that every short 5' end is an
 artefact. The corroborating evidence is itself imperfect and borrowed. The CAGE clusters
@@ -161,7 +170,7 @@ copied into the read. The resulting 3' end is indistinguishable in sequence from
 a genuine cleavage and polyadenylation site [@hoque2012analysis].
 
 Because the artefact and the real site look alike in the read, detection has to
-use the genome instead. Long-read quality control scores a called 3' end by the
+use the genome instead. One long-read quality-control tool scores a called 3' end by the
 percentage of adenines in a window of genomic sequence immediately downstream of
 it [@tardaguila2018sqanti]. In practice that test is a fixed threshold combined
 with a reproducibility requirement. One large human and mouse collection kept
@@ -169,24 +178,26 @@ only transcripts whose last 20 genomic bases were under 50 per cent adenine, and
 separately required five supporting reads across at least two libraries
 [@reese2023encode4].
 
-How often it happens is disputed, and the two
-measurements this book holds were made on the same platform. A mouse 3'-end
+How often it happens is not settled by the two measurements this book holds,
+which point different ways. A mouse 3'-end
 sequencing study put reads attributable to internal A-rich sequence or to short
 non-templated oligo(A) tails at about 60 per cent of all reads under a
 conventional oligo-dT capture. That fell to about 17 per cent with a
-45-thymidine chimeric capture oligo [@hoque2012analysis]. That figure comes from bead capture of fragmented
-RNA and not from oligo-dT priming of full-length cDNA, which is why it is not a
-long-read rate at all. In an Arabidopsis dataset on the same single-molecule platform,
-sequenced without reverse transcription or oligo-dT priming, only 27 of 20,972
+45-thymidine chimeric capture oligo [@hoque2012analysis]. Both
+figures pool two artefact classes and come from a capture step in a 3'-end
+assay. An Arabidopsis dataset from 2012 was
+sequenced without reverse transcription or oligo-dT priming. In it only 27 of
+20,972
 runs of six or more genomic adenines, 0.13 per cent, had ten or more read ends
-just upstream [@sherstnev2012direct]. Neither of those is nanopore direct RNA,
+just upstream [@sherstnev2012direct]. Neither measurement is nanopore direct RNA,
 and no long-read internal-priming rate appears in this book's corpus.
 
-The filter has a cost that is rarely stated. Genuine poly(A) sites do sit in
-A-rich genomic sequence: 5,392 of the mouse sites mapped by a method that avoids
-oligo-dT priming, 7.6 per cent of the total, lie in such sequence and would be
+The filter has a cost of its own. Genuine poly(A) sites do sit in A-rich genomic
+sequence. Of the mouse sites mapped by a method that avoids oligo-dT priming,
+5,392, or 7.6 per cent of the total, lie in such sequence and would be
 discarded by a standard internal-priming filter [@hoque2012analysis]. Those same
-authors support them with crosslinking of a cleavage factor around them. The
+authors support them with crosslinking of a cleavage factor around them
+[@hoque2012analysis]. The
 routine correction is therefore both incomplete and lossy, removing authentic 3'
 ends along with artefacts without excluding every artefact
 [@sherstnev2012direct].
@@ -218,46 +229,48 @@ reproducibly yielded apparent trans-spliced products [@houseley2010apparent].
 Tested experimentally, most reported non-co-linear junctions did not survive. Of
 13 previously published human candidates that could be examined, seven were in
 vitro artefacts, and some of those had already passed RT-PCR validation
-[@yu2014observed]. The same study confirmed others as genuine, so the lesson is
-not that non-co-linear junctions are all artefacts.
+[@yu2014observed]. Seven of thirteen leaves six not shown to be artefacts, so
+the lesson is not that every such junction is one.
 
 Removing reverse transcription does not remove the problem. Internal sequencing
-adapters, the mark of two molecules joined during library preparation, were found
-inside 0.67 to 1.25 per cent of reads in each of five human cell lines from one
-public nanopore direct-RNA dataset, whose kit that source does not name
-[@li2026genomic]. The rate depends on which kit was used. One prostate
-cancer cell line was sequenced on both. The same detector found internal
-adapters in 1.62 per cent of reads from the RNA002 kit on R9.4.1 flow cells,
-against 0.33 per cent of the RNA004 reads on R10.4.1 [@li2026genomic]. Those
-authors read the fall as a consequence of chemistry changes meant to reduce the
-artefact [@li2026genomic]. Those adapter-bridged joins
-were the dominant source of apparent rearrangement rather than a minor one,
-accounting for 63 to 85 per cent of all chimeric reads in those samples
+adapters are the mark of two molecules joined during library preparation. They
+were found inside 0.67 to 1.25 per cent of reads in each of five human cell
+lines from one public nanopore direct-RNA dataset, whose kit that source does
+not name [@li2026genomic]. Those adapter-bridged joins were the dominant source
+of apparent rearrangement rather than a minor one. They accounted for 63 to 85
+per cent of all chimeric reads across the same five cell lines
+[@li2026genomic].
+
+The rate itself depends on the chemistry. One prostate cancer cell line was sequenced
+on two kits, RNA002 on R9.4.1 flow cells and RNA004 on R10.4.1. The same
+detector found internal adapters in 1.62 per cent of the RNA002 reads, against
+0.33 per cent of the RNA004 reads [@li2026genomic]. Those authors read the fall
+as a consequence of chemistry changes meant to reduce the artefact
 [@li2026genomic]. Direct RNA is the right control for an artefact of reverse
 transcription, and it is not an artefact-free baseline.
 
-Sequencing error is also not the only explanation for non-canonical novel
-junctions. In a PacBio mouse neural transcriptome, template-switching evidence
-was enriched in transcripts carrying at least one novel splice site, flagging
-7.24 per cent of them against 1.98 per cent of transcripts built only from
-annotated splice sites [@tardaguila2018sqanti].
-
 The asymmetry that makes novel structures hard to trust is measurable.
 Quality-control analysis of a PacBio mouse neural transcriptome found that 99.9
-per cent of junctions already in the annotation used canonical dinucleotides,
-against only 69 per cent of the 3,837 novel junctions, leaving 1,188
-non-canonical [@tardaguila2018sqanti]. Novel long-read junctions need filtering
+per cent of junctions already in the annotation used canonical dinucleotides.
+Only 69 per cent of the 3,837 novel junctions did, leaving 1,188 non-canonical
+[@tardaguila2018sqanti].
+
+Sequencing error is not the only explanation for non-canonical novel junctions.
+In a PacBio mouse neural transcriptome from the same study, template-switching
+evidence was enriched in transcripts carrying at least one novel splice site. It
+flagged 7.24 per cent of them, against 1.98 per cent of transcripts built only
+from annotated splice sites [@tardaguila2018sqanti]. Novel long-read junctions need filtering
 before they can be interpreted.
 
 ## Platform comparisons, dated where the records allow {#sec-platforms}
 
 Everything above says a long read reports a molecule. Two instruments do the
-reporting, they fail differently, and the numbers that compare them all have a
-chemistry and a year attached.
+reporting, they fail differently, and the numbers that compare them each belong to a
+chemistry and a year, named below where the records name them.
 
-They do not agree on what the molecule was. Sequencing PCR copies of the same
-reverse-transcription event on both platforms, a quarter of the paired reads
-disagreed on at least one of transcription start site, poly(A) site or a splice
+They do not agree on what the molecule was. A 2022
+study sequenced PCR copies of the same reverse-transcription event on both
+platforms. A quarter of the paired reads disagreed on at least one of transcription start site, poly(A) site or a splice
 site [@mikheenko2022sequencing]. The errors sit in different places: of those
 called against a three-way majority truth, 41 per cent of the PacBio errors and
 23 per cent of the nanopore errors fell inside homopolymers
@@ -274,51 +287,63 @@ bases downstream were mis-called at that offset in 6.48 per cent of assigned rea
 introns, against 3.06 per cent at the far commoner GUNNGU donors
 [@mikheenko2022sequencing].
 
-Some of the gap belongs to the aligner. With around 10 per cent per-read error
-on nanopore R9.4.1 native RNA, spliced alignment recovered 80.7 per cent of mouse
-introns as canonical against 98.5 per cent in the reference annotation. Nanopore cDNA from the same samples did worse at 67.7 per cent
-[@sessegolo2019transcriptome]. That matters for the canonical-dinucleotide gap
+Canonical splice sites are also lost in alignment, and part of that loss belongs
+to the aligner. With around 10 per cent per-read error on nanopore R9.4.1 native
+RNA in a 2019 study, spliced alignment recovered 80.7 per cent of mouse introns
+as canonical. The reference annotation carries 98.5 per cent. Nanopore cDNA from
+the same samples did worse at 67.7 per cent [@sessegolo2019transcriptome]. Given
+the annotated coding sequences of that genome instead of reads, the same aligner
+still returned only 96.4 per cent [@sessegolo2019transcriptome]. That matters for the canonical-dinucleotide gap
 reported in @sec-artifacts, which that section already declines to charge to
 sequencing error alone.
 
 Accuracy can be raised, and each route costs something. Measured in 2018 on one synthetic cDNA pool, median read accuracy ran from 87
-per cent for single-pass nanopore to 98.9 per cent for PacBio circular
-consensus. In between sat rolling-circle consensus at 94 per cent and
+per cent for single-pass nanopore MinION reads to 98.9 per cent for PacBio
+Sequel circular consensus. In between sat rolling-circle consensus at 94 per cent and
 paired-strand nanopore at 95.6 per cent
 [@volden2018improving]. Splice-site precision followed it: the share of splice
 sites matching an annotated site exactly was 80.4 per cent for single-pass
 nanopore, 91.3 per cent after rolling-circle consensus and 96.9 per cent for
-PacBio circular consensus [@volden2018improving]. That PacBio figure is the only cDNA accuracy
-measurement for the platform in this book's corpus. It was made on an instrument
-two generations old, and nothing here measures PacBio cDNA accuracy on current
-chemistry. So it and the nanopore figures below are not the two platforms
+PacBio circular consensus [@volden2018improving]. The 98.9 per cent is the only PacBio cDNA accuracy
+measurement in this book's corpus. It dates from 2018 and
+the Sequel instrument, and nothing here measures PacBio cDNA accuracy on a later
+one. So that figure and the nanopore figures below do not show the two platforms
 converging.
 
 The PacBio route buys accuracy with passes over the same molecule, so insert
 length and accuracy trade against each other. The 2019 circular consensus
 protocol that produced 99.8 per cent accurate genomic DNA reads averaging 13.5 kb was
-designed around needing about ten passes [@wenger2019accurate]. Concatenating
-cDNAs trades the other way: its libraries returned 45.3 million reads at the median, where standard Iso-Seq
-returned 4.3 million, roughly tenfold. Median mapped read length fell from 2,338 bp to 1,677 bp
-[@paniagua2026systematic]. Reading both strands helped only a minority of
-molecules, with duplex reads making up 3.33 per cent of one 2022 amplicon run
-[@luo2022systematic].
+designed around needing about ten passes [@wenger2019accurate]. Concatenating cDNAs trades read length for throughput. In a 2026 preprint evaluation, Kinnex
+concatenation libraries returned 45.3 million reads at the median, where
+standard Iso-Seq returned 4.3 million, roughly tenfold. Median mapped read
+length fell from 2,338 bp to 1,677 bp [@paniagua2026systematic]. Which platform
+returned more reads there depended on the nanopore chemistry. In the mouse
+cohort those figures come from, nanopore cDNA on R9.4.1 returned a median 8.6
+million reads. In a human
+cohort on R10.4.1 it returned 50.6 million, against 22.5 million for Kinnex
+[@paniagua2026systematic].
+
+Reading both strands of a molecule raised nanopore accuracy for only a minority
+of molecules. On the 2022 Q20+ ligation kit with R10.4 flow cells, duplex reads
+made up 3.33 per cent of one amplicon run [@luo2022systematic].
 
 Read length against transcript length is the constraint underneath all of this.
 Median mapped read length was 2,338 bp for standard PacBio Iso-Seq, 1,677 bp for
 the concatenation protocol and 530 bp for nanopore cDNA on R9.4.1 in one mouse
 cohort [@paniagua2026systematic]. The same evaluation gives 1,477 bp for
 nanopore direct RNA on Kit 14 chemistry in a cell-line cohort
-[@paniagua2026systematic]. In nanopore native-RNA libraries, transcripts
+[@paniagua2026systematic]. In nanopore native-RNA libraries reported in 2019, transcripts
 under 2 kb were often covered completely by one read while longer ones rarely
 were [@soneson2019comprehensive]. The spike-in sets used to show that long reads
 capture whole molecules cannot settle this, because every SIRV and ERCC
 transcript is shorter than 2.5 kb while about 17 per cent of Ensembl GRCh38.90
 transcripts are longer [@soneson2019comprehensive].
 
-Nanopore accuracy moved a long way between kit generations. On the same cell
-line's RNA, median alignment identity was 90.65 per cent for the RNA002 kit and
-98.67 per cent for RNA004 [@ghohabiesfahani2026assessment]. Throughput
+Nanopore direct-RNA accuracy moved a long way between the 2019 and 2024 kits.
+On the same cell line's RNA, median alignment identity was 90.65 per cent for
+RNA002 basecalled with Guppy and 98.67 per cent for RNA004 basecalled with
+Dorado. Only reads with at least 200 aligned bases were counted
+[@ghohabiesfahani2026assessment]. Throughput
 moved further: the RNA002 dataset took 30 MinION flow cells for 9.4 million
 aligned reads. A single PromethION flow cell on RNA004 produced 16.6 million
 from the same cell line [@ghohabiesfahani2026assessment]. Device, kit and
@@ -326,14 +351,13 @@ basecaller all change between those two figures, so it is a generational
 comparison rather than a chemistry experiment.
 
 Two results stop that from reading as a clean march forward. The characteristic
-nanopore error is a deletion rather than a mismatch, and on the earlier kits
-median read accuracy was 87 to 92 per cent with deletions outnumbering both
-mismatches and insertions [@liuwei2024sequencing]. The newer kit improved the
-error types that matter least here. On synthetic transcripts it read at 93.5 per
-cent against 92.1 per cent, and the gain came from fewer mismatches and
+error of nanopore direct RNA is a deletion rather than a mismatch. On the RNA001
+and RNA002 kits median read accuracy was 87 to 92 per cent, with deletions
+outnumbering both mismatches and insertions [@liuwei2024sequencing]. RNA004
+improved the error types that matter least here. On synthetic transcripts it
+read at 93.5 per cent against 92.1 per cent for RNA002, and the gain came from fewer mismatches and
 insertions while the deletion rate stayed high [@liuwei2024sequencing]. That 93.5
-per cent and the 98.67 per cent above are not the same measurement, being
-different RNA, different metric and different basecaller, and this book does not
+per cent and the 98.67 per cent above are not the same measurement, being different RNA and a different metric, and this book does not
 reconcile them.
 
 Raising accuracy also did not improve quantification. In a cell-mixing benchmark
@@ -348,7 +372,7 @@ reproducibility measures rather than for this correlation
 ## Direct RNA sequencing {#sec-direct-rna}
 
 Nanopore can sequence the native RNA strand rather than a cDNA copy of it.
-Applied to the GM12878 cell line, that yielded 33,984 isoforms over 10,793
+Applied to the GM12878 cell line in a 2019 study, that yielded 33,984 isoforms over 10,793
 genes, and 52.6 per cent of them carried an exon junction chain absent from
 GENCODE [@workman2019nanopore].
 
@@ -369,19 +393,20 @@ basecalling error on native Arabidopsis RNA connected the modification to a
 whole-organism phenotype. The writer mutant had a lengthened circadian period
 alongside altered abundance of oscillator transcripts [@parker2020nanopore].
 
-Accuracy was the other half of the problem. An accuracy-boosting
+One cDNA protocol went after accuracy instead. An accuracy-boosting
 nanopore protocol was applied to a human peripheral blood sample. Its authors
 conclude that deep, accurate, full-length cDNA sequencing resolves the hardest
-transcripts in the mammalian genome. They offer it as an unbiased replacement
-for the dedicated HLA typing and immune-repertoire assays such work normally
+transcripts in the mammalian genome. They offer it as an unbiased alternative to the dedicated HLA typing and immune-repertoire assays such work normally
 requires [@cole2020complete].
 
-Native RNA costs input material as well as throughput. On the 2022 kit in
-Escherichia coli it took more than 10 micrograms of starting total RNA to leave
+Native RNA costs input material as well as throughput. On the RNA002 kit, in a 2022
+study of Escherichia coli, it took more than 10 micrograms of starting total RNA to leave
 the 500 nanograms of messenger RNA a run requires after ribosomal depletion
 [@grunberger2022nanopore]. What it buys, on matched depth-normalised libraries
 from one cell line, is transcripts: native-RNA sequencing uniquely detected
 12,047 high-confidence transcripts against 2,149 for PCR-cDNA
+[@lane2026distinct]. High confidence is those authors' own threshold: more than
+five supporting reads in both the unique and the full-length count
 [@lane2026distinct]. The choice changes the biological answer and not only the
 read statistics, since on the same stimulated cells the two protocols shared
 only 173 differentially expressed genes out of 218 called from PCR-cDNA and 899
@@ -389,9 +414,9 @@ from direct RNA [@lane2026distinct].
 
 Selecting on the poly(A) tail decides what can appear at all. A
 non-polyadenylated synthetic transcript spiked into total RNA before oligo-dT
-purification was not detected by the subsequent nanopore sequencing, and about
-98 per cent of molecules in those libraries carried tails
-[@ibrahim2021teraseq]. Depleting ribosomal RNA instead changes which transcripts
+purification was not detected by the subsequent nanopore sequencing, and about 98 per cent of molecules in those libraries carried tails
+[@ibrahim2021teraseq]. That paper reports the spike-in result in one sentence, as
+data not shown [@ibrahim2021teraseq]. Depleting ribosomal RNA instead changes which transcripts
 exist in the data: in blood libraries only the ribosomal-depleted ones detected
 any transcript longer than 50 kb [@natrajgayathri2026polya].
 
@@ -429,16 +454,17 @@ under a parsimony objective, with no likelihood in it.
 
 A second kind of under-determination does involve one. For a worked
 four-transcript gene with 200 base-pair exons, the matrix relating isoform
-abundances to expected read counts stays rank-deficient below 600 base pairs
+abundances to expected read counts stays rank-deficient at every read length below 600
+base pairs
 [@zhang2026quantifying]. The maximum-likelihood solution is then a line of
 equally good answers rather than a point. Both kinds leave the data short of an
 answer, so each method supplies a criterion the data do not contain. The two
 are not one result, and neither is the practical face of the other.
 
 Parsimony need not be applied everywhere in a splice graph. At least one design applies it only
-where the reads leave a branch point undetermined, following the reads where they
-span enough exons to constrain how a vertex decomposes, and minimising the
-mismatch between inferred and observed coverage otherwise [@shao2017scallop].
+where the reads leave a branch point undetermined. Where reads span enough exons
+to constrain how a vertex decomposes, it follows the reads and only minimises
+the mismatch between inferred and observed coverage [@shao2017scallop].
 The assumption is doing visible work, and it can be narrowed.
 
 ### Without a reference genome
@@ -524,8 +550,8 @@ a fixed property of the method.
 That last method is LRAA, and the person directing this book is an author of
 the preprint describing it [@yu2026lraa]. That authorship is this project's
 own record of the fact rather than an inference from the preprint's author
-list. It is named here because its inclusion was requested by that
-author. The two records behind the description above are its authors' own
+list. The method is described here because
+that author requested its inclusion. The two records behind the description above are its authors' own
 account of what the approach does, and no claim that it outperforms anything is
 made or cited here. No comparative claim about the method was recorded from its
 own preprint.
@@ -558,8 +584,8 @@ returned about 7.6 million reads in total, against an average of 138.2 million
 per sample across four short-read libraries [@iwabuchi2026systematic]. Any count
 favouring short reads there has a depth explanation available.
 
-Comparing whole intron chains rather than single junctions showed how partly
-each captured the other, in a preprint. With a twenty-base tolerance a
+A 2020 preprint compared whole intron chains rather than single junctions, and
+each approach captured the other only partly. With a twenty-base tolerance a
 short-read assembly held 64.6
 per cent of the PacBio chains from the same sample. A nanopore sample and
 its short-read assembly held 83.5 and 72.3 per cent of each other
@@ -570,15 +596,15 @@ exactly matching whole structure becomes less likely the more junctions it has
 
 Where no reference genome exists the two split on completeness rather than on
 count. From the same sugarcane experiment, long-read isoform sequencing yielded
-39,999 full-length isoforms against 33,762 from short-read de novo assembly. 93.5 per cent of its transcripts carried an open reading frame against 54.2 per
-cent of the assembled contigs [@hoang2017survey]. The two datasets were not
+39,999 full-length isoforms against 33,762 from short-read de novo assembly. Of the long-read transcripts 93.5 per cent carried an open reading
+frame, against 54.2 per cent of the assembled contigs [@hoang2017survey]. The two datasets were not
 matched, so the comparison bounds nothing tightly.
 
-One result should discourage the obvious remedy. Sequencing more deeply does not
-make long-read identification more precise. For methods that do not correct
-read errors before deciding structures it makes precision worse, because extra
-depth supplies extra error-bearing reads from which extra false structures can be
-built [@su2024assessment].
+One result should discourage the obvious remedy. In a 2024
+assessment, sequencing more deeply did not make long-read identification more
+precise. For methods that do not correct read errors before deciding structures
+it made precision worse, because extra depth supplied extra error-bearing reads
+from which extra false structures could be built [@su2024assessment].
 
 ### A tension this book has to own
 
@@ -610,7 +636,7 @@ Ambiguous reads are not a corner case. Between 13.8 and 49.5 per cent of reads
 matched more than one transcript across the nanopore samples examined in one
 study, and those reads are apportioned rather than discarded
 [@chen2023context]. Reads that stop short are the other half of the picture. In a deeply sequenced nanopore cDNA
-dataset only 25.7 per cent of reads covered at least 95 per cent of the bases of
+dataset from a 2022 preprint, only 25.7 per cent of reads covered at least 95 per cent of the bases of
 the transcript they were assigned to. The mean coverage of a transcript by
 one read was 50.4 per cent [@dong2022benchmarking].
 
@@ -624,19 +650,22 @@ told apart.
 Long reads also lose a term that short-read methods rely on. The length term turns a read count into a molecule
 count. It rests on the assumption that an isoform contributes reads in
 proportion to its copies multiplied by its length, and it is the term long-read
-methods remove [@zarejousheghani2025oarfish]. A method that deletes it needs
-something in its place; one replacement favours assignments that make
-coverage along a transcript more uniform [@zarejousheghani2025oarfish].
+methods remove [@zarejousheghani2025oarfish]. The authors of one method argue that
+deleting it costs some power to separate reads compatible with several
+transcripts. Their replacement favours assignments that make coverage along a
+transcript more uniform [@zarejousheghani2025oarfish].
 
 Two incompatible conventions exist for an ambiguous read. Several quantifiers
 apply no mapping-quality filter and let the apportioning spread each read's
-weight over all its candidates. One widely used pipeline instead adopted a
+weight over all its candidates. One long-read isoform pipeline instead adopted a
 minimum mapping quality of one, which in its own spike-in benchmark excluded
 5,469 of 21,456 reads [@parthiban2026transcript]. A quality filter is also an
 abundance filter: on spike-ins with known input proportions, raising the minimum
 progressively over-represented single-isoform genes and under-represented genes
 with four annotated isoforms [@parthiban2026transcript]. That is the direction
-that makes a complex locus look quieter than it is.
+that makes a complex locus look quieter than it is. Those authors state their
+panel's limit, which is that no gene in it holds more than four isoforms
+[@parthiban2026transcript].
 
 ### Read-support thresholds and what they cost
 
@@ -645,7 +674,7 @@ something that has none. Artificial exon-skipping isoforms inserted into an
 annotation received non-zero estimates, and raising a counts-per-million
 threshold reduced how many of them appeared [@chen2023context].
 
-They usually act before a catalogue exists rather than on one. One joint-calling
+They can act before a catalogue exists rather than on one. One joint-calling
 method discards by default any group of identically spliced reads with fewer
 than three reads of support summed across the whole cohort. So a structure seen
 once or twice never reaches the stage where it could be quantified
@@ -666,10 +695,11 @@ generate the same short-read data with equal likelihood. The honest answer for
 long reads has three layers that point different ways, and the book states them
 separately rather than averaging them.
 
-Per-read ambiguity partly survives the move to long reads. In one head-to-head test of class size,
-the mean number of transcripts in the equivalence class a read fell into was
-almost identical for nanopore and for Illumina reads, on the same annotation and
-index [@soneson2019comprehensive]. Part of that belongs to the annotation rather
+Per-read ambiguity partly survives the move to long reads. In one early
+head-to-head test, from 2019, the mean number of transcripts in the equivalence
+class a read fell into was almost identical for nanopore and for Illumina reads.
+Both were matched on the same annotation and index, and fewer nanopore reads
+landed in the very largest classes [@soneson2019comprehensive]. Part of that belongs to the annotation rather
 than to the reads. When error-free full-length transcript sequences were used as
 idealised reads, 87 per cent fell into classes holding a single transcript,
 leaving about an eighth compatible with more than one annotated isoform even in
@@ -679,8 +709,8 @@ Measured uncertainty mostly collapses once reads are longer. By a variance-based
 ambiguity on matched libraries from the same cell lines, every transcript in the
 nanopore data had an over-dispersion coefficient between 1 and 1.15, while
 two-thirds of transcripts in the Illumina data exceeded 3.56
-[@dong2022benchmarking]. Those two results use different measures, different
-mappers and chemistries three years apart, which is why they are reported side by
+[@dong2022benchmarking]. Those two results use different measures and different
+mappers, and were published three years apart, which is why they are reported side by
 side.
 
 The formal version makes read length the variable. Non-identifiability can be
@@ -694,8 +724,8 @@ rising transiently for a minority [@zhang2026quantifying].
 
 Residual error is measurable on a named gene. FAM219A had a mean absolute
 relative difference of 0.7094 when quantified from 150 base-pair paired short
-reads and 0.5858 from long reads alone. So the long-read estimate improved and
-remained wrong by more than half [@li2025improving]. Long reads improved the estimate for that gene without bringing its error near
+reads and 0.5858 from long reads alone [@li2025improving]. Long reads
+improved the estimate for that gene without bringing its error near
 zero [@li2025improving].
 
 So the problem is weakened sharply in practice and not dissolved in principle.
@@ -735,20 +765,21 @@ Xist plus the two known escape genes accounted for 39 of those few
 
 ## Single-cell long reads {#sec-sc-longread}
 
-The barrier to single-cell isoform work was arithmetic, and its authors set it
-out. The work needs reads beyond about 5 kb at depths above twenty million, and
-no platform delivered both. Ligating cDNAs into composite molecules raised
+The barrier to single-cell isoform work was arithmetic, and the authors of
+the cDNA-concatenation method set it out. The work needed reads beyond about 5
+kb at depths above twenty million, and no platform then delivered both. Ligating cDNAs into composite molecules raised
 PacBio output more than fifteenfold, to roughly 40 million reads per run
 [@alkhafaji2024highthroughput].
 
-Concatenation fixes throughput and leaves cost where it was. Authors applying the same approach to
+Concatenation raised throughput without closing the gap to short reads. Authors applying the same approach to
 Alzheimer brain state the ceiling directly. Even with the gain from
 concatenation, depth per sequencing run remains lower and cost per read higher
 than for short-read sequencing [@shahnaee2026rna].
 
 ## Full-length chemistry and splicing in single cells {#sec-sc-chemistry}
 
-What the extra length buys in a single cell has been measured on one sample.
+Full-length coverage in a single cell changes how many genes can be scored for
+splicing.
 Droplet data yielded computable splicing scores for 1,416 genes, against 9,802
 for plate-based full-length data. The source names the individual behind the
 droplet count and says nothing about whose cells gave the other, so the two are
@@ -798,15 +829,14 @@ libraries, short-read splicing analysis still recovered about 30 per cent more
 splice junctions than either long-read platform [@han2024contrasting], so long
 reads add structure at a cost in junction sensitivity. That comparison ran on
 bulk data only. It used human cell line replicates from LRGASP, heart, brain and
-liver samples from GTEx. One patient-derived leukaemia line, subsampled so
-that total bases sequenced were comparable across platforms, and no single-cell
-data entered it at all [@han2024contrasting].
+liver samples from GTEx, and one patient-derived leukaemia line. The files were
+subsampled so that total bases sequenced were comparable across platforms. No
+single-cell data entered that comparison at all [@han2024contrasting].
 
 The proposed explanation is that molecules are not captured end to end. In the
 LRGASP data only 5.4 per cent of ONT reads and 51.6 per cent of PacBio reads
 reached the roughly 3 kb median human transcript length. Events far from the
-poly(A) end were correspondingly harder to quantify [@han2024contrasting]. A
-long read is often not long enough to reach them.
+poly(A) end were correspondingly harder to quantify [@han2024contrasting]. A long read was often not long enough to reach them.
 
 The same comparison runs the other way for one event class. Long reads detected
 far more unique intron-retention events, about 10,000 for PacBio and 6,300 for
