@@ -18,16 +18,17 @@ bar chart would invite the comparison the numbers cannot support.
 
 ## Isoform effects with no gene-level signal {#sec-the-tally}
 
-Each row gives a figure exactly as its source states it, what that figure
-counts, and the section where the result is stated in full, and nothing in it is averaged or
-pooled.
+Each row gives a figure in the unit its source used, what that figure counts,
+and the section where the result is stated in full. Nothing in it is averaged or
+pooled. Six rows round a figure into words, and the section named in the row
+gives the figure those words round.
 
 | Figure | What it counts | Assay | Home | Source |
 |---|---|---|---|---|
 | 42 to 46 per cent | genes called as isoform switches that showed no gene-level difference | Barrett's progression cohort | @sec-invisible-switches | [@zhang2022esophageal] |
 | 49 of 229 | isoform pairs separating two breast subtypes with no gene-level difference | TCGA breast subtypes | @sec-invisible-switches | [@zhao2016switching] |
 | roughly a quarter | tumour-side transcripts differentially used but not differentially expressed | twelve TCGA tumour types | @sec-invisible-switches | [@dolgalev2023switching] |
-| about seven in ten | genes carrying isoform variation not explained by the gene's own expression | single-cell long read, brain | @sec-isoform-only | [@joglekar2024singlecell] |
+| about seven in ten | genes carrying isoform variation not explained by the gene's own expression | single-cell long read, five mouse brain regions | @sec-isoform-only | [@joglekar2024singlecell] |
 | about a third | cases of differing isoform proportions with no significant change in gene total | single-cell long read, cross-tissue | @sec-isoform-only | [@mantri2026splice], preprint |
 | about half | isoforms differentially expressed in a cluster whose gene was also differentially expressed | single-cell long read, CD8 T cells | @sec-isoform-only | [@tzaban2025rna], preprint |
 | about a tenth | differential three-prime UTR events that coincide with a change in the gene's expression | 3'-end single cell, 474 cell types | @sec-sc-apa | [@fansler2024quantifying] |
@@ -59,13 +60,13 @@ collecting them is the only honest way to read the table above.
 
 | Figure | What it counts | Assay | Home | Source |
 |---|---|---|---|---|
-| 1.12 | expressed transcripts per gene, averaged | primary tissues | @sec-scale | [@gonzalezporta2013dominanttranscript] |
+| 1.12 | expressed transcripts against genes, as a ratio of two totals | primary tissues | @sec-scale | [@gonzalezporta2013dominanttranscript] |
 | roughly 85 per cent | protein-coding mRNA coming from each gene's major transcript | primary tissues | @sec-how-functional | [@gonzalezporta2013dominanttranscript] |
 | about 2,000 | alternatively spliced exons predicted conserved between human and mouse | EST-era comparison | @sec-how-functional | [@conservedas2005humanmouseexons], abstract only |
 | 13.9 against 2.8 per cent | heritability explained by the expression-QTL and splicing-QTL annotations | SBayesRC on blood | @sec-how-much | [@liu2025transcriptional], preprint |
 | 32 against 4 per cent | repression of stability and of translation going with the three-prime UTR element of greatest implied influence, inferred from the range of alternative tails rather than measured one element at a time | one mouse cell line | @sec-utr-only | [@spies2013utrisoform] |
 | two of 7 and two of 36 | patients reaching one interval of eight-week transfusion independence | phase 1 dose expansion | @sec-cancer-therapeutics | [@h3b8800phase1lrmds2025], abstract only |
-| about 30 per cent | more associations from the event-level phenotype than from the others, with several per gene allowed for roughly 24 per cent of genes | macrophages, event-level phenotype | @sec-apa-qtl | [@alasoo2019promoter] |
+| about 30 per cent | more associations from the event-level phenotype than from the others, with several per gene allowed for roughly 24 per cent of genes | stem-cell derived macrophages, event-level phenotype | @sec-apa-qtl | [@alasoo2019promoter] |
 | 10 to 20 per cent | gain in effective sample size from isoform-level testing, against about four times as many tests | isoform-level association testing, neuropsychiatric traits | @sec-isoform-twas | [@bhattacharya2023isotwas] |
 
 One row of this second table is qualified by a row of the first. The
@@ -128,8 +129,9 @@ splicing are detected about as often as the constitutive ones. @sec-measuring
 explains why confirming a particular proteoform in a particular tissue remains a
 targeted experiment.
 
-Several of the strongest figures above are preprints or abstracts. The table
-marks each one, and `research/ALLOCATION.md` lists every source in the book
-whose provenance is weaker than its DOI suggests. A number from a preprint is
-not wrong, and it is not yet checked by anyone outside the group that produced
-it.
+Several of the strongest figures above are preprints or abstracts, and the
+table marks each one. There is no list elsewhere in this project that collects
+them all, so the tags in the table are the record. A number from a preprint is
+not wrong. What a preprint tag means here is that these lines were read in a
+preprint, and for three of the eight tagged rows a peer-reviewed version has
+since appeared.
