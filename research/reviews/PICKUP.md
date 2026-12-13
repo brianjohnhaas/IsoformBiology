@@ -74,10 +74,17 @@ byline overlap and is unwritable as a note.
 6. **Chapters 2 and 13 have never had a records-against-sources review**, and
    chapter 13 has never had a prose review at all.
 
-7. Longstanding: three glossary terms await sign-off; four chapter 1 figures
-   undrawn, two more in `figures/WANTED.md`; the fable-model read of the whole
-   book last of all, with `Agent` and `model: "fable"` on a fresh subagent type
-   and not a fork.
+7. **Figures, restated because the old note was wrong.** `figures/WANTED.md`
+   asked for two figures that had already been drawn, and this list repeated a
+   claim that four chapter 1 figures were owed. Checked: chapter 1 has no
+   dangling figure reference and carries exactly one figure, in 19,913 words,
+   which is the real opportunity. The book has fifteen figures against 544
+   `figure_idea` fields, so there is no list worth keeping; draw one where the
+   prose has a comparison a reader cannot hold in mind.
+
+8. Longstanding: three glossary terms await sign-off; the fable-model read of
+   the whole book last of all, with `Agent` and `model: "fable"` on a fresh
+   subagent type and not a fork.
 
 ## One question for the user, asked three times and still open
 
