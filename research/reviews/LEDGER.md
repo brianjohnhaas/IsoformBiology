@@ -18,14 +18,20 @@ paths: bare, it reports zero files.
 | 10 variants and QTLs | 23,574 | 374 | `ch10` | yes |
 | 11 transcript to protein | 25,571 | 353 | `ch11` + `ch11/secondread` | yes |
 | 12 proteoforms and drugs | 6,424 | 137 | `ch12/prose` | no |
-| 13 accounting | 928 | — | none | — |
+| 13 accounting | 928 | — | `ch13/prose` | — |
 | 99 glossary | 1,335 | — | none | — |
 | **total** | **173,658** | **3,401** | | |
 
-**Every chapter except 13 now has a prose review.** Chapters 2 and 12 got their
-first ones today, and both reached the same verdict every other reviewer has
-reached: the book is accurate about the molecules and loose about the standing
-of the work that measured them.
+**Every chapter in the book now has a prose review.** Chapters 2, 12 and 13 got
+their first ones today, and all three reached the same verdict every other
+reviewer has reached: the book is accurate about the molecules and loose about
+the standing of the work that measured them. Chapter 13's reviewer put it
+shortest, that the numbers are clean and the sentences about them are not, and
+found both of its worst defects in the chapter's own closing disclosure.
+
+What is **not** established is whether chapter 6's review was ever applied. It
+existed only in a session transcript until today, so any repair it prompted
+happened in that same lost session.
 
 `wordcount.py` excludes table rows by design, so chapter 13's 928 words
 understate a chapter that is mostly tables: 22 rows across two of them.
@@ -50,7 +56,18 @@ judgement:
   that loop needs a per-id grep.
 - `scripts/accounting_candidates.py` proposes rows for chapter 13's tables from
   the records, because `check_accounting.py` verifies every row that is present
-  and cannot see one that ought to exist.
+  and cannot see one that ought to exist. On its first real use a reviewer
+  rejected all fourteen of its proposals and found two it had missed, which is
+  the right ratio for a tool that over-reports on purpose.
+- `check_accounting.py` itself now separates the rows it verified from the rows
+  it cannot. It matches a row's figures on digits, and six of the twenty-two
+  Figure cells are worded rather than numbered, so it had been counting them as
+  checked while testing nothing.
+- `check_claim_echo.py` now compares every claim against every quote in every
+  research file, not only its own file's. That found two on the first run.
+- `check_xrefs.py` could not see a figure identifier that carries a width
+  attribute, which is every figure here, so the book's first `@fig-` reference
+  failed as undefined.
 
 Current state of the first: chapter 2's 70 (drafts written, unmerged), chapter
 7's 35 scattered singletons, chapter 3's 7, chapter 12's 6, chapters 4 and 6 two
