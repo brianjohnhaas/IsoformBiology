@@ -3851,7 +3851,11 @@ claims:
     than a reanalysis. The unicellular holozoans are chapter 3''s subject under research/reviews/BOUNDARY-ch02-ch03.md
     and appear here only as the outgroup that makes the animal comparison readable. The 65-species denominator
     in the claim is read from L27, which this record cites alongside L32; ANM-037 cites L27 for the same denominator,
-    so the two share that line while quoting L32 and L28 respectively, with no overlap between the quoted spans.'
+    so the two share that line while quoting L32 and L28 respectively, with no overlap between the quoted spans.
+    Shared anchor declaration added 2026-12-12: ANM-071 now cites L32 as well, for this paper''s placing of
+    Sphaeroforma arctica among the unicellular holozoans. The two records quote non-overlapping spans, this
+    one from L32 and ANM-071''s from L68, and they state different findings, the exon-skipping ordering here
+    and the intron-length asymmetry there.'
   figure_idea: A single axis of exon-skipping frequency with one row per animal clade in phylogenetic order,
     showing that the rise is concentrated at two nodes rather than graded along the tree, and with the unicellular
     outgroup marked as a reference line rather than as a data row.
@@ -3883,7 +3887,22 @@ claims:
     are both the authors'' own reading, the second explicitly offered as a possibility. The 65-species denominator
     is read from L27, cited here alongside L28; L28 itself names no species count. ANM-036 cites L27 for the
     same denominator, so the two share that line while quoting L32 and L28 respectively, with no overlap between
-    the quoted spans.'
+    the quoted spans. SCHEMA note kind 1, added 2026-12-12 from the Methods at L117 read whole, and absent
+    from every record on this paper until then: those authors say there that putting their species-level retention
+    frequencies against each other across species carries more technical variability out of the way the libraries
+    were made than doing the same with the skipping frequencies, since the efficiency of poly(A) selection
+    is expected to shift only the retention estimate appreciably. That is promoted to a claim of its own at
+    ANM-116, which also cites the two Methods lines that build the estimators. SCHEMA note kind 3, this project''s
+    reading and a step neither line takes: L117''s caveat is about comparisons between species, while the ordering
+    in this claim is within a species and repeated across them, so the caveat does not literally name this
+    comparison. What carries it over is that the two quantities are counted off different read classes — skipping
+    off the exon-to-exon junctions of a triplet at L105, retention off the two junctions spanning an intron''s
+    ends against the spliced junction at L107 and L111 — which leaves the more fragile of the two estimators
+    on one side of the ordering. The chapter may carry that caveat beside this claim in the book''s own voice;
+    it may not attribute the bridge to either paper. Shared anchor declaration added 2026-12-12: ANM-117 now
+    cites L28 as well, for the detection explanation and the three expressed-sequence-tag studies it is cited
+    to. The two records quote non-overlapping spans, this one from L28 and ANM-117''s from the reference entry
+    at L159, and they state different findings, the ordering here and the citation relationship there.'
 - id: ANM-038
   claim: In that survey the share of exons whose length is divisible by three, and which can therefore be dropped
     without shifting the reading frame, was greater among skipped exons than among unskipped ones in 20 of
@@ -3943,7 +3962,7 @@ claims:
     measurement on one species.'
 - id: ANM-040
   claim: 'The authors read the result as a trait of animals specifically: the selective pressure to leave the
-    reading frame intact when an exon is skipped shows up across animals, including ones whose overall skipping
+    reading frame intact when an exon is skipped shows up in most animals, including ones whose overall skipping
     rate is low and lineages such as Caenorhabditis elegans and Drosophila melanogaster whose intron-exon architecture
     has been secondarily simplified.'
   topic: Frame preservation as an animal signature
@@ -4254,12 +4273,25 @@ claims:
     SCHEMA note kind 1: the abstract gives no site count beyond tens of thousands and names no species, so
     neither is recorded here, and nothing about which coleoids or how many can be stated from it. A second
     kind 1 point: the abstract-only meta.json carries no author list and no journal name, so both fields are
-    the literal RESOLVE_FROM_DOI and the bibkey is title-derived, per SCHEMA.'
+    the literal RESOLVE_FROM_DOI and the bibkey is title-derived, per SCHEMA. The trade-off conclusion this
+    claim attributes to those authors is contested inside this corpus by ANM-074, whose source PMC6881472 names
+    this study at its L39 and calls that conclusion erroneous, and whose L94 entry for the reference named
+    there carries this record''s own DOI. That much is SCHEMA kind 1 and anchored; the kind 2 rule following
+    from it cannot become a claim, and it is that no chapter sentence may state the trade-off as established.
+    This sentence sat misfiled on ANM-066 until 2026-12-12, on a record about vertebrate organ splicing that
+    contains no trade-off conclusion at all, and it is placed here with its explanatory clause dropped, because
+    this claim already attributes the conclusion rather than stating it. A second declaration is owed here
+    too: the paper that defends the adaptive reading against ANM-074''s critique shares three of this paper''s
+    ten byline name strings, which ANM-115 anchors, and those ten names are printed inside this corpus in that
+    paper''s reference list at PMC8382921 L140, carrying a PMID identical to the one in this record''s own
+    meta.json, so this abstract-only record''s byline is readable there even though its own document holds
+    none.'
 - id: ANM-051
   claim: 'One group accounts for the excess of protein-changing edits in coleoids as a by-product rather than
     an adaptation: raising editing activity lets a lineage tolerate genomic G-to-A changes that would otherwise
-    be harmful, those sites must then stay heavily edited, and from this the authors conclude that most protein-changing
-    editing in coleoids is not adaptive, as in animals whose editing activity is far lower.'
+    be harmful, those sites must then stay heavily edited, and from this the authors read their own evidence
+    as suggesting that protein-changing editing in coleoids is generally not adaptive, as in species whose
+    editing activity is far lower.'
   topic: The nonadaptive account of coleoid recoding
   source:
     doc_id: PMC6881472
@@ -4279,12 +4311,14 @@ claims:
   note: 'tier: reanalysis of previously published neural transcriptomes and editing-site lists for six mollusc
     species, four of them coleoids, with no new sequencing; the orthologue set analysed is the 3,587 genes
     present in all six species with at least one editing site in at least one coleoid, and ancestral states
-    were inferred by maximum likelihood (L44, L45, read whole). SCHEMA note kind 1: the paper''s abstract at
-    L5 introduces this as an alternative, nonadaptive explanation that the authors propose, so it is a model
-    with supporting evidence rather than a measurement, and the claim says propose for that reason; the transcriptomes
-    and site lists come from the study behind ANM-050 (L44), which the authors also quote and argue against
-    directly at L39. Directly contradicted by ANM-052; ANM-053 records how the two engage, and ANM-073 the
-    within-mollusc comparison both rest on.'
+    were inferred with the codeml program of PAML4 under its joint reconstruction of all interior nodes (L44,
+    L45, read whole), which is this project''s description as maximum likelihood and not the line''s. SCHEMA
+    note kind 1: the paper''s abstract at L5 introduces this as an alternative, nonadaptive explanation that
+    the authors propose, so it is a model with supporting evidence rather than a measurement, and L5 hedges
+    twice over, at propose and again at suggests, so the claim now attributes the account to those authors
+    instead of reporting it as their conclusion; the transcriptomes and site lists come from the study behind
+    ANM-050 (L44), which the authors also quote and argue against directly at L39. Directly contradicted by
+    ANM-052; ANM-053 records how the two engage, and ANM-073 the within-mollusc comparison both rest on.'
 - id: ANM-052
   claim: A second group, using a model it calls deliberately conservative, puts between 11 and 41 per cent
     of strongly edited coleoid sites, across the eight evolutionary paths it analysed, as sites where being
@@ -4315,7 +4349,18 @@ claims:
     fact: the study covers eight species of which six are coleoids, with data for six species reused from earlier
     work and two, Sepioloidea lineolata and Euprymna scolopes, newly sequenced here (L57, L58, L64). A SCHEMA
     note kind 2 rule that cannot become a claim: the eight evolutionary paths and the eight species are two
-    different counts and no chapter sentence should equate them. Contradicts ANM-051.'
+    different counts and no chapter sentence should equate them. Contradicts ANM-051. NON-INDEPENDENCE TO DECLARE,
+    added 2026-12-12 and the strongest in this dispute: three of the four name strings on this paper''s own
+    byline at L3 — Noa Liscovitch-Brauer, Joshua J C Rosenthal and Eli Eisenberg — also stand in the ten-name
+    author list that this paper''s own reference list prints at L140 for the 2017 trade-off paper behind ANM-050,
+    whose conclusion ANM-074''s critique attacks, and at L57 this paper reuses previously described sequencing
+    data for which that study is the citation given. ANM-115 is the record that anchors all of it. Treating
+    a name string printed in two places as one person is SCHEMA kind 3, this project''s inference, on the same
+    footing as every other independence declaration in this file, so what the lines carry is the printed names
+    and the chapter owns the conclusion in its own voice. Shared anchor declaration, also added 2026-12-12:
+    ANM-053 now cites L6 as well, where this paper states that the nonadaptive hypothesis fails to account
+    for the dynamics it measures, and the two records quote non-overlapping spans, this one from L47 and ANM-053''s
+    from L28.'
 - id: ANM-053
   claim: 'The two accounts of coleoid recoding engage each other directly rather than disagreeing by accident:
     the 2021 paper adopts the 2019 paper''s method for sorting edited sites into restorative and diversifying,
@@ -4332,8 +4377,8 @@ claims:
     bibkey: shoshan2021adaptiverecoding
   evidence:
     text_access: full_text
-    lines: L28,L71
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC8382921#L28,L71
+    lines: L6,L28,L71
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8382921#L6,L28,L71
     quote: We find similar results in our extended analysis.
   confidence: high
   note: 'tier: methodological comparison between two analyses of overlapping coleoid editing data. SCHEMA note
@@ -4344,11 +4389,21 @@ claims:
     (L57). SCHEMA note kind 3, this project''s own caution: the acknowledgements at L104 thank a "Jiang Zhang",
     and the document does not say whether that string is one person or the two authors of ANM-051''s paper,
     so nothing here treats it as either. Non-independence of the adaptive side from the prevalence survey is
-    declared on ANM-049.'
+    declared on ANM-049. SCHEMA note kind 1, added 2026-12-12: the third clause of this claim, that the later
+    paper turns down the conclusion and not the finding, sits on L6 and on neither of the two lines this record
+    cited before, so L6 is now cited. L28 in fact ends by allowing that the nonadaptive mechanism could account
+    for the very results it has just reported, which is why the refusal has to be read from L6 and not from
+    L28. Shared anchor declaration: ANM-052 also cites L6, and the two records quote non-overlapping spans,
+    this one from L28 and ANM-052''s from L47. NON-INDEPENDENCE TO DECLARE, the strongest in this dispute:
+    three of the four name strings on this paper''s byline at L3 stand in the ten-name list its own reference
+    entry at L140 gives for the 2017 trade-off paper behind ANM-050, and at L57 it reuses sequencing data for
+    which that study is the citation given; ANM-115 anchors it, and the step from name string to person is
+    SCHEMA kind 3, this project''s inference.'
 - id: ANM-054
   claim: In the true bug Coridius chinensis, the first editome reported from the hemipteran order, protein-changing
-    edits were over-represented, as they are in flies and bees, while recoding sites shared across different
-    insect orders were very rare.
+    edits were over-represented, a prevalence those authors take as given for flies and bees in framing their
+    question and do not measure here, while recoding sites shared across different insect orders were very
+    rare.
   topic: Recoding in an early-diverging insect
   source:
     doc_id: PMC10937787
@@ -4361,8 +4416,8 @@ claims:
     bibkey: duan2024hemipteraneditome
   evidence:
     text_access: full_text
-    lines: L10
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC10937787#L10
+    lines: L8,L10,L25
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10937787#L8,L10,L25
     quote: Overrepresentation of nonsynonymous editing was observed, but conserved recoding across different
       orders was very rare.
   confidence: high
@@ -4370,7 +4425,11 @@ claims:
     individuals, so called sites are separated from genomic variants. SCHEMA note kind 1: the material is ten
     head RNA-seq libraries from this one species (L8), and the only site count the abstract gives is thousands
     of high-confidence sites, so no number is recorded here; the orders compared are Hemiptera against Diptera
-    and Hymenoptera, named in the paper''s introduction at L25.'
+    and Hymenoptera, named in the paper''s introduction at L25, where the fly and honeybee prevalence is stated
+    as background to the question and nothing is measured; the order''s first-editome status is on L8, which
+    gives Hemiptera as the fifth largest insect order with no editing study yet, and again at L12, which ANM-055
+    cites and this record therefore does not; and L8, L10 and L25 are all cited here so that no part of the
+    claim sits off a cited line.'
 - id: ANM-055
   claim: The authors of that hemipteran editome read the rarity of recoding conserved across insect orders
     as extensive protein-changing editing having been gained more than once inside the insects rather than
@@ -4482,9 +4541,10 @@ claims:
 - id: ANM-059
   claim: The authors who found SL2-type leaders in Trichinella spiralis stop short of claiming a single origin
     for them. The shared motif leaves open, they say, an origin for SL2-type processing either before the phylum
-    arose or early within it, but they cannot rule out independent origins in the two clades, and they name
-    the question as open, having found candidate leaders in one further clade, none in another, and no molecular
-    information at all for a third.
+    arose or early within it, but they cannot rule out independent origins in the two clades, a possibility
+    they themselves rate as the weaker of the two because convergence would have required each lineage to evolve
+    the motif's coupling to the poly(A) machinery as well, and they name the question as open, having found
+    candidate leaders in one further clade, none in another, and no molecular information at all for a third.
   topic: What the nematode trans-splicing evidence leaves open
   source:
     doc_id: PMC7668243
@@ -4504,11 +4564,12 @@ claims:
   note: 'tier: the authors'' own statement of what their evidence does and does not settle. SCHEMA note kind
     1: the clades are named at L49 as two Clade IV species with putative SL2-type leaders, no credible candidates
     in Spirurina, and no molecular information for Enoplia; the authors state their own preference as thinking
-    the convergence scenario less likely, which the claim keeps as a preference. Cross-reference, not a claim
-    to make here: research/reviews/BOUNDARY-ch02-ch03.md gives chapter 3 the cross-eukaryote generalisation
-    that spliced-leader trans-splicing spans at least three eukaryotic supergroups; checked on 2026-12-05,
-    chapter 3''s own research file carries no record for it, and the sibling block at research/reviews/ch03/gaps/
-    did not add one, so the cross-reference has nothing to point at yet.'
+    the convergence scenario less likely, and give their reason for it at the same line, both of which the
+    claim now carries as theirs rather than as a result. Cross-reference, not a claim to make here: research/reviews/BOUNDARY-ch02-ch03.md
+    gives chapter 3 the cross-eukaryote generalisation that spliced-leader trans-splicing spans at least three
+    eukaryotic supergroups; checked on 2026-12-05, chapter 3''s own research file carries no record for it,
+    and the sibling block at research/reviews/ch03/gaps/ did not add one, so the cross-reference has nothing
+    to point at yet.'
 - id: ANM-060
   claim: 'Operon prevalence differs several-fold inside the nematode phylum: about 4 per cent of Trichinella
     spiralis genes were identified as operonic against 15 per cent in C. elegans, although the operonic genes
@@ -4572,8 +4633,8 @@ claims:
 - id: ANM-062
   claim: 'The eMIC domain of Srrm234 is a principal regulator of neural splicing in Drosophila rather than
     a marginal one: of the 303 neural-enriched exons that carried enough reads to score, 92 depended on it,
-    about a third, and a further 36 were sensitive to it; its authors describe the domain, in their own words,
-    as "a master regulator of neural-specific splicing in Drosophila".'
+    about a third, and a further 36 were sensitive to it, and those authors reach the same ranking for it on
+    that line.'
   topic: How much neural splicing one domain controls in flies
   source:
     doc_id: PMC8797185
@@ -4596,7 +4657,14 @@ claims:
     is worded as it is: the paper''s own phrase up to one-third refers to the 92 dependent exons alone, which
     is 30 per cent of 303, and adding the 36 sensitive exons would give 128 of 303, a proportion the paper
     does not state; I re-counted 92, 36 and 303 from L46 rather than carrying them from any report. A kind
-    2 rule that follows: no chapter sentence should add the two classes and call the result a third.'
+    2 rule that follows: no chapter sentence should add the two classes and call the result a third. SCHEMA
+    note kind 1 about this record''s own history: an eight-word run of L46, the phrase in which those authors
+    rank the domain, stood inside this claim as a marked and attributed quotation until 2026-12-12, when it
+    was restated in the book''s own voice; check_claim_echo.py cannot see such a span, because this record''s
+    stored quote is a different span of the same line, so no chapter sentence may reintroduce the source phrase.
+    A second kind 1 fact about the two anchors: L23 states the same up-to-one-third figure at a wider denominator,
+    all neural exons, where L46 gives it at the neural-enriched exons that had enough reads to score; the claim
+    uses the narrower one, and the L23 anchor must not be used to widen it back out.'
 - id: ANM-063
   claim: From the fly-against-mouse comparison of one microexon programme, its authors conclude that an ancient
     post-transcriptional programme can be re-targeted independently in different phyla, acting on different
@@ -4720,12 +4788,15 @@ claims:
     abstract only. SCHEMA note kind 1: the abstract names neither the species nor the number of organs, so
     neither can be recorded, and the six-million-year figure is the abstract''s own; authors and journal are
     RESOLVE_FROM_DOI because the abstract-only meta.json carries neither, and the bibkey is title-derived.
-    The trade-off conclusion in this claim is contested at the document by ANM-074, which is why the claim
-    attributes it to these authors rather than stating it. Shares its cited line L1 with ANM-067 and ANM-068,
-    all three quoting non-overlapping spans of the single abstract line, as SCHEMA allows. Bookkeeping fact
-    worth the chapter knowing: lead 5 of research/02-animals.yml reports a title lookup for this paper returning
-    nothing, then hedges about whether the corpus holds the finding at all; a grep of the abstracts source
-    on the title returns it immediately, which is what makes this record possible.'
+    Shares its cited line L1 with ANM-067 and ANM-068, all three quoting non-overlapping spans of the single
+    abstract line, as SCHEMA allows. Bookkeeping fact worth the chapter knowing: lead 5 of research/02-animals.yml
+    reports a title lookup for this paper returning nothing, then hedges about whether the corpus holds the
+    finding at all; a grep of the abstracts source on the title returns it immediately, which is what makes
+    this record possible. A sentence about a contested trade-off conclusion was removed from this note on 2026-12-12
+    and placed on ANM-050, which is the record it describes: this claim reports is a vertebrate organ-splicing
+    measurement, written in the project''s reporting voice, with no trade-off in it and no attribution to make.
+    ANM-050 was identified as the sentence''s subject through ANM-074''s source at PMC6881472, whose L39 names
+    the study under attack and whose reference entry at L94 carries ANM-050''s own DOI.'
 - id: ANM-067
   claim: Over roughly 350 million years of vertebrate evolution the complexity of alternative splicing differed
     significantly between lineages, and was highest in the primates.
@@ -4823,11 +4894,12 @@ claims:
     is the authors'' inference, which the claim attributes. Shares its cited line L1 with ANM-069 on a non-overlapping
     span.'
 - id: ANM-071
-  claim: The mirror image of that architectural story does not hold for intron retention. Retained introns
-    were shorter than constitutively removed ones in the chordates and in several algae, yet that did not hold
-    for the other animals generally, nor for unicellular holozoans, fungi or the other protists that also retain
-    introns often, and the authors conclude that whether retention dominates a genome is not set by any straightforward
-    relation to intron length and density but varies from lineage to lineage.
+  claim: 'The mirror image of that architectural story does not hold for intron retention. Retained introns
+    were shorter than constitutively removed ones in the chordates, in the unicellular holozoan Sphaeroforma
+    arctica, in Vitis vinifera and in five unicellular algae, while the list those authors give of where it
+    did not hold runs: most other animals, unicellular holozoans, fungi, and the other protists that also retain
+    introns often. The authors conclude that whether retention dominates a genome is not set by any straightforward
+    relation to intron length and density but varies from lineage to lineage.'
   topic: Why the architecture argument is not symmetrical
   source:
     doc_id: PMC6142364
@@ -4839,20 +4911,35 @@ claims:
     bibkey: graubove2018exonskipping
   evidence:
     text_access: full_text
-    lines: L68
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L68
+    lines: L32,L68
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L32,L68
     quote: the dominance of IR in a given genome does not seem to be determined by a straightforward relationship
       between intron length and density
   confidence: high
   note: 'tier: within-species association between gene architecture and intron retention across the same 65
     genomes. SCHEMA note kind 1, from L68 read whole: the taxa in which retained introns were the shorter ones
-    are named there as vertebrates and the tunicate Ciona intestinalis, the ichthyosporean Sphaeroforma arctica,
-    Vitis vinifera and five unicellular algae, and the paper states the intron-definition model as a proposal
+    are named there as four groups, and all four are now in the claim: the chordates, which L68 gives as the
+    vertebrates plus one tunicate, Ciona intestinalis; S. arctica, named there with no clade attached to it;
+    Vitis vinifera; and five unicellular algae, which L68 lists as Micromonas pusilla, Cyanophora paradoxa,
+    Emiliania huxleyi, B. natans and Guillardia theta. The paper states the intron-definition model as a proposal
     of earlier work rather than as its own result. A SCHEMA note kind 2 rule that cannot become a claim: no
     chapter sentence should present intron definition and exon definition as two halves of one symmetrical
-    architectural law, because this line is the paper''s own refusal of that reading. Bounds ANM-044.'
+    architectural law, because this line is the paper''s own refusal of that reading. Bounds ANM-044. SCHEMA
+    note kind 1, and the reason L32 is now cited here: the paper places S. arctica among the unicellular holozoans
+    in so many words at L32, as the ichthyosporean with the highest exon-skipping frequency in that group,
+    so the clade label in this claim is a fact on a line. SCHEMA note kind 3, this project''s reading and not
+    either line''s: L68 gives the exclusion list in these words, which are quoted here, inside this note and
+    nowhere else, because the parse turns on them — “but not in most other animals, unicellular holozoans,
+    fungi, or other protists” — and whether most governs only the animals or the whole list is a parse this
+    project cannot settle from the line. On the first reading the list takes in the clade L32 puts S. arctica
+    in, which is one of the groups where the relation does hold; on the second nothing overlaps. The claim
+    therefore reproduces the list unresolved and repairs nothing, because inserting a word would put this project''s
+    parse in those authors'' voice. A SCHEMA kind 2 rule follows either way and cannot become a claim: no chapter
+    sentence may say the pattern failed in the unicellular holozoans as a whole. Shared anchor declaration:
+    ANM-036 also cites L32, and the two records quote non-overlapping spans, that one from L32 and this one
+    from L68.'
 - id: ANM-072
-  claim: 'The explanation offered for the retention-heavy picture is itself measured, not merely proposed:
+  claim: 'The association on which the explanation for the retention-heavy picture rests was itself measured:
     within the introns that were retained, higher retention went with lower transcript expression in 28 of
     the 37 species where the correlation reached significance.'
   topic: Retained introns sit in weakly expressed transcripts
@@ -4877,7 +4964,11 @@ claims:
     stored quote reproduces byte-exactly; the authors offer two non-exclusive readings of the association at
     the same line, degradation of retained transcripts and splicing errors falling on genes whose mis-splicing
     costs least, and do not choose between them. This is the measured form of the detection argument that ANM-037
-    records as a possibility, and the two should be read together.'
+    records as a possibility, and the two should be read together. SCHEMA note kind 1 about what L72 does and
+    does not test: the line measures the association it measures, which is between a species'' retention rates
+    and the expression of the transcripts carrying the retained introns, and not the detection argument built
+    on that association, which is stated separately at L28 and is an inference from it rather than a test of
+    it. No chapter sentence may present the detection argument as a measured result.'
 - id: ANM-073
   claim: 'The comparison both sides of the coleoid editing dispute rest on is internal to the molluscs: of
     six mollusc species whose neural transcriptomes were analysed, protein-changing editing is widespread in
@@ -4938,8 +5029,20 @@ claims:
     the corresponding genomic base, which they read as the substitution being preferred over the edit even
     where the edit helps. A SCHEMA note kind 2 rule that cannot become a claim: no chapter sentence should
     present ANM-050''s trade-off as an established result. SCHEMA note kind 1 about the corpus rather than
-    the biology: ANM-050''s paper is held here as an abstract only, so whatever reply its authors made cannot
-    be read from this corpus.'
+    the biology, rewritten 2026-12-12 because the sentence it replaces asserted an absence this corpus contradicts:
+    this corpus holds ANM-050''s paper as an abstract and nothing more, so none of its own authors'' prose
+    is readable, but their ten-name byline is in the corpus all the same, printed inside it in a reference
+    entry at PMC8382921 L140 that ANM-115 cites. Three of those ten name strings sign a paper this corpus does
+    hold in full, the one behind ANM-052 and ANM-053, and that paper, PMC8382921, takes the nonadaptive model
+    recorded at ANM-051 head-on at PMC8382921 L6. At PMC8382921 L50 it grants the point that mutation runs
+    slower in the neighbourhood of conserved editing sites, citing the 2017 study for it, and routes around
+    it by taking its mutation rates from adenosines lying more than 200 base pairs from any detected protein-changing
+    site. So the reply accepts the observation whose interpretation this record disputes and controls for it.
+    What this pass did not find in it is the ascertainment-bias argument recorded here being taken up anywhere:
+    a case-insensitive search of the whole dumped document returns no occurrence of ascertain and none of flank,
+    and its three occurrences of bias are, all in PMC8382921, a selection bias in ancestral inference at L78,
+    an editing-detection bias at L99 and a reference title at L144, all three printed and read. That is a limit
+    on what these reads and that search reached, and must never be written as an absence.'
 - id: ANM-075
   claim: The painted turtle makes a second Dmrt1 transcript of 633 base pairs beside a canonical one of 1104,
     assembled by leaving exons 2 and 3 out, so the shorter transcript gives up the proline- and serine-rich
@@ -4964,8 +5067,13 @@ claims:
   note: 'tier: transcript discovery by PCR and Sanger sequencing, confirmed against a mapping of reads to every
     possible exon-pair junction of every Dmrt gene in the genome (L53), with no perturbation anywhere in the
     paper. SCHEMA note kind 1: the claim that the shorter transcript keeps the DNA-binding DM domain is on
-    a different line, L62, and is not carried here. This record and ANM-076 to ANM-080 are the only records
-    in chapter 2 from a vertebrate that is not a mammal.'
+    a different line, L62, and is not carried here. SCHEMA note kind 1 about this file rather than about any
+    paper, corrected 2026-12-12 because the sentence it replaces was falsified by the research block that wrote
+    it: this record together with ANM-076 to ANM-080 are the six turtle records, which is not the same as being
+    chapter 2''s only records from a vertebrate that is not a mammal. The same block added seven zebrafish
+    records, ANM-095 to ANM-101, covering the spastin, neflb and tardbpl cases; and ANM-069''s survey, read
+    in this file, spans four mammal species and a bird, so even the comparative records are not all mammalian.
+    No chapter sentence may call the turtle chapter 2''s only non-mammalian vertebrate.'
 - id: ANM-076
   claim: Using probes matched to each transcript's own exon junctions, both painted-turtle Dmrt1 transcripts
     were more abundant in embryos incubated at the male-producing temperature than at the female-producing
@@ -5216,8 +5324,8 @@ claims:
     bibkey: shen2020ethrisoforms
   evidence:
     text_access: full_text
-    lines: L55,L58
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC7736071#L55,L58
+    lines: L55,L57,L58
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7736071#L55,L57,L58
     quote: ingestion either dsethra or dsethrb did not affect the transcript level of non-target isoform
   confidence: high
   note: 'tier: isoform-specific perturbation with phenotype, with the reagent''s isoform specificity measured
@@ -5225,12 +5333,22 @@ claims:
     are cited. SCHEMA note kind 1: the fluid accumulation was measured as extractable liquid volume per unit
     body weight and is on L58; the knockdown was delivered by feeding treated foliage rather than by injection;
     and L57 reports that about a fifth of larvae fed either isoform-specific dsRNA died before burrowing, so
-    the prepupal counts are over the survivors, which is why the claim says so.'
+    the prepupal counts are over the survivors, which is why the claim says so. L57 is now cited, added 2026-12-12:
+    the survivor scoping in this claim, that the prepupal counts are over the larvae which lived to burrow,
+    rests on that line and on no other, so the note named a line the record did not cite. L57 reports about
+    20 per cent larval mortality before the larvae entered the soil for either isoform-specific reagent, with
+    the remainder burrowing normally after a usual developing period. Shared anchor declaration: ANM-085 also
+    cites L57 now, and the two records quote non-overlapping spans, this one from L55 and ANM-085''s from L59,
+    and state different findings, the reagent specificity and the A-isoform phenotype here against the B-isoform
+    phenotype there.'
 - id: ANM-085
-  claim: Depleting the other ecdysis-triggering-hormone-receptor isoform of the same beetle halted roughly
-    80 per cent of larvae at the prepupal stage, while the remaining fifth shed the larval skin and pupated
-    with their wings blackened, so the two isoform-specific knockdowns arrest the same transition but leave
-    different secondary defects behind.
+  claim: Depleting the other ecdysis-triggering-hormone-receptor isoform of the same beetle stalled about 80
+    per cent of the larvae at the prepupal stage; around 20 per cent instead shed the larval skin and pupated
+    with their wings blackened. The results line gives those as shares of the resulting larvae and of the hypomorphs,
+    without saying whether either base takes in the fifth of larvae that a separate line reports dead before
+    they reached the soil, so the fifth that pupated and the fifth that died cannot be assumed to be the same
+    animals. On the phenotypes themselves, the two isoform-specific knockdowns arrest the same transition but
+    leave different secondary defects behind.
   topic: The same transition, two different failures
   source:
     doc_id: PMC7736071
@@ -5243,8 +5361,8 @@ claims:
     bibkey: shen2020ethrisoforms
   evidence:
     text_access: full_text
-    lines: L59
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC7736071#L59
+    lines: L57,L59
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7736071#L57,L59
     quote: approximately 80% of the resulting larvae were developmentally halted at the prepupae stage (Figures
       5L–N), completely or partially wrapped in the old larval cuticles
   confidence: high
@@ -5252,9 +5370,19 @@ claims:
     is worded this way: the paper''s title says the two isoforms have distinct roles, and what the lines support
     is that both are required for the same larva-to-pupa transition while the secondary defects differ, so
     the chapter must not write ''distinct roles'' without saying what the distinction consisted of. SCHEMA
-    note kind 1: a dsRNA against the region common to both isoforms, at L51 and L52, arrested more than 80
-    per cent of larvae as prepupae too, so the isoform-specific phenotypes are not milder versions of a shared
-    one.'
+    note kind 1: a dsRNA against the region common to both isoforms also left most treated animals stuck as
+    prepupae, so the isoform-specific phenotypes are not milder versions of a shared one, but the two lines
+    carrying that figure put it over different denominators: the Figure 4 legend at L51 gives more than 80
+    per cent of the treated larvae remaining as prepupae, while the body at L52 gives more than 80 per cent
+    of those treated prepupae that had mined into soil as failing to pupate, after putting the share with moderate
+    or slight defects at 78 per cent. SCHEMA bars a legend as a sole anchor, so no chapter sentence may give
+    a figure for the shared-region reagent at all. A further kind 1 fact, and the reason this claim now asserts
+    no denominator: L59 attaches neither of its two percentages to a stated base, and L57, now cited here,
+    reports about 20 per cent larval mortality before the larvae entered the soil for either isoform-specific
+    reagent with the remaining 80 per cent or so burrowing normally, so the fifth on L59 and the fifth on L57
+    cannot be assumed to be the same animals. ANM-084 scopes the same experiment to the larvae that survived
+    to burrow and now cites L57 as well, so the two records share that line; they quote non-overlapping spans,
+    this one from L59 and ANM-084''s from L55, and state different findings.'
 - id: ANM-086
   claim: Knocking down transformer in a horned dung beetle switched female doublesex splicing over to the single
     short transcript that control males make, and the larger female transcripts disappeared, while knocking
@@ -5465,7 +5593,7 @@ claims:
     support.'
 - id: ANM-093
   claim: From the exon junctions in their RNA-seq data those authors estimated that about 60 per cent of the
-    mite's shortened-Dscam messages are made by trans-splicing, which makes the joining of two separate transcripts
+    mite's shortened-Dscam isoforms are made by trans-splicing, which makes the joining of two separate transcripts
     the majority route to an isoform at that locus rather than an oddity of it.
   topic: Trans-splicing as the majority route at one locus
   source:
@@ -5489,7 +5617,10 @@ claims:
     in one RNA-seq dataset, not a measured proportion of molecules, and the claim says estimated. SCHEMA note
     kind 3, this project''s reading: this is the same phylum-level territory as the nematode spliced-leader
     records ANM-056 to ANM-060, but the mechanism is different, an intermolecular join between two paralogous
-    clusters rather than a leader added to a message, and the chapter should not file them together.'
+    clusters rather than a leader added to a message, and the chapter should not file them together. The kind
+    2 rule above is why the claim says isoforms: L18 gives the estimate over sDscam mRNA isoforms, and a share
+    of the distinct isoform species at that locus is not a share of the transcript molecules, which the same
+    line''s stage- and stress-dependent use of the constant and variable regions keeps separate.'
 - id: ANM-094
   claim: 'Trans-splicing multiplied the mite''s isoform count without widening what the protein can tell apart:
     in a heterologous insect cell line, cells carrying trans-spliced isoforms stuck to cells carrying cis-spliced
@@ -5529,8 +5660,8 @@ claims:
 - id: ANM-095
   claim: 'Zebrafish spastin makes two proteins from two translation start codons on the same message, and blocking
     each start separately cut that protein by 87 and 61 per cent without moving the other, after which the
-    two sets of embryos differed from each other: one group curved its tail, the other had smaller eyes and
-    no yolk tube, and both swam badly in different ways.'
+    two sets of embryos differed from each other: the tail curved in most of one group, while every embryo
+    in the other had smaller eyes and no yolk tube, and both swam badly in different ways.'
   topic: Two isoforms from one message, blocked one at a time
   source:
     doc_id: PMC6141775
@@ -5555,7 +5686,10 @@ claims:
     to. SCHEMA note kind 1: the two isoforms differ by alternative translation initiation on one transcript,
     not by splicing, so this is a second way an animal arrives at two proteins without a splice site being
     chosen. Chapter 2 owns that territory under the ruling in research/reviews/BOUNDARY-ch02-ch03.md, which
-    lists cephalopod recoding and nematode spliced-leader addition beside it.'
+    lists cephalopod recoding and nematode spliced-leader addition beside it. SCHEMA note kind 1, and the reason
+    the claim is scoped the way it is: L20 separates a majority from an all, giving the curved tail for most
+    of the embryos injected against the first start codon and the small eyes and absent yolk tube for every
+    embryo injected against the second, so the two phenotypes must not be levelled into one penetrance.'
 - id: ANM-096
   claim: 'The specificity went further than the knockdowns: human spastin messenger RNA mutated to start only
     at the second codon rescued the second morphant''s morphology, locomotion and motor-neuron defects while
@@ -5585,8 +5719,8 @@ claims:
     of chapter 2, including the fly and vertebrate sections, and the chapter can say so in its own voice.'
 - id: ANM-097
   claim: A morpholino against one splice-acceptor junction of the zebrafish neurofilament light gene kept intron
-    3 in, so the embryonic form of the transcript went on being made past 24 hours when only the later form
-    is normally detectable, which changes which isoform is present rather than how much protein there is.
+    3 in, so the embryonic form of the transcript went on being made past 24 hours, when only the later form
+    is normally detectable.
   topic: Forcing the earlier isoform to persist
   source:
     doc_id: PMC7291018
@@ -5606,7 +5740,21 @@ claims:
   note: 'tier: perturbation that shifts an isoform ratio, with a splicing readout. The morpholino''s target
     junction is named on L47 and the resulting transcript on L48, which is why both lines are cited. SCHEMA
     note kind 2, and the claim is written to obey it: this is not a knockdown, and the chapter must not describe
-    it as loss of neurofilament light; what the embryos have is the wrong form at the wrong time.'
+    it as loss of neurofilament light; what the embryos have is the wrong form at the wrong time. SCHEMA note
+    kind 1 about this record''s own history: a closing clause contrasting which isoform is present with how
+    much protein there is was dropped on 2026-12-12, because protein is not measured on either cited line —
+    both report RT-PCR — and no line this pass located supplies it either. The paper''s immunoblot apparatus
+    was located by searching the dumped document case-insensitively for blot, western and antibody, which returns
+    L38, L40, L64 and L74, and all four were printed: L38 is the Western blot methods heading, L40 is the procedure
+    and names two antibodies only, against tubulin and against TDP-43, L64 is the blot result and measures
+    how far the morpholino against TDP-43 reduced TDP-43, and at L74 those authors say the multiple bands reported
+    for the mammalian protein come from other work and remain poorly characterised. A second search, for protein,
+    immuno and stain, returns 26 lines, and the five that put this gene beside protein or antibody were printed:
+    the protein work among them is on eGFP-tagged neflb, its distribution in motor neurons at L58 and its assembly
+    competence in a filament-free human cell line at L60, which is localisation and assembly rather than how
+    much endogenous protein a morphant embryo holds. So nothing these searches reached measures protein quantity
+    here, and the dropped contrast must not be written as though this paper had. Scope that as not found by
+    those reads and those searches, not as an absence.'
 - id: ANM-098
   claim: 'Those embryos could not swim: the distance covered after a touch fell by 89 per cent and 88 per cent
     of them failed the escape response, while staining found no dying neurons and the spinal cord was no thinner,
@@ -5632,8 +5780,10 @@ claims:
     and L50.'
 - id: ANM-099
   claim: In zebrafish carrying a nonsense mutation in tardbp, a novel splice form of the paralogous tardbpl
-    locus appears and makes a full-length protein that is specifically raised in the mutants and absent from
-    wild-type siblings, so a splice isoform of a second gene masks what should have been a null.
+    locus appears and makes a full-length protein that is specifically raised in the mutants, while the band
+    of the same apparent mass in wild-type siblings is the ordinary Tardbp protein and does not move when those
+    embryos are given the antisense reagent against that second locus, so a splice isoform of a second gene
+    masks what should have been a null.
   topic: A splice isoform that hides a knockout
   source:
     doc_id: PMC3658164
@@ -5653,7 +5803,12 @@ claims:
   confidence: high
   note: 'tier: isoform-resolved measurement of a compensating transcript, by immunoblot against morpholino-treated
     and untreated mutants and wild types. Shares the cited line L26 with ANM-100, which quotes a non-overlapping
-    span and states a different finding about the same experiment.'
+    span and states a different finding about the same experiment. SCHEMA note kind 1 about what L26 does and
+    does not state: the line reports the roughly 43 kDa form as specifically upregulated in the mutant embryos,
+    and separately reports that the 43 kDa band of wild-type embryos did not shift when those embryos were
+    given the same reagent, that band being the Tardbp protein. That is an unchanged wild-type band of equal
+    apparent mass, not an absence, and an immunoblot cannot separate an absence from a second protein of the
+    same mass, so no chapter sentence may say the full-length form is missing from wild types.'
 - id: ANM-100
   claim: 'The reagent used to remove that compensating isoform was not isoform-restricted: the same antisense
     oligonucleotide lowered both the 33 and the 43 kilodalton products of the tardbpl locus, so the attribution
@@ -6718,6 +6873,161 @@ claims:
     L47 of this document; no record cites L3 or L103. Use with DSC-009 to DSC-014, DSC-029, ANM-006, ANM-036
     to ANM-045 and ANM-061 to ANM-063. WRITTEN 2026-12-12 by the chapter 2 byline and source-kind pass, dispatched
     from the severity-1 list of research/reviews/ch02/prose/HANDBACK.md. '
+- id: ANM-115
+  claim: The 2021 paper that argues coleoid recoding is adaptive carries four name strings on its own byline,
+    Yoav Shoshan, Noa Liscovitch-Brauer, Joshua J C Rosenthal and Eli Eisenberg, and its own reference list
+    prints the complete ten-name author list of the 2017 trade-off paper at the centre of the dispute, with
+    Liscovitch-Brauer first, Rosenthal ninth and Eisenberg tenth in it. Three of the four name strings therefore
+    stand in both places, and the same paper's data section gives that 2017 study as the citation for previously
+    described sequencing data it reuses.
+  topic: the cephalopod recoding dispute - three of the adaptive paper's four byline names stand in the ten-name
+    list its own reference entry gives for the paper it defends
+  source:
+    doc_id: PMC8382921
+    title: Adaptive Proteome Diversification by Nonsynonymous A-to-I RNA Editing in Coleoid Cephalopods
+    authors: Shoshan, Y.; Liscovitch-Brauer, N.; Rosenthal, J. J. C.; Eisenberg, E.
+    journal: Molecular Biology and Evolution
+    year: 2021
+    doi: 10.1093/molbev/msab154
+    bibkey: shoshan2021adaptiverecoding
+  evidence:
+    text_access: full_text
+    lines: L3,L57,L140
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8382921#L3,L57,L140
+    quote: 'Eisenberg E. 2017 . Trade-off between transcriptome plasticity and genome evolution in cephalopods
+      . Cell 169 ( 2 ): 191 – 202.e11 . 28388405'
+  confidence: high
+  note: 'tier: comparison of a document''s own byline with its own reference entry for the paper it answers,
+    both lines dumped and read whole. Written 2026-12-12 by the chapter 2 records corrections pass, because
+    the review of ANM-036 to ANM-105 found that no record declared this overlap, which leaves a chapter free
+    to line up the original result, the attack on it and the answer to that attack as though three separate
+    groups had spoken, in three independent positions. THE QUOTE IS A REFERENCE ENTRY, on the precedent of
+    PRO-418 and PRO-419 in research/11-transcript-to-protein.yml: both sides of the comparison sit inside this
+    one document, its byline at L3 and its reference 34 at L140, so every clause of the claim is checkable
+    from the lines cited here. L3 carries four name strings and L140 ten, each counted one at a time off the
+    dumped line in this pass and not carried from the review: Liscovitch-Brauer N, Alon S, Porath HT, Elstein
+    B, Unger R, Ziv T, Admon A, Levanon EY, Rosenthal JJC, Eisenberg E. That entry is the work behind ANM-050,
+    and the identification is a match and not an inference: the PMID printed at the end of L140, 28388405,
+    is the pmid in 51140398''s own meta.json, and the title and the year match ANM-050''s source block, whose
+    journal field is the literal RESOLVE_FROM_DOI and which carries no volume and no pages, so those two of
+    L140''s fields have nothing in this file to be checked against yet. SCHEMA note kind 1 on the third clause:
+    PMC8382921 L57 lists previously described sequencing data for six species and puts the citation to that
+    2017 study at the end of a semicolon-separated list, immediately after the Nautilus pompilius entry; the
+    Octopus vulgaris and Sepia officinalis entries have no citation attached to them at all, so how many species
+    the citation covers is a reading of that punctuation, and this claim says only that the study is cited
+    there for data reused in this paper. SCHEMA note kind 3, this project''s judgement and not a statement
+    on any line: that a name string printed in two places is the same person, and so that the adaptive side
+    is not independent of the finding it defends, is this project''s inference, on the same footing as every
+    other independence declaration in this file; and the two lines also print the names differently, spelled
+    out in full at L3 and reduced to initials at L140. WHAT THIS LICENSES is a chapter sentence saying, in
+    the book''s own voice, that the defence of the trade-off reading shares authorship with the paper under
+    attack; what it forbids is presenting ANM-050, ANM-074 and ANM-052 as three independent positions. Use
+    with ANM-050, ANM-051, ANM-052, ANM-053, ANM-073 and ANM-074. None of L3, L57 and L140 of this document
+    is cited by any other record in research/02-animals.yml, checked record by record in this pass.'
+- id: ANM-116
+  claim: The survey's own Methods say that its two frequency measurements are not equally comparable between
+    species. A species' exon-skipping rate is counted off the reads on the three exon-to-exon junctions of
+    an exon triplet, while its intron-retention rate is counted off the reads on the two junctions that span
+    an intron's ends, set against the spliced junction; and those authors warn that setting their retention
+    frequencies against each other across species carries more technical variability out of the way the libraries
+    were made than doing the same with the skipping frequencies, since only the retention estimate is expected
+    to shift appreciably with the efficiency of poly(A) selection. Both species-level figures are themselves
+    averages over 100 bins of 100 elements, each bin scored from 10,000 reads drawn at random, so read depth
+    is equalised across species by construction.
+  topic: the retention estimator is the exposed one - the survey's own methodological caveat on comparing its
+    two frequencies
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L105,L107,L111,L117
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L105,L107,L111,L117
+    quote: comparisons among FIR,sp are more susceptible to technical variability derived from library preparation
+      than those among FES,sp
+  confidence: high
+  note: 'tier: the authors'' own statement, in their Methods, of a limit on their own comparison, plus the
+    two detection rules that produce the two quantities. Written 2026-12-12 by the chapter 2 records corrections
+    pass, because the review of ANM-036 to ANM-105 found that no record resting on this paper carried it, and
+    called it the block''s most consequential missing note, and because the chapter is due to place this survey''s
+    class ordering next to chapter 3''s which rests on a different survey and a different evidence type. SCHEMA
+    note kind 1 on what each cited line gives: L105 defines the skipping rate over the mappability-corrected
+    reads on the E1-E2, E2-E3 and E1-E3 junctions and states the read thresholds a triplet has to clear to
+    be classified at all; L107 builds, for every intron, one spliced junction and two junctions spanning the
+    intron''s ends; L111 states the matching thresholds for the retention classification; L117 is where the
+    species-level averaging is defined, over 100 bins of 100 triplets at about 20-fold mean depth, and where
+    the caveat sits, in the line''s closing sentence. A kind 2 rule that follows and cannot become a claim:
+    no chapter sentence may put this survey''s retention frequencies and its skipping frequencies side by side
+    as equally comparable between species without carrying this caveat. WHAT THIS RECORD DOES NOT SAY, and
+    the reason it is worded as a between-species caveat: L117 scopes the warning to comparisons among the retention
+    frequencies themselves, and reading it onto the within-species ordering recorded at ANM-037 takes a further
+    step, which ANM-037''s note states as this project''s reading and kind 3 rather than as either line''s.
+    The depth equalisation on L117 is the only part of this record that bears on the comparison between this
+    survey''s class ordering and chapter 3''s, which rests on a cross-kingdom expressed-sequence survey, and
+    that comparison is ANM-117''s subject; nothing here states it, least of all as a contradiction. Use with
+    ANM-036, ANM-037, ANM-038, ANM-071 and ANM-072. No other record in research/02-animals.yml cites L105,
+    L107, L111 or L117 of this document, checked record by record in this pass.'
+- id: ANM-117
+  claim: The survey behind chapter 2's class ordering cites, as an instance of the evidence type its own explanation
+    is about, the survey that chapter 3's class-balance records rest on. Those authors account for the disagreement
+    between what they measured and the older picture of animal transcriptomes by saying that retained introns
+    sit in weakly expressed transcripts and so escape detection, particularly in work built on expressed sequence
+    tags, for which they cite three studies; their own reference list resolves the first of the three to a
+    cross-kingdom expressed-sequence survey, printing its title, journal, year, DOI and both of its PubMed
+    identifiers.
+  topic: chapter 2 against chapter 3 on class balance - the later survey cites the earlier one as the evidence
+    type its explanation is about
+  source:
+    doc_id: PMC6142364
+    title: Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L28,L159
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L28,L159
+    quote: Cross-kingdom patterns of alternative splicing and splice recognition Genome Biol 2008 9 R50 10.1186/gb-2008-9-3-r50
+      18321378 PMC2397502
+  confidence: high
+  note: 'tier: a document''s own result line compared with its own reference entry, both printed whole. Written
+    2026-12-12 by the chapter 2 records corrections pass, because the chapter is due to place this survey''s
+    class ordering next to chapter 3''s opposite one and no record held the relation between them. WHICH STUDY
+    L159 IS, and the identification is a match rather than an inference: that entry prints DOI 10.1186/gb-2008-9-3-r50,
+    PMID 18321378 and PMCID PMC2397502, and all three are the doi, pmid and pmc_id in PMC2397502''s own meta.json,
+    read to the closing quote. PMC2397502 is the source of chapter 3''s PFO-426 and PFO-427, under the bibkey
+    mcguire2008crosskingdom; this record says what those two rest on and passes no verdict on what they report,
+    PFO-427''s own claim being hedged to cassette exons sometimes outnumbering retained introns in animals.
+    SCHEMA note kind 1 on what L28 gives: the retention-exceeds-skipping result, the statement that it runs
+    against initial views of animal transcriptomes, the detection explanation offered as a possibility, and
+    three citation markers for the expressed-sequence-tag studies, counted off the line as three in this pass.
+    The first of the three is reference 14 and that is the entry at L159; references 15 and 39 are different
+    studies and this record says nothing about them. SCHEMA note kind 3, this project''s reading, and neither
+    paper says it: because the later survey cites the earlier one as an instance of the evidence type whose
+    detection limits it is explaining, the two are not two independent measurements of one quantity, and a
+    chapter that puts their orderings side by side is putting a measurement beside the evidence it comments
+    on. A SCHEMA kind 2 rule that follows and cannot become a claim: neither chapter may state that the other
+    is wrong, and neither may average them; each needs a scope clause naming its own evidence type, which is
+    the standing ruling in research/AGENT-BRIEFS.md on an apparent contradiction that is two different quantities.
+    WHAT THIS RECORD DOES NOT ESTABLISH, said plainly because the temptation is to claim more: it does not
+    say which difference between the two surveys reverses the ordering, and no line in this paper does. This
+    pass did not open PMC2397502, so everything on the expressed-sequence side — its element-eligibility rule,
+    its unspliced-EST inclusion choice, what it counts as an event, and its per-organism depth — is not written
+    here. It belongs in research/03-plants-fungi-other.yml, together with a reciprocal note on PFO-427: research/reviews/BOUNDARY-ch02-ch03.md
+    gives that survey''s unicellular-to-animal boundary to chapter 3 and says that chapter must establish its
+    own side of the mechanism or say it cannot, and a block for research/02-animals.yml cannot carry a record
+    that belongs in another file. The measured half of the chapter 2 side is at ANM-116, which carries this
+    survey''s own caveat on its retention estimator and its depth equalisation. Use with ANM-036, ANM-037,
+    ANM-072 and ANM-116, and with chapter 3''s PFO-426 and PFO-427. Shares its cited line L28 with ANM-037,
+    which quotes a non-overlapping span and states a different finding; ANM-037 declares the pair too. No record
+    in research/02-animals.yml cites L159.'
 leads:
 - note: 'CONFLICT TO RESOLVE IN THE BOOK (PKM). ANM-034 and ANM-035 disagree about whether a PKM1-to-PKM2 switch
     accompanies tumorigenesis. PMC3498831 L8 states that exon 10 use is crucial for aerobic glycolysis and
