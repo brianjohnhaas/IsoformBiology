@@ -1318,3 +1318,38 @@ version of those files was committed.
 
 **Name the paths.** `git add chapters/01-foundations.qmd research/01-foundations.yml`
 is two more seconds and it cannot do this.
+
+## The fifth haystack, and the one no gate can have
+
+`check_claim_echo.py` compared each claim against the quotes stored **in its own
+file**. On 2026-12-12 it was widened to every research file and found two claims
+on the first run, each carrying eight words of a quote stored in a different
+chapter's file. The scoping had looked natural, because a record and its quote
+live in the same file; it was wrong, because **sources are cited from more than
+one chapter**. A chapter 5 sentence rests on a claim recorded in the catalogues
+file, and the chapter 2 and chapter 3 files share surveys.
+
+That is the fifth defect of one shape here: **a gate whose haystack was scoped
+to match the thing it was checking rather than the thing that could leak.** The
+rule that falls out of five instances is worth stating flatly. **Scope a
+haystack to what could leak, never to the needle**, and when a gate takes a path
+argument, let that narrow the needles and never the haystack.
+
+Widening cost speed, which is its own hazard: the quadratic version took the
+whole-book run past two minutes, long enough that somebody would eventually
+have narrowed it again to keep CI quick. One dict keyed by n-gram took it to
+seventeen seconds. **A gate that is too slow to run gets narrowed, so the
+performance fix is part of the correctness fix.**
+
+**And there is a leak no gate here can see.** A claim can reproduce a span of
+its own cited line that no record happens to store as a quote. `check_overlap`
+and `check_claim_echo` both compare against stored quotes, which is the only
+source text this project keeps, so neither can know. One such span was found in
+`ANM-062` on 2026-12-12, eight words from `PMC8797185` L46, and it was found by
+a human reviewer reading the line beside the claim. Nothing mechanical would
+have.
+
+What follows for a reviewer: **when you open a line to check a figure, read the
+claim beside it for the source's wording as well.** You are the only detector
+for that case, and a records review is the only pass that has both the line and
+the claim in front of it at once.
