@@ -169,13 +169,18 @@ only transcripts whose last 20 genomic bases were under 50 per cent adenine, and
 separately required five supporting reads across at least two libraries
 [@reese2023encode4].
 
-How often it happens depends on the chemistry rather than on the sequence. A mouse 3'-end sequencing study put reads attributable either to internal A-rich
-sequence or to short non-templated oligo(A) tails at about 60 per cent of all
-reads with a conventional oligo-dT capture. That fell to about 17 per cent with
-a 45-thymidine chimeric capture oligo [@hoque2012analysis]. In an Arabidopsis
-dataset sequenced without reverse transcription or oligo-dT priming at all, only
-27 of 20,972 runs of six or more genomic adenines, 0.13 per cent, had ten or
-more read ends just upstream [@sherstnev2012direct].
+How often it happens is disputed, and the two
+measurements this book holds were made on the same platform. A mouse 3'-end
+sequencing study put reads attributable to internal A-rich sequence or to short
+non-templated oligo(A) tails at about 60 per cent of all reads under a
+conventional oligo-dT capture. That fell to about 17 per cent with a
+45-thymidine chimeric capture oligo [@hoque2012analysis]. That figure comes from bead capture of fragmented
+RNA and not from oligo-dT priming of full-length cDNA, which is why it is not a
+long-read rate at all. In an Arabidopsis dataset on the same single-molecule platform,
+sequenced without reverse transcription or oligo-dT priming, only 27 of 20,972
+runs of six or more genomic adenines, 0.13 per cent, had ten or more read ends
+just upstream [@sherstnev2012direct]. Neither of those is nanopore direct RNA,
+and no long-read internal-priming rate appears in this book's corpus.
 
 The filter has a cost that is rarely stated. Genuine poly(A) sites do sit in
 A-rich genomic sequence: 5,392 of the mouse sites mapped by a method that avoids
@@ -489,10 +494,13 @@ at least five reads in each of at least two biological replicates
 [@wyman2019technology]. @sec-quantification returns to what such thresholds cost.
 
 How much of an answer belongs to the annotation is measurable, and the
-dependence is steep. With only a fifth of one chromosome's annotation supplied, a
-method that identifies isoforms by reporting annotated transcripts covered by
-reads fell to 30 per cent sensitivity and 50 per cent precision. Assembling
-the same reads gave 74 and 80 per cent [@kovaka2019stringtie2].
+dependence is steep. One assembler's own authors measured it on
+nanopore data from a single human chromosome with the annotation randomly
+subsampled. With a fifth of that annotation supplied, a method reporting
+annotated transcripts covered by reads fell to 30 per cent sensitivity and 50
+per cent precision, where assembling the same reads gave 74 and 80 per cent
+[@kovaka2019stringtie2]. What that establishes is the shape of a dependence
+rather than a ranking of the two approaches.
 
 One framework makes the ambiguity of partial reads explicit before any isoform is
 proposed. Each strand-specific alignment to the reference genome is decomposed into its
@@ -742,18 +750,18 @@ for plate-based full-length data. The source names the individual behind the
 droplet count and says nothing about whose cells gave the other, so the two are
 not a matched pair. Those authors
 state that 3'-biased droplet reads never reach some splicing events at all
-[@olivieri2021splicing]. Because the alternatively spliced exons of PTPRC sit
-near the 5' end of the transcript, a subsampling analysis of one pool of one
+[@olivieri2021splicing]. The alternatively spliced exons of PTPRC sit near
+the 5' end of the transcript. A subsampling analysis of one pool of one
 published 3' gene-expression dataset put the ceiling on cells callable for
 either CD45 isoform below a tenth [@michalik2024ideis]. That ceiling is the
 maximum of a fitted saturation curve, not an observation. Reaching half of it
 would need depths of a hundred thousand reads per cell and more, against the
 fifteen thousand those authors call typical [@michalik2024ideis].
 
-The bias is less simple than it sounds. A preprint reports that among
-junctions robustly expressed in bulk in its own cohort, recall from a 3'-biased
-chemistry was 71.4 per cent within 500 bases of the 3' terminus and 80.2 per
-cent for junctions 50 to 100 kilobases upstream [@saferali2026framework]. Those two
+The bias is less simple than it sounds. A preprint reports recall from a 3'-biased
+chemistry among junctions robustly expressed in bulk in its own cohort. It was
+71.4 per cent within 500 bases of the 3' terminus, against 80.2 per cent for
+junctions 50 to 100 kilobases upstream [@saferali2026framework]. Those two
 figures describe that cohort rather than the assay. Set against the whole
 confident bulk junction set, the same assay's recall is 14.4 per cent
 [@saferali2026framework]. So the fall-off is not simply toward the 5' end, and
