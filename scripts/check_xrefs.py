@@ -29,7 +29,13 @@ import re
 import sys
 
 KIND = r"(?:sec|fig|tbl)"
-DEFINE = re.compile(r"\{#(" + KIND + r"-[A-Za-z0-9_-]+)\}")
+# The id may be followed by other attributes inside the same brace, which is
+# how every figure in this book is written: {#fig-x width=100%}. Requiring the
+# closing brace immediately after the id meant no figure id was ever seen as
+# defined, so the first @fig- reference anyone wrote failed as "defined
+# nowhere". It went unnoticed because the book had figures and no figure
+# references. Found 2026-12-12 by writing one.
+DEFINE = re.compile(r"\{#(" + KIND + r"-[A-Za-z0-9_-]+)(?=[\s}])")
 # A reference, but not a bibliography key and not an email-like string.
 REFER = re.compile(r"(?<![A-Za-z0-9_])@(" + KIND + r"-[A-Za-z0-9_-]+)")
 FENCE = re.compile(r"^\s*(```|~~~)")

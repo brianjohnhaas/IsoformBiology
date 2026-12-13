@@ -16,6 +16,28 @@ figures:
       transmembrane exon is deliberately neutral rather than a categorical hue,
       since it is a binary choice rather than a variable cluster.
 
+  - path: figures/nmd-rule-scope.svg
+    dark: figures/nmd-rule-scope-dark.svg
+    route: generated
+    script: scripts/fig_nmd_rule_scope.py
+    chapter: chapters/01-foundations.qmd
+    data_source: research/01-foundations.yml (FND-267 left panel, FND-274 right)
+    palette: dataviz reference instance, categorical slot 1 only
+    palette_validated: >
+      both series colours validated against their own surface: lightness band,
+      chroma floor and contrast all pass, CVD separation not applicable with
+      one hue
+    note: >
+      Original. Not traced from or redrawn after any published figure. The two
+      panels share a y-scale of 0 to 100 and do NOT share a denominator: the
+      left is a measured efficiency per class of stop codon, the right a
+      model's attribution of escapes over every possible stop codon. Giving the
+      right panel a scale of its own would let a reader read 18 per cent as
+      comparable to 84.7 per cent, which is the dual-axis hazard in panel form,
+      and the shares being visibly small is the panel's point. The right
+      panel's four shares do not sum to the whole, because the remainder is the
+      55 per cent of stops the same model puts as seen by decay.
+
   - path: figures/dge-dtu-dte.svg
     dark: figures/dge-dtu-dte-dark.svg
     route: generated
