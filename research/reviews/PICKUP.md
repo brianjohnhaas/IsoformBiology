@@ -1,7 +1,11 @@
 # Where to pick up
 
-Current as of 2026-12-12, evening. The book's measured state is in
+Current as of 2026-12-13, early hours. The book's measured state is in
 `research/reviews/LEDGER.md`; this file is what is open.
+
+**Work is on hold until 2026-12-20.** Nothing is half-finished: the tree is
+clean, all 11 gates pass, and everything is pushed. The first item below is the
+first thing to do when it resumes.
 
 ## The chapter 2 merge: everything it needs is now decided
 
