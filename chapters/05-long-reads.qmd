@@ -234,7 +234,7 @@ against only 69 per cent of the 3,837 novel junctions, leaving 1,188
 non-canonical [@tardaguila2018sqanti]. Novel long-read junctions need filtering
 before they can be interpreted.
 
-## Platforms, with a date attached {#sec-platforms}
+## Platform comparisons, dated where the records allow {#sec-platforms}
 
 Everything above says a long read reports a molecule. Two instruments do the
 reporting, they fail differently, and the numbers that compare them all have a
@@ -248,13 +248,13 @@ called against a three-way majority truth, 41 per cent of the PacBio errors and
 23 per cent of the nanopore errors fell inside homopolymers
 [@mikheenko2022sequencing].
 
-Most of that disagreement about exon structure is slack rather than a different
-splice chain. Allowing junctions to differ by up to 6 bp removed 48 per cent of
+Nearly half of that disagreement about exon structure was slack rather than a
+different splice chain. Allowing junctions to differ by up to 6 bp removed 48 per cent of
 the disagreements between paired reads. It also reclassified as annotated 43 per
 cent of the nanopore mappings and 15 per cent of the PacBio mappings that had
 looked annotation-inconsistent at single-base resolution
-[@mikheenko2022sequencing]. Where a nanopore splice site lands depends on the
-sequence around it as well as on read quality. Annotated donors with a GUGU two
+[@mikheenko2022sequencing]. Where a nanopore splice site landed depended on
+the sequence around it as well as on read quality. Annotated donors with a GUGU two
 bases downstream were mis-called at that offset in 6.48 per cent of assigned read
 introns, against 3.06 per cent at the far commoner GUNNGU donors
 [@mikheenko2022sequencing].
@@ -281,7 +281,7 @@ protocol that produced 99.8 per cent accurate reads averaging 13.5 kb was
 designed around needing about ten passes [@wenger2019accurate]. Concatenating
 cDNAs trades the other way: its libraries returned 45.3 million reads at the median, where standard Iso-Seq
 returned 4.3 million, roughly tenfold. Median mapped read length fell from 2,338 bp to 1,677 bp
-[@paniagua2026systematic]. Reading both strands helps only a minority of
+[@paniagua2026systematic]. Reading both strands helped only a minority of
 molecules, with duplex reads making up 3.33 per cent of one 2022 amplicon run
 [@luo2022systematic].
 
@@ -298,10 +298,10 @@ transcript is shorter than 2.5 kb while about 17 per cent of Ensembl GRCh38.90
 transcripts are longer [@soneson2019comprehensive].
 
 Nanopore accuracy moved a long way between kit generations. On the same cell
-line's RNA, median alignment identity was 90.65 per cent for the 2019 kit and
-98.67 per cent for the 2024 kit [@ghohabiesfahani2026assessment]. Throughput
-moved further: the 2019 dataset took 30 MinION flow cells for 9.4 million aligned
-reads. A single PromethION flow cell on the 2024 kit produced 16.6 million
+line's RNA, median alignment identity was 90.65 per cent for the RNA002 kit and
+98.67 per cent for RNA004 [@ghohabiesfahani2026assessment]. Throughput
+moved further: the RNA002 dataset took 30 MinION flow cells for 9.4 million
+aligned reads. A single PromethION flow cell on RNA004 produced 16.6 million
 from the same cell line [@ghohabiesfahani2026assessment]. Device, kit and
 basecaller all change between those two figures, so it is a generational
 comparison rather than a chemistry experiment.
@@ -536,8 +536,9 @@ returned about 7.6 million reads in total, against an average of 138.2 million
 per sample across four short-read libraries [@iwabuchi2026systematic]. Any count
 favouring short reads there has a depth explanation available.
 
-Comparing whole intron chains rather than single junctions shows how partly each
-captures the other. With a twenty-base tolerance a short-read assembly held 64.6
+Comparing whole intron chains rather than single junctions showed how partly
+each captured the other, in a preprint. With a twenty-base tolerance a
+short-read assembly held 64.6
 per cent of the PacBio chains from the same sample. A nanopore sample and
 its short-read assembly held 83.5 and 72.3 per cent of each other
 [@wilks2020longtron]. The tolerance is necessary because imprecision in one
@@ -721,11 +722,13 @@ Alzheimer brain state the ceiling directly. Even with the gain from
 concatenation, depth per sequencing run remains lower and cost per read higher
 than for short-read sequencing [@shahnaee2026rna].
 
-## Full-length chemistry reaches more splicing {#sec-sc-chemistry}
+## Full-length chemistry and splicing in single cells {#sec-sc-chemistry}
 
-What the extra length buys in a single cell has been measured on one sample. In
-the same human individual, droplet data yielded computable splicing scores for
-1,416 genes against 9,802 for plate-based full-length data. Those authors
+What the extra length buys in a single cell has been measured on one sample.
+Droplet data yielded computable splicing scores for 1,416 genes, against 9,802
+for plate-based full-length data. The source names the individual behind the
+droplet count and says nothing about whose cells gave the other, so the two are
+not a matched pair. Those authors
 state that 3'-biased droplet reads never reach some splicing events at all
 [@olivieri2021splicing]. Because the alternatively spliced exons of PTPRC sit
 near the 5' end of the transcript, 3' gene-expression libraries left under a
@@ -760,7 +763,7 @@ isoforms and 27 per cent of reads as low-coverage or non-canonical, with the
 loss biased toward longer transcripts [@zajac2025comparison]. Filtering novel
 structures is necessary, and it is not free.
 
-Junction sensitivity is the clearest remaining deficit in bulk. On matched
+Junction sensitivity is the second cost, and it was measured in bulk. On matched
 libraries, short-read splicing analysis still recovered about 30 per cent more
 splice junctions than either long-read platform [@han2024contrasting], so long
 reads add structure at a cost in junction sensitivity. That comparison ran on
