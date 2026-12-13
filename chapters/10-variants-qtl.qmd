@@ -3,10 +3,10 @@
 ## An expression QTL rarely names the gene {#sec-coloc-gap}
 
 Colocalisation asks whether one shared causal variant lies behind two
-association signals. One fraction built on that answer counts trait associations
-at which some expression QTL colocalises with a GWAS signal. Another counts
-genes nominated as causal on other grounds, and fractions of the first kind do
-not measure whether the causative gene can be identified [@connally2022missing].
+association signals. Earlier fractions built on that answer, of 25 to 40 per cent, were counted over
+GWAS associations colocalising with an expression QTL. The authors of one audit
+note that such fractions answer a different question from theirs. They do not measure whether the causative gene can be identified
+[@connally2022missing].
 
 A sharper version of the problem comes from asking the question backwards. One
 set of genes was nominated as causal for a complex trait on grounds that have
@@ -22,10 +22,10 @@ cent. Those authors note that this is not clearly better than chance
 The explanation is not a shortage of eQTLs. Of those 147 genes, lying no more
 than 1 Mb from a GWAS locus for the same trait, 134 carried an eQTL among the
 tissues judged relevant to it. The threshold there was a false discovery rate
-under 0.05 [@connally2022missing]. The eQTLs are there, and they are not the
-same signal.
+under 0.05 [@connally2022missing]. The eQTLs are there, and at most of those genes they do not colocalise with the
+trait signal.
 
-Three published methods were run on the same 147 genes and the same GTEx
+Three colocalisation methods were run on the same 147 genes and the same GTEx
 expression data. Coloc implicated 7 of them, JLIM 10 and eCAVIAR 8, and the
 three did not implicate the same ones [@connally2022missing]. The 18 are their
 union, not any one method's count.
@@ -33,18 +33,18 @@ union, not any one method's count.
 Three checks inside that study test the obvious explanations. Borrowing strength
 across all non-brain GTEx tissues raised the colocalisation count from 389 to
 489, and the extra 100 added four further candidate causal genes. Those authors
-read that as tissue choice not being the limit. Association testing across all
-tissues put the candidate gene under the GWAS peak at 66 of 220 loci, and at 4
-of 220 in trait-relevant tissues alone. Those two figures come from different
-tests, and this book leaves the tension between them open. Of 37 genes with a
+read that as tissue choice not being the limit. Transcriptome-wide association testing across all tissues put the candidate gene
+under the GWAS peak at 66 of 220 loci, and at 4 of 220 in trait-relevant tissues
+alone. That is a different test from colocalisation, and this book leaves the
+tension between the first two checks open. Of 37 genes with a
 high-confidence
 fine-mapped variant near a transcription start site, 25 had it inside a candidate
 regulatory element in a relevant tissue. Five of those 25 loci showed a
 detectable expression effect [@connally2022missing].
 
 ![Two counts with different denominators: genes nominated as causal, and
-GWAS associations. The overlap between the eQTL and sQTL fractions
-was not reported, so those bars are drawn side by side rather than stacked. On
+GWAS associations. The passage reporting the eQTL and sQTL fractions
+gives no overlap between them, so those bars are drawn side by side rather than stacked. On
 the right, the collapse happens at the last step rather than the
 earlier ones.](../figures/coloc-gap.svg){#fig-coloc width=100%}
 
@@ -63,7 +63,7 @@ reporting them gives no overlap between the two sets, so neither their union nor
 the share of those 1,167 loci with no expression explanation follows
 [@aguet2019gtex].
 
-Five years before that audit, a different test pointed the same way. Joint
+Five years before the gene-based audit, a different test pointed the same way. Joint
 likelihood mapping of seven autoimmune diseases found a shared causal effect in
 55 of 260 loci [@chun2017limited]. The expression QTLs came from lymphoblastoid
 lines, CD4-positive T cells and CD14-positive monocytes. Those authors then tested their own power.
@@ -203,11 +203,12 @@ set trans effects aside on stated grounds [@connally2022missing]. Distal
 expression QTLs are believed to act through the variant's effect as a local
 expression QTL for some other gene, and the known exceptions do not generalise.
 
-One name stands last on the preprint byline behind the selection account, and
-last in the author list recorded for the distal model. It also sits mid-way
-along the long consortium byline behind the blood meta-analysis. Reading that as
-one party is this book's inference from the bylines, and a middle name among
-that many supports little.
+The selection account and the distal model end on one name. The preprint behind
+the selection account closes its four-name byline with Jonathan K Pritchard.
+Its reference list prints the three-name author list of the distal model, which
+closes on that name too [@mostafavi2023systematic]. Reading the chapter's two
+accounts of the gap as one party's is this book's inference from those two
+lists.
 
 ## Stimulus and stage add expression QTLs {#sec-context-qtl}
 
@@ -357,11 +358,11 @@ QTLs mediated 9.0 per cent of the heritability of blood-related traits
 [@chen2026celltypespecific]. That is a fivefold enrichment over other genes. The
 200 top genes defined from the bulk proxy mediated 3.1 per cent.
 
-In a second single-cell cohort the same association held
+Those authors report one association in both of their single-cell cohorts
 [@chen2026celltypespecific]. Genes whose expression QTLs were more cell-type
 specific sat under tighter selective constraint, carried more linked enhancers,
-and occupied denser positions in co-expression networks. That cohort showed
-greater specificity than the first, 63 per cent against 34 per cent. The source
+and occupied denser positions in co-expression networks. The second cohort showed greater specificity than the first, 63 per cent against
+34 per cent. The source
 says of neither figure what it is the specificity of. Its 34 per cent is
 also not the 31.1 per cent the same analysis gives for the first cohort's local
 expression QTLs, and neither line says whether the two measure the same
@@ -373,8 +374,8 @@ to reach significance individually without very large samples.
 
 Testing for genotype-by-context interaction in
 1.2 million single cells from 982 OneK1K donors identified 3,155
-context-dependent expression QTL associations [@liu2026scalable]. Of those,
-2,022 were at genes with no detectable static effect. The test gave 374
+context-dependent expression QTL associations [@liu2026scalable]. They included
+2,022 genes with no detectable static effect. The test gave 374
 colocalisations across 94 traits at 270 distinct loci, 197 of which the
 matching static expression QTLs did not recover. The denominator of that 197 is
 loci and not GWAS associations, and the counts come from a preprint. The same
@@ -383,8 +384,17 @@ donors under metabolic stimulation [@liu2026scalable]. That raised the number of
 genes with a detected expression QTL by 36 to 92 per cent, depending on the cell
 population.
 
+The two OneK1K analyses above share a cohort, and on the evidence held here a
+name. The cell-type-specific analysis prints Joseph E Powell eighth of the
+eleven names on its byline [@chen2026celltypespecific]. The same name string
+stands fifteenth of eighteen in the author list this book records for the
+context-dependent preprint. That half is a match of name strings in metadata,
+since the preprint's document in this corpus carries no byline line.
+
 The response experiment in stimulated monocytes and the cell-type interaction
-analysis in GTEx have the same person standing first on both bylines. This book
+analysis in GTEx are headed by one person. The interaction analysis opens its
+byline with Sarah Kim-Hellmuth, and its reference list credits the earlier
+stimulation study to her as first author [@kimhellmuth2020celltype]. This book
 reads them as one group's work and not as two.
 
 ## Splicing QTLs are a different map {#sec-qtl-position}
@@ -565,13 +575,14 @@ authors conclude that the genetic determinants of isoform usage and of gene
 expression are largely independent, and that where they are not, modulation of
 transcription rate is the predominant model.
 
-The authors who drew that split state the confounds in both directions.
+The authors of the unproductive-splicing analysis state the confounds in both
+directions.
 Alternative transcription initiation and polyadenylation can alter a splicing
 quantification, and the reverse holds too. Preferential decay of one messenger
 RNA isoform can make a splicing QTL and an expression QTL appear to colocalise
 with splicing mediating nothing [@fair2024unproductivesplicing].
 
-Two bounds sit under that unproductive-splicing analysis. In that study a
+Two bounds sit under the same analysis. In that study a
 splicing QTL and an expression QTL were not searched for in the same window:
 100,000 base pairs for expression and chromatin QTLs, 10,000 for splicing. A
 variant acting at distance could be found as an expression QTL and not tested as
@@ -654,13 +665,13 @@ rather than to the pair of tests.
 
 A transcript-level test and LeafCutter intron excision ratios were mapped on
 the same 2,865 brain transcriptomes, and they largely did not find the same
-thing [@qi2022genetic]. Only the transcript-level test found 4,192 genes, and
-only the intron-excision test found 3,489. Of the 5,113 genes found by both,
-2,858 had signals the colocalisation test those authors used against
-expression QTLs called statistically distinct, at posterior probability above
-0.8. The same test and threshold put 4,377 of the 9,389 genes carrying both a
-splicing and an expression QTL on the distinct side. The union of the two
-splicing phenotypes is 12,794 genes. Two splicing phenotypes disagree about as
+thing [@qi2022genetic]. The union of the two splicing phenotypes is 12,794 genes. Only the
+transcript-level test found 4,192 of them, only the intron-excision test found
+3,489, and both found 5,113. Of those 5,113, 2,858 had signals a colocalisation
+test called statistically distinct, at posterior probability above 0.8 for two
+distinct causal variants. Those authors used the same test and threshold against
+expression QTLs. There it put 4,377 of the 9,389 genes carrying both a splicing
+and an expression QTL on the distinct side. Two splicing phenotypes disagree about as
 often as splicing and expression do, on this book's reading of those two pairs
 of counts rather than on those authors'. That analysis was restricted to
 individuals of European ancestry, which @sec-qtl-ancestry takes up.
@@ -697,8 +708,7 @@ per cent false discovery rate ran from 3,290 to 8,795
 [@orchard2025crosscohort]. Those authors report that each tissue's count
 correlated strongly with its sample size.
 
-Two of this chapter's splicing-QTL catalogues have been checked against each
-other. Matched variant-gene pairs were compared between the GTEx
+One splicing-QTL catalogue has been checked directly against another. Matched variant-gene pairs were compared between the GTEx
 transcript-ratio catalogue and splicing QTLs mapped by the Blueprint project
 in CD14+ monocytes, CD16+ neutrophils and naive CD4+ T cells
 [@garridomartin2021identification]. The estimated replicating proportion at a
@@ -923,7 +933,8 @@ down-sampled to the splicing data's sample size, the three contributed
 comparably to heritability and to prediction [@liu2025transcriptional].
 Splicing and protein QTLs came out slightly ahead of expression.
 
-That partition's annotations are binary flags built only from QTLs that passed
+The same authors bound their partition further. Its annotations are binary flags
+built only from QTLs that passed
 a conditional significance test, which those authors say over-represents
 large-effect QTLs [@liu2025transcriptional]. The analysis covers only cis
 effects, by those authors' own account [@liu2025transcriptional]. How much the
@@ -939,10 +950,10 @@ biology [@liu2025transcriptional].
 A disagreement is usually read off figures like these, and its sides are not
 where they look. The authors of the colocalisation audit list splicing QTLs
 among the explanations their own results rule out, on two grounds
-[@connally2022missing]. Splicing QTLs have repeatedly been found to account
-for a smaller share of phenotypic variance than expression QTLs
-[@connally2022missing]. They also cannot reach the many trait associations
-lying in intergenic regions [@connally2022missing]. The blood partition's
+[@connally2022missing]. The first ground they give is that splicing QTLs have repeatedly been found to
+account for a smaller share of phenotypic variance than expression QTLs
+[@connally2022missing]. The second is that splicing QTLs cannot reach the many
+trait associations lying in intergenic regions [@connally2022missing]. The blood partition's
 shares point the same way as that first ground. They are not the same
 quantity, though: a share of phenotypic variance against a share of SNP
 heritability credited to an annotation. The brain splicing-QTL work of
@@ -973,8 +984,15 @@ call the variants. With variants called across all 16 tissues and the layers
 modelled separately, splicing variants explained more heritability in cis than
 expression variants, 58 per cent against 29 per cent [@xiang2023cattle].
 Modelled jointly, the combined cis class explained 45.3 per cent and the trans
-class 23.9 per cent, against 12.7 per cent and 12 per cent from single-tissue
-discovery [@xiang2023cattle].
+class 23.9 per cent, against 12.7 per cent and 12 per cent from single-tissue discovery
+[@xiang2023cattle].
+
+The cattle partition and the blood partition above are not two unconnected
+results. The cattle byline ends with Michael E Goddard, thirteenth of its
+thirteen names, and the same name is printed fifth of eight on the blood
+partition's byline [@xiang2023cattle]. The blood partition's own discussion
+calls its combined result consistent with the cattle study, and restates that
+study's single-tissue, multi-tissue and trans figures [@liu2025transcriptional].
 
 Across ninety bovine complex traits in a second cattle preprint, the
 isoform-ratio, event-splicing and isoform-abundance annotations had the
@@ -990,9 +1008,11 @@ gene-tissue-metabolite triplets against 4,128 from expression and 8,610 from
 both [@okamoto2025multiintact]. Those are triplets for metabolite traits, not
 shares of heritability.
 
-A third quantity belongs beside these two, and it is
-heritability mediated by assayed gene expression levels, averaged over 42
-traits and taken from GTEx cis-eQTL data in 48 tissues [@yao2020quantifying].
+A further quantity belongs beside the shares above, and it is heritability
+mediated by assayed gene expression levels. Mediated expression score regression
+put it at 11 per cent, plus or minus 2, averaged over 42 traits on GTEx cis-eQTL
+data from 48 tissues [@yao2020quantifying]. The error term is a standard error
+from a jackknife over SNP blocks.
 
 ## A mediated fraction is not a share of loci {#sec-mediation-limits}
 
@@ -1012,7 +1032,8 @@ in practice as a measure of contribution. The authors of the joint partition
 state flatly that it estimates no contribution to heritability at all
 [@qian2025multiomics].
 
-Expression and splicing are not separable variables either. Colocalisation and
+Estimates for expression and for splicing cannot simply be added or ranked
+either. Colocalisation and
 mediated expression score regression each analyse one QTL dataset at a time
 [@qian2025multiomics]. So a newly assayed class whose QTLs are also expression
 QTLs has its contribution overstated unless expression is controlled for
@@ -1046,9 +1067,11 @@ R-squared of 0.71 [@yao2020quantifying]. Those authors read that as downward
 bias from low sample size rather than as biology. A parallel relation appears
 in the stratified partition. The unique information a tissue's fine-mapped
 expression-QTL annotation carried about 41 traits rose with that tissue's eQTL
-sample size, at an R-squared of 0.69 [@hormozdiari2018leveraging]. Those
-authors attribute the relation to statistical power rather than to relevance
-[@hormozdiari2018leveraging]. That asymmetry reaches the comparisons of
+sample size, at an R-squared of 0.69 [@hormozdiari2018leveraging]. Those authors attribute the relation to statistical power rather than to
+relevance [@hormozdiari2018leveraging]. The two findings of that sample-size
+artefact share authors. Three of the four names on the mediated-expression
+byline are printed again on the stratified partition's thirteen-name byline
+[@yao2020quantifying]. A sample-size effect of that kind reaches the comparisons of
 @sec-how-much, where the blood partition's expression panel was the largest of
 its three and its splicing panel the smallest.
 
@@ -1097,9 +1120,11 @@ correlated with nearby variants, and with the genetic component of other genes'
 expression [@zhao2024confounders]. Any of those may act on the trait directly.
 In extensive simulation the methods in use did not allow for these genetic
 confounders, and false positives were badly inflated [@zhao2024confounders].
-Linkage disequilibrium alone produces associations at genes that are not
-causal, and how strongly it does so depends on the expression-QTL weights used
-for the imputation [@focus2019finemapping]. A hit is a statement about the
+Linkage disequilibrium alone produces associations at genes that are not causal,
+and how strongly it does so depends on the expression-QTL weights used for the
+imputation [@focus2019finemapping]. Those authors give that as their reason for
+building a framework that returns a credible set of genes at a locus, instead of a single association [@focus2019finemapping]. That work is held here
+as an abstract. A hit is a statement about the
 predictor before it is one about the gene.
 
 In a genome-wide simulation, every established way of nominating genes from
@@ -1107,41 +1132,41 @@ expression and GWAS data returned high false-positive rates at stringent
 thresholds [@zhao2024confounders]. Colocalisation and probabilistic
 fine-mapping were among them [@zhao2024confounders]. Only the method modelling
 nearby genes and variants jointly held the false discovery proportion down, at
-a cost in power [@zhao2024confounders]. Fine-mapping of that kind was built for
-exactly that problem, and returns a credible set of genes at a locus instead of
-a single association [@focus2019finemapping]. None of this makes the failure an
-exotic one. Co-regulation of genes by shared regulatory elements is ordinary
-[@zhao2024confounders]. Half of all common variants in GTEx are an expression
-QTL in at least one tissue [@zhao2024confounders].
+a cost in power [@zhao2024confounders]. Those authors argue that the false-positive scenario is the common case and not
+the exception. Co-regulation of genes by shared regulatory elements is ordinary,
+on their argument [@zhao2024confounders]. They add that half of all common
+variants in GTEx are an expression QTL in at least one tissue
+[@zhao2024confounders].
 
-Polygenicity alone is enough to do it. The variance of the test statistic under
+A second critique holds that polygenicity alone is enough to inflate the test. The variance of the test statistic under
 the null rises linearly with both the GWAS sample size and the trait's
 polygenic heritability, with neither pleiotropy nor linkage involved
 [@liang2026variancecontrol]. The false-positive rate therefore worsens as
-studies grow. The inflation is not caused by imprecise expression prediction
-[@liang2026variancecontrol]. Correcting for polygenicity leaves co-regulation,
+studies grow. Those authors show from theory and simulation that imprecise expression
+prediction is not the cause [@liang2026variancecontrol]. Correcting for polygenicity leaves co-regulation,
 linkage-disequilibrium contamination and pleiotropy larger than the polygenic
 background unaddressed [@liang2026variancecontrol].
 
-Two assessments on real data follow, both abstract-only in this book's corpus.
-One tested the design against literature-curated candidate causal genes for
+Two further assessments follow, both abstract-only in this book's corpus. One is
+a perspective, which tested the design against literature-curated candidate causal genes for
 schizophrenia, low-density lipoprotein cholesterol and Crohn's disease
 [@twas2019opportunities]. It named the likely causal gene at some loci and
 several genes at others, which share expression QTLs [@twas2019opportunities].
 Spurious prioritisation was likeliest where the expression data came from
 unrelated tissues or cell types, though the test still prioritised better than
-simple baselines [@twas2019opportunities]. Colocalisation and association
-testing can also disagree markedly over one body of molecular and trait
-association data, and the inconsistent results sort into two kinds
-[@reconciling2022colocalization].
+simple baselines [@twas2019opportunities]. The authors of the other state that colocalisation and association testing can
+disagree markedly over one body of molecular and trait association data. They
+sort the inconsistent results into two kinds [@reconciling2022colocalization].
 
 The gap has been measured on proteins rather than transcripts. Across 1,408
 plasma metabolite GWAS integrated with UK Biobank protein QTLs, a proteome-wide
 association test implicated 2,217 genes, colocalisation implicated 170, and a
 method combining the two implicated 293 [@okamoto2025multiintact]. Roughly 95
-per cent of the association-test genes had no colocalisation support, which
-those authors attribute to linkage-disequilibrium hitchhiking
-[@okamoto2025multiintact].
+per cent of the association-test genes had no colocalisation support, which those authors attribute to linkage-disequilibrium hitchhiking
+[@okamoto2025multiintact]. That comparison and the polygenicity critique share
+an author. The critique's three-name byline closes with Hae Kyung Im, and the
+same name stands seventh of thirteen on the byline of the metabolite comparison
+[@liang2026variancecontrol].
 
 Every result above is gene-level or protein-level. See @sec-isoform-twas for
 what this design reports at isoform level, and @sec-isoform-qtl for the
@@ -1218,7 +1243,9 @@ never-smoking Korean women [@li2026lungisoqtl]. It returned 2,016 isoforms in
 more isoforms than a linear model gave on the same data [@li2026lungisoqtl].
 One study has mapped isoform abundance and isoform ratio side by side on the
 same samples, 33,451 isoforms each way, in blood from 400 to 432 dairy cattle
-[@zheng2026cattle]. Developing human brain has been mapped in a meta-cohort of
+[@zheng2026cattle].
+
+Developing human brain has been mapped in a meta-cohort of
 654 donor samples [@wen2024crossancestry]. There 11,845 genes carried an
 isoform-level association, and a three-way overlap left 2,312 genes detectable
 only at isoform level [@wen2024crossancestry]. In monocyte-derived dendritic
@@ -1229,7 +1256,7 @@ influenza and 41 per cent in interferon-beta [@ye2018isoformusage]. Direct
 native long-read sequencing of 60 lymphoblastoid lines returned 105
 transcript-level associations, 76 of them not detected as expression
 associations in a larger published short-read dataset of 317 samples
-[@directlongread2024trqtl].
+[@directlongread2024trqtl]. That work is held here as an abstract.
 
 In three of those studies the comparator differs in more than the phenotype:
 the lung map, the cattle cohort and the direct long-read lines. In the lung
@@ -1268,7 +1295,8 @@ counts were 1,715, 1,755 and 2,108 against isoform-usage counts of 717, 644 and
 gene by gene and the second isoform by isoform, so no ratio between them may be
 computed [@ye2018isoformusage].
 
-One caution belongs here, from the B-cell study itself. Of 372 variants
+One caution belongs here, and it is this book's reading of the B-cell study's
+own counts. Of 372 variants
 coinciding with a published GWAS association, 242 were found only by the
 isoform-level analysis. The per-variant GWAS hit rate was 2.0 per cent for the
 12,094 isoform-only variants, against 2.4 per cent for the 5,025 shared ones
@@ -1381,11 +1409,11 @@ significant gene associations. The 164 per cent increase the paper reports is
 the comparison of the two gene counts [@chang2025isoform]. An association
 count and a gene count are not a before and an after.
 
-The second headline figure is a share of linkage blocks. Of 622 independent
+The second headline figure compares two counts over one fixed denominator. Of 622 independent
 linkage-disequilibrium blocks carrying a genome-wide significant cancer risk
 SNP, the gene-level analysis tagged 288 and the isoform-level analysis 439,
-with 249 tagged by both [@chang2025isoform]. That comparison is what the paper
-reports as 52.4 per cent.
+with 249 tagged by both [@chang2025isoform]. The comparison of 439 with 288 is
+what the paper reports as 52.4 per cent.
 
 The third is a ratio of two estimates whose stated ranges overlap. Isoform
 expression was put at mediating 19.2 per cent of cancer risk heritability,
@@ -1845,7 +1873,7 @@ size excludes large exons and regulatory sequence, results depend on cell type
 and promoter, and a percent-spliced-in threshold needs separate consideration per
 tissue.
 
-That calibration has since been done for a minigene assay
+A calibration of a minigene assay has since been reported
 [@canson2026constructassays]. It was retrospective, against ClinVar
 classifications of October 2025. One panel excludes canonical splice-site
 dinucleotide variants, and holds 83 benign or likely benign and 28 pathogenic or
@@ -1900,11 +1928,11 @@ clinical calibration is not required to apply a PVS1 (RNA) code when a
 patient-material assay shows complete impact or no impact. Its value lies instead
 in setting the threshold for partial impact.
 
-That calibration is not an outside check on the scheme it calibrates. Names from
-the subgroup's byline recur on the calibration's byline, and the two documents'
-affiliation blocks name institutions in common. Treating repeated name strings as
-the same people is this book's reading of two bylines, which neither document
-states.
+That calibration is not an outside check on the scheme it calibrates. Its byline
+carries George A R Wiggins second and Logan C Walker fifth of six names, and its own reference entry for the subgroup's
+recommendations prints Walker first and
+Wiggins third [@canson2026constructassays]. The scale and the recommendations it
+is fitted to therefore share at least those two authors. Treating a repeated name as the same person is this book's reading.
 
 A different kind of assay has been calibrated too, though not on the same scale
 and not into the same codes. A multiplexed splicing reporter recovered 47 ClinVar
@@ -1962,8 +1990,7 @@ cent of normal.
 Three constraints bound what the assay can see. The transcripts are read in part
 rather than whole. RT-PCR and both targeted and whole-transcriptome RNA-seq
 report which splicing events occurred, and not the complete exon structure of the
-resulting mRNA, as the guideline subgroup states in a preprint
-[@walker2023application]. The same statement adds that comprehensive long-read
+resulting mRNA, as the guideline subgroup itself states [@walker2023application]. The same statement adds that comprehensive long-read
 data is still lacking for many disease-susceptibility genes. The tissue has to
 contain the transcript. One transcriptome-directed diagnostic study solved cases
 with RNA sequencing from both whole blood and skin fibroblasts
@@ -2023,8 +2050,9 @@ series, exon trapping was used in 23 cases, for three kinds of reason
 obtained, the GTEx median transcripts-per-million being too low or too variable
 for genes such as ALK, RYR1, MYH6, MYH8 and SLC6A1. In other cases an
 RNA-sequencing finding needed independent support. Or the effect was uncertain in
-tissue RNA, often for want of a heterozygous single-nucleotide polymorphism to
-phase it.
+tissue RNA, often for want of a heterozygous single-nucleotide polymorphism to phase it. By
+this book's own arithmetic, 23 is what remains of the 37 exon-trapping cases in
+@sec-reclassification once the 14 run alongside patient RNA are taken out.
 
 The construct can also produce nothing to interpret. In one group's earlier work
 only 33 of 119 wild-type full-length gene-splicing constructs, 28 per cent, gave
@@ -2377,13 +2405,13 @@ quantified on the same material ran from 1.1 per cent precision (CICERO) and 4.3
 per cent (FusionCatcher) to 43.8 per cent (STAR-Fusion), all at 92.9 to 100 per
 cent sensitivity [@lahaye2021discovery].
 
-Across the seven callers run on that paediatric cohort, candidate output and
-sensitivity do not track each other. Averaged per case the callers reported 34,
+Across the seven callers run on that paediatric cohort, sensitivity does not
+simply rise with candidate output. Averaged per case the callers reported 34,
 37, 54, 71, 1,134, 1,554 and 1,909 candidate fusions. Their sensitivities for the
 cohort's 67 clinically relevant fusions were 86.6, 85.1, 88.1, 94.0, 97.0, 89.6
-and 92.5 per cent in that same order. So the three callers that call least are
-also the three that find least, and the best sensitivity in the table belongs to a
-caller averaging 1,134 calls a case [@lahaye2021discovery]. Those 67 fusions are
+and 92.5 per cent in that same order. So the three callers that call least are also the three that find least. The
+best sensitivity in the table belongs to a caller averaging 1,134 calls a case,
+and not to either of the two that call more [@lahaye2021discovery]. Those 67 fusions are
 what the consensus pipeline itself reported.
 
 In a clinical series of 517 formalin-fixed solid tumours whose standard treatment options were
@@ -2476,12 +2504,11 @@ five technicians or two laboratories [@arv7mrna2018indepth]. In a prospective
 study of 45 patients with metastatic castration-resistant prostate cancer, 13
 were ineligible, 22 scored negative and 10 positive [@arv7mrna2018indepth]. The
 median time from sample to informing the physician was 7 days, within a range of
-2 to 11 days [@arv7mrna2018indepth]. What reaches the report in both of these
-assays is a presence or an absence.
+2 to 11 days [@arv7mrna2018indepth].
 
 ## Transcriptomes in the clinic {#sec-clinical}
 
-The honest summary of adoption comes from a 2025 validation of an integrated
+One summary of adoption comes from a 2025 validation of an integrated
 tumour DNA-plus-RNA exome assay. It describes RNA-seq as the standard way to
 measure fusions and characterise tissue phenotype, while stating in the same
 sentence that its clinical adoption remains limited [@yudina2025clinical].
@@ -2512,8 +2539,8 @@ advanced soft-tissue sarcoma samples run across two platforms
 [@auzanneau2020feasibility]. The pilot judged 44 days to fit inside the seven
 weeks the care pathway allowed [@auzanneau2020feasibility].
 
-RNA integrity is where a measurement became a rule about which patients are
-tested. In the same pilot, tumour RNA with an integrity number above 6 sequenced
+RNA integrity is where a measurement became a rule about what is sequenced at
+all. In the same pilot, tumour RNA with an integrity number above 6 sequenced
 successfully in every case [@auzanneau2020feasibility]. Library yield fell below
 an integrity number of 7 [@auzanneau2020feasibility]. RNA with an integrity
 number under 3 could not be sequenced with the stranded messenger RNA protocol in
@@ -2526,9 +2553,7 @@ clinician is not standardised. Of the 17 laboratories surveyed, 41 per cent (7)
 integrated fusion reporting into the overall pathology report for every tumour
 histology tested [@stockley2023consensus]. A further 24 per cent (4) did so for
 certain histologies only [@stockley2023consensus]. The group reached no consensus
-on how such a report should be formulated [@stockley2023consensus]. The same
-survey asked what a laboratory does with a specimen below the assay's validated
-input. Sixty-five per cent (11 of 17) used 10 to 30 nanograms of RNA
+on how such a report should be formulated [@stockley2023consensus]. The same survey covers the poor specimen too. Sixty-five per cent (11 of 17) used 10 to 30 nanograms of RNA
 [@stockley2023consensus]. For a challenging specimen with no alternative tissue,
 71 per cent (12 of 17) said they would run the assay at the lower validated input
 limit [@stockley2023consensus]. They would then caveat a negative result, or seek
@@ -2539,6 +2564,5 @@ institution's, the turnaround figures belong to a pathway and to a panel, and th
 integrity threshold decides which specimens are sequenced at all. Where splicing
 itself reaches a clinical report, the evidence behind it is thin. Positive
 agreement for the single approved splice-variant claim rests on three samples.
-The approved route to one splicing biomarker reads DNA and infers the rest. The
-one assay whose result is a transcript form is called promising rather than
-established, on the prospective series reported above.
+The approved route to one splicing biomarker reads DNA and infers the rest. One assay does report a transcript form as its result, and the review cited
+above calls that detection promising rather than established.
