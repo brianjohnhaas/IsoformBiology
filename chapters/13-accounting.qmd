@@ -39,6 +39,7 @@ gives the figure those words round.
 | 606 | genes with an isoform-abundance association and no gene-expression association at all | cattle cohort, gene phenotype on short reads and isoform phenotype on long | @sec-isoform-qtl | [@zheng2026cattle], preprint |
 | 684 of 936 | gene-level protein interactions not shared by all isoforms of the gene | isoform-resolved binding screen, transcription factors | @sec-interactome | [@lambourne2025tfisoforms], preprint |
 | 73.0 per cent | protein-coding genes whose top-expressed transcript was not the same one in every sample | long-read RNA-seq, ENCODE4 panel | @sec-encode4 | [@reese2023encode4], preprint |
+| 11 to 25 per cent | gene-level lead variants in linkage disequilibrium above r-squared 0.8 with a transcript-level lead on the same samples | stem-cell derived macrophages | @sec-isoform-qtl | [@alasoo2019promoter] |
 
 Two rows point the opposite way from the rest and are easy to misread. The
 Fansler figure is the share of three-prime UTR events that *do* coincide with an
@@ -48,8 +49,11 @@ remainder is the claim.
 
 The configuration that makes a gene total actively misleading is narrower than
 any of these rows. In the B cell data, 1,135 variants had significantly
-different effect sizes on different isoforms of one gene and 153 pushed two
-isoforms in opposite directions [@nagura2025longread]. Summing isoform counts
+different effect sizes on different isoforms of one gene, hitting 661 isoforms
+in 254 genes. Of those, 153 pushed two isoforms in opposite directions, hitting
+75 isoforms in 22 genes [@nagura2025longread]. Without the gene counts the
+variant counts read as touching a far wider part of the transcriptome than they
+do. Summing isoform counts
 into a gene total cancels that second group exactly, and no amount of depth
 recovers it.
 
@@ -68,11 +72,13 @@ collecting them is the only honest way to read the table above.
 | two of 7 and two of 36 | patients reaching one interval of eight-week transfusion independence | phase 1 dose expansion | @sec-cancer-therapeutics | [@h3b8800phase1lrmds2025], abstract only |
 | about 30 per cent | more associations from the event-level phenotype than from the others, with several per gene allowed for roughly 24 per cent of genes | stem-cell derived macrophages, event-level phenotype | @sec-apa-qtl | [@alasoo2019promoter] |
 | 10 to 20 per cent | gain in effective sample size from isoform-level testing, against about four times as many tests | isoform-level association testing, neuropsychiatric traits | @sec-isoform-twas | [@bhattacharya2023isotwas] |
+| almost 80 per cent | expressed genes whose major transcript is at least twice as abundant as the next | primary tissues | @sec-dtu | [@gonzalezporta2013dominanttranscript] |
 
-One row of this second table is qualified by a row of the first. The
-major-transcript share is a figure about how much. The ENCODE4 panel asked
-which transcript that is, and found it changes between samples for most
-protein-coding genes of its own collection. One gene may express the same dominant form in
+One row of this second table is qualified by a row of the first. The major-transcript share is a figure about how much. Which transcript that
+is changes between samples, and the same 2013 study found about 35 per cent of
+genes switching which transcript dominates between tissues
+[@gonzalezporta2013dominanttranscript]. The ENCODE4 panel put the figure higher
+within its own collection, at most protein-coding genes. One gene may express the same dominant form in
 every sample of a panel, while another expresses a different one in each. A
 gene total cannot tell those two apart.
 
