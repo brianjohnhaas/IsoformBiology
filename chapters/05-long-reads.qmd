@@ -273,8 +273,8 @@ Some of the gap belongs to the aligner. With around 10 per cent per-read error
 on nanopore R9.4.1 native RNA, spliced alignment recovered 80.7 per cent of mouse
 introns as canonical against 98.5 per cent in the reference annotation. Nanopore cDNA from the same samples did worse at 67.7 per cent
 [@sessegolo2019transcriptome]. That matters for the canonical-dinucleotide gap
-reported in @sec-artifacts, which this chapter had left to sequencing error
-alone.
+reported in @sec-artifacts, which that section already declines to charge to
+sequencing error alone.
 
 Accuracy can be raised, and each route costs something. Measured in 2018 on one synthetic cDNA pool, median read accuracy ran from 87
 per cent for single-pass nanopore to 98.9 per cent for PacBio circular
@@ -287,7 +287,7 @@ PacBio circular consensus [@volden2018improving].
 
 The PacBio route buys accuracy with passes over the same molecule, so insert
 length and accuracy trade against each other. The 2019 circular consensus
-protocol that produced 99.8 per cent accurate reads averaging 13.5 kb was
+protocol that produced 99.8 per cent accurate genomic DNA reads averaging 13.5 kb was
 designed around needing about ten passes [@wenger2019accurate]. Concatenating
 cDNAs trades the other way: its libraries returned 45.3 million reads at the median, where standard Iso-Seq
 returned 4.3 million, roughly tenfold. Median mapped read length fell from 2,338 bp to 1,677 bp
@@ -570,8 +570,10 @@ built [@su2024assessment].
 
 ### A tension this book has to own
 
-Every long-read method above identifies an isoform by its splice chain, with a
-coordinate tolerance. @sec-three-axes argues that a transcript has three
+Most of the long-read methods above identify an isoform by its splice chain,
+with a coordinate tolerance. Two of the methods above do not. One tests near-identical candidates at
+the positions where they differ. The other decomposes each alignment through a
+splice graph whose nodes include inferred start and end sites. @sec-three-axes argues that a transcript has three
 independent parts and that collapsing a splice chain onto one transcript is
 exactly what an annotation should not do. The methods the field actually uses
 make that collapse, and then recover the ends separately or not at all. The
@@ -741,15 +743,21 @@ droplet count and says nothing about whose cells gave the other, so the two are
 not a matched pair. Those authors
 state that 3'-biased droplet reads never reach some splicing events at all
 [@olivieri2021splicing]. Because the alternatively spliced exons of PTPRC sit
-near the 5' end of the transcript, 3' gene-expression libraries left under a
-tenth of cells positive for either CD45 isoform even at saturating depth
-[@michalik2024ideis].
+near the 5' end of the transcript, a subsampling analysis of one pool of one
+published 3' gene-expression dataset put the ceiling on cells callable for
+either CD45 isoform below a tenth [@michalik2024ideis]. That ceiling is the
+maximum of a fitted saturation curve, not an observation. Reaching half of it
+would need depths of a hundred thousand reads per cell and more, against the
+fifteen thousand those authors call typical [@michalik2024ideis].
 
-The bias is less simple than it sounds. In one 3'-biased chemistry, junction
-recovery did not fall off toward the 5' end of genes. Recall was slightly lower
-close to the 3' terminus than tens of kilobases upstream, which complicates the
-assumption that 3' counting is uniformly blind to upstream splicing
-[@saferali2026framework].
+The bias is less simple than it sounds. A preprint reports that among
+junctions robustly expressed in bulk in its own cohort, recall from a 3'-biased
+chemistry was 71.4 per cent within 500 bases of the 3' terminus and 80.2 per
+cent for junctions 50 to 100 kilobases upstream [@saferali2026framework]. Those two
+figures describe that cohort rather than the assay. Set against the whole
+confident bulk junction set, the same assay's recall is 14.4 per cent
+[@saferali2026framework]. So the fall-off is not simply toward the 5' end, and
+the assay is nonetheless far from complete.
 
 What has been found with that reach sits later in the book. @sec-isoform-only
 has the share of isoform variation that gene-level counting cannot explain,
