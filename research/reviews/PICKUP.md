@@ -3,42 +3,55 @@
 Current as of 2026-12-12, evening. The book's measured state is in
 `research/reviews/LEDGER.md`; this file is what is open.
 
-## Two drafts are written and deliberately not merged
+## The chapter 2 merge: everything it needs is now decided
 
 `research/drafts/ch02-animal-tree-2026-12-12.qmd` (39 records, 166 sentences)
 and `research/drafts/ch02-worked-cases-2026-12-12.qmd` (31 records, 173
-sentences) together cover every one of chapter 2's seventy uncited records.
-Both pass the style and overlap gates as drafts. **They are held because no
-second reader has checked `ANM-036` to `ANM-105` against their sources.**
-Writing before that review is the chapter 6 mistake `AGENT-BRIEFS.md` opens
-with, where 24 records had to be amended after the chapter had been written
-from them. A records-against-sources review was dispatched; look for
-`research/reviews/ch02/records/REVIEW-2026-12-12.md`.
+sentences) cover all seventy of chapter 2's uncited records. **They are not
+merged, and the reason is time rather than readiness.** Merging them takes the
+chapter from 8,463 words to about 18,900, which is the largest single change the
+book has had, and it was ready at 21:00 on a day that stops at 23:40. Landing
+that without an audit is the mistake this project keeps writing down.
 
-**Merging them is not a paste.** Three things have to be decided first, and each
-is editorial rather than mechanical:
+Everything the merge needs has been settled, so it is now a mechanical job:
 
-1. **The chapter's own inclusion test excludes all seventy records.** Its
-   opening says the cases here are ones where someone tied an isoform
-   difference to a phenotype, and a later sentence says every case in the
-   chapter comes from that group. Not one of the seventy perturbs an isoform:
-   they are surveys, frame tests, censuses and byline comparisons. Either the
-   chapter widens its stated remit, with a sentence saying so, or the new
-   material needs its own framing. Both drafts flag this; it is the single
-   biggest thing to settle.
-2. **The two drafts collide in the closing paragraph**, and the worked-cases
-   draft names the landing order and the one phrase of the other that should
-   change.
-3. **The first-draft callout's abstract-only count is left as `NN` in both
-   drafts, on purpose.** Each writer added sources of both kinds and neither
-   guessed the total.
+1. **Records.** Reviewed against their sources, 34 amended, then corrected: 21
+   records amended, 12 at the claim, 3 new (`ANM-115` cephalopod independence,
+   `ANM-116` a methodological caveat, `ANM-117` the chapter 2 against chapter 3
+   class-balance difference). `verify_claims.py` on the file is clean at 213.
+2. **Drafts against the corrected records.** `ch02/drafts-recheck-2026-12-12.md`
+   names 14 sentences that were wrong and 2 understated, each with a replacement
+   written from the claim. A corrections pass has applied them; see
+   `ch02/drafts-corrected-2026-12-12.md` for what it did and where it departed.
+3. **The opening.** Keep the phenotype test; it is not stranded. Seven of the
+   worked-cases records do tie an isoform difference to a phenotype, and an
+   eighth does at gene level. What fails is the claim that the test is the
+   inclusion rule, which 62 of the 70 contradict, so add a clause for the two
+   other kinds of evidence: surveys of how much of this biology exists across
+   the tree, and measurements that stop short of the tie. The paired sentence is
+   at `chapters/02-animals.qmd:961`, **not `:889` as both drafts say**, and
+   narrowing it to "the worked cases" is still too strong.
+4. **Landing order, and a third collision neither draft saw.** Both drafts
+   target the same gap in `#sec-sexdet-fly`: the worked-cases draft puts four
+   `###` sections there and the tree draft a new `##`. **The `###` sections must
+   land first**, or they end up underneath the `##`. In the closing paragraph the
+   worked-cases draft's stated order and its named phrase change are both right,
+   and the phrase change is necessary rather than optional; keep the tree
+   opener's second clause. **Every chapter line number in both drafts is stale.**
+5. **The callout's `NN` is forty-two**, of 114 cited sources, and the preprint
+   count becomes five. One of the three preprints already in the chapter is a
+   clustered-protocadherin source, so the callout's "several Dscam1 records"
+   already mis-describes it.
+6. **Style.** The chapter sits near the 19.0 mean with little headroom and the
+   drafts are 339 sentences. Expect the style gate to fight; the drafts were
+   written short on purpose, at 17.5 and 16.4 mean.
 
-Both drafts also carry a long "Records needed" section. The two most
-load-bearing: how many of the 65 species in `ANM-037` and `ANM-038` are animals
-(two figures in the tree draft are animal subsets of a total no claim states),
-and `ANM-049`'s note that the adaptive recoding paper reuses the squid study's
-own sequencing data and names the accession, which is far stronger than a
-byline overlap and is unwritable as a note.
+Two things the merge must not do. The tree draft's 23-species figures at about
+`:103-106` are correctly scoped and must be left alone; it is the restatement
+further down that drops the floor scope. And the chapter may not say how many of
+the 65 species are animals, in either direction: no line gives a subtotal, 23 is
+a floor-restricted set, and the claim that the paper does not state it rests on
+a grep nobody has re-run.
 
 ## Open, in order
 
