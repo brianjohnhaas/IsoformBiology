@@ -34,13 +34,14 @@ run check_citations   python3 -I scripts/check_citations.py    || fails=$((fails
 run check_figures     python3 -I scripts/check_figures.py      || fails=$((fails+1))
 run check_fig_text    python3 -I scripts/check_fig_text.py     || fails=$((fails+1))
 run check_withdrawn   python3 -I scripts/check_withdrawn.py    || fails=$((fails+1))
+run check_headings    python3 -I scripts/check_headings.py     || fails=$((fails+1))
 run check_xrefs       python3 -I scripts/check_xrefs.py        || fails=$((fails+1))
 run check_style       python3 -I scripts/check_style.py        || fails=$((fails+1))
 run check_accounting  python3 -I scripts/check_accounting.py   || fails=$((fails+1))
 
 echo
 if [ "$fails" -eq 0 ]; then
-  echo "all 10 gates pass"
+  echo "all 11 gates pass"
 else
   echo "$fails gate(s) FAILED - do not commit"
 fi
