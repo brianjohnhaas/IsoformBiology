@@ -1,0 +1,1361 @@
+area: 'singlecell-spatial: owed records for chapter 8, worst first'
+researcher: ch08-owed-pass 2026-12-18
+date: '2026-12-18'
+corpus: paperclip, read 2026-12-18
+note: 'Chapter 8 owed-records pass, 2026-12-18. Worst-first against research/reviews/ch08/owed-2026-12-18.md
+  and the chapter 8 section of research/reviews/RECORDS-OWED.md. Built against base research/08-singlecell-spatial.yml
+  at 282 records, maximum id SCS-360; new ids start at SCS-361. Rebuild rather than merge if the base
+  has moved. Entries carrying id plus claim or note only are PATCHES and merge_blocks.py folds them into
+  the existing record; every patch note contains the record''s existing note verbatim with one paragraph
+  appended, because a patch replaces the field wholesale and these records'' tier, denominator and pairing
+  caveats must survive. Every source block is copied verbatim from the record the promotion came from,
+  including preprint: true and metadata_source. Every cited line was opened with paperclip cat or paperclip
+  grep, dumped whole to a scratch file, and the audit quote sliced out of the dumped line between two
+  ASCII anchors, so no quote was retyped. merge_blocks.py was not run against this file in any mode, on
+  instruction.'
+claims:
+- id: SCS-361
+  claim: No part of that human-against-mouse immune splicing comparison was measured on single cells.
+    Its four datasets were picked out of a public-repository search for expression-profiling experiments
+    covering no fewer than four naive immune cell types across seven or more samples, single-cell datasets
+    were among the kinds thrown out before the four were chosen, and every dataset kept carries two or
+    more replicates of each cell type.
+  topic: 'cross-species conservation of cell-type isoform programmes: what was measured'
+  source:
+    doc_id: bio_8a2c7d9f0d7b
+    title: Alternative splicing use ratio is not conserved between human and mouse immune cells
+    authors: Ner-Gaon, H.; Nudelman, N.; Shay, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.10.12.758440
+    bibkey: nergaon2026splicingratio
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L15
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_8a2c7d9f0d7b#L15
+    quote: After filtering out single cell datasets, SuperSerieses, datasets without naïve immune cells,
+      datasets with low depth, and datasets with less than four cell types
+  confidence: high
+  note: 'tier: the measurement unit of a comparison, read from the paper''s own methods. Promoted 2026-12-18
+    by the chapter 8 owed-records pass from the note on SCS-145, which says this measurement is of sorted
+    populations and not of single cells. The reviews rank it first in chapter 8 because a reader who misses
+    it takes a population measurement for a single-cell counter-result. Two things about the wording.
+    The word bulk is not available: a within-document grep for bulk|Bulk|BULK over this document returns
+    no match, so the note''s "bulk RNA-seq" phrasing cannot be anchored and this claim states the exclusion
+    of single-cell data instead, which the methods line does carry. Neither is sorted: the only uses of
+    that word in the document are other studies that did not examine sorted immune cell types, at L7,
+    and the sorting of alignment files by SAMtools, at L15, so a chapter sentence calling these sorted
+    populations is reading L7''s contrast rather than a statement about these four datasets, and SCS-145''s
+    own claim carries the word too, so an amendment to that claim is still owed; this pass did not make
+    it, because deciding whether the repository series titles can supply the word means reading documents
+    outside this one. SCS-145 and SCS-147 both list L15 among their cited lines without quoting it; SCS-145
+    quotes L27 and SCS-147 quotes L36, so no span overlaps this one, and the reciprocal declarations are
+    in both records'' patches in this block. WHAT THIS LICENSES: the chapter''s contrast at qmd:275 between
+    this comparison and the single-cell spermatogenesis results, in the form "not single cells" rather
+    than "sorted populations".'
+- id: SCS-145
+  note: 'tier: cross-species comparison of a measured isoform ratio against a within-species control.
+    Disagrees in direction with SCS-018, which reports that exons distinguishing mouse brain cell types
+    tended to distinguish the same cell types in human hippocampus. The two are not strictly comparable
+    and the chapter must say so: SCS-018 asks whether a cell-type contrast transfers, this asks whether
+    the absolute usage ratio in one cell type matches between species, and this measurement is bulk RNA-seq
+    of sorted populations, not single cells - the authors state they filtered single-cell datasets out
+    of their GEO search. The denominator needs flagging the way the chapter flags the 60-per-cent UTR
+    case: these percentages are of events comparable in that cell type, whereas the 1,823 figure counts
+    events comparable in at least one cell type, and the per-cell-type comparable counts, which are the
+    denominators of these percentages, appear only in the source''s Table 1, cited by row name at L30;
+    the figures L30 prints in running text, 748 to 908 differentially spliced and 271 to 349 unchanged,
+    are the numerators. The design is asymmetric and the claim now says so: L26 names the three comparisons
+    actually run, and the cross-species one is a single human dataset against a single mouse dataset,
+    chosen at L15 because one laboratory generated both, with the second dataset of each species supplying
+    only the within-species control. The 1,823 in turn came from 110,174 orthologous junctions, so the
+    percentages describe only well-covered genes. The within-species figures are not a clean technical
+    control: the authors read the 29 to 37 per cent within-human rate as showing their differential-splicing
+    calls are either noisy or protocol-dependent, which is why they added the reproducibility filter SCS-146
+    records. PROMOTED 2026-12-18 by the chapter 8 owed-records pass: the half of this note saying the
+    measurement is not of single cells is now SCS-361, anchored on the methods line L15, which lists single-cell
+    datasets among those filtered out of the repository search. Two qualifications came out of that read
+    and are recorded here because they bear on what the chapter may write. The word bulk appears nowhere
+    in this document, so it cannot be used of this measurement in prose or in a claim. The word sorted
+    is used only of other studies, at L7, and of alignment files, at L15, so "sorted populations" is an
+    inference from L7''s contrast and not a statement about these four datasets. That reaches this record''s
+    own claim, which says "five sorted naive immune cell types": the word is on no line of this document
+    and an amendment is owed on the claim as well as on the chapter. SCS-361 quotes L15, which this record
+    and SCS-147 also cite; this record''s quote is on L27 and SCS-147''s on L36, so the three spans do
+    not overlap.'
+- id: SCS-362
+  claim: Both hepatocellular carcinoma cohorts behind that splicing-based T cell partition were collected
+    by the authors themselves. Their sample-collection statement takes six patients between December 2023
+    and January 2024 at a hospital in Fujian and then a further seven for the validation analysis between
+    November 2024 and January 2025, with consent from every participant; the six are the group the paper
+    calls its training cohort and the seven the dataset it calls independent.
+  topic: 'whether isoform data recovers cell populations: how independent the replication is'
+  source:
+    doc_id: PMC13327004
+    title: T Cell Heterogeneity Shaped by Alternative Splicing Predicts Prognosis in Hepatocellular Carcinoma
+    authors: Peng, X.; Li, Z.; Dong, X.; Cai, Z.; Lu, C.; Gao, J.; You, S.; Wang, Y.; Mao, J.; Liu, X.;
+      Chen, G.; Wang, Y.
+    journal: Cancer Science
+    year: 2026
+    doi: 10.1111/cas.70394
+    bibkey: peng2026tcellsplicing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L34,L55,L75
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13327004#L34,L55,L75
+    quote: six patients diagnosed with HCC from 2023.12 to 2024.01 in Mengchao Hepatobiliary Hospital
+      of Fujian Medical University, and an additional seven HCC patients
+  confidence: high
+  note: 'tier: the provenance of a replication cohort, read from the paper''s own ethics statement and
+    from the two results sentences that name the cohorts. Promoted 2026-12-18 by the chapter 8 owed-records
+    pass from the note on SCS-176, and it corrects that note rather than extending it. The note treats
+    the origin of the seven-patient replication set as unrecorded; L34 records it, and L34 is not among
+    the lines SCS-176 cites. L34 is the ethics and sample-collection paragraph: it enrols six patients
+    at the Mengchao Hepatobiliary Hospital of Fujian Medical University across two months of 2023 and
+    2024 and a further seven for the validation analysis across three months of 2024 and 2025, with consent
+    taken from each participant, so the second cohort is a later recruitment by the same group and not
+    an outside dataset. One limit of that line, and the claim keeps to it: the hospital is named in the
+    clause about the six, and the seven are introduced as additional patients in the same sentence without
+    the place being repeated, so the claim does not say the second cohort was recruited at the same hospital.
+    L34 writes the two windows as 2023.12 to 2024.01 and 2024.11 to 2025.01; the claim writes the same
+    windows as months and years, so the digits differ in notation and not in value. L55 is where these
+    authors call the six their training cohort and L75 is where they call the seven independent, so both
+    words in the claim are theirs and neither is this project''s. The last sentence of the claim is bounded
+    by what the paper reports: the public bulk datasets at L46, GSE148355 and GSE202069, belong to the
+    prognostic model and not to this single-cell replication. SCS-176 also cites L55 and L75; its quote
+    sits on L59, so no span overlaps this one, and the reciprocal declaration is in SCS-176''s patch in
+    this block. WHAT THIS LICENSES: the chapter may say at qmd:97 that the second cohort is the same group''s
+    later recruitment and that independent is those authors'' word for it, in place of asserting independence.'
+- id: SCS-176
+  claim: 'In a six-patient hepatocellular carcinoma cohort these authors call their training cohort, profiled
+    with a full-length droplet protocol, splicing-based clustering sorted T cells into two states that
+    cut across the twelve transcriptionally defined T cell subclusters rather than coinciding with them,
+    those two states differing in 371 genes expressed more highly in one and 134 in the other; applying
+    the method to a second cohort of seven patients, which those authors call independent, again gave
+    two states with the transcriptional subsets nested inside them, while the source''s own account of
+    how many cells went into that clustering does not reconcile: a figure caption puts 50,792 cells of
+    all types in the splicing-based clustering while the methods cap that clustering''s input at 2,000
+    cells per sample, and no cited line gives a count for the T cells the two-state result rests on.'
+  note: 'tier: measurement that resolves isoforms rather than genes, with a cell population as the outcome
+    and an independent cohort as replication. This is the strongest positive on the chapter''s first conflict,
+    because unlike SCS-001, SCS-156 and SCS-169 it rests on a cohort these authors describe as their own
+    training cohort rather than on a reanalysis of a published dataset, and because the partition reappears
+    in a second cohort. Who produced the seven-patient validation dataset is not stated in the lines read;
+    the authors call it independent. It uses the same algorithm as SCS-169 but a different laboratory
+    and different data, and these authors note that their chemistry differs from the Smart-seq data that
+    algorithm was developed on and that they tightened its thresholds in response. The same qualification
+    as SCS-156 and SCS-169 applies and is worth more here because the claim is stronger: the two splicing-defined
+    states also differ in gene expression, with 371 genes higher in one and 134 in the other, so the finding
+    is that expression clustering drew a different boundary, not that the boundary is invisible to expression,
+    which is why those two gene counts are in the claim and not only here. The source is internally inconsistent
+    about how many cells were clustered: the methods at L38, now cited, say 2,000 cells were randomly
+    selected from each sample because of hardware memory constraints, and the results narrative at L55
+    repeats the cap over six patients, which holds that total near 12,000, while the figure caption describes
+    50,792 cells clustered by the splicing method. The claim no longer attaches 50,792 to sequencing:
+    L56 attaches it to the splicing-based clustering of all major cell types, in a caption that lists
+    the CD4 and CD8 panels separately, and no line read states a sequenced-cell count at all. The chapter
+    must not resolve the two figures, and must not use either as the number of T cells behind the two
+    states. The prognostic model built on these events belongs to the disease chapters and is not recorded.
+    AMENDED AND PART-PROMOTED 2026-12-18 by the chapter 8 owed-records pass. Two sentences of this note
+    are now spent and one of them was wrong. Spent: the claim now attributes the phrase "training cohort"
+    to these authors, which L55 carries, and no longer asserts the seven-patient dataset to be independent,
+    which is their word and is now attributed to them in the claim. Wrong: "Who produced the seven-patient
+    validation dataset is not stated in the lines read; the authors call it independent" rests on a partial
+    read. L34, which this record does not cite, is the sample-collection paragraph, and it covers both
+    cohorts under one consent statement: six patients between December 2023 and January 2024 at the Mengchao
+    Hepatobiliary Hospital of Fujian Medical University, and seven more for the validation analysis between
+    November 2024 and January 2025, introduced as additional patients without the place being named again.
+    So the replication is a later collection by the same group. That fact is now SCS-362, which cites
+    L34 with L55 and L75; this record also cites L55 and L75 but quotes L59, so no span overlaps. Nothing
+    else in this note changes, and in particular the ruling that the chapter must not reconcile the 50,792
+    and the 2,000-cell cap still stands.'
+- id: SCS-363
+  claim: The classifier behind that multi-UTR switching fraction and the reference it runs against are
+    both the authors' own. They mapped cleavage sites from Microwell-seq reads of 206 primary cell types
+    of human and mouse, crossed those sites with the public GENCODE catalogue to make an annotation they
+    call theirs and which holds 40 per cent more sites than GENCODE does, then classified genes and counted
+    switches with a quantification pipeline they also built. So the gene set and the switch rule come
+    from within one pipeline, resting on a reference that extends a public catalogue rather than being
+    tested against one.
+  topic: 'denominator of the switching fraction: whose classifier it is'
+  source:
+    doc_id: PMC11094166
+    title: Quantifying 3'UTR length from scRNA-seq data reveals changes independent of gene expression
+    authors: Fansler, M. M.; Mitschka, S.; Mayr, C.
+    journal: Nature Communications
+    year: 2024
+    doi: 10.1038/s41467-024-48254-9
+    bibkey: fansler2024quantifying
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L13,L16,L32
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11094166#L13,L16,L32
+    quote: Next, we used our scUTRquant pipeline to gain insights into broader patterns and characteristics
+  confidence: high
+  note: 'tier: provenance of a classifier and its reference, read from the paper''s own results text.
+    Promoted 2026-12-18 by the chapter 8 owed-records pass from the notes on SCS-202 and SCS-203, which
+    both carry the ownership and neither claims it. Anchored on body text on purpose: L29 is the legend
+    of the figure the switching figure points to, and SCHEMA forbids a caption as the sole anchor for
+    a fact, so the ownership is taken from L13, where these authors call the cleavage-site annotation
+    theirs and give its scale, from L16, where they set out how it was built, and from L32, where they
+    call the quantification pipeline theirs and give the rule that sorts genes into single-UTR and multi-UTR.
+    The claim is deliberately weaker than the note it promotes. SCS-202''s note says both halves of the
+    classification come from inside one pipeline; L16 shows the reference is not purely internal, since
+    the Microwell-seq sites were intersected with GENCODE and the resulting annotation is described as
+    an extension of it, by 40 per cent. What is internal is that the extension, the pipeline and the switch
+    rule are all this group''s. The fraction the claim speaks of is the one SCS-202 carries, 60 per cent
+    in human and 52 in mouse; those figures sit on L34 with the switch rule''s filters on L117, both read
+    for this pass and both cited by SCS-202, and they are not repeated in this claim because a record
+    should not print a number its own anchor cannot be checked against. The 206 cell types are L13''s
+    and L16''s figure for the annotation; the 355 human cell types SCS-203 reports are the dataset the
+    classification was then run over, and the two must not be conflated. SCS-203 cites L16 and L32 as
+    well; its quote is the sentence of L32 counting 16,185 detected protein-coding genes, so the two spans
+    do not overlap, and the reciprocal declaration is in SCS-203''s patch in this block. WHAT THIS LICENSES:
+    the chapter''s sentence at qmd:383, which currently writes "the genes the pipeline classes as multi-UTR"
+    and inherits the wording the review calls insufficient, may now say whose pipeline and whose annotation
+    they are.'
+- id: SCS-202
+  note: 'tier: restatement of a published figure with the denominator and inclusion rules that the same
+    paper''s results, figure legend and methods supply. This is the correction the file''s leads call
+    for and it must not be silently rescaled. SCS-025 records the discussion phrasing at L65, which says
+    60 per cent of human genes; the legend of the figure that result points to, at L29, says fraction
+    of all multi-UTR genes across 234 human and 82 mouse cell types, and the methods at L117 give the
+    switch definition with the 200-cell and 5-TPM filters and the exclusion of intronic isoforms. The
+    474 cell types in SCS-025 is the paper''s overall analysis scope, not the cohort behind this figure,
+    which is 234 human plus 82 mouse. The chemistry is two-layered and SCS-203 carries it. The denominator
+    is also these authors'' own construct, which the chapter must say when it sets the figure beside counts
+    from other atlases: the genes counted as multi-UTR are classified by their own scUTRquant pipeline
+    against the cleavage-site annotation the same group built from Microwell-seq data, described at L16
+    as theirs, so both the switch rule and the gene set come from inside one pipeline. PROMOTED 2026-12-18
+    by the chapter 8 owed-records pass: the last sentence of this note, that the denominator is these
+    authors'' own construct because the multi-UTR class comes from their own pipeline and their own cleavage-site
+    annotation, is now SCS-363, anchored on L13, L16 and L32 rather than on the figure legend at L29.
+    SCS-363 is narrower than this sentence on one point: L16 shows the cleavage-site annotation was made
+    by intersecting their Microwell-seq sites with GENCODE and is described as a 40 per cent extension
+    of it, so the reference is not purely internal even though the extension, the pipeline and the switch
+    rule are. The instruction that the chapter must say so when it sets this figure beside counts from
+    other atlases is a rule for the prose, SCHEMA''s kind 2, and stays here.'
+- id: SCS-203
+  note: 'tier: classification counts with the authors'' own inclusion rule, plus the chemistry of the
+    annotation the counts rest on. The multi-UTR rule is at least two cleavage sites in the last exon
+    with an isoform reaching 10 per cent of the gene''s 3-prime UTR counts in some cell type, stated in
+    the same line; the Microwell-seq origin, the 35 per cent, the cell-type counts and the internal-priming
+    filtering at genomic adenosine stretches are at L16. The mouse counterpart, at L33, is 6766 of 16,195
+    expressed protein-coding genes, 42 per cent, multi-UTR and 1869, 12 per cent, making intronic isoforms
+    across 119 cell types, so the human and mouse fractions differ and the chapter must say which it is
+    quoting. Both halves of the classification are the same group''s: the cleavage sites come from the
+    Microwell-seq annotation they built, which L16 describes as theirs, and the gene classification from
+    their own scUTRquant pipeline at L32, so the single-UTR against multi-UTR split is internal to that
+    pipeline rather than measured against an outside annotation, and the same holds for the denominator
+    of SCS-202. Two things follow for the chapter: a tandem-3-prime-UTR figure covers roughly half the
+    protein-coding genes this atlas detected, and a quarter of human genes carry an intronic site whose
+    consequence is a different protein. Shares a senior author (Mayr) with SCS-217, so those two are not
+    independent on the subject of intronic polyadenylation. PROMOTED 2026-12-18 by the chapter 8 owed-records
+    pass: the sentence of this note saying both halves of the classification are the same group''s is
+    now SCS-363, which cites L13, L16 and L32. This record also cites L16 and L32; its quote is the sentence
+    of L32 counting 16,185 detected protein-coding genes and SCS-363''s is the opening of the same line,
+    so the two spans do not overlap. SCS-363 qualifies this note on one point: L16 builds the annotation
+    by intersecting the Microwell-seq sites with GENCODE and calls the result a 40 per cent extension
+    of it, so the cleavage sites are not wholly of the group''s own making even though the extension is.'
+- id: SCS-364
+  claim: The one outside check on those cell-type 3-prime end calls changed both the chemistry and the
+    tool. Its authors took a public collection of single mouse neocortex cells that includes GABAergic
+    interneurons, read by a full-length protocol rather than by 3-prime tagging, picked out the cells
+    whose types answer to the six interneuron types of their own study, quantified them with a tool written
+    for full-length data instead of with their own pipeline, and got across-type patterns for Rufy3, Syt7
+    and Itsn1 that matched what their own analysis had given.
+  topic: 'tandem 3-prime UTR against intronic events: the cross-chemistry check'
+  source:
+    doc_id: PMC8299648
+    title: Single-cell alternative polyadenylation analysis delineates GABAergic neuron types
+    authors: Yang, Y.; Paul, A.; Bach, T. N.; Huang, Z. J.; Zhang, M. Q.
+    journal: BMC Biology
+    year: 2021
+    doi: 10.1186/s12915-021-01076-3
+    bibkey: yang2021sapas
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L50
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8299648#L50
+    quote: we collected an independent public scRNA-seq dataset of mouse neocortex that containing GABAergic
+      interneurons
+  confidence: high
+  note: 'tier: replication of three named cell-type calls in an outside dataset on a different chemistry
+    with a different tool, read from the paper''s own results text. Promoted 2026-12-18 by the chapter
+    8 owed-records pass from the note on SCS-219. A method warning worth keeping: four within-document
+    greps for neocortex, Smart-seq2, validate and reproduc all appeared to miss this passage, because
+    L50 is a very long paragraph and the grep output was being read truncated at the terminal width. The
+    passage is at the end of L50 and says exactly what SCS-219''s note says it does. A failed read is
+    not a finding. Two limits on what this licenses. The agreement is reported qualitatively, as agreement
+    with the earlier result, with no statistic, and the panels it points to are in a supplementary figure,
+    so the chapter must not quantify it. And the comparison is of patterns across matched neuron types,
+    not of per-cell values. SCS-219 also cites L50 and quotes the Rufy3 sentence in its middle; this record
+    quotes the sentence that opens the outside check, so the two spans do not overlap, and the reciprocal
+    declaration is in SCS-219''s patch in this block. WHAT THIS LICENSES: the chapter''s Rufy3 passage
+    at qmd:482-490 may say the pattern was checked on another chemistry with another tool, which is the
+    only such check on a cell-type 3-prime end call in the chapter.'
+- id: SCS-365
+  claim: No single cell defines a poly(A) site in that interneuron study. For each neuron type the aligned
+    reads were pooled before any site was called, the pooled reads gave the peak regions, the peaks were
+    merged across the cell types and matched to a compiled site set, and only then were reads counted
+    cell by cell to give each cell its usage figure. So every cell-type-specific call rests on sites defined
+    per type, with the per-cell arithmetic done afterwards inside boundaries drawn from pooled reads.
+  topic: 'tandem 3-prime UTR against intronic events: the unit the calls are read from'
+  source:
+    doc_id: PMC8299648
+    title: Single-cell alternative polyadenylation analysis delineates GABAergic neuron types
+    authors: Yang, Y.; Paul, A.; Bach, T. N.; Huang, Z. J.; Zhang, M. Q.
+    journal: BMC Biology
+    year: 2021
+    doi: 10.1186/s12915-021-01076-3
+    bibkey: yang2021sapas
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L69,L71
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8299648#L69,L71
+    quote: For each cell type, we pooled the aligned reads together
+  confidence: high
+  note: 'tier: the unit of analysis behind a study''s event calls, read from its own methods. Promoted
+    2026-12-18 by the chapter 8 owed-records pass from the note on SCS-219, and sharpened against the
+    lines. The note says the calls are read off coverage pooled per cell type rather than per cell, which
+    is right about the site and peak calling at L69 and L71 and would be wrong if read as covering the
+    quantification: the same methods lines go on to count each gene''s reads in each peak region cell
+    by cell, and each cell''s usage figure is computed from its own counts. The claim therefore separates
+    the two steps rather than describing the whole analysis as pooled. Different lines from SCS-219, which
+    cites L50 only, so no anchor is shared. WHAT THIS LICENSES: the chapter''s sentence at qmd:482 that
+    this study partitioned its own calls may state the unit those calls were made in, which is what the
+    register asks for; it does not license calling the study''s per-cell usage figures pooled.'
+- id: SCS-219
+  note: 'tier: partition of one study''s own event calls between tandem 3-prime UTR and coding-sequence-altering
+    classes, with one gene resolved across six characterised cell types and the lost protein domain identified.
+    The statement that most events were 3-prime-UTR-only is earlier in the same line and is qualitative
+    in the source. The calls are read off coverage pooled per cell type rather than per cell. The pattern
+    for Rufy3, and for two tandem-UTR examples in the same line, was reproduced in an independent public
+    mouse neocortex dataset generated by Smart-seq2, a full-length rather than 3-prime-tag chemistry,
+    quantified with a different tool, which is the one cross-chemistry check on a cell-type 3-prime end
+    call in these records. PROMOTED 2026-12-18 by the chapter 8 owed-records pass. Both of this note''s
+    qualifiers are now claims. The cross-chemistry reproduction is SCS-364, on the closing passage of
+    L50, which this record also cites; this record''s quote is the Rufy3 sentence in the middle of L50
+    and SCS-364''s is the sentence that opens the outside check, so the two spans do not overlap. The
+    pooled-per-cell-type unit is SCS-365, on L69 and L71, and it is narrower than this note: pooling applies
+    to the poly(A) site and peak calling, while the same methods lines count reads and compute usage per
+    cell, so a chapter sentence must not call the per-cell usage figures pooled.'
+- id: SCS-366
+  claim: Nothing was counted to get the molecules per cell behind that depth threshold. Each cell's figure
+    is an estimate, rescaled from the cell's relative transcript abundances by these authors' own reimplementation
+    of a published normalisation, and they dropped the step of that method which corrects for how much
+    of a cell's RNA the chemistry captures, because most of the datasets they reanalysed gave them no
+    dependable way to set it. What the figure estimates is therefore the molecules that reached cDNA,
+    not the molecules the cell held.
+  topic: 'mutually exclusive vs mixed isoform expression: what a molecule per cell is here'
+  source:
+    doc_id: PMC7498265
+    title: Coverage-dependent bias creates the appearance of binary splicing in single cells
+    authors: Buen Abad Najar, C. F.; Yosef, N.; Lareau, L. F.
+    journal: eLife
+    year: 2020
+    doi: 10.7554/eLife.54603
+    bibkey: buenabadnajar2020coverage
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L36,L90,L93
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7498265#L36,L90,L93
+    quote: so that Mi in our estimation is not an estimation of the amount of mRNAs present in the cell
+      lysate
+  confidence: high
+  note: 'tier: what a reported quantity actually is, read from the paper''s own results and methods. Promoted
+    2026-12-18 by the chapter 8 owed-records pass from the note on SCS-263, and it goes further than that
+    note. The note asks only that the molecules per cell be marked as estimated from transcripts per million
+    by a published normalisation rather than counted; the methods at L90 add that these authors reimplemented
+    the method themselves and deliberately removed its capture-efficiency term, having no reliable way
+    to estimate that term on most of the datasets, so their quantity is mRNAs captured into cDNA and not
+    mRNAs present in the cell. L36 is where they introduce the approach in the results and L93 is the
+    per-gene step. Different lines from SCS-263, which cites L38 and L112, so no anchor is shared. WHAT
+    THIS LICENSES: the chapter prints this figure at qmd:648-652 and then sets it at qmd:1304-1317 against
+    the spike-in-calibrated 100-copy crossover and two counted figures as though all four were the same
+    kind of number; a sentence may now say that this one is an estimate of what reached cDNA.'
+- id: SCS-263
+  note: 'tier: depth control run inside the study that made the artefact argument, on the same datasets
+    it reanalysed rather than on new deeper data. The datasets are named as Smart-seq and Smart-seq2 on
+    the methods line cited here, which is what makes them plate-based; the line carrying the ten-molecule
+    result names neither protocol. The molecules per cell are estimated from transcripts per million by
+    a published normalisation, not counted. The residual well-covered all-or-nothing exons are the part
+    of SCS-013 that the chapter should not report as settled. PROMOTED 2026-12-18 by the chapter 8 owed-records
+    pass: the sentence saying the molecules per cell are estimated from transcripts per million by a published
+    normalisation and not counted is now SCS-366, on L36, L90 and L93. SCS-366 is stronger than this sentence
+    and supersedes it as the thing to cite: L90 records that these authors reimplemented the normalisation
+    and removed its capture-efficiency term, so their quantity is the molecules captured into cDNA rather
+    than the molecules present in the cell.'
+- id: SCS-367
+  claim: 'SAT1 is the gene whose isoform score split those monocytes. What separates the two subpopulations
+    is which 5-prime splice site the junctional reads use: cells of one take a site that draws in an ultraconserved
+    stretch of genome, cells of the other a different site.'
+  topic: 'cell-type-specific isoform usage: which gene the monocyte split is in'
+  source:
+    doc_id: PMC8563012
+    title: RNA splicing programs define tissue compartments and cell types at single-cell resolution
+    authors: Olivieri, J. E.; Dehghannasiri, R.; Wang, P. L.; Jang, S.; de Morree, A.; Tan, S. Y.; Ming,
+      J.; Ruohao Wu, A.; Tabula Sapiens Consortium; Quake, S. R.; Krasnow, M. A.; Salzman, J.
+    journal: eLife
+    year: 2021
+    doi: 10.7554/eLife.70692
+    bibkey: olivieri2021splicing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L262
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8563012#L262
+    quote: cells in cluster 1 splice to a 5′ splice site that includes an ultraconserved genomic sequence
+  confidence: high
+  note: 'tier: the identity of the gene behind a published subpopulation call, read from the paper''s
+    own results text. Promoted 2026-12-18 by the chapter 8 owed-records pass from the note on SCS-001,
+    which carries the gene name and whose claim does not, which is why the chapter''s strongest positive
+    case had no gene to name. The section heading at L260 names the gene and the ultraconserved exon too,
+    but a heading is thin, so the anchor is the results sentence at L262 that sets out the two splice-site
+    choices. The claim stops at what the cited sentence describes, one exon''s two 5-prime splice sites,
+    and says nothing about how unusual that is: the last sentence of L262 names PTP4A2, RABAC1 and MAGOH
+    as genes with similar evidence of subpopulation structure, so the chapter must not present SAT1 as
+    the only such gene the paper found. Three records of this pass quote L262, which SCS-001 also cites:
+    SCS-001''s quote is the gene-expression sentence, this one''s is the splice-site sentence before it,
+    and SCS-368''s is the blind-test sentence after it, so no two spans overlap. The reciprocal declaration
+    is in SCS-001''s patch in this block. WHAT THIS LICENSES: the chapter may name SAT1 at qmd:92 and
+    say what the two states differ in.'
+- id: SCS-368
+  claim: That monocyte split was predicted in one donor and then tested in the other. Working from the
+    subpopulation predictions its authors had made on the second individual's classical monocytes, they
+    tested blind whether the first individual's classical monocytes carried the same structure, and found
+    more cells whose reads came from one junction than random sampling of two reads per cell would give,
+    with an exact binomial test returning p under 0.05. The same mixture-model procedure also returned
+    two subpopulations on that gene's score in lung macrophages and in thymus monocytes.
+  topic: 'cell-type-specific isoform usage: the blind test behind the monocyte split'
+  source:
+    doc_id: PMC8563012
+    title: RNA splicing programs define tissue compartments and cell types at single-cell resolution
+    authors: Olivieri, J. E.; Dehghannasiri, R.; Wang, P. L.; Jang, S.; de Morree, A.; Tan, S. Y.; Ming,
+      J.; Ruohao Wu, A.; Tabula Sapiens Consortium; Quake, S. R.; Krasnow, M. A.; Salzman, J.
+    journal: eLife
+    year: 2021
+    doi: 10.7554/eLife.70692
+    bibkey: olivieri2021splicing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L261,L262
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8563012#L261,L262
+    quote: to blindly test whether classical monocytes in individual 1 also exhibited evidence of subpopulations
+      based on their splicing profile
+  confidence: high
+  note: 'tier: a prediction made on one individual and tested on another, read from the paper''s own results
+    text. Promoted 2026-12-18 by the chapter 8 owed-records pass from the note on SCS-001, and it corrects
+    that note''s direction. The note says the second individual was used as a blind test. L262 says the
+    opposite way round: the predictions come from individual 2, and individual 1 is the one tested blind,
+    and L261 corroborates it, putting the mixture-model analysis on individual 2''s immune cell types.
+    The chapter must not reverse these. The two further cell types, lung macrophages and thymus monocytes,
+    are the same procedure on the same gene and not independent replication. The p-value is the whole
+    of what the test reports on the cited line; no effect size is given there. The results sentence at
+    L262 sends its exact binomial test to Materials and methods, and the only exact binomial test in the
+    methods on individual 1 under a two-reads-per-cell null is the one at L314: a within-document grep
+    for binomial|Binomial returns L262, L314 and L316, and L316 is a cross-species SpliZsite count. So
+    the blind validation at L262 and the artefact control at L314 appear to be one computation serving
+    two arguments, and a chapter sentence must not present them as two separate supports. That identification
+    is this project''s reading of where the methods pointer lands, not a statement either line makes.
+    SCS-001, SCS-367 and this record all quote different sentences of L262 and SCS-001 cites that line
+    too, so no span overlaps; the reciprocal declaration is in SCS-001''s patch in this block. WHAT THIS
+    LICENSES: the chapter''s sentence at qmd:92, that one of the four reports its result again in an independent
+    cohort, may now say which direction the test ran and that the second donor is the same atlas rather
+    than an outside cohort.'
+- id: SCS-369
+  claim: Sixteen cells are the whole of the control against the coverage artefact. Testing whether the
+    two states were the artefact another group had described, the authors took the first individual's
+    blood classical monocytes, kept back only the cells carrying two reads apiece at the 5-prime splice
+    site at issue, which left 16, and found each of the 16 with both of its reads on one partner site
+    rather than one on each, a result a binomial null puts at 0.00312. They add that these are not amplification
+    duplicates, the pipeline having collapsed reads by unique molecular identifier.
+  topic: 'cell-type-specific isoform usage: how thin the artefact control is'
+  source:
+    doc_id: PMC8563012
+    title: RNA splicing programs define tissue compartments and cell types at single-cell resolution
+    authors: Olivieri, J. E.; Dehghannasiri, R.; Wang, P. L.; Jang, S.; de Morree, A.; Tan, S. Y.; Ming,
+      J.; Ruohao Wu, A.; Tabula Sapiens Consortium; Quake, S. R.; Krasnow, M. A.; Salzman, J.
+    journal: eLife
+    year: 2021
+    doi: 10.7554/eLife.70692
+    bibkey: olivieri2021splicing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L314
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8563012#L314
+    quote: We then subset to only cells with exactly two reads mapping to 5′ splice site 23,785,328, resulting
+      in 16 cells
+  confidence: high
+  note: 'tier: a control run inside the study whose result it defends, with its own sample size read from
+    the methods. Promoted 2026-12-18 by the chapter 8 owed-records pass from LEAD 0 of the chapter 8 research
+    file, where this fact sat outside any note as well as outside any claim. L314 is the methods paragraph
+    answering the binary-splicing artefact argument that SCS-013 and SCS-263 record from the other side,
+    so a chapter sentence may put the two arguments against each other, but only at this size: the test
+    is on the subset of cells carrying two reads apiece at one splice site of one gene in one donor, and
+    16 is the whole of it. The results sentence at L262 sends its exact binomial test to Materials and
+    methods, and the only exact binomial test in the methods on individual 1 under a two-reads-per-cell
+    null is the one at L314: a within-document grep for binomial|Binomial returns L262, L314 and L316,
+    and L316 is a cross-species SpliZsite count. So the blind validation at L262 and the artefact control
+    at L314 appear to be one computation serving two arguments, and a chapter sentence must not present
+    them as two separate supports. That identification is this project''s reading of where the methods
+    pointer lands, not a statement either line makes. The 0.814 and 0.893 read fractions on the same line
+    are the two donors'' overall usage of that site and are not this test''s statistic. No other record
+    cites L314, so no anchor is shared. WHAT THIS LICENSES: a chapter sentence saying how thin this control
+    is, which the register asks for and which nothing in the records could support.'
+- id: SCS-001
+  note: 'tier: isoform-resolved clustering that finds cell structure gene-level clustering does not, in
+    a published droplet atlas. No perturbation and no function: what the cited line supports is that the
+    structure exists, not that it matters. The two SAT1 splicing states were called with a Gaussian mixture
+    model on the method''s own per-cell splicing score, and the second individual was used as a blind
+    test, where cells sharing a junction were commoner than a random-sampling null allows at an exact
+    binomial p below 0.05. The authors say the same approach found two states in lung macrophages and
+    thymus monocytes as well, and they call for further work on what regulates the split. Same paper as
+    SCS-002 and SCS-031. The Tabula Sapiens Consortium and Quake, S. R. are on this byline and on the
+    preprint behind SCS-005 and SCS-006, so those are not an independent group. PART-PROMOTED AND CORRECTED
+    2026-12-18 by the chapter 8 owed-records pass. The gene is now SCS-367, the blind test SCS-368 and
+    the artefact control SCS-369, the last from LEAD 0 rather than from this note. One sentence here is
+    wrong and SCS-368 replaces it: "the second individual was used as a blind test" has the direction
+    reversed. L262 makes the predictions on individual 2 and tests individual 1 blind, and L261 puts the
+    mixture-model analysis on individual 2''s immune cell types, so the second individual is the one predicted
+    from and the first is the one tested. SCS-367 and SCS-368 quote the sentences before and after this
+    record''s quote on L262, so none of the three spans overlaps.'
+- id: SCS-370
+  claim: The troponin gene whose start sites were examined in that differentiating muscle culture was
+    picked for the job because its total expression already separated the two differentiating nuclear
+    populations, the myogenin-high and the Pax7-high, in the matching short-read libraries. That is a
+    different contrast from the start-site switch reported for it, which sets the myoblast nuclei against
+    both of those populations.
+  topic: 'isoform switching along a differentiation trajectory: whether the gene total moves too'
+  source:
+    doc_id: bio_374c7f3a6fe2
+    title: Mapping and modeling the genomic basis of differential RNA isoform expression at single-cell
+      resolution with LR-Split-seq
+    authors: Rebboah, E.; Reese, F.; Williams, K.; Balderrama-Gutierrez, G.; McGill, C.; Trout, D.; Rodriguez,
+      I.; Liang, H.; Wold, B. J.; Mortazavi, A.
+    journal: Genome Biology
+    year: 2021
+    doi: 10.1186/s13059-021-02505-w
+    bibkey: rebboah2021lrsplitseq
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L42
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_374c7f3a6fe2#L42
+    quote: is differentially expressed between  Myog hi  and  Pax7 hi  nuclei in the short-read data
+  confidence: high
+  note: 'tier: why a gene was selected for an isoform analysis, read from the paper''s own results text.
+    Promoted 2026-12-18 by the chapter 8 owed-records pass from the note on SCS-159, and it is slightly
+    stronger than that note: the note says the gene is itself differentially expressed between the two
+    72-hour populations, and L42 says the differential expression is the reason the locus was chosen.
+    The claim keeps the two contrasts apart, because L42 does not line them up: the differential expression
+    is between the myogenin-high and Pax7-high nuclei, while the switch it then reports puts those two
+    together against the myoblast nuclei. A chapter sentence saying the gene''s own total moves too is
+    therefore right, but it is not the same comparison as the switch. SCS-159 cites L42 as well and quotes
+    the isoform-switch sentence at the end of it; this record quotes the selection clause earlier in the
+    line, so the two spans do not overlap, and the reciprocal declaration is in SCS-159''s patch in this
+    block. WHAT THIS LICENSES: the chapter''s absence sentence at qmd:347, that none of these results
+    separates isoform usage from the genes'' own totals moving too, may stand with this result inside
+    it rather than beside it; without this record a reader meeting the Tnnt2 paragraph at qmd:329 first
+    will take it for the exception, which is what the promotion review warned of.'
+- id: SCS-159
+  note: 'tier: measurement that resolves isoforms rather than genes, with an orthogonal chromatin measurement
+    as corroboration. This is the strongest single case in the paper because the isoform call is checked
+    against a second assay on the same timepoints rather than against another expression analysis. It
+    does not meet the assignment''s "not explained by gene expression" condition: the authors state at
+    the same lines that Tnnt2 is itself differentially expressed between the two 72-hour populations,
+    so the gene total moves too. Four distinct starts were called for this gene, three overlapping accessible
+    chromatin. Which start lies upstream of which is not stated on the lines read and the claim no longer
+    asserts it: the source separates the starts by the length of the isoform each belongs to and by which
+    annotations the peak overlaps. The lines read were the bioRxiv preprint; the Genome Biology DOI recorded
+    above came from the corpus''s own published-version line in the search listing, and the numbers should
+    be re-checked against that version. PROMOTED 2026-12-18 by the chapter 8 owed-records pass: the sentence
+    saying Tnnt2 is itself differentially expressed between the two 72-hour populations is now SCS-370,
+    on L42, which also records that this is why the locus was chosen. SCS-370 adds a distinction this
+    note does not draw: L42''s differential expression is between the myogenin-high and Pax7-high nuclei,
+    while the start-site switch sets those two together against the myoblast nuclei, so the gene-level
+    difference and the switch are not the same comparison. SCS-370 quotes the selection clause earlier
+    in L42 and this record quotes the isoform-switch sentence at the end of it, so the two spans do not
+    overlap.'
+- id: SCS-371
+  claim: That assessment paper states the same progression twice. On the one donor it picked out of the
+    tumour-lymphocyte cohort it reanalysed, the intron 3-5 inclusion score rises as T cells go from naive
+    to activated, and the same page reads a high score there as the skipped form predominating. Extended
+    to every donor of that cohort, the paper describes the progression as a move away from the skipped
+    form and towards the full-length one, and calls it the same trend.
+  topic: 'PTPRC/CD45: the two directions one source gives'
+  source:
+    doc_id: PMC13217931
+    title: Comprehensive assessment of alternative splicing analysis methods for single-cell RNA-seq
+    authors: Jiang, Q.; Li, G.; Xing, L.; Zhang, D.; Sun, J.
+    journal: iScience
+    year: 2026
+    doi: 10.1016/j.isci.2026.116090
+    bibkey: jiang2026assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L22,L46,L101
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13217931#L22,L46,L101
+    quote: observing the same trend of transition from the skipped isoform to the full-length isoform
+  confidence: high
+  note: 'tier: two statements of one result in one document, set beside each other from the line that
+    carries both. Promoted 2026-12-18 by the chapter 8 owed-records pass from the note on SCS-143, where
+    the whole dispute had been sitting. L46 carries the elevated intron 3-5 score in T cells with the
+    authors'' own gloss that the skipped form predominates there, the rise along the naive-to-activated
+    ordering, and the all-donor extension, which the paper renders as a move out of the skipped form into
+    the full-length one. Four chapter 8 records cite L22 besides this one, SCS-141, SCS-143, SCS-144 and
+    SCS-172; all four quote other lines, L25 to L27, L46, L40 or L44 and L25 to L26 or L48 respectively,
+    so none of their spans overlaps this record''s quote on L46, and each carries a reciprocal declaration
+    in this block. The single donor is not on L46 and is why L22 and L101 are cited: L22 records the selection
+    of one donor out of that 2019 dataset and L101 names him behind the tumour-infiltrating lymphocytes.
+    The claim deliberately stops at the two statements and does NOT draw the conclusion, because no line
+    draws it: that the two run in opposite senses, that either is an error, or that the authors were careless
+    is SCHEMA''s kind 3, and the chapter must own it in the book''s voice or not write it. What the claim
+    does supply is both halves, attributed, which is what the chapter needs in order to own the comparison.
+    SCS-143 also cites L46 and quotes the rising-score sentence; this record quotes the all-donor sentence
+    later in the line, so the two spans do not overlap, and the reciprocal declaration is in SCS-143''s
+    patch in this block. WHAT THIS LICENSES: the chapter''s sentence at qmd:36 may stop presenting one
+    direction as settled, which it does today.'
+- id: SCS-143
+  note: 'tier: isoform-resolved measurement plotted against cell labels that gene expression had already
+    assigned. The scope is one patient and the claim now says so: the leukocyte subset analysed here is
+    the one donor L22 selects out of the reanalysed cohort, named at L101, and the Figure 4D panel this
+    contrast comes from carries no all-donor marking, unlike the panels listed at L40 that do. It points
+    the same way as SCS-003 and SCS-004 (IDEIS, 10x 5-prime) on which subsets carry which form, from a
+    different group, a different chemistry (Smart-seq2) and a tumour-infiltrating rather than a blood
+    compartment. The source is internally inconsistent about the direction and the chapter must not smooth
+    that over: the same line states that the intron 3-5 usage ratio rose from naive to activated T cells
+    and that the skipped form predominates in T cells, then describes the extended all-donor analysis
+    as a transition from the skipped isoform to the full-length isoform from naive to activated, which
+    is the opposite sense. The claim records only the first, which is what the quote supports. It does
+    not measure what the isoform adds over a marker panel, and the subtype labels it is plotted against
+    came from gene expression, so it does not support the stronger telling the file''s leads warn about.
+    The paper gives no per-subtype cell count, so no number from this result is recorded; cell types with
+    fewer than 100 cells were excluded from the differential analysis. PART-PROMOTED 2026-12-18 by the
+    chapter 8 owed-records pass: the second direction, and are now SCS-371, on L46 with L22 and L101 for
+    the single donor. SCS-371 reports the two statements and attributes each; it does not assert that
+    they run in opposite senses, because no line asserts it. What stays here is the part no record can
+    carry, which is the instruction that the chapter must not smooth the disagreement over: that is a
+    rule for the prose, SCHEMA''s kind 2, plus the judgement that one of the two readings is wrong, which
+    is kind 3 and belongs in the book''s own voice if it is written at all. SCS-371 quotes the all-donor
+    sentence of L46 and this record quotes the rising-score sentence earlier in the same line, so the
+    two spans do not overlap.'
+- id: SCS-372
+  claim: No cell in that activation time course was measured on its own. The study reworked RNA-seq those
+    authors had published before, from naive CD4 primary T cells picked out by a surface marker in three
+    healthy donors who serve as its three replicates, and each event is scored on the share of a sample's
+    transcripts taking the distal polyadenylation site rather than the proximal one, with read depth at
+    each position averaged across the three replicates. A change counts as significant when that share
+    shifts by more than 20 points between a stimulated and an unstimulated condition, with an adjusted
+    p under 0.05.
+  topic: '3-prime UTR shortening on immune activation: what the numbers are averaged over'
+  source:
+    doc_id: PMC11094061
+    title: Alternative 3'UTR expression induced by T cell activation is regulated in a temporal and signal
+      dependent manner
+    authors: Blake, D.; Gazzara, M. R.; Breuer, I.; Ferretti, M.; Lynch, K. W.
+    journal: Scientific Reports
+    year: 2024
+    doi: 10.1038/s41598-024-61951-1
+    bibkey: blake2024alternative
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L20,L54
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11094061#L20,L54
+    quote: Normalized read depth at each position was then averaged across the three replicates
+  confidence: high
+  note: 'tier: the unit of analysis behind a set of event counts, read from the paper''s own results text.
+    Promoted 2026-12-18 by the chapter 8 owed-records pass from the note on SCS-210, which says the claim
+    now states this and the claim does not. Two words the note reaches for are unavailable and the claim
+    uses neither. A within-document grep of this document for bulk|Bulk returns no match, which the note
+    already records, and a grep for sorted|Sorted|isolated|purified returns no match either, so these
+    populations cannot be called sorted on this document''s authority. What the two cited lines do give
+    is the unit. L20 defines significance on the difference in the average distal-usage index between
+    conditions, which is a per-sample average, and L54 is the methods paragraph that calls the three donors
+    replicates and averages read depth at each position across them. A third absence is worth recording
+    because it is what a reader of a single-cell chapter will assume: a within-document grep for single.cell|Single.cell|scRNA
+    returns no match at all, so the document describes no single-cell protocol and no single-cell data.
+    L54 is cited by no other record; SCS-210 cites L20 as well but quotes L22, so no span overlaps this
+    one, and the reciprocal declaration is in SCS-210''s patch in this block. WHAT THIS LICENSES: the
+    chapter''s sentence at qmd:432, which inside a single-cell chapter currently reads as a single-cell
+    measurement, may say what the figures are averaged over.'
+- id: SCS-210
+  note: 'tier: differential event counts and their direction across a stimulation time course in one primary
+    human cell type. This is bulk RNA-seq of sorted primary cells, not single-cell data, and the chapter
+    must say so. L20, now cited, is where the cells are named as naive CD4-positive from three donors
+    and where the data are described as a reanalysis of RNA-seq already published under GSE135118, scored
+    with DaPars and a significance rule of a distal-usage change above 20 with adjusted p below 0.05.
+    Neither the sequencing depth nor the word bulk appears on any line read, and a within-document grep
+    for bulk returns no match, so the claim now says only what the lines support: RNA-seq of sorted populations
+    of cells rather than of single cells. The constancy of the shortening-to-lengthening balance and the
+    unstimulated baseline, in which the affected transcripts predominantly carried long 3-prime UTRs,
+    are in the same line. Recorded because the time course is what separates the two candidate causes
+    in SCS-211 and because the direction matches SCS-026, which measured the same direction in mouse T
+    cells from single-cell 3-prime-tag data. PROMOTED 2026-12-18 by the chapter 8 owed-records pass. This
+    note says the claim "now says only what the lines support: RNA-seq of sorted populations of cells
+    rather than of single cells". The claim does not say it, and the lines do not support the word sorted
+    either: a within-document grep for sorted|Sorted|isolated|purified returns no match on this document,
+    just as the grep for bulk returns none, and a grep for single.cell|Single.cell|scRNA returns none
+    either. The fact is now SCS-372, on L20 with the methods paragraph L54, which calls the three donors
+    replicates and averages read depth across them. SCS-372 quotes L54, a line no other record cites,
+    so no span overlaps this record''s quote on L22.'
+- id: SCS-373
+  claim: That 53 per cent is one experiment's figure. It is the share of the molecules reconstructed in
+    a single run of 369 cells, with 41 per cent as the share for molecules coming from genes that carry
+    more than one annotated isoform, and the preprint's own summary of the work puts no figure at all
+    on the assignable share.
+  topic: 'assigning a read to an isoform in a single cell: what the 53 per cent is of'
+  source:
+    doc_id: bio_c92559d26c1b
+    title: Single-cell RNA counting at allele- and isoform-resolution using Smart-seq3
+    authors: Hagemann-Jensen, M.; Ziegenhain, C.; Chen, P.; Ramsköld, D.; Hendriks, G. J.; Larsson, A.
+      J. M.; Faridani, O. R.; Sandberg, R.
+    journal: Nature Biotechnology
+    year: 2020
+    doi: 10.1038/s41587-020-0497-0
+    bibkey: hagemannjensen2020smartseq3
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L14,L22
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_c92559d26c1b#L14,L22
+    quote: In our experiment with 369 cells, we observed in total 22,196 molecules reconstructed to a
+      length of 1.5kb or longer
+  confidence: high
+  note: 'tier: the scope of a reported fraction and a stated absence, both read from the preprint the
+    figure comes from. Written 2026-12-18 by the chapter 8 owed-records pass for the row asking which
+    version of this work each of the chapter''s two figures comes from. L22 attaches the 53 and the 41
+    to one experiment of 369 cells; L14, the preprint''s abstract, says in words alone that much of what
+    was counted and rebuilt could be tied to an isoform and to an allele, and gives no percentage, so
+    there is no preprint figure to set against the published one. The published abstract''s 30 to 50 per
+    cent is already a claim, SCS-298, read from the journal version as abstract-only, so the row''s second
+    half needed no new record; what was missing was the scope of the 53, which is this. The lines read
+    settle what each figure is of and do not settle whether the two are the same quantity, and no claim
+    of this pass says they are or are not. SCS-108 and SCS-151 also cite L22. SCS-108 quotes the sentence
+    carrying the 53 and SCS-151 quotes L50 or L76, while this record quotes the sentence that opens L22
+    and fixes the experiment, so no span overlaps, and both records carry a reciprocal declaration in
+    this block. WHAT THIS LICENSES: the chapter prints the 53 at qmd:1201 and already marks the source
+    as a preprint; it may now also say what the figure is a share of, which is one experiment of 369 cells.'
+- id: SCS-108
+  note: 'tier: method''s own measurement of the fraction of counted molecules that an isoform label can
+    be attached to. The 41 per cent is the number that matters for this chapter, because genes with one
+    annotated isoform carry no isoform question. The complement is not dropout: these are molecules that
+    were counted but whose isoform of origin the reads do not determine. The cell type is missing from
+    the line that gives the 369 cells; they are primary fibroblasts grown out of adult mouse tail explants,
+    which L44 and L50 state and this record now cites. preprint: true - the lines read are the bioRxiv
+    version while source.doi carries the journal version taken from the corpus listing. SCOPED 2026-12-18
+    by the chapter 8 owed-records pass. What the 53 per cent is a share of is now SCS-373, on L14 and
+    L22: the figure belongs to the one experiment of 369 cells, and the preprint abstract at L14 carries
+    no percentage at all. The published abstract''s 30 to 50 per cent is SCS-298. The chapter 8 register
+    treats the two as one quantity given two values in two versions; the lines read do not establish that,
+    and SCS-373 states only what the preprint says. SCS-373 quotes the opening sentence of L22 and this
+    record quotes the sentence carrying the 53, so the two spans do not overlap.'
+- id: SCS-298
+  note: 'tier: method capability reported by its developers, as fractions of molecules assigned. The answer
+    to how deep a phased, isoform-resolved single-cell measurement can currently go, and it says that
+    even the best such protocol assigns only a third to a half of its molecules to an isoform, which is
+    the arithmetic behind every record in this group. The lines read are the published abstract rather
+    than a preprint''s: the corpus holds this document from PubMed under the journal''s title and punctuation,
+    which is how the title is stored here and why no preprint flag belongs on it. A byline and a journal
+    are available from the DOI even though the corpus abstract record carries neither. Its relation to
+    SCS-286 goes beyond chemistry: five name strings are shared between the two bylines, Sandberg last
+    on both, so the method paper and the deep application are one laboratory''s, and since the bursting
+    parameters behind SCS-265 trace to the same group, three records in this block lean on it. Abstract-only,
+    so those are shared names rather than a verified shared laboratory. The abstract gives thousands of
+    molecules per cell across all genes rather than any per-gene figure. CROSS-REFERENCED 2026-12-18 by
+    the chapter 8 owed-records pass. The chapter 8 owed register treats this record''s 30 to 50 per cent
+    and the 53 per cent in the preprint body, which SCS-108 carries, as one quantity given two values
+    in two versions of one work. The lines read do not establish that: the 53 belongs to one experiment
+    of 369 cells, which SCS-373 now states, and the preprint''s own abstract carries no percentage at
+    all, so there is no preprint figure to set against this one. Nothing here is amended; this note is
+    the pointer to SCS-373, and no record of that pass asserts that the two figures are or are not the
+    same measurement.'
+- id: SCS-374
+  claim: One author signs that droplet negative-control reanalysis, Valentine Svensson, and two of the
+    five published negative-control datasets it compares are attributed on its own results page to a 2017
+    benchmark of a commercial platform by Svensson and colleagues. The other three were made to benchmark
+    Drop-seq, InDrops and an earlier version of that same commercial platform.
+  topic: 'source independence: the droplet negative controls and the 2017 power analysis'
+  source:
+    doc_id: bio_9797e1856bf5
+    title: Droplet scRNA-seq is not zero-inflated
+    authors: Svensson, V.
+    journal: Nature Biotechnology
+    year: 2020
+    doi: 10.1038/s41587-019-0379-5
+    bibkey: svensson2020droplet
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L2,L29
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_9797e1856bf5#L2,L29
+    quote: and two used to benchmark a later version of the commercial platform from 10x Genomics ( Svensson
+      et al., 2017 )
+  confidence: high
+  note: 'tier: dataset provenance and a byline, both read from the reanalysis''s own pages. Promoted 2026-12-18
+    by the chapter 8 owed-records pass from the note carried identically by SCS-104, SCS-110 and SCS-137,
+    which no claim anywhere held. L29 is the results paragraph that lists all five negative-control datasets
+    with the benchmark each came from, and it is where two of them are traced to the 2017 work; L2 is
+    the byline, a single name. The companion byline record on the 2017 paper is SCS-375, and the two together
+    give the name on both sides from the documents rather than from the metadata. What is NOT claimed,
+    because no line of either document states it, is that the two Svenssons are one person: a shared surname
+    and given name across two bylines is a strong match and the identification is still this project''s
+    reading, which is why the claim says only what each byline says. SCS-110 also cites L29 and quotes
+    the sentence on L37 about the observation matching expectation, so no span overlaps this one, and
+    the reciprocal declaration is in SCS-110''s patch in this block. WHAT THIS LICENSES: the chapter uses
+    the 2017 reanalysis at qmd:1105 and the 2020 negative controls at qmd:1174 as separate strands and
+    says nothing about their relation; a sentence may now say that two of the five controls are the earlier
+    work''s own data.'
+- id: SCS-375
+  claim: Eight names sign that 2017 single-cell power analysis, Valentine Svensson first and Sarah A Teichmann
+    last.
+  topic: 'source independence: the droplet negative controls and the 2017 power analysis'
+  source:
+    doc_id: PMC5376499
+    title: Power Analysis of Single Cell RNA-Sequencing Experiments
+    authors: Svensson, V.; Natarajan, K. N.; Ly, L. H.; Miragaia, R. J.; Labalette, C.; Macaulay, I. C.;
+      Cvejic, A.; Teichmann, S. A.
+    journal: Nature Methods
+    year: 2017
+    doi: 10.1038/nmeth.4220
+    bibkey: svensson2017power
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L2,L3
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5376499#L2,L3
+    quote: Valentine Svensson, Kedar Nath Natarajan, Lam-Ha Ly, Ricardo J Miragaia, Charlotte Labalette,
+      Iain C Macaulay, Ana Cvejic, Sarah A Teichmann
+  confidence: high
+  note: 'tier: a byline, read from the document''s own byline line and counted from it. Written 2026-12-18
+    by the chapter 8 owed-records pass as the other half of SCS-374, so the name on each side of the independence
+    question comes from a document rather than from a source.authors field, which SCHEMA does not allow
+    a chapter to cite. The eight and the two positions were counted from the dumped L3 and not carried
+    from any report. The year is on L2, which is why L2 is cited. Different lines from SCS-104, which
+    cites L18 and L61, and from SCS-137, which cites L34 and L57, so no anchor is shared with either.'
+- id: SCS-104
+  note: 'tier: cross-protocol assessment against spike-ins of known concentration. Sensitivity here is
+    a spike-in detection limit; the same paper states elsewhere that endogenous mRNA is captured about
+    an order of magnitude more efficiently than ERCC spike-ins, so these limits are conservative for real
+    transcripts. The chapter must not convert this into a capture efficiency; SCS-101 is the capture measurement.
+    Svensson, V. is first author of SCS-104 and SCS-137 and sole author of SCS-110, and L29 of the droplet
+    paper lists its five control datasets and traces two of them to that 2017 work, so SCS-104, SCS-137
+    and SCS-110 are one line of work rather than three measurements. PROMOTED 2026-12-18 by the chapter
+    8 owed-records pass: the relation this note states, that the 2017 power analysis and the 2020 droplet
+    reanalysis are one line of work rather than two measurements, is now SCS-374 on the reanalysis''s
+    L2 and L29 and SCS-375 on this paper''s own byline at L2 and L3. The two records give the byline on
+    each side from the documents; the identification of the two Svenssons as one person remains this project''s
+    reading and no claim asserts it.'
+- id: SCS-110
+  note: 'tier: negative-control test of a distributional assumption. This is the strongest form of the
+    argument that there is no separate dropout process in UMI droplet data: the controls contain no biology
+    at all. It does not say capture is efficient, only that the zeros are ordinary sampling. The author
+    notes that no comparable negative control exists for plate-based protocols, so the result cannot be
+    carried to the full-length protocols that most of this chapter''s isoform results use. Agrees with
+    SCS-111 (Kim 2020) and partly disagrees with SCS-113/SCS-114 (Choi 2020), who find zero inflation
+    but attribute it to biology; those three sets of authors are independent of one another, which is
+    as far as the earlier version of this note went. Svensson, V. is first author of SCS-104 and SCS-137
+    and sole author of SCS-110, and L29 of the droplet paper lists its five control datasets and traces
+    two of them to that 2017 work, so SCS-104, SCS-137 and SCS-110 are one line of work rather than three
+    measurements. preprint: true - lines read are the bioRxiv version, source.doi is the journal version
+    from the corpus listing. PROMOTED 2026-12-18 by the chapter 8 owed-records pass: the relation this
+    note states is now SCS-374, which cites L2 and L29 of this document, and SCS-375, on the 2017 paper''s
+    byline. SCS-374 quotes the clause of L29 that traces two of the five negative-control datasets to
+    the 2017 work; this record cites L29 as well but quotes L37, so the two spans do not overlap.'
+- id: SCS-137
+  note: 'tier: internal check on the validity of a calibration standard. This is the record that stops
+    the chapter misreading SCS-104: the one-to-a-thousand range is a spike-in detection limit and the
+    authors say explicitly that it should be used to rank protocols, not as an absolute. It also marks
+    the limit of the capture figure at SCS-101, which was measured the same way. Chapter 5 owns the protocol
+    ranking itself. Svensson, V. is first author of SCS-104 and SCS-137 and sole author of SCS-110, and
+    L29 of the droplet paper lists its five control datasets and traces two of them to that 2017 work,
+    so SCS-104, SCS-137 and SCS-110 are one line of work rather than three measurements. PROMOTED 2026-12-18
+    by the chapter 8 owed-records pass: the relation this note states is now SCS-374 and SCS-375. SCS-375
+    is a byline record on this same paper, citing L2 and L3, where this record cites L34 and L57, so no
+    anchor is shared.'
+- id: SCS-376
+  claim: The pipeline whose accuracy those Nanopore figures report belongs to the people reporting them.
+    The paper that gives them introduces Longcell as a pipeline it built itself for quantifying isoforms
+    from single-cell and spatially barcoded long-read data, so every comparison in it that Longcell wins
+    is the method's own authors assessing their own method.
+  topic: 'UMI deduplication as the load-bearing step: whose tool is being ranked'
+  source:
+    doc_id: PMC12276307
+    title: Single cell and spatial alternative splicing analysis with Nanopore long read sequencing
+    authors: Fu, Y.; Kim, H.; Roy, S.; Huang, S.; Adams, J. I.; Grimes, S. M.; Lau, B. T.; Sathe, A.;
+      Ji, H. P.; Zhang, N. R.
+    journal: Nature Communications
+    year: 2025
+    doi: 10.1038/s41467-025-60902-2
+    bibkey: fu2025longcell
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L20
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12276307#L20
+    quote: we developed Longcell, a computational pipeline tailored for isoform quantification
+  confidence: high
+  note: 'tier: authorship of a tool, read from the paper''s own introduction. Promoted 2026-12-18 by the
+    chapter 8 owed-records pass from the note on SCS-118, which holds the self-assessment and whose claim
+    does not; SCS-119 already carries the same fact for the cross-platform ranking, so this record is
+    what lets the chapter put the qualifier on both rather than on one. The last clause is scope rather
+    than judgement: it says who is assessing whom, and nothing about whether the assessment is right.
+    Different lines from SCS-118, which cites L40, so no anchor is shared. WHAT THIS LICENSES: the chapter
+    asserts this in its own voice at qmd:1163, "on the step''s own authors'' assessment", with no record
+    behind it.'
+- id: SCS-377
+  claim: Both counts from that spatial reanalysis come out of the method the paper introduces. Run over
+    the pair of adult mouse coronal sections, its three spatial-variability tests agreed between the two
+    sections at 0.52, 0.39 and 0.43 by Spearman's rho on the ranked p-values, against 0.26 for the published
+    alternative set beside them, and its authors read their own three figures as strong consistency.
+  topic: 'spatial isoform biology: how far the two replicate sections agree'
+  source:
+    doc_id: bio_8065490174b9
+    title: A computational framework for mapping isoform landscape and regulatory mechanisms from spatial
+      transcriptomics data
+    authors: Su, J.; Qu, Y.; Schertzer, M.; Yang, H.; Jiang, J.; Lhakhang, T.; Nelson, T. M.; Park, S.;
+      Lai, Q.; Fu, X.; Choi, S. w.; Knowles, D. A.; Rabadan, R.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.05.02.651907
+    bibkey: su2025splisosm
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L34
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_8065490174b9#L34
+    quote: Our spatial variability tests demonstrated strong consistency between replicates (Spearman’s
+      ρ of p-values = 0.52, 0.39, 0.43
+  confidence: medium
+  note: 'tier: a method''s between-replicate agreement and its ownership, both read from the one results
+    sentence that carries them. Promoted 2026-12-18 by the chapter 8 owed-records pass from the note on
+    SCS-022, which holds the Spearman range and leaves the ownership of the 150 to be inferred by chaining
+    SCS-022 to SCS-353. The sentence settles both: the possessive in "Our spatial variability tests" is
+    the paper''s own, and the three figures belong to its three tests, named on the same line as HSIC-IR,
+    HSIC-GC and HSIC-IC. Three things the claim is careful about. The line attributes the 150 to the new
+    method and the 61 to the earlier report of the same sections, so only one of the two counts is the
+    method''s own output and the claim says which; what the line does not say is which of the three tests
+    produced the 150, and no record of this pass supplies it. The note calls the agreement modest; that
+    is this project''s judgement, SCHEMA''s kind 3, and the line says the opposite in the authors'' voice,
+    so the claim reports their reading and leaves the appraisal to the book. And the 0.26 is one competing
+    method on the same sections, not a field-wide comparator. L34 is one long results paragraph and now
+    carries five records: SCS-022 on the 150-gene count, SCS-023, SCS-303 on the dataset provenance, SCS-346
+    on the Visium-plus-Nanopore combination, and this one on the replicate agreement. The five quotes
+    are disjoint spans of the paragraph and the five findings differ, which is the condition SCHEMA sets,
+    and the reciprocal declarations are in the four patches in this block.'
+- id: SCS-022
+  note: 'tier: the proposing method''s own output set against a figure already published for the same
+    sections. Nothing outside the two methods adjudicates: 150 against 61 says how far two analyses of
+    one pair of sections disagree, not how many genes vary in space, and the bigger number belongs to
+    the method being introduced. Between-replicate agreement of the p-value ranks runs from Spearman 0.39
+    to 0.52, which is modest. The lines read are a preprint. One laboratory stands behind the material:
+    PMC12276307 cites its reference 19 at L59 for the mouse embryonic brain cells and its reference 27
+    at L45 and L70 for the olfactory bulb slice, and its reference list at L158 and L166 names those as
+    Lebrigand, Magnone, Barbry and Waldmann 2020, which is the paper behind SCS-105, and Lebrigand and
+    colleagues 2023. The coronal sections reanalysed at SCS-022 are from that same 2023 paper, cited as
+    reference 18 at L34 of bio_8065490174b9 and listed with its byline at L321 and L399. The three reanalysing
+    groups are therefore independent of one another and of whoever produced the data. What the records
+    SCS-010, SCS-022 and SCS-133 draw on, between them, is two datasets out of one laboratory, so the
+    chapter must not count them as three measurements of tissue. Same paper as SCS-023. Shared anchor
+    declared 2026-12-04, and nothing before this
+
+    sentence is changed. L34 of bio_8065490174b9 is one results paragraph and now carries four
+
+    records: this one on the 150-gene count, SCS-023, SCS-303 on the dataset provenance, and SCS-346
+
+    on the Visium-plus-Nanopore combination that makes both counts spot-level. The four quotes do not
+
+    overlap and the four findings differ, which is the condition research/SCHEMA.md sets for a shared
+
+    anchor, and the schema also requires every record holding the anchor to declare it. SCS-303 and
+
+    SCS-346 are the citable forms of two things this note had only in prose: the dataset provenance,
+
+    and the spot-level unit. Also recorded from this same paper on this pass are its human glioma
+
+    results, SCS-353 and SCS-354, which contradict the chapter''s sentence that no spatial isoform
+
+    measurement of a human tumour section appears among its sources. Two promotion agents amended this
+
+    record independently on 2026-12-04 and this note is the merge of both. PROMOTED 2026-12-18 by the
+    chapter 8 owed-records pass: the between-replicate agreement this note records, and the ownership
+    of the 150 that it left to be inferred, are now SCS-377, on this same L34. SCS-377 quotes the sentence
+    beginning "Our spatial variability tests", which is a disjoint span from this record''s quote, so
+    L34 now carries five records with five non-overlapping quotes. The appraisal of that agreement as
+    modest stays here: it is this project''s judgement, and the line itself calls the consistency strong,
+    so a chapter sentence disagreeing with the authors must own the disagreement in the book''s voice.'
+- id: SCS-023
+  note: 'tier: the same framework''s count on a second platform, with the authors'' own account of why
+    it is larger. Before this pass the record divided 815 by the 150 at SCS-022 and called the quotient
+    a fivefold platform gap. The two tallies cannot be divided and the paper never divides them: one counts
+    genes whose 3-prime end usage varies in a single short-read sample, the other counts genes whose splicing
+    varies and must clear a looser threshold in each of two replicates, so the kind of event, the number
+    of samples required and the cut-off all move at once. The authors'' own explanation, depth rather
+    than platform class, is now in the claim. A Slide-seqV2 dataset yielded fewer patterns, which they
+    put down to sparsity. The lines read are a preprint. Same paper as SCS-022. ADDED IN THIS PASS, and
+    nothing before this sentence is changed: Shared anchor declared: L34 of bio_8065490174b9 also carries
+    SCS-022 and now SCS-303, which quotes the provenance sentence of the same line for a different finding;
+    the three quotes do not overlap. This record is an AMENDED COPY of the record of this id in research/08-singlecell-spatial.yml
+    and replaces it there in place; the declaration was added because research/SCHEMA.md requires a shared
+    anchor to be declared on every record that holds it, and the other side of this pair is new. SHARED
+    ANCHOR UPDATED 2026-12-18 by the chapter 8 owed-records pass: L34 of bio_8065490174b9 now carries
+    five records rather than four. The fifth is SCS-377, on the between-replicate agreement of the three
+    spatial-variability tests, quoting the sentence that begins "Our spatial variability tests". That
+    span is disjoint from this record''s quote and from those of SCS-022, SCS-303 and SCS-346.'
+- id: SCS-303
+  note: 'tier: dataset provenance stated by the reanalysing paper in its own results text, with the reference
+    resolved in its reference lists. This is what lets the chapter say that the 150-against-61 comparison
+    is two analyses of one other group''s sections rather than a second spatial experiment. Shared anchor:
+    L34 of this document also carries SCS-022 and SCS-023, which quote non-overlapping spans of it for
+    different findings, the gene counts rather than the provenance; amended copies of both are in this
+    file declaring the pair, as research/SCHEMA.md requires the declaration on every side. The document
+    carries two reference lists, a numbered one at L321 and an alphabetical one at L399 keyed [LBT+23];
+    the full byline is on the second. Read as a bioRxiv preprint. The project''s own inference, not a
+    claim: the reanalysing group shares no name with the data-producing group, so the analysis is independent
+    of the data while the tissue is not. SHARED ANCHOR UPDATED 2026-12-18 by the chapter 8 owed-records
+    pass: L34 of bio_8065490174b9 now carries five records rather than four. The fifth is SCS-377, on
+    the between-replicate agreement of the three spatial-variability tests and on the ownership of the
+    method behind the 150, quoting the sentence that begins "Our spatial variability tests". That span
+    is disjoint from this record''s quote and from those of SCS-022, SCS-023 and SCS-346.'
+- id: SCS-346
+  note: 'tier: platform and unit of measurement, read from the results line that reports the reanalysis.
+    Promoted for the same reason as SCS-344: the chapter prints this count next to one that names cells
+    as its unit. The lines read are a preprint. Shared anchor declared: this record and SCS-022 both cite
+    bio_8065490174b9 L34, a results paragraph holding several findings. The quotes do not overlap, SCS-022
+    taking the 150-gene sentence and this record the sentence that names the platform. SCS-022''s note
+    should carry the same declaration. Same paper as SCS-023, SCS-242, SCS-353 and SCS-354. SHARED ANCHOR
+    UPDATED 2026-12-18 by the chapter 8 owed-records pass: L34 of bio_8065490174b9 now carries five records
+    rather than four. The fifth is SCS-377, on the between-replicate agreement of the three spatial-variability
+    tests, quoting the sentence that begins "Our spatial variability tests". That span is disjoint from
+    this record''s quote and from those of SCS-022, SCS-023 and SCS-303.'
+- id: SCS-147
+  note: 'tier: cross-species comparison of a measured isoform ratio in a second cell type. Same laboratory
+    and same pipeline as SCS-145 and SCS-146, so it is not independent of them; it is the internal contrast
+    that stops SCS-145 being read as a statement about mammalian splicing in general. The 778 is the subset
+    of the 1,823 immune-testable events that were also expressed highly enough in fibroblasts in both
+    species, 43 per cent of them, so the two percentages rest on different gene sets and the comparison
+    is not a paired one. SHARED ANCHOR DECLARED 2026-12-18 by the chapter 8 owed-records pass. This record
+    cites L15 of bio_8a2c7d9f0d7b without quoting it, and SCS-361, written in that pass, quotes L15 for
+    the exclusion of single-cell datasets from the repository search. This record''s quote is on L36,
+    so the two spans do not overlap. SCS-145 also cites L15 and quotes L27.'
+- id: SCS-141
+  note: 'tier: method assessment against known ground truth. The ground truth is the datasets'' own expression-derived
+    cell-type annotation, so this measures whether splicing features recover known types, not whether
+    they find new ones; SCS-142 records the authors'' own statement of that limit. Authors share no overlap
+    with the Olivieri/Salzman group behind SCS-001/SCS-002 or with the Benegas/Song group behind SCS-007,
+    so this is an independent third laboratory, a point the claim no longer asserts because who did the
+    work is a statement about the evidence rather than about the measurement. Accuracy is computed within
+    each dataset as the fraction of its cells given the right label after each cluster was assigned its
+    commonest true type, then averaged over the five; it is not a fraction of the pooled 7,167. The phrase
+    mean over the five datasets is the figure legend''s at L27, which L26 gives only as an average. No
+    accuracy or adjusted Rand index is reported for gene-expression clustering of the same cells on any
+    line that mentions expression alongside accuracy, ARI or the BCI score, which a within-document search
+    puts at L26, L27 and L57 only, so these figures do not say that splicing features beat expression
+    features; the comparison against expression on those lines is qualitative, expression clustering being
+    shown as a reference panel. The parameter sweep means these are each method''s best achievable score
+    under a label-based objective rather than its out-of-the-box score. The methods named are scQuint
+    and SCASL; SCS-172 records where the SpliZ summary used in SCS-001 and SCS-002 placed. SHARED ANCHOR
+    DECLARED 2026-12-18 by the chapter 8 owed-records pass. This record cites L22 of PMC13217931 without
+    quoting it, and SCS-371, written in that pass, cites L22 with L46 and L101 and quotes the all-donor
+    sentence of L46. This record''s quote is on L25 to L27, so the two spans do not overlap. SCS-143,
+    SCS-144 and SCS-172 also cite L22.'
+- id: SCS-144
+  note: 'tier: measurement that resolves isoforms rather than genes, with no perturbation. The denominator
+    for each percentage is that gene''s own intron usage in that cell type, not a fraction of genes or
+    of cells. All three percentages come from the Figure 4D panel of the single-donor subset L22 defines,
+    so they are one patient''s cells and carry no cohort, which the claim now states. No per-cell-type
+    cell count is given in the text; the floor of 100 cells at L40 is stated for the companion heatmap
+    panel of the same dataset, not for this one, so it is not in the claim. That is why confidence is
+    medium, and this is one of the records the leads list as an exception to the cell-count rule. The
+    claim that the separation is uncorrelated with expression rests on the authors'' reading of their
+    own panel rather than on a reported statistic. SHARED ANCHOR DECLARED 2026-12-18 by the chapter 8
+    owed-records pass. This record cites L22 of PMC13217931 without quoting it, and SCS-371, written in
+    that pass, cites L22 with L46 and L101 and quotes the all-donor sentence of L46. This record''s quote
+    is on L40 or L44, so the two spans do not overlap. SCS-141, SCS-143 and SCS-172 also cite L22.'
+- id: SCS-172
+  note: 'tier: method assessment against known ground truth. This is a bound on SCS-001, SCS-002 and SCS-031,
+    which all rest on the SpliZ summary, and it must be stated carefully: the index measures agreement
+    with expression-derived cell-type labels, so a low score is not evidence that the monocyte split in
+    SCS-001 is wrong. What it shows is that the method behind the chapter''s central positive result is
+    the weakest of six at recovering known cell types, which is worth saying when the same method''s novel-population
+    claim is the one in dispute. The benchmark also reports this method as by far the slowest of the six,
+    needing about sixteen days for 3,000 cells, and second in peak memory at 124 gigabytes behind SCASL''s
+    169. Scoped to Smart-seq2; the authors did not evaluate droplet data. SHARED ANCHOR DECLARED 2026-12-18
+    by the chapter 8 owed-records pass. This record cites L22 of PMC13217931 without quoting it, and SCS-371,
+    written in that pass, cites L22 with L46 and L101 and quotes the all-donor sentence of L46. This record''s
+    quote is on L25 to L26 or L48, so the two spans do not overlap. SCS-141, SCS-143 and SCS-144 also
+    cite L22.'
+- id: SCS-151
+  note: 'tier: measurement that resolves isoforms and alleles on the same molecule, with no perturbation.
+    This is the record that bears on the chapter''s central open question from an angle the existing records
+    do not reach: because the cells are F1 hybrids, both alleles sit in every cell, so an allele-specific
+    isoform difference is a within-cell difference and not a between-cell one. It therefore does not say
+    whether a cell mixes isoforms, it says the two copies of a gene in one cell can be processed differently.
+    The denominator for 2,172 is the authors'' stated filter at L76 - genes with two or more detected
+    isoforms and expression from both alleles - and that filtered total is not given in the text, so the
+    fraction cannot be computed. The 369-cell figure is from L22, the same fibroblast experiment. The
+    Hcfc1r1 exclusivity is a strain effect, so it could be cis-genetic rather than stochastic; nothing
+    here distinguishes those. Lines read were the bioRxiv preprint although source.doi carries the Nature
+    Biotechnology version; no published version is in the corpus; meta.json for this document carries
+    the preprint DOI 10.1101/817924, and the journal DOI recorded above came from the corpus''s own published-version
+    line in the search listing, not from memory. SHARED ANCHOR DECLARED 2026-12-18 by the chapter 8 owed-records
+    pass. This record cites L22 of bio_c92559d26c1b without quoting it, and SCS-373, written in that pass,
+    quotes the sentence that opens L22 and fixes the 369-cell experiment the 53 per cent belongs to. This
+    record''s quote is on L50 or L76, so the two spans do not overlap. SCS-108 also cites L22 and quotes
+    the sentence carrying the 53.'
+- id: SCS-378
+  claim: Those three Nanopore retention rates are reported one on top of another and never combined. The
+    paper gives the share of all reads holding both the adapter and a tail of adenosines, then the share
+    of those reads that could be given a cell barcode, then the share of the barcoded ones that could
+    be given a molecular identifier, each as a mean with a spread across eight flow cells; no line reports
+    a single figure for the fraction of sequenced reads that reach the count matrix, so any such figure
+    is the product of the three and is the reader's arithmetic rather than the paper's.
+  topic: 'molecule losses between cell and library: what the source reports and what it does not'
+  source:
+    doc_id: PMC7423900
+    title: High throughput error corrected Nanopore single cell transcriptome sequencing
+    authors: Lebrigand, K.; Magnone, V.; Barbry, P.; Waldmann, R.
+    journal: Nature Communications
+    year: 2020
+    doi: 10.1038/s41467-020-17800-6
+    bibkey: lebrigand2020high
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L16,L18
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7423900#L16,L18
+    quote: we assigned cellBCs to 68 ± 4% of Nanopore reads with identified poly(A) and adapter sequence
+  confidence: high
+  note: 'tier: what a source reports and, on a search, does not report, read from its own results text.
+    Written 2026-12-18 by the chapter 8 owed-records pass for the half of row 08-043 that an amendment
+    did not reach. SCS-105''s note says the product is this record''s arithmetic and not the paper''s,
+    which is a statement about the record rather than about any paper and so cannot become a claim; the
+    citable form is the one SCS-207 and SCS-293 use for their own figures, a statement of what the source
+    says. L16 gives the first rate against all reads and L18 the second against the reads that passed
+    the first, which is the nesting; the legend at L17 restates all three with their standard deviations
+    but a caption cannot be the sole anchor for a fact, so the body lines are cited instead. The absence
+    was searched for, not assumed: a within-document grep for third|overall|in total|combined|30 ?%|29
+    ?%|33 ?% returns L11, L21 and L40, none of which reports an end-to-end figure. The claim does not
+    repeat the three percentages, which SCS-105 already carries. SCS-105 cites L16 and L18 among its lines
+    and quotes L20, so no span overlaps this one, and the reciprocal declaration is in SCS-105''s patch
+    in this block. WHAT THIS LICENSES: the chapter asserts the compounding in its own voice at qmd:1141;
+    it may now also say that the paper reports the steps separately.'
+- id: SCS-105
+  note: 'tier: the method''s own accounting of read losses at each preprocessing step. The record used
+    to present the 68 and 76 per cent as what the Nanopore reads yield. Neither was obtained from the
+    long reads alone: the authors look up each candidate barcode and each candidate UMI among those the
+    short reads found for the same gene or genomic window, and they explain that clustering raw Nanopore
+    UMIs goes wrong because a ten-base UMI usually carries at least one error. So the under-a-third figure
+    describes the favourable case where a second library exists, which the claim now states. The three
+    percentages are nested rather than independent and their product is this record''s arithmetic, not
+    the paper''s. L15 says 10x Genomics Chromium without naming the 3-prime chemistry, so the claim no
+    longer names it either. Depth per cell is very high, 32 and 322 million Nanopore reads for the two
+    libraries, so none of this is a depth effect. Agrees in direction with SCS-106, different group. One
+    laboratory stands behind the material: PMC12276307 cites its reference 19 at L59 for the mouse embryonic
+    brain cells and its reference 27 at L45 and L70 for the olfactory bulb slice, and its reference list
+    at L158 and L166 names those as Lebrigand, Magnone, Barbry and Waldmann 2020, which is the paper behind
+    SCS-105, and Lebrigand and colleagues 2023. The coronal sections reanalysed at SCS-022 are from that
+    same 2023 paper, cited as reference 18 at L34 of bio_8065490174b9 and listed with its byline at L321
+    and L399. The three reanalysing groups are therefore independent of one another and of whoever produced
+    the data. What the records SCS-010, SCS-022 and SCS-133 draw on, between them, is two datasets out
+    of one laboratory, so the chapter must not count them as three measurements of tissue. PART-PROMOTED
+    2026-12-18 by the chapter 8 owed-records pass. What the source reports about these three rates, and
+    the absence of any end-to-end figure in it, is now SCS-378, on L16 and L18. The sentence of this note
+    saying the product is this record''s arithmetic and not the paper''s stays here: it is a statement
+    about the record rather than about the paper, so no claim can carry it, and SCS-378 says the same
+    thing the other way round, from the source''s side. SCS-378 quotes the cell-barcode sentence of L18
+    and this record quotes L20, so the two spans do not overlap.'
+- id: SCS-379
+  claim: 'Everything downstream of lysis is what that pool/split control varies. Its authors set out the
+    design as pooling several cells, lysing them as one, then splitting the lysate into as many reactions
+    as there were cells and building a library from each, and they say the differences between those libraries
+    ought to be technical only, the splitting itself perhaps adding something where counts are low. They
+    also state the bound it puts on reading a difference as biological: variation at the same level in
+    single cells and in splits cannot confidently be called biological, while variation above the split
+    level can.'
+  topic: 'molecule losses between cell and library: what the pool/split control holds constant'
+  source:
+    doc_id: PMC3941114
+    title: 'From single-cell to cell-pool transcriptomes: Stochasticity in gene expression and RNA splicing'
+    authors: Marinov, G. K.; Williams, B. A.; McCue, K.; Schroth, G. P.; Gertz, J.; Myers, R. M.; Wold,
+      B. J.
+    journal: Genome Research
+    year: 2014
+    doi: 10.1101/gr.161034.113
+    bibkey: marinov2014stochasticity
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L24
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3941114#L24
+    quote: In a pool/split, multiple cells are pooled and lysed together, then split into the same number
+      of reactions, from which libraries are built
+  confidence: high
+  note: 'tier: the design of a technical control and the bound its own authors put on it, read from the
+    paper''s design paragraph. Promoted 2026-12-18 by the chapter 8 owed-records pass from the note on
+    SCS-102, which says what varies between splits includes capture, PCR and everything else after lysis.
+    L24 supports the general form of that, because the authors call the variation purely technical and
+    the split follows lysis, and it does not name capture or PCR, so the claim says after lysis rather
+    than naming the steps. The second half is added because it came out of the same read and bears on
+    SCS-102''s reading of the spread as biological: L24 is explicit that variation at the pool/split level
+    cannot be confidently called biological and that only variation above it can, and it says the stringency
+    may hide some true biological variation. SCS-102 and SCS-132 both cite L24 among their lines, SCS-102
+    quoting L40 and SCS-132 quoting L63, so no span overlaps this one, and the reciprocal declarations
+    are in both records'' patches in this block.'
+- id: SCS-102
+  note: 'tier: technical-replicate control (pool/split) against single-cell measurements. The record used
+    to describe the control libraries as made from the same cells'' RNA pooled and divided again. They
+    are not: the design lines say a set of cells was pooled and lysed as a batch alongside the single-cell
+    libraries, then divided into as many reactions as there were cells, so the control tells you about
+    the protocol and not about the sample, and the claim now says that. It remains the strictest technical
+    replication among this chapter''s sources, because what varies between splits includes capture, PCR
+    and everything else after lysis. On the cited line the average of about 80,000 mRNAs per cell is worked
+    out from bulk RNA mass and mean mRNA length, not from the standards; what the standards calibrate
+    is the absolute per-cell counts, described at L15 and now cited. Gene level, not isoform level; SCS-132
+    is the isoform-level version of this control. PROMOTED 2026-12-18 by the chapter 8 owed-records pass:
+    what the pool/split control varies is now SCS-379, on L24, which this record also cites. SCS-379 quotes
+    the design sentence of L24 and this record quotes L40, so the two spans do not overlap. SCS-379 is
+    narrower than this note on one point and wider on another. Narrower: L24 calls the variation purely
+    technical and places the split after lysis, but it does not name capture or PCR, so the claim says
+    after lysis without naming the steps. Wider: the same paragraph states the bound on reading any difference
+    as biological, which bears directly on this record''s closing clause, and SCS-379 carries it.'
+- id: SCS-380
+  claim: What that decomposition returns is a variance parameter, not a share of variability charged to
+    each source. Its authors fitted the model that lets isoform preference vary, took the posterior mean
+    of that one parameter for each stem cell population, and checked the procedure against simulated data
+    built with a known variance, recovering it to within one per cent; on the lines reporting this, no
+    percentage of variability is assigned to any particular source.
+  topic: 'sources of cell-to-cell variability: what the model reports'
+  source:
+    doc_id: PMC4501847
+    title: Single-cell polyadenylation site mapping reveals 3' isoform choice variability
+    authors: Velten, L.; Anders, S.; Pekowska, A.; Järvelin, A. I.; Huber, W.; Pelechano, V.; Steinmetz,
+      L. M.
+    journal: Molecular Systems Biology
+    year: 2015
+    doi: 10.15252/msb.20156198
+    bibkey: velten2015single
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L41
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4501847#L41
+    quote: the inferred posterior mean of the variance parameter deviated from the value used for the
+      simulation by < 1%
+  confidence: high
+  note: 'tier: what a model''s output is, read from the results paragraph that reports it. Promoted 2026-12-18
+    by the chapter 8 owed-records pass from the note on SCS-136, which says the decomposition yields a
+    variance parameter for the typical gene rather than a percentage of variance charged to each source.
+    The wording "for the typical gene" is on L41 and sits inside SCS-275''s stored audit quote, which
+    SCHEMA does not let a chapter cite, so this claim takes the same point from the simulation sentence
+    later in the line, where the quantity estimated is named as the posterior mean of a variance parameter.
+    The closing clause is scoped to the lines reporting this result and is not a claim about the paper
+    as a whole. SCS-136 cites L41 and quotes L42, and SCS-275 cites L41 and quotes the typical-gene sentence
+    in it; this record quotes the simulation sentence, so none of the three spans overlaps, and the reciprocal
+    declarations are in both records'' patches in this block. WHAT THIS LICENSES: the chapter asserts
+    at qmd:1373 that the work reports a model comparison rather than a share of variance, which is the
+    sentence this record was owed for.'
+- id: SCS-381
+  claim: Every comparison behind that partition is internal to the paper. The criterion that favoured
+    the model letting isoform preference vary weighed it against the paper's own fixed-preference model,
+    and the frequentist check that followed set each gene's observed spread of isoform ratios against
+    the spread expected from simulating that same fixed-preference model a thousand times over, so in
+    both tests the alternative is these authors' own and the data are theirs.
+  topic: 'sources of cell-to-cell variability: what each comparison is against'
+  source:
+    doc_id: PMC4501847
+    title: Single-cell polyadenylation site mapping reveals 3' isoform choice variability
+    authors: Velten, L.; Anders, S.; Pekowska, A.; Järvelin, A. I.; Huber, W.; Pelechano, V.; Steinmetz,
+      L. M.
+    journal: Molecular Systems Biology
+    year: 2015
+    doi: 10.15252/msb.20156198
+    bibkey: velten2015single
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L41,L42
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4501847#L41,L42
+    quote: we compared the variance of the observed isoform ratios for each gene to the expected variance
+      obtained by simulating the first model
+  confidence: high
+  note: 'tier: what a model comparison is against, read from the two results paragraphs that report it.
+    Promoted 2026-12-18 by the chapter 8 owed-records pass from the note on SCS-275, which says every
+    comparison is the authors'' preferred model against their own alternative on their own data. L41 carries
+    the information-criterion comparison between their second and first models and L42 the frequentist
+    check against simulations of the first model, so both halves are on cited lines. The claim writes
+    the simulation count in words because the figure sits on L42 as digits and the point does not turn
+    on it. SCS-275 cites L41 and L42 and quotes the typical-gene sentence of L41; SCS-136 cites both and
+    quotes the sentence of L42 immediately after this record''s span; SCS-380 quotes the simulation sentence
+    of L41. None of the four spans overlaps, and the reciprocal declarations are in SCS-136''s and SCS-275''s
+    patches in this block. WHAT THIS LICENSES: a chapter sentence may now say what the deviance information
+    criterion difference and the binomial p-value were each measured against, which is a thing the review
+    asked for and no claim held.'
+- id: SCS-136
+  note: 'tier: explicit decomposition of isoform-ratio variance into technical and biological components,
+    with a simulation check and an orthogonal experimental validation. The claim used to put all 144 cells
+    into the modelling. The cited line reports 869,000 unique molecules seen across the 144 that were
+    sequenced and then says that once cells holding under a thousand observed molecules were set aside,
+    107 went forward, so the model comparison and the binomial test rest on 107 and the claim now says
+    so. This record corrects the file''s standing lead, which says no such decomposition exists after
+    UMI deduplication: one does, from the paper already cited at SCS-011 and SCS-012, on UMI-counted 3-prime
+    data. What is still absent is a long-read version resolving whole isoforms rather than polyadenylation
+    sites. The record must not be cited as a second independent finding alongside SCS-011, which states
+    this paper''s conclusion from its discussion; this is the machinery and the test statistics behind
+    that same conclusion. Two further limits: the decomposition yields a variance parameter for the typical
+    gene rather than a percentage of variance charged to each source, and the authors report only minor
+    gene-to-gene differences and say larger datasets are needed to separate them. Depth per cell is one
+    division away from the cited line, which gives 42.3 million read pairs in total and 10.3 million passing
+    filters. The authors also checked the model''s predicted spread of isoform ratios against isoform-specific
+    single-molecule imaging of two genes in the same cell types. PROMOTED 2026-12-18 by the chapter 8
+    owed-records pass: the sentence saying the decomposition yields a variance parameter for the typical
+    gene rather than a percentage of variance charged to each source is now SCS-380, on L41, and what
+    each comparison is against is SCS-381, on L41 and L42. This record cites both lines and quotes the
+    enrichment sentence of L42; SCS-380 quotes the simulation sentence of L41 and SCS-381 the comparison
+    sentence of L42 that immediately precedes this record''s quote, so none of the spans overlaps.'
+- id: SCS-275
+  note: 'tier: explicit three-way variance partition with simulation controls, every comparison being
+    the authors'' preferred model against their own alternative on their own data. The file''s leads record
+    that no study partitions single-cell isoform variance into technical and biological components; one
+    does, and it is the source already cited as SCS-011. What remains genuinely absent is such a partition
+    on a long-read platform, which is what that lead should now say. The partition is on UMI-counted 3-prime
+    end data, so it speaks to poly(A) choice and not to internal splicing, and the preference variance
+    is an inferred parameter rather than a measured quantity. The p-value is one enrichment test over
+    the gene set and not a per-gene significance, and the n is the filtered 107 cells rather than the
+    144 sequenced. The recovery of a simulated variance to within one per cent is the control that makes
+    the fit worth printing. PROMOTED 2026-12-18 by the chapter 8 owed-records pass: the sentence saying
+    every comparison is the authors'' preferred model against their own alternative on their own data
+    is now SCS-381, on L41 and L42, and what the model reports is SCS-380, on L41. This record cites both
+    lines and quotes the typical-gene sentence of L41; SCS-380 quotes the simulation sentence later in
+    L41 and SCS-381 the comparison sentence of L42, so none of the spans overlaps. One consequence for
+    the chapter: the wording "for the typical gene" lives in this record''s audit quote, which no chapter
+    may cite, and SCS-380 is the citable form of it.'
+- id: SCS-132
+  note: 'tier: isoform-level comparison of single cells against a technical-replicate control. The claim
+    used to describe the control libraries as the same cells'' RNA pooled and divided again; the design
+    line says a separate set of cells of the same line was pooled and lysed as a batch and then divided,
+    so the control isolates the protocol rather than the sample, and the claim now says so. This is the
+    only isoform-level pool/split control in the corpus and it points the opposite way to SCS-013, which
+    argues that this family of observations is a coverage artefact and names this very paper among the
+    reports it reinterprets. The two share no authors. The same paper reports that one dominant splice
+    site is the norm in single cells except for genes above about a hundred copies per cell, where varied
+    usage appears, which is closer to the gene-dependent reading the file''s leads prefer than to either
+    pole. SHARED ANCHOR DECLARED 2026-12-18 by the chapter 8 owed-records pass. This record cites L24
+    of PMC3941114 without quoting it, and SCS-379, written in that pass, quotes the pool/split design
+    sentence of L24. This record''s quote is on L63, so the two spans do not overlap. SCS-102 also cites
+    L24 and quotes L40.'
