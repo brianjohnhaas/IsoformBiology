@@ -1,0 +1,598 @@
+area: technology-arc
+researcher: agent-bylines-consortium-2026-12-18
+date: '2026-12-18'
+corpus: paperclip 0.9.18
+note: 'Chapter 4 byline-field amendment: The RGASP Consortium credit moved off the first byline position
+  to the position the document prints it at. Each entry is a WHOLE record, not a patch: merge_blocks.py
+  treats any entry carrying a `source` key as a wholesale replacement, so a nested change to source.authors
+  cannot be expressed as a patch. Only source.authors differs from the base; the same name strings are
+  present, reordered. See research/reviews/bylines/CONSORTIUM-2026-12-18.md.'
+claims:
+- id: TECH-030
+  claim: 'A community assessment of transcript reconstruction found best-method transcript-level recovery
+    falling as the genome got more complex: 56 to 59 per cent of spliced protein-coding transcripts in
+    C. elegans, 43 per cent in D. melanogaster and 21 per cent in H. sapiens.
+
+    '
+  topic: central limitation - measured transcript-level recovery
+  source:
+    doc_id: PMC3851240
+    title: Assessment of transcript reconstruction methods for RNA-seq
+    authors: Steijger, T.; Abril, J. F.; Engström, P. G.; Kokocinski, F.; The RGASP Consortium; Hubbard,
+      T. J.; Guigó, R.; Harrow, J.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2714
+    bibkey: steijger2013assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L61
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3851240#L61
+    quote: '43% from D. melanogaster (Augustus) and merely 21% from H. sapiens (Trembly)
+
+      '
+  confidence: high
+  figure_idea: 'A grouped bar of best-method transcript-level sensitivity by species from that assessment,
+    with gene-level sensitivity ghosted behind it - the gap between the two bars is the cost of needing
+    whole structures.
+
+    '
+- id: TECH-031
+  claim: 'That assessment separated the two failure modes and found both active: for most transcripts
+    not every constituent exon was detected, and even where all exons were reported the methods frequently
+    could not link them into a complete isoform.
+
+    '
+  topic: central limitation - detection versus linkage, in the assessors' words
+  source:
+    doc_id: PMC3851240
+    title: Assessment of transcript reconstruction methods for RNA-seq
+    authors: Steijger, T.; Abril, J. F.; Engström, P. G.; Kokocinski, F.; The RGASP Consortium; Hubbard,
+      T. J.; Guigó, R.; Harrow, J.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2714
+    bibkey: steijger2013assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L75
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3851240#L75
+    quote: 'in cases in which all exons were reported, the protocols tested often failed to assemble the
+      exons into complete isoforms
+
+      '
+  confidence: high
+- id: TECH-261
+  claim: 'The community assessment of spliced alignment ran 26 alignment protocols over the same data:
+    76-nucleotide paired-end reads comprising 1.3 billion from the human K562 cell line, 110 million from
+    mouse brain, and two simulated human transcriptomes of 80 million reads each. Nine development teams
+    contributed alignments and the assessors added two versions of TopHat themselves, so not all 26 protocols
+    came from the nine teams.'
+  topic: spliced alignment - what the RGASP alignment assessment measured
+  source:
+    doc_id: PMC4018468
+    title: Systematic evaluation of spliced alignment programs for RNA-seq data
+    authors: Engström, P. G.; Steijger, T.; Sipos, B.; Grant, G. R.; Kahles, A.; The RGASP Consortium;
+      Rätsch, G.; Goldman, N.; Hubbard, T. J.; Harrow, J.; Guigó, R.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2722
+    bibkey: engstrom2013systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L31,L33
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4018468#L31,L33
+    quote: Illumina 76-nucleotide (nt) paired-end RNA-seq data from the human leukemia cell line K562
+      (1.3 × 109 reads), mouse brain (1.1 × 108 reads)
+  confidence: high
+  note: 'tier: method assessment, not an isoform-specific perturbation. Companion to the RGASP transcript
+    assessment already cited as TECH-030 and TECH-031; same consortium, overlapping author list, so the
+    two are not independent. The count of 26 protocols is at L31 and the data description at L33. Corrected
+    2026-11-23 against a records review: the claim no longer attributes all 26 protocols to the nine development
+    teams, since the assessors added two TopHat versions of their own.'
+  figure_idea: A single library (one dataset, one read length) fanning out into 26 alignment outputs,
+    with the x axis the fraction of read pairs placed; the point is the spread of a software-dependent
+    quantity on fixed input, not which program wins.
+- id: TECH-262
+  claim: Across the K562 samples, the protocols differed in how much of the library they placed at all,
+    from 68.4 to 95.1 per cent of 76-base read pairs, with a mean of 91.5 per cent and a standard deviation
+    of 5.4 points. The metrics were averaged over the six K562 datasets, but a subset of those samples
+    was not processed by PALMapper or ReadsMap, so not every protocol saw all six.
+  topic: spliced alignment - how much of a library enters the analysis is software-dependent
+  source:
+    doc_id: PMC4018468
+    title: Systematic evaluation of spliced alignment programs for RNA-seq data
+    authors: Engström, P. G.; Steijger, T.; Sipos, B.; Grant, G. R.; Kahles, A.; The RGASP Consortium;
+      Rätsch, G.; Goldman, N.; Hubbard, T. J.; Harrow, J.; Guigó, R.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2722
+    bibkey: engstrom2013systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L36,L80
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4018468#L36,L80
+    quote: There were major differences among protocols in the alignment yield (68.4–95.1% of K562 read
+      pairs; mean = 91.5%, s.d. = 5.4)
+  confidence: high
+  note: 'tier: method assessment. Averaged over the six K562 samples (two biological replicates each of
+    whole-cell, cytoplasmic and nuclear poly(A)+ RNA, L71). The spread is across protocols, not across
+    samples. Corrected 2026-11-23 against a records review: the claim no longer says every protocol was
+    run on the same six K562 samples, since the paper records at L80 that a subset was not processed by
+    two of them; the cited range is extended to L80 (a patch of claim, topic and note alone will not carry
+    that).'
+- id: TECH-263
+  claim: On the first simulated human transcriptome of 80 million 76-base reads, the four best-performing
+    aligners placed 96.3 to 98.4 per cent of spliced reads at the correct locus, but aligned every base
+    of the read correctly for only 60.3 to 89.3 per cent of them.
+  topic: spliced alignment - right locus is not the same as right boundary
+  source:
+    doc_id: PMC4018468
+    title: Systematic evaluation of spliced alignment programs for RNA-seq data
+    authors: Engström, P. G.; Steijger, T.; Sipos, B.; Grant, G. R.; Kahles, A.; The RGASP Consortium;
+      Rätsch, G.; Goldman, N.; Hubbard, T. J.; Harrow, J.; Guigó, R.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2722
+    bibkey: engstrom2013systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L42
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4018468#L42
+    quote: the frequency of reads for which they aligned all bases correctly was substantially lower (60.3–89.3%
+      of spliced reads from simulation 1
+  confidence: high
+  note: 'tier: method assessment. The four programmes are GSNAP, GSTRUCT, MapSplice and STAR. Simulation
+    1 carried 20 per cent of signal from novel isoforms, substitutions at 0.001 per base pair and indels
+    at 0.0005 (L73); simulation 2 was harsher, and the methods L44 names as losing performance on it are
+    MapSplice, PASS and TopHat, not these four. Corrected 2026-11-23 against a records review: the note
+    no longer says the same four programs degraded on the second simulation, which names a different set.
+    ARITHMETIC PASS 2026-12-18: check_claim_arithmetic.py reports 89.3 per cent of 60 as a share no whole
+    number gives, and there is no such relation in this record: the cited line prints a range, 60.3 to
+    89.3 per cent of spliced reads from the first simulation, and the checker''s share-of-a-count pattern
+    takes the 60 of 60.3 as a count and the 89.3 beside it as a percentage of that count. The line was
+    re-read whole in this pass and carries both ranges the claim states, 96.3 to 98.4 per cent placed
+    at the correct locus and 60.3 to 89.3 per cent with every base aligned correctly. The same artefact
+    fires on TECH-210, whose claim prints a range of 81.3 to 81.6. Separately, check_claim_digits.py reports
+    this claim''s 80 and 76 as absent from the cited line, which is a lines question for a records pass
+    and not an arithmetic one: within-document search puts a 76-nucleotide read length at L33 and L56
+    and found no match for 80 million on the patterns tried. No field of this record is changed beyond
+    these sentences.'
+- id: TECH-264
+  claim: 'Splices near a read end were the ones that failed: accuracy rose when the assessment was limited
+    to splices falling between positions 20 and 57 of the 76-base reads, and most protocols lost sensitivity
+    at junctions covered by fewer than five reads, the exception being programs that align each read independently.'
+  topic: spliced alignment - short anchors and the coverage dependence of junction calling
+  source:
+    doc_id: PMC4018468
+    title: Systematic evaluation of spliced alignment programs for RNA-seq data
+    authors: Engström, P. G.; Steijger, T.; Sipos, B.; Grant, G. R.; Kahles, A.; The RGASP Consortium;
+      Rätsch, G.; Goldman, N.; Hubbard, T. J.; Harrow, J.; Guigó, R.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2722
+    bibkey: engstrom2013systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L56
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4018468#L56
+    quote: Accuracy improved when the assessment was restricted to splices located between positions 20
+      and 57 in the 76-nt reads
+  confidence: high
+  note: 'tier: method assessment. Measured on simulated data where the true alignment is known. The coverage
+    dependence is a property of algorithms that pool junction evidence before final placement; the independent-read
+    aligners named at L56 are BAGET, GSNAP, PASS, SMALT and STAR 1-pass.'
+- id: TECH-265
+  claim: 'Novel junctions were largely private to the program that called them: on K562 whole-cell RNA
+    at 76 bases paired-end, 52 to 54 per cent of the novel junctions reported by GSNAP and GSTRUCT appeared
+    in no other mapper''s output of the same reads.'
+  topic: spliced alignment - novel junctions are method-specific
+  source:
+    doc_id: PMC4018468
+    title: Systematic evaluation of spliced alignment programs for RNA-seq data
+    authors: Engström, P. G.; Steijger, T.; Sipos, B.; Grant, G. R.; Kahles, A.; The RGASP Consortium;
+      Rätsch, G.; Goldman, N.; Hubbard, T. J.; Harrow, J.; Guigó, R.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2722
+    bibkey: engstrom2013systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L54
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4018468#L54
+    quote: 52–54% of the novel junctions reported by GSNAP/GSTRUCT on K562 whole-cell RNA were absent
+      from the output of all other mappers
+  confidence: high
+  note: 'tier: method assessment. Denominator is the novel-junction set of those two protocols on that
+    sample, not all junctions. The same line records that novel junctions were typically supported by
+    few alignments and often carried non-canonical splice signals, which the authors read as evidence
+    that many are wrong.'
+- id: TECH-266
+  claim: False junction calls were numerous for most protocols on the simulated 76-base libraries and
+    were greatly reduced by requiring two supporting alignments, which makes any published junction count
+    a function of the filter applied rather than of the sample.
+  topic: spliced alignment - a junction count is a thresholded quantity
+  source:
+    doc_id: PMC4018468
+    title: Systematic evaluation of spliced alignment programs for RNA-seq data
+    authors: Engström, P. G.; Steijger, T.; Sipos, B.; Grant, G. R.; Kahles, A.; The RGASP Consortium;
+      Rätsch, G.; Goldman, N.; Hubbard, T. J.; Harrow, J.; Guigó, R.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2722
+    bibkey: engstrom2013systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L57
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4018468#L57
+    quote: The number of false junction calls was considerable for most protocols but was greatly reduced
+      if junctions were filtered by supporting alignment counts
+  confidence: high
+  note: 'tier: method assessment. Same structural point as the EST-era threshold dependence already recorded
+    in TECH-013, arrived at by a different route; the chapter can hold the two against each other.'
+- id: TECH-267
+  claim: 'Giving the aligner an annotation traded one error for another: on the 80 million simulated 76-base
+    reads, protocols supplied with Ensembl annotation recovered nearly all known junctions of transcripts
+    that were actually expressed, and most of those protocols also put reads on thousands of annotated
+    junctions that the simulated transcriptome never expressed.'
+  topic: spliced alignment - annotation-guided versus de novo junction discovery
+  source:
+    doc_id: PMC4018468
+    title: Systematic evaluation of spliced alignment programs for RNA-seq data
+    authors: Engström, P. G.; Steijger, T.; Sipos, B.; Grant, G. R.; Kahles, A.; The RGASP Consortium;
+      Rätsch, G.; Goldman, N.; Hubbard, T. J.; Harrow, J.; Guigó, R.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2722
+    bibkey: engstrom2013systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L33,L58
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4018468#L33,L58
+    quote: recovered nearly all of the known junctions in expressed transcripts, but most of these protocols
+      also aligned reads at thousands of annotated junctions
+  confidence: high
+  note: 'tier: method assessment. Measurable only because the simulation knows which annotated junctions
+    were expressed. The effect was worst for TopHat2, PALMapper and STAR; for discovery of junctions absent
+    from the annotation, GSTRUCT and MapSplice were best (same line). Corrected 2026-11-23 against a records
+    review: the source''s ''most of these protocols'' is restored to the second half of the claim, which
+    had been left unqualified.'
+- id: TECH-268
+  claim: 'Every protocol scattered reads over more genes than had produced them: the 80 million 76-base
+    reads of the first simulation originated in 16,554 Ensembl genes, yet every protocol placed primary
+    alignments across upwards of 17,800 of them, an excess the assessors attributed largely to placements
+    at pseudogenes.'
+  topic: spliced alignment - placement at repeats and pseudogenes
+  source:
+    doc_id: PMC4018468
+    title: Systematic evaluation of spliced alignment programs for RNA-seq data
+    authors: Engström, P. G.; Steijger, T.; Sipos, B.; Grant, G. R.; Kahles, A.; The RGASP Consortium;
+      Rätsch, G.; Goldman, N.; Hubbard, T. J.; Harrow, J.; Guigó, R.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2722
+    bibkey: engstrom2013systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L52
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4018468#L52
+    quote: whereas reads from the first simulation should map to 16,554 Ensembl genes, all protocols reported
+      primary alignments for more than 17,800 genes
+  confidence: high
+  note: 'tier: method assessment. 80 million simulated 76-base reads. Most severe for SMALT, BAGET and
+    GEM. This is the same failure mode that Robert and Watson quantify at the gene level in TECH-285.
+    Claim restated 2026-11-23 to remove an 8-word span shared with its own audit quote; content unchanged.'
+- id: TECH-269
+  claim: 'Truncating a read end rather than failing on it raises the share of the library that gets placed,
+    at the cost of placing it only partly: the programs that can truncate reported more primary alignments
+    free of mismatches partly because they can output an incomplete alignment instead of failing, and
+    TopHat, which does not truncate, averaged 84 per cent yield on the 76-base K562 data against 90 per
+    cent for MapSplice, which those authors attribute, with a ''likely'', to that lack of truncation.
+    Yield here is defined as the percentage of read pairs mapped, not of bases.'
+  topic: spliced alignment - truncation as a trade between placing a read whole and placing it at all
+  source:
+    doc_id: PMC4018468
+    title: Systematic evaluation of spliced alignment programs for RNA-seq data
+    authors: Engström, P. G.; Steijger, T.; Sipos, B.; Grant, G. R.; Kahles, A.; The RGASP Consortium;
+      Rätsch, G.; Goldman, N.; Hubbard, T. J.; Harrow, J.; Guigó, R.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2722
+    bibkey: engstrom2013systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L34,L38
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4018468#L34,L38
+    quote: The mapping yield of TopHat was particularly low (mean yield of 84% on K562 data, compared
+      to 90% for MapSplice
+  confidence: high
+  note: 'tier: method assessment. The authors attribute TopHat''s low yield to a lack of read truncation
+    and hedge it with ''likely''. L38 lists GSNAP, GSTRUCT, MapSplice, PASS, SMALT and STAR as the methods
+    that can truncate read ends. L50 says BAGET, GEM, MapSplice, PALMapper and TopHat produced an excess
+    of mismatches at read termini while other methods avoided that bias by truncating reads, so MapSplice
+    appears on both lists and the paper''s own two lines disagree about it; that L50 list must not be
+    glossed as the non-truncating programs. Corrected 2026-11-23 against a records review: the direction
+    is reversed to the one the paper states, that truncation raises the fraction of the library placed,
+    the authors'' ''likely'' is restored, yield is defined as read pairs rather than bases, the topic
+    no longer calls this an accuracy-yield trade, and the note no longer calls the L50 list the non-truncating
+    programs; the cited range is extended to L34, the figure legend that defines yield as the percentage
+    of read pairs mapped (a patch of claim, topic and note alone will not carry that).'
+- id: TECH-270
+  claim: 'Reporting three or more splices in one 76-base read is where the aligners separated: recall
+    for alignments spanning three or more introns reached 79.3 per cent for the annotation-guided TopHat2
+    protocol on the first simulation, 72.1 per cent for the best annotation-free protocol, and two of
+    the eleven programs never reported more than one splice in a read.'
+  topic: spliced alignment - linking more than two exons inside one read
+  source:
+    doc_id: PMC4018468
+    title: Systematic evaluation of spliced alignment programs for RNA-seq data
+    authors: Engström, P. G.; Steijger, T.; Sipos, B.; Grant, G. R.; Kahles, A.; The RGASP Consortium;
+      Rätsch, G.; Goldman, N.; Hubbard, T. J.; Harrow, J.; Guigó, R.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2722
+    bibkey: engstrom2013systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L59
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4018468#L59
+    quote: The last protocol was also the most sensitive for recovering such multi-intron alignments from
+      the simulated reads (recall = 79.3% for simulation 1
+  confidence: high
+  note: 'tier: method assessment. The two programs that never exceeded one splice are BAGET and SMALT;
+    PASS and PALMapper rarely exceeded two. ReadsMap gave the best annotation-free recall at 72.1 per
+    cent but, on the same line, exceptionally low precision for those alignments.'
+- id: TECH-271
+  claim: Feeding the same K562 whole-cell 76-base library through the six strongest aligners and then
+    Cufflinks, at best 69 per cent of the predicted exons matched the Ensembl annotation and at best 51
+    per cent of the annotated protein-coding exons were recovered.
+  topic: spliced alignment - what the alignment step costs the assembly
+  source:
+    doc_id: PMC4018468
+    title: Systematic evaluation of spliced alignment programs for RNA-seq data
+    authors: Engström, P. G.; Steijger, T.; Sipos, B.; Grant, G. R.; Kahles, A.; The RGASP Consortium;
+      Rätsch, G.; Goldman, N.; Hubbard, T. J.; Harrow, J.; Guigó, R.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2722
+    bibkey: engstrom2013systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L61
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4018468#L61
+    quote: up to 69% of the exons reported by Cufflinks matched Ensembl annotation, and up to 51% of all
+      exons from annotated protein-coding genes were recovered
+  confidence: high
+  note: 'tier: method assessment. Exons, not transcripts; the transcript-level figures for the same consortium''s
+    assembly assessment are TECH-030. L88 records that precision here was defined against GENCODE annotation
+    while the Results text at L61 says Ensembl, a discrepancy inside the paper that the chapter should
+    not resolve.'
+- id: TECH-272
+  claim: 'The assembler throws away most of the aligner''s bad junctions: on the first simulation of 80
+    million 76-base reads, 71 per cent of the true junctions found by the annotation-guided TopHat2 protocol
+    were built into Cufflinks transcripts against 5 per cent of the false ones, which is why poor junction
+    precision can still feed a usable assembly.'
+  topic: spliced alignment - the assembler filters the aligner
+  source:
+    doc_id: PMC4018468
+    title: Systematic evaluation of spliced alignment programs for RNA-seq data
+    authors: Engström, P. G.; Steijger, T.; Sipos, B.; Grant, G. R.; Kahles, A.; The RGASP Consortium;
+      Rätsch, G.; Goldman, N.; Hubbard, T. J.; Harrow, J.; Guigó, R.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2722
+    bibkey: engstrom2013systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L33,L64
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4018468#L33,L64
+    quote: 71% of true junctions identified by the annotation-based TopHat2 protocol were incorporated
+      into transcripts by Cufflinks, compared to 5% of false junctions
+  confidence: high
+  note: 'tier: method assessment. One protocol on one simulation, so the ratio is not a general property
+    of Cufflinks. It is the authors'' own explanation of why aligners with poor junction precision nonetheless
+    gave good assemblies.'
+- id: TECH-273
+  claim: The assessors' own closing list of what spliced alignment had not solved named exploiting annotation
+    without introducing bias, placing multi-mapped reads correctly, and reducing the number of false exon
+    junctions, and predicted that longer and noisier reads would demand still more spliced alignment.
+  topic: spliced alignment - the practitioners' own account of what was unsolved
+  source:
+    doc_id: PMC4018468
+    title: Systematic evaluation of spliced alignment programs for RNA-seq data
+    authors: Engström, P. G.; Steijger, T.; Sipos, B.; Grant, G. R.; Kahles, A.; The RGASP Consortium;
+      Rätsch, G.; Goldman, N.; Hubbard, T. J.; Harrow, J.; Guigó, R.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2722
+    bibkey: engstrom2013systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L68
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4018468#L68
+    quote: Remaining challenges include exploiting gene annotation without introducing bias, correctly
+      placing multimapped reads, achieving optimal yet fast alignment around gaps and mismatches
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation, which the chapter brief prefers over a retrospective.
+    Written in 2013, before long reads were routine, and the same sentence anticipates them.'
+- id: TECH-274
+  claim: 'A missing strand tag is a property of a program''s output and not of the library: five of the
+    evaluated programs emitted no XS tag at all, so the assessors post-processed those programs'' alignments
+    to add one, from alignment orientation and read number for the strand-specific K562 data, and from
+    the dinucleotides at the ends of each inferred intron for the simulated data, a route that needs at
+    least one exon junction and so is unavailable for an unspliced transcript.'
+  topic: library preparation - a missing strand tag as a property of a program's output
+  source:
+    doc_id: PMC4018468
+    title: Systematic evaluation of spliced alignment programs for RNA-seq data
+    authors: Engström, P. G.; Steijger, T.; Sipos, B.; Grant, G. R.; Kahles, A.; The RGASP Consortium;
+      Rätsch, G.; Goldman, N.; Hubbard, T. J.; Harrow, J.; Guigó, R.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2722
+    bibkey: engstrom2013systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L86,L88
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4018468#L86,L88
+    quote: Five of the methods evaluated here (BAGET, GEM, ReadsMap, SMALT and STAR) did not provide XS
+      tags
+  confidence: high
+  note: 'tier: method assessment. The K562 libraries were strand-specific and the mouse brain library
+    was not (L71). L88 states that for the simulated data only exons of spliced transcripts were required
+    to be on the correct strand, because a single-exon transcript''s orientation cannot be predicted reliably
+    unless the library is strand-specific. Corrected 2026-11-23 against a records review: the claim no
+    longer presents the missing tag as a property of an unstranded library, and the post-processing is
+    described as applying to the strand-specific data too, by a different route, and the topic no longer
+    says an unstranded library loses the information.'
+- id: TECH-292
+  claim: 'Depth did not rescue the human case: with 76-nucleotide paired-end libraries of about 100 million
+    read pairs per sample, human transcript detection stayed low despite exonic coverage above 4,000 read
+    pairs per kilobase, and at least one consistent isoform was recovered for more than half of highly
+    expressed genes in fly and worm but only more than 35 per cent in human.'
+  topic: assembly - expression level and depth do not substitute for read length
+  source:
+    doc_id: PMC3851240
+    title: Assessment of transcript reconstruction methods for RNA-seq
+    authors: Steijger, T.; Abril, J. F.; Engström, P. G.; Kokocinski, F.; The RGASP Consortium; Hubbard,
+      T. J.; Guigó, R.; Harrow, J.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2714
+    bibkey: steijger2013assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L63,L82
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3851240#L63,L82
+    quote: in H. sapiens transcript detection remained low despite sequencing coverage in excess of 4,000
+      read pairs per kilobase in exonic regions
+  confidence: high
+  note: 'tier: method assessment. Human data are ENCODE HepG2 whole-cell long poly(A)+ RNA; fly and worm
+    are modENCODE L3 larvae (L82, L83). Different lines and a different result from TECH-030 and TECH-031,
+    which record the headline recovery figures and the two failure modes from the same paper. Detection
+    was lower still for non-coding RNAs.'
+- id: TECH-293
+  claim: The assessment let predicted first and terminal exons differ from the annotation at their outer
+    edges because, as those authors write citing the literature, RNA-seq is known to fix poorly where
+    a transcript starts and ends, which they name alongside biological variation as impairing the identification
+    of transcript boundaries; without that relaxation, agreement between predicted and annotated transcription
+    start and polyadenylation positions was extremely rare in their data.
+  topic: assembly - why the assessment relaxed transcript boundaries
+  source:
+    doc_id: PMC3851240
+    title: Assessment of transcript reconstruction methods for RNA-seq
+    authors: Steijger, T.; Abril, J. F.; Engström, P. G.; Kokocinski, F.; The RGASP Consortium; Hubbard,
+      T. J.; Guigó, R.; Harrow, J.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2714
+    bibkey: steijger2013assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L49,L82
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3851240#L49,L82
+    quote: agreement in transcription start site and polyadenylation site positioning between predicted
+      and annotated exons was extremely rare
+  confidence: high
+  note: 'tier: method assessment, and a statement about the assessment''s own scoring rule rather than
+    a counted result; the paper reports it as a Supplementary observation and gives no number in the line
+    read. It matters because every transcript-recovery figure from this assessment, including TECH-030,
+    was computed under the relaxed boundary rule and so overstates how completely a transcript was reconstructed.
+    That statement now has its own record, TECH-300, anchored on the methods lines that carry the rule;
+    it must be cited from there and not from this note. ''Every recovery figure'' would be over-broad,
+    because at exon level the flexible mode held only unless stated otherwise and fixed-mode analyses
+    were also run, and nucleotide-level scoring ignores boundaries under a separate rule at L92. Corrected
+    2026-11-23 against a records review: the claim no longer asserts that transcript ends were measured
+    to be unrecoverable, since the cited line gives this as a known shortcoming drawn from the literature
+    and names biological variation as a second cause, and the note''s universal is narrowed to transcript-recovery
+    figures and handed to the new record TECH-300.'
+- id: TECH-296
+  claim: 'Two pipelines can agree on a transcript''s structure and still disagree on its abundance: in
+    the RGASP assessment of 76-nucleotide paired-end libraries at about 100 million read pairs per sample,
+    expression estimates varied considerably even where the reported transcript structures were concordant,
+    and correlation with an amplification-free NanoString assay on the same human genes ranged from 0.34
+    to 0.68 across methods.'
+  topic: the size of the wall - structure agreement does not give abundance agreement
+  source:
+    doc_id: PMC3851240
+    title: Assessment of transcript reconstruction methods for RNA-seq
+    authors: Steijger, T.; Abril, J. F.; Engström, P. G.; Kokocinski, F.; The RGASP Consortium; Hubbard,
+      T. J.; Guigó, R.; Harrow, J.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2714
+    bibkey: steijger2013assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L70,L71,L82
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3851240#L70,L71,L82
+    quote: expression-level estimates can vary considerably even where concordant transcript structures
+      are reported
+  confidence: high
+  note: 'tier: method assessment with an orthogonal assay as the comparator. 76-nucleotide paired-end
+    libraries at about 100 million read pairs per sample (L82). The NanoString comparison covered a targeted
+    set of human genes, not the transcriptome, and 19 probes had no corresponding RNA-seq alignment at
+    all despite non-zero NanoString counts, which the authors read as the counter assay being more sensitive
+    at low abundance.'
+- id: TECH-300
+  claim: 'Transcript recovery in that community assessment was scored under a relaxed boundary rule: a
+    predicted spliced transcript counted as correct if all its splice sites matched the reference while
+    its start and end sites were free to differ from it, and a gene counted as correct if at least one
+    of its annotated isoforms was. The methods state no alternative at those two levels, and the sentence
+    that reports the best methods'' transcript-level sensitivity by species says the flexible evaluation
+    mode for first and terminal exons was in force. The matching exon-level relaxation, under which a
+    first or terminal exon needed only its internal border predicted correctly and an exon making up an
+    unspliced transcript counted as correct when a prediction covered at least 60 per cent of it, held
+    only unless stated otherwise, and some analyses were also run in a fixed mode requiring exact matches.
+    So the rule governs that assessment''s transcript-recovery figures rather than every figure in the
+    paper.'
+  topic: assembly - the scoring rule behind the RGASP transcript-recovery figures
+  source:
+    doc_id: PMC3851240
+    title: Assessment of transcript reconstruction methods for RNA-seq
+    authors: Steijger, T.; Abril, J. F.; Engström, P. G.; Kokocinski, F.; The RGASP Consortium; Hubbard,
+      T. J.; Guigó, R.; Harrow, J.; Bertone, P.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2714
+    bibkey: steijger2013assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L61,L93,L94
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3851240#L61,L93,L94
+    quote: transcript start and end sites were allowed to differ between reference and prediction, but
+      splice sites were required to match exactly
+  confidence: high
+  note: 'tier: a statement of the assessment''s own scoring rule, read from its methods, rather than a
+    counted result. Physical readout: none; this record says how a recovery percentage was defined. L93
+    carries the exon-level rule, the 60 per cent single-exon threshold and the fixed-mode comparison;
+    L94 carries the transcript-level rule quoted here and the gene-level one-isoform rule; L61 carries
+    the figures recorded as TECH-030, 56 to 59 per cent in C. elegans, 43 per cent in D. melanogaster
+    and 21 per cent in H. sapiens, with the statement that the flexible evaluation mode was in force for
+    first and terminal exons. Two limits the claim keeps: the exon-level relaxation held only unless stated
+    otherwise and fixed-mode analyses were also run, and nucleotide-level scoring ignores strand and exact
+    boundaries under a separate rule stated at L92, which this record does not cite, so ''every transcript-recovery
+    figure'' is exact while ''every recovery figure'' would be over-broad. L49, cited by TECH-293, gives
+    the authors'' reason for the relaxation. Written 2026-11-23 because this statement previously existed
+    only in TECH-293''s note, and a note cannot be cited. Same document as TECH-030, TECH-031, TECH-292,
+    TECH-293 and TECH-296; different lines and a different finding.'

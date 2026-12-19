@@ -1,0 +1,196 @@
+area: neuro-mendelian
+researcher: agent-bylines-consortium-2026-12-18
+date: '2026-12-18'
+corpus: paperclip 0.9.18
+note: 'Chapter 7 byline-field amendment: group-author credits moved off the first byline position. Each
+  entry is a WHOLE record, not a patch: merge_blocks.py treats any entry carrying a `source` key as a
+  wholesale replacement, so a nested change to source.authors cannot be expressed as a patch. Only source.authors
+  differs from the base; the same name strings are present, reordered. See research/reviews/bylines/CONSORTIUM-2026-12-18.md.'
+claims:
+- id: NEU-274
+  claim: 'A blood diagnostic pipeline built on 1,594 external control transcriptomes pooled from three
+    cohorts plus 49 unaffected family members - with the expression-outlier enrichment itself computed
+    against 899 of the external and 32 of the family controls - still left an average of 343 expression
+    outlier genes per patient at an absolute Z score of 2 or more, which the eleven filtering steps together
+    brought down to fewer than ten on average across all cases. The single filter restricting to under-expression
+    outliers with phenotype matches and a nearby deleterious rare variant is reported separately, as cutting
+    the candidate list to less than 1 per cent of the initial outliers while leaving 80 per cent of cases
+    with at least one candidate gene.
+
+    '
+  topic: What a diagnostic transcriptome can actually call
+  source:
+    doc_id: PMC6634302
+    title: Identification of rare-disease genes using blood transcriptome sequencing and large control
+      cohorts
+    authors: Frésard, L.; Smail, C.; Ferraro, N. M.; Teran, N. A.; Li, X.; Smith, K. S.; Bonner, D.; Kernohan,
+      K. D.; Marwaha, S.; Zappala, Z.; Balliu, B.; Davis, J. R.; Liu, B.; Prybol, C. J.; Kohler, J. N.;
+      Zastrow, D. B.; Reuter, C. M.; Fisk, D. G.; Grove, M. E.; Davidson, J. M.; Hartley, T.; Joshi, R.;
+      Strober, B. J.; Utiramerur, S.; Lind, L.; Ingelsson, E.; Battle, A.; Bejerano, G.; Bernstein, J.
+      A.; Ashley, E. A.; Boycott, K. M.; Merker, J. D.; Wheeler, M. T.; Montgomery, S. B.; Undiagnosed
+      Diseases Network; Care4Rare Canada Consortium
+    journal: Nature Medicine
+    year: 2019
+    doi: 10.1038/s41591-019-0457-8
+    bibkey: fresard2019blood
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L26,L30,L67
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6634302#L26,L30,L67
+    quote: We observed an average of 343 outliers per sample (|Z-score| ≥ 2
+  confidence: high
+  note: 'An earlier version of this claim credited the drop below ten to phenotype matching plus a nearby
+    deleterious rare variant alone; the source attributes it to the filtering steps as a whole and gives
+    that one filter a different output. The 343 is all outliers, while that filter is scoped to under-expression
+    outliers only. The per-sample burden is the reason a yield figure cannot be read without the calling
+    rule: 343 candidates per patient is not a result, it is a starting list. The authors also show the
+    enrichment of case outliers in loss-of-function-intolerant genes strengthens as the control set grows,
+    which is the argument for a large control panel. tier: cohort measurement of assay performance; none
+    of the three isoform tiers applies
+
+    '
+  figure_idea: 'A funnel for a single patient: outlier genes at each filtering step, drawn for expression,
+    splicing and allele-specific expression side by side on one log axis.'
+- id: NEU-275
+  claim: Splicing outliers in the same blood cohort were more numerous still, an average of 540 outlier
+    genes per sample at an absolute Z score of 2 or more, and its filter cascade, which kept only phenotype-relevant
+    genes carrying a deleterious rare variant within 20 bases of the outlier junction, left 0.14 per cent
+    of the study's pooled splicing-outlier candidates rather than of that per-sample average, with at
+    least one candidate surviving in 32 per cent of cases.
+  topic: What a diagnostic transcriptome can actually call
+  source:
+    doc_id: PMC6634302
+    title: Identification of rare-disease genes using blood transcriptome sequencing and large control
+      cohorts
+    authors: Frésard, L.; Smail, C.; Ferraro, N. M.; Teran, N. A.; Li, X.; Smith, K. S.; Bonner, D.; Kernohan,
+      K. D.; Marwaha, S.; Zappala, Z.; Balliu, B.; Davis, J. R.; Liu, B.; Prybol, C. J.; Kohler, J. N.;
+      Zastrow, D. B.; Reuter, C. M.; Fisk, D. G.; Grove, M. E.; Davidson, J. M.; Hartley, T.; Joshi, R.;
+      Strober, B. J.; Utiramerur, S.; Lind, L.; Ingelsson, E.; Battle, A.; Bejerano, G.; Bernstein, J.
+      A.; Ashley, E. A.; Boycott, K. M.; Merker, J. D.; Wheeler, M. T.; Montgomery, S. B.; Undiagnosed
+      Diseases Network; Care4Rare Canada Consortium
+    journal: Nature Medicine
+    year: 2019
+    doi: 10.1038/s41591-019-0457-8
+    bibkey: fresard2019blood
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L31
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6634302#L31
+    quote: On average, we detected 540 splicing outlier genes for each sample at |Z-score| ≥ 2
+  confidence: high
+  note: 'A Z-score cutoff controls no error rate, which is the criticism the FRASER authors make of exactly
+    this approach in NEU-278. The number of splicing outliers also rose with the number of junctions in
+    a gene, so the burden is not evenly distributed across the genome. tier: cohort measurement of assay
+    performance; none of the three isoform tiers applies ARITHMETIC PASS 2026-12-18: the old claim stated
+    the 0.14 per cent as a share of the 540, and the two figures are not over one set. The 540 is a per-sample
+    average, while the percentage is read off the filter cascade of Fig. 3d, which the cited line introduces
+    as a proportion of the pooled candidates that cascade starts from rather than of any per-sample figure;
+    the claim now says which. L30, read whole in this pass and not cited by this record, states the matching
+    expression-side figure as a share of the initial outlier set rather than of any per-sample average,
+    which is the same denominator shape. Two uncited legends were read whole here and are recorded for
+    a later pass rather than used, because a legend is not an anchor: L103 puts Fig. 3d and Fig. 3f at
+    75 cases with genetic information, and L93 gives the share of samples left holding more than five
+    candidate genes. Nothing read here licenses a statement about how large the pool was. The figures
+    are compatible rather than contradictory: 0.14 per cent of the pooled outliers is under one gene per
+    case, which sits inside the cited line''s own fewer-than-ten-per-case endpoint.'
+- id: NEU-276
+  claim: Allele-specific expression in the same samples produced an average of 94 outlier genes per individual
+    among the heterozygous sites that had enough coverage to test, and 111 rare variants across the cohort
+    were expressed with a bias towards the deleterious allele.
+  topic: Aberrant expression and monoallelic expression as separate findings
+  source:
+    doc_id: PMC6634302
+    title: Identification of rare-disease genes using blood transcriptome sequencing and large control
+      cohorts
+    authors: Frésard, L.; Smail, C.; Ferraro, N. M.; Teran, N. A.; Li, X.; Smith, K. S.; Bonner, D.; Kernohan,
+      K. D.; Marwaha, S.; Zappala, Z.; Balliu, B.; Davis, J. R.; Liu, B.; Prybol, C. J.; Kohler, J. N.;
+      Zastrow, D. B.; Reuter, C. M.; Fisk, D. G.; Grove, M. E.; Davidson, J. M.; Hartley, T.; Joshi, R.;
+      Strober, B. J.; Utiramerur, S.; Lind, L.; Ingelsson, E.; Battle, A.; Bejerano, G.; Bernstein, J.
+      A.; Ashley, E. A.; Boycott, K. M.; Merker, J. D.; Wheeler, M. T.; Montgomery, S. B.; Undiagnosed
+      Diseases Network; Care4Rare Canada Consortium
+    journal: Nature Medicine
+    year: 2019
+    doi: 10.1038/s41591-019-0457-8
+    bibkey: fresard2019blood
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L32
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6634302#L32
+    quote: We found an average of 94 ASE outliers per individual
+  confidence: high
+  note: 'Recorded because a diagnostic yield that includes allele-specific findings must not be described
+    as a splicing yield. Of the 111 biased rare variants, 96 were splice variants and 15 stop-gain. The
+    source gives the number of testable heterozygous sites with a lost superscript, so no site count is
+    recorded here. tier: cohort measurement of assay performance; none of the three isoform tiers applies'
+- id: NEU-284
+  claim: 'Whole blood RNA sequencing of 94 individuals, representing 80 different diseases broadly classified
+    into 16 disease categories, of whom 88.8 per cent had had an uninformative exome, identified and validated
+    the causal gene in 7.5 per cent, 6 of 80 independent cases, and improved candidate gene resolution
+    in a further 16.7 per cent, 5 of the 30 cases for which prior candidate lists existed, while 69 cases,
+    86 per cent, ended with no highly relevant candidate.
+
+    '
+  topic: Diagnostic yield with its denominators
+  source:
+    doc_id: PMC6634302
+    title: Identification of rare-disease genes using blood transcriptome sequencing and large control
+      cohorts
+    authors: Frésard, L.; Smail, C.; Ferraro, N. M.; Teran, N. A.; Li, X.; Smith, K. S.; Bonner, D.; Kernohan,
+      K. D.; Marwaha, S.; Zappala, Z.; Balliu, B.; Davis, J. R.; Liu, B.; Prybol, C. J.; Kohler, J. N.;
+      Zastrow, D. B.; Reuter, C. M.; Fisk, D. G.; Grove, M. E.; Davidson, J. M.; Hartley, T.; Joshi, R.;
+      Strober, B. J.; Utiramerur, S.; Lind, L.; Ingelsson, E.; Battle, A.; Bejerano, G.; Bernstein, J.
+      A.; Ashley, E. A.; Boycott, K. M.; Merker, J. D.; Wheeler, M. T.; Montgomery, S. B.; Undiagnosed
+      Diseases Network; Care4Rare Canada Consortium
+    journal: Nature Medicine
+    year: 2019
+    doi: 10.1038/s41591-019-0457-8
+    bibkey: fresard2019blood
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L26,L27,L33
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6634302#L26
+    quote: (gene matching HPO terms for the symptoms of the proband) in 5/30 cases with candidate gene
+      information (16.7%)
+  confidence: high
+  note: 'An earlier version of this claim fused the source''s "80 different diseases" and "80 independent
+    cases" into 80 independent rare diseases, which is the exact collapse this note warns against: the
+    two 80s are different quantities reported on different lines. Three different denominators appear
+    in one sentence of the source, 94 individuals, 80 independent cases and 30 cases with prior candidates,
+    and the chapter must keep them apart. Diagnosis means causal gene found and separately validated;
+    the 16.7 per cent is explicitly not a diagnosis. tier: cohort measurement of assay performance; none
+    of the three isoform tiers applies
+
+    '
+- id: NEU-292
+  claim: 'The six validated diagnoses from blood RNA sequencing in that cohort did not come mainly from
+    splicing: four were expression outliers and two were splicing outliers.'
+  topic: Aberrant expression and monoallelic expression as separate findings
+  source:
+    doc_id: PMC6634302
+    title: Identification of rare-disease genes using blood transcriptome sequencing and large control
+      cohorts
+    authors: Frésard, L.; Smail, C.; Ferraro, N. M.; Teran, N. A.; Li, X.; Smith, K. S.; Bonner, D.; Kernohan,
+      K. D.; Marwaha, S.; Zappala, Z.; Balliu, B.; Davis, J. R.; Liu, B.; Prybol, C. J.; Kohler, J. N.;
+      Zastrow, D. B.; Reuter, C. M.; Fisk, D. G.; Grove, M. E.; Davidson, J. M.; Hartley, T.; Joshi, R.;
+      Strober, B. J.; Utiramerur, S.; Lind, L.; Ingelsson, E.; Battle, A.; Bejerano, G.; Bernstein, J.
+      A.; Ashley, E. A.; Boycott, K. M.; Merker, J. D.; Wheeler, M. T.; Montgomery, S. B.; Undiagnosed
+      Diseases Network; Care4Rare Canada Consortium
+    journal: Nature Medicine
+    year: 2019
+    doi: 10.1038/s41591-019-0457-8
+    bibkey: fresard2019blood
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L33
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6634302#L33
+    quote: (7.5%, 4 expression outliers, 2 splicing outliers)
+  confidence: high
+  note: 'Recorded as its own claim because the chapter must not describe a 7.5 per cent figure as a splicing
+    yield. Shares doc PMC6634302 L33 with NEU-284, which quotes the denominators; this record quotes the
+    partition. Numerators of four and two are too small to generalise. tier: cohort measurement of assay
+    performance; none of the three isoform tiers applies'

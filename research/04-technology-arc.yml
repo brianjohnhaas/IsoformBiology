@@ -1640,13 +1640,12 @@ claims:
       ligated mRNA
   confidence: high
   note: 'Readout: the processed RNA analysed for product structure and branch position; the abstract does not
-    name the method. Paired with TECH-125, where a second group with no shared author reached the same
-    conclusion using two other plant introns. That is not a replication: the substrates differ, so neither
-    experiment tests the other, and only the conclusion is shared. Wording narrowed 2026-12-18 to match
-    TECH-125, which a review in November stopped calling a replication. Set against
-    TECH-124, which reports the reciprocal experiment failing. Abstract-only; metadata resolved from Crossref
-    for doi 10.1093/nar/14.19.7513. tier: none of the three evidence tiers applies; this is a method record,
-    not a case record.'
+    name the method. Paired with TECH-125, where a second group with no shared author reached the same conclusion
+    using two other plant introns. That is not a replication: the substrates differ, so neither experiment
+    tests the other, and only the conclusion is shared. Wording narrowed 2026-12-18 to match TECH-125, which
+    a review in November stopped calling a replication. Set against TECH-124, which reports the reciprocal
+    experiment failing. Abstract-only; metadata resolved from Crossref for doi 10.1093/nar/14.19.7513. tier:
+    none of the three evidence tiers applies; this is a method record, not a case record.'
 - id: TECH-124
   claim: 'The same authors set their result beside an earlier observation of their own that ran the other way:
     a functional human growth hormone pre-mRNA was not processed when introduced into plant tissue in cells.'
@@ -4454,7 +4453,13 @@ claims:
     because an erroneous sequence is usually inconsistent with the others at the locus. Corrected 2026-11-23
     against a records review: the plural ''databases ... they failed'' is scoped to ECgene, which is the only
     resource with figures, and the specificity definition is moved out of the claim because it is not in the
-    source.'
+    source. ARITHMETIC PASS 2026-12-18: check_claim_arithmetic.py reports 81.6 per cent of 81 as a share no
+    whole number gives, and there is no such relation in this record: the cited line prints a range, 81.3 to
+    81.6 per cent, and the checker''s share-of-a-count pattern takes the 81 of 81.3 as a count and the 81.6
+    beside it as a percentage of that count. The line was re-read whole in this pass and carries the range,
+    the 5.9 per cent specificity and the competing method''s 38.9 and 84.9 per cent in the order the claim
+    states them. The same artefact fires on TECH-263, whose claim prints a range of 60.3 to 89.3. No field
+    of this record is changed beyond these sentences.'
   figure_idea: A sensitivity-against-specificity plane with one point per EST-era resource and per support
     rule, so the reader sees that moving the support threshold moves a catalogue along a curve rather than
     toward a single correct answer.
@@ -6145,7 +6150,17 @@ claims:
     carried 20 per cent of signal from novel isoforms, substitutions at 0.001 per base pair and indels at 0.0005
     (L73); simulation 2 was harsher, and the methods L44 names as losing performance on it are MapSplice, PASS
     and TopHat, not these four. Corrected 2026-11-23 against a records review: the note no longer says the
-    same four programs degraded on the second simulation, which names a different set.'
+    same four programs degraded on the second simulation, which names a different set. ARITHMETIC PASS 2026-12-18:
+    check_claim_arithmetic.py reports 89.3 per cent of 60 as a share no whole number gives, and there is no
+    such relation in this record: the cited line prints a range, 60.3 to 89.3 per cent of spliced reads from
+    the first simulation, and the checker''s share-of-a-count pattern takes the 60 of 60.3 as a count and the
+    89.3 beside it as a percentage of that count. The line was re-read whole in this pass and carries both
+    ranges the claim states, 96.3 to 98.4 per cent placed at the correct locus and 60.3 to 89.3 per cent with
+    every base aligned correctly. The same artefact fires on TECH-210, whose claim prints a range of 81.3 to
+    81.6. Separately, check_claim_digits.py reports this claim''s 80 and 76 as absent from the cited line,
+    which is a lines question for a records pass and not an arithmetic one: within-document search puts a 76-nucleotide
+    read length at L33 and L56 and found no match for 80 million on the patterns tried. No field of this record
+    is changed beyond these sentences.'
 - id: TECH-264
   claim: 'Splices near a read end were the ones that failed: accuracy rose when the assessment was limited
     to splices falling between positions 20 and 57 of the 76-base reads, and most protocols lost sensitivity

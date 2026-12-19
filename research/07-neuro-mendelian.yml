@@ -6741,7 +6741,14 @@ claims:
     tissue for 186 of 295 disease gene panels. Not independent of several yield records here: comparing author
     lists, D. Baralle is on this paper and on NEU-270, NEU-290, NEU-291, NEU-298 and the long-read comparison
     at NEU-034; J. M. Ellingford is also on NEU-270 and A. G. L. Douglas on NEU-291 and NEU-298. tier: cohort
-    measurement of assay performance; none of the three isoform tiers applies'
+    measurement of assay performance; none of the three isoform tiers applies ARITHMETIC PASS 2026-12-18: check_claim_arithmetic.py
+    reports 28.2 per cent of 100 as a share no whole number gives, and there is no such relation in this record:
+    the 100 is a read count in millions and not a denominator, and the checker''s share-of-a-count pattern
+    takes the nearest preceding number rather than the gene count the claim names. The cited line prints every
+    percentage beside its fraction of the same 3,322 genes and all five close: 936, 1,641, 1,447 and 1,784
+    of 3,322 give 28.2, 49.4, 43.6 and 53.7 per cent, and 2,133 of 3,322 gives 64.2. L22, read whole in this
+    pass and not cited by this record, gives the model''s unit as 75-base reads that map uniquely, counted
+    in millions, which is the unit the claim uses. No field of this record is changed beyond these sentences.'
   figure_idea: Four stacked bars, one per biosample, each split into reachable and unreachable fractions of
     the same 3,322-gene denominator, with the junction-coverage threshold written on the axis.
 - id: NEU-264
@@ -7128,9 +7135,10 @@ claims:
     splicing and allele-specific expression side by side on one log axis.'
 - id: NEU-275
   claim: Splicing outliers in the same blood cohort were more numerous still, an average of 540 outlier genes
-    per sample at an absolute Z score of 2 or more, and restricting to phenotype-relevant genes with a deleterious
-    rare variant within 20 bases of the outlier junction kept only 0.14 per cent of them, leaving at least
-    one candidate in 32 per cent of cases.
+    per sample at an absolute Z score of 2 or more, and its filter cascade, which kept only phenotype-relevant
+    genes carrying a deleterious rare variant within 20 bases of the outlier junction, left 0.14 per cent of
+    the study's pooled splicing-outlier candidates rather than of that per-sample average, with at least one
+    candidate surviving in 32 per cent of cases.
   topic: What a diagnostic transcriptome can actually call
   source:
     doc_id: PMC6634302
@@ -7155,7 +7163,18 @@ claims:
   note: 'A Z-score cutoff controls no error rate, which is the criticism the FRASER authors make of exactly
     this approach in NEU-278. The number of splicing outliers also rose with the number of junctions in a gene,
     so the burden is not evenly distributed across the genome. tier: cohort measurement of assay performance;
-    none of the three isoform tiers applies'
+    none of the three isoform tiers applies ARITHMETIC PASS 2026-12-18: the old claim stated the 0.14 per cent
+    as a share of the 540, and the two figures are not over one set. The 540 is a per-sample average, while
+    the percentage is read off the filter cascade of Fig. 3d, which the cited line introduces as a proportion
+    of the pooled candidates that cascade starts from rather than of any per-sample figure; the claim now says
+    which. L30, read whole in this pass and not cited by this record, states the matching expression-side figure
+    as a share of the initial outlier set rather than of any per-sample average, which is the same denominator
+    shape. Two uncited legends were read whole here and are recorded for a later pass rather than used, because
+    a legend is not an anchor: L103 puts Fig. 3d and Fig. 3f at 75 cases with genetic information, and L93
+    gives the share of samples left holding more than five candidate genes. Nothing read here licenses a statement
+    about how large the pool was. The figures are compatible rather than contradictory: 0.14 per cent of the
+    pooled outliers is under one gene per case, which sits inside the cited line''s own fewer-than-ten-per-case
+    endpoint.'
 - id: NEU-276
   claim: Allele-specific expression in the same samples produced an average of 94 outlier genes per individual
     among the heterozygous sites that had enough coverage to test, and 111 rare variants across the cohort
@@ -8174,11 +8193,10 @@ claims:
 - id: NEU-306
   claim: 'An empirical alternative to sequence models performs comparably: ranking the four commonest unannotated
     splicing events seen around each splice site in population RNA-seq (300K-RNA Top-4) identified 96 per cent
-    (70 of 73) of the exon-skipping events that 86 variants actually caused in patient material, against 85
-    per cent (61 of 73) for SpliceAI at a delta score of 0.011, the threshold chosen so that both methods made
-    the same number of predictions.
-
-    '
+    (70 of 73) of the exon-skipping events that 86 variants actually caused in patient material, against 61
+    of 73 for SpliceAI at a delta score of 0.011, a fraction the same line prints as 85 per cent although it
+    is a smaller share than that, the threshold having been chosen so that both methods made the same number
+    of predictions.'
   topic: Where splice predictors fail
   source:
     doc_id: PMC9925382
@@ -8201,7 +8219,17 @@ claims:
     88 experimentally verified splice-site variants in 74 genes; 86 of the 88 could be scored by SpliceAI.
     The same paper warns against using that threshold in general (see the leads). 300K-RNA is these authors''
     own resource, so this is not an independent comparison. tier: none of the three tiers applies; this is
-    a method benchmark against measured splicing, not an isoform-specific perturbation.
+    a method benchmark against measured splicing, not an isoform-specific perturbation. ARITHMETIC PASS 2026-12-18:
+    61 of 73 is not 85 per cent and the cited line prints both figures beside each other, so the claim now
+    says that the fraction is a smaller share than the percentage the paper puts on it rather than presenting
+    the two as one quantity. The other cited line''s pooled sensitivities settle which of the two is sound:
+    the exon-skipping events of Fig. 4f together with the cryptic activations of Fig. 4g give 61 and 37 over
+    73 and 44, which is 83.8 per cent and prints as the 84 per cent that line states, whereas 62 and 37 would
+    give 84.6 per cent and print as 85. The fraction is therefore consistent with the rest of the paper and
+    the percentage is not. 61 of 73 is 83.6 per cent, a figure no cited line prints, which is why it is kept
+    out of the claim. One further count belongs to a records reviewer rather than to this pass: that line describes
+    119 events across the two classes it scores, where the panels it cites for them hold 73 and 44, which make
+    117, and 117 is the denominator that reproduces both of its printed pooled sensitivities.
 
     '
 - id: NEU-307

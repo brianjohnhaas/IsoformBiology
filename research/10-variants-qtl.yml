@@ -11092,11 +11092,11 @@ claims:
 - id: VAR-371
   claim: 'A third configuration appears when a variant hits a shared splice junction: the lung study identified
     60 isoform-level associations lying in the first and the last two bases of an intron of an associated isoform,
-    which is its own definition of a conserved splice-junction site, and reports that 64.5 per cent of them
-    were associated with more than one isoform, against 11.3 per cent of its linkage-pruned isoform-level associations
-    overall, which it attributes to isoforms sharing the junction moving reciprocally.
-
-    '
+    which is its own definition of a conserved splice-junction site, and on that line reports only a percentage,
+    64.5 per cent, for the share of them associated with more than one isoform, against 11.3 per cent of its
+    linkage-pruned isoform-level associations overall, which it attributes to isoforms sharing the junction
+    moving reciprocally. By this project''s own arithmetic no whole number of 60 gives 64.5 per cent, so the
+    two figures cannot both be read off the same 60 associations.'
   topic: a further configuration - one variant, several isoforms moving reciprocally
   source:
     doc_id: bio_8d0d37ad90b8
@@ -11130,7 +11130,19 @@ claims:
     explanation, not a measured direction. Fifth record on this document. CORRECTED 2026-12-05: the window
     on the cited line is the first and the last two bases of an intron, two bases at either end of it rather
     than the two terminal bases this record used to name, and the line frames the class as conserved splice-junction
-    sites, a qualifier the claim dropped.
+    sites, a qualifier the claim dropped. ARITHMETIC PASS 2026-12-18: check_claim_arithmetic.py reports this
+    record and its docstring calls the record silent about the mismatch, which is stale, since the sentences
+    above have carried it since 2026-12-05; what this pass changes is that the mismatch is in the claim, where
+    it can be cited. Two uncited lines of this document were read whole here and neither carries a count behind
+    the percentage. L83, the methods, says the associations were pruned for linkage with plink --indep-pairwise
+    200 1 0.1 and describes the test as comparing the splice-junction class against the associations lying
+    outside such sites, which is narrower than the arm the cited line names. L32, the legend of Fig. 5E, names
+    the comparator as all of the linkage-pruned associations, which agrees with the cited line rather than
+    with L83, and gives no count for either set. So a pruned subset smaller than 60 is one candidate denominator
+    for the 64.5 per cent, 20 of 31 being the smallest whole-number pair that prints as that figure, and this
+    pass cannot choose between that reading and an error in the paper, which is why the claim states only that
+    the two printed figures cannot share the denominator 60. One further mismatch belongs to a records reviewer
+    rather than to this pass: the cited line names a chi-squared test where L83 describes Fisher''s exact test.
 
     '
 - id: VAR-372
@@ -12765,12 +12777,11 @@ claims:
 
     '
 - id: VAR-427
-  claim: 'Routine clinical fusion testing on formalin-fixed material can be operationally cheap: across 517
-    cases split between two targeted RNA panels, specimens dropped out at 2.4 per cent (7 of 292) on one panel
-    and 2.1 per cent (5 of 237) on the other, with median turnaround of six to nine working days and hands-on
-    library preparation of two to six hours.
-
-    '
+  claim: 'Routine clinical fusion testing on formalin-fixed material can be operationally cheap: 517 cases
+    whose standard treatment options had run out were tested on two targeted RNA panels, 285 cases on one,
+    where 2.4 per cent of specimens dropped out (7 of 292), and 232 on the other, where 2.1 per cent did (5
+    of 237), both dropout denominators larger than the cases analysed, with median turnaround of six to nine
+    working days and hands-on library preparation of two to six hours.'
   topic: dropout rate and turnaround of routine targeted RNA fusion testing
   source:
     doc_id: PMC6769558
@@ -12803,7 +12814,15 @@ claims:
     sets two different things side by side: the comparable figure there is its 7.2 per cent sequencing failure,
     because the rest of that cohort''s attrition is specimens that never reached the assay. Declared on the
     same date: this paper shares five authors and its first affiliation with the costing paper behind VAR-439
-    and VAR-440, as set out in VAR-425''s note.'
+    and VAR-440, as set out in VAR-425''s note. ARITHMETIC PASS 2026-12-18: check_claim_arithmetic.py read
+    the old claim as stating 517 as a total divided between the parts 292 and 237, which make 529. The parts
+    of 517 are the two analysed counts on the same cited line, 285 and 232, and the claim now carries them
+    and binds each dropout rate to its own panel. The dropout denominators were then checked against the whole
+    document: L20 breaks the dropouts down by cause over those same two denominators, 5 and 2 against 292 and
+    4 and 1 against 237, and no line in the document says what 292 and 237 count or prints their sum. That
+    292 less its 7 dropouts is the 285 analysed, and 237 less 5 is 232, is this pass''s arithmetic on the paper''s
+    figures and not something the paper states; the sentence above calling the denominators specimens received
+    rests on that same arithmetic and is this project''s reading rather than the paper''s.'
 - id: VAR-428
   claim: 'RNA integrity sets a hard floor on what can be sequenced at all, and a national pilot turned that
     floor into a rule: tumour RNA with an integrity number above 6 sequenced successfully in every case, library

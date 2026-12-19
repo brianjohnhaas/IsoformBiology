@@ -1,0 +1,706 @@
+area: 'long-reads: note promotions for sections 2 and 4 of the chapter 5 prose review'
+researcher: ch05-s2s4-pass 2026-12-18
+date: '2026-12-18'
+corpus: paperclip, read 2026-12-18
+note: 'Thirteen new LR records, LR-147 to LR-159, and fifteen note patches. The new records are full records
+  with id, claim, topic, source, evidence, confidence and note, so merge_blocks.py adds them; the entries carrying
+  only id and note are PATCHES, and each one''s note is the record''s existing note preserved verbatim with
+  one paragraph appended, because a patch replaces the note field wholesale and these records'' generation,
+  pairing and scope caveats must survive. Every source block is copied verbatim from the record the promotion
+  came from, including preprint: true and metadata_source. Every cited line was opened with paperclip cat,
+  dumped whole to a scratch file and sliced for the audit quote, so no quote was retyped. Four of the new records
+  share a cited line with a record already in the file (LR-151 with LR-093 on L36, LR-154 with LR-070 on L22,
+  LR-157 with LR-103 on L22, LR-158 with LR-118 on L39); each declares the pairing, quotes a span that does
+  not overlap, and the reciprocal declaration is in that record''s patch. One note is wrong in a way that changes
+  what the prose may say (LR-059, whose blood arm is aliquots of one pooled RNA and not two cohorts), three
+  are loose on a name or a number (LR-067 on R9.4.1, LR-070 on RAD004, LR-103 on what the 32.8 per cent is
+  an overlap of), and one fact was checked and deliberately NOT promoted because it is already a claim elsewhere
+  in the book (the short-read platform of natrajgayathri2026polya, which is TECH-275 in research/04-technology-arc.yml).
+  merge_blocks.py was not run against this file in any mode, on instruction.'
+claims:
+- id: LR-147
+  claim: The platform behind that Arabidopsis figure is not nanopore. Those 3' ends were read on the Helicos
+    single-molecule instrument, where the native strand is itself the sequencing template and the bases are
+    inferred from images of labelled nucleotides an enzyme adds, each molecule being read once in each direction,
+    and the alignment was done with that vendor's own software under an error model written for it.
+  topic: internal priming, how often - the single-molecule platform the Arabidopsis figure was measured on
+  source:
+    doc_id: PMC3533403
+    title: Direct Sequencing of Arabidopsis thaliana RNA Reveals Patterns of Cleavage and Polyadenylation
+    authors: Sherstnev, A.; Duc, C.; Cole, C.; Zacharaki, V.; Hornyik, C.; Ozsolak, F.; Milos, P. M.; Barton,
+      G. J.; Simpson, G. G.
+    journal: Nature Structural & Molecular Biology
+    year: 2012
+    doi: 10.1038/nsmb.2345
+    bibkey: sherstnev2012direct
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L11,L49
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3533403#L11,L49
+    quote: This software is optimized to deal better with DRS reads owing to an error model that is more appropriate
+      to the Helicos technology.
+  confidence: high
+  note: 'tier: the sequencing platform behind a figure, read in the paper''s own introduction and methods.
+    Promoted 2026-12-18 by the chapter 5 sections 2 and 4 pass, from the note on LR-042. Built against base
+    05-long-reads.yml at 146 records, maximum id LR-146; rebuild rather than merge if the base has moved. Every
+    line cited here was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit
+    quote, so no quote was retyped. LR-042''s note says the dataset is Helicos single-molecule direct RNA sequencing
+    and not nanopore, and both cited lines bear that out. L11 is where the authors say they chose direct RNA
+    sequencing as an alternative to cDNA-based methods, describe the native strand as the template and the
+    read as images of labelled nucleotides an enzyme incorporates, and call the procedure true single-molecule
+    sequencing. L49 is the methods line that names the technology and its aligner and says each sequence is
+    read twice, once in each direction. Different lines from LR-042, which cites L19, so no anchor is shared.
+    The instruction in LR-042''s note that chapter 5''s nanopore section and this platform must not be conflated
+    is a rule for the prose, SCHEMA''s kind 2, and stays a note. WHAT THIS LICENSES: the chapter''s sentence
+    that neither internal-priming measurement it holds is nanopore direct RNA, which currently rests on that
+    note.'
+- id: LR-148
+  claim: That duplex share was measured on virus genome amplicons and not on any transcript library. The input
+    was extracted viral RNA, copied into cDNA with random primers and then amplified across the SARS-CoV-2
+    genome in a multiplex reaction using either a 400-base-pair or a 1,200-base-pair target-capture kit, and
+    it was the bead-purified double-stranded product that was quantified as double-stranded DNA and loaded
+    onto the flow cells.
+  topic: accuracy-raising strategies and their cost - what the duplex yield figure was measured on
+  source:
+    doc_id: PMC9612837
+    title: Systematic benchmarking of nanopore Q20+ kit in SARS-CoV-2 whole genome sequencing
+    authors: Luo, J.; Meng, Z.; Xu, X.; Wang, L.; Zhao, K.; Zhu, X.; Qiao, Q.; Ge, Y.; Mao, L.; Cui, L.
+    journal: Frontiers in Microbiology
+    year: 2022
+    doi: 10.3389/fmicb.2022.973367
+    bibkey: luo2022systematic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L36,L40
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9612837#L36,L40
+    quote: were selected to reverse transcribe the extracted RNA and amplify the SARS-CoV-2 whole genome.
+  confidence: high
+  note: 'tier: the library the measurement was made on, read in the paper''s methods. Promoted 2026-12-18 by
+    the chapter 5 sections 2 and 4 pass, from the note on LR-073. Built against base 05-long-reads.yml at 146
+    records, maximum id LR-146; rebuild rather than merge if the base has moved. Every line cited here was
+    opened with paperclip cat, dumped whole to a scratch file and sliced for the audit quote, so no quote was
+    retyped. LR-073''s note says this is SARS-CoV-2 amplicon DNA on the Q20+ kit with R10.4 flow cells and
+    not RNA or cDNA, citing L40 and L49. L49 is a table row, which SCHEMA forbids as a sole anchor, so this
+    record rests on L36 instead, the methods paragraph that states the reverse transcription, the multiplex
+    PCR and the two capture kits and says the purified product was quantified with a double-stranded DNA assay.
+    L40 is the sequencing paragraph, naming the SQK-LSK109 and SQK-LSK112 ligation kits, the R9.4.1 and R10.4
+    flow cells and a GridION X5. Strictly the material is PCR product derived from cDNA rather than genomic
+    DNA, which is why this claim says double-stranded product and describes the route rather than calling it
+    DNA outright; the point the chapter needs is that no transcript, isoform or poly(A) library is involved.
+    Different lines from LR-073, which cites L109, so no anchor is shared. WHAT THIS LICENSES: the chapter
+    naming what the 3.33 per cent duplex figure was measured on, in a paragraph that otherwise reads as being
+    about RNA accuracy.'
+- id: LR-149
+  claim: The blood arm of that enrichment comparison is not two groups of different people. The authors describe
+    it as an independent blood dataset in which both enrichment methods were prepared from portions of one
+    pooled RNA, and they name the skeletal-muscle side, not this one, as the part of the study where the two
+    methods were run on separate cohorts, which they list as a limitation because individual differences in
+    expression and splicing are then not controlled.
+  topic: what poly(A) selection excludes - the design of the blood arm, which is not the design of the muscle
+    arm
+  source:
+    doc_id: PMC13339413
+    title: Poly(A)+ selection limits detection of long and alternatively spliced transcripts compared with
+      rRNA depletion in RNA-Sequencing
+    authors: Natraj Gayathri, S.; Lillback, V.; Udd, B.; Hackman, P.; Savarese, M.; Oghabian, A.
+    journal: BMC Genomics
+    year: 2026
+    doi: 10.1186/s12864-026-12944-z
+    bibkey: natrajgayathri2026polya
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L40
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13339413#L40
+    quote: an independent blood dataset where both library enrichment techniques were generated from aliquots
+      of the same pooled RNA source
+  confidence: high
+  note: 'tier: the design of a comparison, stated by the authors in their own limitations paragraph. Promoted
+    2026-12-18 by the chapter 5 sections 2 and 4 pass, from the note on LR-059. Built against base 05-long-reads.yml
+    at 146 records, maximum id LR-146; rebuild rather than merge if the base has moved. Every line cited here
+    was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit quote, so no quote
+    was retyped. A CORRECTION, and it is why this record exists. LR-059''s note says the two enrichment arms
+    are different individuals rather than split samples. L40 says that of the skeletal-muscle cohorts and the
+    opposite of the blood dataset, which is the arm LR-059''s claim reports and the arm chapter 5 prints: there
+    both enrichment methods came from aliquots of one pooled RNA source. So the note is right about the study
+    and wrong about the figure beside it. The other half of LR-059''s note, that the blood arm is the usable
+    comparison because both routes were sequenced to about 50 million reads, is independently a claim already,
+    as TECH-275 in research/04-technology-arc.yml, which cites L24, L46 and L48 of this document. Different
+    lines from LR-059 (L17) and from all three chapter 4 records on this paper (L15, L24, L33, L46, L48), so
+    no anchor is shared. WHAT THIS LICENSES: a chapter sentence that states the design of the blood comparison
+    correctly, where the note it would otherwise have leaned on states it backwards.'
+- id: LR-150
+  claim: That depth finding rests on simulated libraries rather than sequenced ones. The benchmark generated
+    three replicate datasets under each of six error models, and its depth axis runs over five simulated coverages,
+    10X, 25X, 40X, 55X and 70X, alongside separate simulated series for isoforms per gene, read completeness,
+    error rate and annotation completeness.
+  topic: 'honest limits: depth is not a remedy for structural error - the depth series was simulated, not sequenced'
+  source:
+    doc_id: PMC11087464
+    title: Comprehensive assessment of mRNA isoform detection methods for long-read sequencing data
+    authors: Su, Y.; Yu, Z.; Jin, S.; Ai, Z.; Yuan, R.; Chen, X.; Xue, Z.; Guo, Y.; Chen, D.; Liang, H.; Liu,
+      Z.; Liu, W.
+    journal: Nature Communications
+    year: 2024
+    doi: 10.1038/s41467-024-48117-3
+    bibkey: su2024assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L43
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11087464#L43
+    quote: we generated three replicates of simulated datasets with the six error models under the five different
+      simulation scenarios.
+  confidence: high
+  note: 'tier: the provenance of a benchmark''s input data, read in the paper''s own results. Promoted 2026-12-18
+    by the chapter 5 sections 2 and 4 pass, from the note on LR-128. Built against base 05-long-reads.yml at
+    146 records, maximum id LR-146; rebuild rather than merge if the base has moved. Every line cited here
+    was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit quote, so no quote
+    was retyped. LR-128''s note says the depth result comes from simulated reads at 10, 25, 40, 55 and 70-fold
+    coverage under six error models and not from real libraries, citing L43 and L46. L43 carries all of it:
+    the three replicates, the six error models, the five simulation scenarios and the five depths, in the authors''
+    own words. L46 is the result itself and opens by naming the test as one of software performance under variations
+    in sequencing depth, so it does not add to the provenance and is not cited here. Different line from LR-128,
+    which cites L73, and from the five chapter 9 records on this paper, which cite L36 to L60 but not L43,
+    so no anchor is shared. WHAT THIS LICENSES: the chapter saying that the depth result is a simulation result,
+    in the sentence that states it.'
+- id: LR-151
+  claim: Those two FAM219A error figures come from reads the authors simulated rather than sequenced. The figure
+    reporting that gene points to the paper's simulation methods, and the simulator is one the authors wrote
+    themselves because an existing tool over-truncated reads at both ends; it estimates truncation length from
+    kernel density models fitted to real nanopore data, and twenty-two read sets were generated with it across
+    a range of sequencing depths.
+  topic: non-identifiability as a function of read length - the named-gene error figures are simulated, not
+    measured
+  source:
+    doc_id: PMC12346831
+    title: Improving gene isoform quantification with miniQuant
+    authors: Li, H.; Wang, D.; Gao, Q.; Tan, P.; Wang, Y.; Cai, X.; Li, A.; Zhao, Y.; Thurman, A. L.; Malekpour,
+      S. A.; Zhang, Y.; Sala, R.; Cipriano, A.; Wei, C. L.; Sebastiano, V.; Song, C.; Zhang, N. R.; Au, K.
+      F.
+    journal: Nature Biotechnology
+    year: 2026
+    doi: 10.1038/s41587-025-02633-9
+    bibkey: li2025improving
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L36,L118
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12346831#L36,L118
+    quote: With miniSim, 22 sets of cDNA-ONT and dRNA-ONT reads are generated at varying sequencing depths
+  confidence: high
+  note: 'tier: the provenance of a figure''s input data, read in the results line and the simulation methods.
+    Promoted 2026-12-18 by the chapter 5 sections 2 and 4 pass, from the note on LR-093. Built against base
+    05-long-reads.yml at 146 records, maximum id LR-146; rebuild rather than merge if the base has moved. Every
+    line cited here was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit
+    quote, so no quote was retyped. LR-093''s note says the FAM219A figures come from simulated reads with
+    the GENCODE annotation. L36, the line LR-093 cites, ends its FAM219A sentence with a pointer to two methods
+    sections, one of them the simulation methods, which is what makes the provenance readable from the results
+    line itself. L118 is that methods section: it names the authors'' own simulator, says why they wrote one,
+    says the truncation model is fitted to real nanopore data, and gives the twenty-two generated read sets
+    and their depth range. Shares the L36 anchor with LR-093, whose quote is the pair of MARD values; the spans
+    do not overlap, the findings differ, and the reciprocal declaration is owed on LR-093. The rest of LR-093''s
+    note, that the error measure''s exact definition was not read here and so the two values may be compared
+    only with each other, is a rule for the prose, SCHEMA''s kind 2, and stays a note. WHAT THIS LICENSES:
+    the chapter saying that this named-gene result is simulated, which it currently presents as a measurement.'
+- id: LR-152
+  claim: The chemistry under those 2019 nanopore figures is named in the paper's methods. Three Oxford Nanopore
+    kits were used on poly(A)-selected input, NSK007 and DCS108 for cDNA and RNA001 for native RNA, all of
+    them for PCR-free one-direction libraries, and the fifteen libraries were sequenced on a MinION with R9.4
+    flow cells and basecalled with Albacore.
+  topic: read length against transcript length - the kits and flow-cell generation behind the 2019 figures
+  source:
+    doc_id: PMC6668388
+    title: A comprehensive examination of Nanopore native RNA sequencing for characterization of complex transcriptomes
+    authors: Soneson, C.; Yao, Y.; Bratus-Neuenschwander, A.; Patrignani, A.; Robinson, M. D.; Hussain, S.
+    journal: Nature Communications
+    year: 2019
+    doi: 10.1038/s41467-019-11272-z
+    bibkey: soneson2019comprehensive
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L58
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6668388#L58
+    quote: The ONT kits NSK007, DCS108, and RNA001 were then used for PCR-free 1D library preparations.
+  confidence: high
+  note: 'tier: the library chemistry of a dataset, read in the paper''s methods. Promoted 2026-12-18 by the
+    chapter 5 sections 2 and 4 pass, from the note on LR-067. Built against base 05-long-reads.yml at 146 records,
+    maximum id LR-146; rebuild rather than merge if the base has moved. Every line cited here was opened with
+    paperclip cat, dumped whole to a scratch file and sliced for the audit quote, so no quote was retyped.
+    LR-067''s note gives the generation as ONT RNA001 native RNA with NSK007 and DCS108 cDNA workflows, 2019,
+    and LR-088''s note calls the reads 2019 nanopore chemistry without naming it. L58 states the three kits,
+    the PCR-free preparation, the poly(A) selection, the input amounts per library, the fifteen libraries and
+    the flow cells. One correction to the notes, found by opening the line: L58 says R9.4 flow cells, not R9.4.1,
+    so this claim says R9.4. Different line from LR-067 and LR-068 (L28), from LR-088 and LR-089 (L40) and
+    from LR-138 and LR-139 (L40, L66, L72), so no anchor is shared. WHAT THIS LICENSES: the chapter attaching
+    a chemistry to two figures from this paper that currently run with a year and no chemistry, which is what
+    its own opening callout promises.'
+- id: LR-153
+  claim: Both arms of that matched comparison have their chemistry in the methods. The cDNA arm used the PCR-cDNA
+    barcoding kit SQK-PCB114.24 and ran on a PromethION R10.4.1 flow cell, the native arm used the SQK-RNA004
+    direct RNA kit and ran on PromethION RNA flow cells, and both were basecalled live with the high-accuracy
+    Dorado model carried in the run software.
+  topic: direct RNA against cDNA - the two kits and flow cells behind the high-confidence transcript comparison
+  source:
+    doc_id: PMC13647511
+    title: Distinct 5′ and 3′ coverage biases shape transcriptome interpretation in Nanopore direct RNA versus
+      PCR-cDNA sequencing
+    authors: Lane, R. E.; Calcutt, E.; Srinivasan, A.; Gamble, V.; Oppermann, U.; Sun, J.; Cribbs, A. P.
+    journal: BMC Genomics
+    year: 2026
+    doi: 10.1186/s12864-026-13184-x
+    bibkey: lane2026distinct
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L64,L66
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13647511#L64,L66
+    quote: Library preparation was performed using the Direct RNA Sequencing Kit (SQK-RNA004, Oxford Nanopore
+      Technologies, UK)
+  confidence: high
+  note: 'tier: the library chemistry of two arms of one comparison, read in the paper''s methods. Promoted
+    2026-12-18 by the chapter 5 sections 2 and 4 pass, from the note on LR-075. Built against base 05-long-reads.yml
+    at 146 records, maximum id LR-146; rebuild rather than merge if the base has moved. Every line cited here
+    was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit quote, so no quote
+    was retyped. LR-075''s note gives the generation as SQK-RNA004 direct RNA against the SQK-PCB114.24 PCR-cDNA
+    kit, citing L64 and L66 for the input amounts. Those two lines also carry the kits themselves, the flow
+    cells and the basecaller, which is what this claim states. The spike-in arms of both protocols ran on smaller
+    devices, a Flongle for cDNA and nothing separate for native RNA, which is on the same lines and is left
+    out of the claim because the chapter''s figure is the cell-line comparison. Different lines from LR-075
+    (L24), LR-076 (L31) and LR-134 (L73), so no anchor is shared. WHAT THIS LICENSES: the chapter printing
+    the 12,047 against 2,149 comparison with both kits named, in the section where it currently carries neither
+    a kit nor a year.'
+- id: LR-154
+  claim: Those 2018 accuracy figures were measured on the flow-cell generation of their own year. The rolling-circle
+    product from the synthetic pool was sequenced with Oxford Nanopore's one-direction preparation on a single
+    9.5 flow cell and the single-cell product with the rapid kit on four more of the same, both basecalled
+    with Albacore, and the paired-strand figure came from a separate heavily multiplexed run of that generation's
+    two-direction kit on the same cDNA pool.
+  topic: accuracy-raising strategies and their cost - the kits and flow-cell generation behind the 2018 figures
+  source:
+    doc_id: PMC6166824
+    title: Improving nanopore read accuracy with the R2C2 method enables the sequencing of highly multiplexed
+      full-length single-cell cDNA
+    authors: Volden, R.; Palmer, T.; Byrne, A.; Cole, C.; Schmitz, R. J.; Green, R. E.; Vollmers, C.
+    journal: Proceedings of the National Academy of Sciences
+    year: 2018
+    doi: 10.1073/pnas.1806447115
+    bibkey: volden2018improving
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L22,L66
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6166824#L22,L66
+    quote: SIRV E2 RCA product was sequenced using the ONT 1D sample prep kit and a single 9.5 flow cell
+  confidence: high
+  note: 'tier: the library chemistry behind a set of accuracy figures, read in the methods and the results.
+    Promoted 2026-12-18 by the chapter 5 sections 2 and 4 pass, from the note on LR-070. Built against base
+    05-long-reads.yml at 146 records, maximum id LR-146; rebuild rather than merge if the base has moved. Every
+    line cited here was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit
+    quote, so no quote was retyped. LR-070''s note gives the generation as the ONT 1D sample prep kit on one
+    9.5 flow cell with the 1D2 kit for the paired-strand run, against PacBio Sequel Iso-Seq, and the RAD004
+    rapid kit with four 9.5 flow cells for the single-cell runs, citing L66. L66 carries the kits and the flow
+    cells and the basecaller version, and names the rapid kit RAD4 rather than RAD004, which is why this claim
+    says rapid kit. The paired-strand run is on L22, where the authors describe it as a standard heavily multiplexed
+    run of the two-direction kit on the same pool. Shares the L22 anchor with LR-070, whose quote is the three
+    median accuracy figures; the spans do not overlap, the findings differ, and the reciprocal declaration
+    is owed on LR-070. LR-071''s note defers its generation to LR-070''s, so this record serves both. WHAT
+    THIS LICENSES: the chapter attaching a chemistry to the 87, 94, 95.6 and 98.9 per cent figures and to the
+    splice-site precision figures beside them, which currently carry a year, an instrument and a mode but no
+    chemistry.'
+- id: LR-155
+  claim: The chemistry under those junction-recovery figures is in the paper's methods. The cDNA and native-RNA
+    libraries, which the paper labels for the PCS108 and RNA001 kits, were sequenced on a MinION Mk1b with
+    R9.4.1 flow cells, a third protocol ran on R9.5, and the reads were basecalled with Albacore 2.1.10 or
+    with Guppy 2.3.5 depending on the run.
+  topic: error profile and canonical-junction recovery - the device, kits and flow cells behind the figures
+  source:
+    doc_id: PMC6797730
+    title: Transcriptome profiling of mouse samples using nanopore sequencing of cDNA and RNA molecules
+    authors: Sessegolo, C.; Cruaud, C.; Da Silva, C.; Cologne, A.; Dubarry, M.; Derrien, T.; Lacroix, V.; Aury,
+      J. M.
+    journal: Scientific Reports
+    year: 2019
+    doi: 10.1038/s41598-019-51470-9
+    bibkey: sessegolo2019transcriptome
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L120
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6797730#L120
+    quote: Nanopore libraries were sequenced using a MinION Mk1b with R9.4.1 (PCS108_LR and RNA001_LR) or R9.5
+      flowcells (TELO_LR).
+  confidence: high
+  note: 'tier: the device and library chemistry of a dataset, read in the paper''s methods. Promoted 2026-12-18
+    by the chapter 5 sections 2 and 4 pass, from the note on LR-064. Built against base 05-long-reads.yml at
+    146 records, maximum id LR-146; rebuild rather than merge if the base has moved. Every line cited here
+    was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit quote, so no quote
+    was retyped. LR-064''s note gives the generation as MinION Mk1b, R9.4.1 flow cells with the RNA001 direct-RNA
+    kit and the PCS108 cDNA kit, basecalled with Albacore 2.1.10 or Guppy 2.3.5, citing L120. L120 states all
+    of it, and adds a third protocol on R9.5 flow cells that the note omits. The kit names appear on that line
+    as dataset labels rather than as catalogue numbers, which is why this claim says the paper labels the libraries
+    for them. Different line from LR-064 and LR-130, which both cite L51, so no anchor is shared. The rest
+    of LR-064''s note, that this is the oldest nanopore chemistry in the file and that the cDNA-below-native
+    ranking has not been re-measured on current chemistry, is a statement about this book''s corpus rather
+    than about the paper and stays out of the claim. WHAT THIS LICENSES: the chapter naming the kits as well
+    as the flow cell, where it currently names the flow cell only.'
+- id: LR-156
+  claim: The authors put a bound on their own direct-RNA figure. Among the limitations they list is that their
+    native-RNA evaluation covered a single dataset and that larger replicated datasets would be needed before
+    its findings could be confirmed, and in the same list they name their reliance on short-read data as a
+    gold standard and on spike-ins of limited isoform complexity and length range.
+  topic: read length against transcript length - the authors' own bound on the direct-RNA arm of their evaluation
+  source:
+    doc_id: bio_fc171bff3556
+    title: Systematic evaluation of transcript normalization methods and quantification pipelines across long-read
+      sequencing platforms
+    authors: Paniagua, A.; Jetzinger, F.; Tarazona, S.; Conesa, A.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.10.10.757893
+    bibkey: paniagua2026systematic
+    metadata_source: crossref
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L45
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_fc171bff3556#L45
+    quote: our dRNA evaluation was restricted to a single dataset, and larger replicated datasets would be
+      needed to confirm these findings
+  confidence: high
+  note: 'tier: the authors'' own stated limitation of their own evaluation. Promoted 2026-12-18 by the chapter
+    5 sections 2 and 4 pass, from the note on LR-066. Built against base 05-long-reads.yml at 146 records,
+    maximum id LR-146; rebuild rather than merge if the base has moved. Every line cited here was opened with
+    paperclip cat, dumped whole to a scratch file and sliced for the audit quote, so no quote was retyped.
+    LR-066''s note says the direct-RNA figure rests on a single Kit 14 dataset which the authors flag as a
+    limitation of their own evaluation, citing L45. L45 is the limitations paragraph and states it, together
+    with two other limitations of the same evaluation. The line does not name Kit 14, which is on L10 in LR-066''s
+    own claim, so this claim says native-RNA evaluation and leaves the chemistry to that record. Read as a
+    bioRxiv preprint. Different line from LR-066 (L10), LR-072 (L9, L10) and LR-146 (L9), so no anchor is shared.
+    WHAT THIS LICENSES: the chapter stating how much evidence the 1,477 base-pair direct-RNA read-length figure
+    has behind it, which it currently prints as one of four numbers of equal weight.'
+- id: LR-157
+  claim: The long-read protocols' disagreement is the smaller one on that line. The same sentence reports short-read
+    results as more divergent still on which isoform of a gene is the major one, and when the same four protocols
+    are compared on differential transcript usage rather than on the major isoform, their mean overlap in human
+    genes is 32.8 per cent.
+  topic: quantification accuracy benchmarks - the short-read comparator and the usage-level overlap on the
+    same line
+  source:
+    doc_id: bio_a4290325739b
+    title: 'Benchmarking long-read RNA-sequencing technologies with LongBench: a cross-platform reference dataset
+      profiling cancer cell lines with bulk and single-cell approaches'
+    authors: You, Y.; Solano, A. N.; Lancaster, J.; David, M.; Wang, C.; Tan, J. W.; Su, S.; Pasquali, C.;
+      Zeglinski, K.; Ghamsari, R.; Chauhan, M.; Gleeson, J.; Prawer, Y. D. J.; Ng, J.; Dubois, B.; Cleynen,
+      I.; Asselin-Labat, M. L.; Davidson, N. M.; Sutherland, K. D.; Clark, M. B.; Gouil, Q.; Ritchie, M. E.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.11.675724
+    bibkey: you2025longbench
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L22
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_a4290325739b#L22
+    quote: whereas short-read results were notably more divergent (Supplementary Fig.16D), likely reflecting
+      the inherent limitations of short-read sequencing in isoform quantification
+  confidence: high
+  note: 'tier: a comparator and a second measurement reported on the same results line. Promoted 2026-12-18
+    by the chapter 5 sections 2 and 4 pass, from the note on LR-103. Built against base 05-long-reads.yml at
+    146 records, maximum id LR-146; rebuild rather than merge if the base has moved. Every line cited here
+    was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit quote, so no quote
+    was retyped. LR-103''s note says the same line reports short-read results as more divergent still and gives
+    a mean overlap of 32.8 per cent between protocols for differential transcript usage calls in human genes.
+    Both verify on L22. Two cautions the line imposes and this claim keeps. The short-read comparison is reported
+    without a figure, as a supplementary pointer, so the claim says more divergent and gives no number for
+    it. And the 32.8 per cent is the overlap across all four protocols the paper compares, the three long-read
+    ones plus short reads, not between the three long-read ones, so the claim says four protocols. Read as
+    a bioRxiv preprint. Shares the L22 anchor with LR-103, whose quote is the 67 to 69 per cent major-isoform
+    span; the spans do not overlap, the findings differ, and the reciprocal declaration is owed on LR-103.
+    WHAT THIS LICENSES: the chapter printing the 67 to 69 per cent figure without the comparative sense the
+    source reverses.'
+- id: LR-158
+  claim: That annotation-withholding experiment is one method's authors comparing their own method with another.
+    The paper presents the assembler as a new release of an existing one, and its authors ran both tools on
+    nanopore reads from a single human chromosome while supplying random samples of that chromosome's annotation
+    holding from 1 to 100 per cent of its transcripts, and they read the result as showing the other tool's
+    reliance on the guide annotation.
+  topic: 'long-read identification: how much of a method''s answer belongs to the annotation - whose measurement
+    it is'
+  source:
+    doc_id: PMC6912988
+    title: Transcriptome assembly from long-read RNA-seq alignments with StringTie2
+    authors: Kovaka, S.; Zimin, A. V.; Pertea, G. M.; Razaghi, R.; Salzberg, S. L.; Pertea, M.
+    journal: Genome Biology
+    year: 2019
+    doi: 10.1186/s13059-019-1910-1
+    bibkey: kovaka2019stringtie2
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L18,L39
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6912988#L18,L39
+    quote: we ran StringTie2 and FLAIR on the human chromosome 19 ONT data using random samples of the chromosome
+      19 annotation
+  confidence: high
+  note: 'tier: the provenance of a method comparison, read in the paper''s own summary and results. Promoted
+    2026-12-18 by the chapter 5 sections 2 and 4 pass, from the note on LR-118. Built against base 05-long-reads.yml
+    at 146 records, maximum id LR-146; rebuild rather than merge if the base has moved. Every line cited here
+    was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit quote, so no quote
+    was retyped. LR-118''s note says the selection-based method is FLAIR and the assembly-based one StringTie2,
+    that the measurement was made by StringTie2''s authors on human chromosome 19 nanopore data with the annotation
+    randomly subsampled from 1 to 100 per cent, and that the prose must therefore say whose it is. L18 is where
+    the authors present the assembler as their own, and L39 carries the design, the subsampling range and the
+    conclusion they draw from it. Shares the L39 anchor with LR-118, whose quote is the 30 and 50 per cent
+    span; the spans do not overlap, the findings differ, and the reciprocal declaration is owed on LR-118.
+    The other half of LR-118''s note, that what the experiment establishes is the shape of a dependence and
+    not a ranking, is this project''s reading rather than a sentence of the paper''s, and the paper''s own
+    closing sentence on L39 runs the other way, so it was not promoted and belongs in the book''s own voice.
+    WHAT THIS LICENSES: the chapter''s existing sentence that one assembler''s own authors made this measurement,
+    which rests on that note.'
+- id: LR-159
+  claim: The under-reporting argument is made by the authors of an assembler, in the paper that introduces
+    it. They present a long-read transcript assembler derived from a short-read one of their own, and report
+    it finding between 2,100 and 4,000 more annotated transcripts in each of eighteen human datasets than the
+    collapsing and clustering pipeline they compare it with, so the paper's framing of collapsing as insufficient
+    is an argument for assembly.
+  topic: 'long-read identification: why collapsing alone is not enough - whose argument it is'
+  source:
+    doc_id: bio_2bf435c36c09
+    title: Quantifying the Benefit Offered by Transcript Assembly on Single-Molecule Long Reads
+    authors: Tung, L. H.; Shao, M.; Kingsford, C.
+    journal: Genome Biology
+    year: 2019
+    doi: 10.1186/s13059-019-1883-0
+    bibkey: tung2019quantifying
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L18,L20
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_2bf435c36c09#L18,L20
+    quote: we developed a longread transcript assembler called Scallop-LR, evolved from Scallop, an accurate
+      short-read transcript assembler
+  confidence: high
+  note: 'tier: the authorship and interest behind an argument, read in the paper''s own summary and results.
+    Promoted 2026-12-18 by the chapter 5 sections 2 and 4 pass, from the note on LR-115. Built against base
+    05-long-reads.yml at 146 records, maximum id LR-146; rebuild rather than merge if the base has moved. Every
+    line cited here was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit
+    quote, so no quote was retyped. LR-115''s note says the argument is made by the authors of Scallop-LR,
+    a long-read adaptation of a short-read assembler, so the framing favours assembly. L18 states that they
+    developed it and what it was derived from, and L20 gives the comparison and the margins they report over
+    the collapsing pipeline. The closing clause of this claim, that the framing is an argument for assembly,
+    is the inference those two lines support rather than a sentence of the paper''s, which is why it is phrased
+    as what the paper''s framing amounts to and not as a motive. Read as a preprint. Different lines from LR-115
+    (L17), LR-116 (L32) and LR-144 (L32), so no anchor is shared. WHAT THIS LICENSES: the chapter attributing
+    the under-reporting argument where it currently states it as fact.'
+- id: LR-042
+  note: 'This is Helicos single-molecule direct RNA sequencing, not nanopore direct RNA sequencing. Chapter
+    5 has a section called Direct RNA sequencing that is about nanopore, and the two platforms must not be
+    conflated in prose. The same paper''s L44 attributes the result to the flow-cell environment favouring
+    the real tail over intramolecular A-rich sequence.
+
+
+    PROMOTED 2026-12-18: the platform this note names is now a claim of its own at LR-147, on L11 and L49,
+    so the chapter may state that neither internal-priming measurement it holds is nanopore with a citation
+    instead of from this note. Different lines from this record''s L19, so no anchor is shared. The instruction
+    that the two platforms must not be conflated in prose stays here, being a rule for the prose.'
+- id: LR-073
+  note: 'This is SARS-CoV-2 amplicon DNA on the SQK-LSK112 Q20+ kit with R10.4 flow cells (L40, L49), not RNA
+    or cDNA. Q26.1 corresponds to the 99.75 per cent the authors report on the same line. Their discussion
+    at L123 attributes the kit''s overall accuracy gain to "the increased 5 to 10% of duplex data" together
+    with slower translocation improving homopolymer calling, which is a looser statement than the measured
+    3.33 per cent; the measurement is the citable number. No duplex yield figure for a cDNA or direct-RNA library
+    was found in this corpus (see leads).
+
+
+    PROMOTED 2026-12-18: what this measurement was made on is now a claim at LR-148, on L36 and L40. L49, which
+    this note cites, is a table row and cannot be a sole anchor, so LR-148 rests on the methods paragraph at
+    L36 instead, which states the reverse transcription, the multiplex PCR across the viral genome and the
+    double-stranded quantification. Different lines from this record''s L109, so no anchor is shared. LR-148
+    also narrows this note on one word: the material is PCR product derived from cDNA rather than genomic DNA,
+    so not RNA or cDNA is loose, and what the chapter needs is that no transcript library is involved.'
+- id: LR-059
+  note: 'Short-read Illumina libraries, not long reads, and the two enrichment arms are different individuals
+    rather than split samples. The blood arm is the usable comparison because both arms were sequenced to about
+    50 million reads (L24); in the skeletal-muscle arm the ribosomal-depleted libraries were sequenced about
+    twice as deep, which confounds the comparison there.
+
+
+    PROMOTED 2026-12-18, WITH A CORRECTION TO THIS NOTE. The design of the blood arm is now a claim at LR-149,
+    on L40, and that line contradicts the sentence above: the two enrichment arms are different individuals
+    in the skeletal-muscle cohorts, while in the blood dataset, which is the arm this record''s claim reports,
+    both enrichment methods were prepared from aliquots of one pooled RNA source. The depth half of this note
+    holds and is independently a claim already, as TECH-275 in research/04-technology-arc.yml, whose claim
+    also states in the book''s voice that these are short-read libraries, so the chapter may say short-read
+    citing this paper without a new chapter 5 record. Different line from this record''s L17, so no anchor
+    is shared.'
+- id: LR-128
+  note: 'From a benchmark of thirteen analysis modes across nine tools. The depth result is from simulated
+    reads at 10, 25, 40, 55 and 70-fold coverage under six error models (L43, L46), not from real libraries.
+    The cited line names TALON and unguided FLAIR as methods lacking a correction step, which conflicts with
+    MTH-008: TALON''s own preprint describes reference-based correction as part of the pipeline. Recorded as
+    a conflict, not resolved. The short-read analogue, that depth does not substitute for length, is in research/04-technology-arc.yml
+    at TECH-032 and TECH-033.
+
+
+    PROMOTED 2026-12-18: the simulated provenance of the depth result is now a claim at LR-150, on L43, which
+    carries the three replicates, the six error models and all five simulated coverages in the authors'' own
+    words, so the chapter may say that the depth result is a simulation result in the sentence that states
+    it. Different line from this record''s L73, so no anchor is shared. The TALON conflict recorded above was
+    not re-examined by that pass.'
+- id: LR-093
+  note: 'Simulated reads with GENCODE annotation. The error measure is a mean absolute relative difference,
+    whose exact definition sits in that paper''s Methods under performance evaluation and was not read here,
+    so the two values should be compared with each other and not read as percentages. The same line reports
+    the error falling to 0.1696 when a long-read-derived sample-specific annotation is used instead, which
+    separates the annotation''s contribution from the reads''.
+
+
+    PROMOTED 2026-12-18: the simulated provenance of these two figures is now a claim at LR-151, on L36 and
+    L118, which shares this record''s L36 anchor and quotes a span of L118 that overlaps nothing stored here.
+    L36 itself ends the FAM219A sentence with a pointer to the paper''s simulation methods, which is what makes
+    the provenance readable from the results line. The instruction that the two values be compared only with
+    each other and not read as percentages stays here, being a rule for the prose.'
+- id: LR-067
+  note: 'Generation: ONT RNA001 native RNA and NSK007/DCS108 cDNA workflows, 2019, about 5.2 million aligned
+    native-RNA reads. The paper gives the length-stratified coverage fractions in a figure rather than in text,
+    so the claim is qualitative by necessity and the coverage fractions it reports are upper bounds, because
+    the target transcript was chosen to maximise coverage.
+
+
+    PROMOTED 2026-12-18: the generation this note gives is now a claim at LR-152, on the methods line L58,
+    which states the three kits, the PCR-free preparation, the poly(A) selection and the flow cells. It corrects
+    this note on one point: L58 says R9.4 flow cells, not R9.4.1. Different line from this record''s L28, so
+    no anchor is shared.'
+- id: LR-088
+  note: 'Three caveats, all from the same paper: the reads were 2019 nanopore chemistry, they were matched
+    with a short-read quasi-mapper at k=31 so sequencing error inflates class membership, and duplicate transcripts
+    were deliberately retained in the index (L66).
+
+
+    PROMOTED 2026-12-12: the mapper behind this measurement is now a claim at LR-138, on L40 and L66, which
+    shares this record''s L40 anchor and quotes a span of L66 instead. The second half of the chapter''s different-mappers
+    point is LR-140, on the other paper''s own methods lines, and LR-139 shares both of LR-138''s cited lines
+    with a span of its own.
+
+
+    PROMOTED 2026-12-18: the chemistry this note calls 2019 nanopore chemistry is now a claim at LR-152, on
+    the methods line L58, so the chapter may name the kits and the flow cells beside this record''s figure.
+    Different line from this record''s L40, so no anchor is shared with it. The quasi-mapper half of this note
+    is already LR-138.'
+- id: LR-075
+  note: 'Generation: SQK-RNA004 direct RNA against the SQK-PCB114.24 PCR-cDNA kit, 2026, in SKMM2 myeloma cells,
+    three replicates per condition per protocol, with RNA input of 500 ng for PCR-cDNA against 1 µg for direct
+    RNA (L64, L66). Totals on the same line are about 63,425 transcripts for direct RNA against 46,993 for
+    PCR-cDNA with 35,673 shared. Confidence tiers are the authors'' own read-support thresholds, so this is
+    a detection comparison under their definition rather than a validated-transcript count.
+
+
+    PROMOTED 2026-12-12: the confidence-tier definition in this note is now a claim at LR-134, anchored on
+    the methods line L73 that states the thresholds, so the chapter can name whose definition high-confidence
+    is. The legacy id in this record''s neighbourhood resolves as PLT-016 = LR-075, this record itself.
+
+
+    PROMOTED 2026-12-18: the two kits and their flow cells, which this note gives, are now a claim at LR-153,
+    on L64 and L66, the two methods lines this note already cites for the input amounts. Different lines from
+    this record''s L24, so no anchor is shared.'
+- id: LR-070
+  note: 'Generation: the synthetic-RNA rolling-circle run used the ONT 1D sample prep kit on a single 9.5 flow
+    cell, with the 1D2 kit for the paired-strand run, against PacBio Sequel Iso-Seq, 2018; the RAD004 rapid
+    kit and four 9.5 flow cells were used for the separate single-cell B cell runs (L66). The 94 per cent figure
+    for consensus reads is in the same cited line. Yield is the hidden cost - the same line reports that the
+    1D2 run returned 5,904 full-length single-strand reads but only 1,142 paired-strand reads, and the authors
+    note that filtering harder on subread count would raise accuracy further at the expense of read number.
+
+
+    PROMOTED 2026-12-18: the generation this note gives is now a claim at LR-154, on L22 and L66. It shares
+    this record''s L22 anchor, quoting the flow-cell span of L66 and the paired-strand run description of L22,
+    neither of which overlaps the three median accuracy figures stored here; the reciprocal declaration is
+    owed on this record and is this paragraph. LR-154 corrects this note on one name: L66 writes the rapid
+    kit as RAD4, not RAD004. The yield figures in this note, 5,904 single-strand against 1,142 paired-strand
+    reads, were not promoted, because the chapter makes no use of them.'
+- id: LR-071
+  note: 'Measured against the artificial SIRVome reference, where the true splice sites are known, so this
+    is one of the few places a splice-site error rate has a real denominator. Confidence intervals for all
+    three figures are on the same line. Generation as for PLT-011.
+
+
+    PROMOTED 2026-12-18: this note defers its generation to PLT-011, which is LR-070 in this file, and that
+    generation is now a claim at LR-154, on L22 and L66, so the chapter may name a chemistry beside this record''s
+    splice-site precision figures. Different lines from this record''s L28, so no anchor is shared with it.'
+- id: LR-064
+  note: 'Generation: MinION Mk1b, R9.4.1 flow cells with the RNA001 direct-RNA kit and PCS108 cDNA kit, basecalled
+    with Albacore 2.1.10 or Guppy 2.3.5 (L120). This is the oldest nanopore chemistry in this file and the
+    per-base figure is superseded by RNA004 (see PLT-018, PLT-021); the ranking of cDNA below native RNA on
+    canonical-junction recovery has not been re-measured on current chemistry in this corpus. Two qualifications
+    on the same line: the authors attribute the native-RNA advantage over cDNA to native-RNA reads being strand-specific,
+    which helps the aligner, not to the cDNA step inventing junctions; and feeding the aligner error-free annotated
+    coding sequences instead of reads still returned only 96.4 per cent of GT-AG introns, so part of the shortfall
+    is the aligner rather than the reads.
+
+
+    PROMOTED 2026-12-12: the aligner floor this note describes is now a claim of its own at LR-130, which shares
+    this record''s L51 anchor and quotes a span that does not overlap the one stored here. LR-130 also corrects
+    this note on one word: L51 calls those inputs high-quality and identifies them as one Ensembl release''s
+    coding genes, never error-free, so this note overstates them. The legacy ids in this note resolve as PLT-018
+    = LR-077 and PLT-021 = LR-080.
+
+
+    PROMOTED 2026-12-18: the device, kits and flow cells this note gives are now a claim at LR-155, on the
+    methods line L120. L120 adds a third protocol on R9.5 flow cells that this note omits, and the kit names
+    appear there as dataset labels rather than catalogue numbers. Different line from this record''s L51, so
+    no anchor is shared. The statement that this is the oldest nanopore chemistry in this file was not promoted,
+    being about this book''s corpus rather than about the paper.'
+- id: LR-066
+  note: 'Read as a bioRxiv preprint; no journal version was visible in the corpus. The mouse-tissue nanopore
+    cDNA libraries are R9.4.1 on PromethION (L48), so the 530 bp figure belongs to the older chemistry, and
+    the cell-line cohort uses R10.4.1. The direct-RNA figure rests on a single Kit 14 dataset, which the authors
+    flag as a limitation of their own evaluation (L45), so it is the weakest of the four numbers.
+
+
+    PROMOTED 2026-12-18: the authors'' own flag on the direct-RNA arm, which this note gives, is now a claim
+    at LR-156, on the limitations line L45. L45 does not name Kit 14, so LR-156 says native-RNA evaluation
+    and leaves the chemistry to this record''s claim. Different line from this record''s L10, so no anchor
+    is shared.'
+- id: LR-103
+  note: 'The same line reports short-read results as more divergent still, and a mean overlap of only 32.8
+    per cent between protocols for differential transcript usage calls in human genes.
+
+
+    PROMOTED 2026-12-18: the short-read comparator and the 32.8 per cent usage-level overlap in this note are
+    now a claim at LR-157, which shares this record''s L22 anchor and quotes a span that does not overlap the
+    one stored here. LR-157 narrows this note twice: the short-read comparison is reported without a figure,
+    as a supplementary pointer, and the 32.8 per cent is the mean overlap across all four protocols the paper
+    compares rather than between the three long-read ones.'
+- id: LR-118
+  note: 'The selection-based method is FLAIR and the assembly-based one StringTie2, and the measurement was
+    made by StringTie2''s authors on human chromosome 19 nanopore data with the annotation randomly subsampled
+    from 1 to 100 per cent, so the comparison is not independent and the prose must say whose it is. What it
+    establishes is the shape of a dependence, not a ranking: the two approaches differ in what they assume
+    about the reference, and that assumption is testable by withholding annotation.
+
+
+    PROMOTED 2026-12-18: the provenance this note describes is now a claim at LR-158, on L18 and L39, which
+    shares this record''s L39 anchor and quotes the design span rather than the figures stored here; the reciprocal
+    declaration is owed on this record and is this paragraph. The second half of this note, that what the experiment
+    establishes is the shape of a dependence and not a ranking, was checked and NOT promoted: it is this project''s
+    reading, SCHEMA''s kind 3, and L39 closes by drawing the ranking conclusion itself, so the chapter must
+    own that sentence in its own voice.'
+- id: LR-115
+  note: 'Argued by the authors of Scallop-LR, a long-read adaptation of the assembler in MTH-003 and MTH-004,
+    so the framing favours assembly; the cited line supports the premise by citing earlier work finding full-length
+    reads less likely for transcripts above 2.5 kb than below. Read as a preprint. Related but distinct records
+    exist in research/05-long-reads.yml: LR-066 to LR-068 measure read length against transcript length, and
+    LR-094 to LR-096 explain why a partial match is ambiguous for quantification, which is the other half of
+    the same problem.
+
+
+    PROMOTED 2026-12-18: the authorship this note names is now a claim at LR-159, on L18 and L20, so the chapter
+    may attribute the under-reporting argument instead of stating it as fact. Different lines from this record''s
+    L17, so no anchor is shared. The clause about the framing favouring assembly is kept in LR-159 as what
+    the two lines amount to rather than as a motive.'

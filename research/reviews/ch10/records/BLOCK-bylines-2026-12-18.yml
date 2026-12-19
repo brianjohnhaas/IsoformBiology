@@ -1,0 +1,196 @@
+area: variants-qtl
+researcher: agent-bylines-consortium-2026-12-18
+date: '2026-12-18'
+corpus: paperclip 0.9.18
+note: 'Chapter 10 byline-field amendment: consortium credit moved off the first byline position. Each
+  entry is a WHOLE record, not a patch: merge_blocks.py treats any entry carrying a `source` key as a
+  wholesale replacement, so a nested change to source.authors cannot be expressed as a patch. Only source.authors
+  differs from the base; the same name strings are present, reordered. See research/reviews/bylines/CONSORTIUM-2026-12-18.md.'
+claims:
+- id: VAR-139
+  claim: 'In human macrophages exposed to interferon gamma, to Salmonella, and to both, about 60 per cent
+    of the stimulus-specific expression QTLs that had a detectable chromatin effect already altered chromatin
+    accessibility in the unstimulated cells, which those authors read as enhancer priming and as a reason
+    that detecting the downstream expression effect will require profiling many stimulated states and
+    time points.
+
+    '
+  topic: why stimulation-specific effects are hard to see at all
+  source:
+    doc_id: '45445921'
+    title: Shared genetic effects on chromatin and gene expression indicate a role for enhancer priming
+      in immune response
+    authors: Alasoo, K.; Rodrigues, J.; Mukhopadhyay, S.; Knights, A. J.; Mann, A. L.; Kundu, K.; Hale,
+      C.; Dougan, G.; Gaffney, D. J.; HIPSCI Consortium
+    journal: Nature Genetics
+    year: 2018
+    doi: 10.1038/s41588-018-0046-7
+    bibkey: shared2018enhancerpriming
+    metadata_source: crossref
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/45445921#L1
+    quote: 'We observed that ~60% of stimulus-specific expression QTLs with a detectable effect on chromatin
+      altered the chromatin accessibility in naive cells
+
+      '
+  confidence: high
+  note: 'tier: paired chromatin accessibility and expression QTL mapping across stimulation conditions.
+    Abstract-only record. The 60 per cent has as its denominator the stimulus-specific expression QTLs
+    with a detectable chromatin effect, not all stimulus-specific expression QTLs. One name shared with
+    VAR-143 and VAR-144, Gaffney, in this record''s Crossref author field and on bio_f29672cc6d87 L2,
+    with HipSci named on each side as well. Neither side spells a first name out: doc 45445921 has no
+    byline at all, and the Jerber byline is initialised in the document itself, so what matches is a surname
+    with one initial and no identity is established. The research notes lean on this record as the bound
+    on the whole context explanation, and VAR-143 and VAR-144 are context records of exactly the kind
+    that bound is aimed at, though that file names neither of them anywhere, so setting the three against
+    each other is this project''s pairing.'
+- id: VAR-383
+  claim: 'The original transcript-ratio map is also the first counterweight: in lymphoblastoid lines from
+    the 462 individuals across five populations who passed quality control for messenger RNA, 421 of them
+    in the 1000 Genomes Phase 1 panel and the rest imputed from array genotypes, with 67,603 transcripts
+    quantified by FluxCapacitor against GENCODE v12, mapping at a 5 per cent false discovery rate gave
+    a transcript-ratio association for 639 genes against a total of 7,855, while gene expression gave
+    3,773 against 13,703 and exon-level quantifications 7,825 against 12,981, so the ratio phenotype had
+    both the fewest associations and the smallest set of genes behind it.
+
+    '
+  topic: more isoform-level QTL maps - the first transcript-ratio map, and how few genes it reached
+  source:
+    doc_id: PMC3918453
+    title: Transcriptome and genome sequencing uncovers functional variation in humans
+    authors: Lappalainen, T.; Sammeth, M.; Friedländer, M. R.; ‘t Hoen, P. A. C.; Monlong, J.; Rivas,
+      M. A.; Gonzàlez-Porta, M.; Kurbatova, N.; Griebel, T.; Ferreira, P. G.; Barann, M.; Wieland, T.;
+      Greger, L.; van Iterson, M.; Almlöf, J.; Ribeca, P.; Pulyakhina, I.; Esser, D.; Giger, T.; Tikhonov,
+      A.; Sultan, M.; Bertier, G.; MacArthur, D. G.; Lek, M.; Lizano, E.; Buermans, H. P. J.; Padioleau,
+      I.; Schwarzmayr, T.; Karlberg, O.; Ongen, H.; Kilpinen, H.; Beltran, S.; Gut, M.; Kahlem, K.; Amstislavskiy,
+      V.; Stegle, O.; Pirinen, M.; Montgomery, S. B.; Donnelly, P.; McCarthy, M. I.; Flicek, P.; Strom,
+      T. M.; Lehrach, H.; Schreiber, S.; Sudbrak, R.; Carracedo, Á.; Antonarakis, S. E.; Häsler, R.; Syvänen,
+      A. C.; van Ommen, G. J.; Brazma, A.; Meitinger, T.; Rosenstiel, P.; Guigó, R.; Gut, I. G.; Estivill,
+      X.; Dermitzakis, E. T.; The Geuvadis Consortium
+    journal: Nature
+    year: 2013
+    doi: 10.1038/nature12531
+    bibkey: lappalainen2013transcriptome
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L29,L34,L51,L61,L62,L63,L64
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3918453#L29,L34,L51,L61,L62,L63,L64
+    quote: '3,773 genes having a classical eQTL for gene expression levels
+
+      '
+  confidence: high
+  note: 'tier: mapping result from the first uniformly processed multi-population RNA-seq cohort. The
+    counts quoted are the union of the European and Yoruba analyses, which were run separately on 373
+    and 89 individuals; the European-only figures on the same lines are 3,259 gene-level, 7,390 exon-level
+    and 620 transcript-ratio genes, so the ratio phenotype found about a fifth as many genes as gene-level
+    mapping in the same samples. The three denominators differ because the number of testable features
+    differs by phenotype, which is the clearest instance in this file of the denominator problem. The
+    three per-phenotype counts are read from the rows of the study''s Table 1 at lines L61 to L64, which
+    are data rather than a caption; the 3,773 quoted for audit is stated in body text at L34. Nothing
+    here is comparable with the counts of variants reported elsewhere in this file, because these are
+    counts of genes. CORRECTED 2026-12-05: the cited line counts 462 individuals with messenger RNA data
+    surviving quality control, puts 421 of them inside the 1000 Genomes Phase 1 release and has the remainder
+    imputed from array genotypes, while this record used to call all 462 individuals of the 1000 Genomes
+    Project. The claim also used to call the 7,855 the number of genes tested. That figure is the total
+    column of the study''s Table 1 and the caption does not say what the column counts, so the claim now
+    names it as the total instead of asserting what it is a total of; the reading is a sensible one and
+    holds across all three phenotypes, but it remains a reading.
+
+    '
+  figure_idea: 'One cohort, three phenotypes, two bars each: the number of genes testable and the number
+    with an association. The ratio phenotype should show the shortest pair of bars, which is the opposite
+    of the impression the recent literature gives.
+
+    '
+- id: VAR-384
+  claim: 'An isoform-ratio association is mostly not an exon-skipping event: in the European arm of that
+    cohort the transcript differences driven by transcript-ratio associations involved exon skipping in
+    only 15 per cent of genes, while 48 per cent varied at the five-prime end and 43 per cent at the three-prime
+    end, with the categories not mutually exclusive.
+
+    '
+  topic: phenotype choice - what a transcript-ratio association actually changes
+  source:
+    doc_id: PMC3918453
+    title: Transcriptome and genome sequencing uncovers functional variation in humans
+    authors: Lappalainen, T.; Sammeth, M.; Friedländer, M. R.; ‘t Hoen, P. A. C.; Monlong, J.; Rivas,
+      M. A.; Gonzàlez-Porta, M.; Kurbatova, N.; Griebel, T.; Ferreira, P. G.; Barann, M.; Wieland, T.;
+      Greger, L.; van Iterson, M.; Almlöf, J.; Ribeca, P.; Pulyakhina, I.; Esser, D.; Giger, T.; Tikhonov,
+      A.; Sultan, M.; Bertier, G.; MacArthur, D. G.; Lek, M.; Lizano, E.; Buermans, H. P. J.; Padioleau,
+      I.; Schwarzmayr, T.; Karlberg, O.; Ongen, H.; Kilpinen, H.; Beltran, S.; Gut, M.; Kahlem, K.; Amstislavskiy,
+      V.; Stegle, O.; Pirinen, M.; Montgomery, S. B.; Donnelly, P.; McCarthy, M. I.; Flicek, P.; Strom,
+      T. M.; Lehrach, H.; Schreiber, S.; Sudbrak, R.; Carracedo, Á.; Antonarakis, S. E.; Häsler, R.; Syvänen,
+      A. C.; van Ommen, G. J.; Brazma, A.; Meitinger, T.; Rosenstiel, P.; Guigó, R.; Gut, I. G.; Estivill,
+      X.; Dermitzakis, E. T.; The Geuvadis Consortium
+    journal: Nature
+    year: 2013
+    doi: 10.1038/nature12531
+    bibkey: lappalainen2013transcriptome
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L35
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3918453#L35
+    quote: 'involve exon skipping only in 15% of genes, with as much as 48% and 43% varying in 5
+
+      '
+  confidence: high
+  note: 'tier: classification of one cohort''s own associations by the transcript feature they change.
+    This is the 2013 precedent for the macrophage result of VAR-349, reached on a different phenotype
+    and a different cohort by a different group, and the two agree that most of what a transcript-level
+    phenotype detects is end choice rather than internal splicing. The percentages overlap because a gene
+    can appear in more than one category, so they do not sum to 100 and no gene count may be derived from
+    them. The audit quote is truncated before a prime character so that it stays byte-exact in ASCII.
+    Second record on this document.
+
+    '
+- id: VAR-385
+  claim: 'Measuring isoform structure on the two haplotypes of one person reaches effects that population
+    mapping cannot, because it does not depend on allele frequency: in that same cohort, allele-specific
+    transcript structure was almost as common as allele-specific expression, significant at p below 0.005
+    in a median of 5.6 per cent of 2,135 testable sites per individual against 6.5 per cent of 8,420 for
+    expression, and the two signals overlapped enough that those authors argue allelic expression is often
+    driven by transcript-structure variation.
+
+    '
+  topic: haplotypes - allele-specific transcript structure as a measurement QTL mapping cannot replace
+  source:
+    doc_id: PMC3918453
+    title: Transcriptome and genome sequencing uncovers functional variation in humans
+    authors: Lappalainen, T.; Sammeth, M.; Friedländer, M. R.; ‘t Hoen, P. A. C.; Monlong, J.; Rivas,
+      M. A.; Gonzàlez-Porta, M.; Kurbatova, N.; Griebel, T.; Ferreira, P. G.; Barann, M.; Wieland, T.;
+      Greger, L.; van Iterson, M.; Almlöf, J.; Ribeca, P.; Pulyakhina, I.; Esser, D.; Giger, T.; Tikhonov,
+      A.; Sultan, M.; Bertier, G.; MacArthur, D. G.; Lek, M.; Lizano, E.; Buermans, H. P. J.; Padioleau,
+      I.; Schwarzmayr, T.; Karlberg, O.; Ongen, H.; Kilpinen, H.; Beltran, S.; Gut, M.; Kahlem, K.; Amstislavskiy,
+      V.; Stegle, O.; Pirinen, M.; Montgomery, S. B.; Donnelly, P.; McCarthy, M. I.; Flicek, P.; Strom,
+      T. M.; Lehrach, H.; Schreiber, S.; Sudbrak, R.; Carracedo, Á.; Antonarakis, S. E.; Häsler, R.; Syvänen,
+      A. C.; van Ommen, G. J.; Brazma, A.; Meitinger, T.; Rosenstiel, P.; Guigó, R.; Gut, I. G.; Estivill,
+      X.; Dermitzakis, E. T.; The Geuvadis Consortium
+    journal: Nature
+    year: 2013
+    doi: 10.1038/nature12531
+    bibkey: lappalainen2013transcriptome
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L43
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3918453#L43
+    quote: 'with significant (p < 0.005) ASE and ASTS in a median of 6.5% and 5.6% sites (out of 8,420
+      and 2,135) per individual
+
+      '
+  confidence: high
+  note: 'tier: haplotype-resolved measurement of isoform structure in a population cohort. The two percentages
+    have different denominators, 8,420 testable sites for expression and 2,135 for transcript structure,
+    so the near-equality is between rates and not between counts. The method is an exonic read-distribution
+    test on short reads, not phased full-length molecules, so it detects that the two haplotypes differ
+    in structure without saying which transcripts they are, which is the gap the long-read work of VAR-379
+    and VAR-380 closes. That allelic expression is often driven by transcript-structure variation is those
+    authors'' interpretation of an overlap, not a measured direction of causation. The same lines report
+    that most such events are rare in the population, which is why population mapping misses them. Third
+    record on this document.
+
+    '

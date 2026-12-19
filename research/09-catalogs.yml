@@ -3295,8 +3295,8 @@ claims:
     at least one isoform annotation between Ensembl v96 of April 2019 and v109 of February 2023 and were expressed
     above a threshold of median unique counts above one and at least one count per million, the newly annotated
     isoforms together carried more than 25 per cent of the gene''s expression in all nine GTEx tissues examined
-    for 171 genes, 34.4 per cent of them, and more than 75 per cent for 50 genes, 10.1 per cent, which the
-    body text reports without saying in how many tissues.
+    for 171 genes, 34.4 per cent of the 497, and more than 75 per cent for 50 genes, 10.1 per cent of the 497,
+    which the body text reports without saying in how many tissues.
 
     '
   topic: stability between releases
@@ -3339,7 +3339,12 @@ claims:
 
     452 genes there against 497 here. The reanalysis provenance described above is now a claim at
 
-    CAT-422, and the counterfactual stays this project''s reading, as the sentence above says.'
+    CAT-422, and the counterfactual stays this project''s reading, as the sentence above says. Checked on 2026-12-18
+    against scripts/check_claim_arithmetic.py, which read the 34.4 per cent as a share of the 171. Document
+    line L41 states both shares against the 497, and both divisions close: 171 gives 34.406 per cent and 50
+    gives 10.060 per cent. So both figures were right and each share had drifted away from its denominator
+    inside the claim sentence. The claim now names the 497 beside each share; no figure changed and no other
+    wording changed.'
 - id: CAT-139
   claim: 'One locus shows how completely a release can change the picture: in Ensembl v109 the medically relevant
     gene DYM carries 20 annotated isoforms of which only two cleared the expression threshold, and the one
@@ -6776,7 +6781,19 @@ claims:
     of whether end differences count, and the authors say so themselves. Shares the cited line L52 with CAT-242,
     whose quote is on L53, and the cited line L15 with CAT-243, whose quote is on L54; this record''s quote
     is on L52 and overlaps neither, and the findings differ in all three cases. tier: effect of the classification
-    rule on a catalogue''s novel fraction'
+    rule on a catalogue''s novel fraction Checked on 2026-12-18 against scripts/check_claim_arithmetic.py,
+    which reported that 19,722 of 54,185 is 36.398 and not 36.5 per cent. All three figures stand in one parenthesis
+    on document line L52, so none of them was computed here and this record reproduces what that line prints.
+    Both the count and the total are corroborated: the three end-difference shares later on L52, 15.3, 11.0
+    and 4.9 per cent, each close against 19,722, and the Supplemental Table S10 dump opens its Total column
+    54185, 31235, 19722 beside labels for the transcript total, the novel set and the full splice matches,
+    where 19,722 full splice matches and 3,228 incomplete ones make up the 22,950 that the total leaves once
+    the novel set is taken out. So the slip is in the printed percentage rather than in a total stated over
+    a different set: 36.5 per cent at one decimal place would need a total between about 53,959 and 54,106,
+    or a count between about 19,751 and 19,804. That supplement was read from paperclip''s structured dump,
+    which prints column samples rather than rows, so pairing those values with those labels is this project''s
+    reading and is not a citable anchor; a within-document grep of the body for other five-figure totals returns
+    54,185 only, on L51 and L52. No chapter sentence may derive a count from the percentage.'
 - id: CAT-242
   claim: Run on the same renal carcinoma assembly, GffCompare put 15,099 models, 28.32 per cent, in its exact-intron-chain-match
     class and 21,635, 40.58 per cent, in its novel-multi-exon class, against the 19,722 of 54,185 transcripts,
@@ -6809,7 +6826,14 @@ claims:
     never gives; the counts are stated here instead. The same line reports that a third assembler, FLAIR, also
     left the majority of models novel, but gives no figure in the text. Shares the cited line L52 with CAT-241,
     whose quote is a different, non-overlapping span of it; this record''s quote is on L53. tier: effect of
-    the classification tool on a catalogue''s novel fraction'
+    the classification tool on a catalogue''s novel fraction Checked on 2026-12-18 against scripts/check_claim_arithmetic.py,
+    which reported that 19,722 of 54,185 is 36.398 and not 36.5 per cent. All three figures stand in one parenthesis
+    on document line L52, so none of them was computed here. Both the count and the total are corroborated,
+    on that line by the three end-difference shares and in the Supplemental Table S10 dump by a Total column
+    opening 54185, 31235, 19722, so the slip is in the printed percentage rather than in a total stated over
+    a different set; the full account is on CAT-241, which carries the same pair. The roughly 53,315 implied
+    by the GffCompare shares is a separate gap and is the one described above. The eight-point gap this claim
+    states holds either way: 8.18 points against the printed share and 8.08 against the division.'
 - id: CAT-243
   claim: 'Of the 26,834 novel isoforms that PCR-cDNA Nanopore reads mapped in those twelve renal carcinoma
     specimens, 14,544 were also mapped by direct-RNA sequencing of the same specimens and 13,336 by direct-RNA
