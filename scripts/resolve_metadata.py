@@ -12,6 +12,12 @@ back what it returns. It also reports every case where the recorded value
 disagreed with Crossref, so memory-sourced errors become visible rather than
 silently corrected.
 
+Crossref is not the authority for whose name is whose. With --write, a recorded
+byline whose first author disagrees with Crossref is kept and reported, never
+overwritten. All six disagreements on 2026-12-19 were publishers depositing
+given and family names swapped, so applying Crossref would have replaced six
+correct bylines with wrong ones.
+
 Usage:
     python3 scripts/resolve_metadata.py --check          # report only
     python3 scripts/resolve_metadata.py --write          # apply fixes
@@ -189,6 +195,7 @@ def main() -> int:
 
             true_auth, true_jour, true_year = fmt_authors(msg), journal(msg), year(msg)
 
+            mismatched = False
             if blank or placeheld:
                 print(f"  [fill] {cid}: {true_auth[:70]}  |  {true_jour}")
             else:
@@ -197,17 +204,35 @@ def main() -> int:
                 # A recorded "et al." list is a prefix of the full one, which is
                 # fine. Only a disagreement on who comes first is a real error.
                 if a_rec and a_true and a_rec[0] != a_true[0]:
+                    mismatched = True
                     print(f"  [MISMATCH] {cid}: first author recorded "
                           f"{a_rec[0]!r}, Crossref says {a_true[0]!r}")
                     n_mismatch += 1
 
             if args.write:
-                src["authors"] = true_auth
+                # Crossref is the authority for DOI metadata and is not the
+                # authority for whose name is whose. All six mismatches on
+                # 2026-12-19 were the publisher depositing given and family
+                # swapped: PeerJ gave Scott Roy as given "Scott", family
+                # "William Roy", and bioRxiv gave every one of ten authors
+                # reversed, so "McAndrew, E." would have been overwritten with
+                # "Eamon, M.". Overwriting a recorded byline on a mismatch
+                # therefore replaces a correct list with a wrong one, silently,
+                # across every record citing that document. A disagreement is a
+                # thing to report and have a person settle, never a thing to
+                # apply. Journal and year are not name-ordered and are still
+                # taken.
+                if mismatched:
+                    print(f"  [kept]  {cid}: recorded byline kept, Crossref "
+                          f"disagrees on the first author")
+                else:
+                    src["authors"] = true_auth
                 if true_jour:
                     src["journal"] = true_jour
                 if true_year:
                     src["year"] = true_year
-                src["metadata_source"] = "crossref"
+                src["metadata_source"] = ("crossref, byline not taken"
+                                          if mismatched else "crossref")
 
         if args.write:
             path.write_text(

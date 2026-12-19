@@ -57,8 +57,19 @@ SHARE_PARTS = [
     re.compile(r"(\d+(?:\.\d+)?)\s*per cent\s*,\s*([\d,]+)\s+of\s+([\d,]+)\s*[,.]"),
 ]
 # "60 <things> ... 64.5 per cent of them"
+# The count must be a count. Two shapes used to reach this group and were not
+# counts at all: the integer part of a decimal, where "25.7 per cent of them"
+# read as 25 against 7, and the low end of a range, where "81.3 to 81.6 per
+# cent of them" read as 81 against 81.6. Four of the six findings this script
+# reported on 2026-12-19 were one of those two, which is to say the script was
+# reporting its own parse rather than anything inside a claim. A lookahead
+# refuses both, and a third refuses a scaled figure: "28.2 per cent of 100
+# million uniquely mapping reads" read 100 as the denominator of 28.2, where
+# the 100 million is a read budget and the real denominator is 3,322 genes.
 SHARE_OF_THEM = re.compile(
-    r"\b([\d,]{2,})\b(?:(?!\bper cent\b).){0,400}?"
+    r"\b([\d,]{2,})\b(?!\.\d)(?!\s*(?:to|-|\u2013|\u2014)\s*\d)"
+    r"(?!\s*(?:million|billion|thousand|M\b|k\b))"
+    r"(?:(?!\bper cent\b).){0,400}?"
     r"(\d+(?:\.\d+)?)\s*per cent of them", re.S)
 # "517 cases split between" ... "of 292" ... "of 237"
 TOTAL_SPLIT = re.compile(

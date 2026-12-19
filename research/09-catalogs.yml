@@ -6826,7 +6826,7 @@ claims:
     text_access: full_text
     lines: L15,L52
     anchor: https://paperclip.gxl.ai/citations/papers/PMC11610457#L15,L52
-    quote: Under a broader classification criterion, these isoforms could be considered as putative novel transcripts
+    quote: the most prominent class of assembled transcripts were FSM (36.5%, n = 19,722 out of a total 54,185)
   confidence: high
   note: 'The reference used for alignment and for the full-length fraction is Ensembl release 105 on GRCh38,
     stated at document L32. The assembly is StringTie2 on PCR-cDNA Nanopore reads; the paper reports no per-transcript
@@ -6851,7 +6851,33 @@ claims:
 
     Shared anchor declared 2026-12-18: PMC11610457 L52 now carries a third record, CAT-641, which states that
     the full-splice-match share is the only one on these two lines given a set size. CAT-641''s span is on
-    L53, at the novel-class clause, so it overlaps neither this record''s quote nor CAT-242''s.'
+    L53, at the novel-class clause, so it overlaps neither this record''s quote nor CAT-242''s.
+
+
+    ARITHMETIC PASS 2026-12-19, second reading. The verdict of the first reading stands and is now scoped by
+    a wider search, and every division below was computed in this pass rather than carried from the sentences
+    above. Document line L52 was dumped whole to a file and read there. It prints the share inside one parenthesis
+    with both counts beside it, and that span is what this record now stores as its quote, sliced from the
+    dump; the quote was moved there from the broader-criterion sentence, which sits later in the same cited
+    line L52 and still funds the closing clause of this claim, so that clause keeps its line and loses its
+    stored span. The end-difference figures were re-derived from the three counts the same line prints beside
+    them, 3,010, 2,170 and 962, which against 19,722 give 15.26, 11.00 and 4.88 per cent and so round to the
+    15.3, 11.0 and 4.9 this claim carries. The division at issue gives 36.3975 per cent, and at one decimal
+    place a printed 36.5 would need a total between 53,959 and 54,107 against this count, or a count between
+    19,751 and 19,804 against this total. The first reading looked for such a total with a comma pattern, which
+    this very line defeats by printing 3010 and 2170 without commas, so the search was re-run over content.lines
+    for every five-figure number from 53,000 to 54,999 in both forms. It returns 54,185 twice, in the Figure
+    4 legend at L51 and in the body at L52, and three reference-list entries at L122, L160 and L163 whose matches
+    are parts of PubMed identifiers; all five lines were read whole. Nothing in the required window is in content.lines,
+    the supplements were not searched, and the finding is therefore that the relation does not close in the
+    paper itself rather than that a total was stated over a different set. Chapter 9 publishes no figure derived
+    from it: a search of the chapters for 36.4, 19,778, 54,033 and 53,315 returns one 36.4 in chapter 8, on
+    an unrelated source, and nothing else. The chapter sentence prints the paper''s own share and says that
+    the two counts do not divide to it. No figure draws on this source, which was checked by searching the
+    figure sources and walkthroughs for this bibkey and for this record''s id rather than the SVGs, whose text
+    is stored as glyph references and cannot be searched for a label. Supplemental Table S10 was not reopened
+    in this pass, so the sentence above that rests on it is the first reading''s. No field of this record is
+    changed beyond this note and the quote.'
 - id: CAT-242
   claim: Run on the same renal carcinoma assembly, GffCompare put 15,099 models, 28.32 per cent, in its exact-intron-chain-match
     class and 21,635, 40.58 per cent, in its novel-multi-exon class, against the 19,722 of 54,185 transcripts,
@@ -6899,7 +6925,19 @@ claims:
     quote and overlapping neither it nor CAT-241''s. CAT-641 carries only the half that is a fact about the
     document, that one share has a stated total and the other classes have none; the roughly 870-model gap
     described above stays this project''s arithmetic and lead 75''s ruling that it cannot be given a figure
-    stands.'
+    stands.
+
+
+    ARITHMETIC PASS 2026-12-19, second reading. L52 and L53 were dumped whole to a file and read there. L52
+    prints the full-splice-match share in one parenthesis with both of its counts, and L53 prints both GffCompare
+    classes with theirs, so every figure this claim states was confirmed on a line read whole. On the pair
+    the checker reports, the verdict is that the relation does not close in the paper itself: re-run over content.lines
+    without the comma pattern of the first reading, a search for every five-figure number from 53,000 to 54,999
+    found no total in the window a printed 36.5 per cent would need, which this pass computes as 53,959 to
+    54,107 against a count of 19,722. CAT-241 carries the full account and now stores that parenthesis as its
+    quote. This record cannot also store it without duplicating CAT-241''s span, so the figures it repeats
+    as a comparator stay anchored through that record and its own quote stays on its own finding. No field
+    of this record is changed beyond this note.'
 - id: CAT-243
   claim: 'Of the 26,834 novel isoforms that PCR-cDNA Nanopore reads mapped in those twelve renal carcinoma
     specimens, 14,544 were also mapped by direct-RNA sequencing of the same specimens and 13,336 by direct-RNA
@@ -17573,7 +17611,25 @@ claims:
     and must not be added to them. Note kinds: kind 1 — every percentage here is printed in the source, and
     the two sets of percentages have different denominators, the second set being of genes unique to each catalogue,
     whose counts the line does not give. Kind 2 — these overlap the counts in CAT-561 and must not be added
-    to them. Kind 3 — none.'
+    to them. Kind 3 — none.
+
+
+    ARITHMETIC PASS 2026-12-19: check_claim_arithmetic.py reports 7.0 per cent of 25 as a share no whole number
+    gives, and there is no such relation in this record. Its share-of-a-count pattern splits the printed 25.7
+    per cent at the decimal point and reads the 25 as a count of things and the 7 as a percentage of that count;
+    the regex groups were printed in this pass to confirm it. The artefact on TECH-210 and TECH-263 is a neighbouring
+    one rather than the same one, because there the pattern takes the integer part of a range''s low end as
+    the count and the range''s high end as the percentage, while here both halves come out of one number. Document
+    line L48 was dumped whole to a file and read there in this pass. It prints the first two shares in parentheses
+    and gives the three unique-catalogue proportions as a figure above 40 per cent, as three quarters and as
+    more than a third, with no count beside any of the five, which is why this claim names no denominator for
+    the last three. The first two have one, and the counts CAT-561 states from L47, read whole in the same
+    pass, are consistent with them: 669 and 484 out of 2,603 give 25.70 and 18.59 per cent. That pairing is
+    this pass''s arithmetic on three figures the source prints separately, in the way VAR-427''s note marks
+    its own, and neither L47 nor L48 draws the connection, so it is a kind 3 note and the chapter may not put
+    it behind a citation. What the chapter may print is either share with the disputed set named as its denominator,
+    which is how the source states it and how the claim states it. So the relation closes in the source, and
+    the checker''s finding is an artefact of its pattern.'
 - id: CAT-563
   claim: 'One of the three catalogues is not a gene catalogue at all, and that alone generates disagreement.
     That group reports that because UniProtKB is built on proteins rather than genes it produced the most obvious
@@ -19557,7 +19613,15 @@ claims:
     L52 with CAT-241, whose quote is the broader-criterion sentence late in that line, and with CAT-242, whose
     quote is on L53 at the known-class clause; this record''s span is the novel-class clause earlier in L53
     and overlaps neither, and the three findings differ. tier: whether the paper states the denominator each
-    reported share was taken over'
+    reported share was taken over
+
+
+    SHARED ANCHOR UPDATED 2026-12-19: CAT-241''s stored span on L52 is now the full-splice-match parenthesis
+    early in that line rather than the broader-criterion sentence late in it, so the sentence above describing
+    CAT-241''s quote is superseded on that point. The span is still on L52, it overlaps neither this record''s
+    span on L53 nor CAT-242''s, and the three findings still differ. Checked in this pass across every record
+    in the research files whose source is this document: six records cite it, and no other stored quote overlaps
+    the new span. No field of this record is changed beyond this note.'
 - id: CAT-642
   claim: 'The three-way transcript comparison this chapter opens with was published by the project behind one
     of the three sets. That paper''s abstract opens by setting out what the GENCODE consortium is trying to
