@@ -1,0 +1,55 @@
+area: arithmetic triage, technology arc records
+researcher: arithmetic-triage-pass 2026-12-18
+date: '2026-12-18'
+corpus: paperclip 0.9.18, read 2026-12-18
+note: 'Findings of scripts/check_claim_arithmetic.py triaged on 2026-12-18, seven records across three chapters.
+  PATCHES, NOT REPLACEMENTS: every entry carries id plus only the fields that change and no source or evidence
+  key, so merge_blocks.py patches those keys and leaves source, evidence, lines, anchor and the stored quote
+  untouched. No stored quote was altered and no line range was widened anywhere in this pass. Each note value
+  is the base file''s note loaded verbatim with sentences appended inline, whitespace collapsed, so the merge''s
+  verbatim-containment test holds, no earlier correction or tier string is dropped and no hard newline enters
+  a flowed scalar. Four claims are amended, VAR-371, VAR-427, NEU-275 and NEU-306, and three records are noted
+  only. Every amended claim was re-read against the cited line dumped whole in this pass, word-diffed against
+  the base text with difflib, and shingled at six and eight words against the dumped lines and against the
+  record''s own stored quote, together with every appended note. The report for this pass is research/reviews/ch10/records/ARITHMETIC-2026-12-18.md
+  and covers all three chapters. No chapter file was changed; where the prose prints a figure this pass questions,
+  the report gives the chapter and the line, which is deliberately not recorded in the notes, since a line
+  number goes stale at the next prose edit.'
+claims:
+- id: TECH-210
+  note: 'tier: none of the three tiers applies; this is a measurement or method record, not an isoform case,
+    and none of the three tier phrases in the brief fits it. Abstract-only; authors and journal are RESOLVE_FROM_DOI.
+    This is the published comparison between EST-era resources that the chapter needs, and the two caveats
+    are both important. The numbers come from the authors of the competing method, so the comparison is interested;
+    and the abstract gives no definition of ''specificity''. The reading that it is measured against the reference
+    set of known patterns, so that a predicted pattern absent from that set counts as a false positive even
+    if real and 5.9 per cent is therefore a lower bound on precision, is this record''s own inference and is
+    not stated anywhere in the source, which is why it has been taken out of the claim. The abstract states
+    that the same approach also outperformed ASD, SpliceNest and the ClusterMerge software, without giving
+    their individual figures. The mechanism of their fix is the item 4 answer: per-exon and per-intron support,
+    because an erroneous sequence is usually inconsistent with the others at the locus. Corrected 2026-11-23
+    against a records review: the plural ''databases ... they failed'' is scoped to ECgene, which is the only
+    resource with figures, and the specificity definition is moved out of the claim because it is not in the
+    source. ARITHMETIC PASS 2026-12-18: check_claim_arithmetic.py reports 81.6 per cent of 81 as a share no
+    whole number gives, and there is no such relation in this record: the cited line prints a range, 81.3 to
+    81.6 per cent, and the checker''s share-of-a-count pattern takes the 81 of 81.3 as a count and the 81.6
+    beside it as a percentage of that count. The line was re-read whole in this pass and carries the range,
+    the 5.9 per cent specificity and the competing method''s 38.9 and 84.9 per cent in the order the claim
+    states them. The same artefact fires on TECH-263, whose claim prints a range of 60.3 to 89.3. No field
+    of this record is changed beyond these sentences.'
+- id: TECH-263
+  note: 'tier: method assessment. The four programmes are GSNAP, GSTRUCT, MapSplice and STAR. Simulation 1
+    carried 20 per cent of signal from novel isoforms, substitutions at 0.001 per base pair and indels at 0.0005
+    (L73); simulation 2 was harsher, and the methods L44 names as losing performance on it are MapSplice, PASS
+    and TopHat, not these four. Corrected 2026-11-23 against a records review: the note no longer says the
+    same four programs degraded on the second simulation, which names a different set. ARITHMETIC PASS 2026-12-18:
+    check_claim_arithmetic.py reports 89.3 per cent of 60 as a share no whole number gives, and there is no
+    such relation in this record: the cited line prints a range, 60.3 to 89.3 per cent of spliced reads from
+    the first simulation, and the checker''s share-of-a-count pattern takes the 60 of 60.3 as a count and the
+    89.3 beside it as a percentage of that count. The line was re-read whole in this pass and carries both
+    ranges the claim states, 96.3 to 98.4 per cent placed at the correct locus and 60.3 to 89.3 per cent with
+    every base aligned correctly. The same artefact fires on TECH-210, whose claim prints a range of 81.3 to
+    81.6. Separately, check_claim_digits.py reports this claim''s 80 and 76 as absent from the cited line,
+    which is a lines question for a records pass and not an arithmetic one: within-document search puts a 76-nucleotide
+    read length at L33 and L56 and found no match for 80 million on the patterns tried. No field of this record
+    is changed beyond these sentences.'

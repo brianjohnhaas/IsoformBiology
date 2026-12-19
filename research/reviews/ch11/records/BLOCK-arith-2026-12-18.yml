@@ -1,0 +1,28 @@
+# Patch block: arithmetic triage of 2026-12-18 (chapter 11).
+# PRO-377 only. The record carries only the fields that change and no source or
+# evidence key, so merge_blocks.py applies it as a patch.
+# Report: research/reviews/ch09/records/ARITHMETIC-2026-12-18.md
+claims:
+- id: PRO-377
+  claim: 'Those single-codon differences are mostly regulated rather than incidental: within the protein-coding
+    regions of human genes, more than 2,000 NAGNAG events were found whose two isoforms were both expressed
+    at 5 per cent or more in at least one of 16 tissues; 73 per cent of those events showed evidence of
+    tissue-specific regulation, and about 42 per cent were strongly regulated, meaning the isoform ratio
+    moved by at least 25 percentage points between tissues.'
+  note: 'tier: tissue-resolved RNA-seq quantification of individual single-codon splicing
+
+    events. The 5 per cent expression floor is part of the denominator and so is the
+
+    requirement that both isoforms be seen. The 25 points is absolute, not relative, which
+
+    those authors state explicitly on this line; 10 per cent to 35 per cent counts as 25.
+
+    Shares its line range with PRO-376, quoting a different span of L17 and stating a
+
+    different finding; the 16 tissues and the sequencing depth are on L13. Claim restated 2026-11-23 to
+    remove an 8-word span shared with its own audit quote; content unchanged. Checked on 2026-12-18 against
+    scripts/check_claim_arithmetic.py, which read the 73 per cent as a share of the 16 tissues. Document
+    line L17 states it as a share of the NAGNAG events counted in the sentence before it, so the figure
+    was right and the pronoun in the claim had come to sit beside the tissue count. The claim now names
+    the events; no figure changed and no other wording changed. Neither percentage can yield a count,
+    because the base those authors state is a lower bound of more than 2,000 events rather than a total.'

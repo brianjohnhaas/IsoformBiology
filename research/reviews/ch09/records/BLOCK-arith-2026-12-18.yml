@@ -1,0 +1,83 @@
+# Patch block: arithmetic triage of 2026-12-18 (chapter 9).
+# Three of the five findings assigned to this pass are in this file. Each record
+# below carries only the fields that change and no source or evidence key, so
+# merge_blocks.py applies it as a patch and leaves the rest of the record alone.
+# Report: research/reviews/ch09/records/ARITHMETIC-2026-12-18.md
+claims:
+- id: CAT-138
+  claim: 'Release churn is not confined to models nobody uses: of 497 medically relevant genes that gained
+    at least one isoform annotation between Ensembl v96 of April 2019 and v109 of February 2023 and were
+    expressed above a threshold of median unique counts above one and at least one count per million,
+    the newly annotated isoforms together carried more than 25 per cent of the gene''s expression in all
+    nine GTEx tissues examined for 171 genes, 34.4 per cent of the 497, and more than 75 per cent for
+    50 genes, 10.1 per cent of the 497, which the body text reports without saying in how many tissues.
+
+    '
+  note: 'Lines widened 2026-12-04 to L39, which names both releases with their months and states the expression
+    threshold; neither was on the cited line. The tissue scope for the 50-gene figure is a separate matter:
+    it exists only in the Fig. 3c legend, which research/SCHEMA.md no longer allows as a sole anchor,
+    so the claim now reports that figure as the body states it and says the body leaves it unscoped. The
+    body does scope the analogous figure for the new-coding-sequence set to at least one tissue, which
+    is why the legend''s reading is probably right; it is not citable from the body for this set. The
+    clearest available measure of what four years of annotation change does to anything built on the previous
+    release, though the inference that a 2019-annotation quantification would have assigned those reads
+    elsewhere is the book''s own and is not stated by those authors. The denominator is medically relevant
+    genes with at least one isoform annotated in that window and expression above the stated threshold,
+    not all genes. The same line reports 184 of 452 genes, 40.7 per cent, for isoforms carrying new protein-coding
+    sequence. The expression data are the 88-sample GTEx long-read set reprocessed by those authors, of
+    which 58 samples across nine tissues were used. tier: quantification of newly annotated isoforms against
+    an earlier release of the same annotation. Amended on 2026-12-04 by the promotion pass. The
+
+    new-coding-sequence figures described above are now a claim at CAT-428, which shares the L41 half
+    of
+
+    this anchor: that record''s quote is later in the line than this record''s and the denominators differ,
+
+    452 genes there against 497 here. The reanalysis provenance described above is now a claim at
+
+    CAT-422, and the counterfactual stays this project''s reading, as the sentence above says. Checked
+    on 2026-12-18 against scripts/check_claim_arithmetic.py, which read the 34.4 per cent as a share of
+    the 171. Document line L41 states both shares against the 497, and both divisions close: 171 gives
+    34.406 per cent and 50 gives 10.060 per cent. So both figures were right and each share had drifted
+    away from its denominator inside the claim sentence. The claim now names the 497 beside each share;
+    no figure changed and no other wording changed.'
+- id: CAT-241
+  note: 'The reference used for alignment and for the full-length fraction is Ensembl release 105 on GRCh38,
+    stated at document L32. The assembly is StringTie2 on PCR-cDNA Nanopore reads; the paper reports no
+    per-transcript expression threshold for this count. The point for this chapter is that the known fraction
+    here is a function of whether end differences count, and the authors say so themselves. Shares the
+    cited line L52 with CAT-242, whose quote is on L53, and the cited line L15 with CAT-243, whose quote
+    is on L54; this record''s quote is on L52 and overlaps neither, and the findings differ in all three
+    cases. tier: effect of the classification rule on a catalogue''s novel fraction Checked on 2026-12-18
+    against scripts/check_claim_arithmetic.py, which reported that 19,722 of 54,185 is 36.398 and not
+    36.5 per cent. All three figures stand in one parenthesis on document line L52, so none of them was
+    computed here and this record reproduces what that line prints. Both the count and the total are corroborated:
+    the three end-difference shares later on L52, 15.3, 11.0 and 4.9 per cent, each close against 19,722,
+    and the Supplemental Table S10 dump opens its Total column 54185, 31235, 19722 beside labels for the
+    transcript total, the novel set and the full splice matches, where 19,722 full splice matches and
+    3,228 incomplete ones make up the 22,950 that the total leaves once the novel set is taken out. So
+    the slip is in the printed percentage rather than in a total stated over a different set: 36.5 per
+    cent at one decimal place would need a total between about 53,959 and 54,106, or a count between about
+    19,751 and 19,804. That supplement was read from paperclip''s structured dump, which prints column
+    samples rather than rows, so pairing those values with those labels is this project''s reading and
+    is not a citable anchor; a within-document grep of the body for other five-figure totals returns 54,185
+    only, on L51 and L52. No chapter sentence may derive a count from the percentage.'
+- id: CAT-242
+  note: 'Both classifications are against the same Ensembl release 105 annotation and the same assembly,
+    so the difference is the tool''s class definitions, not the data or the release. The denominators
+    do not match, though: SQANTI3''s share is explicitly out of 54,185, while each GffCompare count and
+    its share imply a total near 53,315, and the paper treats both as classifications of one StringTie2
+    assembly without accounting for the roughly 870-model gap. This claim previously attached the GffCompare
+    shares to the 54,185 assembly, which invites a chapter sentence that takes 28.32 per cent of that
+    total and prints a number the paper never gives; the counts are stated here instead. The same line
+    reports that a third assembler, FLAIR, also left the majority of models novel, but gives no figure
+    in the text. Shares the cited line L52 with CAT-241, whose quote is a different, non-overlapping span
+    of it; this record''s quote is on L53. tier: effect of the classification tool on a catalogue''s novel
+    fraction Checked on 2026-12-18 against scripts/check_claim_arithmetic.py, which reported that 19,722
+    of 54,185 is 36.398 and not 36.5 per cent. All three figures stand in one parenthesis on document
+    line L52, so none of them was computed here. Both the count and the total are corroborated, on that
+    line by the three end-difference shares and in the Supplemental Table S10 dump by a Total column opening
+    54185, 31235, 19722, so the slip is in the printed percentage rather than in a total stated over a
+    different set; the full account is on CAT-241, which carries the same pair. The roughly 53,315 implied
+    by the GffCompare shares is a separate gap and is the one described above. The eight-point gap this
+    claim states holds either way: 8.18 points against the printed share and 8.08 against the division.'
