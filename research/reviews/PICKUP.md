@@ -1,137 +1,122 @@
 # Where to pick up
 
-Current as of 2026-12-13, early hours. The book's measured state is in
-`research/reviews/LEDGER.md`; this file is what is open.
+Current as of 2026-12-18, evening. The book's measured state is in
+`research/reviews/LEDGER.md`; this file is what is open. Both were rebuilt from
+the repository on 2026-12-18 because the previous pair had drifted: they
+disagreed with each other about whether chapters 2 and 13 had been reviewed,
+said seven chapters carried a stale "not yet reviewed" callout when one did,
+gave record counts low by 41, and put the sources with unresolved metadata at
+four when there are 23. **Check an item here against the repo before acting on
+it.** Every number below says how it was measured.
 
-**Work is on hold until 2026-12-20.** Nothing is half-finished: the tree is
-clean, all 11 gates pass, and everything is pushed. The first item below is the
-first thing to do when it resumes.
+## Settled on 2026-12-18, no longer open
 
-## The chapter 2 merge: everything it needs is now decided
-
-`research/drafts/ch02-animal-tree-2026-12-12.qmd` (39 records, 166 sentences)
-and `research/drafts/ch02-worked-cases-2026-12-12.qmd` (31 records, 173
-sentences) cover all seventy of chapter 2's uncited records. **They are not
-merged, and the reason is time rather than readiness.** Merging them takes the
-chapter from 8,463 words to about 18,900, which is the largest single change the
-book has had, and it was ready at 21:00 on a day that stops at 23:40. Landing
-that without an audit is the mistake this project keeps writing down.
-
-Everything the merge needs has been settled, so it is now a mechanical job:
-
-1. **Records.** Reviewed against their sources, 34 amended, then corrected: 21
-   records amended, 12 at the claim, 3 new (`ANM-115` cephalopod independence,
-   `ANM-116` a methodological caveat, `ANM-117` the chapter 2 against chapter 3
-   class-balance difference). `verify_claims.py` on the file is clean at 213.
-2. **Drafts against the corrected records.** `ch02/drafts-recheck-2026-12-12.md`
-   names 14 sentences that were wrong and 2 understated, each with a replacement
-   written from the claim. A corrections pass has applied them; see
-   `ch02/drafts-corrected-2026-12-12.md` for what it did and where it departed.
-3. **The opening.** Keep the phenotype test; it is not stranded. Seven of the
-   worked-cases records do tie an isoform difference to a phenotype, and an
-   eighth does at gene level. What fails is the claim that the test is the
-   inclusion rule, which 62 of the 70 contradict, so add a clause for the two
-   other kinds of evidence: surveys of how much of this biology exists across
-   the tree, and measurements that stop short of the tie. The paired sentence is
-   at `chapters/02-animals.qmd:961`, **not `:889` as both drafts say**, and
-   narrowing it to "the worked cases" is still too strong.
-4. **Landing order, and a third collision neither draft saw.** Both drafts
-   target the same gap in `#sec-sexdet-fly`: the worked-cases draft puts four
-   `###` sections there and the tree draft a new `##`. **The `###` sections must
-   land first**, or they end up underneath the `##`. In the closing paragraph the
-   worked-cases draft's stated order and its named phrase change are both right,
-   and the phrase change is necessary rather than optional; keep the tree
-   opener's second clause. **Every chapter line number in both drafts is stale.**
-5. **The callout's `NN` is forty-two**, of 114 cited sources, and the preprint
-   count becomes five. One of the three preprints already in the chapter is a
-   clustered-protocadherin source, so the callout's "several Dscam1 records"
-   already mis-describes it.
-6. **Style.** The chapter sits near the 19.0 mean with little headroom and the
-   drafts are 339 sentences. Expect the style gate to fight; the drafts were
-   written short on purpose, at 17.5 and 16.4 mean.
-
-Two things the merge must not do. The tree draft's 23-species figures at about
-`:103-106` are correctly scoped and must be left alone; it is the restatement
-further down that drops the floor scope. And the chapter may not say how many of
-the 65 species are animals, in either direction: no line gives a subtotal, 23 is
-a floor-restricted set, and the claim that the paper does not state it rests on
-a grep nobody has re-run.
+- **The chapter 2 merge landed.** 8,685 words to 14,656, commit `d26bbff`. All
+  seventy records that cited nowhere are now cited; `uncited_records.py` reports
+  `02-animals.yml` clean at 213. Five sentences the merge made false were
+  repaired, and the callout's two placeholder counts were measured rather than
+  guessed at forty-two of 114 and five.
+- **Chapter 5's disclosure names the director as an author of both methods.**
+  Asked of the user three times and answered on 12-18. Narrowing it back to one
+  method is no longer an option on the table.
+- **`TECH-123`'s note no longer calls its pair an independent replication.** The
+  substrates differ, so neither experiment tests the other. Chapter 4's prose
+  was already correct, which the previous version of this file had wrong.
 
 ## Open, in order
 
-1. **Chapter 2 against chapter 3, a live contradiction.** `ANM-037` has intron
-   retention commoner than cassette exons in all but one of 65 eukaryotes,
-   animals included. Chapter 3's `#sec-class-balance` has cassette exons much
-   more frequent in its 13 animals. Two surveys, opposite orderings for the same
-   clade. SCHEMA requires a record stating that the two surveys' inclusion rules
-   differ before the counts may sit side by side. The records review was asked
-   to settle what the lines support.
+1. **Whatever the chapter 2 close read and merge audit return.** Both were
+   dispatched against the merged chapter on 12-18. 5,971 words of it had never
+   been read in place by anyone when they started. The close read is the first
+   that chapter has ever had.
 
-2. **Chapter 2's severity-2 and -3 findings**, in `ch02/prose/HANDBACK.md`.
+2. **The 51 records whose source no chapter cites.** Chapter 7's 34 are
+   scattered singletons, chapter 12's four are one unbroken run on a single
+   source, and chapters 3, 6 and 8 hold the rest. A run is a writing job and
+   singletons are a triage job. Triage of all 51 was dispatched 12-18.
+
+3. **Twelve arithmetic relations inside claims that do not close**, from
+   `check_claim_arithmetic.py`. Chapters 9 and 10 print five of those numbers in
+   the prose, which makes those five the urgent ones. `VAR-427` is the worst
+   shape: a total of 517 split into 292 and 237, which sum to 529. Verification
+   against the sources was dispatched 12-18.
+
+4. **The register of records owed by the 12-12 reviews.** Perhaps eighty
+   findings across chapters 5 and 7 to 13 are of the shape "the prose states
+   something no record supports". They exist only inside review reports, so each
+   one vanishes when its session ends. A register was dispatched 12-18, and it
+   must mark each item open or closed, because several were closed the same day
+   they were raised.
+
+5. **23 sources whose `authors` or `journal` is the literal
+   `RESOLVE_FROM_DOI`.** This blocks byline work, which is the method this book
+   uses to decide whether two results are independent: a source with a
+   placeholder author list cannot be compared with anything. Chapter 3 holds ten
+   of them and chapter 2 four. `scripts/resolve_metadata.py --check` was run
+   12-18; it queries Crossref with a User-Agent carrying no name, address or URL,
+   which was audited that day and is clean.
+
+6. **`scripts/merge_blocks.py` has two defects**, and parallel record passes
+   will meet both. A merge run against copies in a scratch directory rewrites
+   the repository's real `references.bib`, because `build_bib.py` resolves paths
+   from the script's own location. And the shared-anchor report misses a pair
+   when one side writes `L55-L55` where the other writes `L55`. A fix was
+   dispatched 12-18.
+
+7. **Chapter 2's severity-2 and -3 findings**, in `ch02/prose/HANDBACK.md`.
    Severity 1 is repaired. Still open: two reviews cited for primary findings at
    five sites, with `holzmann2011fgfrigiiisplicing` the worse of the two; a
    byline overlap behind the Bcl-x disagreement that no record carries; and
    fifteen dropped qualifiers.
 
-3. **Chapter 12's severity-2 list**, in `ch12/prose/HANDBACK.md`. Severity 1 is
-   repaired. The chapter's own records pass was dispatched for the Sheynkman
-   laboratory overlap, the morpholino control, the two instrument models and the
-   PD-L1v178 bound.
+8. **Chapter 12's severity-2 list**, in `ch12/prose/HANDBACK.md`.
 
-4. **Chapter 5's section 2 and section 4.** Section 3's promotion pass has
-   landed as `LR-129` to `LR-146`; section 4 is a table of every platform figure
-   with whether it carries a date and a chemistry, and eight carry neither.
+9. **Chapter 5's section 2 and section 4.** Section 3's promotion pass landed as
+   `LR-129` to `LR-146`. Section 4 is a table of every platform figure with
+   whether it carries a date and a chemistry, and eight carry neither.
 
-5. **TECH-123 needs narrowing.** It still calls its pair "an independent
-   replication", wording a review removed from `TECH-125` in November and never
-   carried across. Chapter 4's "An independent group reached the same
-   conclusion" matches the surviving wording, so the prose is waiting on the
-   record.
+10. **Chapter 2 against chapter 3 on event-class balance.** `ANM-117` now
+    exists and states the relation: the later survey cites the earlier one as an
+    instance of the evidence type its own detection explanation is about, so the
+    two are not independent measurements of one quantity. What is still owed is
+    the chapter-3 side — a reciprocal note on `PFO-427` and a record for the
+    expressed-sequence half, which belongs in
+    `research/03-plants-fungi-other.yml`. Neither chapter may say the other is
+    wrong and neither may average them.
 
-6. **Chapters 2 and 13 have never had a records-against-sources review**, and
-   chapter 13 has never had a prose review at all.
+11. **`research/ALLOCATION.md` has no row for the dung-beetle version split**,
+    confirmed by grep on 12-18 for the bibkey, the author name and the
+    preprint's doc id. `ANM-088`'s note claims the arrangement is the one that
+    file records. Either the row was never written or it is under a name nobody
+    has guessed. Chapter 2 states the split in its own voice meanwhile.
 
-7. **Figures, restated because the old note was wrong.** `figures/WANTED.md`
-   asked for two figures that had already been drawn, and this list repeated a
-   claim that four chapter 1 figures were owed. Checked: chapter 1 has no
-   dangling figure reference and carries exactly one figure, in 19,913 words,
-   which is the real opportunity. The book has fifteen figures against 544
-   `figure_idea` fields, so there is no list worth keeping; draw one where the
-   prose has a comparison a reader cannot hold in mind.
+12. **Fourteen proposed rows for chapter 13**, from `accounting_candidates.py`.
+    The tool over-reports on purpose: last time a reviewer rejected all fourteen
+    and found two the tool had missed.
 
-8. Longstanding: three glossary terms await sign-off; the fable-model read of
-   the whole book last of all, with `Agent` and `model: "fable"` on a fresh
-   subagent type and not a fork.
+13. **Figures.** Fifteen in 186,872 words, against 544 `figure_idea` fields, so
+    there is no list worth keeping. Chapter 1 carries one figure in 20,094
+    words. Draw one where the prose has a comparison a reader cannot hold in
+    mind, and remember that `check_fig_text.py` checks words against claims and
+    cannot check what the words assemble into: a figure in chapter 1 passed it
+    three times while misleading three different ways.
 
-## One question for the user, asked three times and still open
+14. **Three glossary terms await a reader's sign-off**, which the glossary says
+    itself at `chapters/99-glossary.qmd:17`. The glossary has had no prose
+    review and no close read.
 
-Chapter 5 now discloses that the book's director is an author of **two** of the
-methods it describes, not one, because a disclosure naming one of two reads as
-partial and the research file's own lead says so in those words. The callout
-keeps the distinction the records insist on: what this project records is that
-its director is an author of the long-read framework, and what the two author
-lists establish is that they carry the same name.
+15. **One heading level.** `## Why a spliced-out segment changes stiffness` in
+    chapter 2 is a `##` sitting under the titin section and reads as a sibling
+    of it. It predates the merge.
 
-**What is still the user's call is whether to say it plainly** rather than as a
-shared name string. Stating it plainly rests on this project's own record of who
-directs it, not on anything a document shows. Narrowing it back to one method is
-the other option, and `ALLOCATION.md` as written instructs one disclosure for
-one method.
+## Reviews in the repository
 
-## Reviews now in the repository
+Twelve chapters have a `fable-read-2026-12-12.md`; chapter 2's is dated 12-18.
+Every chapter has a prose review. Chapters 7 and 8 have four and five readers'
+reports each, chapters 9, 10 and 11 have whole directories. Chapter 13 has both.
 
-| chapter | report |
-|---|---|
-| 01 | `ch01/prose/HANDBACK.md`, plus `ch01/disclosures-audit-2026-12-12.md` |
-| 02 | `ch02/prose/HANDBACK.md` — first ever, 36 findings |
-| 04 | `ch04/prose/HANDBACK.md`, plus `bylines/PASS-04-2026-12-12.md` |
-| 05 | `ch05/prose/HANDBACK.md`, plus `ch05/promotions/PASS-2026-12-12.md` |
-| 06 | `ch06/prose-HANDBACK.md` |
-| 10 | `ch10/prose/HANDBACK.md` |
-| 11 | `ch11/prose/HANDBACK.md`, plus `ch11/secondread/` |
-| 12 | `ch12/prose/HANDBACK.md` — first ever, 36 findings |
-| 03, 07, 08, 09 | their own directories |
-
-Chapter 13 has none. Repair from the hand-back, never from a summary: a
-hand-back quotes both sides of every finding and gives the site, and a summary
-of one has produced a wrong repair on this project more than once.
+**Repair from the hand-back, never from a summary.** A hand-back quotes both
+sides of every finding and gives the site; a summary of one has produced a wrong
+repair on this project more than once. The three reports that corrected
+*themselves* on 12-12 are the reason this instruction is in capitals nowhere
+else.

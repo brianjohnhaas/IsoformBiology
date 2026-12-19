@@ -1,110 +1,103 @@
 # Book state, measured from the repo
 
-Rebuilt 2026-12-12, evening, from `scripts/wordcount.py chapters/*.qmd` and the
-record files. Not from any plan or summary. Run `wordcount.py` with explicit
-paths: bare, it reports zero files.
+Rebuilt 2026-12-18 from `scripts/wordcount.py chapters/*.qmd index.qmd`, a record
+count over `research/*.yml`, `scripts/uncited_records.py`, and a listing of
+`research/reviews/`. Not from any plan, summary or earlier copy of this file.
+Three of the four conclusions in the first version of this file came from a plan
+file rather than the repository and all three were wrong, which is why the
+provenance of every number here is stated. Run `wordcount.py` with explicit
+paths: bare, it reports zero files, and it excludes table rows by design.
 
-| Chapter | Words | Records | Prose review | Records review |
-|---|---|---|---|---|
-| 01 foundations | 19,913 | 288 | `ch01/prose` + evening audit | 268 of 288 |
-| 02 animals | 7,662 | 195 | `ch02/prose` | 125 of 195, dispatched |
-| 03 plants, fungi, protists | 15,352 | 336 | `ch03` | yes |
-| 04 technology arc | 10,203 | 242 | `ch04/prose` | yes |
-| 05 long reads | 6,922 | 146 | `ch05/prose` | yes |
-| 06 cancer | 10,436 | 163 | `ch06/prose-HANDBACK.md` | yes |
-| 07 neuro and Mendelian | 13,421 | 388 | `ch07` | yes |
-| 08 single cells and space | 13,541 | 282 | `ch08` | yes |
-| 09 annotations and catalogues | 18,376 | 497 | `ch09` | yes |
-| 10 variants and QTLs | 23,574 | 374 | `ch10` | yes |
-| 11 transcript to protein | 25,571 | 353 | `ch11` + `ch11/secondread` | yes |
-| 12 proteoforms and drugs | 6,424 | 137 | `ch12/prose` | no |
-| 13 accounting | 928 | — | `ch13/prose` | — |
-| 99 glossary | 1,335 | — | none | — |
-| **total** | **173,658** | **3,401** | | |
+| Chapter | Words | Records | Uncited | Prose review | Close read |
+|---|---|---|---|---|---|
+| 01 foundations | 20,094 | 288 | 0 | yes, + disclosures audit | 12-12 |
+| 02 animals | 14,656 | 213 | 0 | yes | dispatched 12-18 |
+| 03 plants, fungi, protists | 15,830 | 336 | 6 | yes | 12-12 |
+| 04 technology arc | 10,800 | 242 | 0 | yes | 12-12 |
+| 05 long reads | 7,703 | 146 | 0 | yes | 12-12 |
+| 06 cancer | 10,670 | 177 | 2 | yes, + applied | 12-12 |
+| 07 neuro and Mendelian | 14,506 | 388 | 34 | yes, four readers | 12-12 |
+| 08 single cells and space | 13,550 | 282 | 5 | yes, five readers | 12-12 |
+| 09 annotations and catalogues | 18,496 | 497 | 0 | yes | 12-12 |
+| 10 variants and QTLs | 23,955 | 374 | 0 | yes | 12-12 |
+| 11 transcript to protein | 26,020 | 353 | 0 | yes, + second read | 12-12 |
+| 12 proteoforms and drugs | 7,090 | 146 | 4 | yes | 12-12 |
+| 13 accounting | 1,235 | — | — | yes | 12-12 |
+| 99 glossary | 1,488 | — | — | none | — |
+| index | 779 | — | — | — | — |
+| **total** | **186,872** | **3,442** | **51** | | |
 
-**Every chapter in the book now has a prose review.** Chapters 2, 12 and 13 got
-their first ones today, and all three reached the same verdict every other
-reviewer has reached: the book is accurate about the molecules and loose about
-the standing of the work that measured them. Chapter 13's reviewer put it
-shortest, that the numbers are clean and the sentences about them are not, and
-found both of its worst defects in the chapter's own closing disclosure.
+## What changed on 2026-12-18
 
-What is **not** established is whether chapter 6's review was ever applied. It
-existed only in a session transcript until today, so any repair it prompted
-happened in that same lost session.
+**Chapter 2 doubled.** The two drafts of 12-12 merged, taking it from 8,685
+words to 14,656 and closing all seventy of its uncited records. It had been the
+second-smallest chapter in the book while being half of the material this
+project holds to the higher standard, and it was a list of bilaterian worked
+cases in a part of the book called "Across the tree of life". It now has an
+animal tree, an arthropod and vertebrate case set, and a section on isoform
+identity arrived at without choosing between splice sites.
 
-`wordcount.py` excludes table rows by design, so chapter 13's 928 words
-understate a chapter that is mostly tables: 22 rows across two of them.
+**Chapter 2 was also the one chapter with no close read.** It was held back on
+12-12 because its records were mid-correction and was never re-dispatched. The
+read is running against the merged chapter rather than the 8,685-word one.
 
-## The two directions of checking, and which one was missing
+**Chapter 5 states the director's authorship plainly**, for both methods rather
+than one, answering a question that had been put to the user three times. The
+callout keeps what the hedge was protecting: both facts are this project's own
+record of who directs it, and the assembler's author list is Crossref metadata
+rather than a byline read in a document.
+
+## The two directions of checking
 
 Every gate in this repository checks that **what the prose says is supported by
-a record**. Until today nothing checked that **what the records support has been
-said**. That asymmetry cost chapter 2 three weeks: its prose was last written
-2026-11-22, two research passes landed 2026-12-05, and all 70 of their records
-sat cited nowhere until a reviewer read the chapter end to end.
+a record**. Nothing checks that **what the records support has been said**. That
+asymmetry cost chapter 2 three weeks, and closing it is what the 12-18 merge
+did. The tools for the other direction are reports, not gates, because a record
+may legitimately go uncited and a table row is an editorial judgement:
 
-Two reporting tools now cover the other direction, and neither is a gate,
-because a record may legitimately go uncited and a table row is an editorial
-judgement:
+- `uncited_records.py` prints records whose source no chapter cites, as
+  contiguous id runs. **The run is the signal.** An unbroken block is one
+  research pass no writer has seen, which is a writing job; scattered singletons
+  are ordinary unused material, which is a triage job. It matches **bibkeys**,
+  so it cannot see a new record on a source the chapter already cites.
+- `accounting_candidates.py` proposes rows for chapter 13 from the records,
+  because `check_accounting.py` verifies every row present and cannot see one
+  that ought to exist. On its first real use a reviewer rejected all fourteen
+  proposals and found two it had missed, which is the right ratio for a tool
+  that over-reports on purpose. It currently offers fourteen again.
+- `check_claim_arithmetic.py` finds numbers inside one claim that do not close
+  against each other. Twelve of 74 relations do not close, and chapters 9 and 10
+  print five of those numbers in the prose.
+- `check_year_gaps.py` and `check_uncited_figures.py` stand at two and one hit.
 
-- `scripts/uncited_records.py` prints records whose source no chapter cites, as
-  contiguous id runs. The run is the signal: an unbroken block is one research
-  pass no writer has seen, which is a writing job. Scattered singletons are
-  ordinary unused material, which is a triage job. It matches **bibkeys**, so it
-  will not catch a new record on a source the chapter already cites; closing
-  that loop needs a per-id grep.
-- `scripts/accounting_candidates.py` proposes rows for chapter 13's tables from
-  the records, because `check_accounting.py` verifies every row that is present
-  and cannot see one that ought to exist. On its first real use a reviewer
-  rejected all fourteen of its proposals and found two it had missed, which is
-  the right ratio for a tool that over-reports on purpose.
-- `check_accounting.py` itself now separates the rows it verified from the rows
-  it cannot. It matches a row's figures on digits, and six of the twenty-two
-  Figure cells are worded rather than numbered, so it had been counting them as
-  checked while testing nothing.
-- `check_claim_echo.py` now compares every claim against every quote in every
-  research file, not only its own file's. That found two on the first run.
-- `check_xrefs.py` could not see a figure identifier that carries a width
-  attribute, which is every figure here, so the book's first `@fig-` reference
-  failed as undefined.
+## Where the uncited 51 sit
 
-Current state of the first: chapter 2's 70 (drafts written, unmerged), chapter
-7's 35 scattered singletons, chapter 3's 7, chapter 12's 6, chapters 4 and 6 two
-each, chapter 8 five. Chapters 1, 5, 9, 10 and 11 are clean.
+Chapter 7's 34 are scattered singletons and chapter 12's four are one unbroken
+run on a single source, so the two need different work. Chapters 1, 2, 4, 5, 9,
+10 and 11 are clean. Triage of all 51 was dispatched 12-18.
 
-## Corrected 2026-12-12, the day it was written
+## The failure shapes this project keeps finding
 
-Three of the four conclusions first recorded in this file were drawn from a plan
-file, a word count and a directory listing rather than from the repository. All
-three were wrong, and they are kept here because the failure shape recurs.
+**The book is accurate about the molecules and loose about the standing of the
+work that measured them.** Every reader of every chapter has reached this, in
+those terms or close to them. The defects are in sentences about the evidence:
+who did the work, whether two results are independent, how much of a kind of
+experiment exists, how deep a measurement went. No gate can see any of them.
 
-- *"Chapter 5 was never deepened."* **False.** `ALLOCATION.md` gives it no
-  "Done" mark, but the marks are stale. `git log` shows the deepening commits,
-  and the chapter explains EM-based quantification, internal priming and
-  read-support thresholds at length.
-- *"Chapter 13 is a stub."* **False as stated.** `wordcount.py` excludes table
-  rows by design and chapter 13 is a chapter of tables.
-- *"Five chapters have never had a prose review."* **False.** A full chapter 6
-  review existed, unsaved, in a session transcript.
+**A repair pass works through the prose and under-fixes the table, the heading
+or the second half beside it.** Found independently in chapters 6 and 13, then
+committed in 13 by the person who had just written it down.
 
-**Measuring from a plan file is not measuring from the repository**, and `git
-log` on a file settles what a plan file only suggests.
+**A gate can report a pass over something it never checked.** Three did.
+`check_accounting.py` counted six worded Figure cells as verified while testing
+nothing, `check_xrefs.py` could not see a figure id carrying a width attribute,
+and `check_claim_echo.py` compared each claim only against its own file's
+quotes. All three are fixed, and the lesson is that a passing gate is evidence
+only about what it looked at.
+
+**Measuring from a plan file is not measuring from the repository.** `git log`
+on a file settles what a plan file only suggests.
 
 ## What is open
 
-The ordered list is `research/reviews/PICKUP.md`. The two largest items:
-
-**Chapter 2's two drafts, written and held.** 339 sentences covering all 70
-records, waiting on a records-against-sources review of `ANM-036` to `ANM-105`
-and on three editorial decisions, the largest being that the chapter's own
-inclusion test excludes every one of those records.
-
-**Chapter 2 against chapter 3 on event-class balance.** Two surveys give
-opposite orderings for animals. SCHEMA requires a record stating that their
-inclusion rules differ before the counts may sit side by side.
-
-**Seven chapters still carry a "First draft, not yet reviewed by a second
-reader" callout**: 02, 05, 06, 08, 09, 12, 13. For 08 and 09 that is stale, and
-a stale callout is itself a false claim about the evidence, which is the defect
-class these reviews keep finding.
+`research/reviews/PICKUP.md`, rebuilt the same day as this file.
