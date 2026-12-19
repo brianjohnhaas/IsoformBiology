@@ -61,7 +61,12 @@ IGNORE_NUMBERS = {"1", "2", "3", "4"}
 #     <!-- own-count: 150 41 -->
 # placed anywhere in the same section. A reader can check it against the
 # bibliography, which is the whole reason it is sayable at all.
-OWN_COUNT = re.compile(r"<!--\s*own-count:\s*([0-9][0-9,.\s]*?)\s*-->")
+# The declaration now labels each number, so scripts/check_own_counts.py can
+# recompute it. This gate only needs the values: it subtracts them from the
+# numbers it polices, which means it passes whatever the declaration says.
+# That is the whole reason the recomputing gate exists.
+OWN_COUNT = re.compile(r"<!--\s*own-count:\s*(.*?)\s*-->")
+OWN_COUNT_VALUE = re.compile(r"(?:[a-z_]+\s*=\s*)?([0-9][0-9,.]*)")
 
 
 def norm(n: str) -> str:
@@ -175,7 +180,7 @@ def check(path: pathlib.Path, numbers, years, keys, verbose=False) -> list[str]:
             continue
         body = strip_markup(re.sub(r"\[@[^\]]*\]", " ", sec))
         declared = {norm(n) for m in OWN_COUNT.finditer(sec)
-                    for n in re.split(r"[,\s]+", m.group(1)) if n}
+                    for n in OWN_COUNT_VALUE.findall(m.group(1))}
         if declared:
             print(f"  own-count declared in {path.name}:{line_no}: "
                   f"{sorted(declared)} (the book counting its own corpus)")

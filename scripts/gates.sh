@@ -31,6 +31,7 @@ run check_overlap     python3 -I scripts/check_overlap.py      || fails=$((fails
 run check_claim_echo  python3 -I scripts/check_claim_echo.py   || fails=$((fails+1))
 run build_bib         python3 -I scripts/build_bib.py --check  || fails=$((fails+1))
 run check_citations   python3 -I scripts/check_citations.py    || fails=$((fails+1))
+run check_own_counts  python3 -I scripts/check_own_counts.py   || fails=$((fails+1))
 run check_figures     python3 -I scripts/check_figures.py      || fails=$((fails+1))
 run check_fig_text    python3 -I scripts/check_fig_text.py     || fails=$((fails+1))
 run check_withdrawn   python3 -I scripts/check_withdrawn.py    || fails=$((fails+1))
@@ -41,7 +42,7 @@ run check_accounting  python3 -I scripts/check_accounting.py   || fails=$((fails
 
 echo
 if [ "$fails" -eq 0 ]; then
-  echo "all 11 gates pass"
+  echo "all 12 gates pass"
 else
   echo "$fails gate(s) FAILED - do not commit"
 fi
