@@ -1,0 +1,227 @@
+area: 'chapter 12 BRAF repair pass: the DRG-119 independence defect and the allele restriction'
+researcher: ch12-braf-repair 2026-12-18
+date: '2026-12-18'
+corpus: paperclip, read 2026-12-18
+note: 'Three patches, one whole-record replacement and one new record, built against research/12-proteoforms-drugs.yml
+  at md5 437f4ee180846d7e32599420bafe3099. Rebuild rather than merge if the base has moved. THE THREE PATCHES,
+  DRG-122, DRG-136 and DRG-137, carry id and the changed fields only, with no source and no evidence key, so
+  merge_blocks.py merges them field by field; each of their notes is the existing note copied verbatim by script
+  from the base file with one paragraph appended, and DRG-137''s claim was built from the base claim by a single
+  scripted substitution, so nothing already recorded is overwritten. DRG-119 IS A WHOLE RECORD AND IS DECLARED
+  AS ONE, because its anchor gains L57 and merge_blocks.py treats any block record carrying evidence as a replacement.
+  It was built from the base record by script with exactly three keys overridden, claim, evidence and note;
+  the script asserts that the key set is unchanged and that every other key still holds the base file''s value,
+  so topic, source, confidence and figure_idea are the base''s own. The claim had to carry the cohort tie rather
+  than leave it in the note, because the writer digest does not show notes, which is the failure this project
+  has recorded before. DRG-159 is new and carries its own source, copied verbatim from DRG-076, on a line no
+  other record in this file cites; its quote was sliced from the dumped line rather than retyped and verifies
+  byte-exact. SOURCES OPENED BY THIS PASS: PMC5426037 lines 18, 19 and 57, and PMC3266695 line 27. Nothing
+  else was read, and no book prose was written after the first of those reads. Written to BRAF-B findings 1,
+  2 and 27, and to BRAF-A defect 3(e) and section 7. STILL OWED: BRAF-B finding 17, the second half of finding
+  2, and the Rizos-side confirmation of the patient identity.'
+claims:
+- id: DRG-119
+  claim: 'The substitution proposed as the cause of the shortened BRAF messages was not present in the patients
+    it was looked for in. The authors sequenced the intron 8 branch point region and the exon 9 acceptor in
+    three BRAF-inhibitor-resistant patients whose progressing tumours carried the exon 4 to 8 deleted transcript,
+    and found wild-type sequence at both positions in every tumour, before treatment and at progression. The
+    three are not a new cohort: the paper identifies them by patient number, as three of five it knows of,
+    and as patients of the series its own reference 5 reports, which is the 2014 resistance-mechanism study
+    by Rizos and colleagues.'
+  topic: 'BRAF variants: the proposed branch-point lesion is absent in resistant patients'
+  source:
+    doc_id: PMC5426037
+    title: Clinical significance of intronic variants in BRAF inhibitor resistant melanomas with altered BRAF
+      transcript splicing
+    authors: Pupo, G. M.; Boyd, S. C.; Fung, C.; Carlino, M. S.; Menzies, A. M.; Pedersen, B.; Johansson, P.;
+      Hayward, N. K.; Kefford, R. F.; Scolyer, R. A.; Long, G. V.; Rizos, H.
+    journal: Biomarker Research
+    year: 2017
+    doi: 10.1186/s40364-017-0098-3
+    bibkey: pupo2017brafintronic
+  evidence:
+    text_access: full_text
+    lines: L19,L57
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5426037#L19,L57
+    quote: in all melanomas the -51– -45 branch point sequence and the exon 9 acceptor splice site were wild
+      type
+  confidence: high
+  note: 'tier: direct test in patient material of a mechanism proposed in one cell clone. Independent of both
+    earlier papers: no author of this byline appears on Poulikakos et al. 2011 or Salton et al. 2015, and the
+    group is Australian rather than the New York and Bethesda programme. These three patients are a subset
+    of five the authors say they know of with resistance driven by this transcript, so the test is small but
+    it is the only one in patients. READ IT NARROWLY. It removes the one lesion the splicing account ever proposed
+    and it does not show that the transcripts are not spliced. These same authors still attribute them to splicing
+    by an unidentified cis-acting change, which is DRG-122. A genomic deletion on the mutant allele is also
+    not excluded by a wild-type read here: Sanger sequencing of a bulk tumour is dominated by the intact allele,
+    and a deletion breakpoint may lie outside the span they sequenced. SUPERSEDED IN PART ON 2026-12-01 by
+    DRG-127, which reports a deletion in the clone itself. This record keeps its value as the patient half
+    of the argument, and it now reads consistently with DRG-131, which finds the same substitution present
+    in the resistant clone''s DNA. Absent in these patients, present in that clone, and without an effect that
+    reproduced when it was tested in reporters: the substitution is not the cause.
+
+
+
+    APPENDED 2026-12-18 by the chapter 12 BRAF repair pass (research/reviews/ch12/records/BLOCK-braf-2026-12-18.yml,
+    built against base md5 437f4ee180846d7e32599420bafe3099). THE INDEPENDENCE SENTENCE ABOVE IS TRUE AND WAS
+    BEING READ FAR TOO WIDELY, which is why the claim and the anchor have both changed. The claim opened on
+    ''An independent group'' with no scope at all, so a writer meeting it beside DRG-136 would have counted
+    one Sydney programme twice over, once as an outside test of the proposed lesion and once as a second patient
+    frequency. ONE GROUP AND ONE COHORT: DRG-119 to DRG-122 and DRG-136 to DRG-137 are the same people reporting
+    on the same patients. Counted by script from the two source.authors fields this file holds, nine of the
+    twelve names on pupo2017brafintronic also stand on rizos2014brafresistance, namely Pupo, Boyd, Fung, Carlino,
+    Menzies, Kefford, Scolyer, Long and Rizos, with Rizos twelfth and last on the 2017 list and first on the
+    2014 one. The same count against poulikakos2011braf and against salton2015braf is zero, with no surname
+    near-miss either, so the first sentence of this note stands exactly as written; what it lacked was the
+    rest of the picture. THE PATIENTS ARE THE SAME PATIENTS, AND THIS PASS READ THE PUPO SIDE OF THAT RATHER
+    THAN TAKING IT FROM A REVIEW. L19 selects three of the five it knows of and identifies them by patient
+    number as patients of its own reference 5; L57 is that reference and is the 2014 paper, printing the title
+    and the DOI this file records for rizos2014brafresistance. L57 is now part of this record''s anchor for
+    that reason, which is the DRG-150 and DRG-153 precedent for citing a paper''s own reference entry. NOT
+    CHECKED HERE: the Rizos side. BRAF-A defect 3(e) reports that the 2014 paper''s own table and running text
+    carry the same patient numbers, and this pass did not open them, so the identity rests on the citing paper
+    alone. WHY THIS IS A WHOLE RECORD AND NOT A PATCH: the anchor changed, and merge_blocks.py treats any block
+    record carrying evidence as a replacement. It was built from the base record by script with three keys
+    overridden, claim, evidence and note, so topic, source, confidence and figure_idea are the base file''s
+    own values unchanged. WHAT THE RECORD IS STILL WORTH: it remains the only test of the proposed lesion run
+    in patient material, and nothing about the sequencing changes. What changes is that the three patients
+    are borrowed from the cohort at DRG-136, so the two records are one line of evidence and not two. Written
+    to BRAF-B finding 1; every overlap figure in that finding was re-derived here and agrees.'
+  figure_idea: Two tracks of the same intron drawn above each other, the clone where the substitution was found
+    and the patient tumours where it was looked for and absent, with the position tested marked on both.
+- id: DRG-122
+  note: 'This is the observation both accounts share and neither can use against the other: a cis-acting alteration
+    on the mutant allele is satisfied by a splice-site change and by an intragenic genomic deletion equally.
+    The authors'' own conclusion on the same line is that the cause is cis-acting and unidentified, which is
+    as far as the evidence went in 2017. The allele specificity itself is theirs secondhand, cited to Poulikakos
+    et al. 2011 and Rizos et al. 2014. The unidentified cis-acting alteration these authors invoke has since
+    been identified, and it is a deletion rather than a splicing variant: DRG-127 and DRG-130. This record
+    is now best read as the splicing account''s last position before it was resolved.
+
+
+
+    APPENDED 2026-12-18 by the chapter 12 BRAF repair pass (research/reviews/ch12/records/BLOCK-braf-2026-12-18.yml,
+    built against base md5 437f4ee180846d7e32599420bafe3099). WHERE THE ALLELE RESTRICTION SHOULD BE CITED
+    FROM, and this record is the weakest of the three that carry it. DRG-137 is the patient measurement, on
+    rizos2014brafresistance, where the restriction was read off the transcripts and supported by a blot with
+    an antibody specific to the mutant protein. DRG-132 is the 2024 version, in cell lines. This record relays
+    it, as its own sentence above already says, and the line it rests on prints its own two reference numbers
+    for that. So cite DRG-137 for the observation in patients and cite this record only for what these authors
+    concluded from it, which is a cis-acting alteration they could not identify. A CORRECTION TO THE FINDING
+    THIS PARAGRAPH ANSWERS. BRAF-B finding 27 calls DRG-137 the primary. It is the primary of the three records,
+    but it is not where the observation was first published, and DRG-137''s own note says so while no record
+    in this file anchored it, which is a fact sitting in a note where nothing could cite it. This pass opened
+    L27 of PMC3266695 and promoted it as DRG-159: the 2011 authors report the restriction across their cell
+    lines and their patients, and reach for a cause at the locus rather than a general failure of splicing.
+    Do not write priority for the 2014 paper, and do not write it for this one.'
+- id: DRG-136
+  note: 'INDEPENDENCE, STATED PRECISELY. This cohort shares no author with the 2011 paper, so it is the one
+    genuinely independent patient frequency in the record set. It is NOT independent of two other records here:
+    it shares two authors with the cohort at DRG-138, and it is the same Sydney group as the patient sequencing
+    at DRG-119, whose three patients may well be drawn from it. UNITS TRAP: the paper''s own discussion says
+    31 per cent of patients while its result says twelve of thirty-eight progressing tumours, and it does not
+    reconcile the two. Use the tumour figure and the thirty-patient cohort size; do not quote the patient percentage.
+    Source supplied by the user as a PDF on 2026-12-01 and held in the paperclip clipboard at /clipboard/braf/,
+    not in the public corpus. Full text, so details beyond the abstract are citable. Corrected 2026-12-01 after
+    a records review checked every claim against the source. A patient-level count appears to be recoverable
+    from the paper''s own per-patient table, which a reviewer read as nine of thirty patients, close to the
+    thirty-one per cent the discussion states. This project has not checked that table itself and the record
+    therefore does not assert it; anyone who wants a patient figure must verify it first. On the relationship
+    to DRG-119: that paper''s authors are almost all authors of this one, and a reviewer reports that it names
+    three patients by number and cites this cohort for them, which would make its patients a subset of these.
+    The corpus record for that paper is too short to confirm it, so treat the two as one programme without
+    asserting the patient overlap.
+
+
+
+    APPENDED 2026-12-18 by the chapter 12 BRAF repair pass (research/reviews/ch12/records/BLOCK-braf-2026-12-18.yml,
+    built against base md5 437f4ee180846d7e32599420bafe3099). TWO HEDGES IN THIS NOTE ARE NOW SETTLED AND ONE
+    OF ITS SENTENCES IS WRONG. The hedge ''whose three patients may well be drawn from it'' can go: this pass
+    opened pupo2017brafintronic and read both the line that selects the patients and the reference it points
+    at, so the three patients of DRG-119 are patients of this cohort, named there by number. The sentence saying
+    the corpus record for that paper is too short to confirm it is simply incorrect, and whoever relies on
+    it should check the document rather than the note: it runs to at least sixty-four lines and both lines
+    needed are in it. This pass did not open this paper''s own table or running text, so the identity is established
+    from the citing side only. READ THE INDEPENDENCE HERE FOR WHAT IT IS. It is zero shared authors with poulikakos2011braf,
+    counted by script from the two author lists this file holds, and nothing wider. It is not independence
+    of shi2014acquiredresistance, which shares Kefford and Long, and it is certainly not independence of pupo2017brafintronic,
+    which shares nine of its twelve names and the patients as well. Written to BRAF-B finding 2. The half of
+    that finding asking for the claim sentence to be narrowed is not done here, because the claim is already
+    scoped to the paper that first described the messages and is true as written; what was overstated was this
+    note.'
+- id: DRG-137
+  claim: In that same cohort the shorter messages carried only one version of the altered codon, the mutant
+    one, confirmed by a blot in which an antibody specific to the mutant protein picked up the shortened product.
+    Full-length message in the matched biopsies taken before treatment usually carried both versions, which
+    the authors read as both copies of the gene being spliced correctly at that stage.
+  note: 'A nice point for the book. The allele restriction that the 2024 paper uses to argue for a DNA cause
+    was on record in patients, read off RNA alone, and at the time was taken as a feature of the splicing.
+    The observation did not change; what changed was the explanation available for it. Corrected 2026-12-01
+    after a records review checked every claim against the source. Two corrections. The two-version result
+    is from the matched PRE-TREATMENT biopsies and not from the progressing tumours, and the paper hedges it
+    as what was usually seen. And the priority point belongs to the 2011 paper, not to this one: it is at L27
+    of PMC3266695. QUOTE CAUTION: the stored quote reads ''homozygous for BRAFV600'', and this paper uses BRAFV600
+    elsewhere to mean the position rather than the mutant form, so read literally the quote is ambiguous and
+    must not be put in front of a reader as it stands. The mutant reading is what the same line supports, through
+    the antibody result. Source supplied by the user as a PDF on 2026-12-01 and held in the paperclip clipboard
+    at /clipboard/braf/, not in the public corpus.
+
+
+
+    APPENDED 2026-12-18 by the chapter 12 BRAF repair pass (research/reviews/ch12/records/BLOCK-braf-2026-12-18.yml,
+    built against base md5 437f4ee180846d7e32599420bafe3099). BEYOND THE TWO FINDINGS THIS BLOCK WAS SENT FOR.
+    The claim opened on ''that same independent cohort'', with the same unscoped word that sent DRG-119 wrong,
+    and the word is removed. The cohort''s independence is of poulikakos2011braf only, and a reader of this
+    record should take it from DRG-136''s claim rather than from an adjective here. THE SECOND SENTENCE OF
+    THE CLAIM STILL CARRIES NO DENOMINATOR. BRAF-B finding 17 reports that the matched pre-treatment comparison
+    was available for nine of the twelve patients, read at L75 of this document. This pass did not open that
+    line, so the figure is not stated in the claim and the finding is unanswered rather than answered. Anyone
+    extending the claim should read L75 first and put the denominator inside the claim sentence, which is what
+    SCHEMA asks for in place of a caution. Note that cat does not resolve paths under /clipboard on this corpus
+    while grep does, so read that line with a within-document grep.'
+- id: DRG-159
+  claim: The confinement of the shortened BRAF messages to the mutant copy of the gene was published with the
+    first description of them, in 2011. Those authors summarise their cell line and patient results together,
+    as variant forms that preserved the reading frame and arose only from the mutant copy. They offer as the
+    likely cause an alteration at the locus itself, in its sequence or in its modification, rather than a cell-wide
+    failure of splicing accuracy.
+  topic: 'BRAF variants: the allele restriction, where it was first published'
+  source:
+    doc_id: PMC3266695
+    title: RAF inhibitor resistance is mediated by dimerization of aberrantly spliced BRAF(V600E)
+    authors: Poulikakos, P. I.; Persaud, Y.; Janakiraman, M.; Kong, X.; Ng, C.; Moriceau, G.; Shi, H.; Atefi,
+      M.; Titz, B.; Gabay, M. T.; Salton, M.; Dahlman, K. B.; Tadi, M.; Wargo, J. A.; Flaherty, K. T.; Kelley,
+      M. C.; Misteli, T.; Chapman, P. B.; Sosman, J. A.; Graeber, T. G.; Ribas, A.; Lo, R. S.; Rosen, N.; Solit,
+      D. B.
+    journal: Nature
+    year: 2011
+    doi: 10.1038/nature10662
+    bibkey: poulikakos2011braf
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L27
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3266695#L27
+    quote: the alternative splicing forms identified in the cell lines and patients were in frame and confined
+      to the mutant BRAF allele
+  confidence: high
+  note: 'WRITTEN 2026-12-18 by the chapter 12 BRAF repair pass (research/reviews/ch12/records/BLOCK-braf-2026-12-18.yml,
+    built against base md5 437f4ee180846d7e32599420bafe3099). tier: the authors'' own summary of their own
+    results, cell lines and patients together, on a discussion line of the paper that first described these
+    messages. WHY IT EXISTS. Three records carried the allele restriction and all three postdate it: DRG-122
+    relays it from this paper and the 2014 one, DRG-137 measures it in patients in 2014, and DRG-132 measures
+    it in cell lines in 2024. DRG-137''s own note recorded that priority belongs here, at this line, and a
+    note cannot be cited, so no writing pass could say when the observation entered the literature. Both BRAF
+    reviews of 2026-12-01 reported the same thing, BRAF-A in its section 7 and BRAF-B in its finding 27. This
+    pass opened the line and the note became a claim. READ IT NARROWLY. The restriction is an observation and
+    not a mechanism: a splice-site change and an intragenic deletion on the mutant copy satisfy it equally,
+    which is the point DRG-122''s note makes and the reason the observation decides nothing between the two
+    accounts. The third sentence of the claim is these authors'' own inference from the observation, hedged
+    as they hedge it, and it is the inference the 2024 work at DRG-127 and DRG-130 overturned; it must not
+    be written as a finding. NOT CLAIMED HERE, THOUGH IT IS ON THE SAME LINE: this line also restates the six-of-nineteen
+    frequency that DRG-076 anchors at L25, and it carries the suggestion that pairing a MEK inhibitor with
+    the BRAF inhibitor might hold this route off, which DRG-121''s note cites to this line and which this pass
+    confirms is here. SHARED ANCHOR: none. L27 is cited by no other record in this file; DRG-076 and DRG-125
+    sit on L25, DRG-077 on L20 and DRG-078 on L22 and L24. NOT YET IN THE BOOK. This record is unmerged and
+    cited nowhere, and it sits on a bibkey the chapter cites heavily, so scripts/uncited_records.py will never
+    surface it. Closing the loop is by id and by hand.'

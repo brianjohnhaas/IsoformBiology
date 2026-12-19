@@ -1257,8 +1257,16 @@ claims:
     anchor: https://paperclip.gxl.ai/citations/papers/PMC12962786#L68
     quote: variable exons in Dscam1 exhibit significantly lower splicing efficiency than constitutive exons
   confidence: high
-  note: From re-analysis of 4-thiouridine nascent-RNA labelling in Drosophila S2 cells plus the authors' own
-    labelling in the same cells, not from brain tissue.
+  note: 'From re-analysis of 4-thiouridine nascent-RNA labelling in Drosophila S2 cells plus the authors''
+    own labelling in the same cells, not from brain tissue. FLAGGED 2026-12-18 by the severity-3 pass on research/reviews/ch02/fable-read-2026-12-18.md,
+    finding 3.16, which is HANDBACK 26 still visible in the prose. The measurement system in this note, Drosophila
+    S2 cells and not brain tissue, is a SCHEMA note kind 1 fact: it is in the paper and anchorable, so it is
+    promotable and the chapter may not take it from a note. This pass opened no paper and did not run paperclip,
+    so it cannot say what any line of the document states or omits. What this pass can say is that no claim
+    in research/02-animals.yml carries the system: a grep of all 213 claims for "S2 cell" and for "thiouridine"
+    returns none. So a promotion pass has to find and anchor the line that names the cells, which may or may
+    not be L68, the line this record cites. Until that record exists chapters/02-animals.qmd states the timing
+    result without its system, which the severity-3 pass left alone rather than writing from this note.'
 - id: DSC-013
   claim: 'A trans-acting protein does shape the outcome: fly null mutants for the non-canonical SR-related
     protein Srrm234 lose inclusion of many exon 9 variants, with compensating gains at a few, so RNA structure
@@ -1648,10 +1656,22 @@ claims:
     anchor: https://paperclip.gxl.ai/citations/papers/PMC12154620#L17
     quote: we found significant failures of self-avoidance in Pcdhg1R1/1R1 SACs
   confidence: high
-  note: gamma-C4 is the one gamma-protocadherin that cannot pair sideways with itself, which links this exception
+  note: 'gamma-C4 is the one gamma-protocadherin that cannot pair sideways with itself, which links this exception
     to the requirement in DSC-027. Overall gamma-protocadherin protein is also reduced in this allele, and
     a high-expressing gamma-C4 transgene gave only incomplete rescue, so insufficiency of gamma-C4 is not fully
-    separated from insufficiency of protein.
+    separated from insufficiency of protein. FLAGGED 2026-12-18 by the severity-3 pass on research/reviews/ch02/fable-read-2026-12-18.md,
+    finding 3.11. The two facts in this note, that overall gamma-protocadherin protein is reduced in this allele
+    and that a high-expressing gamma-C4 transgene rescued only incompletely, are SCHEMA note kind 1: they are
+    in the paper, they are what keeps insufficiency of gamma-C4 separate from insufficiency of protein, and
+    they are promotable with their own line anchors. This pass opened no paper and did not run paperclip, so
+    it cannot say what any line of the document states or omits. What this pass can say is that no claim in
+    research/02-animals.yml carries either fact, this record''s own claim stopping at the self-avoidance failure.
+    WHAT THE PROSE DOES MEANWHILE: the chapter had been stating the first fact flatly and uncited as "The allele
+    is not the only variable in it, so this is the weakest of the three results in this subsection". The severity-3
+    pass deleted that sentence outright rather than writing from this note, and did not replace the ranking,
+    because no field of this record supports a ranking either and a first attempt at one ("rests on one allele")
+    was wrong, this note recording a transgene experiment as well. The chapter now reports the gamma-C4 exception
+    with its preprint status and without a caveat, which understates the confound until the promotion lands.'
 - id: CEL-001
   claim: 'Shortening the CD45 ectodomain does not simply raise signalling: a chimeric CD45 carrying the large
     ectodomain of CD43 restored T cell receptor signalling in CD45-null T cells, while chimeras carrying small
@@ -1914,12 +1934,20 @@ claims:
 
       '
   confidence: high
-  note: 'The 20 to 70 per cent is a range across donors, not a mean with a spread. The same line reports the
+  note: The 20 to 70 per cent is a range across donors, not a mean with a spread. The same line reports the
     hnRNP LL difference as mRNA by RT-PCR, with no protein measurement, and L30 of the same paper notes that
     the returning CD45RA and CD45RC epitope levels reach only about 60 to 70 per cent of those on naive cells,
-    so the reversal is close to but not identical with the starting state.
-
-    '
+    so the reversal is close to but not identical with the starting state. FLAGGED 2026-12-18 by the severity-3
+    pass on research/reviews/ch02/fable-read-2026-12-18.md, finding 3.16, which is HANDBACK 15 still visible
+    in the prose. The partial return in this note, the returning CD45RA and CD45RC epitope levels reaching
+    only about 60 to 70 per cent of those on naive cells, is a SCHEMA note kind 1 fact and this note already
+    names a line for it, L30 of this document, so it is promotable and HANDBACK 15 was right that a record
+    is needed before the chapter says how completely the cycle closes. This pass opened no paper and did not
+    run paperclip, so it cannot say what any line of the document states or omits. What this pass can say is
+    that a grep of all 213 claims in research/02-animals.yml for "60 to 70" returns none. The severity-3 pass
+    removed the closure sentence rather than writing from this note, so no chapter sentence now states a degree
+    of closure, states the figure, or says anything about whether the fly cascade reverses, which no record
+    tests.
   figure_idea: 'A loop rather than an arrow: naive long isoform, activated short isoform, and the return path
     back to the long one, with the stimulus that drives each leg written on it - and the gap that keeps the
     return from closing drawn as a gap.
@@ -3941,9 +3969,9 @@ claims:
     measurement''s denominator and may say the denominator is not every animal in the survey, but it may not
     state the threshold as something the paper reports.'
 - id: ANM-039
-  claim: 'In two sponges the frame-preserving signal appears only once the most frequently skipped exons are
-    looked at on their own: in the demosponge Amphimedon queenslandica the frame-preserving share rose from
-    43.2 per cent of unskipped exons to 73.1 per cent of the highly alternative skipped ones (p = 2.55e-3),
+  claim: 'In two sponges the frame-preserving signal appears only once the highly alternative skipped exons
+    are looked at on their own: in the demosponge Amphimedon queenslandica the frame-preserving share rose
+    from 43.2 per cent of unskipped exons to 73.1 per cent of the highly alternative skipped ones (p = 2.55e-3),
     and in Sycon ciliatum the shift was milder (p = 0.022).'
   topic: Frame preservation in sponges
   source:
@@ -3971,7 +3999,23 @@ claims:
     two of them: of the two sponges L37 names, it is Amphimedon queenslandica that ANM-046, ANM-047 and ANM-048
     also rest on, and those three come from a different group reading PMC4432959, which studies that species
     alone. So they and the Amphimedon side of this claim are a second measurement on one species rather than
-    an independent sample of sponges, while the Sycon ciliatum side of it has no counterpart among them.'
+    an independent sample of sponges, while the Sycon ciliatum side of it has no counterpart among them. AMENDED
+    2026-12-18 by the severity-3 pass on research/reviews/ch02/fable-read-2026-12-18.md, which flagged this
+    record as one of its two records-side matters. The claim said the signal appears only once "the most frequently
+    skipped exons" are looked at on their own, while this note opens by defining the subset as exons skipped
+    at 30 to 70 per cent and then says, two sentences later, that the claim is scoped to the highly alternative
+    exons. Those are not one set: a 30-to-70-per-cent band excludes the exons skipped most often of all, so
+    the superlative described a different subset from the one this note defines and the record disagreed with
+    itself. The claim now reads the highly alternative skipped exons, which is this note''s own term and the
+    term the stored quote carries, and nothing else in the claim moves; the word-diff is two words for two
+    and no figure changes. This pass opened no paper and did not run paperclip, so it cannot say what any line
+    of the document states or omits. The correction is made from the disagreement inside this record and from
+    the stored quote, not from a reading of L37. THE BAND ITSELF STAYS NOTE-ONLY AND IS OWED: nothing here
+    establishes which line defines the 30 to 70 per cent, and a grep of all 213 claims in research/02-animals.yml
+    for "30 to 70" returns none, so no claim and no chapter sentence may state the band until a reader anchors
+    it. chapters/02-animals.qmd was corrected in the same pass: the sentence that followed the old wording
+    now reads "In two sponges the signal shows up only in the highly alternative skipped exons", which also
+    drops a definite article this claim does not carry.'
 - id: ANM-040
   claim: 'The authors read the result as a trait of animals specifically: the selective pressure to leave the
     reading frame intact when an exon is skipped shows up in most animals, including ones whose overall skipping
@@ -6120,10 +6164,10 @@ claims:
     thermosensitive-intron case in this chapter rests on one laboratory, which is the disclosure the chapter
     already makes elsewhere in a subsection of its own.'
 - id: ANM-105
-  claim: 'The dung-beetle horn result that the citing literature turns into an isoform story is, in the primary''s
-    own abstract, a whole-gene one: knocking down doublesex in Onthophagus taurus cut horn growth sharply in
-    large males and not in small ones, induced ectopic nutrition-sensitive horns in females that normally have
-    none, and in a related species with reversed dimorphism produced reversed and novel effects.'
+  claim: 'The dung-beetle horn result is, in the primary''s own abstract, a whole-gene one: knocking down doublesex
+    in Onthophagus taurus cut horn growth sharply in large males and not in small ones, induced ectopic nutrition-sensitive
+    horns in females that normally have none, and in a related species with reversed dimorphism produced reversed
+    and novel effects.'
   topic: What the horned-beetle doublesex primary actually reports
   source:
     doc_id: '83941447'
@@ -6150,7 +6194,22 @@ claims:
     names PMC3528601, and four routes to that full text all came back empty, which is the quirk ANM-066 to
     ANM-070 also sit on. authors and journal are RESOLVE_FROM_DOI with a title-derived bibkey because that
     meta.json carries neither; the reference list of PMC11923317 at L99 gives a byline and a journal for resolve_metadata.py
-    to confirm against Crossref, and they were deliberately not copied into this record.'
+    to confirm against Crossref, and they were deliberately not copied into this record. AMENDED 2026-12-18
+    by the severity-3 pass on research/reviews/ch02/fable-read-2026-12-18.md, the second of its two records-side
+    matters. The claim opened by asserting what the citing literature does with this result, and this record''s
+    evidence block gives one anchor, L1, which its own text_access line declares to be the primary''s abstract.
+    Whatever that abstract says, it cannot state how papers published later cite it, so the support for that
+    half was never this anchor: it is the three documents in this corpus named earlier in this note. The relative
+    clause is therefore removed and the claim now states only what it attributes to the abstract. The word-diff
+    is a deletion of nine words with no figure either side. This pass opened no paper and did not run paperclip,
+    so it cannot say what any line of the document states or omits. WHAT IS OWED: the citing-literature half
+    is a kind 1 fact about documents this corpus holds and needs its own record, anchored in those three documents
+    rather than in this one, before any chapter sentence may cite it. UNTIL THEN, chapters/02-animals.qmd says
+    "The citing literature turns this into an isoform story" with no citation at that sentence, which this
+    patch leaves standing because the sentence is a severity-2 site outside this pass and is supported by the
+    present claim. When this patch merges that support goes, and the sentence must either cite the owed record
+    or be rewritten in the book''s own voice as a statement about what this corpus holds, the form the briefs
+    allow under "The book may state what its own corpus holds, in its own voice".'
 - id: CEL-029
   claim: Neither of the two reports that answer the Bcl-x mechanism question in opposite directions is held
     in this corpus as anything but an abstract, so neither carries a byline of its own, but a later review
