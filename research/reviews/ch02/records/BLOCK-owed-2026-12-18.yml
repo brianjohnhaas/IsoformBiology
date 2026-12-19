@@ -1,0 +1,576 @@
+area: animals
+researcher: agent-owed-ch02-2026-12-18
+date: '2026-12-18'
+corpus: paperclip 0.9.18
+note: >-
+  Chapter 2 owed-records pass on research/reviews/RECORDS-OWED.md, worst-first within the chapter. Seven
+  WHOLE records (ANM-118, ANM-119, ANM-120, DSC-031, DSC-032, CEL-031 and CEL-032), each carrying a source
+  and an evidence block, and eight PATCHES (ANM-039, ANM-043, ANM-048, ANM-053, CEL-018, CEL-019, DSC-022
+  and DSC-028), each id plus changed fields only with no source and no evidence key. Every line cited
+  by a whole record and every line named in a patch was opened with paperclip cat and dumped whole to
+  this pass's scratch directory before anything was written; the dumps are the shingle corpus every claim
+  and note in this block was checked against at six words. Every quote is sliced out of those dumps between
+  two anchors and never retyped. Each patched note carries its previous value verbatim with a new passage
+  appended, as the two-blocks-one-field rule in research/AGENT-BRIEFS.md requires, so nothing earlier
+  is rewritten. research/02-animals.yml was NOT edited by this pass, merge_blocks.py was NOT run, and
+  chapters/02-animals.qmd was NOT touched. See research/reviews/ch02/owed-2026-12-18.md for the row-by-row
+  account, including four verdicts in the register that this pass found wrong.
+claims:
+- id: ANM-118
+  claim: >-
+    The comparator in that placement was relayed rather than measured: those authors report that among
+    bilaterians dropping a whole exon is often the commonest outcome of alternative splicing, and they
+    credit that statement to two earlier reports, one a lariat-sequencing study in a single-celled yeast
+    and the other a deep-sequencing study of human transcripts.
+  topic: The bilaterian comparator the sponge census relays
+  source:
+    doc_id: PMC4432959
+    title: >-
+      Deep developmental transcriptome sequencing uncovers numerous new genes and enhances gene annotation
+      in the sponge Amphimedon queenslandica
+    authors: Fernandez-Valverde, S. L.; Calcino, A. D.; Degnan, B. M.
+    journal: BMC Genomics
+    year: 2015
+    doi: 10.1186/s12864-015-1588-z
+    bibkey: fernandezvalverde2015amphimedon
+  evidence:
+    text_access: full_text
+    lines: L103,L175,L176
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4432959#L103,L175,L176
+    quote: in contrast to bilaterians, where exon-skipping is often the most prevalent form of AS
+  confidence: high
+  note: >-
+    tier: a comparison the authors invoke from the literature, not a measurement made in this paper. SCHEMA
+    note kind 1 throughout, and this record exists because chapter 2 was carrying the comparator from
+    ANM-048's note instead: L103 states it with reference markers 42 and 43, and the two reference entries
+    those markers point to are cited here with it, at L175 and L176, so the claim's characterisation of
+    the two earlier reports sits on lines this record cites and not on memory. What those two entries
+    are matters to how much the comparator can carry: reference 42 is a 2013 study of lariats in a yeast
+    and reference 43 a 2008 deep-sequencing study of human transcripts, so between them they cover one
+    fungus and one bilaterian species rather than the bilaterians as a group, which is this pass's reading
+    of two titles and is why the claim names the two studies and stops there rather than saying neither
+    is a comparison across bilaterians, and the same marker 42 is also given on the preceding clause for
+    the yeast comparison. Reference 43 is in this book already, under the bibkey sultan2008globalview,
+    and TECH-022 in research/04-technology-arc.yml states from its abstract that it found exon skipping
+    to be the most prevalent form of alternative splicing, and gives its material as two cell lines, a
+    scope read from that record and not from this document; that record covers the human half of this
+    relay and was not reached by any chapter 2 search, because no chapter 2 record sits on that bibkey.
+    Reference 41, also on L103, is a 2014 lariat-mapping method paper. SCHEMA note kind 2, a rule this
+    claim is written to obey and which can never itself be a claim: this is what one paper says the literature
+    holds, so no chapter sentence may put it beside the 65-species survey as a second measurement of the
+    same quantity, and ANM-037 on that survey in fact reports intron retention as the commoner event in
+    every species but one. Shared anchor declaration: ANM-048 also cites L103, for the same authors' yeast
+    comparison and their reading of intron size; the two records quote non-overlapping spans of that line
+    and state different findings.
+- id: ANM-119
+  claim: >-
+    That survey's own table of reconstructed ancestors gives a source for every ancestral intron density
+    it uses, and the two sources are not used evenly: a 2011 study supplies the densities for the eukaryote
+    root and for four of the five bilaterian nodes, while the holozoan, ichthyosporean and sponge ancestors,
+    and one half of the two values given for the animal and bilaterian ancestors, are credited to a 2017
+    paper whose reference entry in the same document opens with the surname that also stands first on
+    this survey's own byline.
+  topic: The authors' Table 1 credit for the ancestral densities
+  source:
+    doc_id: PMC6142364
+    title: >-
+      Origin of exon skipping-rich transcriptomes in animals driven by evolution of gene architecture
+    authors: Grau-Bové, X.; Ruiz-Trillo, I.; Irimia, M.
+    journal: Genome Biology
+    year: 2018
+    doi: 10.1186/s13059-018-1499-9
+    bibkey: graubove2018exonskipping
+  evidence:
+    text_access: full_text
+    lines: L3,L50,L51,L53,L171,L172
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6142364#L3,L50,L51,L53,L171,L172
+    quote: Urholozoa | 481 | 5.52 | 7.86 | Grau-Bové et al. 2017 [27]
+  confidence: high
+  note: >-
+    tier: a credit printed in the paper's own table, read against its own byline and its own reference
+    list. SCHEMA note kind 1, and all three parts sit on lines this record cites: the byline at L3 reads
+    Xavier Grau-Bove, Inaki Ruiz-Trillo, Manuel Irimia, the first of those carrying an acute accent this
+    note cannot reproduce in ASCII; the table row at L53 is one of the sixteen rows at L51 to L66, whose
+    last column L50, cited here, heads as the source of the intron densities; and the reference entry
+    at L172 is the 2017 eLife paper on how genomes changed over the unicellular ancestry of animals, whose
+    author list begins with the same name string. The 2011 study is cited here on two lines as well, the
+    LECA row at L51 and its own reference entry at L171, so both dates in the claim sit on lines this
+    record cites; L171 was opened with cat after check_claim_digits.py asked where the year 2011 came
+    from, which it was right to ask. Counted off those rows, the 2017 paper is the sole source given for
+    Urholozoa, Urichthyosporea, Urichthyophonida and Urporifera, and is one of the two sources given for
+    Urmetazoa and Urbilateria, where two density values are printed; the other ten rows name the 2011
+    study alone. L67, the sentence under the table, states that the densities are taken from those two
+    references while the mean intron lengths come from comparisons among living species, which is the
+    division ANM-043's note already records. WHY THIS IS A CLAIM AND NOT A NOTE: the relation is read
+    from this document's own table, byline and reference list rather than from the author lists this project
+    stores as metadata, so the chapter's usual own-voice formula, which says in terms that it is reporting
+    its own records, would misdescribe where the fact comes from; behind a citation a relation of this
+    kind needs a claim, which is the 2026-12-12 byline ruling in research/AGENT-BRIEFS.md. SCHEMA note
+    kind 3 and deliberately left out of the claim: that one WHY THE CLAIM SAYS SURNAME AND NOT NAME STRING:
+    L3 prints the given name in full, Xavier Grau-Bove, while L172 prints the initial, Grau-Bove X, so
+    the two are not one string and a claim saying they were would be false of its own cited lines; what
+    recurs is the surname, which is what the claim states. SCHEMA note kind 3 and deliberately left out
+    of the claim: that one surname on a byline and the same surname at the head of a reference entry are
+    the same person, and that the holozoan nodes of the reconstruction are therefore not independent of
+    this group. Nothing in the document says either, so a chapter that wants the inference must make it
+    audibly in the book's voice on top of this claim. The eLife 2017 paper itself is not in this book:
+    a grep of research/*.yml for its DOI, 10.7554/eLife.26036, returns nothing, so this record is the
+    only place the dependence can be read from. ANM-043 cites L84, L88 and L93 of this document and ANM-044
+    cites L34, L43, L47, L48 and L74, so no line of this record is shared with another; ANM-116 cites
+    L105, L107, L111 and L117, none of which this record names.
+- id: ANM-120
+  claim: >-
+    The adaptive side allows the alternative in the same paragraph as its result: having confirmed that
+    sites restoring an ancestral amino acid are both commoner and more heavily edited, those authors write
+    that this is consistent with the surplus of amino-acid-changing editing being explained either by
+    harm-permitting restoration or by a preference at those positions for the base that editing produces.
+  topic: What the adaptive paper concedes to the nonadaptive reading
+  source:
+    doc_id: PMC8382921
+    title: >-
+      Adaptive Proteome Diversification by Nonsynonymous A-to-I RNA Editing in Coleoid Cephalopods
+    authors: Shoshan, Y.; Liscovitch-Brauer, N.; Rosenthal, J. J. C.; Eisenberg, E.
+    journal: Molecular Biology and Evolution
+    year: 2021
+    doi: 10.1093/molbev/msab154
+    bibkey: shoshan2021adaptiverecoding
+  evidence:
+    text_access: full_text
+    lines: L28
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8382921#L28
+    quote: >-
+      These results are consistent with the possibility that the excess of nonsynonymous sites may be
+      explained by restorative, harm-permitting, editing
+  confidence: high
+  note: >-
+    tier: a concession stated by the authors about their own reported result. SCHEMA note kind 1: the
+    sentence sits at the end of L28, the line ANM-053 already cites for the reproduction of the earlier
+    finding, and ANM-053's note had identified it as promotable and said in terms that the refusal of
+    the conclusion has to be read from L6 and not from this line. Two alternatives are named on the line,
+    not one: the harm-permitting account, credited there to the 2019 reanalysis, and a nucleotide-preference
+    account credited to two further 2020 papers, and a chapter sentence that reports only the first would
+    make the concession narrower than it is. The confirmation this concession follows covers both weak
+    and strong editing sites, with strong restorative sites reaching or exceeding the incidence of strong
+    synonymous sites, and the supporting panels are in the paper's figure 2. Shared anchor declaration:
+    ANM-053 also cites L28, quoting the single sentence in which these authors say their extended analysis
+    found similar results; the two records quote non-overlapping spans and state different findings, that
+    one the reproduction and this one the concession that follows it.
+- id: DSC-031
+  claim: >-
+    That exception is not a clean isoform test, and those authors raise the objection themselves where
+    they report it: they relay from an earlier report that in these mutants the whole gamma-protocadherin
+    constant domain is heavily reduced and gamma-C4 protein with it, and when they put gamma-C4 back with
+    a transgene they found self-avoidance rescued only on some of their four readouts, the rescued cells
+    not separating from mutants without the transgene on either of the two that use a pairwise score.
+  topic: The protein-level confound on the gamma-C4 exception
+  source:
+    doc_id: PMC12154620
+    title: >-
+      Reduced neuronal self-avoidance in mouse starburst amacrine cells with only one Pcdhg isoform
+    authors: McLeod, C. M.; Son, S.; Haque, M. N.; Garrett, A. M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.05.29.656828
+    bibkey: mcleod2025pcdhgc4
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L18,L79
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12154620#L18,L79
+    quote: >-
+      the total level of γ-Pcdh constant domain is majorly reduced in these mice, and even γC4 protein
+      levels are lower than in wild type animals
+  confidence: high
+  note: >-
+    tier: isoform-restricted mouse allele with a transgenic add-back, scored as a morphological phenotype.
+    Read as a preprint, which is why preprint is set. SCHEMA note kind 1, and this record exists because
+    DSC-028's note was carrying both facts: L18 opens by calling the reduced protein level a caveat on
+    the authors' own hypothesis and credits that measurement to its reference 22, whose entry at L79 is
+    a 2019 PLoS Genetics paper on the same gene cluster, cited here so the relay has a line under it;
+    the reduction is therefore relayed at L18 rather than measured in this paper, which is what the claim
+    says, while the transgene experiment later on the same line is this paper's own. The add-back is described
+    at L18 as producing about tenfold expression at the messenger-RNA level, also on the authority of
+    an earlier report, so no figure for it is carried in this claim. WHAT PARTIAL MEANS, readout by readout,
+    because the claim compresses it and a chapter sentence must not: L18 reports four, two scored on individual
+    cells and two on the plexus. On the asymmetry index the transgene-carrying cells were too variable
+    to be better than mutants without the transgene and were also not significantly worse than controls.
+    On the Elo score they were plainly apart from wild type and did not come away from the transgene-negative
+    mutants, and the plexus images behaved the same way on that score. The one readout that moved is the
+    plexus interdendritic area, which took intermediate values. So the claim's some of their four readouts
+    is the paper's own by some measurements, and its either of the two that use a pairwise score is the
+    two Elo comparisons. SCHEMA note kind 3 and left out of the claim: whether insufficiency of gamma-C4
+    or insufficiency of protein is what the experiment establishes. DSC-028 cites L17 of this document
+    and this record cites L18 and L79, so the two do not share an anchor; a check across all twelve research
+    files found no record anywhere on L18 or L79 of this document.
+- id: DSC-032
+  claim: >-
+    The absence of a dendrite phenotype in those visual interneurons is a knockdown result with positive
+    results beside it in the same study: the gene was reduced by targeted RNA interference with extra
+    Dicer-2 rather than removed by a null allele, and in all three classes of neuron that send their axons
+    out of the central nervous system, the glutamatergic motor neurons and the aminergic and peptidergic
+    ones the same study drove the knockdown in, the same reduction left axon growth and targeting intact
+    while severely cutting dendrite length and branch number.
+  topic: What the LC4 negative rests on and what stands beside it
+  source:
+    doc_id: PMC9417601
+    title: Dscam1 Has Diverse Neuron Type-Specific Functions in the Developing Drosophila CNS
+    authors: Wilhelm, N.; Kumari, S.; Krick, N.; Rickert, C.; Duch, C.
+    journal: eneuro
+    year: 2022
+    doi: 10.1523/ENEURO.0255-22.2022
+    bibkey: wilhelm2022dscamneurontypes
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L41,L68,L70
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9417601#L41,L68,L70
+    quote: >-
+      Dscam1 is not required for axonal growth and target finding, but reduced Dscam1 function severely
+      impairs dendritic architecture
+  confidence: high
+  note: >-
+    tier: targeted knockdown with morphological phenotypes, in several named neuron types of one animal.
+    SCHEMA note kind 1, and this record exists because DSC-022's note was carrying both qualifiers: the
+    method is stated in that paper's own methods at L41, which names two RNA interference transgenes and
+    the added Dicer-2 used to deepen the knockdown, with the control being Dicer-2 alone under the same
+    driver, and the positive results are summarised at L70. All three lines are cited here, and L68 is
+    cited because of a defect this pass found in its own first draft: that draft called the three classes
+    aminergic and peptidergic while citing only L41 and L70, which name them as motoneurons, octopaminergic
+    neurons and CCAP neurons. L68 is the body line that ties the two vocabularies together, saying that
+    the knockdown was driven in octopaminergic neurons and in CCAP-releasing neurons in order to probe
+    aminergic and peptidergic efferent neurons, and it also gives the terminal types, so with it cited
+    the claim may use either set of names. Each class was scored at a larval and an adult stage. The clumping
+    of what dendrites remain, which those authors read as impaired self-avoidance, is also on L70 and
+    is deliberately left out of the claim, because the claim's work here is to say what the manipulation
+    was and that it had effects elsewhere. The paper's own summary sentence on the interneuron side, at
+    L75, is that none of the three types of brain interneuron tested showed a dendritic defect, which
+    is the result DSC-022 carries. So this study is the source of both halves, and a chapter sentence
+    that gives the negative alone makes a neuron-type difference look like a failure to replicate. SCHEMA
+    note kind 2, a rule and not a claim: because the manipulation is a knockdown, no sentence resting
+    on this record may be written as the gene being absent. DSC-022 cites L75 of this document, so no
+    line of this record is shared with it.
+- id: CEL-031
+  claim: >-
+    The receptors are three events inside a much wider programme: sequencing RNA from the skin of knockout
+    embryos at embryonic day 18.5 and comparing each genotype with wild type turned up differentially
+    spliced events that those authors sorted into five categories, cassette exons alone accounting for
+    between 55 and 72 per cent of the events that depended on the two factors and growing in number as
+    further alleles were removed, with the three receptors appearing among the most significant of the
+    mutually exclusive events rather than on their own.
+  topic: The breadth of the splicing change behind the knockout phenotypes
+  source:
+    doc_id: PMC4566030
+    title: >-
+      The splicing regulators Esrp1 and Esrp2 direct an epithelial splicing program essential for mammalian
+      development
+    authors: >-
+      Bebee, T. W.; Park, J. W.; Sheridan, K. I.; Warzecha, C. C.; Cieply, B. W.; Rohacek, A. M.; Xing,
+      Y.; Carstens, R. P.
+    journal: eLife
+    year: 2015
+    doi: 10.7554/eLife.08954
+    bibkey: bebee2015esrpprogram
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L37,L38
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4566030#L37,L38
+    quote: >-
+      The majority of AS events were identified in the SE category and comprise 55–72% of the total detected
+      Esrp-dependent AS
+  confidence: high
+  note: >-
+    tier: transcriptome-wide splicing comparison between knockout genotypes and wild type, with no isoform
+    perturbed. It is recorded despite being a transcriptome-wide count because it bounds two named cases
+    this chapter already carries, the receptor switch in CEL-018 and the clefting in CEL-019. SCHEMA note
+    kind 1: the design is at L37, which gives the tissue as full-thickness epidermis from embryos at embryonic
+    day 18.5, the libraries as polyadenylation-selected and strand-specific, two to three biological replicates
+    per genotype, and the event caller as rMATS; the share of cassette exons and the growth in their number
+    with each further allele removed are at L38. The five categories are cassette exons, alternative 5-prime
+    and 3-prime splice sites, mutually exclusive exons and retained introns. NO TOTAL COUNT IS CARRIED
+    AND NONE MAY BE: the numbers of events per genotype are printed only in the paper's figure 4A and
+    its summary table, and SCHEMA bars a figure as the sole anchor for a fact, so this claim gives the
+    share and the direction instead. The same two lines also report that six further previously known
+    targets split three ways by how many alleles had to go before their splicing moved, and that 48 events
+    found in the single and one-and-a-half knockouts were not called in the double, which those authors
+    read partly as a detection limit and partly as the variable exons of Cd44. SCHEMA note kind 3, this
+    project's inference and deliberately not in the claim: that the breadth of the change is why the clefting
+    and the kidney phenotype cannot be assigned to the receptor switch alone. The chapter makes that step
+    in its own voice. No other record cites L37 or L38 of this document.
+- id: CEL-032
+  claim: >-
+    The cycle does not quite close, and the gap is in two of the three variable exons: across sorted virus-specific
+    and naive human CD8 T cells from three to five vaccinated donors, the epitope encoded by the middle
+    variable exon stayed about level while the two encoded by the outer ones came back only to roughly
+    60 to 70 per cent of the naive level, so the memory cells carried less of the transcript holding all
+    three than naive cells do.
+  topic: How completely the CD45 isoform cycle returns
+  source:
+    doc_id: PMC12358852
+    title: >-
+      Regulation of CD45 isoforms during human effector and memory CD8 T cell differentiation: Implications
+      for T cell nomenclature
+    authors: >-
+      McGuire, D. J.; Akondy, R. S.; Yang, S.; Edupuganti, S.; Nagar, S.; Michael, G.; De Rosa, S. C.;
+      Newell, E. W.; Farber, D. L.; Kissick, H. T.; McElrath, M. J.; Ahmed, R.
+    journal: Proceedings of the National Academy of Sciences
+    year: 2025
+    doi: 10.1073/pnas.2322982122
+    bibkey: mcguire2025cd45reexpression
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L27,L30
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12358852#L27,L30
+    quote: >-
+      the CD45RA and CD45RC epitopes return slowly to levels approximately 60 to 70% of those seen in
+      naive CD8 T cells
+  confidence: high
+  note: >-
+    tier: isoform-resolved measurement on sorted human cells, with no perturbation. SCHEMA note kind 1,
+    and this record exists because the figure was sitting in a note while the chapter wrote that the cycle
+    closes above it: L30 is the line that carries the partial return, and no claim on this paper did.
+    A DEFECT IN THIS PASS'S OWN FIRST DRAFT, recorded because it would have put a false statement into
+    a record: that draft called the steady epitope the one carried by the constant region. It is not.
+    L27, now cited alongside L30, states that the three variably expressed exons are numbers 4, 5 and
+    6, standing in that order for the RA, RB and RC epitopes, so all three sit on variable exons, and
+    what L30 says is that the level of the middle one is largely constant between the populations compared
+    while the two outer ones return only partly. The error came from reading L27 through a truncating
+    pipe; the line was then dumped whole. The comparison is between virus-specific memory cells and naive
+    cells from the same study, read off the transcript analysis rather than off the flow cytometry, and
+    the authors note on the same line that the difference is too small to separate the two populations
+    by flow cytometry. SCHEMA note kind 2, a rule and not a claim: a chapter sentence may not turn about
+    60 to 70 per cent into a statement that 30 to 40 per cent is missing, because the measurement is of
+    two epitope levels relative to naive cells and not a partition of a population. The source block of
+    this record is a copy of CEL-007's, field for field, taken from research/02-animals.yml because this
+    pass did not open this document's meta.json and research/AGENT-BRIEFS.md forbids supplying bibliographic
+    metadata from memory; its metadata_source therefore still reads crossref, which is where those fields
+    came from, and nothing in it was typed by this pass. CEL-007 cites L22 and CEL-008 L35 of this document,
+    so no line is shared, and a check across all twelve research files found no record anywhere on L27
+    or L30. THE DONOR COUNT, which is row ch02:02-036 of research/reviews/RECORDS-OWED.md and which this
+    pass first reported as absent on a truncated read: a count is in the body, at L27, and this record
+    now carries it. Those authors measured the relative expression of each isoform by densitometry on
+    the virus-specific cells and on the naive, central-memory, effector-memory and terminally differentiated
+    populations from three to five donors, which is the denominator for the measurement this record rests
+    on. It is NOT the denominator for the 21 and 51.5 per cent reexpression kinetics in CEL-007, which
+    come from L22 and point to a supplementary figure; for those, a count is still not in the body, and
+    L55, read whole, describes the yellow fever cohort as donors aged 18 to 45 immunised with a standard
+    dose under a registered trial without giving their number. So row ch02:02-036 is owed a count this
+    record does not supply and stays open.
+- id: ANM-039
+  claim: >-
+    In two sponges the frame-preserving signal appears only once the highly alternative skipped exons,
+    which that survey defines as the ones whose exon-skipping rate falls between 30 and 70 per cent, are
+    looked at on their own: in the demosponge Amphimedon queenslandica the frame-preserving share rose
+    from 43.2 per cent of unskipped exons to 73.1 per cent of the highly alternative skipped ones (p =
+    2.55e-3), and in Sycon ciliatum the shift was milder (p = 0.022).
+  note: >-
+    tier: comparative frame-divisibility test within one genome, restricted to the subset of exons skipped
+    at 30 to 70 per cent. SCHEMA note kind 1: that subset definition is what makes the result true, because
+    L37 lists the species with a significant whole-transcriptome frame bias and neither sponge is among
+    them, naming the sponges instead among the non-bilaterians whose increase appears only in this subset,
+    which is why the claim is scoped to the highly alternative exons; the Sycon ciliatum figure is reported
+    at this line with its supporting panel in the paper's Additional file. Shares its cited line L37 with
+    ANM-038 on non-overlapping spans. Species overlap to declare, with the species now named because this
+    claim covers two of them: of the two sponges L37 names, it is Amphimedon queenslandica that ANM-046,
+    ANM-047 and ANM-048 also rest on, and those three come from a different group reading PMC4432959,
+    which studies that species alone. So they and the Amphimedon side of this claim are a second measurement
+    on one species rather than an independent sample of sponges, while the Sycon ciliatum side of it has
+    no counterpart among them. AMENDED 2026-12-18 by the severity-3 pass on research/reviews/ch02/fable-read-2026-12-18.md,
+    which flagged this record as one of its two records-side matters. The claim said the signal appears
+    only once "the most frequently skipped exons" are looked at on their own, while this note opens by
+    defining the subset as exons skipped at 30 to 70 per cent and then says, two sentences later, that
+    the claim is scoped to the highly alternative exons. Those are not one set: a 30-to-70-per-cent band
+    excludes the exons skipped most often of all, so the superlative described a different subset from
+    the one this note defines and the record disagreed with itself. The claim now reads the highly alternative
+    skipped exons, which is this note's own term and the term the stored quote carries, and nothing else
+    in the claim moves; the word-diff is two words for two and no figure changes. This pass opened no
+    paper and did not run paperclip, so it cannot say what any line of the document states or omits. The
+    correction is made from the disagreement inside this record and from the stored quote, not from a
+    reading of L37. THE BAND ITSELF STAYS NOTE-ONLY AND IS OWED: nothing here establishes which line defines
+    the 30 to 70 per cent, and a grep of all 213 claims in research/02-animals.yml for "30 to 70" returns
+    none, so no claim and no chapter sentence may state the band until a reader anchors it. chapters/02-animals.qmd
+    was corrected in the same pass: the sentence that followed the old wording now reads "In two sponges
+    the signal shows up only in the highly alternative skipped exons", which also drops a definite article
+    this claim does not carry. AMENDED AGAIN 2026-12-18 by the owed-records pass on research/reviews/RECORDS-OWED.md,
+    which opened L37 and read it whole. The passage immediately above is superseded in one respect and
+    kept verbatim so the correction is readable: its closing sentence, that nothing established which
+    line defines the 30 to 70 per cent and that the band had to stay note-only, is wrong. L37 is that
+    line. The same sentence of L37 that introduces the subset defines it in parentheses, as a restriction
+    to the highly alternative exons, at an exon-skipping rate of 30 to 70 per cent, and that is the body
+    of the paper and not the figure legend at L38, so the caption rule does not bite and the band is promotable
+    to the claim on the anchor this record already carries. The claim now carries it, as a relative clause
+    naming the band and attributing the definition to the survey. Word-diff against the previous claim:
+    nothing was removed and one clause of 17 words was inserted after the words highly alternative skipped
+    exons, taking the claim from 60 words to 77; every figure, species name and p value is unchanged,
+    and the previous claim is quoted in full in the passage above. The rate itself is the per-exon quantity
+    the survey computes from the reads on the three junctions of an exon triplet, which is defined in
+    its methods at L103 to L105 and is carried in this file by ANM-116; those lines were read for this
+    amendment and are not cited here, because a patch cannot change an evidence block and the band itself
+    needs no line but L37. What this closes: row 1218:02-29 of research/reviews/RECORDS-OWED.md, which
+    asked for exactly this reconciliation, and the first half of row ch02:02-103, the claim now naming
+    which sponge is which. Still open from that row: nothing in this file says that the Sycon ciliatum
+    side has no counterpart in the other group's records, which this note says and no claim does. One
+    thing this pass checked and the register has right: no sentence of chapters/02-animals.qmd states
+    the band, a grep of the chapter for 30 to 70, 30-70 and rES returning nothing, so this is a promotion
+    with no prose site depending on it, which is why the register files it as requested rather than owed.
+- id: ANM-048
+  note: >-
+    tier: authors' interpretation of their own census against published values for other species. SCHEMA
+    note kind 1: the comparator half of this sentence, that skipping usually leads the mix in bilaterians,
+    is attributed by these authors to earlier work at L103 and was not measured here, so the chapter must
+    take that half from ANM-036 and ANM-037 instead; the intron-size-to-skipping correlation they invoke
+    is likewise cited rather than measured. Independence to declare: this group and Grau-Bove's are different,
+    so the sponge-against-other-animals contrast does not rest on one laboratory, but it does rest on
+    one sponge species measured twice. SHARED ANCHOR DECLARED 2026-12-18 by the owed-records pass, as
+    SCHEMA requires on both sides: ANM-118 now also cites L103, for the comparator half this note identified
+    as unclaimed, and the two records quote non-overlapping spans of that line, this one the yeast comparison
+    and ANM-118 the bilaterian statement with the two reference markers printed on it. The instruction
+    in this note to take the comparator from ANM-036 and ANM-037 instead is now spent in one direction
+    and stands in the other: ANM-118 carries what these authors state about bilaterians and says in its
+    own note that it is a relay, while ANM-037 remains the only measurement of which event leads the mix,
+    and it runs the other way.
+- id: ANM-043
+  note: >-
+    tier: authors' conclusion drawn from their own 65-genome survey plus a projection of a trained classifier
+    onto reconstructed ancestral genomes. SCHEMA note kind 1: the projection is set out at L88, which
+    this record cites alongside the conclusion at L93, and the classifier behind it is a binomial logistic
+    regression that sorts exons by the architecture of the gene around them, with an area under the ROC
+    curve of 0.752 and a 95 per cent interval of 0.743 to 0.762, which L77 states along with the count
+    of the species it was built from, 24. The Methods at L130 give that same count over the dataset itself:
+    18,678 skipping events of known gene architecture from 24 representative eukaryotic species, split
+    two thirds to one third into 12,452 events for fitting and 6,226 for testing. One line of the paper
+    disagrees with those two: the Fig. 7 legend at L78 describes a model with the same area under the
+    curve and the same 0.522 threshold, so the same model over the same 18,678 events, as resting on 22
+    species. The count is 24, and this is firmer than a preference between two numbers: 24 is in the Results
+    at L77 and in the Methods at L130, SCHEMA bars a legend from being the sole anchor for a fact, and
+    22 stands only in that legend. A SCHEMA note kind 2 rule follows and cannot become a claim: a chapter
+    sentence that gives the training set a size gives 24, anchored at L77 or L130, and never 22. The remaining
+    kind 1 facts: the ancestral intron densities it consumes are taken from two earlier comparative-genomics
+    papers listed in the paper's Table 1 at L51 to L66, not estimated here, and the ancestral intron lengths
+    come from phylogenetically independent contrasts among living species (L67). SCHEMA note kind 3, this
+    project's reading: one of those two earlier sources is credited in Table 1 to this paper's own first
+    author, so the ancestral densities for the holozoan nodes are not independent of this group. This
+    is the evolutionary counterpart of the distinction chapter 2 already ends on, between a change in
+    the proportions of event types and that change being what produced the biology. PROMOTED 2026-12-18
+    by the owed-records pass on research/reviews/RECORDS-OWED.md row ch02:02-090. The kind 3 sentence
+    above, that one of the two earlier sources is credited in Table 1 to this paper's own first author,
+    had two parts: the credit itself, which is printed in the table at L51 to L66 and in the reference
+    entry at L172 and is therefore a kind 1 fact, and the step from a repeated name string to one person
+    and to non-independence, which is kind 3 and stays here. The first part is now ANM-119, which cites
+    the byline at L3, the Urholozoa row at L53 and the reference entry at L172, and which counts off the
+    table how the two sources divide between the nodes. No line of this record is shared with it. This
+    note is otherwise unchanged, including its ruling that a chapter sentence giving the training set
+    a size gives 24 and never 22.
+- id: ANM-053
+  note: >-
+    tier: methodological comparison between two analyses of overlapping coleoid editing data. SCHEMA note
+    kind 1: the adoption of the method is stated in the later paper's Materials and Methods at L71, which
+    this record cites alongside the result at L28, and L28 is where it says its extended analysis found
+    similar results. The two data sets overlap but are not the same: ANM-051's paper reanalyses six previously
+    published mollusc transcriptomes, while this one covers eight species, six of them reused and two
+    newly sequenced (L57). SCHEMA note kind 3, this project's own caution: the acknowledgements at L104
+    thank a "Jiang Zhang", and the document does not say whether that string is one person or the two
+    authors of ANM-051's paper, so nothing here treats it as either. Non-independence of the adaptive
+    side from the prevalence survey is declared on ANM-049. SCHEMA note kind 1, added 2026-12-12: the
+    third clause of this claim, that the later paper turns down the conclusion and not the finding, sits
+    on L6 and on neither of the two lines this record cited before, so L6 is now cited. L28 in fact ends
+    by allowing that the nonadaptive mechanism could account for the very results it has just reported,
+    which is why the refusal has to be read from L6 and not from L28. Shared anchor declaration: ANM-052
+    also cites L6, and the two records quote non-overlapping spans, this one from L28 and ANM-052's from
+    L47. NON-INDEPENDENCE TO DECLARE, the strongest in this dispute: three of the four name strings on
+    this paper's byline at L3 stand in the ten-name list its own reference entry at L140 gives for the
+    2017 trade-off paper behind ANM-050, and at L57 it reuses sequencing data for which that study is
+    the citation given; ANM-115 anchors it, and the step from name string to person is SCHEMA kind 3,
+    this project's inference. PROMOTED 2026-12-18 by the owed-records pass on research/reviews/RECORDS-OWED.md
+    row ch02:02-082. The sentence above, that L28 ends by allowing that the nonadaptive mechanism could
+    account for the very results it has just reported, was the fact that row asked for and it is now ANM-120,
+    on L28, which also names the second alternative the line gives, a preference at those positions for
+    the base editing produces. Shared anchor declared on both sides: this record and ANM-120 both cite
+    L28 and quote non-overlapping spans of it, this one the sentence reproducing the earlier finding and
+    ANM-120 the concession that closes the paragraph. The shared-anchor declaration already in this note,
+    naming ANM-052 on L6, is unaffected.
+- id: CEL-018
+  claim: >-
+    Two splicing factors are what choose between the epithelial and mesenchymal fibroblast growth factor
+    receptors in vivo: measured by semi-quantitative radioactive RT-PCR across nine genotype combinations,
+    mouse epidermal Fgfr2-IIIb splicing did not shift at all until Esrp2 as well as Esrp1 had been deleted,
+    so a single copy of Esrp2 holds it, and in the double knockout Fgfr1, Fgfr2 and Fgfr3 each switched
+    completely to the IIIc form.
+  note: >-
+    Measured by semi-quantitative radioactive RT-PCR on purified E18.5 epidermis, so the "no change" is
+    within the resolution of a gel rather than an RNA-seq quantification. This is the primary the chapter
+    needs in place of the review it currently cites for FGFR material. AMENDED 2026-12-18 by the owed-records
+    pass on research/reviews/RECORDS-OWED.md row ch02:02-029, which opened L34 and read it whole. The
+    assay was in this note and not in the claim, and a chapter may not be written from a note, so the
+    claim now names it: the words semi-quantitative radioactive RT-PCR are the paper's own designation
+    of the method and stand on L34, the line this record already cites. Word-diff against the previous
+    claim: the five words across nine genotype combinations became measured by semi-quantitative radioactive
+    RT-PCR across nine genotype combinations, and the words until both Esrp1 and Esrp2 were deleted became
+    until Esrp2 as well as Esrp1 had been deleted; nothing else moved and no figure, gene name or genotype
+    count changed. That second change is not cosmetic: the seven words it replaces were a span this record
+    shared with its own cited line, which is the echo the gates look for, and the previous claim had carried
+    it since the record was written. The two parts of the sentence above are now of different kinds. That
+    the method is semi-quantitative radioactive RT-PCR is kind 1 and is in the claim. That the result
+    is therefore read off a gel, and that a no-change on one is within the resolution of a gel rather
+    than of an RNA-seq quantification, is SCHEMA note kind 3, this project's own reading, and stays here:
+    no line of the paper says it, so a chapter that wants it must say it in the book's own voice. The
+    tissue is full-thickness epidermis from embryos at embryonic day 18.5, which L34 does not state and
+    L37 does, and which CEL-031 now carries for the sequencing arm of the same paper. The sentence above
+    about this being the primary the chapter needs in place of the review it cites for FGFR material is
+    unchanged and still open.
+- id: CEL-019
+  note: >-
+    The count of more than forty embryos evaluated is on L22; the clefting and the Esrp2 viability statement
+    are both on L21, which is why the record cites the pair. The Esrp1 knockout changes many exons besides
+    Fgfr2, so the clefting cannot be attributed to the receptor switch alone. Claim restated 2026-11-23
+    to remove an 8-word span shared with its own audit quote; content unchanged. PROMOTED IN PART 2026-12-18
+    by the owed-records pass on research/reviews/RECORDS-OWED.md row ch02:02-040. The sentence above,
+    that the Esrp1 knockout changes many exons besides Fgfr2, is now CEL-031, on L37 and L38 of the same
+    paper: it carries the design of the sequencing comparison, the five event categories, the 55 to 72
+    per cent share of cassette exons and the growth in that number as further alleles were removed. What
+    CEL-031 deliberately does not carry, because the per-genotype totals are printed only in that paper's
+    figure 4A and SCHEMA bars a figure as a sole anchor, is any count of events. The second half of the
+    sentence above, that the clefting therefore cannot be attributed to the receptor switch alone, is
+    SCHEMA note kind 3, this project's inference, and stays here for the chapter to make in its own voice;
+    it is not in CEL-031's claim either.
+- id: DSC-028
+  note: >-
+    gamma-C4 is the one gamma-protocadherin that cannot pair sideways with itself, which links this exception
+    to the requirement in DSC-027. Overall gamma-protocadherin protein is also reduced in this allele,
+    and a high-expressing gamma-C4 transgene gave only incomplete rescue, so insufficiency of gamma-C4
+    is not fully separated from insufficiency of protein. FLAGGED 2026-12-18 by the severity-3 pass on
+    research/reviews/ch02/fable-read-2026-12-18.md, finding 3.11. The two facts in this note, that overall
+    gamma-protocadherin protein is reduced in this allele and that a high-expressing gamma-C4 transgene
+    rescued only incompletely, are SCHEMA note kind 1: they are in the paper, they are what keeps insufficiency
+    of gamma-C4 separate from insufficiency of protein, and they are promotable with their own line anchors.
+    This pass opened no paper and did not run paperclip, so it cannot say what any line of the document
+    states or omits. What this pass can say is that no claim in research/02-animals.yml carries either
+    fact, this record's own claim stopping at the self-avoidance failure. WHAT THE PROSE DOES MEANWHILE:
+    the chapter had been stating the first fact flatly and uncited as "The allele is not the only variable
+    in it, so this is the weakest of the three results in this subsection". The severity-3 pass deleted
+    that sentence outright rather than writing from this note, and did not replace the ranking, because
+    no field of this record supports a ranking either and a first attempt at one ("rests on one allele")
+    was wrong, this note recording a transgene experiment as well. The chapter now reports the gamma-C4
+    exception with its preprint status and without a caveat, which understates the confound until the
+    promotion lands. PROMOTED 2026-12-18 by the owed-records pass on research/reviews/RECORDS-OWED.md
+    row ch02:02-025. The passage above is now stale in one respect and is kept verbatim so the change
+    is readable: where it says that no claim in research/02-animals.yml carries either fact, DSC-031 now
+    does, on L18 and L79 of the same document. DSC-031 states the reduced protein level as what it is
+    on the line, a caveat those authors relay from their reference 22, and it states the transgene add-back
+    as rescuing self-avoidance on only some of the paper's four readouts, with the readout-by-readout
+    account in its own note. This record keeps L17 and the self-avoidance failure; the two do not share
+    an anchor.
+- id: DSC-022
+  note: >-
+    RNA interference knockdown, not a null allele. The same line reports giant-fibre interneuron dendrites
+    unchanged by knockdown and by overexpression of one isoform; the same paper does find strong dendrite
+    defects in motoneurons and in aminergic and peptidergic efferent neurons, so the result is neuron-type-specific
+    rather than a failure to replicate. PROMOTED 2026-12-18 by the owed-records pass on research/reviews/RECORDS-OWED.md
+    row ch02:02-094. Both qualifiers in the passage above are now in a claim of their own, DSC-032, on
+    L41, L68 and L70 of the same document: that the manipulation is targeted RNA interference with added
+    Dicer-2 rather than a null allele, and that the same study found severe dendrite defects in the three
+    classes of efferent neuron it drove the knockdown in. This record keeps L75 and the LC4 negative,
+    and the two do not share an anchor. The sentence above about the giant-fibre interneurons on this
+    same line is unaffected and is still carried by no claim.

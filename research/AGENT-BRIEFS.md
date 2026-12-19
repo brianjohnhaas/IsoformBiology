@@ -1432,3 +1432,36 @@ prints both its own byline and its own reference entry for the other paper. Then
 a single source establishes the whole relation and the sentence can cite it.
 That is the `PRO-390` shape, and the byline passes of 2026-12-12 reached it for
 most of their records.
+
+## An absence found through a truncating pipe is not an absence, settled 2026-12-18
+
+Three separate record passes reported this on one evening, independently, and
+one of them nearly shipped a false claim on it. It is now the most common way
+this project reaches a wrong conclusion about a source.
+
+**The shape.** An agent greps a document for a term, reads the output, finds
+nothing, and writes that the source does not say it. The grep found it. The
+output was elided: `paperclip grep` abbreviates a long line with an ellipsis,
+a terminal truncates at its width, and `sed` or `cut` in the pipeline throws
+away the rest of the line. One source line in this corpus runs to 1,500
+characters, and the term sat at the far end of it.
+
+**What it cost.** A chapter 8 pass concluded a cross-chemistry check was
+absent from a paper when it was present. A chapter 2 pass reported no donor
+count in a body that gives one, and in the same session wrote a claim calling
+an epitope "carried by the constant region" when all three are on variable
+exons. A chapter 9 pass wrote up a row wrongly before re-reading the lines
+whole. None of the four gates can see any of this, because a claim built on a
+line nobody read whole still verifies against the fragment that was read.
+
+**The rule.** Before any sentence of the form *the source does not say X*, and
+before any claim that rests on what a line contains, **dump the line whole to
+a file and read the file.** Not the grep output, not the terminal, not a
+piped extract. State in the report which lines were read whole and which were
+read through a filter; the three passes that found this all disclosed it, and
+that disclosure is what let the error be caught.
+
+**And scope the pattern, not the needle.** A chapter 2 sponge grep used
+`sponge|Porifera|Sycon|Amphimedon` and missed *Oscarella carmela*, which is
+the two-haystack rule arriving in a new place: a pattern narrow enough to
+match only what you expected cannot tell you what is there.

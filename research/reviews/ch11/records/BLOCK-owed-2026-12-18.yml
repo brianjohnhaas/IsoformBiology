@@ -1,0 +1,1035 @@
+# Patch block: the owed-records pass of 2026-12-18 (chapter 11).
+# Closes open rows of research/reviews/RECORDS-OWED.md against the sources.
+# Records carrying only changed fields and no source/evidence are PATCHES;
+# records carrying a source are whole replacements or new records.
+# Report: research/reviews/ch11/owed-2026-12-18.md
+claims:
+- id: PRO-107
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. Yeast two-hybrid
+    against a human open reading frame library, then pairwise retesting. The claim gives 87 genes against the
+    246 of PRO-105, both counts read from the paper; the chapter should state the two counts rather than a
+    ratio, and the phrase "about a third" that an earlier version of this note explained is no longer in the
+    claim. This record is the scope limit on PRO-105''s assay panel: the protein-binding arm reaches 253 of
+    the 693 cloned isoforms. Preprint, as PRO-105. Shares L44 with PRO-425, written 2026-12-18, which quotes
+    the span naming the yeast two-hybrid screen and the open reading frame collection it was run against and
+    states a different finding; the two spans are disjoint.'
+- id: PRO-409
+  topic: disordered regions rather than domains - the folding method and the protein class
+  note: 'Promoted 2026-12-05 by the chapter 11 promotion pass, block 2, from a note on PRO-129. Built against
+    base md5 97cd39cc7e1e024e7eab56178f1faba3; rebuild rather than merge if the base has moved. tier: statement
+    of the prediction method and the protein class behind a structural comparison. PRO-129''s claim is unscoped
+    and states a median disorder figure with no gene class in it; its note holds both the AlphaFold2 provenance
+    and the warning that transcription factors are an unusually disordered class. The clone collection itself
+    is already claim-level on PRO-105, at 693 isoforms of 246 transcription-factor genes, so a writer can tie
+    the two together without this record; what this record adds is the predictor''s name and the class-level
+    disorder statement that makes the warning writable. The class statement is those authors'' citation of
+    earlier work, reference 62 on the same line, and must be attributed that way and not to this paper. Shares
+    L43 with PRO-129 and PRO-130, which quote the median figures and the rarity of solved isoform structures
+    respectively; all three spans are disjoint and the three findings differ. Preprint, as PRO-105. Settled
+    2026-12-18 by the chapter 11 owed-records pass, row ch11-p2:11-15. L43 was re-read whole for that row:
+    it says solved structures of alternative isoforms were rare and that those authors therefore generated
+    AlphaFold2 predictions of each cloned isoform in order to see differences in three-dimensional structure,
+    and then says, as a separate sentence, that alternative isoforms were predicted to hold more of their sequence
+    in disordered regions than their reference isoforms. Nothing on the line says which method assigned the
+    disordered regions, so no record can attribute that call, and this claim does not: it reports the folding
+    and the class-level statement separately, which is what the line supports. The word "predictor" has come
+    out of `topic:` for that reason, since the digest a writing pass works from prints `topic:` and not this
+    note, and the earlier wording invited a sentence crediting AlphaFold2 with the disorder figures of PRO-129.
+    The absence itself is not promotable under SCHEMA: it is a fact about no paper. A leads entry records where
+    the method would be named. One sentence of the note above is spent by this: the name this record adds is
+    the name of the folding method, not of whatever assigned the disordered regions, and no record in this
+    file can supply the second.'
+- id: PRO-183
+  note: 'tier: method assessment against simulated ground truth. The 98.70 and 95.38 per cent are primary genomic
+    placement accuracy with the long-read-derived reference arm, which an earlier version of this claim did
+    not name although the abstract scopes them to it and reports the short-read arm as similar; that is where
+    a footprint is put in the genome and not which isoform it is credited to. The isoform-level comparison
+    is the abundance correlation, and there the direction reverses between species. The abstract also carries
+    a second comparator, DeepShape-prime, at 0.8844 and 0.9225, which the claim does not use. Every figure
+    in this record comes from the abstract although the document runs to 100 lines, and two qualifiers that
+    bear on it sit in methods lines this record does not cite. L34 names the footprint generator in the simulation
+    as the footprint_generator utility that ships with RiboMap, so the tool that made the ground truth belongs
+    to one of the comparators. L36 says what was compared was each method''s whole workflow, its reference
+    and its allocation rule included, so no part of the margin can be laid at the door of the assignment step
+    by itself. Both are readable facts and promotable as records of their own. Preprint, 2026, no citations
+    at the time of reading, and the benchmark was run by the authors of the winning method, so confidence medium.
+    The Ribomap comparison matters because Ribomap is the assignment step in PRO-161. Both promotions were
+    made on 2026-12-18 by the chapter 11 owed-records pass: the footprint generator and the authorship of the
+    benchmark are now PRO-426, on L1, L33 and L34, and the whole-workflow scope of the comparison is now PRO-427,
+    on L36. Those two sentences of this note are spent. Shares L1 with PRO-426, which holds no span on L1 at
+    all: its quote is sliced from L34 and it cites L1 for the opening sentence in which those authors say they
+    developed the method, so the placement accuracies quoted here are uncontested. The third fact in this note,
+    that the benchmark was run by the authors of the method it favours, was promoted only in its factual half,
+    who ran it; that it favours them is this project''s reading and under SCHEMA it belongs in the book''s
+    voice or nowhere, so no claim asserts it.'
+- id: PRO-387
+  claim: One document's reference list prints the author lists of two of the three papers the chapter uses
+    for its sceptical position. The 2015 proteomics survey of which isoform predominates stands under six names,
+    Ezkurdia, Rodriguez, Carrillo-de Santa Pau, Vazquez, Valencia and Tress; the 2017 review of whether splicing
+    is what makes the proteome complex stands under three, Tress, Abascal and Valencia. Valencia and Tress,
+    each with the same initials in both entries, stand in both lists.
+  note: "tier: authorship overlap read off reference entries, not a result about biology. Written 2026-12-05\
+    \ by the cross-block matrix corrections pass to replace an authorship question that PRO-219's note, LEAD\
+    \ 64 and a section of research/reviews/notes-ch11.md had each logged as unanswerable. The six-name list\
+    \ is at PMC5836368 L73 and matches the source block of PRO-218 and PRO-352 on every field the two have\
+    \ in common: title, journal, year and DOI. The volume and pages the entry prints have no counterpart in\
+    \ a source block, which carries neither, so they were not compared. The three-name list is at L69 and matches\
+    \ the source block of PRO-219 on the same four fields. Four further entries corroborate the two lists independently:\
+    \ PMC8563012 L371 and PMC6886501 L97 for the 2015 paper, PMC10713452 L160 and PMC6114036 L157 for the review.\
+    \ Both source papers are abstract-only in this corpus and neither carries a byline of its own, so a reference\
+    \ entry printed in a document that was read is the best evidence available and is better than the Crossref-resolved\
+    \ metadata field, which is what the publisher filed and not a line anyone here opened. The 2007 third member\
+    \ of the group is PRO-388. Two cautions. The names are surnames with initials as the entries print them,\
+    \ which is what a reference entry gives; no byline for either paper was read. And PMC5836368 L68 carries\
+    \ a different Tress, Abascal and Valencia paper of the same year, \"Most Alternative Isoforms Are Not Functionally\
+    \ Important\", which is not a chapter document, so the entry at L69 is the one that matches PRO-219 and\
+    \ L68 must not be mistaken for it. This project's reading, which no document states: the chapter's sceptical\
+    \ pole is one group stating and restating a position over ten years, not three readings arrived at separately,\
+    \ so the chapter either says that in its own voice or writes nothing about their independence. Declared\
+    \ on PRO-158, PRO-218, PRO-352 and PRO-219.\n Amended 2026-12-12 by the second read of the records promoted\
+    \ on 2026-12-05, which was the first time anyone had checked them against their sources. The claim said\
+    \ the 2017 review argued that splicing is not what makes the proteome complex. A reference entry carries\
+    \ a title and nothing else, and this one's title is itself hedged, so the entry cannot establish what the\
+    \ review argues. The claim now names the review's subject and stops there. Amended 2026-12-18 by the chapter\
+    \ 11 owed-records pass, closing row ch11-p2:11-12 of research/reviews/RECORDS-OWED.md. The claim said \"\
+    under six names\" and \"under three\" and named only the two that overlap, so the six names existed in\
+    \ this record only inside the audit quote, which SCHEMA says is never published, and the chapter had narrowed\
+    \ its sentence to two names for want of the third. Both entries were re-read whole for this amendment rather\
+    \ than copied from the quote or from the note above: L73 prints Ezkurdia I., Rodriguez J. M., Carrillo-de\
+    \ Santa Pau E., Vazquez J., Valencia A. and Tress M. L. for the 2015 survey, and L69 prints Tress M. L.,\
+    \ Abascal F. and Valencia A. for the 2017 review. The claim gives surnames, as PRO-389 does, and the initials\
+    \ stay in this note and in the quote; the caution above, that these are reference-entry names and that\
+    \ no byline of either paper was read, is unchanged and still governs. With the six named here, the overlap\
+    \ with the eight-name APPRIS entry of PRO-389 can be stated as three names, Ezkurdia, Valencia and Tress,\
+    \ as a comparison between two of this book's records made in the book's own voice while citing both. L68\
+    \ still carries a different Tress, Abascal and Valencia paper of the same year and is still not the entry\
+    \ this record uses."
+- id: PRO-040
+  note: 'tier: annotation and junction-read analysis of one locus, no perturbation. The three lengths are written
+    out in the running text of the cited line. That line also points at a figure panel, but the figure is not
+    what the lengths rest on. The schemes do not agree on the middle exon. This paper writes 3, 18 and 22 base
+    pairs; PRO-289 writes microexons of 19 or 22 nucleotides; PRO-296 gives 18 nucleotides for the exon it
+    calls V. PRO-289 already flags the disagreement, and it is flagged here too so neither side is silent.
+    Shares a group with PRO-044 to PRO-047: the same institution and an overlapping byline. The two bylines,
+    and what in them is a match and what is this project''s inference, are set out in the notes on PRO-044
+    to PRO-047. Shares L17 with PRO-428, written 2026-12-18, which quotes the span defining the isoform labels
+    from the two constitutive exon numbers and states a different finding; the two spans are disjoint. PRO-428
+    exists because the exon numbers 4 and 6 were in this record''s audit quote and in no claim, while the chapter''s
+    figure prints them.'
+- id: PRO-302
+  note: 'tier: proposal by the authors, not a measurement. This is the independence point rather than a new
+    biological claim: PRO-051 records the same proposal from kerry2024rps24hypoxia, and the last author is
+    shared, so the chapter must not present the two as two groups raising the same idea. Nothing in either
+    paper measures a modification on either terminus. Shares document and line L37 with PRO-304 and PRO-316;
+    L37 is one long discussion paragraph in content.lines, the three records quote non-overlapping spans and
+    state different findings, and the document offers no finer line to cite. This note used to name PRO-305
+    as the third record here. That is wrong. PRO-305 cites a different document altogether, bio_ea2f2a326e66,
+    and has no line in common with this one. A fourth record now shares L37: PRO-429, written 2026-12-18, which
+    quotes the sentence separating what those authors showed of the endogenous transcript from what they showed
+    with FLAG-tagged protein, a span disjoint from the three already here and a finding of its own.'
+- id: PRO-304
+  note: 'tier: one laboratory''s inference from someone else''s proximity-labelling data. This is the origin
+    of the sentence that PRO-062 records from magadi2025rps24, which cites the proximity-labelling paper directly
+    (PRO-305) rather than this one; putting the two together is the chapter''s own step and not a statement
+    either paper makes. The chapter''s current phrasing, that the protein lies beside the entry channel, is
+    stronger than either source supports. The same line also puts the carboxy terminus at the surface. No reference
+    mark is attached to that clause. L37 names the 2015 structure once, and the name closes the sentence after
+    it, the one about different post-translational modifications. So this note used to say the surface claim
+    is attributed in text to that structure, and the line does not go that far. The structure itself is held,
+    as abstract-only doc_id 66160739, and PRO-318 cites it. This note used to say it had not been retrieved.
+    The assertion still sits awkwardly beside PRO-303. L37 also carries PRO-302 and PRO-316, on spans that
+    do not touch this one and with findings of their own. PRO-305 was named here as the third; it belongs to
+    another document and shares no line. A fourth record now shares L37: PRO-429, written 2026-12-18, which
+    quotes the sentence separating what those authors showed of the endogenous transcript from what they showed
+    with FLAG-tagged protein, a span disjoint from the three already here and a finding of its own.'
+- id: PRO-316
+  note: 'tier: isoform-resolved counts over a chosen event panel. The denominator is sixty-eight alternative
+    splicing events in ribosomal protein messenger RNAs, not genes and not all events in them; the cells are
+    HEK293 at one per cent oxygen against normal air, assayed by end-point PCR with primers flanking each event
+    followed by capillary electrophoresis, with the index calculated as the long product over the sum of long
+    and short. All of that is on L21, which this record now cites: the panel, the cell line, how the index
+    is computed, the six events over the threshold, the forty that moved not at all, and the decision to carry
+    five of the six forward after RPLP0 was dropped for weak detection. L50 repeats the assay and the oxygen
+    tension in the methods. The sixty-three is the arithmetic complement of those five and nothing narrower.
+    It is sixty-eight less five, so it takes in RPLP0, which cleared the threshold and was dropped anyway,
+    together with the events below the threshold and the events whose difference could not be calculated. So
+    "conserved" is this paper''s word for everything it did not pursue: it is not a count of events below the
+    threshold, and it is not a count of events that did not change. An earlier version of this claim called
+    all sixty-three unchanged, and a first correction of it called them all below the threshold; both are wrong,
+    which is why the claim now gives the sixty-three, the six and the forty separately. The Figure 3 legend
+    at L22 splits the remainder further, into events below ten per cent and events that could not be calculated,
+    and those two figures are legend-only and must not be stated. L25 gives a fuller reason for the choice
+    than the claim carries: among the panel this is the one event that both matches the curated RefSeq transcripts
+    and changes what the protein reads. Shares line L37 with PRO-302 and PRO-304, which quote non-overlapping
+    spans of the same discussion paragraph and state different findings; both of those records name PRO-305
+    as the third sharer, which is wrong, and this record is the third. A fourth record now shares L37: PRO-429,
+    written 2026-12-18, which quotes the sentence separating what those authors showed of the endogenous transcript
+    from what they showed with FLAG-tagged protein, a span disjoint from the three already here and a finding
+    of its own.'
+- id: PRO-307
+  note: 'tier: isoform-restricted construct with a biochemical readout, no organismal phenotype. The anchor
+    was moved off the Figure 5 legend at L27, which the schema forbids as the sole source for a fact, onto
+    the results text at L25 and the construct methods at L54; the same result is stated again in the discussion
+    at L37. The controls and the culture conditions are stated only in that legend, which is why they are here
+    and not in the claim: the legend gives EDTA as the treatment that dissociates polysomes, beta-actin as
+    a protein not expected in the fractions, and U87MG glioblastoma in normal air at twenty-one per cent oxygen.
+    L44 gives the EDTA concentration and L52 lists the two antibodies used. Same laboratory as kerry2024rps24hypoxia.
+    This is the record the chapter needs for the claim that both ends are made, as distinct from both transcripts
+    existing. Read again 2026-12-18 for row ch11-p2:11-18 of research/reviews/RECORDS-OWED.md. The claim''s
+    first sentence does not say which of its two halves is endogenous and which is tagged, and the chapter
+    needed that separation; the authors state it themselves at L37 and it is now PRO-429, which a sentence
+    about what level the protein evidence sits at should cite beside this record. One caveat that belongs with
+    both: the methods at L52 list a commercial anti-RPS24 antibody beside the anti-FLAG, so a chapter sentence
+    must not say that this work saw no endogenous RPS24 protein at all; what the records support is narrower,
+    that no line read in that work shows either of the two protein ends observed without a tag.'
+- id: PRO-342
+  claim: 'The same measurement made in cell lines gave a narrower and higher answer than tissue did: PKM2 accounted
+    for 98.6 per cent of total PKM protein in MCF10a, 98.4 per cent in HeLa, 98.9 to 99.0 per cent in the cell
+    line the measurement names A459, a name this paper''s introduction writes as A549 in its account of the
+    earlier study it re-investigates, and 95.8 to 97.5 per cent in HEK293, so a reader who knew only the cell-line
+    values would have placed the minor isoform at one to four per cent of the gene''s output when in bladder
+    tissue it was closer to forty.'
+  note: 'tier: the same targeted assay applied to cell lines and to tissue, compared. This is the most direct
+    measurement I found of how badly a cell-line isoform ratio transfers, and the comparison is within one
+    study and one assay, which is what makes it usable. The source spells the lung carcinoma line two ways:
+    L100 and the table rows at L77 and L78 write A459, which is what the audit quote preserves byte-exact,
+    while L13 of the same document writes A549 for the same line in the earlier Western-blot study whose panel
+    this one overlaps. That is the ground for the claim keeping A549: the name is the document''s own somewhere,
+    not a silent repair. L13 is cited so a reader can see both spellings. L101 is now cited too, because the
+    bladder range the second half of this claim works from is there and nowhere else. The tissue side of the
+    comparison is PRO-341, which quotes a span of L101, and PRO-344, which quotes another; this record holds
+    no span on L101 at all and neither of those two declares it. The second half of the claim sentence is my
+    own arithmetic on the two ranges, not a statement those authors make. Amended 2026-12-18 by the chapter
+    11 owed-records pass, closing row ch11-p1:11-158 of research/reviews/RECORDS-OWED.md, which asked for the
+    spelling to be disclosed in the claim and not only here, because a note is not citable and the chapter
+    had published A549 as though the measurement line carried it. Both spellings were re-read for the amendment
+    rather than carried from the note above: a grep of the document for the two strings returns L13, L77, L78
+    and L100, and L13 was read whole, where A549 names the panel of the earlier Western-blot study this paper
+    is re-investigating, reference 10, rather than this paper''s own measurement. So the claim no longer asserts
+    either spelling as the line''s: it names both and says which part of the document each is in. What it still
+    does not do, and must not, is assert that the two spellings are one cell line: that identification is this
+    project''s reading and no line read states it, which is also why the claim no longer calls the line a lung
+    carcinoma line, a description that is on no line opened here. The decision an earlier pass recorded above,
+    to keep A549 on the ground that the name is the document''s own somewhere, is not reversed by this amendment:
+    A549 is still in the claim, beside A459, with each attached to the part of the document that prints it,
+    so the chapter need not inherit a choice between them. Half of that row is stale in the register and was
+    already satisfied: L101 is cited and so is L100.'
+- id: PRO-386
+  claim: The 2022 long-read proteogenomics study this chapter cites beside that comparison stands under sixteen
+    names, of which the last author and one further co-author also stand in the author list this book records
+    for the paper that defines and runs the comparison.
+  note: 'tier: comparison of the author lists of two cited documents. Two names are settled by the bylines
+    themselves. Gloria M. Sheynkman closes both author lists, and Peter J. Castaldi is on both; the comparison
+    paper''s list is at L3 of PMC12047184 and the one quoted here at L3 of PMC8892804. A third name is not
+    settled: it turns on "Ben T. Jordan" in one list and "Ben Jordan" in the other standing for one person.
+    The two papers do share a University of Virginia departmental line in their affiliation blocks, but nothing
+    in this corpus ties a named author to a named affiliation line, so a count of two additional shared co-authors
+    goes beyond what the documents will bear, which is one. The dependence also runs deeper than this note
+    allowed, and the better evidence for it is a line rather than a byline. L60 of PMC12047184 says the WTC-11
+    data were put through a proteogenomics Nextflow pipeline those authors had built and published before,
+    and the two works it cites for that pipeline include Miller and colleagues for 2022, which is the paper
+    this record quotes. The two works therefore have a method in common and not only a set of people, and the
+    later paper says as much on its own line. PRO-005 states the result this record bears on and has no note
+    of any kind. Its own cited line credits the comparison to an earlier GENCODE analysis belonging to those
+    authors, while its claim calls that the annotation-derived analysis. Fixing one word there is cheaper,
+    and better anchored, than any comparison of bylines. This is recorded because the chapter currently reports
+    the long-read re-run as corroboration without saying whose it is, and the project''s reviewers find more
+    defects in sentences about independence than in sentences about biology. It is not a criticism of either
+    result.
+
+    DECLARED 2026-12-05, cross-block matrix corrections pass. Two further legs of the Sheynkman cluster this
+    record already declares, both inconsequential. Evidence is the byline-first matrix of 2026-12-05 (research/reviews/ch11/MATRIX.md),
+    which read the bylines named; this pass did not re-open them. Gloria M. Sheynkman is shared with PMC11014633
+    (PRO-105 onward), both bylines read, and with 62346183 (PRO-101 to PRO-103), where her presence on the
+    2016 paper is corroborated by PMC11014633''s own reference entry at L145 rather than by a byline, that
+    document being abstract-only. No record sets this paper beside either of those two for a quantity and MATRIX.md
+    judges both inconsequential. This record''s own declaration against PMC12047184 is unchanged and is the
+    model the rest of the file should copy.
+
+
+    PROMOTED 2026-12-05. The deeper dependence this note describes from L60 of the other document is now PRO-397,
+    which cites L60 and the reference entry at L166 and therefore anchors both halves of it: that those authors
+    had built the workflow themselves, and that the second of the two works they cite for it is the paper this
+    record quotes. The chapter should cite PRO-397 for the shared method and this record only for the shared
+    names, which remain what this record''s own line will bear. The note''s recommendation about PRO-005 is
+    also acted on: that record''s own line carries the possessive and a corrections pass widened its quote
+    to reach it.
+
+
+    APPENDED 2026-12-05, promotion pass block 2. The claim said "two further co-authors" where this note already
+    said the documents bear one, so the claim has been brought into line with its own note and now says one.
+    Counted again from the two dumped lines rather than carried from the note: L3 of PMC8892804 holds sixteen
+    names, with Peter J. Castaldi tenth and Gloria M. Sheynkman sixteenth and last, and L3 of PMC12047184 holds
+    twelve, with Castaldi tenth and Sheynkman twelfth and last. So two name strings are shared, one of them
+    the last author of both, which is a last author plus one further co-author. The third name remains unsettled
+    on the same grounds as before: "Ben T. Jordan" stands second on PMC8892804 and "Ben Jordan" sixth on PMC12047184,
+    and reading the two as one person is this project''s reading. Correcting one statement made to this pass:
+    it is not the case that only the last author is writable, since Castaldi is on both lines by exact name
+    string. No digit in the claim changed. Amended 2026-12-18 by the chapter 11 owed-records pass, closing
+    row ch11-p2:11-01 of research/reviews/RECORDS-OWED.md. The claim said the long-read-derived proteome "was
+    produced by a group sharing its last author", and that is not what the documents say. L58 and L59 of PMC12047184
+    were read whole for this amendment: they are a methods heading and paragraph in which the comparison''s
+    own authors extract RNA from WTC-11 cells and prepare and sequence the long-read library themselves, so
+    the proteome was produced by the comparison''s own group, not by the group this record''s byline belongs
+    to, whose own long-read line is Jurkat per PRO-411. The claim now says what its cited line will bear, a
+    shared last author and one shared co-author, and says that the thing shared with the quoted paper is the
+    workflow, which is PRO-397''s fact and PRO-430''s. The counts in the claim are unchanged and were re-counted
+    from the dumped line rather than carried from this note: L3 of PMC8892804 splits into sixteen names, Ben
+    T. Jordan second, Peter J. Castaldi tenth, Gloria M. Sheynkman sixteenth and last. Nothing in this amendment
+    weakens the dependence the record exists to state, and nothing in it strengthens the dependence either:
+    two shared name strings are two shared name strings, and an earlier draft of this sentence, which said
+    the chapter could now put it more strongly, was itself a step past the records. What this record will bear
+    is the overlap. Who made the data is PRO-430''s fact and where the workflow came from is PRO-397''s, and
+    a chapter sentence drawing those three together into one group''s self-assessment is drawing it in the
+    book''s own voice. The opening words "are not independent" have also come out of the claim: that was a
+    verdict of this project''s sitting where a chapter would inherit it behind a citation, the same shape this
+    pass took out of PRO-423.'
+- id: PRO-217
+  claim: 'A separate line of evidence for absence comes from the ribosome side, and from human neurons and
+    embryonic stem cells: in a published experiment that supplies both footprints and RNA abundance across
+    polysome fractions for those samples, isoforms with RNA expression that failed the translation test were
+    enriched in the monosome fraction while the isoforms called translated were enriched in polysomes at every
+    length range tested; those authors read the monosome signal as also fitting a minority of the isoforms
+    they called translated being nonsense-mediated-decay substrates, which tend to sit on single ribosomes
+    rather than polysomes.'
+  note: 'tier: orthogonal fractionation evidence for a translation call, in human embryonic stem cells and
+    neurons. The link to decay is those authors'' interpretation, supported by the known monosome association
+    of decay targets rather than measured here, and they attach it to the set they predicted translated and
+    not to the RNA-expressed-but-untranslated set; an earlier version of this claim and this note had those
+    two the wrong way round. PRO-030 to PRO-032 are not a second laboratory''s work: they cite this same paper,
+    as do PRO-162 to PRO-168 and PRO-174 to PRO-176, so fourteen records in this file rest on a single publication,
+    which matters to any sentence about how many separate lines of evidence the chapter has. Amended 2026-12-18
+    by the chapter 11 owed-records pass, closing row ch11-p2:11-09 of research/reviews/RECORDS-OWED.md: the
+    material was in this note and in no claim, so the chapter carried the result under a paragraph saying the
+    human measurement rests on glia and glioma alone. The material is now in the claim, read again from the
+    cited line rather than taken from this note. One finding of that row does not survive the reading. The
+    review and the register both say the two records of this paper disagree about which human material the
+    study used; they do not. L22, which PRO-030 cites, lists the footprint input as human and mouse glia and
+    glioma, mouse hippocampus and mouse embryonic stem cells, so PRO-030 is right that the genome-wide human
+    figures rest on glia and glioma. L27, the line this record cites, is a different experiment on a different
+    and separately referenced dataset of human neuronal and embryonic stem cell samples, in which the same
+    samples supply the footprints and the polysome-fraction RNA. Both records were right and the apparent conflict
+    was between two experiments, not between two readings. L27 also carries 27,552 and 25,034 translated isoforms
+    for stem cells and neurons, which this claim does not use, and states that the three length ranges exist
+    to control for short messages translating on single ribosomes.'
+- id: PRO-174
+  claim: Run on the same samples, the two isoform-level ribosome-profiling methods, ORQAS and ORFquant, agreed
+    better about which genes are translated than about which isoforms are, measured as a Jaccard index; and
+    the reading frames that only ORFquant called translated turned out to have little or no RNA expression.
+  note: 'tier: head-to-head method comparison on shared input. No Jaccard value is given on the line, which
+    points to a supplementary figure, so the claim states the ordering and not a number. Reported by the authors
+    of one of the two methods rather than by a neutral third party, which is the independence caveat here.
+    The paired record is PRO-177, which is the other method''s own headline. Amended 2026-12-18 by the chapter
+    11 owed-records pass, closing row ch11-p2:11-10 of research/reviews/RECORDS-OWED.md. The claim said "the
+    second method", which the chapter had inherited as "the second of the two" and which a reader could only
+    resolve by counting the order in which the section introduces the tools. L25, this record''s own cited
+    line, names both: it is the comparison of ORQAS with ORFquant, and the sentence about frames with low or
+    no RNA expression is about the frames predicted only by ORFquant. The ordinal is gone and both tools are
+    named, which also brings this record into line with PRO-175, where both names were already in the claim.'
+- id: PRO-252
+  claim: 'Testing the same reporters in five cell lines separated the two ends of the transcript: luciferase
+    output from the leader reporters was alike in kind across all six conditions, the sixth being one of those
+    five lines read again at an earlier timepoint, the one stated exception being a narrowed gap between the
+    two RICTOR leaders, while the tail reporters varied considerably, and those authors attribute that to microRNAs
+    and other tail-binding factors differing between cell types where initiation factors are uniformly abundant.'
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. The difference
+    measured was protein output from isoform-restricted reporters, compared across cell lines. HEK 293T, A549,
+    K-562, MCF-7 and Hep G2, plus HEK 293T at a second timepoint, all listed at L46, with the leader-against-tail
+    comparison at L47; the panel is nine leaders and eight tails, so the generalisation rests on a small panel.
+    The replicate structure in this note, three technical and three biological replicates per condition, is
+    at L48, which is the Figure 6 legend; SCHEMA bars a caption as the sole anchor for a fact, so it must not
+    be promoted from there. The explanation is those authors'' own and must be attributed. This is the most
+    direct published answer to why tail results differ between systems. Amended 2026-12-18 by the chapter 11
+    owed-records pass, closing row ch11-p2:11-08 of research/reviews/RECORDS-OWED.md, where five and six both
+    stood in this claim with nothing saying what the sixth condition was, so the chapter read as though it
+    had made an arithmetic error. L46 was read again for the amendment rather than taken from this note: it
+    adds four cell lines to the original one and then adds that same original line at a shorter timepoint of
+    two hours, which is the sixth condition. The claim now says that in the general form, since the reason
+    for the second timepoint, the role of RNA stability in the luciferase readout, is on the same line and
+    belongs to a sentence about stability rather than to this one.'
+- id: PRO-256
+  claim: Those authors put the share of genes affected at roughly 15 per cent of the genes that carry tandem
+    tails, several hundred genes, each with significantly different stabilities between its two tail forms,
+    and said that the large consequences reported for selected genes in particular contexts are real but are
+    not the norm in those fibroblasts.
+  note: 'tier: practitioners'' own summary of the size of their effect, with its denominator. NIH 3T3; the
+    denominator is genes with tandem three-prime untranslated regions detected in those cells. Shares a cited
+    line with PRO-257, which quotes a different span and makes a different claim. Amended 2026-12-18 by the
+    chapter 11 owed-records pass, closing row ch11-p2:11-13 of research/reviews/RECORDS-OWED.md. The claim
+    read "roughly 15 per cent of tandem-tail genes with significantly different stabilities", which parses
+    two ways, and a close read of the chapter withdrew its own repair because choosing between them meant choosing
+    from this note. L56 was read whole for the amendment: the 15 per cent is a share of the tandem-tail genes,
+    the genes it counts are the ones with significantly different stabilities, and the line gives several hundred
+    as the count. Both are now in the claim, so the phrase has one parse and the denominator no longer lives
+    only here. This is the same defect the arithmetic pass of 2026-12-18 found in PRO-377, a share whose base
+    is fixed by a trailing modifier rather than by the noun it belongs to; it was found by reading the percentages
+    of this file for their referents after that pass.'
+- id: PRO-027
+  claim: Those authors report that genes whose tails the stress response had already shortened can escape the
+    clearance that removes the long forms and can hold their transcript level once the stress is over, and
+    they read that as tail-site choice working to preserve messages under stress.
+  note: 'tier: transcriptome-wide association between site choice and surviving the post-stress clearance,
+    not an intervention. The cited line says such genes can escape clearance, which is a weaker verb than the
+    claim''s framing would support if it were pushed further. Shares line L7 with PRO-025, PRO-026: L7 is a
+    single line in content.lines, the quoted spans do not overlap and each record states a different finding,
+    so the sharing is legitimate under SCHEMA. Declared here because this record did not declare it. A question
+    for a later pass, and not a finding. The string Bin Tian stands second in the byline I read at L3 of PMC12207440,
+    whose L5 gives a Wistar Institute address, and Tian, B. stands last in the byline I read at L3 of PMC5995920,
+    whose L4 gives Rutgers. One investigator having changed institution would account for that, but no line
+    of either paper says so, and a matching surname and initial beside two affiliation blocks is this project''s
+    inference. It is worth resolving because PRO-025 to PRO-027 and PRO-044 to PRO-047 would otherwise read
+    as unrelated strands. Amended 2026-12-18 by the chapter 11 owed-records pass, closing row ch11-p2:11-16
+    of research/reviews/RECORDS-OWED.md, which asked for exactly this: the claim framed the finding as "shortening
+    the untranslated region is protective", the cited line will only bear "can evade", and the chapter followed
+    the claim word for word. L7 was read whole for the amendment. Two things it fixes beyond the verb. The
+    line is about a class of genes, those whose tails the stress itself shortened, and not about a transcript
+    that had switched before the stress, which is what the old claim''s second half described; and the line
+    pairs escaping clearance with holding transcript abundance after the stress, which the old claim dropped.
+    One correction to that row, and to the caveat above, which says the cited line''s verb is weaker than the
+    claim''s framing: the line closes on those authors'' own reading that this kind of tail-site choice can
+    act to preserve messages under stress, so a protective reading is on the line after all, as their interpretation
+    and not as their measurement. The claim now carries the measured verb and that reading separately and attributed,
+    which is what the old claim had collapsed into one assertion. The span carrying the reading is quoted by
+    neither PRO-025 nor PRO-026, the two other records on L7, which hold the stress-shortening and the TIA1
+    spans.'
+- id: PRO-366
+  claim: 'What a frameshifted tail is made of determines what happens to the protein carrying it: the tails
+    read out of three-prime untranslated sequence were enriched in proline and predicted to carry more unstructured
+    sequence than the canonical tails they replace, markedly more for the subset whose proline content rose
+    most, and in each of the several such extensions those authors compared against its own canonical protein,
+    in panels they place in a supplementary figure, the extension caused proteasome-dependent destabilisation
+    and strongly reduced basal expression while messenger RNA expression was not decreased, with a proline-free
+    version of the alternative U2AF26 tail significantly stabilised.'
+  note: 'tier: isoform-specific biochemical difference, no organismal phenotype. "In all cases tested" is those
+    authors'' own phrasing for a handful of cases shown in a supplementary figure, not a survey, and the proline-free
+    variant is the rescue that ties the effect to composition rather than to the tail''s mere presence. The
+    disorder statement rests on predicted secondary structure, specifically an increase in predicted coil,
+    not on a structural measurement. Two qualifiers from the same cited line that an earlier version of this
+    note left out and that change what the record supports: the line ends with those authors allowing that
+    an extended carboxy terminus need not cost the protein stability at all, and that regulated skipping will
+    therefore do other work besides. They also lay part of the drop in basal expression at the door of poor
+    codon choice rather than of stability: optimising the codons lifted expression and left the half-life where
+    it was. The result therefore does not run one way only. The quarrel between laboratories that this note,
+    and the matching item in research/reviews/notes-ch11.md, built out of it and PRO-362 is smaller than it
+    reads. What the chapter should set out is what each study measured, not a dispute between them. Shares
+    line L33 with PRO-367, which quotes a non-overlapping span of it and states the proteome-scale half-life
+    comparison; neither record declared the pair, and PRO-367''s note names the document rather than the line.
+
+    DECLARED 2026-12-05, cross-block matrix corrections pass. An inconsequential author overlap, which does
+    not disturb this record''s own statement about an unrelated laboratory. Evidence is the byline-first matrix
+    of 2026-12-05 (research/reviews/ch11/MATRIX.md), which read the bylines named; this pass did not re-open
+    them. Wei Chen is on this byline and on the byline of PMC4965872 (PRO-014 to PRO-016, PRO-221 to PRO-226,
+    PRO-253), with the Berlin Institute for Medical Systems Biology at the Max Delbruck Center in both affiliation
+    blocks; reading those as one person is this project''s reading of a byline name plus an institution block,
+    since nothing in these documents ties a named author to a particular affiliation line. This record''s existing
+    comparison is with PRO-362, whose documents MATRIX.md confirms share no name and no institution, so that
+    statement stands unchanged.
+
+
+    APPENDED 2026-12-05, promotion pass block 2. The two line-end qualifiers this note describes are now a
+    claim of their own, PRO-413, anchored on L33, which this record already cites: that not every extended
+    carboxy terminus will cost a protein its stability, and that part of the drop in basal expression is suboptimal
+    codon use, since optimising the codons raised expression without altering stability. So the paragraph no
+    longer has to report a one-way result the authors disclaim. PRO-413 quotes the closing sentence of L33
+    and this record quotes the destabilisation finding, so the spans are disjoint; L33 now carries three records
+    with this one and PRO-367. Amended 2026-12-18 by the chapter 11 owed-records pass, for row ch11-p2:11-11
+    of research/reviews/RECORDS-OWED.md, which asked for a claim stating how many cases "all cases tested"
+    is. There is no count to state. L33 was read whole: those authors write that they compared the expression
+    of several frameshift carboxy-termini with the respective canonical proteins, and the panels are in Additional
+    file 1, Figure S2A to S2D, so the body gives a scope word and not a number, and a count read off four panel
+    letters would be a count taken from a figure reference. What the claim can carry, and now does, is the
+    scope word and the location of the evidence, which is enough for a chapter sentence to stop reading as
+    a survey. A leads entry records where the number would be found. The phrase "in all cases tested" is gone
+    from the claim, so a chapter quoting it as those authors'' phrase must take it from the chapter''s own
+    attribution and not from this record.'
+- id: PRO-423
+  claim: The expanded reference catalogue of translated reading frames carries Leron W Kok sixth and Eric W
+    Deutsch eighth of the forty-eight names on its own byline, and the same paper's reference entry for the
+    peptide assessment of the earlier frame set prints that assessment's first three authors as Deutsch, Kok
+    and Mudge. The entry's third name has a counterpart on the catalogue's byline as well, a Jonathan Mudge
+    standing forty-fifth, but the entry writes Mudge JM and the byline writes no middle initial, so that leg
+    of the overlap is a near match of name strings where the other two are exact.
+  note: 'tier: comparison of a document''s own byline with its own reference entry for the other paper. Written
+    2026-12-12 by the chapter 10 and 11 byline pass, which exists because three chapter reviews in a row found
+    independence facts sitting in note fields where no claim carries them and no writer working from the digest
+    sees them. THE QUOTE IS A REFERENCE ENTRY, which is unusual but is the right anchor here, on the precedent
+    of PRO-390 and PRO-387: both sides of the comparison sit inside this one document, its own byline on one
+    line and its own reference entry for the other paper on another, so every clause of the claim is checkable
+    from the lines this record cites. L3 is this paper''s byline, dumped and read whole, forty-eight names
+    counted one at a time off the dumped line, with Kok sixth and Deutsch eighth. L180 is its reference 13
+    and prints Deutsch EW, Kok LW, Mudge JM and then et al., for the bioRxiv preprint this corpus holds as
+    bio_dd6f4fc16e2a, the document behind PRO-186 to PRO-192; the entry''s title and the preprint identifier
+    match that record''s source block, and I also dumped and read that preprint''s own byline at L2, which
+    begins Deutsch, Kok, Mudge in that order. The claim names only Deutsch and Kok because the entry''s third
+    name, Mudge JM, corresponds to Jonathan Mudge forty-fifth on this byline and Jonathan M Mudge third on
+    the other, which is a middle-initial variant rather than an identical string. This promotes the sentence
+    in PRO-185''s and PRO-186''s notes that the two papers share many authors, which the chapter 11 prose review
+    lists as the first of two undeclared overlaps in the unannotated-frames section. ONE FIGURE HERE IS NOT
+    CITABLE AND NO CHAPTER SENTENCE MAY USE IT, because it spans two documents and so sits on no line this
+    record cites: setting the two dumped byline lines against each other gives twenty-seven name strings printed
+    identically on both and five more differing only in a middle initial or a given-name form, out of the forty-three
+    names on the peptide paper''s byline. It is recorded so a later reviewer does not have to re-derive it
+    and does not mistake the narrow claim above for the whole relation; a claim for it would need a record
+    anchored on each byline. That a name string printed in two places is the same person, and so that the works
+    are not independent lines of evidence, is kind 3 in SCHEMA.md''s three kinds of note: this project''s judgement,
+    for the chapter to state in its own voice or not write at all. The claim stops at the printed names and
+    their printed positions. WHAT THIS LICENSES is the disclosure the chapter does not make at line 1388, where
+    the peptide work is introduced as assessing a frame set under the catalogue''s name. Use with PRO-185,
+    PRO-186 to PRO-192, PRO-394, PRO-395, PRO-401 and PRO-419. Neither L3 nor L180 of this document is cited
+    by any other record in this file. Amended 2026-12-18 by the chapter 11 owed-records pass, closing two rows
+    of research/reviews/RECORDS-OWED.md at once. Row loose:11-02: the claim ended "The catalogue and the peptide
+    test of the frame set it supersedes are therefore not two groups'' work", which is SCHEMA kind 3, this
+    project''s own verdict, sitting inside a claim where a chapter would inherit it behind a citation. The
+    prose site was repaired on 2026-12-12 and the record was not, so the record was the last place the step
+    survived. The sentence is gone, and the chapter may draw the same conclusion in its own voice while citing
+    the names. Row ch01040506:11-04: the Mudge leg was named in this note as not claimed, and the claim now
+    carries it with its weaker basis stated inside the claim, on the model of PRO-422. Both legs were re-counted
+    from the dumped byline rather than carried from this note: L3 splits into forty-eight names, Leron W Kok
+    sixth, Eric W Deutsch eighth, Jonathan Mudge forty-fifth. Nothing in the claim now asserts that the two
+    papers are one group''s work; it states what the two lines print.'
+- id: PRO-236
+  claim: 'At AKR7A2 the readout was a tagged protein made from transfected messenger RNA, not the native gene:
+    cells were given in vitro transcribed copies of the message carrying leaders of set lengths and a green
+    fluorescent protein tag at the far end of the coding sequence. With the native 20-nucleotide leader one
+    message produced both a mitochondrial and a cytosolic protein, lengthening the leader to 40 nucleotides
+    gave the mitochondrial protein alone, and mutating the first start codon removed the mitochondrial protein,
+    which ties the two destinations to the two start codons.'
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. The difference
+    measured was where the protein ended up, using isoform-restricted constructs. Human cells transfected with
+    in vitro transcribed messenger RNA carrying a defined 5-prime end and a C-terminal GFP tag; the extension
+    used was Xenopus beta-globin sequence. The coding sequence is identical throughout, which is what makes
+    this a consequence of untranslated length. Same paper as the VHL case the chapter already carries; this
+    is the gene the mechanism was established on. Amended 2026-12-18 by the chapter 11 owed-records pass, closing
+    row ch11-p2:11-14 of research/reviews/RECORDS-OWED.md for this half of it: the construct was in this note
+    and in no claim, and the chapter''s localisation paragraph read as endogenous protein. The construct is
+    on this record''s own cited line, L19, read again here, which states the transfection, the in vitro transcription,
+    the defined leader lengths and the carboxy-terminal tag in one sentence, so nothing was promoted from a
+    legend. The companion half is PRO-237, where the tag is not on the cited line.'
+- id: PRO-237
+  claim: 'The same held at ALDH9A1, whose annotated leader is four nucleotides, and again from transfected
+    messenger RNA rather than from the native gene: the annotated message made both a mitochondrial and a cytosolic
+    protein, lengthening the leader to 40 nucleotides pushed output toward the mitochondrial one and shortening
+    it further pushed output the other way, and separately strengthening the weak context of the first start
+    codon also favoured the mitochondrial one.'
+  note: 'tier: isoform-specific biochemical or binding difference, no organismal phenotype. The difference
+    measured was where the protein ended up, using isoform-restricted constructs. Human cells, in vitro transcribed
+    messenger RNA with a GFP tag. Two leader features act together at this gene, length and start-codon context,
+    which is why a single-feature account of leader effects will underpredict; compare PRO-231. PRO-238 also
+    cites L25 of this paper, which is a whole results paragraph in this corpus; the two quoted spans do not
+    overlap, this record''s sitting later in the line than PRO-238''s, and the two state different findings.
+    Amended 2026-12-18 by the chapter 11 owed-records pass, for row ch11-p2:11-14 of research/reviews/RECORDS-OWED.md.
+    The cited line L25 says "using mRNA transfection" and that is now in the claim, so this result no longer
+    reads as endogenous either. The tag is a different matter and is deliberately not in this claim: for this
+    gene the green fluorescent protein tag is named only in the Figure EV3 legend at L26 and in the plasmid
+    table at L63, and SCHEMA bars a legend as the sole anchor for a fact. A chapter sentence wanting the tag
+    for the pair should cite PRO-236, whose own line carries it for AKR7A2.'
+- id: PRO-410
+  claim: 'Training a search database on the sample''s own RNA sequencing did not reach a ceiling, and the experiment
+    behind that is one cell line in two states: in Jurkat T cells, unstimulated and stimulated, those authors
+    report that the trained database increased how many isoforms they found, and that detection never saturated.'
+  note: 'Promoted 2026-12-05 by the chapter 11 promotion pass, block 2, from a note on PRO-212. Built against
+    base md5 97cd39cc7e1e024e7eab56178f1faba3; rebuild rather than merge if the base has moved. tier: those
+    authors'' own statement of a limit on their own result. This is the honest caveat on the 28 per cent gain
+    in PRO-212''s claim, and it was note-only. It sits on L29, which PRO-212 already cites, in the closing
+    sentence of that line, two sentences beyond the span PRO-212 quotes. Shares L29 with PRO-212, which quotes
+    the 92 proteoforms and the 16 per cent; the two spans are disjoint and the findings differ. The companion
+    request on the same note, naming the sequencing behind the custom database as short rather than long, is
+    declined: see the lead in this block. L29 is cited by no other record. Amended 2026-12-18 by the chapter
+    11 owed-records pass, closing row ch11-p2:11-52 of research/reviews/RECORDS-OWED.md, raised by the second
+    read: no scope word survived into this claim, and "that gain" had no antecedent inside it. L29 was read
+    whole for the amendment. It opens on the deep detection and quantification in unstimulated and stimulated
+    Jurkat T cells and closes on the saturation clause, and the clause attaches to the narrower statement that
+    training the database on the RNA sequencing increases isoform discovery, which is what the claim now says.
+    The 28 per cent of PRO-212 is a different comparison on a different line, the abstract at L9, and this
+    claim no longer points at it even implicitly; PRO-212 carries "in one T-cell line" and does not carry the
+    stimulation. The scope phrase is worded away from the line''s own order, which shared six words with it.'
+- id: PRO-210
+  claim: Across the whole human UniProt collection, and setting aside the peptides containing the ambiguous
+    residue codes X, B and Z, of 148,042 sequences in release 2012_10 only 81,444, or 55.0 per cent, carry
+    even one tryptic peptide unique to them, 8,603 of those being Swiss-Prot isoform entries; isoform-specific
+    peptides made up 6 per cent of the unique peptides available, and among the 1,302 entries whose unique
+    peptides had evidence in every mass-spectrometry repository checked, just 10 were isoform entries.
+  note: 'tier: in-silico digestion count over a named database release. Denominator is all human UniProtKB
+    sequences in release 2012_10, which mixes reviewed canonical entries, reviewed isoform entries and unreviewed
+    TrEMBL entries, so this is not a count of annotated isoforms and must not be read as one. The release is
+    old, which the claim states. The 55.0 per cent and the isoform count are at L152, the 6 per cent at L153
+    and the 10 of 1,302 at L156. The denominator is the UPI set, which the Table 1 row at L33 defines as the
+    whole of UniProtKB for one species, Swiss-Prot canonical and isoform entries merged with TrEMBL, and that
+    row also carries the release, so L33 is in the anchor for both. The neighbouring rows name narrower datasets
+    of the same release, so L19, the Swiss-Prot-only row, would be the wrong anchor for these figures.
+
+    DECLARED 2026-12-05, cross-block matrix corrections pass. Two inconsequential author overlaps on this document,
+    both the same two people. Evidence is the byline-first matrix of 2026-12-05 (research/reviews/ch11/MATRIX.md),
+    which read the bylines named; this pass did not re-open them. Maria Jesus Martin and Juan Antonio Vizcaino
+    on this byline are also on the bylines of PMC13010147 (PRO-185) and bio_dd6f4fc16e2a (PRO-186 to PRO-192),
+    with EMBL-EBI named in all three affiliation blocks. This record is cited for a tryptic search space and
+    nothing in the file sets it against the peptide evidence for unannotated frames, which is why MATRIX.md
+    judges both inconsequential; a later pass that does weigh them must carry this.
+
+
+    CLASSIFIED 2026-12-05, promotion pass. check_claim_digits.py reports 148,042 and 81,444 as absent from
+    the cited lines and both are on L152, which was opened and read whole: it prints them as 148 042 and 81
+    444, with spaces where this book uses commas, a spelling the check cannot match. The 8,603 on the same
+    line is printed bare and does match, as does the release string on L33. So the flags are a spelling this
+    check cannot match; nothing needs widening and no figure needs dropping.
+
+
+    APPENDED 2026-12-05, promotion pass block 2. The composition this note calls the one fact that keeps a
+    reader from reading the percentage as a proportion of isoforms is now a claim of its own, PRO-412, anchored
+    on L152, which this record already cites. It is the composition of the resolvable set rather than of the
+    whole release: 19,756 of the 81,444 from Swiss-Prot, 11,153 of those canonical and 8,603 isoform entries,
+    and 61,688 from TrEMBL. The release''s own definition remains the Table 1 row at L33, which this project
+    does not let carry a fact alone, so the body breakdown is what was promoted. PRO-412 quotes the sentence
+    after the one quoted here, so the two spans are disjoint. One sentence of this note is now stale and is
+    left in place rather than rewritten: check_claim_digits.py was run over this record against the base and
+    reports no figure missing, so 148,042 and 81,444 are no longer flagged and nothing here needs widening.
+    Amended 2026-12-18 by the chapter 11 owed-records pass, closing row ch11-p2:11-54 of research/reviews/RECORDS-OWED.md.
+    L152, which this record cites, states the 81,444 and the 55.0 per cent under an exclusion the claim did
+    not carry, and the line opens with it: the X-, B- and Z-containing unique peptides are excluded. The condition
+    is now in the claim, which is where it has to be for the chapter to state the figure. The same amendment
+    was made to PRO-412 for row 11-53. What the line does not say is how many sequences the exclusion removed,
+    so neither claim says.'
+- id: PRO-417
+  claim: 'Those authors read the complement as the reassuring figure: more than 96 per cent of the MANE loci
+    they evaluated held no alternative isoform that both outscored the primary one and survived their expression
+    filters, which they take as a sign of that annotation''s consistency and of the method''s sensitivity together.'
+  note: 'Promoted 2026-12-05 by the chapter 11 promotion pass, block 2, from a note on PRO-138. Built against
+    base md5 97cd39cc7e1e024e7eab56178f1faba3; rebuild rather than merge if the base has moved. tier: those
+    authors'' own reading of the complement of their own result. Checked rather than assumed: the figure is
+    printed on L27 as over 96 per cent and is not 100 minus the 3.4 per cent in PRO-138''s claim, so it is
+    a promotable fact and not this book''s arithmetic. Without it the section stands on two small percentages
+    with no reassuring side and reads more alarming than its own source. Shares L27 with PRO-138, which quotes
+    the 940 isoforms at 632 loci, and with PRO-139, which quotes the 35 per cent below 70; all three spans
+    are disjoint and the three findings differ. Amended 2026-12-18 by the chapter 11 owed-records pass, closing
+    row ch11-p2:11-55 of research/reviews/RECORDS-OWED.md. The line says "the MANE loci evaluated here" and
+    the claim said "reference loci", so the denominator kept its size and lost the annotation it is a denominator
+    over. The annotation''s name is back in the claim. PRO-138 carried the same drift on the same document,
+    in its 3.4 per cent, and was amended with this one.'
+- id: PRO-138
+  claim: Over that catalogue, 22,644 transcripts, 9.7 per cent of those examined, encoded an isoform whose
+    predicted structure scored higher confidence than the gene's reference isoform, and after filtering on
+    expression 940 isoforms across 632 loci, 3.4 per cent of all MANE loci, looked more stably folded than
+    the annotated primary product.
+  note: 'tier: annotation-wide structure prediction compared against a reference annotation. The unfiltered
+    22,644 and 9.7 per cent figures are on the same line, with the denominator "all examined transcripts";
+    the filtered 940 has a different denominator, loci carrying a reference transcript. The filter was added
+    because many high-scoring transcripts encoded short, lowly expressed fragments, which the same line states.
+    The authors read the complementary number as the reassuring one: over 96 per cent of reference loci had
+    no higher-scoring alternative isoform passing the filters. Shares L27 with PRO-139, quoting a different
+    span.
+
+
+    APPENDED 2026-12-05, promotion pass block 2. The complementary figure this note describes is now a claim
+    of its own, PRO-417, anchored on L27, which this record already cites. It was checked before being promoted:
+    over 96 per cent is printed on the line and is not 100 minus the 3.4 per cent in this claim, so it is the
+    source''s figure and not this book''s arithmetic. PRO-417 quotes that sentence and this record quotes the
+    940 isoforms at 632 loci, so the spans are disjoint; L27 now carries three records with this one and PRO-139.
+    Amended 2026-12-18 by the chapter 11 owed-records pass, alongside PRO-417, for row ch11-p2:11-55 of research/reviews/RECORDS-OWED.md.
+    This record''s cited line writes "3.4% of all MANE loci" and the claim wrote "3.4 per cent of reference
+    loci", the same loss of the annotation''s name that row found in PRO-417. The claim now names MANE. The
+    binding of the percentage itself was checked at the same time and is right: the 3.4 per cent is a share
+    of loci, the 632 loci carrying the 940 isoforms, and not a share of the isoforms. One word of the claim
+    changed with it, "at" to "across", which breaks a six-word run the claim shared with its own stored quote;
+    the run was there before this amendment and is numerals and the nouns they count, below the eight-word
+    gate.'
+- id: PRO-374
+  claim: 'The mechanism that produces a one-residue difference by inserting or deleting a codon was quantified
+    long before the chapter''s partition: splice acceptors carrying the NAGNAG motif, whose two tandem acceptors
+    sit three bases apart, occur in 30 per cent of human genes and are used alternatively in at least 5 per
+    cent of human genes, both figures being shares of all human genes and neither a share of the other, with
+    those authors reporting the distribution to be non-random, evolutionarily conserved and tissue-specific.'
+  note: 'tier: read from the abstract only; one acceptor motif counted across a genome, whose alternative-use
+    share and five distribution biases the abstract asserts without any supporting text in the record held
+    here. This record carried no tier before. text_access is abstract_only. Both denominators are human genes.
+    For the 5 per cent the abstract says these acceptors are functional in at least that share of human genes.
+    The claim turns that into alternative use, which asks less of the evidence but is still an interpretation
+    and not the abstract''s word. This is a neighbouring mechanism to the chapter''s ragged codon and not the
+    same quantity: a tandem acceptor inserts or deletes one residue, while a ragged codon is rebuilt from different
+    pieces and substitutes one residue without changing the length. Any chapter sentence that puts the 5 per
+    cent beside the chapter''s 17 per cent must say that the two count different things over different denominators.
+    Checked and amended 2026-12-18 by the chapter 11 owed-records pass, under the standing job that came out
+    of the PRO-377 amendment of the same day: find any other claim in this file that binds a share to the nearest
+    plural noun rather than to its referent. The binding here was right and the wording was not. The claim
+    said "at least 5 per cent of them", where "them" could be read as the 30 per cent of genes carrying the
+    motif; the abstract line states both figures over the same base, that these acceptors occur in 30 per cent
+    of human genes and are functional in at least 5 per cent of human genes. The claim now names the base twice
+    and says in so many words that neither figure is a share of the other, which is what SCHEMA asks for in
+    place of a note telling the prose what not to compute. No figure changed. Abstract-only, so nothing finer
+    than this sentence exists to cite.'
+- id: PRO-064
+  claim: Clustering single cells on the splicing scores of RPS24 and one other gene alone, with no use of expression
+    levels, sorted them into three tissue compartments, classifying stromal, epithelial and immune cells in
+    one human individual at 78, 84 and 95 per cent accuracy in that order, and at 70, 100 and 49 per cent in
+    a second individual, with the endothelial compartment left out for holding too few cells.
+  note: 'tier: a test of how far two genes'' splicing scores alone can place a cell in its compartment, run
+    on two human individuals, nothing perturbed. The three accuracies are stromal, epithelial and immune in
+    that order, so the 49 per cent is the immune compartment in the second individual, which those authors
+    attribute to that individual contributing about a third as many cells; an earlier version of this claim
+    carried no accuracies at all and left that arm invisible. The endothelial compartment was excluded because
+    it held 3.7 and 4.5 per cent of cells in the two individuals, so the test is over three compartments and
+    not four. The second gene is ATP5F1C; PRO-065''s cross-species statement is about RPS24 and MYL6, so the
+    two records are not about the same pair of genes. Shares L236 with PRO-065, which quotes a different span.
+    Amended 2026-12-18 by the chapter 11 owed-records pass, from the share-binding sweep that PRO-377''s amendment
+    prompted. The claim read "getting 78, 84 and 95 per cent of them right", where "them" sat beside the three
+    compartments and the three figures looked like one accuracy reported three times over an unnamed set. L236
+    was read whole: each figure is the classification accuracy for one named compartment, stromal, epithelial
+    and immune in that order, so the three belong one to each and the claim now says which is which. The second
+    individual''s three figures follow the same order on the same line. No figure changed.'
+- id: PRO-168
+  claim: The same pipeline's predictions were also checked against mass-spectrometry peptides. Regions that
+    are in a distinct reading frame in one isoform, so a peptide can be assigned unambiguously, exist in 44,299
+    human and 34,329 mouse annotated isoforms under Ensembl release 85, and of the isoform-specific reading
+    frames actually tested, 48 to 73 per cent were validated by footprint P-site density or by peptides, against
+    328,200 peptides drawn from seven public mouse brain, hippocampus and embryonic-cell datasets.
+  note: 'tier: cross-assay validation of a translation call against public peptide data. The peptide sets are
+    mouse only and come from different experiments on matching tissues, not from the same samples, so this
+    is agreement between two assays on one tissue type rather than a matched-sample comparison. The 48-to-73
+    per cent combines P-site and peptide evidence, which is why the claim says so. The direction question this
+    note used to leave open is answered in text: L32 states that the validation rate decreased with the length
+    of the distinguishing region and says that is what would be expected of mass spectrometry, so the figure
+    is not needed and the claim rightly does not use the direction. Same laboratory as PRO-030 to PRO-032.
+    L54 is the methods line cited by six records in this file, PRO-162, PRO-165, PRO-166, PRO-167, PRO-168
+    and PRO-176; only PRO-162 quotes L54, and the other five, this record among them, cite it for the Ensembl
+    v85 release alone, so no two quoted spans on that line overlap. Amended 2026-12-18 by the chapter 11 owed-records
+    pass, from the share-binding sweep that PRO-377''s amendment prompted. The claim read "48 to 73 per cent
+    of those tested", and the nearest plural noun in front of it is the 44,299 and 34,329 annotated isoforms,
+    so the range read as a share of isoforms. L32 was read whole: the sentence is that they validated 48 to
+    73 per cent of the isoform-specific reading frames tested, so the base is the frames tested and not the
+    isoforms counted earlier in the same line. The claim now uses the line''s own noun. The sibling record
+    PRO-167 was checked at the same time and binds its 56 to 80 per cent to the regions already, correctly.
+    No figure changed.'
+- id: PRO-425
+  claim: 'Protein binding in that transcription-factor isoform survey was assayed in yeast rather than in human
+    cells: the partners of each cloned isoform were found by yeast two-hybrid screening against an open reading
+    frame collection covering 17,408 human protein-coding genes, and every partner recovered for a gene was
+    then retested one pair at a time against that gene''s isoforms.'
+  topic: isoform interactome tested pairs - the assay
+  source:
+    doc_id: PMC11014633
+    title: Widespread variation in molecular interactions and regulatory properties among transcription factor
+      isoforms
+    authors: Lambourne, L.; Mattioli, K.; Santoso, C.; Sheynkman, G.; Inukai, S.; Kaundal, B.; Berenson, A.;
+      Spirohn-Fitzgerald, K.; Bhattacharjee, A.; Rothman, E.; Shrestha, S.; Laval, F.; Carroll, B. S.; Plassmeyer,
+      S. P.; Emenecker, R. J.; Yang, Z.; Bisht, D.; Sewell, J. A.; Li, G.; Prasad, A.; Phanor, S.; Lane, R.;
+      Moyer, D. C.; Hunt, T.; Balcha, D.; Gebbia, M.; Twizere, J. C.; Hao, T.; Holehouse, A. S.; Frankish,
+      A.; Riback, J. A.; Salomonis, N.; Calderwood, M. A.; Hill, D. E.; Sahni, N.; Vidal, M.; Bulyk, M. L.;
+      Fuxman Bass, J. I.
+    journal: Molecular Cell
+    year: 2025
+    doi: 10.1016/j.molcel.2025.03.004
+    bibkey: lambourne2025tfisoforms
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L44
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11014633#L44
+    quote: using yeast two-hybrid (Y2H) assays, in which each TF isoform was systematically screened against
+      the human ORFeome v9.1, comprised of 17,408 protein-coding genes
+  confidence: high
+  note: 'Written 2026-12-18 by the chapter 11 owed-records pass, closing row ch11-p2:11-03 of research/reviews/RECORDS-OWED.md.
+    tier: statement of the assay behind an interaction result. The assay was in the notes of PRO-106, PRO-107
+    and PRO-108 and in no claim in this file, so the chapter reported 684 of 936 gene-level interactions as
+    not shared by all isoforms with no assay named; SCHEMA kind 1, a missing fact, read here from the line
+    itself rather than carried from those notes. L44 is body text in the results and names all three assays
+    of the survey: the DNA-binding arm is enhanced yeast one-hybrid against 330 DNA baits, which is PRO-149''s
+    territory, and the activity arm is a mammalian one-hybrid in HEK293T cells; this claim covers only the
+    protein-binding arm. What this record deliberately does not say is that a pair scored as not binding is
+    an assay negative rather than an absence in the cell: that reading is the chapter''s to own, and the authors''
+    own statement of what the screen misses is already claim-level on PRO-112, which cites L84. The ORFeome
+    version and the 17,408 genes are on this line, not in a legend. Shares L44 with PRO-107, which quotes the
+    span giving the 253 isoforms, 87 genes and 538 partners and states a different finding; the two spans are
+    disjoint. Preprint, as PRO-105.'
+- id: PRO-426
+  claim: 'That benchmark is the work of the method''s own authors, and the ground truth it scores every tool
+    against came from a tool belonging to one of them: the preprint introducing the method reports the comparison
+    in the first person, and the simulated ribosome footprints were produced by a utility distributed with
+    RiboMap, itself one of the two quantification tools compared.'
+  topic: limits of isoform assignment - who ran the benchmark and what made its ground truth
+  source:
+    doc_id: bio_553e5edce278
+    title: RiboTxAlign maps and quantifies ribosome footprints using sample-specific transcript references
+    authors: Ueda, H.; Kaneda, A.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.10.20.760332
+    bibkey: ueda2026ribotxalign
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L1,L33,L34
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_553e5edce278#L1,L33,L34
+    quote: Ribo-seq footprints with the RiboMap footprint_generator utility [4]
+  confidence: high
+  note: 'Written 2026-12-18 by the chapter 11 owed-records pass, closing row ch11-p2:11-05 of research/reviews/RECORDS-OWED.md,
+    where the chapter''s "One benchmark uses simulated footprints" read as an outside verdict because both
+    facts sat in PRO-183''s note. SCHEMA kind 1 on both, and both were read here from the lines rather than
+    carried from that note. L1 is the abstract and opens "We developed RiboTxAlign", so the method is these
+    authors'' own; L33 is the methods line where they state in the first person what they compared, naming
+    STAR for genomic mapping and RiboMap and DeepShape-prime for quantification; L34 names the footprint generator,
+    the footprint_generator utility that ships with RiboMap, reference 4 of this preprint. What this claim
+    does not say, and what no line supports, is that the benchmark favours the method because its authors ran
+    it: that step is this project''s judgement and belongs in the book''s voice if the chapter wants it, which
+    is why the word used here is who did the work and not who won. PRO-183 already carries confidence medium
+    partly for this reason. This record holds no span on L1 or L33: the quote is sliced from L34, and the other
+    two lines are cited because they carry the other half of the claim and were read whole. It therefore shares
+    L1 with PRO-183, whose quote is the abstract''s placement accuracies, without competing for any span of
+    it. Preprint, as PRO-183.'
+- id: PRO-427
+  claim: 'What that benchmark compared was each tool''s complete workflow and not its footprint-assignment
+    step alone: every tool was run the way its own developers prescribe, carrying its own reference and its
+    own rule for dividing multi-mapping reads, while all of them were given the same simulated footprints and
+    judged against the same recorded read origins and abundances.'
+  topic: limits of isoform assignment - what the benchmark compared
+  source:
+    doc_id: bio_553e5edce278
+    title: RiboTxAlign maps and quantifies ribosome footprints using sample-specific transcript references
+    authors: Ueda, H.; Kaneda, A.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.10.20.760332
+    bibkey: ueda2026ribotxalign
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L36
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_553e5edce278#L36
+    quote: Comparisons evaluated complete workflows, including their references and allocation rules.
+  confidence: high
+  note: 'Written 2026-12-18 by the chapter 11 owed-records pass, closing row ch11-p2:11-07 of research/reviews/RECORDS-OWED.md.
+    SCHEMA kind 1: the fact sat in PRO-183''s note, which calls it readable and promotable, and it was read
+    here from L36 rather than carried from the note. The scope word that matters is "complete": the margin
+    PRO-183 reports is a margin between workflows, each with its own reference, so no part of it can be laid
+    at the door of the assignment rule by itself. That consequence is deliberately not in the claim, because
+    the line states what was compared and not what follows; a chapter sentence drawing it is drawing it in
+    the book''s own voice. L36 also records that every tool received identical simulated input, which is what
+    makes the comparison a fair one at the workflow level, and that Salmon supplied RiboMap''s RNA abundance,
+    which this claim does not use. No other record cites L36. Preprint, as PRO-183.'
+- id: PRO-428
+  claim: That marker study numbers the two constitutive exons flanking RPS24's three microexons four and six,
+    and builds its isoform labels out of those two numbers, so that the isoform carrying no microexon between
+    them is the one it writes as ex4:ex6.
+  topic: RPS24 structure - whose numbering the exon labels are
+  source:
+    doc_id: PMC11162997
+    title: RPS24 alternative splicing is a marker of cancer progression and epithelial-mesenchymal transition
+    authors: Park, J.; Nam, D. H.; Kim, D.; Chung, Y. J.
+    journal: Scientific Reports
+    year: 2024
+    doi: 10.1038/s41598-024-63976-y
+    bibkey: park2024rps24
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L17
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11162997#L17
+    quote: If no microexon was present between exons 4 and 6, the isoform was labeled as “ex4:ex6.”
+  confidence: high
+  note: 'Written 2026-12-18 by the chapter 11 owed-records pass, closing row ch11-p2:11-19 of research/reviews/RECORDS-OWED.md,
+    where the upper panel of figures/rps24-microexons.svg labels the constitutive exons "exon 4" and "exon
+    6" while the only place those numbers existed in this file was PRO-040''s audit quote, which SCHEMA says
+    is never published. SCHEMA kind 1: the numbering is in the body of L17, read whole here, which both numbers
+    the flanking exons and defines the isoform names from them. What the record establishes is whose numbering
+    it is, which is what the figure needs if it is to keep the labels: this is the 2024 marker study''s scheme,
+    and the caption must say so. It is not an agreed scheme, and this record does not present it as one: PRO-289
+    records a 2014 survey giving nineteen or twenty-two nucleotides for the same short exons, PRO-296 the 1994
+    mouse paper numbering an eighteen-nucleotide exon five, and PRO-292 a 2026 reconciliation that labels the
+    same two flanking exons IV and VII in the original scheme and contradicts itself about exon V inside one
+    paragraph. Shares L17 with PRO-040, which quotes the span giving the three microexon lengths and states
+    a different finding; the two spans are disjoint, and PRO-040 is the only other record in this file on L17,
+    checked against an index of every document-and-lines pair in the file rather than by eye: the other records
+    on this document, PRO-041, PRO-042 and PRO-043, sit on L39, L8 and L14. One observation on the register''s
+    status line for this row, which says no claim numbers these exons: PRO-044''s claim carries ex4:ex6, ex4:22bp,
+    ex4:18bp and ex4:3bp as junction labels, which carry the same numbers without numbering anything, and that
+    record is on the 2025 paper rather than on this one. So the status line stands and so does the remedy it
+    asks for; what was missing, and what this record supplies, is the attribution.'
+- id: PRO-429
+  claim: 'Those authors set out the two levels of their own evidence separately in closing: what they show
+    of the endogenous gene is that both splice variants are actively translated, while the step to the two
+    protein forms entering polysomes was taken with FLAG-tagged copies of each.'
+  topic: RPS24 protein consequence - which level of the evidence is endogenous and which is tagged
+  source:
+    doc_id: PMC7025504
+    title: Hypoxia influences polysome distribution of human ribosomal protein S12 and alternative splicing
+      of ribosomal protein mRNAs
+    authors: Brumwell, A.; Fell, L.; Obress, L.; Uniacke, J.
+    journal: RNA
+    year: 2020
+    doi: 10.1261/rna.070318.119
+    bibkey: brumwell2020rps12splicing
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L37
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7025504#L37
+    quote: We show that both endogenous RPS24 splice variants are actively translated, and FLAG-tagged versions
+      of the protein isoforms incorporate into polysomes
+  confidence: high
+  note: 'Written 2026-12-18 by the chapter 11 owed-records pass, for row ch11-p2:11-18 of research/reviews/RECORDS-OWED.md.
+    That row asks for a ruling on whether the chapter may state that no record holds an endogenous observation
+    of either RPS24 protein end in the hypoxia work. The absence itself is SCHEMA kind 3, a statement about
+    this book''s own evidence that no paper makes, so it cannot become a claim; what is writable is the positive
+    form, and these authors state it themselves in one sentence of their discussion, which is what this record
+    carries. The endogenous arm is transcript-level: variant-specific RT-PCR across polysome fractions, which
+    the Figure 5 legend at L27 describes and which this record does not rest on. The protein arm is the tagged
+    stable lines of PRO-307. Two cautions for any chapter sentence built on this. First, the claim is about
+    the two protein ends and not about RPS24 protein in general: the methods at L52 list a commercial anti-RPS24
+    antibody beside the anti-FLAG, so a sentence saying that work detected no endogenous RPS24 protein at all
+    would be wrong, and nothing read here says whether that antibody can tell the two ends apart. Second, PRO-283
+    is an endogenous stain of one end in post-mortem brain, in a different work, so the scope word "in that
+    hypoxia work" has to stay in the sentence. PRO-307 carries the same two facts from L25 and L54 with the
+    tag described in full; this record is the authors'' own statement of which level is which and is the one
+    a sentence separating the levels should cite. Shares L37 with PRO-302, PRO-304 and PRO-316, which quote
+    three other spans of the same discussion paragraph and state different findings; all four spans are disjoint,
+    and the document offers no finer line to cite.'
+- id: PRO-430
+  claim: 'The long-read half of that comparison was run on one human cell line, WTC-11, and the data are that
+    paper''s own methods work: the methods section has them extracting the RNA, checking its integrity, and
+    preparing and sequencing the long-read library by a protocol it takes from an earlier paper, with the reads
+    deposited in a public sequence archive and published once already before this paper.'
+  topic: mechanism to protein terminus - the cell line of the long-read re-run and who produced it
+  source:
+    doc_id: PMC12047184
+    title: Biosurfer for systematic tracking of regulatory mechanisms leading to protein isoform diversity
+    authors: Murali, M.; Saquing, J.; Lu, S.; Gao, Z.; Watts, E. F.; Jordan, B.; Wakefield, Z. P.; Fiszbein,
+      A.; Cooper, D. R.; Castaldi, P. J.; Korkin, D.; Sheynkman, G. M.
+    journal: Genome Research
+    year: 2025
+    doi: 10.1101/gr.279317.124
+    bibkey: murali2025biosurfer
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L58,L59
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12047184#L58,L59
+    quote: Total RNA from WTC-11 cells was extracted using the RNeasy Kit (Qiagen) and analyzed on an Agilent
+      Bioanalyzer.
+  confidence: high
+  note: 'Written 2026-12-18 by the chapter 11 owed-records pass, closing row ch11-p2:11-02 of research/reviews/RECORDS-OWED.md,
+    where the re-run''s cell line was named in no claim and sat in PRO-005''s note, and bearing on row ch11-p2:11-01.
+    SCHEMA kind 1 on the name, read here from L58, the methods heading, and L59, the methods paragraph under
+    it. The second half of the claim is what settles row 11-01: the long-read data are these authors'' own
+    work, not something obtained from the 2022 group whose byline PRO-386 quotes, so what the two papers share
+    is the pipeline of PRO-397 and a set of names, and not the production of the proteome. The earlier paper
+    the protocol is taken from is Mehlferber and colleagues for 2022, the first of the two works cited for
+    the pipeline at L60 and a chapter 12 source as DRG-057 and DRG-058; the prior publication of the reads
+    is credited to de Souza and colleagues for 2023, which this book does not hold, and neither identification
+    is used in the claim, which says only that an earlier paper of their own and a prior publication exist.
+    Neither of the two lines says what kind of cell line WTC-11 is, so the claim calls it one human cell line
+    and no more; a chapter sentence needing the cell type must take it from a record on a document that states
+    it. No other record in this file cites L58 or L59.'
+- id: PRO-431
+  claim: That comparison sorts every isoform pair by where in the protein the difference sits, into a change
+    at the amino end, a change in the middle, or a change at the carboxy end, and only 318 pairs, 0.7 per cent
+    of what it classified, fell outside all three; those were pairs whose reading frames do not overlap in
+    the genome, or are unrelated in sequence altogether.
+  topic: mechanism to protein terminus - the three places a difference can sit
+  source:
+    doc_id: PMC12047184
+    title: Biosurfer for systematic tracking of regulatory mechanisms leading to protein isoform diversity
+    authors: Murali, M.; Saquing, J.; Lu, S.; Gao, Z.; Watts, E. F.; Jordan, B.; Wakefield, Z. P.; Fiszbein,
+      A.; Cooper, D. R.; Castaldi, P. J.; Korkin, D.; Sheynkman, G. M.
+    journal: Genome Research
+    year: 2025
+    doi: 10.1101/gr.279317.124
+    bibkey: murali2025biosurfer
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L98
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12047184#L98
+    quote: For the remaining reference-alternative pairs, 0.7% (318 of 44,326), that were not classified as
+      N-terminal, internal, or C-terminal variations
+  confidence: high
+  note: Written 2026-12-18 by the chapter 11 owed-records pass, closing row ch11-p2:11-17 of research/reviews/RECORDS-OWED.md,
+    which asked either for confirmation that @sec-ends establishes the chapter's opening partition or for a
+    record for it in this chapter. The register checked chapter 1 and found no record there stating it; this
+    is the record for it here, and it comes from the chapter's own principal source. Two things in it bear
+    on the opening sentence and neither is in the claim, because both are about the book rather than about
+    the paper. The partition this paper uses is amino terminus, middle, carboxy terminus, so a sentence saying
+    differences sit at the start, at the end or outside the reading frame "rather than in the middle" does
+    not match it, and the middle is where PRO-004's 17 per cent of ragged codons sits. And the attribution
+    of the partition to a chapter 1 section is not a thing any record can carry. The base of the 0.7 per cent
+    is deliberately not in the claim. This line gives it as 44,326 reference-alternative pairs, L66 and L67
+    give 44,326 as the number of altered protein regions, and the abstract at L15 gives 35,082 pairs analysed;
+    all four lines were opened and nothing in them reconciles the three uses, which is the one-figure-two-quantities
+    shape that cost chapter 9 a digit correction, so this record states the count and the share and leaves
+    the base to whoever reconciles it. L70 onward carry per-class proportions, 28 per cent of pairs varying
+    at the amino terminus among them; those were read and are not recorded here, so a chapter sentence saying
+    where most differences sit needs a record of its own and cannot have it from this one. The criteria for
+    the three classes are set out at L51 and L52, which this record does not cite, and the mouse re-run at
+    L100 is a separate matter. No other record in this file cites L98.
+- id: PRO-412
+  claim: Most of what makes that sequence collection resolvable is not reviewed isoform sequence at all, reviewed
+    being that resource's own word for its manually annotated section and unreviewed for its automatically
+    annotated one. Of the 81,444 human sequences carrying a unique tryptic peptide, once the peptides containing
+    the ambiguous residue codes X, B and Z are set aside, 19,756, or 24.3 per cent, came from the manually
+    annotated section, 11,153 of them canonical entries and 8,603 isoform entries, while 61,688, or 75.7 per
+    cent, came from the automatically annotated one.
+  topic: junction and isoform peptides - what the resolvable set is made of
+  source:
+    doc_id: PMC4298651
+    title: Analysis of the tryptic search space in UniProt databases
+    authors: Alpi, E.; Griss, J.; da Silva, A. W. S.; Bely, B.; Antunes, R.; Zellner, H.; Ríos, D.; O'Donovan,
+      C.; Vizcaíno, J. A.; Martin, M. J.
+    journal: PROTEOMICS
+    year: 2015
+    doi: 10.1002/pmic.201400227
+    bibkey: alpi2014trypticsearchspace
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L10,L152
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4298651#L10,L152
+    quote: Of those, 19 756 were from UniProtKB/Swiss-Prot (24.3%; 11 153 canonical and 8603 isoforms) and
+      61 688 from UniProtKB/TrEMBL (75.7%)
+  confidence: high
+  note: 'Promoted 2026-12-05 by the chapter 11 promotion pass, block 2, from a note on PRO-210. Built against
+    base md5 97cd39cc7e1e024e7eab56178f1faba3; rebuild rather than merge if the base has moved. tier: in-silico
+    digestion count broken down by the section of the database each sequence came from. PRO-210''s note says
+    the denominator holds reviewed canonical entries, reviewed isoform entries and unreviewed ones together,
+    and that without that fact a reader will take 55.0 per cent for a proportion of isoforms. The composition
+    is in body text at L152, in the sentence after the one PRO-210 quotes, and it is the composition of the
+    resolvable set rather than of the whole release: the release''s own definition is the Table 1 row at L33,
+    and this project does not let a table row carry a fact alone, so the body breakdown is what is promoted.
+    The word unreviewed is not on the line; it says UniProtKB/TrEMBL, and this claim says TrEMBL. Shares L152
+    with PRO-210 and quotes a disjoint span of it. L152 was read whole: every figure in this claim is on it,
+    as is the further breakdown by protein-existence value that this claim does not carry, and the word unreviewed
+    is not on the line at all. Replaced whole on 2026-12-18 by the chapter 11 owed-records pass, closing row
+    ch11-p2:11-53 of research/reviews/RECORDS-OWED.md, which has two halves and needed a replacement rather
+    than a patch because one of them moves the anchor. First, L152 conditions the 81,444 on excluding the X-,
+    B- and Z-containing unique peptides, and the claim now carries that condition; PRO-210 carries it too,
+    from row 11-54. Second, the word "reviewed" is not on L152: L10 is where that resource''s two sections
+    are defined, manually annotated and reviewed against automatically annotated and unreviewed, and L10 is
+    now cited and was read whole. The claim keeps the word and says whose word it is, and names the two sections
+    by what they are rather than only by their labels. The quote is unchanged and still sits on L152. The lead
+    sentence remains this record''s own arithmetic over the line''s figures, as the note above says. No figure
+    changed.'
+leads:
+- note: The method that assigned intrinsically disordered regions in the transcription-factor isoform survey
+    (lambourne2025tfisoforms, PMC11014633) is named nowhere in the document this corpus holds, which is the
+    bioRxiv text and carries no STAR Methods detail in its body; the only link between AlphaFold and disorder
+    prediction anywhere in it is an acknowledgement at L100. The journal version's STAR Methods should name
+    the predictor, and until someone reads it no claim may say what called the disordered regions behind PRO-129's
+    57 against 50 per cent.
+  why: PRO-129 and PRO-409 carry the chapter's whole disorder scope, and the second read of PRO-409 found `topic:`
+    inviting a sentence that attributes the disorder call to AlphaFold2. Raised as row ch11-p2:11-15.
+- note: 'The number of frameshift carboxy-terminal extensions tested for proteasome-dependent destabilisation
+    in preussner2020utrcoding (PMC7392665) is not in the body of the paper: L33 says "several" and points at
+    Additional file 1, Figure S2A to S2D. The supplementary file, which this corpus does not hold as a readable
+    document, would give the count.'
+  why: The chapter attributes "in all cases tested" to those authors, and the register (row ch11-p2:11-11)
+    asked for the count behind it. PRO-366 now carries the scope word instead; a count would let the chapter
+    say how large "all" is.
+- note: The assay behind the 2016 experimental isoform interactome (PRO-101 to PRO-103, corpus document 62346183)
+    is named in neither place this book can read. That document is abstract-only and says only that the authors
+    used protein-protein interaction profiling; the citing paper that describes the dataset, ghadie2017isoforminteractome,
+    was grepped for two-hybrid and Y2H and names an assay only for human interactome mapping in general at
+    L11, never for this dataset, while its own description at L59 gives composition and no method. The published
+    2016 paper would name it.
+  why: Row ch11-p2:11-04 of research/reviews/RECORDS-OWED.md asks for the assay behind that dataset, conditional
+    on the citing paper stating it. It does not, so the row cannot be closed with a record; with the assay
+    named, the chapter could tell an assay negative from an absent interaction on the 2016 side as PRO-425
+    now lets it on the 2025 side.
