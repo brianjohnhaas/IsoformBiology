@@ -232,3 +232,21 @@ figures:
       Original schematic. Exon count, exon sizes and the proportions of the
       protein bar are illustrative. The sources give the identity of the
       differing regions, not their lengths, so nothing here should be measured.
+
+  - path: figures/isoforms-per-gene.svg
+    dark: figures/isoforms-per-gene-dark.svg
+    route: generated
+    script: scripts/fig_isoforms_per_gene.py
+    chapter: chapters/01-foundations.qmd
+    data_source: research/01-foundations.yml (FND-035, FND-036, FND-034)
+    palette: dataviz reference instance, categorical slot 1, rule only
+    palette_validated: "one hue per surface; CVD separation not applicable, and the accent carries no quantity"
+    note: >
+      Original. Deliberately not a chart. The three figures are a median, a
+      largest-observed and an average, over three populations with three
+      thresholds, so encoding them as bar length would invite a comparison the
+      sources do not support. Each is printed as a figure with its counting
+      rule attached, and the accent is a rule above each tile rather than any
+      mark whose size means something. The small numbers are spelled where
+      FND-035 spells them, because drawing "11" would publish a number no claim
+      holds in that form.
