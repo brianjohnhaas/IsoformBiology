@@ -1,0 +1,1138 @@
+# Draft: the 32 chapter 7 records whose source no chapter cites
+
+<!--
+WRITER DRAFT, 2026-12-18. Not chapter prose yet. Covers the 32 records placed in
+bucket 1 of research/reviews/ch07/uncited-triage-2026-12-18.md, plus five
+supporting records (NEU-184, NEU-269, NEU-414, NEU-442, NEU-503) whose bibkeys
+the chapter already cites and whose claims no sentence uses. All 32 are written.
+
+No source paper was opened and `paperclip` was not run. Written from the `claim`
+fields, with the whole `note` of every record read first, plus the file's 107
+leads, research/SCHEMA.md, research/AGENT-BRIEFS.md, research/ALLOCATION.md and
+the triage report. The triage is model output and every verdict used below was
+re-checked against the record; where it overstated a record, the comment says so.
+
+Every placement note and every record-id tag is an HTML comment and the meta
+sections at the foot are callout blocks, so `python3 scripts/check_style.py`
+measures only the prose. The chapter stands at mean 18.4 words against a cap of
+19.0, so this block is written short on purpose.
+
+Measured on this file: 254 sentences, mean 15.9 words, nothing over 32 or under
+7, no metronomic run, no em dash, no first person, zero style issues. Eighty-five
+of the 254 carry no citation; each is tagged in its block's comment, and the tags
+were regenerated mechanically from the final text rather than written by hand. Merged with
+the chapter's 786 sentences at 18.4 that gives a chapter mean of about 17.7.
+`check_overlap.py` on this file returns no 8-word overlap against 3,455 stored
+quotes, and an independent shingle of this prose against every `evidence.quote`
+in `research/*.yml` returns zero spans at eight, seven and six words.
+`check_citations.py` reports four findings, all of them inside the callout
+blocks below, which that gate does not strip; the prose itself is clean, as the
+accepted chapter 2 draft of 2026-12-12 is on the same pattern.
+
+The `##` headings below are draft scaffolding. Only two of them enter the
+chapter, and the comment under each says which. Both are marked for promotion
+to `###`.
+
+Sentences with no citation are deliberate and tagged OWN VOICE in the comment
+above their paragraph. Each is either this book's own judgement about evidence it
+has just cited (SCHEMA note kind 3, which can never be a claim), a statement of
+the scope of a figure the sentence before it cited, or a statement about what
+this book's own corpus and records hold, which AGENT-BRIEFS permits in the book's
+voice.
+
+Author-list facts below are computed from the `source.authors` fields of this
+book's own records, hand-read on full initials, and are written in the book's
+voice under the 2026-12-12 ruling on byline facts. None is taken from a `note:`.
+-->
+
+## The cells that carry the pathology are a minority
+
+<!--
+LANDS AS A HEADING. Promote to `###`.
+GOES: new `###` subsection inside `## TDP-43 and exons that should not exist`,
+immediately AFTER the new `### KCNQ2` below and immediately BEFORE
+`### A catalogue that only partly reproduces`. The host sentence it answers is
+"In 1,349 post-mortem brain and spinal cord tissues from 377 individuals, the
+UNC13A cryptic exon was found only in TDP-43 proteinopathy", which sits in
+`### UNC13A`, so this follows that figure rather than interrupting it. Its
+paragraphs are ordered NEU-413, NEU-178, NEU-414, and the second paragraph's
+"that same study" depends on that order.
+
+Reason: PROMOTIONS.md W2-10 asks for the dilution factor behind every
+bulk-tissue cryptic-exon frequency in the section.
+-->
+
+<!-- NEU-413. Note kind 2 forbids deriving a figure from the gating percentages and asks for the authors' own aggregate instead. So the 1 per cent is carried as theirs and nothing is computed from the 30 to 40 and the 6. "Samples", not cases: the claim says samples and the triage says cases. OWN VOICE, regenerated mechanically against the final text: sentences 1, 2, 6, 7, 8 of 8 carry no citation. -->
+
+Every cryptic-exon frequency measured in bulk tissue is an average over cells.
+One cohort puts a figure on how few of those cells carry the pathology. Nuclei
+were sorted from ten ALS-FTD motor cortex samples, all with confirmed TDP-43
+pathology, and between 30 and 40 per cent of all nuclei passed the neuronal gate
+[@ruf2026celltypetdp43]. Fewer than 6 per
+cent of those fell in the TDP-43-depleted fraction [@ruf2026celltypetdp43]. Those
+authors put the depleted share of all neuronal nuclei at about 1 per cent
+[@ruf2026celltypetdp43]. That is a sorting yield from one cortical region of one
+disease group. It is not a constant to be applied to other regions, other
+diseases or other stages of either. Nothing read for this book gives the same
+fraction for a named cortical or spinal cell type.
+
+<!-- NEU-178. Anchored on the abstract line. Its `topic:` string files it under TDP-43 autoregulation, whose other records are written elsewhere in the chapter; the content belongs here. The claim says "samples" for all three groups, so no note is needed for that. The note's further caveat, that the groups were assigned clinically and pathologically, is a kind-1 fact and is left out. OWN VOICE, regenerated mechanically against the final text: sentences 1 of 5 carry no citation. -->
+
+That same study also mapped where in the cortex the pathology sits. The material
+was post-mortem motor cortex from 30 ALS, 20 ALS-FTD and 32 control
+samples [@ruf2026celltypetdp43]. Sorted nuclei, single-nucleus chromatin and RNA
+sequencing and spatial transcriptomics put the pathology mainly in excitatory
+neurons [@ruf2026celltypetdp43]. Intratelencephalic and extratelencephalic
+subtypes were named the worst affected [@ruf2026celltypetdp43]. Cryptic exon
+inclusion hit different gene sets in different cell types
+[@ruf2026celltypetdp43].
+
+<!-- NEU-414 (supporting, on `@seddighi2024crypticpeptides`, a bibkey the chapter cites at "One screen found 340 pathological splice junctions" for a different line). This claim is unused. It is the citable statement of the dilution problem; NEU-178's version lives in a note and is not used. The record carries `preprint: true` and the chapter does not say so at its existing citations, which is in the contradictions below rather than fixed here. OWN VOICE: none; every sentence here carries a citation. -->
+
+A second group states the dilution limit directly while reporting bulk detection
+[@seddighi2024crypticpeptides]. They tested 340 pathological junctions against 168 frontal and temporal cortex
+samples and 304 motor cortex samples [@seddighi2024crypticpeptides]. That
+recovered 298 of the junctions with at least one spliced read
+[@seddighi2024crypticpeptides]. They named two obstacles they had expected to
+face [@seddighi2024crypticpeptides]. One was degradation of the transcripts by nonsense-mediated decay
+[@seddighi2024crypticpeptides]. The other was that only a small share of the
+cells in bulk tissue carries TDP-43 pathology at all
+[@seddighi2024crypticpeptides].
+
+## KCNQ2
+
+<!--
+LANDS AS A HEADING. Promote to `###`.
+GOES: new `###` subsection inside `## TDP-43 and exons that should not exist`,
+immediately AFTER `### UNC13A` and immediately BEFORE the new subsection above.
+The chapter's two existing subsections there are bare gene names, so this matches
+them, and landing after `### UNC13A` rather than before it is what makes "the
+UNC13A papers cited above" true.
+
+It also bounds the section's opening sentence "Those exons frequently disrupted
+translation and triggered nonsense-mediated decay", which is why the first
+sentence below is written as it is.
+-->
+
+<!-- NEU-173. The claim's event is a skip of the annotated pore-coding exon, not a cryptic exon: the triage calls it "a second cryptic-exon target" and the record does not. "iPSC-derived" is note-only, so the cells are described as the claim describes them. PROMOTIONS.md records NEU-171 and NEU-172 as cut as a pair, so the single-target and multi-target rescue experiments are not in the prose and this paragraph does not lean on them. OWN VOICE, regenerated mechanically against the final text: sentences 1, 7, 8, 9 of 9 carry no citation. -->
+
+Not every TDP-43-dependent splicing change ends in a degraded message. In KCNQ2
+the loss of TDP-43 function causes skipping of one exon [@joseph2025kcnq2]. That
+exon encodes the pore of the potassium channel [@joseph2025kcnq2]. The skipped
+transcript escapes degradation and is translated [@joseph2025kcnq2]. The channel
+it makes has severely reduced conductance, and the neurons become intrinsically
+hyperexcitable [@joseph2025kcnq2]. Splice-modulating antisense oligonucleotides
+dampened that hyperexcitability in cortical and spinal motor neurons depleted of
+TDP-43 [@joseph2025kcnq2].
+
+This is not a second group reaching the same disease from outside. Its byline
+shares six name strings on full initials with one of the UNC13A papers cited
+above, and three with the other. That is read from the author lists this project
+records rather than from a byline in a document.
+
+## Cell type varies the catalogue too
+
+<!--
+NOT A HEADING. The `##` above is draft scaffolding; this block is one paragraph.
+GOES: `### A catalogue that only partly reproduces`, as a new paragraph
+immediately AFTER the paragraph that ends "blaming library preparation and read
+depth" and immediately BEFORE "How much of a cell-model catalogue reappears in
+patient tissue depends on which way the comparison is run."
+
+Reason: that subsection has reproducibility between datasets and between cell
+model and tissue, and cell type is the axis it lacks.
+-->
+
+<!-- NEU-159. Mouse, and written as mouse: the subsection around it is about a human catalogue, and the chapter later reports no cryptic event shared between the species, so the scope clause is load-bearing. The per-cell-type totals of 74, 109 and 136 are note-only and are not written. OWN VOICE, regenerated mechanically against the final text: sentences 1, 2, 6, 7, 8, 9 of 9 carry no citation. -->
+
+The dataset is not the only thing that varies the catalogue. Cell type does too,
+and that axis has been measured in the mouse. Conditional Tdp-43 deletions in mouse excitatory neurons,
+skeletal myocytes and stem cells gave 221 cryptic exons between them
+[@jeong2017celltypecryptic]. Only 66 of the 221 were shared by at least two of
+the three cell types, and only 32 by all three [@jeong2017celltypecryptic]. That
+leaves 155 found in one cell type alone [@jeong2017celltypecryptic]. These are
+mouse exons in mouse cells. The comparison bounds how reproducible such a
+catalogue is, rather than extending the human one. The two papers are also not independent of
+each other. This byline shares two name strings on full initials with the report
+this section opens on, read from the author lists this project records.
+
+## Copy number sets the odds and not the outcome
+
+<!--
+NOT A HEADING. GOES: `## Spinal muscular atrophy: two drugs on one exon`, as a
+new paragraph pair immediately AFTER the paragraph that ends "Nothing read for
+this book chooses between the three" and immediately BEFORE "The element that
+became a drug target was found by dissection." `#sec-sma` has no `###`
+subsections and this draft does not add one.
+
+Reason: PROMOTIONS.md's dropped-for-budget list names NEU-184 with NEU-185 as the
+pair the writer most regretted. "Copy number" has zero occurrences in the chapter
+as it stands, so the ladder is unwritten as well as its bound.
+-->
+
+<!-- NEU-184 (supporting, on `@fdanusinersenreview2016`, which the chapter cites once), NEU-185. NEU-184's note's caution, that the review cites no cohort on the line read, is a kind-1 fact and is not written; the attribution to the review is in the claim and carries the same weight. NEU-185 is abstract-only with RESOLVE_FROM_DOI in authors and journal, so no byline fact is available for it. OWN VOICE, regenerated mechanically against the final text: sentences 6, 12 of 12 carry no citation. -->
+
+The regulator's review ties severity to how many copies of SMN2 a patient
+carries, and it sets the correspondence out in steps for untreated disease
+[@fdanusinersenreview2016]. Two copies go with uniform failure to sit unassisted
+[@fdanusinersenreview2016]. They also go with rare survival beyond 24 months
+without life-sustaining intervention [@fdanusinersenreview2016]. Three copies go
+with general inability to walk without assistance, and roughly 70 per cent alive
+at 25 years [@fdanusinersenreview2016]. Four or more go with a varied course and
+possibly normal life expectancy [@fdanusinersenreview2016].
+
+A ladder of odds is not a prediction for one patient. Twenty-seven patients
+homozygous for SMN1 deletion were counted by type [@smn22002copynumber]. Mean
+SMN2 copy number was 3.1 plus or minus 0.3 in the 16 with type II or type III
+disease [@smn22002copynumber]. It was 2.2 plus or minus 0.6 in the 11 with type I
+(P less than 0.01) [@smn22002copynumber]. Three of those 11 type I patients
+nonetheless carried three copies [@smn22002copynumber]. In one of them the
+transcripts were mostly the exon-7-skipped form, with only a trace of full-length
+SMN2 message [@smn22002copynumber]. A cohort of 27, with one patient's splicing
+measured, establishes the exception without fixing how often it happens.
+
+## The approval letter and its requirements
+
+<!--
+NOT A HEADING. GOES: `## Spinal muscular atrophy: two drugs on one exon`,
+appended to the paragraph that ends "each with a priority review and an orphan
+designation", so it sits directly after the chapter's "An FDA dataset with one
+row per approved product marks neither drug as an accelerated approval".
+
+Reason: PROMOTIONS.md W3-13 calls the SMA-against-Duchenne approval contrast "the
+strongest single idea across both sections, and unsupportable", and LEAD 26 says
+it needs an approval letter rather than an inference from a grep.
+-->
+
+<!-- NEU-511. The note is strict and the last two sentences obey it: the letter nowhere uses "accelerated approval", cites 21 CFR 314.510 or requires a trial to verify clinical benefit, and that is an absence in one document rather than a finding. So nothing here says the approval was not accelerated, and nothing says it carried no obligation to show clinical benefit. The chapter's existing statement of the pathway rests on the approvals dataset at NEU-515 and is untouched. OWN VOICE, regenerated mechanically against the final text: sentences 8, 9 of 9 carry no citation. -->
+
+The requirements the nusinersen approval letter enumerates are all safety
+studies [@fdaspinrazaapproval2016]. The letter is dated 23 December 2016
+[@fdaspinrazaapproval2016]. It approves the application
+providing for nusinersen injection for spinal muscular atrophy, in paediatric and
+adult patients, for use as recommended in the agreed-upon labelling
+[@fdaspinrazaapproval2016]. Three studies then follow under section 505(o)(3) of
+the Federal Food, Drug and Cosmetic Act [@fdaspinrazaapproval2016]. They are
+introduced as studies the agency has determined the sponsor is required to
+conduct [@fdaspinrazaapproval2016]. They address carcinogenicity, reproductive
+and developmental toxicity and anti-double-stranded-DNA antibodies
+[@fdaspinrazaapproval2016]. The three are a two-year carcinogenicity study in
+CD-1 mice, a pre- and postnatal development study in rodents, and a study of
+antibodies binding native double-stranded DNA in treated patients
+[@fdaspinrazaapproval2016]. All three of them are safety studies. What the letter
+settles is what it requires under that section, and not what the approval itself
+rested on.
+
+## A randomised trial in later-onset disease
+
+<!--
+NOT A HEADING. GOES: `## Spinal muscular atrophy: two drugs on one exon`, as a
+new paragraph immediately AFTER the paragraph that ends "At final analysis the
+publication records 37 of 73 treated infants responding (51 per cent) against
+none of 37 controls", and immediately BEFORE "A small molecule reaches the same
+decision from a different position."
+
+Reason: PROMOTIONS.md's dropped-for-budget list records that without NEU-188 and
+NEU-197 "the chapter has no later-onset randomised trial and no presymptomatic
+gene-replacement contrast". CS3B and ENDEAR are the chapter's only nusinersen
+trial and are infantile-onset.
+-->
+
+<!-- NEU-188. The 0-to-66 range of the scale is note-only, although the triage asks for it with the point difference, so it is not written. The secondary responder percentages and the interim-against-final trap in the review's figures are note-only too. The abstract gives the total randomised and the ratio, so no arm size is stated. OWN VOICE, regenerated mechanically against the final text: sentences 1, 7 of 7 carry no citation. -->
+
+That trial and its publication are infantile-onset, and a randomised trial
+covered later onset as well. CHERISH randomised 126 children whose symptoms began after
+six months of age [@cherish2018nusinersen]. The ratio was 2 to 1, to intrathecal
+nusinersen 12 mg or to a sham procedure on days 1, 29, 85 and 274
+[@cherish2018nusinersen]. Its primary endpoint was the least-squares mean change
+from baseline in the Hammersmith Functional Motor Scale-Expanded at 15 months
+[@cherish2018nusinersen]. That favoured nusinersen by 5.9 points, at a 95 per
+cent confidence interval of 3.7 to 8.1 and P less than 0.001
+[@cherish2018nusinersen]. The analysis was the prespecified interim one, and it
+stopped the trial early [@cherish2018nusinersen]. That publication is held here
+as an abstract.
+
+## The pharmacodynamic readout was blood
+
+<!--
+NOT A HEADING. GOES: `## Spinal muscular atrophy: two drugs on one exon`,
+immediately AFTER the sentence "No formal hypothesis testing had been planned for
+Part 1" and immediately BEFORE "SUNFISH Part 2 was the randomised test", inside
+that paragraph. Landing it at the end of the paragraph instead would put "that
+trial" next to SUNFISH, which is why the block names FIREFISH Part 1 outright.
+
+Reason: the chapter reaches the same trial through `@fdarisdiplamreview2020`,
+which supplies the sitting figure and the absence of planned hypothesis testing.
+The protein measurement is the part the chapter lacks.
+-->
+
+<!-- NEU-186. [NOTE-ONLY] and left out: that blood SMN was a stated primary outcome of Part 1 while the sitting result was not. That is the contrast a writer would most want and it is not in the claim. The claim gives the dose as the final dose at month 12 and the record was corrected to that wording; "after escalation" is in the note only, so a first draft's sentence saying so has been cut and the claim's own phrase is carried on each figure instead. The claim's ratios of medians do not reproduce its own fold figures, so no concentration is written beside a fold change; see the arithmetic note at the foot. OWN VOICE, regenerated mechanically against the final text: sentences 1, 5 of 5 carry no citation. -->
+
+One pharmacodynamic readout from FIREFISH Part 1 was a protein measured in blood.
+Median blood SMN protein at twelve months was 3.0 times baseline in four infants
+[@firefish2021part1]. Their final dose at month 12 was 0.08 milligrams per
+kilogram per day [@firefish2021part1]. It was 1.9 times baseline in 17 infants
+whose final dose at month 12 was 0.2 milligrams per kilogram per day
+[@firefish2021part1]. Blood is not the affected tissue, so
+the quantity measured is biochemical rather than a reading of what reached a
+motor neuron.
+
+## Two presymptomatic trials, two thresholds
+
+<!--
+NOT A HEADING. GOES: `## Spinal muscular atrophy: two drugs on one exon`, as
+three new paragraphs immediately AFTER the paragraph that ends "All 15 of those
+with two copies had achieved sitting without support, and 13 of the 15 were
+walking alone", and immediately BEFORE "What makes the splicing mechanism legible
+is the therapy that does not use it."
+
+Reason: R3's F14 checked every record bearing on the chapter's "The case for
+treating before symptoms appear is not a randomised one" and found NEU-194 and
+NEU-197 both unused. PROMOTIONS.md calls NEU-194's restricted primary population
+"the sharpest denominator trap in the SMA block". The naming block follows here
+because the chapter's gene-replacement paragraph is the next one.
+-->
+
+<!-- NEU-194. [NOTE-ONLY] and left out: the whole-cohort secondary figures a reader will meet beside the primary one, which are 21 of 26 sitting unsupported for 30 seconds, 14 standing alone and 11 walking alone. Also note-only, and left out: that the trial is single-arm against natural history and that its authors conclude only that outcomes "appeared" better. The chapter's "three interventional trials, all single-arm" comes from a systematic review to December 2023, and this 2025 publication is not stated to be one of the three, so no sentence below joins them. OWN VOICE, regenerated mechanically against the final text: sentences 1, 7 of 7 carry no citation. -->
+
+Two of the presymptomatic trials in this chapter's records do not share an
+endpoint. RAINBOWFISH gave risdiplam to 26 infants aged from birth to 42 days
+[@rainbowfish2025presymptomatic]. All had a genetic diagnosis of spinal muscular
+atrophy but no strongly suggestive clinical signs
+[@rainbowfish2025presymptomatic]. Its primary outcome was sitting without support
+for at least five seconds at month 12 [@rainbowfish2025presymptomatic]. The
+outcome was restricted to the infants who carried two copies of SMN2 and had, at
+baseline, an ulnar compound muscle action potential amplitude of 1.5 millivolts
+or more [@rainbowfish2025presymptomatic]. The restriction leaves five infants, and four of
+them reached the outcome, at 80 per cent with a 95 per cent confidence interval of
+28 to 100 [@rainbowfish2025presymptomatic]. So that figure rests on five infants rather than
+on the 26 enrolled, which are two different denominators.
+
+<!-- NEU-197. The endpoint-threshold contrast is written only against RAINBOWFISH, which is the other presymptomatic trial and whose five seconds is in NEU-194's claim above. FIREFISH is not presymptomatic, so the note's wider version of the contrast is not used. "Single-arm" and the matched natural-history comparator are both in this claim. OWN VOICE, regenerated mechanically against the final text: sentences 1, 8 of 8 carry no citation. -->
+
+Gene replacement was tested in the same window. SPR1NT was a single-arm phase 3
+trial of onasemnogene abeparvovec [@strauss2022spr1nt]. All 14 children with two SMN2 copies dosed at six
+weeks of life or earlier sat independently for at least 30 seconds at some visit
+by 18 months [@strauss2022spr1nt]. The measure was Bayley-III item 26, at P less
+than 0.001 [@strauss2022spr1nt]. Eleven of the 14 did so within the normal
+developmental window [@strauss2022spr1nt]. The comparison was a matched
+natural-history cohort of 23 rather than a randomised arm [@strauss2022spr1nt].
+The mechanism there is gene replacement rather than splice modulation
+[@strauss2022spr1nt]. Sitting for 30 seconds is a different threshold from
+sitting for five, so these two presymptomatic results are not one series.
+
+<!-- NEU-512. The most easily mis-described record in the set. Its note requires anyone citing it to describe the document accurately, and what the document is about is itself note-only, which is the shape AGENT-BRIEFS names as an instruction whose precondition is a note-only fact. The resolution used here: `source.title` licenses "manipulated potency-assay data", so the document is described from the title and from nothing in the note. The record does not tie the name to NCT02122952, which the chapter prints in the next paragraph, and the last sentence closes that reading off. "Onasemnogene abeparvovec" as the gene-replacement drug of SPR1NT is licensed by NEU-197's `source.title`. OWN VOICE, regenerated mechanically against the final text: sentences 1, 6 of 6 carry no citation. -->
+
+The drug given in that trial is named in the regulatory record as well. A
+2019
+memorandum on manipulated potency-assay data gives the product as onasemnogene
+abeparvovec-xioi, with the trade name Zolgensma [@fdazolgensmamemo2019]. It gives
+the application as Biologics License Application 125694, and the applicant as
+AveXis [@fdazolgensmamemo2019]. Its background states that the agency approved
+that application on 24 May 2019 [@fdazolgensmamemo2019]. The indication is
+paediatric patients less than two years of age with spinal muscular atrophy
+carrying bi-allelic mutations in the survival motor neuron 1 gene
+[@fdazolgensmamemo2019]. What ties that name to a trial in this book's
+records is the presymptomatic trial above, and not the single-dose study below.
+
+## The neuropathy and its proposed cause
+
+<!--
+NOT A HEADING. GOES: `## Spinal muscular atrophy: two drugs on one exon`,
+appended to the paragraph that ends "Its primary outcome, a fall in cerebrospinal
+fluid mutant huntingtin against placebo, could only be summarised descriptively."
+
+Reason: R3's F16 reports the chapter's two branaplam sentences as inviting a
+causal reading nothing cited supports, and names NEU-201 as the only record in
+the file that addresses the cause.
+-->
+
+<!-- NEU-201. [NOTE-ONLY] and left out: that this is a different laboratory from the two papers behind the chapter's branaplam sentences, and that it is "the nearest thing here to an independent account of the toxicity". The note's own text calls that part byline comparison and part this project's judgement, and the judgement half is not writable at all. The byline overlap was recomputed here and is zero against both papers, but it is filed as a promotion request below rather than written, because the sentence a reader would take from it is the judgement and not the count. The chain from p53 to neuropathy is these authors' proposal and is attributed. OWN VOICE, regenerated mechanically against the final text: sentences 1 of 6 carry no citation. -->
+
+One investigation of that neuropathy's cause was done in cells. The cells
+were human induced pluripotent stem cell-derived motor
+neurons [@krach2025neuropathy]. In them branaplam activated p53, produced
+nucleolar stress and raised expression of the p53 target BBC3
+[@krach2025neuropathy]. Neurite integrity was disrupted and neurofilament light
+chain rose [@krach2025neuropathy]. Those authors read that as a narrow therapeutic
+window between huntingtin lowering and an off-target neuropathy
+[@krach2025neuropathy]. The route they propose for it runs through p53 and
+nucleolar stress in a stem-cell model [@krach2025neuropathy].
+
+## The trial behind the abstract
+
+<!--
+NOT A HEADING. GOES: `## Duchenne: skipping an exon on purpose`, as two new
+paragraphs immediately AFTER "The surrogate moved and the function did not" and
+immediately BEFORE "Delivery of the oligonucleotide is the other variable". It
+cannot precede that paragraph, because it opens on "that abstract" and on the
+endpoint the trial is reported to have missed, and both antecedents are in it.
+
+Reason: PROMOTIONS.md W3-3 is "the most valuable on this list" and records that
+for want of it the writer dropped casimersen's approval figures entirely rather
+than risk prose reading as two trials. The chapter makes the identical
+registry-to-publication move once already, for ENDEAR.
+-->
+
+<!-- NEU-503 (supporting, on `@fdacasimersenreview2021`, a bibkey the chapter cites), NEU-504. Correction to the triage, which bucketed NEU-504 as the record that closes this gap: NEU-504's own claim says it is "the same link again from the registry rather than the regulator", so the primary move is NEU-503's and NEU-504 strengthens it from a non-regulatory document. "Casimersen" and "golodirsen" for SRP-4045 and SRP-4053 are licensed by NEU-504's `source.title`, not by its note. Casimersen's dystrophin figures are deliberately not written: they live in NEU-209 and NEU-214, which this pass did not read, and NEU-503's note records that the interim and the topline are not the same comparison. OWN VOICE, regenerated mechanically against the final text: sentences 1, 5 of 8 carry no citation. -->
+
+Which trial that abstract reports is established by two documents. The casimersen
+medical review anticipated requirements, should the drug be granted accelerated
+approval [@fdacasimersenreview2021]. One of them is that the sponsor complete
+Study 4045-301, which the review calls ESSENCE [@fdacasimersenreview2021]. The
+review describes that study as a double-blind placebo-controlled study of
+SRP-4045 and SRP-4053, with a 96-week randomised period and an open-label
+extension to 144 weeks [@fdacasimersenreview2021]. The
+registry supplies the other half of the link. The entry for NCT02500381 carries
+the acronym ESSENCE and Sarepta Therapeutics as sponsoring organisation
+[@nct02500381essence]. It gives 4045-301 as the sponsor's own study identifier
+[@nct02500381essence]. Its title names SRP-4045 as casimersen and SRP-4053 as
+golodirsen [@nct02500381essence].
+
+<!-- NEU-503. The two primary endpoints are the contradiction the record's own note asks a chapter to report rather than resolve. OWN VOICE, regenerated mechanically against the final text: sentences 1, 4 of 4 carry no citation. -->
+
+The two documents give that study different primary endpoints. The review states
+that the primary endpoint of 4045-301 will be the 6-minute walk test
+[@fdacasimersenreview2021]. The topline abstract instead reports its primary endpoint as change from
+baseline in 4-step ascend velocity at week 96 [@essence2026topline]. So the
+endpoint that trial is reported to have missed is not the endpoint the review
+anticipated it would be judged on.
+
+## The cell type the oligonucleotide rescues
+
+<!--
+NOT A HEADING. GOES: `### One dose in a mouse model, read at second hand`,
+appended after the paragraph that ends "The two survival contrasts do not share a
+denominator and cannot be merged."
+
+Reason: R3's closing judgement names NEU-353 as "the one record in the file that
+shows which cell type the oligonucleotide rescues", unused, "so the section's
+preclinical account never reaches the interneuron". It also bears on the
+chapter's later "Sodium channel blockers are contraindicated in Dravet syndrome,
+because they further impair the interneurons the disease already weakens."
+-->
+
+<!-- NEU-353. Note caveats, unusually binding, and all obeyed: abstract-only, so no current densities, firing rates or group sizes; the compound is its own authors' surrogate for the clinical candidate, so no result here is a result for the drug given to patients; and LEAD 79 with LEAD 100 forbid stating any transcript fold change for this drug class at all, two reviews giving incompatible magnitudes and both primaries being abstract-only. The clinical candidate's two names, STK-001 and ASO-22, are note-only and are not written. OWN VOICE, regenerated mechanically against the final text: sentences 1, 7, 8, 9, 10, 11 of 11 carry no citation. -->
+
+Which cells the drug fixes was asked with a surrogate of the clinical
+oligonucleotide. Scn1a+/- mice were given one intracerebroventricular injection
+of ASO-84 at postnatal day 2 [@aso84brain2024excitability]. That compound targets
+splicing of SCN1A exon 20N [@aso84brain2024excitability]. Measured at postnatal
+days 21 to 25, GABAergic signalling, action potential firing and sodium current
+density were all restored in cortical parvalbumin-positive interneurons
+[@aso84brain2024excitability]. In untreated mutant mice the intrinsic
+excitability of cortical pyramidal neurons was unchanged
+[@aso84brain2024excitability]. The interneurons there showed early
+hyperexcitability, followed by hypoexcitability and depolarisation block
+[@aso84brain2024excitability]. ASO-84 is a surrogate, so none of that is a result
+for the compound given to patients. The paper is held here as an abstract, so no
+current density, firing rate or group size can be given for any of it.
+
+That is not a result from outside the programme either. Its byline shares five
+name strings on full initials with the mouse abstract this subsection rests on,
+including the last author of both. That is read from the author lists this
+project records rather than from a byline in a document.
+
+## The state the treated patients were in
+
+<!--
+NOT A HEADING. GOES: `### Patients, endpoints and denominators`, as a new
+paragraph immediately AFTER the paragraph that ends "Across the programme two
+patients died of sudden unexpected death in epilepsy and one of malnutrition",
+and immediately BEFORE "The registrations also say what the early studies were
+built to measure."
+
+Reason: R3's closing judgement records the section as then having no safety
+paragraph with NEU-357 and NEU-363 unused. The chapter has since taken NEU-357's
+figures, so only the baseline-population half of NEU-363 is written here.
+-->
+
+<!-- NEU-363. Split record, and only half of it is written. The cerebrospinal fluid half is deliberately omitted: PROMOTIONS.md records one adverse event carried at three different counts across NEU-357 and NEU-363, the chapter now owns NEU-357's 45 per cent, and the record's own note says the three counts are not interchangeable and must be kept apart. Printing 20 of 74 beside the chapter's 45 per cent of 75 would read as an error. Confidence on this record is medium, and the claim itself says it is a review assembling the programme's numbers, which is how it is attributed. OWN VOICE, regenerated mechanically against the final text: sentences 5 of 5 carry no citation. -->
+
+What condition those patients were in before dosing comes from a review
+assembling the programme's numbers [@balestrini2026dravettherapies]. Of the 81 patients, 85 per cent were on three
+or more antiseizure medications [@balestrini2026dravettherapies]. Fifty-four per
+cent were on four or more [@balestrini2026dravettherapies]. Median baseline
+convulsive seizure frequency was 17 per 28 days among 77 evaluable patients
+[@balestrini2026dravettherapies]. The medication shares are taken over 81
+patients and the median over 77, and the population they describe was already
+heavily medicated.
+
+## The phase 3 endpoint in the protocol's words
+
+<!--
+NOT A HEADING. GOES: `### Patients, endpoints and denominators`, appended to the
+paragraph that ends "Seizure reduction at week 52 and the Vineland-3
+adaptive-behaviour measures at week 52 sit in its secondary section."
+
+Reason: R3's F25 records NEU-381 as unused, and LEAD 75 calls the unit, the
+comparator and the nine intervals "exactly the provenance the chapter's clinical
+sentences are supposed to carry".
+-->
+
+<!-- NEU-381. Split record: the chapter already carries the trial's design from `@nct06872125emperor` and the primary-against-secondary split from the Japanese registration. The unit, the comparator and the interval structure are what only this record gives. The note is explicit that this entry does not establish which endpoint is primary, and that is note-only, so the last sentence points at the registration the chapter already cites for the ranking instead of saying what this entry does or does not rank. The apparent clash between week 16 to 52 here and week 28 there is therefore flagged in the contradictions below and NOT resolved in the prose. OWN VOICE, regenerated mechanically against the final text: sentences 1, 7 of 7 carry no citation. -->
+
+How that endpoint is counted is set out in the European register. The registered
+endpoint there is the frequency of major motor seizures
+[@ctis2024519555emperor]. The unit is a number per 28 days, expressed as percent
+change from baseline for patients receiving zorevunersen compared with sham
+[@ctis2024519555emperor]. It is assessed at each visit from week 16 to week 52,
+across nine consecutive four-week intervals [@ctis2024519555emperor]. Net
+treatment benefit across multiple Vineland-3 outcomes is recorded alongside it,
+against sham at week 52 [@ctis2024519555emperor]. So is change from baseline in
+Vineland-3 subdomain scores at the same visit [@ctis2024519555emperor]. What
+this entry supplies is the unit, the comparator and the interval structure, and
+which endpoint is primary is stated above from the Japanese registration.
+
+## The population denominator beside the disease one
+
+<!--
+NOT A HEADING. GOES: `### The fractions answer different questions`, as a new
+paragraph immediately AFTER the sentence "The SpliceAI authors estimated that
+cryptic splicing causes 9 to 11 per cent of the pathogenic mutations carried by
+patients with rare genetic disorders", and immediately BEFORE "The one-third
+figure has no measurement behind it."
+
+Reason: R4's H table and closing judgement name NEU-239 among the
+counter-evidence the chapter "left on the floor", quoting its own note: "the
+denominator that makes the existing NEU-026 interpretable".
+-->
+
+<!-- NEU-239. The note's instruction is that the two must be read together rather than as rival estimates, so the paragraph names ascertainment as what separates them instead of setting 3.8 against 10. Abstract-only, with RESOLVE_FROM_DOI in authors and journal. The 83 per cent is a share of this assay's large-effect disruptors and reads as a contradiction of the chapter's 27 per cent non-canonical share, which is a share of pathogenic contribution in a trio analysis; the last two sentences keep them apart. The two comparison sentences carry `@soemedi2017mapsy` and `@lord2019splicesites`, which are the records the chapter already rests those two figures on, so the figures are not unsourced inside this block. OWN VOICE, regenerated mechanically against the final text: sentences 1, 7, 8 of 9 carry no citation. -->
+
+A reporter assay run over population variation supplies the other denominator. A
+sort-based multiplexed splicing reporter assayed 27,733 Exome
+Aggregation Consortium variants [@multiplexedexonrecognition2019]. They sat in
+and around 2,198 human exons [@multiplexedexonrecognition2019]. It found 3.8 per
+cent of them, 1,050 variants, to be large-effect splice disruptors
+[@multiplexedexonrecognition2019]. Of those disruptors, 83 per cent lay outside
+the canonical splice sites [@multiplexedexonrecognition2019]. Ascertainment is one thing
+that separates that 3.8 per cent from the 10 per cent above [@soemedi2017mapsy].
+One set comes from a population database and the other
+from a disease database. Both are sets of exonic or exon-adjacent variants. The
+83 per cent is a share of one assay's large-effect disruptors, where the share
+reported below [@lord2019splicesites] is a share of pathogenic contribution in a
+trio analysis.
+
+## The clinical side of the CFTR gradient
+
+<!--
+NOT A HEADING. GOES: `### Variants that look harmless in the protein`, as three
+new paragraphs appended after the paragraph that ends "Two of the paper's five
+haplotype points rest on one and two subjects", and immediately BEFORE the
+`### Deep-intronic variants and pseudoexons` heading.
+
+Reason: R4's H table and closing judgement name NEU-229 and NEU-230. NEU-228 is
+unused too, so the comparison NEU-229 bounds is not in the chapter either, and
+the three travel together.
+-->
+
+<!-- NEU-228. The paper gives three different counts for the 5T group and the record says a chapter must state which it uses, so both counts the claim carries are written with the place each comes from. That the sweat chloride and pancreatic status differences did reach significance is note-only and is not written. That the isoform ratio is not measured in this paper is note-only too, so the paragraph states the positive instead: the splicing step is the tract length and the retention figures are the brushings' own. Phase was not confirmed by parental testing and the groups differ in age; both are note-only. OWN VOICE, regenerated mechanically against the final text: sentences 1, 10 of 10 carry no citation. -->
+
+Whether that gradient shows up in patients has been asked on a named cohort.
+Sixty-two cystic fibrosis patients in Northern Ireland carried p.Arg117His
+[@shteinberg2017arg117his]. Of those, 42 had a 5T intron 9 tract and 13 a 7T
+tract [@shteinberg2017arg117his]. The more severely affected group was those
+with 5T and a class I or class II mutation in trans [@shteinberg2017arg117his].
+The paper's clinical table holds 39 patients in that group, against 10 with 7T, 6
+with p.Gly551Asp and 191 p.Phe508del homozygotes [@shteinberg2017arg117his]. Mean
+sweat chloride was 82 plus or minus 14 milliequivalents per litre in the 28 of
+that group who were measured [@shteinberg2017arg117his]. It was 35 plus or minus 8
+in the 10 measured with 7T [@shteinberg2017arg117his]. Modelled annual decline in
+FEV1 per cent predicted was minus 0.6 per cent for that group
+[@shteinberg2017arg117his]. It was plus 0.17 per cent for 7T and minus 1.02 per
+cent for the p.Phe508del homozygotes [@shteinberg2017arg117his]. The splicing step in that cohort is the tract length,
+and the retention percentages belong to the nasal brushings above.
+
+<!-- NEU-229. Recorded as its own claim rather than folded into NEU-228's note, because the lung-function contrast is the figure most likely to be quoted and is the one that did not reach significance. Same paper and same authors as NEU-228, so this is an internal bound and not a replication; the last sentence says so in the book's voice and rests on the shared bibkey rather than on either note. OWN VOICE, regenerated mechanically against the final text: sentences 1, 5 of 5 carry no citation. -->
+
+Rate of FEV1 decline did not separate every pair of those groups. The four
+genotype groups were tested against each other [@shteinberg2017arg117his]. Only
+the 5T group against p.Arg117His with p.Gly551Asp, and that pair against
+p.Phe508del homozygotes, differed significantly in rate of FEV1 decline
+[@shteinberg2017arg117his]. The 5T against 7T difference did not reach
+statistical significance [@shteinberg2017arg117his]. Both of those results come
+from one paper, so the second bounds the first from inside rather than
+replicating it.
+
+<!-- NEU-230. R4-B1 quotes the chapter citing this record and printing its three odds ratios, and that sentence is not in the chapter now; R4's finding was that the odds ratios were printed with both comparison groups and the p.Arg117His exclusion stripped off. Both are restored here. The lines read were a medRxiv preprint, and LEAD 40 names a journal version whose cohort sizes and odds ratios may differ, which is why the preprint is named in the prose. The two referral groups' sex ratio and mean age at testing are note-only and are not written. OWN VOICE, regenerated mechanically against the final text: sentences 1, 10, 11 of 11 carry no citation. -->
+
+Whether the gradient predicts who reaches a clinic was asked in a much larger
+series, reported in a preprint. In 548,300 individuals sequenced at one clinical
+laboratory the CFTR T5 allele had a minor allele frequency of 4.2 per cent
+[@nykamp2020polyt]. Paired with a cystic fibrosis-causing variant, the three T5
+haplotypes were enriched to graded degrees [@nykamp2020polyt]. The enriched group
+was people whose requisition reported a personal or family history of cystic
+fibrosis or a CFTR-related disorder [@nykamp2020polyt]. The comparison group was
+people referred for hereditary cancer testing who had not requested CFTR analysis
+[@nykamp2020polyt]. The odds ratios were 6.9 for TG11T5, 32.0 for TG12T5 and 78.8
+for TG13T5 [@nykamp2020polyt]. TG13T5 homozygotes reached 255.7, against 581.7
+for carriers of two disease-causing variants [@nykamp2020polyt]. Those authors
+report that difference as not statistically distinguishable at p equal to 0.56
+[@nykamp2020polyt]. Carriers of p.Arg117His were excluded from the analysis
+[@nykamp2020polyt]. Those are enrichments in a referral population rather than
+penetrance in a birth cohort. The exclusion removes exactly the patients the
+Northern Ireland cohort is made of, so the two sets of figures are not about the
+same people.
+
+## A blinded contest, and who wrote it up
+
+<!--
+NOT A HEADING. GOES: `## Prediction tools rank better than they quantify`, as
+three new paragraphs appended after the paragraph that ends "a specialist had
+already judged the variant potentially spliceogenic on four bundled algorithms
+before a clinical geneticist requested the test".
+
+Reason: PROMOTIONS.md W6-3 records why NEU-313 is unused, namely that without the
+entrant-authorship claim "the record cannot be used at all". NEU-443 and NEU-444
+are that claim, promoted.
+-->
+
+<!-- NEU-313. Two different fourteens in the claim: fourteen methods scored and fourteen variants mispredicted, so the first is written out as twelve plus two. Preprint, with a journal version named in LEAD 70. The link from a named author to a named winning method is explicitly not recorded at that strength and is not written. OWN VOICE, regenerated mechanically against the final text: sentences 1 of 7 carry no citation. -->
+
+One contest in this chapter's records was run blind. Twelve submitted methods were scored in a blinded community challenge,
+together with SpliceAI and CADD [@lord2023cagi6]. The test set was 56 clinically
+ascertained variants [@lord2023cagi6]. Their splicing effect had been determined
+by RT-PCR on patient blood RNA [@lord2023cagi6]. Of the 56 variants, 14, which is
+25 per cent, were predicted correctly by half or fewer of the methods
+[@lord2023cagi6]. Two of those 14 were predicted correctly by a single method
+[@lord2023cagi6]. The best overall accuracy reached was 82 per cent, and those
+figures are a preprint's [@lord2023cagi6].
+
+<!-- NEU-442 (supporting, on `@drost2025routinerna`, a bibkey the chapter cites for the 243-variant benchmark). Its claim is unused. Correction to the triage: it says the containment waits on nothing, which is right, and this record states it at full strength. OWN VOICE, regenerated mechanically against the final text: sentences 1, 5 of 5 carry no citation. -->
+
+The two variant sets are not two samples. The 243-variant set scored by all four
+tools above was carved out of a pool [@drost2025routinerna]. That pool merged
+that laboratory's own 202 experimentally tested variants with the 56 variants of
+the challenge [@drost2025routinerna]. Every one of those 56 is inside the 243
+[@drost2025routinerna]. So the two benchmarks this chapter sets side by side
+overlap by the whole of the smaller one.
+
+<!-- NEU-443, NEU-444. NEU-444's note names the direction the line licenses: the byline is largely made up of the assessed entrants, not that every entrant signed it, and the record states that the distinction is its whole value. The fuller sentence W6-3 wanted, that the best-performing approaches have authors on the assessment's byline, is not recorded at that strength and is not written. OWN VOICE, regenerated mechanically against the final text: sentences 1, 7 of 7 carry no citation. -->
+
+Who wrote the challenge paper decides what its accuracy figures are evidence of.
+The descriptions of the competing methods were not written by the assessors:
+each entrant supplied the account of its own approach when it submitted its
+predictions [@lord2023cagi6]. Those accounts were kept from the
+assessors until the assessment period had closed [@lord2023cagi6]. The paper's
+own contributions statement credits six sets of initials with conceiving the
+challenge [@lord2023cagi6]. The same six chose and functionally validated the
+variants, assessed the entries, analysed them and presented them
+[@lord2023cagi6]. Every remaining author on the byline is there because they
+entered a prediction method into the competition being assessed
+[@lord2023cagi6]. That makes the byline largely the assessed entrants, which is
+not the same statement as every entrant having signed it.
+
+## A clinical threshold on deep intronic variants
+
+<!--
+NOT A HEADING. GOES: `## Prediction tools rank better than they quantify`, as a
+new paragraph appended after the paragraph that ends "so both figures are
+sensitivities and neither is an accuracy", and immediately BEFORE "Ranking and
+quantifying come apart on one variant set with one ground truth."
+
+Reason: the chapter says at `### Deep-intronic variants and pseudoexons` that
+"Deep-intronic variants sit outside several denominators above", and this is the
+one variant class for which the operating-point cost has been measured. The
+chapter's own threshold paragraph is the right host because the comparison is
+with the delta 0.20 and delta 0.50 figures it already prints.
+-->
+
+<!-- NEU-309. Confidence medium, preprint. The denominator differs between the abstract and the body, 501 recovered against 604 designed and 517 recovered, and only the abstract's figures are in the claim. The paper's own false-positive counts disagree between two lines and neither was recorded, so none appears. The claim's "against 75 and 66.7 per cent at lower thresholds" does not say which figure is which, so only the delta 0.5 pair is written with its labels and the lower-threshold pair is given as a direction; the direction holds under either reading. No "x of 11" is computed, because neither 50 nor 66.7 per cent of 11 is a whole number. That the variant set was chosen because the variants were predicted to promote pseudoexon inclusion is note-only and is not written. OWN VOICE, regenerated mechanically against the final text: sentences 1, 7 of 7 carry no citation. -->
+
+That choice has also been measured on deep intronic variants. A
+high-throughput minigene assay covered 501 deep intronic
+variants in NF1 intron 3 [@svobodova2026nf1pseudoexon]. Eleven of them were
+validated as activating a pseudoexon [@svobodova2026nf1pseudoexon]. Raising
+SpliceAI's delta threshold to the 0.5 recommended for clinical use improved
+precision to 86 per cent [@svobodova2026nf1pseudoexon]. It reduced sensitivity to
+50 per cent [@svobodova2026nf1pseudoexon]. Lower thresholds made the opposite
+trade, more sensitivity for less precision [@svobodova2026nf1pseudoexon]. The
+positive class there is eleven variants, and these figures are a preprint's.
+
+## A measurement in the tissue, beside a model of it
+
+<!--
+NOT A HEADING. GOES: `### Tissue choice sets the ceiling`, as four new paragraphs
+immediately AFTER the paragraph that ends "Nervous-system disorders hold the
+largest single share of those 1,436 genes" and immediately BEFORE "How much of a
+panel a tissue covers also depends on the disorder". Appending them at the end of
+the subsection instead would put "a model's" and "the model's criterion" next to
+the 5,412-individual blood figures, which are neither.
+
+Reason: the subsection's two existing estimates are, as the chapter itself says,
+"one method applied twice rather than two independent estimates". These are
+measurements in patient tissue rather than a third run of that model. The chapter
+raises transdifferentiation nowhere, although the subsection's whole subject is
+which tissue to assay.
+-->
+
+<!-- NEU-265. The expression threshold is 1 RPKM, weaker than the junction-coverage criterion behind the chapter's 28.2, 49.4, 43.6 and 53.7 per cent, so the figures are not interchangeable and the last sentence says why. The blood comparison is against GTEx blood rather than blood from the same patients, which is note-only, so the prose says only "in blood". The judgement that blood is inadequate is these authors' conclusion about neuromuscular disease specifically and is attributed. OWN VOICE, regenerated mechanically against the final text: sentences 1, 6 of 6 carry no citation. -->
+
+Those two gene counts are a model's, and a measurement in patient tissue sits
+beside them. In muscle biopsies from a 25-patient neuromuscular cohort, 9,932
+protein-coding genes were expressed above 1 RPKM [@gonorazky2019boundaries]. Only
+71 per cent of those cleared the same threshold in blood
+[@gonorazky2019boundaries]. Of a 132-gene neuromuscular disease panel, 89 per
+cent cleared 1 RPKM in skeletal muscle against 53 per cent in blood
+[@gonorazky2019boundaries]. Those authors call blood an inadequate source for
+neuromuscular transcriptome diagnostics [@gonorazky2019boundaries]. The criterion
+there is expression above 1 RPKM, where the model's criterion was junction
+coverage, so the two sets answer different questions.
+
+<!-- NEU-266. [NOTE-ONLY] and left out: the named poorly-expressed gene classes, which are excitation-contraction coupling components and sarcomeric genes, and the variability comparison between the three tissue sources. Both are the content a writer would most want here and neither is in the claim. The two panel figures have different denominators, 132 panel genes against panel genes expressed in muscle, and the last sentence keeps them apart. OWN VOICE, regenerated mechanically against the final text: sentences 1, 6 of 6 carry no citation. -->
+
+A skin biopsy can be pushed some way toward the disease tissue. Of those 9,932
+muscle-expressed genes, 9,106, or 92 per cent, cleared the same level in myotubes
+transdifferentiated from the patients' own fibroblasts
+[@gonorazky2019boundaries]. In the fibroblasts themselves the figure was 88 per
+cent [@gonorazky2019boundaries]. The disease panel widens the gap: of the 132
+panel genes, 87 per cent cleared 1 RPKM in transdifferentiated myotubes
+[@gonorazky2019boundaries]. Of the panel genes expressed in muscle, only 61 per
+cent were also expressed in fibroblasts [@gonorazky2019boundaries]. Those last
+two percentages are taken over different denominators, and they are not two
+readings of one quantity.
+
+<!-- NEU-267. Confidence medium because the matched-patient denominator is not on the lines read, so the recovery of all causative mutations has no denominator; the last sentence states that as a fact about this book's record rather than about the paper. The authors attribute the shortfall to lower expression and to splice changes accompanying maturation, which is note-only and is not written. OWN VOICE, regenerated mechanically against the final text: sentences 1, 6, 7 of 7 carry no citation. -->
+
+Tested in the same patient against the real thing, the surrogate held for the
+causative variant and lost ground elsewhere. Some patients had both a muscle biopsy and
+transdifferentiated myotubes available [@gonorazky2019boundaries]. In them, every
+causative mutation found in the biopsy was also found in the myotubes
+[@gonorazky2019boundaries]. The myotubes recovered only 75 per cent of the
+single-nucleotide variants seen in that patient's blood DNA, against 90 per cent
+from the biopsies [@gonorazky2019boundaries]. They recovered only part of the
+novel junctions seen in muscle [@gonorazky2019boundaries]. How many patients had
+both is not in this book's records, so the first of those three results carries
+no denominator. The muscle, myotube and fibroblast percentages in these three
+paragraphs all come from one study rather than from several.
+
+<!-- NEU-269 (supporting, on `@nicolasmartinez2024silentmendeliome`, a bibkey the chapter cites for the 1,436-gene figure). Its claim is unused and it holds the same idea from the other direction. The two denominators do not match and the claim itself says so, which an earlier version of it did not. Last sentence OWN VOICE: all four cohort figures above sit on one bibkey, which is a statement about this book's own records. OWN VOICE, regenerated mechanically against the final text: sentences 1, 6 of 6 carry no citation. -->
+
+A second route to the same problem is already cited in this chapter. Direct
+transdifferentiation of dermal fibroblasts into neurons brought 193 of 516
+neurological silent genes, 37.4 per cent, into expression
+[@nicolasmartinez2024silentmendeliome]. CRISPR transactivation instead raised all
+20 genes it was tested on by 6- to 90,000-fold
+[@nicolasmartinez2024silentmendeliome]. Seventeen of those then met the
+junction-coverage requirement for splicing analysis
+[@nicolasmartinez2024silentmendeliome]. The 516 are the neurological silent
+genes, and the 20 were chosen for variants that laboratory needed to assess
+[@nicolasmartinez2024silentmendeliome]. So the two figures share no denominator.
+
+## Replacing the metric rather than the model
+
+<!--
+NOT A HEADING. GOES: `### The calling rule decides the per-sample burden`,
+appended after the paragraph that ends "they found the reads looked to them to
+support the calls, and they leave the excess of single-tissue calls unexplained."
+-->
+
+<!-- NEU-280. Not the only record that changes a calling rule: the chapter already prints one model swap from NEU-278, and NEU-273, unused on the cited `@mertes2021fraser`, is a method-change reanalysis of the same 119 samples. What is distinct here is replacing the metric rather than the model. The record's own 303 rare disease samples are NOT equated below with the chapter's 303-individual fibroblast workflow, and its "three partly redundant splicing metrics" are NOT equated with the three per-sample counts the chapter prints; both equations look right and neither is in a claim. The sensitivity cost must travel with the reduction, in the record's own words. Preprint. OWN VOICE, regenerated mechanically against the final text: sentences 1, 5, 6, 7, 8 of 8 carry no citation. -->
+
+Changing the metric rather than the model changes the burden too, and a preprint
+puts a price on it. Three partly redundant splicing metrics were replaced with a
+single intron-excision index, and the filters retuned, which cut the number of
+splicing outliers called on 16,213 GTEx samples by roughly tenfold
+[@scheller2023jaccard]. The share of calls backed by a candidate rare
+splice-disrupting variant rose tenfold under the same change
+[@scheller2023jaccard]. On 303 rare disease samples the change lost 2 of 22
+previously identified pathogenic splicing cases [@scheller2023jaccard]. That
+sensitivity cost travels with the reduction and cannot be quoted apart from it.
+
+This is one group improving on its own method rather than an outside evaluation.
+Four of the five name strings on its byline also appear on the paper behind the
+per-sample counts above. That is read from the author lists this project records
+rather than from a byline in a document.
+
+## A third muscle cohort, and a pan-European one
+
+<!--
+NOT A HEADING. GOES: `### Yields and the denominators they belong to`.
+
+Two parts. First, a REPLACEMENT: the sentence "Two muscle cohorts report very
+different rates." becomes "Three muscle cohorts in this chapter report different
+rates." The four sentences after it, from "50 patients with genetically
+undiagnosed rare muscle disorders" to "which is not the transcriptome's
+contribution", are unchanged, and the new muscle paragraph below follows them,
+immediately BEFORE "One figure in this set is not a diagnostic rate." The
+adverb goes because the third cohort's 36 per cent and the first's 35 per cent
+are not very different.
+
+Second, the pan-European paragraph is appended at the END of the subsection,
+after the paragraph that ends "An outlier in a relevant gene is not a diagnosis."
+
+Reason: that sentence is a count of how much evidence exists, which brief 3 item
+5 of AGENT-BRIEFS names as the defect class every review of this book finds, and
+a third cohort sitting in the same research file falsifies the "two".
+-->
+
+<!-- Replacement sentence. OWN VOICE, regenerated mechanically against the final text: sentences 1 of 1 carry no citation. -->
+
+Three muscle cohorts in this chapter report different rates.
+
+<!-- NEU-283. The claim's own definitional hedge, that genetic resolution is the only definition the authors give on the line read, is record-internal language and is replaced below by the positive content of the claim: where the causative mutations lay and how they acted. The note's generalisation, that small size, phenotype enrichment and disease tissue are the conditions under which yield is highest, is this project's judgement and is not asserted; the prose states the three properties and stops. OWN VOICE, regenerated mechanically against the final text: sentences 1, 4, 7 of 7 carry no citation. -->
+
+A third muscle cohort reports a rate close to the higher of those two. Total RNA
+sequencing was run on
+muscle biopsies from 25 patients with monogenic neuromuscular disorders
+[@gonorazky2019boundaries]. All were negative on exome sequencing, a gene panel
+or both, and 9 of the 25 were resolved, which is 36 per cent
+[@gonorazky2019boundaries]. That is a small cohort, selected for one disease
+group and sampled in the affected tissue. The causative mutations lay in coding
+exons, non-coding exons and introns [@gonorazky2019boundaries]. They acted
+through transcriptional repression, exon skipping and intron inclusion
+[@gonorazky2019boundaries]. Its byline shares two names with the cohort
+of genetically undiagnosed muscle disorders above, one of them matching on
+surname and first initial only, read from the author lists this project
+records.
+
+<!-- NEU-285. [NOTE-ONLY] and left out: that this is the lowest yield among the multi-centre cohorts recorded here, and the authors' attribution of the difficulty to heterogeneity of tissues, cohorts and interpretation practice rather than to the assay. Both are what a writer would most want and neither is in the claim. Prior testing is note-only as well, which collides with the subsection's own opening rule that prior testing must travel with a yield. A first draft wrote that absence in the book's voice twice, and both versions were refuted by the note that records the prior testing, so the block now says nothing about it and the promotion request carries it. Preprint, with a preprint identifier recorded as the DOI, named in the prose. NOTES.md dispute 1 and the note both report a byline overlap with the 70-patient muscle cohort; the count below is recomputed, not taken from either. OWN VOICE, regenerated mechanically against the final text: sentences 1, 7 of 7 carry no citation. -->
+
+One standardised workflow applied across many centres gives a rate of its own. A
+pan-European consortium, in a preprint, ran it on 521 RNA sequencing datasets,
+from a mixture of tissues that varied between the contributing centres
+[@yepez2026solverd]. The
+datasets covered 248 undiagnosed
+families across five disease groups [@yepez2026solverd]. The workflow reached
+pathogenic or likely pathogenic events in 19 families, a 7.7 per cent diagnostic
+rate [@yepez2026solverd]. It confirmed three diagnoses already made from DNA
+[@yepez2026solverd]. In the remaining families it left 49 candidate events and
+five novel candidate disease genes [@yepez2026solverd].
+Its byline shares at least two author names with the suspected-dystrophy and
+congenital-myopathy cohort above, read from the author lists this project
+records.
+
+## A second long-read comparison, and a targeted panel
+
+<!--
+NOT A HEADING. GOES: `### Long reads reach further, and not unaided`.
+
+Two parts. First, a REPLACEMENT: the subsection's opening sentence "One
+comparison ran long reads and short reads on the same blood, fibroblast and
+lymphoblastoid samples from 50 individuals [@hou2026longreaddiagnosis]." becomes
+"The first of two comparisons ran long reads and short reads on the same blood,
+fibroblast and lymphoblastoid samples from 50 individuals
+[@hou2026longreaddiagnosis]." Nothing else in the existing paragraph changes.
+
+Second, the two paragraphs below are appended at the END of the subsection, after
+the paragraph that ends "Long reads reached what short reads could not, and not
+unaided."
+
+Reason: PROMOTIONS.md records NEU-034 as W5's "own worst loss", because without
+it the chapter no longer sets two long-read assessments side by side.
+-->
+
+<!-- NEU-034. An earlier version of this claim summed to 25 against 27 for a missing category, which is why all four categories are written out below. The limit this paper names is coverage of the particular gene, where the chapter's existing comparison names transcript length and uneven coverage, and that contrast is in both claims rather than in either note. The byline overlap with the chapter's depth model and blood figure is one shared name string in each case, which is too thin to write and is filed as a promotion request below. OWN VOICE, regenerated mechanically against the final text: sentences 1, 8, 9 of 9 carry no citation. -->
+
+A second study in this chapter's records bounds the same question. Twenty-seven
+distinct
+splicing outcomes were collated from short- and long-read data in a rare disorder
+cohort [@oquendo2026hifirnaseq]. PacBio long-read sequencing recovered 18
+variant-linked aberrant splicing events and three normal outcomes
+[@oquendo2026hifirnaseq]. It failed to capture four of them
+[@oquendo2026hifirnaseq]. Three of those four are attributed by the authors to
+low or absent coverage of the gene [@oquendo2026hifirnaseq]. A further two were
+supported only on a low number of reads [@oquendo2026hifirnaseq]. The limit named
+there is coverage of the particular gene, where the comparison above names poor
+capture of short isoforms and uneven coverage within long transcripts
+[@hou2026longreaddiagnosis]. So the two comparisons bound the method at different
+places. Their two bylines share no name string, read from the author lists this
+project records.
+
+<!-- NEU-014. Written at claim strength only. The triage frames this record as "what a targeted panel reaches that a whole-transcriptome assay does not", which is its `figure_idea` and not its claim: the claim has no comparison against a whole-transcriptome assay and no cohort denominator. Independence is stated no more strongly than the records allow: NEU-296's note records that NEU-296 shares no author with NEU-034 and none with this record, and does NOT compare NEU-034 against NEU-014, so "three independent assessments" is not established and is not written. The note discloses that this record's tier was written from its own claim rather than from a fresh reading. OWN VOICE, regenerated mechanically against the final text: sentences 1 of 4 carry no citation. -->
+
+A targeted panel reaches a different kind of case. Targeted long-read RNA
+sequencing of a disease-specific gene panel reached molecular diagnoses in two
+patients who had no candidate gene at all [@wang2026stripe]. One was a Leigh
+syndrome case resolved by two unproductive MTFMT splicing events
+[@wang2026stripe]. They were a partial skip of exon 4 and a 53-base-pair
+pseudoexon in intron 6 [@wang2026stripe].
+
+::: {.callout-note}
+## Contradictions this material creates with sentences already in the chapter
+
+Thirteen, ordered by how much a reader would notice.
+
+**1. "Two muscle cohorts report very different rates", in `### Yields and the
+denominators they belong to`.** NEU-283 is a third muscle cohort in the same
+research file, on muscle biopsies from 25 patients. The replacement sentence
+above fixes the count. This is a count of how much evidence exists, which is the
+defect class brief 3 item 5 names.
+
+**2. "One comparison ran long reads and short reads on the same blood, fibroblast
+and lymphoblastoid samples from 50 individuals", in `### Long reads reach
+further, and not unaided`.** NEU-034 is a second head-to-head comparison. Same
+shape as contradiction 1, and the replacement above fixes it the same way.
+
+**3. The EMPEROR primary endpoint window.** The chapter says the Japanese
+registration places seizure reduction at week 28 in its primary outcome section.
+NEU-381 has the European entry assessing the seizure endpoint from week 16 to
+week 52 across nine four-week intervals. A reader meeting both will think they
+conflict. NEU-381's note says the European entry does not separate primary from
+secondary, which would settle it, and that is note-only, so the block cannot say
+so. What it says instead is that the chapter's statement of which endpoint is
+primary rests on the Japanese registration. The conflict is therefore flagged
+here and not resolved in the prose, and a promotion would resolve it.
+
+**4. The ESSENCE primary endpoint.** The chapter reports the topline abstract's
+primary endpoint as change in 4-step ascend velocity at week 96. NEU-503 has the
+casimersen review stating the primary endpoint of the same study will be the
+6-minute walk test. Both halves of that are in claims. That the topline puts the
+6-minute walk test among its secondary endpoints is in NEU-503's note only, and
+the first draft of this block wrote it behind a citation to
+`@essence2026topline`, whose own record does not carry it; the sentence has been
+cut. LEAD 106 records that no line explains the difference, and the chapter
+currently reads as though the trial missed the endpoint it was designed
+around.
+
+**5. "Those exons frequently disrupted translation and triggered
+nonsense-mediated decay", at the opening of `## TDP-43 and exons that should not
+exist`.** NEU-173's KCNQ2 event escapes degradation and is translated. The two
+are not the same kind of event, one being a cryptic exon in mouse embryonic stem
+cells and the other a skip of an annotated exon in human neurons, so the
+generalisation survives with its scope. The KCNQ2 block opens on that distinction
+rather than leaving it to the reader.
+
+**6. The branaplam causal reading, in `#sec-sma`.** The chapter places "splicing
+changes beyond the exons branaplam was already known to include" immediately
+before the neuropathy incidence, which invites a causal reading. NEU-201, the
+only record in the file that addresses the cause, proposes p53 activation and
+nucleolar stress in a stem-cell model, and calls the neuropathy off-target
+itself. So the new material does not contradict the chapter; it supplies a
+mechanism that the chapter's own juxtaposition does not. The first draft of this
+block ended by setting the p53 route against off-target splicing, which the claim
+never separates, and that sentence has been cut. What remains uncited in the
+chapter is the implied chain from off-target splicing to the clinical
+neuropathy.
+
+**7. The 83 per cent non-canonical share against the chapter's 27 per cent.**
+NEU-239's 83 per cent is the share of one reporter assay's large-effect
+disruptors lying outside the canonical sites. The chapter's 27 per cent is the
+share of pathogenic contribution at flanking non-canonical positions in a trio
+analysis, and `### Estimates of the non-canonical share disagree by more than
+twofold` already sets that against 30, 43 and 17 per cent from other sets. A
+reader will add 83 to that list. The last sentence of the NEU-239 block keeps
+them apart and should not be cut.
+
+**8. The tissue percentages in `### Tissue choice sets the ceiling`.** NEU-265
+gives 89 per cent of a 132-gene panel in skeletal muscle and 53 per cent in
+blood. The chapter's model gives 43.6 per cent for skeletal muscle and 28.2 per
+cent for whole blood over 3,322 genes, and 32 per cent for a congenital myopathy
+panel from a third source. Nothing is wrong in any of the three, and all three
+will read as one quantity unless each keeps its criterion. The block states the
+1 RPKM threshold against the junction-coverage one in its own last sentence.
+
+**9. The cerebrospinal fluid protein counts in `### Patients, endpoints and
+denominators`.** The chapter owns NEU-357's 45 per cent in the extensions.
+NEU-363 gives drug-related elevation as 11 of 81 and 20 of 74 for the same two
+stages, and a "roughly three-quarters" figure for transient elevations above a
+threshold. Three counts of one adverse event, separated by attribution rather
+than by measurement. None of the three is written above, by editorial decision
+rather than because any is superseded, and the next pass should not print a
+second one beside the 45 per cent without saying what separates them.
+
+**10. The FIREFISH denominator of 17.** The chapter has "7 of the 17 in the
+high-dose cohort (41 per cent)". NEU-186 has 17 infants whose final dose at month
+12 was 0.2 milligrams per kilogram per day. These are probably the same 17 and
+the records do not say so: one is a cohort assignment in the regulator's review,
+the other a dose reached after escalation. The block attaches the escalation
+clause so the two do not silently merge, and nothing above equates them.
+
+**11. Mouse cryptic exons inside a human catalogue.** NEU-159's 221 cryptic exons
+are from conditional Tdp-43 deletions in mouse cells, and the destination
+subsection is about a human catalogue. The chapter later reports no cryptic
+splicing event shared between the two species. Not a contradiction, and it reads
+as one without the scope clause the block carries.
+
+**12. The gene therapy's name against the trial the chapter prints.** NEU-512
+names onasemnogene abeparvovec-xioi and does not tie it to NCT02122952, which the
+chapter prints in the next paragraph and which names its intervention AVXS-101.
+A reader will join them. The last sentence of that block refuses the join
+explicitly, and it is the sentence most likely to be cut as pedantic.
+
+**13. One preprint cited without being called one.** The chapter cites
+`@seddighi2024crypticpeptides` three times and never says the lines read were a
+preprint, while that record carries `preprint: true`. The blocks above name the
+version status of every preprint they introduce, which makes the existing silence
+more visible. Repairing the existing citations is outside this draft and is owed.
+:::
+
+::: {.callout-note}
+## Seventeen promotion requests, which is what this block could not write
+
+Sixteen are note-only facts: each is a kind-1 fact under `SCHEMA.md`, anchorable
+in a document, and promotable by a pass that may open the source. The remaining
+one is a byline relation this pass could only compute. **None of the seventeen
+is written in the prose above**, and the triage marks only five of them.
+
+1. **RAINBOWFISH's whole-cohort secondary figures** (NEU-194), 21 of 26 sitting
+   for 30 seconds, 14 standing alone, 11 walking alone. A reader meeting the
+   primary figure of 4 of 5 meets these next. Also note-only on that record: that
+   the trial is single-arm against natural history, and that its authors conclude
+   only that outcomes "appeared" better.
+2. **Blood SMN as a stated primary outcome of FIREFISH Part 1** (NEU-186), while
+   the sitting result was not. The single most valuable sentence available in the
+   SMA material, and unwritable.
+3. **The gene classes poorly expressed in fibroblasts** (NEU-266), with the
+   variability comparison between muscle, myotubes and fibroblasts. This is what
+   would make the transdifferentiation paragraph useful to a laboratory.
+4. **Solve-RD as the lowest multi-centre yield recorded here, and the authors'
+   attribution of the difficulty to heterogeneity rather than to the assay**
+   (NEU-285).
+5. **Solve-RD's prior testing** (NEU-285), recorded in the note as inconclusive
+   DNA analyses and not uniformly exome or genome. The host subsection's own
+   opening rule is that prior testing must travel with a yield, so this record
+   cannot satisfy the rule it lands under.
+6. **Branaplam's neuropathy account as a separate laboratory** (NEU-201). The
+   note calls this part byline comparison and part this project's judgement. The
+   byline half was recomputed here and is zero shared names against both of the
+   chapter's branaplam papers; the judgement half can never be a claim. The two
+   need splitting before either is written.
+7. **The subject of the Zolgensma memorandum** (NEU-512). Its note requires
+   anyone citing it to describe the document accurately, and the description
+   lives only in the note. This is the shape `AGENT-BRIEFS.md` names as an
+   instruction whose precondition is itself a note-only fact. The block above
+   describes the document from `source.title` and from nothing else.
+8. **The prediction-enriched selection behind the NF1 variant set** (NEU-309).
+   On a sensitivity figure this is the qualifier that matters most.
+9. **The 0 to 66 range of the Hammersmith Functional Motor Scale-Expanded**
+   (NEU-188). The triage asks for it beside the 5.9-point difference.
+10. **That the CFTR isoform ratio is not measured in NEU-228's paper**, only
+    inferred from tract length. The block states the positive instead and nowhere
+    says the ratio is absent.
+11. **That NEU-265's blood comparison is against GTEx blood** and not against
+    blood from the same patients. The block says only "in blood".
+12. **The number of patients with both a muscle biopsy and myotubes** (NEU-267).
+    Without it, the recovery of every causative mutation has no denominator.
+13. **The clinical candidate's names, STK-001 and ASO-22** (NEU-353), and its
+    identity as the compound given to patients. The block writes ASO-84 and the
+    claim's own word "surrogate".
+14. **NEU-159's per-cell-type totals**, 74 in stem cells, 109 in neurons and 136
+    in myocytes.
+15. **Whether the European EMPEROR entry separates primary from secondary**
+    (NEU-381). Its note says it does not, which is exactly what would settle
+    contradiction 3, and it is note-only, so the block leaves that conflict
+    flagged rather than resolved.
+16. **NEU-034's relation to the chapter's depth model and blood figure.** The
+    bylines share one name string in each case, computed here from
+    `source.authors`. `NOTES.md` calls them one cluster, which one shared name
+    does not establish, and a claim would settle it either way.
+17. **That FIREFISH Part 1's doses were reached after escalation** (NEU-186).
+    The claim says "final dose at month 12" and the note says the source states
+    twice that this is the dose reached after escalation. Without it, the block
+    cannot spell out why its 17 infants are not necessarily the chapter's 17 in
+    the high-dose cohort, which is contradiction 10.
+
+One further prohibition was obeyed rather than being a gap. `LEAD 79` and
+`LEAD 100` forbid stating any transcript fold change for the SCN1A
+oligonucleotide class, two reviews giving incompatible magnitudes and both
+primaries being abstract-only. The prose above states none.
+
+:::
+
+::: {.callout-note}
+## Three things the next pass should know
+
+**The triage's five `[NOTE-ONLY]` marks undercount, by eleven.** It marks NEU-194,
+NEU-186, NEU-266, NEU-285 and NEU-201. Writing from the records turned up the
+same problem on NEU-512, NEU-309, NEU-188, NEU-228, NEU-265, NEU-267, NEU-353,
+NEU-159, NEU-285's prior testing, NEU-381 and NEU-186's dose escalation, which
+are items 6 to 15 and 17 of the promotion list above. Those are not errors in the triage's buckets; it read the
+notes and reported the five a writer would most obviously reach for. The count is
+higher because almost every record in this set carries a qualifier its claim does
+not.
+
+**Two arithmetic facts found inside claims, neither of them an error the gates
+can see.** NEU-186's two fold changes, 3.0 and 1.9 times baseline, do not
+reproduce as ratios of the medians the same claim gives: 3.05 over 1.31 is about
+2.33 and 5.66 over 2.54 is about 2.23. The two are probably different statistics,
+a median of per-patient ratios against a ratio of medians, and the claim does not
+say. So no concentration appears above beside a fold change, and nothing is
+derived from either. NEU-309's sensitivity figures of 50 and 66.7 per cent cannot
+be taken over its eleven validated positives, since neither is a whole number of
+eleven, so no "x of 11" is written and the eleven is given only as the size of
+the positive class.
+
+**A byline count matched on first initials overcounts, and this draft was
+rewritten because of it.** Matching surname plus first initial put the KCNQ2
+byline at seven shared names with one UNC13A paper; hand-reading the full
+initials gives six, because "Lee J." there is "Lee J. H." here. The same method
+reported zero shared names between Solve-RD and the 70-patient muscle cohort,
+because one list spells the surnames with U+2010 and the other with a hyphen; on
+normalised strings it is two. And NEU-285's note says three, the third being
+Natera-de Benito, whose name the Solve-RD record stores as "Benito, D. N. d." and
+which therefore matches no string. Every byline count in the prose above is
+hand-read on full initials, and the one partial match says that it is partial.
+:::
+
+::: {.callout-note}
+## Self-review of this draft against the claims, in four passes
+
+Pass one numbered every sentence and read it back against the `claim` text of the
+record its comment names, with the notes removed from view. Pass two read each
+block's opening against its own `GOES:` destination and re-read every pass-one
+fix for overreach it had introduced. Pass three repeated that and added a
+mechanical check: every uncited sentence in every block was listed by script and
+the OWN VOICE tags were regenerated from that listing rather than from memory. A
+short fourth pass re-read the result for referents.
+
+**Sixty-eight places needed changing, and all sixty-eight were changed.**
+Fifty-seven are changes to the prose; eleven are repairs to placement comments
+and to this file's own meta sections, which the lander works from and which had
+gone stale under the prose rewrites. The whole OWN VOICE tag set was regenerated
+once, across all thirty-six blocks, rather than counted as individual defects.
+
+**The four factual errors, all found in pass one.** The draft said SPR1NT and
+RAINBOWFISH had both "reported since that review", where the review runs to
+December 2023 and SPR1NT is a 2022 publication. It said the third muscle cohort's
+36 per cent "sits between" the chapter's 35 and 14.3 per cent, when 36 is above
+both. It read the challenge's "two of them by a single method" as two of the 56
+variants, where the claim's antecedent is the 14 mispredicted ones. And it
+attached the cystic fibrosis table's 39 patients, its sweat chloride and its FEV1
+decline to the whole 5T group, where the claim assigns all three to the subgroup
+carrying 5T with a class I or class II mutation in trans.
+
+**Three defect shapes that only a later pass can see, and that are the point of
+running more than one.**
+
+*A note-only fact arriving behind a citation added during a fix.* Three of these.
+"It puts the 6-minute walk test among the secondary endpoints
+[@essence2026topline]" and "not from here [@jrct2071250035emperor]" were both
+introduced by citing a record the pass had not dumped. "Those are doses reached
+at month 12 after escalation [@firefish2021part1]" was carried over from a note
+on a record that had been read. All three cut. **A citation added during a fix
+needs its record read, exactly like a citation added during the writing.**
+
+*An absence that the record's own note refutes.* Four of these, counting two
+successive wordings of one. "Nothing read here connects that name to the
+single-dose trial or to the vector it used" is refuted by NEU-512's note, which
+records that SPR1NT's text calls onasemnogene abeparvovec an AAV9 vector. "What
+prior testing those families had had is not recorded here", then "the families
+are described only as undiagnosed", are both refuted by NEU-285's note, which
+records the prior testing. And "nothing read for this book compares that panel
+against a whole-transcriptome assay" is not checkable from a claim at all.
+**Writing an absence from a note is the same defect as writing a fact from one,
+and it is harder to see, because the note is what tells you the absence is
+real.**
+
+*A block opening that is wrong for the place the block lands.* Seven of these,
+every one a pronoun or a relative word: "that trial" beside SUNFISH, "that
+abstract" before the abstract, "cited above" before the papers, "the same study"
+with another paper between, "this approval letter" after two approvals, "those
+figures come from a model" beside a measurement, and "two presymptomatic trials"
+immediately after a third. **A draft that names its destination by heading text
+still has to be read at that heading**, and four of the seven were fixed by
+moving the `GOES:` rather than the sentence.
+
+**Eight regressions introduced by earlier passes' own fixes**, including one that
+tied a percentage to a denominator this draft's own arithmetic note forbids, one
+"only" added for rhythm that changed a meaning, one opener borrowed from a
+neighbouring record's claim, and one byline provenance clause lost in a rewrite.
+
+**Three gate-visible repairs along the way.** One eight-word span shared with
+NEU-194's stored quote was rewritten, as was a seven-word span shared with
+NEU-201's and a six-word span shared with NEU-265's. The mean fell from 21.7
+words to 15.9 across the rewrites, which is where most of the sentence splitting
+came from.
+:::
