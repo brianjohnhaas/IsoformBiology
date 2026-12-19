@@ -11,7 +11,7 @@ paths: bare, it reports zero files, and it excludes table rows by design.
 | Chapter | Words | Records | Uncited | Prose review | Close read |
 |---|---|---|---|---|---|
 | 01 foundations | 20,094 | 288 | 0 | yes, + disclosures audit | 12-12 |
-| 02 animals | 14,656 | 213 | 0 | yes | dispatched 12-18 |
+| 02 animals | 15,003 | 213 | 0 | yes | 12-18, first ever |
 | 03 plants, fungi, protists | 15,830 | 336 | 6 | yes | 12-12 |
 | 04 technology arc | 10,800 | 242 | 0 | yes | 12-12 |
 | 05 long reads | 7,703 | 146 | 0 | yes | 12-12 |
@@ -25,12 +25,12 @@ paths: bare, it reports zero files, and it excludes table rows by design.
 | 13 accounting | 1,235 | — | — | yes | 12-12 |
 | 99 glossary | 1,488 | — | — | none | — |
 | index | 779 | — | — | — | — |
-| **total** | **186,872** | **3,442** | **51** | | |
+| **total** | **188,261** | **3,455** | **50** | | |
 
 ## What changed on 2026-12-18
 
-**Chapter 2 doubled.** The two drafts of 12-12 merged, taking it from 8,685
-words to 14,656 and closing all seventy of its uncited records. It had been the
+**Chapter 2 doubled.** The two drafts of 12-12 merged, taking it from 8,462
+words to 15,003, both by `wordcount.py`, and closing all seventy of its uncited records. It had been the
 second-smallest chapter in the book while being half of the material this
 project holds to the higher standard, and it was a list of bilaterian worked
 cases in a part of the book called "Across the tree of life". It now has an
@@ -39,7 +39,8 @@ identity arrived at without choosing between splice sites.
 
 **Chapter 2 was also the one chapter with no close read.** It was held back on
 12-12 because its records were mid-correction and was never re-dispatched. The
-read is running against the merged chapter rather than the 8,685-word one.
+read ran against the merged chapter rather than the 8,462-word one, and
+found 36 defects over 800 sentences.
 
 **Chapter 5 states the director's authorship plainly**, for both methods rather
 than one, answering a question that had been put to the user three times. The
@@ -74,7 +75,8 @@ may legitimately go uncited and a table row is an editorial judgement:
 
 Chapter 7's 34 are scattered singletons and chapter 12's four are one unbroken
 run on a single source, so the two need different work. Chapters 1, 2, 4, 5, 9,
-10 and 11 are clean. Triage of all 51 was dispatched 12-18.
+10 and 11 are clean. All were triaged 12-18. The count was 110 before the
+chapter 2 merge closed 59 and the red algae restoration closed one.
 
 ## The failure shapes this project keeps finding
 
@@ -101,3 +103,23 @@ on a file settles what a plan file only suggests.
 ## What is open
 
 `research/reviews/PICKUP.md`, rebuilt the same day as this file.
+
+## The register of owed records, built 2026-12-18
+
+`research/reviews/RECORDS-OWED.md`. 159 review files read, 2,146 rows,
+**1,191 owed records, of which 542 are open and 649 were written after the
+review that asked for them**. `PICKUP.md` had put this backlog at "perhaps
+eighty findings across chapters 5 and 7 to 13". It is not confined to those
+chapters, every chapter has some including the glossary, and more than half
+were already closed, which an estimate cannot show.
+
+Of the 542 open: 306 rest on a `note:`, 129 on nothing at all, 31 on a
+sentence since removed, 28 on a metadata field, 23 on a lead, 18 on a stored
+audit quote. 116 are high load-bearing. Per chapter: 07:92, 02:68, 08:66,
+09:63, 10:53, 03:39, 05:29, 11:29, 04:27, 01:25, 13:18, 06:16, 12:13, 99:4.
+
+**One count in that register is itself stale** and is corrected here: it gives
+the uncited records as 110, which was the figure before the chapter 2 merge.
+Its own caveat is worth keeping, that "owed" was not applied identically by
+every extraction pass, so a chapter's count is comparable with itself over
+time and only roughly with another's.
