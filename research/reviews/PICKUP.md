@@ -11,7 +11,9 @@ it.** Every number below says how it was measured.
 
 ## Settled on 2026-12-18, no longer open
 
-- **The chapter 2 merge landed.** 8,685 words to 14,656, commit `d26bbff`. All
+- **The chapter 2 merge landed.** 8,462 words to 15,003 by `wordcount.py`,
+  commit `d26bbff`. That commit's headline took its before from `wc -w` and
+  its after from neither method, so both figures here name one. All
   seventy records that cited nowhere are now cited; `uncited_records.py` reports
   `02-animals.yml` clean at 213. Five sentences the merge made false were
   repaired, and the callout's two placeholder counts were measured rather than
@@ -30,7 +32,7 @@ it.** Every number below says how it was measured.
    been read in place by anyone when they started. The close read is the first
    that chapter has ever had.
 
-2. **The 51 records whose source no chapter cites.** Chapter 7's 34 are
+2. **The 50 records whose source no chapter cites.** Chapter 7's 34 are
    scattered singletons, chapter 12's four are one unbroken run on a single
    source, and chapters 3, 6 and 8 hold the rest. A run is a writing job and
    singletons are a triage job. Triage of all 51 was dispatched 12-18.
@@ -72,8 +74,12 @@ it.** Every number below says how it was measured.
 8. **Chapter 12's severity-2 list**, in `ch12/prose/HANDBACK.md`.
 
 9. **Chapter 5's section 2 and section 4.** Section 3's promotion pass landed as
-   `LR-129` to `LR-146`. Section 4 is a table of every platform figure with
-   whether it carries a date and a chemistry, and eight carry neither.
+   `LR-129` to `LR-146`. Section 4 is now a table of 70 platform figures with
+   whether each carries a date and a chemistry. **Twenty carry neither**, not
+   the eight this file used to say, and 29 if a bare platform name is not
+   counted as a chemistry, which is how the chapter's own callout reads.
+   Fourteen of the twenty sit outside `#sec-platforms`, and the callout's
+   warning is met inside it.
 
 10. **Chapter 2 against chapter 3 on event-class balance.** `ANM-117` now
     exists and states the relation: the later survey cites the earlier one as an
