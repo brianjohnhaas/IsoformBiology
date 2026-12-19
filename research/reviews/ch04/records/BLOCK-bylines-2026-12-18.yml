@@ -3,7 +3,10 @@ researcher: agent-bylines-consortium-2026-12-18
 date: '2026-12-18'
 corpus: paperclip 0.9.18
 note: 'Chapter 4 byline-field amendment: The RGASP Consortium credit moved off the first byline position
-  to the position the document prints it at. Each entry is a WHOLE record, not a patch: merge_blocks.py
+  to position 5 of 9 (steijger2013assessment) and 6 of 12 (engstrom2013systematic). Those positions are
+  INFERRED from the PMC deposit order at content.lines L3 - lead names, then the alphabetical consortium
+  roster, then the senior authors - and are not read as a literal marker: `grep -nE "RGASP Consortium"`
+  on PMC3851240 returns no match. Each entry is a WHOLE record, not a patch: merge_blocks.py
   treats any entry carrying a `source` key as a wholesale replacement, so a nested change to source.authors
   cannot be expressed as a patch. Only source.authors differs from the base; the same name strings are
   present, reordered. See research/reviews/bylines/CONSORTIUM-2026-12-18.md.'
