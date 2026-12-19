@@ -1441,10 +1441,32 @@ this project reaches a wrong conclusion about a source.
 
 **The shape.** An agent greps a document for a term, reads the output, finds
 nothing, and writes that the source does not say it. The grep found it. The
-output was elided: `paperclip grep` abbreviates a long line with an ellipsis,
-a terminal truncates at its width, and `sed` or `cut` in the pipeline throws
-away the rest of the line. One source line in this corpus runs to 1,500
-characters, and the term sat at the far end of it.
+output was elided.
+
+**Where the elision comes from, measured 2026-12-19.** Two paperclip commands
+share the verb `grep` and are not the same operation, and the only thing that
+distinguishes them is the path.
+
+- `grep PATTERN /papers/` is a **corpus search**. It returns one centred
+  window per matching paragraph with an ellipsis at each end. Measured on
+  `co-transcriptional manner`: the window ran about 240 characters out of a
+  2,346-character line, cut at both ends.
+- `grep PATTERN /papers/<id>/content.lines` is a **real grep**. The same
+  pattern against the same document returned that line whole, all 2,346
+  characters, and a grep for `the` across the whole document returned 63 KB
+  with nothing dropped.
+
+An absence found by the first form is not an absence. It cannot be, because
+that form never shows a whole line. Re-run it against the document's own
+`content.lines` before concluding anything.
+
+**paperclip announces every truncation; the passes read past the
+announcement.** `cat` on a whole document prints `[~20980 tokens total,
+showing first ~1000 chars]` and then stops. `head -n 40` returns long lines
+intact and prints `[and 201 more]`. Neither is silent. A terminal cutting at
+its width, and `sed` or `cut` in the pipeline discarding the rest of a line,
+are silent, and those are ours. One source line in this corpus runs to 1,500
+characters with the term at its far end.
 
 **What it cost.** A chapter 8 pass concluded a cross-chemistry check was
 absent from a paper when it was present. A chapter 2 pass reported no donor
