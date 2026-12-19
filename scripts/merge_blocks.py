@@ -12,6 +12,12 @@ reflows every long scalar and buries the real change in ten thousand lines of
 noise. So the width is detected by round-tripping the base file and taking the
 candidate that reproduces it most closely, and the detection is reported.
 
+A merge of a real research file also rebuilds references.bib, because that
+write is what invalidates it. A merge of copies elsewhere does not, and says so:
+build_bib.py resolves its paths from its own location, so rebuilding from a
+scratch directory would reach back into the repository and overwrite a tracked
+file from records the merge never touched.
+
 Usage:
     python3 scripts/merge_blocks.py research/07-neuro-mendelian.yml block*/claims.yml
     python3 scripts/merge_blocks.py <base> <blocks...> --dry-run
@@ -30,6 +36,53 @@ import yaml
 
 WIDTHS = (100, 105, 110, 95, 90, 120, 80)
 NUM = re.compile(r"\d[\d,.]*\d|\d")
+
+# One token of an `evidence.lines` field: an optional L, an optional range, in
+# either order of endpoints, hyphen or dash, with or without leading zeros.
+LINE_TOKEN = re.compile(r"^L?0*(\d+)(?:[-\u2010-\u2015\u2212]L?0*(\d+))?$", re.I)
+# Widest range anywhere in the twelve research files is 15 lines. A range wider
+# than this is a typo, and expanding it would bury the report, so it is keyed
+# whole instead.
+MAX_SPAN = 200
+JUST_A_LINE = re.compile(r"^L(\d+)$")
+
+
+def anchor_lines(raw: object) -> list[str]:
+    """Every individual line an `evidence.lines` field claims, canonicalised.
+
+    `L55-L55`, `L55-55`, `L55 - L55`, `L055`, `55` and `L55` are one line, and
+    `L60-L55` is the range `L55-L60`. The shared-anchor report used to compare
+    the token text, so a pass that wrote a degenerate range declared no shared
+    anchor with the pass that wrote the bare line, and the report stayed silent
+    on a pair that is the same line of the same document. Expanding a range
+    rather than keying it whole also catches the case the same defect hides:
+    `L55` sitting inside another record's `L50-L60`.
+
+    Never raises. An unparsable token keys on itself, because the one thing
+    this report must not do is take the merge down: it did that once already,
+    by sorting a dict whose keys mixed int and str doc_ids, and the traceback
+    pointed nowhere near the cause.
+    """
+    if isinstance(raw, (list, tuple)):
+        raw = ",".join(str(x) for x in raw)
+    keys: list[str] = []
+    for tok in re.split(r"[,;]", str(raw if raw is not None else "")):
+        tok = "".join(tok.split())          # inner whitespace too, not just outer
+        if not tok:
+            continue
+        m = LINE_TOKEN.match(tok)
+        if not m:
+            keys.append(tok.upper())
+            continue
+        lo = int(m.group(1))
+        hi = int(m.group(2)) if m.group(2) else lo
+        if hi < lo:
+            lo, hi = hi, lo
+        if hi - lo > MAX_SPAN:
+            keys.append(f"L{lo}-L{hi}")
+        else:
+            keys.extend(f"L{n}" for n in range(lo, hi + 1))
+    return keys
 
 
 def dump(data: dict, width: int) -> str:
@@ -215,17 +268,40 @@ def main() -> int:
         # and the same line, so a genuine duplicate pair on L41 was invisible
         # to this report while it listed 37 other shared anchors. Found on
         # 2026-12-05 by a pass that computed the offsets by hand.
-        for one in re.split(r"[,;]", str(ev.get("lines") or "")):
-            one = one.strip()
-            if one:
-                anchors[(str(c.get("source", {}).get("doc_id")), one)].append(
-                    c["id"])
-        continue
-    for (doc, lines), ids in sorted(anchors.items()):
-        if len(ids) > 1:
-            print(f"note: shared anchor {doc} {lines}: {', '.join(sorted(ids))}"
-                  f" (legitimate only if the quotes do not overlap and each of"
-                  f" these records declares the others; check the offsets)")
+        # Canonicalised, because the token text was still doing the comparing:
+        # see anchor_lines(). The list order of a comma list never mattered
+        # (each line is its own key) and neither did whitespace around a token;
+        # the shapes that were being missed are a degenerate range, a range
+        # written backwards, a stray L, a leading zero, a dash, inner
+        # whitespace, and a line inside another record's range.
+        for one in anchor_lines(ev.get("lines")):
+            anchors[(str(c.get("source", {}).get("doc_id")), one)].append(
+                c["id"])
+
+    # One note per shared SPAN, not per shared line: a pair that shares a
+    # ten-line range would otherwise print ten identical notes. Consecutive
+    # lines carrying the same set of records are one finding.
+    spans: dict[tuple[str, tuple[str, ...]], list[str]] = collections.defaultdict(list)
+    for (doc, key), ids in anchors.items():
+        if len(set(ids)) > 1:
+            spans[(doc, tuple(sorted(set(ids))))].append(key)
+    notes = []
+    for (doc, ids), keys in spans.items():
+        runs: list[list[int]] = []
+        for n in sorted(int(m.group(1)) for m in
+                        (JUST_A_LINE.match(k) for k in keys) if m):
+            if runs and n == runs[-1][1] + 1:
+                runs[-1][1] = n
+            else:
+                runs.append([n, n])
+        for lo, hi in runs:
+            notes.append((doc, lo, f"L{lo}" if lo == hi else f"L{lo}-L{hi}", ids))
+        for k in sorted(k for k in keys if not JUST_A_LINE.match(k)):
+            notes.append((doc, -1, k, ids))
+    for doc, _, lines, ids in sorted(notes, key=lambda t: (t[0], t[1], t[2])):
+        print(f"note: shared anchor {doc} {lines}: {', '.join(ids)}"
+              f" (legitimate only if the quotes do not overlap and each of"
+              f" these records declares the others; check the offsets)")
 
     for cid, who, changed, lost, gained, patch in sorted(replaced):
         how = "patched " if patch else "replaced"
@@ -256,9 +332,52 @@ def main() -> int:
     # CI failed on `build_bib.py --check` before it ever reached the render, and
     # the author found out by email. Rebuilding it here is the fix, because the
     # thing that invalidates it is exactly this write.
+    #
+    # But build_bib.py resolves BOTH its inputs and its output from its own
+    # location, never from the working directory or from what was merged. So a
+    # merge run on copies in a temporary directory read <repo>/research/*.yml
+    # and rewrote the tracked <repo>/references.bib. It happened at least once:
+    # research/reviews/ch02/cases/CASES-REPORT.md discloses that a real merge on
+    # a scratch copy "still rewrote the repository's references.bib", same md5,
+    # moved mtime. Verified again on 2026-12-18 by appending a line to the real
+    # references.bib and watching a merge under /tmp remove it. The bibliography
+    # that write produces is derived from the repository's records and has
+    # nothing to do with the merge that triggered it, so the "N entries from 12
+    # research files" line a flat-copy rehearsal prints says nothing about that
+    # rehearsal. (A rehearsal on a copy of the whole repository tree was already
+    # safe: ch11's FG pass merged "onto a scratch copy of the repository tree"
+    # and reports that the real references.bib was never rewritten.)
+    #
+    # Hence: rebuild exactly when this merge wrote one of build_bib.py's own
+    # inputs. In the repository that is every normal merge, unchanged, which the
+    # gates depend on; against copies anywhere else the only files this merge
+    # writes are the base it was pointed at and a .merged marker beside each
+    # block, so a rehearsal that also copies its blocks touches nothing else.
+    # Both paths are resolved, so a relative or symlinked path to a real
+    # research file still counts as in-tree.
+    #
+    # The three alternatives were all rejected. An opt-out flag (--no-bib)
+    # leaves the dangerous behaviour as the default for whoever does not know to
+    # pass it, and the person running a rehearsal is exactly that person. Making
+    # the rebuild opt-in reintroduces the stale bibliography it was added to stop,
+    # since it relies on every future merge remembering a flag. Deriving the
+    # output from the merged file's own parent directory is no good either: for
+    # a flat copy of one research file it would write a references.bib one level
+    # ABOVE the directory the merge was pointed at, which is the same class of
+    # fault in a new place.
+    bib_script = pathlib.Path(__file__).resolve().parent / "build_bib.py"
+    bib_inputs = (bib_script.parent.parent / "research").resolve()
+    if base_path.suffix != ".yml" or base_path.resolve().parent != bib_inputs:
+        print(f"not rebuilding references.bib: {base_path} is not one of "
+              f"{bib_inputs}/*.yml,\n  so build_bib.py would read those files "
+              f"and rewrite {bib_inputs.parent / 'references.bib'} -- a "
+              f"tracked\n  file, from records this merge never touched. This "
+              f"merge wrote {base_path}\n  and a .merged marker beside each of "
+              f"the {len(block_paths)} block(s); a block path that points into "
+              f"the\n  repository leaves its marker in the repository.")
+        return 0
     bib = subprocess.run(
-        [sys.executable, str(pathlib.Path(__file__).parent / "build_bib.py")],
-        capture_output=True, text=True)
+        [sys.executable, str(bib_script)], capture_output=True, text=True)
     print((bib.stdout or bib.stderr).strip().splitlines()[-1]
           if (bib.stdout or bib.stderr).strip() else "build_bib.py: no output")
     if bib.returncode != 0:
