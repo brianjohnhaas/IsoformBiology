@@ -6,20 +6,26 @@ Definitions here match the usage the chapters rely on, and all but one point at
 the section where the term does its work. Where a definition rests on a
 published source, that source is cited.
 
-Nine entries need a word about their sourcing, in two different situations.
+Twelve of the thirty entries need a word about their sourcing, in two
+different situations.
 
-Four of them are the ones to look at first, marked in italics in place. Each
-carries a citation, and the citation covers only part of the entry. They are
-**cassette exon** as a synonym for skipped exon, one stated limit of
-**event-level metrics**, the opening wording of **intron chain** and the scope
-given to **proteoform**. For those parts no defining source was recorded from the
-corpus this book was built from, though one may well exist. They are
-written on this book's authority and need a reader's sign-off.
+Six of them are the ones to look at first, marked in italics in place. Each
+carries a citation, and the citation covers only part of the entry. They are the
+definition and the synonymy under **cassette exon**, one stated limit of
+**event-level metrics**, both the corpus search and the equivalence of three
+names under **intron chain**, the protein-level usage of **isoform**, the scope
+given to **proteoform** and one comparison under **top-down proteomics**. For
+those parts no defining source was recorded from the corpus this book was built
+from, though one may well exist. They are written on this book's authority and
+need a reader's sign-off.
 
-The remaining five are standard terms that no particular paper owns:
-**colocalisation**, **poison exon**, **pseudoexon** in the sense used here, the
-**QTL** family and **TPM**. They are given here as the book uses them, without
-a citation, because attaching one would imply a provenance they do not have.
+The other six are standard terms that no source located for this book defines:
+**colocalisation**, the **genome-wide association study**, **poison exon**,
+**pseudoexon** in the sense used here, the **QTL** family and **TPM**. They are given here as the book uses them. Three of
+the six do carry a citation, for a statement beside the definition rather than
+for the definition itself, and the absence of one elsewhere is about which paper
+owns the word rather than about what is known. Where a record bears on what such
+a term covers, the chapter that uses the term cites it there.
 
 **Alternative polyadenylation (APA)**
 : Choosing among a gene's several poly(A) sites, producing transcripts that
@@ -28,24 +34,28 @@ process in its own right, with no splicing difference required
 [@huang2026apacancer]. See @sec-ends.
 
 **AS-NMD**
-: Splicing that produces a transcript in order for decay to remove it, so that
-the fraction of transcripts reaching protein is set after transcription. Also
-published as regulated unproductive splicing and translation
-[@garciamoreno2020asnmd]. See @sec-as-nmd.
+: The proposal that cells splice deliberately into decay, an isoform being made
+in order to be destroyed, so that the fraction of transcripts reaching protein
+is set after transcription. On that reading an unproductive isoform is an output
+of regulation rather than a failure of it. Also published as regulated
+unproductive splicing and translation [@garciamoreno2020asnmd]. See @sec-as-nmd.
 
 **Cassette exon**
 : An exon that is either included in or skipped from the mature transcript.
 Used in this book as a synonym for skipped exon. *One source states in passing
 that the literature uses the two names interchangeably [@huang2013ganoderma].
 That is an instance of the usage and not a definition, so the equivalence is
-the book's own and is flagged for review.* The event class itself, exon
+the book's own. The defining sentence above it has no recorded source either,
+and both are flagged for review.* The event class itself, exon
 skipping, is one of the five named in [@sammeth2008nomenclature]. See
 @sec-event-classes.
 
 **Colocalisation**
-: A test of whether a trait association and a molecular QTL at the same locus
-are driven by the same causal variant, rather than by two variants in linkage
-disequilibrium. See @sec-coloc-gap.
+: A test of whether one shared causal variant lies behind two association
+signals at the same locus, rather than two variants in linkage disequilibrium
+with each other. Those who compare such estimators state that colocalisation
+tests can sometimes exclude linkage but not pleiotropy
+[@yao2020quantifying]. See @sec-coloc-gap and @sec-coloc-estimand.
 
 **Differential gene expression (DGE)**
 : A test of whether a gene's total transcriptional output changed
@@ -56,9 +66,9 @@ disequilibrium. See @sec-coloc-gap.
 [@soneson2016differential]. See @sec-dtu.
 
 **Differential transcript usage (DTU)**
-: A test of whether a gene's output shifted between its isoforms, asked
-independently of whether the gene's total changed
-[@soneson2016differential]. See @sec-dtu.
+: A test of whether a gene's output shifted between its isoforms. That is a
+different null hypothesis from a change in the gene's total, and not a finer
+resolution of one question [@soneson2016differential]. See @sec-dtu.
 
 **Dominant transcript, major transcript**
 : A gene's major transcript is the one with highest expression. It is a dominant
@@ -70,16 +80,24 @@ transcript is the top-expressed transcript of a gene within one sample
 
 **Event-level metric**
 : Any measure that scores one splicing decision rather than solving for
-full-length structure, PSI being the canonical case. *One limit is stated
-on the book's own authority and is flagged for review:* an event-level metric
-cannot report which decisions co-occurred in the same molecule. A second limit
-is sourced, which is that a single PSI value sits across two separate splicing
-acts [@pervouchine2013introncentric]. See @sec-psi and @sec-event-classes.
+full-length structure, PSI being the canonical case [@park2018expanding]. One
+limit of such a measure is sourced, which is that a single PSI value sits across
+two separate splicing acts [@pervouchine2013introncentric]. *A second limit is
+stated on the book's own authority and is flagged for review: an event-level
+metric cannot report which decisions co-occurred in the same molecule.* See
+@sec-psi, @sec-short-read-limit and @sec-one-molecule.
 
 **Full splice match (FSM)**
 : An observed transcript reproducing every splice junction of some reference
 transcript. Says nothing about whether the ends agree
 [@tardaguila2018sqanti]. See @sec-transcript-classes.
+
+**Genome-wide association study (GWAS)**
+: A scan of common variants across the genome for statistical association with
+a trait, reporting the positions that pass a significance threshold rather than
+the genes or mechanisms behind them. *Written on this book's authority: no
+source located for this book defines the design.* The gap between a reported
+position and a mechanism is what @sec-coloc-gap and @sec-sqtl-finds are about.
 
 **Incomplete splice match (ISM)**
 : An observed transcript reproducing a consecutive run of a reference
@@ -87,14 +105,18 @@ transcript's junctions but not all of them. Can be a genuinely shorter isoform
 or a truncated cDNA [@tardaguila2018sqanti]. See @sec-transcript-classes.
 
 **Intron chain**
-: The ordered list of a transcript's internal intron coordinates. Two
-transcripts match at intron-chain level when every intron has identical
-coordinates and the counts agree, which implies that all internal exons match
-and says nothing about the terminal boundaries
-[@pertea2020gffutilities]. *The opening sentence is the book's own wording. No
-paper found in this book's corpus coins the term; the one cited supplies the
-matching rule and is the earliest operational definition located, and the entry
-is flagged for review.* See @sec-transcript-classes and
+: The ordered list of a transcript's internal intron coordinates. Reducing a
+transcript model to its introns was in print by 2006, when one group treated
+each model as an unbreakable chain of introns whose boundary coordinates on the
+genome give the model a signature [@thierrymieg2006aceview]. Two transcripts match at
+intron-chain level when every intron has identical coordinates and the counts
+agree, which implies that all internal exons match and says nothing about the
+terminal boundaries [@pertea2020gffutilities]. *No paper located in this book's
+corpus coins the two-word phrase, and the search behind that statement was
+capped rather than exhaustive. That this object, the splice chain and the exon
+junction chain are three names for one thing is the book's reading of its own
+records. Both of those points are flagged for a reader's review.* See
+@sec-transcript-classes and
 [the comparison walkthrough](../walkthroughs/intron-chain-comparison.qmd).
 
 **Intron retention**
@@ -104,22 +126,37 @@ it is also compatible with an unfinished intermediate
 [@jacob2017intronretention]. See @sec-intron-retention.
 
 **Isoform**
-: Any of the distinct transcripts a gene produces. Not a synonym for splice
-variant, since alternative transcription start sites and alternative
-polyadenylation generate isoforms without any splicing difference
-[@carrion2023alternativetranscripts]. See @sec-ends.
+: Any of the distinct transcripts a gene produces. Three processes generate
+them, alternative exon splicing, choice of transcription start site and choice
+of poly(A) site, and each touches at least half of human protein-coding genes,
+which is why the word is not a synonym for splice variant
+[@carrion2023alternativetranscripts]. *The chapters also write protein isoform,
+which there means a protein form and not a transcript. That reading of the
+compound is the book's own and is flagged for review.* See @sec-ends and
+@sec-measuring.
+
+**Isoform usage**
+: How a gene's output is divided among its isoforms, which is the quantity a
+differential transcript usage test compares between conditions
+[@soneson2016differential]. A related quantity, the isoform fraction, is used
+operationally, and one preprint states it as the ratio of a given isoform's FPKM
+to the total expression of its gene [@rai2026isoformswitching]. See @sec-dtu.
 
 **Microexon**
-: A very short exon, so that including or excluding it changes a short stretch
-of protein rather than a domain. The class has no agreed boundary, and
-published definitions give 3 to 15 nucleotides, 30 or fewer, and 3 to 27
+: A very short exon, with no agreed boundary to the class. Published
+definitions give 3 to 15 nucleotides, 30 or fewer, and 3 to 27, the paper
+printing the last of those taking it from two earlier papers it cites
 [@irimia2014neuronalprogram; @parada2021microexonator; @parada2026microexoncode].
-See @sec-microexons and @sec-rps24.
+Most annotated microexons keep the reading frame, and the characterised examples
+work by modulating protein-protein interactions needed for the development and
+function of the nervous system, a property relayed from two reviews
+[@parada2026microexoncode]. See @sec-microexons and @sec-rps24.
 
 **MANE Select, MANE Plus Clinical**
-: One representative transcript per human protein-coding gene, identical in exon
-sequence between Ensembl/GENCODE and RefSeq; and the additional set for loci
-where pathogenic variants fall on exons the Select transcript omits
+: The rule defining the Select set is one transcript per human protein-coding
+gene, chosen so that the exon sequence is the same in the Ensembl/GENCODE copy
+and the RefSeq one. Plus Clinical is the additional set for loci where
+pathogenic variants fall on exons the Select transcript omits
 [@morales2022mane]. See @sec-mane.
 
 **Minor spliceosome**
@@ -128,9 +165,16 @@ recognising different signals from the major U2-dependent spliceosome
 [@akinyi2021minorspliceosome]. See @sec-mechanism.
 
 **Nonsense-mediated decay (NMD)**
-: Degradation triggered when a stop codon sits far enough upstream of the last
-exon junction to leave an exon junction complex downstream of it after the
-first round of translation [@lindeboom2016nmdrules]. See @sec-as-nmd.
+: Degradation of a transcript carrying a stop codon read as premature. The
+canonical rule for that reading is positional: a stop at least 50 nucleotides
+upstream of the last exon junction leaves an exon junction complex downstream of
+it after the first round of translation, and that complex is what triggers
+decay. When the rule was tested in human tumours, stops sitting nearer the
+transcript end than it requires escaped decay almost
+entirely. Those authors note that this exempted
+window takes in only a small stretch of a gene's sequence, so the rule is not
+pertinent for many of the stop codons that actually occur
+[@lindeboom2016nmdrules]. See @sec-as-nmd and @sec-nmd-limits.
 
 **Novel in catalog (NIC), novel not in catalog (NNC)**
 : An observed transcript using only annotated splice sites in an unannotated
@@ -146,37 +190,51 @@ density of inclusion reads over the sum of inclusion and exclusion densities
 : An alternative exon whose inclusion introduces a premature stop codon and
 sends the transcript to decay. See @sec-as-nmd and @sec-cancer-therapeutics.
 
+**Premature termination codon, premature stop**
+: A stop codon read as premature, where the canonical rule for that reading is
+positional and was established with reporter constructs rather than by survey
+[@lindeboom2016nmdrules]. The position the rule uses is given under
+nonsense-mediated decay above. See @sec-as-nmd and @sec-nmd-limits.
+
 **Proteoform**
 : A distinct molecular form of a protein produced from one gene. The term covers
 differences arising from genetic variation, from splicing, and from
 modification after translation, which this book otherwise treats separately.
 *No record made for this book states what the term covers, so that scope is the
-book's own and is flagged for review.* One review puts the number of protein
-forms in a single cell above a million [@proteoformmedicine2026]. See
-@sec-measuring.
+book's own and is flagged for review.* One review gives an estimate of more
+than a million distinct protein forms in a single cell, built from about 20,000
+coding genes [@proteoformmedicine2026]. See @sec-measuring.
 
 **Pseudoexon**
 : An intronic sequence spliced into a transcript as though it were an exon,
 usually because a variant created or strengthened a splice site. The word is
-also used the opposite way, as in @sec-cis, for intronic sequence that
-resembles an exon and is left out [@tilgner2009exonrecognition]. See
-@sec-mendelian-fraction.
+also used the opposite way, as in @sec-cis, for intronic sequence flanked by
+strong splice sites that is nonetheless left out of mature messages
+[@tilgner2009exonrecognition]. See @sec-mendelian-fraction.
 
-**QTL: eQTL, sQTL, isoform QTL, apaQTL**
+**QTL: eQTL, sQTL, isoform QTL**
 : A variant associated with a molecular phenotype, respectively gene-level
-expression, a splicing event, an isoform's expression or usage, and poly(A)
-site choice. See @sec-qtl-position and @sec-isoform-qtl.
+expression, splicing, and an isoform's expression or usage. Which splicing
+phenotype was mapped decides what a splicing QTL is, and @sec-sqtl-phenotype
+sets out the three the chapters draw on. One of those three, intron excision,
+does not directly measure the choice of transcription start site or of poly(A)
+site, as its own authors state [@li2017annotation]. Poly(A) site choice is
+mapped separately, in @sec-apa-qtl. See @sec-qtl-position and
+@sec-isoform-qtl.
 
 **Splice chain, start site, end site**
 : The three parts by which a transcript is described [@reese2023encode4]. One
 reference annotation gives a multi-exon chain a single start site and a single
-end site in nearly every case [@reese2023encode4]. See @sec-three-axes.
+end site in nearly every case [@reese2023encode4]. See @sec-three-axes, and
+intron chain above for the other two names this book gives the same object.
 
 **Top-down proteomics**
 : Mass spectrometry performed on intact protein molecules rather than on
-fragments of them. It is the approach that can report which combination of
-features one molecule actually carries, which fragment-based measurement
-cannot [@xu2024topdown]. See @sec-measuring.
+fragments of them. Reading fragments gives information about regions of a
+protein, while reading the intact molecule gives the combination of features
+carried by one molecule [@xu2024topdown]. *That only the intact measurement can
+confirm two differences sitting on the same protein is the book's own inference
+from that contrast, and is flagged for review.* See @sec-measuring.
 
 **Transcripts per million (TPM)**
 : A within-sample abundance unit, normalised for transcript length and then for
