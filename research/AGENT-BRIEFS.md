@@ -1460,6 +1460,15 @@ An absence found by the first form is not an absence. It cannot be, because
 that form never shows a whole line. Re-run it against the document's own
 `content.lines` before concluding anything.
 
+**And never cluster short flags on a paperclip grep.** Measured 2026-12-19 on
+0.9.18: `grep -ni uacuaac <doc>` returns "(no matches found)" while
+`grep -i -n uacuaac <doc>` finds the term on L38. A clustered group is
+discarded whole and in silence, so `-ni` runs case-sensitive and `-nc` returns
+paragraphs where a script expects an integer. An unknown flag is ignored the
+same way, and a usage error exits 0. **Write every flag separately.** This is
+the real cause of the `-niE "polyaseqtrap"` false negative recorded on
+2026-12-04, which was filed as a broken `-i` and was not one.
+
 **paperclip announces every truncation; the passes read past the
 announcement.** `cat` on a whole document prints `[~20980 tokens total,
 showing first ~1000 chars]` and then stops. `head -n 40` returns long lines
