@@ -68,8 +68,10 @@ about single molecules and unavailable from fragments.
 
 ## One splice chain is not one transcript {#sec-three-axes}
 
-A transcript has three parts that can vary independently: a start site, a
-splice chain, and an end site. One widely used annotation release collapses two of
+A transcript has three parts that can differ between isoforms: a start site, a
+splice chain, and an end site. Whether they vary independently of one another is
+a separate question, and @sec-ends in the first chapter reports that end choice
+and splicing are not independent. One widely used annotation release collapses two of
 them.
 
 In GENCODE v40 a multi-exon splice chain carries at most three annotated start
@@ -284,7 +286,8 @@ looked annotation-inconsistent at single-base resolution
 [@mikheenko2022sequencing]. Where a nanopore splice site landed depended on
 the sequence around it as well as on read quality. Annotated donors with a GUGU two
 bases downstream were mis-called at that offset in 6.48 per cent of assigned read
-introns, against 3.06 per cent at the far commoner GUNNGU donors
+introns, against 3.06 per cent for the four-base offset at the far commoner GUNNGU
+donors
 [@mikheenko2022sequencing].
 
 Canonical splice sites are also lost in alignment, and part of that loss belongs
@@ -504,7 +507,7 @@ routinely disagree about where the splice sites are, and about whether short
 exons are present at all [@kovaka2019stringtie2].
 
 Error-tolerant clustering decides which differences between reads are real. One
-method corrects reads only half of the way to their cluster's consensus, then
+method corrects half of the columns in a read that look erroneous, then
 re-partitions and repeats until no cluster holds internal differences, so the
 surviving distinct sequences become the candidates [@sahlin2018isocon]. Whether
 two near-identical candidates are separate isoforms is then a statistical
@@ -593,8 +596,8 @@ exactly matching whole structure becomes less likely the more junctions it has
 [@wilks2020longtron].
 
 Where no reference genome exists the two split on completeness rather than on
-count. From the same sugarcane experiment, long-read isoform sequencing yielded
-39,999 full-length isoforms against 33,762 from short-read de novo assembly. Of the long-read transcripts 93.5 per cent carried an open reading
+count. On sugarcane, long-read isoform sequencing yielded 39,999 full-length isoforms
+against 33,762 from short-read de novo assembly. Of the long-read transcripts 93.5 per cent carried an open reading
 frame, against 54.2 per cent of the assembled contigs [@hoang2017survey]. The two datasets were not
 matched, so the comparison bounds nothing tightly.
 
@@ -609,9 +612,9 @@ from which extra false structures could be built [@su2024assessment].
 Most of the long-read methods above identify an isoform by its splice chain,
 with a coordinate tolerance. Two of the methods above do not. One tests near-identical candidates at
 the positions where they differ. The other decomposes each alignment through a
-splice graph whose nodes include inferred start and end sites. @sec-three-axes argues that a transcript has three
-independent parts and that collapsing a splice chain onto one transcript is
-exactly what an annotation should not do. The methods the field actually uses
+splice graph whose nodes include inferred start and end sites. @sec-three-axes argues that a transcript
+has three parts that can differ separately, and that collapsing a splice chain
+onto one transcript is exactly what an annotation should not do. The methods the field actually uses
 make that collapse, and then recover the ends separately or not at all. The
 argument of this chapter and the practice of its tools are not aligned, and
 @sec-ends-evidence is the reason the practice persists.
@@ -801,7 +804,7 @@ confident bulk junction set, the same assay's recall is 14.4 per cent
 the assay is nonetheless far from complete.
 
 What has been found with that reach sits later in the book. @sec-isoform-only
-has the share of isoform variation that gene-level counting cannot explain,
+reports how much isoform variation did not track a gene's own expression,
 @sec-brain-atlas charges regional differences to one compartment, and
 @sec-sc-methods separates two T cell states by one receptor's isoform.
 
