@@ -21,7 +21,7 @@ bar chart would invite the comparison the numbers cannot support.
 
 Each row gives a figure in the unit its source used, what that figure counts,
 and the section where the result is stated in full. Nothing is averaged or
-pooled across rows. Four rows give their fraction in words, and the section
+pooled across rows. Five rows give their fraction in words, and the section
 named in each of those rows states it in the same words.
 
 | Figure | What it counts | Assay | Home | Source |
@@ -41,6 +41,11 @@ named in each of those rows states it in the same words.
 | 684 of 936 | gene-level protein interactions not shared by all isoforms of the gene | isoform-resolved binding screen, 87 transcription factor genes | @sec-interactome | [@lambourne2025tfisoforms], preprint |
 | 73.0 per cent | protein-coding genes whose top-expressed transcript was not the same one in every sample | long-read RNA-seq, ENCODE4 panel | @sec-encode4 | [@reese2023encode4], preprint |
 | 11 to 25 per cent | gene-level lead variants in linkage disequilibrium above r-squared 0.8 with a transcript-level lead on the same samples | stem-cell derived macrophages | @sec-isoform-qtl | [@alasoo2019promoter] |
+| over a thousand | alternative splicing events called in an isogenic mutant line whose overall gene expression barely moved | isogenic SRSF2 P95H erythroleukaemia model | @sec-invisible-switches | [@liang2018srsf2] |
+| 79 of 120 | genes switching which transcription start region dominates between two kidney tubule cell types that were expressed at similar levels in both | 10x 5-prime single-nucleus, five human donors, usage difference above 20 percentage points | @sec-isoform-only | [@fu2025tsrdetector], preprint |
+| over 80 per cent | genes with cell-type-specific poly(A) site usage that did not themselves show high cell-type specificity of expression | sorted mouse cortical interneurons, classifier at ROC area above 0.8, 4,269 testable genes | @sec-sc-apa | [@yang2021sapas] |
+| 46.4 per cent | of 466 isoform-level associations whose gene also had a gene-level association, the share sharing no causal variant with it at a posterior above 0.7 | PacBio long-read lung, gene level from a barcode-matched short-read set of the same cDNA | @sec-isoform-qtl | [@li2026lungisoqtl], preprint |
+| 76 of 105 | transcript-level associations not detected as expression associations in a larger published short-read dataset of 317 samples | direct native long-read sequencing, 60 lymphoblastoid lines | @sec-isoform-qtl | [@directlongread2024trqtl], preprint and abstract only |
 
 Three rows point the opposite way from the rest and are easy to misread. The
 Fansler figure is the share of three-prime UTR events that *do* coincide with an
@@ -76,6 +81,11 @@ collecting them is the only honest way to read the table above.
 | about 30 per cent | more associations from the event-level phenotype than from the others, with several per gene allowed for roughly 24 per cent of genes | stem-cell derived macrophages, event-level phenotype | @sec-apa-qtl | [@alasoo2019promoter] |
 | 10 to 20 per cent | gain in effective sample size from isoform-level testing, against about four times as many tests | isoform-level association testing, neuropsychiatric traits | @sec-isoform-twas | [@bhattacharya2023isotwas] |
 | almost 80 per cent | expressed genes whose major transcript is at least twice as abundant as the next | primary tissues | @sec-dtu | [@gonzalezporta2013dominanttranscript] |
+| 92 against 86 per cent | multi-exon genes, against all human genes, with a minor isoform reaching 15 per cent frequency in at least one sample | 2008 RNA-seq tissue survey, ten tissues and five cell lines | @sec-rnaseq-arrives | [@wang2008alternative] |
+| 2,110 to 470 | inversely correlated isoform pairs before and after RNA integrity number was modelled as a covariate | TCGA breast cohort | @sec-invisible-switches | [@zhao2016switching] |
+| 15 per cent | transcript molecules from protein-coding genes that are unproductive, threefold more than steady-state RNA had suggested | eight assays, lymphoblastoid lines from 40 to 86 donors | @sec-how-functional | [@fair2024unproductivesplicing] |
+| roughly 15 per cent | tandem-tail genes with significantly different stabilities between their isoforms | one mouse cell line | @sec-utr-only | [@spies2013utrisoform] |
+| 1,294 to 9,364 | genes with a cis association on one set of 87 samples, depending on which test was run, the two highest counts judged by those authors to reflect inflated false discovery | GEUVADIS, kallisto isoform abundances | @sec-isoform-phenotype | [@lapierre2024isoformaware] |
 
 Two rows of this second table carry a qualification from their own source. The
 major-transcript share and the twofold dominance figure are both about how much
@@ -155,11 +165,10 @@ splicing are detected about as often as the constitutive ones. @sec-measuring
 explains why confirming a particular proteoform in a particular tissue remains a
 targeted experiment.
 
-Eight rows carry a tag, and the two tags mean different things. Six say
+Eleven rows carry a tag, and the two tags mean different things. Eight say
 preprint, which means the lines read for this book were a preprint's. A number
 from a preprint is not wrong, and for one of the six, the transcription factor
-screen, the reference list gives the journal version. The other two say
-abstract only, and both are journal papers of which only the abstract could be
-read. Nothing beyond the abstract is asserted for them. There is no list elsewhere in this
+screen, the reference list gives the journal version. Three say abstract only, and all three are journal papers of which only the
+abstract could be read, one of them on a row that carries both tags. Nothing beyond the abstract is asserted for them. There is no list elsewhere in this
 project that collects the tagged sources, so the tags in the table are the
 record.
