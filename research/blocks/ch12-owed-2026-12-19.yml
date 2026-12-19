@@ -1,0 +1,442 @@
+area: 'chapter 12 owed-records pass: the gene-family caveat, the allele of origin, and seven further open rows'
+researcher: ch12-owed 2026-12-19
+date: '2026-12-19'
+corpus: paperclip 0.9.18, read 2026-12-19
+note: 'Nine new records and four patches, built against research/12-proteoforms-drugs.yml at md5 fcc532c055b118445362d4bfd458e4cb.
+  Rebuild rather than merge if the base has moved. THE FOUR PATCHES, DRG-064, DRG-079, DRG-130 and DRG-133,
+  carry id and the changed fields only, with no source and no evidence key, so merge_blocks.py treats each
+  as a patch and merges it field by field. Each patched note is the existing note copied verbatim by script
+  from the base file, with one new paragraph appended, so verbatim containment holds and a second block writing
+  the same note will not be refused for this one''s sake. DRG-133 also carries a changed claim; its stored
+  quote and evidence are untouched and remain byte-exact on the cited line. DO NOT MERGE THIS TWICE. WHICH
+  ROWS THIS CLOSES, from research/reviews/RECORDS-OWED.md: ch08-ch12:12-022 by DRG-160, ch08-ch12:12-020 by
+  DRG-161, ch08-ch12:12-015 by DRG-164, ch08-ch12:12-011 by DRG-167, ch08-ch12:12-012 by DRG-168, ch08-ch12:12-048
+  by the DRG-133 patch, ch08-ch12:12-052 by the DRG-130 patch, the clone-provenance half of ch08-ch12:12-014
+  by DRG-162, and ch08-ch12:12-016 by DRG-165 and DRG-166 together. WHICH IT DOES NOT. ch08-ch12:12-010 and
+  ch08-ch12:12-023 need a primary this corpus does not hold. ch08-ch12:12-028 cannot be written from elhamraoui2024indistinguishable
+  at all: a within-document grep of PMC11465223 for isoform, Isoform and ISOFORM returns nothing against a
+  positive control of twenty-one lines for the, and L14, L15, L20 and L21 read whole give the search space
+  as the reference UniProt database with no statement of what it holds per gene. ch08-ch12:12-044 still needs
+  a record for the material overlap between the Shi and Poulikakos series; nothing here supplies it and the
+  chapter word that asserted it has been changed to the word DRG-148''s claim uses.'
+claims:
+- id: DRG-160
+  claim: The large forms that experiment resolves belong to a family of genes rather than to one gene. Myosin
+    heavy chain in rat skeletal muscle is encoded by Myh1, Myh2, Myh4 and Myh7, whose products are of similar
+    mass and are more than 80 per cent homologous in sequence, which the authors give as the reason a peptide-based
+    workflow struggles to tell them apart. They present the measurement as resolving, at once, modifications
+    added after translation and forms coming from several genes of the sarcomere.
+  topic: 'single-cell proteoform measurement: the large forms resolved come from a gene family'
+  source:
+    doc_id: PMC10175728
+    title: High sensitivity top–down proteomics captures single muscle cell heterogeneity in large proteoforms
+    authors: Melby, J. A.; Brown, K. A.; Gregorich, Z. R.; Roberts, D. S.; Chapman, E. A.; Ehlers, L. E.; Gao,
+      Z.; Larson, E. J.; Jin, Y.; Lopez, J. R.; Hartung, J.; Zhu, Y.; McIlwain, S. J.; Wang, D.; Guo, W.; Diffee,
+      G. M.; Ge, Y.
+    journal: Proceedings of the National Academy of Sciences
+    year: 2023
+    doi: 10.1073/pnas.2222081120
+    bibkey: melby2023singlemuscle
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L16,L29,L58
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10175728#L16,L29,L58
+    quote: simultaneous characterization of PTMs together with a variety of isoforms from multigene families
+      in the sarcomere
+  confidence: high
+  note: 'WRITTEN 2026-12-19 by the chapter 12 owed-records pass (research/blocks/ch12-owed-2026-12-19.yml,
+    built against base md5 fcc532c055b118445362d4bfd458e4cb). tier: the authors'' own account of what their
+    measurement resolves, together with the gene composition of the family they measured, read on three lines
+    of the paper. WHY IT EXISTS. The caveat that the large forms are products of different genes rather than
+    splice isoforms of one gene lived only in DRG-064''s note, where nothing could cite it, while the chapter
+    sets the two mass windows side by side at the site RECORDS-OWED row ch08-ch12:12-022 names. The note is
+    kind 1 under research/SCHEMA.md: L29 names the four genes outright, so it is anchorable and has been anchored
+    here. SHARED ANCHOR: L29 of this document is also cited by DRG-064, which takes the mass figures from it.
+    The two records quote non-overlapping spans, DRG-064''s from L11 and this one''s from L58, and they state
+    different findings, which is what research/SCHEMA.md asks of a shared line. The same declaration is appended
+    to DRG-064. NOT CLAIMED HERE. The 223 kDa mass and the >200 kDa window are DRG-064''s, and so is the species,
+    which DRG-064 takes from L64. The instrument is DRG-156''s, on L75. LINES READ WHOLE. L11, L16, L29, L55,
+    L58 and L64 of this document were each dumped to a file and read entire. The count of four genes and the
+    80 per cent figure were re-counted from the dumped L29 and not carried over from DRG-064''s note.'
+- id: DRG-064
+  note: 'Rat, not human (male F344BN rats, L64). The myosin heavy chain forms compared here are products of
+    different genes rather than splice isoforms of one gene, and they share over 80 per cent sequence homology
+    (L29).
+
+
+    APPENDED 2026-12-12 by the chapter 12 records pass (research/reviews/ch12/records/BLOCK-12-2026-12-12.yml,
+    built against base md5 1264ac48808322410f615c29605a330b). DECLARATION OF THE INSTRUMENT RECORD, AND A CORRECTION
+    TO THE LEAD''S ANCHOR. The instrument behind this result is now a claim, DRG-156, anchored on L75 of PMC10175728,
+    the methods line naming a maXis II quadrupole time-of-flight from Bruker Daltonics, a microflow nanospray
+    source and a load of roughly 100 nanograms of protein per fibre. The lead gives L11 and L17 for the instrument:
+    L17 is the Figure 1 legend, which research/SCHEMA.md forbids as a sole anchor, and a within-document grep
+    for maXis and for Bruker returns L17, L75, L77 and L86. L11 is this record''s own cited line and was not
+    opened by that check, so nothing is said here about what it carries. This record cites L11, L29 and L64,
+    so it shares no line with DRG-156. The paired record on the other instrument is DRG-155, on PMC9770947
+    L73. The species and gene-family caveats in this note travel with any sentence that sets the two mass windows
+    side by side.
+
+
+    APPENDED 2026-12-19 by the chapter 12 owed-records pass (research/blocks/ch12-owed-2026-12-19.yml, built
+    against base md5 fcc532c055b118445362d4bfd458e4cb). THE GENE-FAMILY CAVEAT IN THIS NOTE IS NOW A CLAIM,
+    DRG-160, and prose should cite that record rather than read this note. DRG-160 is anchored on L16, L29
+    and L58 of this document and states the four genes, Myh1, Myh2, Myh4 and Myh7, and the sequence homology
+    between their products. SHARED ANCHOR: this record and DRG-160 both cite L29. The spans quoted do not overlap,
+    since this record''s quote is from L11 and DRG-160''s is from L58, and the findings differ: this record
+    states the mass window and the fibre typing, DRG-160 the gene composition of the family. The species caveat
+    in the first paragraph above is not promoted and is still note-only; it rests on L64, which this pass read
+    whole.'
+- id: DRG-161
+  claim: The deep-sequencing series did not work from fresh material throughout. Of the 26 samples it took
+    from 13 children, six had already been studied in an earlier report, and it lists those six by sample identifier.
+    Its own reference list prints that earlier report as the 2015 account of acquired mutations and alternative
+    splicing of CD19.
+  topic: 'CD19 escape: the deep-sequencing series re-used six samples from the earlier report'
+  source:
+    doc_id: PMC9808313
+    title: Characterization of Leukemic Resistance to CD19-Targeted CAR T-cell Therapy through Deep Genomic
+      Sequencing
+    authors: Chen, G. M.; Chen, C. H.; Perazzelli, J.; Grupp, S. A.; Barrett, D. M.; Tan, K.
+    journal: Cancer Immunology Research
+    year: 2023
+    doi: 10.1158/2326-6066.CIR-22-0095
+    bibkey: chen2022cd19genomic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L27,L59
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9808313#L27,L59
+    quote: Of these 26 total samples, six were previously studied by Sotillo and colleagues
+  confidence: high
+  note: 'WRITTEN 2026-12-19 by the chapter 12 owed-records pass (research/blocks/ch12-owed-2026-12-19.yml,
+    built against base md5 fcc532c055b118445362d4bfd458e4cb). tier: the paper''s own statement of where its
+    samples came from, read beside its own reference entry for the earlier study. WHY IT EXISTS. RECORDS-OWED
+    row ch08-ch12:12-020 names the chapter sentence at :472 as resting on the SOURCE INDEPENDENCE lead in research/12-proteoforms-drugs.yml,
+    which carries the overlap and its anchor. A lead is not citable, so the line was opened and the fact recorded
+    here. WHAT THIS DOES NOT LICENSE. It covers one pair of reports and six samples. It says nothing about
+    how many of the chapter''s CD19 sources share material, and nothing about a shared centre: the sample identifiers
+    carry a prefix and this record does not read an institution into it. Any chapter sentence wider than one
+    pair is unsupported by this record. WHICH EARLIER REPORT. L59 is the paper''s own reference 3 and prints
+    the title, journal and year of the work this book cites as convergence2015cd19, so the identification is
+    the document''s and not this project''s. The chapter''s own CD19 records for that work are DRG-067 and
+    following. HOW THE LINES WERE READ. L27 and L59 were dumped whole to a file with cat and read there. L10
+    and L32 were seen only in the output of a within-document grep for Sotillo, which returned them apparently
+    entire but is a filtered read, and neither is cited here or relied on. SHARED ANCHOR: none. DRG-074 cites
+    L31 and DRG-075 L32 and L33.'
+- id: DRG-162
+  claim: 'The report that proposed a splicing cause did not generate the cells it studied. It worked on the
+    vemurafenib-resistant C3 line, derived from the patient-derived SKMEL-239 melanoma by sustained exposure
+    to a RAF inhibitor, and its reference for those cells is the 2011 Nature paper that first described the
+    shortened messages. Its own author line carries six names: Salton, Kasprzak, Voss, Shapiro, Poulikakos
+    and Misteli.'
+  topic: 'BRAF variants: the splicing report took its clone, and its reference for it, from the 2011 report'
+  source:
+    doc_id: PMC4435825
+    title: Inhibition of vemurafenib-resistant melanoma by interference with pre-mRNA splicing
+    authors: Salton, M.; Kasprzak, W. K.; Voss, T.; Shapiro, B. A.; Poulikakos, P. I.; Misteli, T.
+    journal: Nature Communications
+    year: 2015
+    doi: 10.1038/ncomms8103
+    bibkey: salton2015braf
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L16,L71
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4435825#L3,L16,L71
+    quote: These cells were generated by prolonged RAF inhibitor treatment of SKMEL-239 cells, a patient-derived
+      melanoma cell line expressing BRAF
+  confidence: high
+  note: 'WRITTEN 2026-12-19 by the chapter 12 owed-records pass (research/blocks/ch12-owed-2026-12-19.yml,
+    built against base md5 fcc532c055b118445362d4bfd458e4cb). tier: the paper''s own statement of its materials,
+    read beside its own byline and its own reference entry for the report it took them from. WHY IT EXISTS.
+    RECORDS-OWED row ch08-ch12:12-014 asks for the clone''s provenance and for the shared authorship, both
+    of which were note-only in DRG-124. The provenance half is settled inside this one document: L16 states
+    where the C3 line came from and L71 is reference 13, the 2011 Nature paper, with its PMC identifier printed.
+    THE SHARED-NAMES HALF IS NOT STATED HERE AS A RELATION. This record states only what this document''s own
+    author line carries. DRG-163 states what the 2011 report''s author line carries. That three of the six
+    names match three of the twenty-four is a comparison of two author lines made by this project, not a statement
+    either document makes, so the chapter says it in the book''s own voice and names the two author lines as
+    its source. SHARED ANCHOR: L16 is also cited by DRG-079, which records the C-to-G substitution. The quotes
+    do not overlap, DRG-079''s being the last clause of the line and this record''s the second sentence, and
+    the findings differ. The same declaration is appended to DRG-079. LINES READ WHOLE. L3, L16, L54 and L71
+    of this document were dumped to a file and read entire; L54 is the Figure 1 legend and is cited by nothing
+    here.'
+- id: DRG-079
+  note: 'MOSTLY OVERTURNED ON 2026-12-01, and this record must not be used to illustrate that a splicing change
+    can have a single-base cause. The substitution is real and is present in the resistant clone, confirmed
+    independently at DRG-144. What has gone is its causal role, on three counts: its effect did not reproduce
+    across five reporter constructs, DRG-131; experimental mapping of branch points in that intron did not
+    find this position to be one, DRG-142; and the clone carries a deletion that accounts for the transcript
+    without it, DRG-127.
+
+
+    APPENDED 2026-12-19 by the chapter 12 owed-records pass (research/blocks/ch12-owed-2026-12-19.yml, built
+    against base md5 fcc532c055b118445362d4bfd458e4cb). SHARED ANCHOR: L16 of this document is also cited by
+    DRG-162, which records where the resistant clone came from and what this paper''s own author line carries.
+    The two quotes do not overlap, this record''s being the clause identifying the substitution at the end
+    of the line and DRG-162''s the second sentence of it, and the findings differ. Nothing in this record changes.'
+- id: DRG-163
+  claim: The report that first described the shortened messages carries twenty-four names on its own author
+    line. Poulikakos stands first on it, Salton eleventh and Misteli seventeenth, and Solit closes it.
+  topic: 'BRAF variants: the 2011 report''s own author line, counted at the line'
+  source:
+    doc_id: PMC3266695
+    title: RAF inhibitor resistance is mediated by dimerization of aberrantly spliced BRAF(V600E)
+    authors: Poulikakos, P. I.; Persaud, Y.; Janakiraman, M.; Kong, X.; Ng, C.; Moriceau, G.; Shi, H.; Atefi,
+      M.; Titz, B.; Gabay, M. T.; Salton, M.; Dahlman, K. B.; Tadi, M.; Wargo, J. A.; Flaherty, K. T.; Kelley,
+      M. C.; Misteli, T.; Chapman, P. B.; Sosman, J. A.; Graeber, T. G.; Ribas, A.; Lo, R. S.; Rosen, N.; Solit,
+      D. B.
+    journal: Nature
+    year: 2011
+    doi: 10.1038/nature10662
+    bibkey: poulikakos2011braf
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3266695#L3
+    quote: Maayan Salton, Kimberly B. Dahlman, Madhavi Tadi, Jennifer A. Wargo, Keith T. Flaherty, Mark C.
+      Kelley, Tom Misteli
+  confidence: high
+  note: 'WRITTEN 2026-12-19 by the chapter 12 owed-records pass (research/blocks/ch12-owed-2026-12-19.yml,
+    built against base md5 fcc532c055b118445362d4bfd458e4cb). tier: the document''s own byline, with every
+    count and ordinal taken from the dumped line. WHY IT EXISTS. RECORDS-OWED row ch08-ch12:12-014 asks for
+    the authorship shared with salton2015braf, and the chapter already states the overlap in the book''s own
+    voice while attributing it to this project''s records rather than to either author line. This record and
+    DRG-162 put both author lines on the record so the sentence can name what it was read from. EVERY ORDINAL
+    RE-COUNTED HERE. L3 was dumped to a file and the names split on commas by script: twenty-four in all, Poulikakos
+    first, Salton eleventh, Misteli seventeenth, Solit twenty-fourth. None of this was carried from the source.authors
+    field, which is Crossref metadata. THE MATCH BETWEEN THE TWO LISTS IS THIS PROJECT''S READING. Three name
+    strings appear on both author lines. Neither document says the people are the same people, and research/AGENT-BRIEFS.md
+    records that no document in this corpus maps an author to an affiliation, so the identification is a string
+    match and the chapter says so. SHARED ANCHOR: none. L3 of this document is cited by no other record; DRG-076
+    and DRG-125 sit on L25, DRG-077 on L20, DRG-078 on L22 and L24, and DRG-159 on L27. LINES READ WHOLE. L3
+    of this document was dumped whole to a file and read there. L27, which DRG-159 cites, was not reopened
+    by this pass.'
+- id: DRG-164
+  claim: The group that mapped the branch points directly did not raise the cells it mapped them in. Its acknowledgements
+    thank Misteli and Salton for supplying both the parent SKMEL-239 line and the resistant C3 derivative,
+    and for reading the manuscript, and its own reference list prints those two names on the report that proposed
+    the substitution.
+  topic: 'BRAF variants: the branch-point mapping used the proposing group''s cells'
+  source:
+    doc_id: PMC4687071
+    title: Vemurafenib-resistant BRAF selects alternative branch points different from its wild-type BRAF in
+      intron 8 for RNA splicing
+    authors: Ajiro, M.; Zheng, Z.-M.
+    journal: Cell and Bioscience
+    year: 2015
+    doi: 10.1186/s13578-015-0061-7
+    bibkey: ajiro2015brafbranchpoints
+  evidence:
+    text_access: full_text
+    lines: L34,L50
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC4687071#L34,L50
+    quote: We thank Tom Misteli and Maayan Salton for providing us the cellular materials of wt SKMEL-239 cells
+      and C3 SKMEL-239 melanoma cell lines
+  confidence: high
+  note: 'WRITTEN 2026-12-19 by the chapter 12 owed-records pass (research/blocks/ch12-owed-2026-12-19.yml,
+    built against base md5 fcc532c055b118445362d4bfd458e4cb). tier: the paper''s own acknowledgement of where
+    its material came from, read beside its own reference entry for the report that supplied it. WHY IT EXISTS.
+    RECORDS-OWED row ch08-ch12:12-015 names the chapter at :566 as presenting the branch-point mapping as independent
+    while the provenance sat in DRG-142''s note. The whole relation is inside this one document: L34 thanks
+    the two people by name and L50 is reference 11, the 2015 report, printing both names in its author list.
+    WHAT IT DOES AND DOES NOT SETTLE. It settles that the material is shared. It does not establish that the
+    two groups are independent in authorship, which is DRG-142''s note and is not promoted here. Neither does
+    it weaken the negative result itself, which is DRG-142''s claim. SHARED ANCHOR: none. DRG-142 cites L26,
+    DRG-143 L30 and DRG-144 L19. LINES READ WHOLE. L19, L26, L30, L34 and L50 were not all reopened by this
+    pass; L34 and L50 were dumped to a file and read entire, and the other three were not opened here. Greps
+    for gift, kindly provided, obtained from, generously, courtesy and acknowledg returned nothing in this
+    document, and the acknowledgement was found instead by a grep for Salton; a corpus-wide pattern would have
+    missed it, which is why the search was run inside the document.'
+- id: DRG-165
+  claim: 'The review that attributed relapse to a change in which isoform of the target a tumour makes carries
+    only three names on its own author line: Bogetofte Barnkob, Vitting-Seerup and Rønn Olsen.'
+  topic: 'CAR target isoforms: the review''s own author line'
+  source:
+    doc_id: PMC9327123
+    title: Target isoforms are an overlooked challenge and opportunity in chimeric antigen receptor cell therapy
+    authors: Bogetofte Barnkob, M.; Vitting-Seerup, K.; Rønn Olsen, L.
+    journal: Immunotherapy Advances
+    year: 2022
+    doi: 10.1093/immadv/ltac009
+    bibkey: barnkob2022carisoform
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9327123#L3
+    quote: Mike Bogetofte Barnkob, Kristoffer Vitting-Seerup, Lars Rønn Olsen
+  confidence: high
+  note: 'WRITTEN 2026-12-19 by the chapter 12 owed-records pass (research/blocks/ch12-owed-2026-12-19.yml,
+    built against base md5 fcc532c055b118445362d4bfd458e4cb). tier: the document''s own byline, counted from
+    the dumped line. WHY IT EXISTS. RECORDS-OWED row ch08-ch12:12-016 asks for the byline overlap between this
+    review and dam2026cd19exon2, and asks for it read at the two bylines rather than counted from metadata,
+    because the three readings on record disagree: one review counted three shared, the file''s own lead counts
+    one, and a third re-derived exactly one string match from the two source.authors fields. The fields disagree
+    because they permute surname and initials, writing Bogetofte Barnkob, M. in one place and Barnkob, M. B.
+    in another. SETTLED AT THE AUTHOR LINES. Both documents print full forenames at L3. All three names here
+    appear on the other paper''s author line as identical strings, which this record states for its own document
+    only; DRG-166 states the other. The match is this project''s comparison of two author lines, not a statement
+    either document makes, so the chapter says it in the book''s own voice. SHARED ANCHOR: none. DRG-034 cites
+    L7, DRG-035 L19 and DRG-036 L21. LINES READ WHOLE. L3 of this document was dumped to a file and read entire.'
+- id: DRG-166
+  claim: The paper reporting that the escape form is already present before treatment carries ten names on
+    its own author line, and the last three of them are Vitting-Seerup, Bogetofte Barnkob and Rønn Olsen.
+  topic: 'CD19 exon skipping: the measuring paper''s own author line'
+  source:
+    doc_id: PMC12935319
+    title: CD19 exon 2 skipping is a potential prognostic correlate of anti-CD19 CAR-T therapy relapse
+    authors: Dam, S. H.; Moranzoni, G.; Høie, M. H.; Modvig, S.; Wadt, K. A. W.; Als-Nielsen, B.; Schmiegelow,
+      K.; Vitting-Seerup, K.; Barnkob, M. B.; Olsen, L. R.
+    journal: Frontiers in Molecular Medicine
+    year: 2026
+    doi: 10.3389/fmmed.2026.1763390
+    bibkey: dam2026cd19exon2
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12935319#L3
+    quote: Kristoffer Vitting-Seerup, Mike Bogetofte Barnkob, Lars Rønn Olsen
+  confidence: high
+  note: 'WRITTEN 2026-12-19 by the chapter 12 owed-records pass (research/blocks/ch12-owed-2026-12-19.yml,
+    built against base md5 fcc532c055b118445362d4bfd458e4cb). tier: the document''s own byline, counted from
+    the dumped line. WHY IT EXISTS. The other half of RECORDS-OWED row ch08-ch12:12-016; DRG-165 carries the
+    review''s author line and this record the measuring paper''s. EVERY COUNT RE-COUNTED HERE. L3 was dumped
+    to a file and split on commas by script: ten names, with Vitting-Seerup eighth, Bogetofte Barnkob ninth
+    and Rønn Olsen tenth. All three strings are identical to the three on the review''s author line. THE SHAPE
+    THIS COULD NOT REACH. A grep for Barnkob across this document returns L3 only, so its reference list does
+    not print author names for the review. One document therefore cannot establish the relation, and two records
+    stating two author lines is the available form. SHARED ANCHOR: none. DRG-071 cites L55 and DRG-072 L58.
+    LINES READ WHOLE. L3 of this document was dumped to a file and read entire.'
+- id: DRG-167
+  claim: The source behind those general properties of single-domain antibodies is published as a review. The
+    document carries that article-type label itself, on its own line between the abstract and the introduction.
+  topic: 'single-domain antibodies: the source is labelled a review by the document itself'
+  source:
+    doc_id: PMC12362336
+    title: 'Harnessing Nanobodies for Precision Targeting of Proteoforms: Opportunities and Challenges in Therapeutics
+      and Diagnostics'
+    authors: Van Fossen, E. M.; Rodriguez, O.; Berger, M.; Wooldridge, R.; Gorham, L.; Shouaib, A.; Sims, A.
+      C.; Melchior, J. T.; Powell, S. M.
+    journal: ACS Chemical Biology
+    year: 2025
+    doi: 10.1021/acschembio.5c00329
+    bibkey: vanfossen2025nanobodies
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L9
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12362336#L9
+    quote: Review
+  confidence: high
+  note: 'WRITTEN 2026-12-19 by the chapter 12 owed-records pass (research/blocks/ch12-owed-2026-12-19.yml,
+    built against base md5 fcc532c055b118445362d4bfd458e4cb). tier: the document''s own article-type label,
+    read in place. WHY IT EXISTS. RECORDS-OWED row ch08-ch12:12-011 is classed ambiguous because one review
+    treats the marking as owed while another calls it a bibliographic judgement rather than a licensed edit.
+    The row is now neither: L9 of this document is the single word Review, printed by the document between
+    its abstract at L8 and its introduction at L10, so the standing of the source is readable rather than inferred
+    from its title and journal. WHAT IT LICENSES. That the chapter may attribute the two general properties
+    at :686 and :688 to a review. It does not license calling any particular statement in that document secondhand,
+    and it says nothing about which of its statements rest on the authors'' own measurements. SHARED ANCHOR:
+    none. DRG-040 cites L11, DRG-041 and DRG-042 cite L8. LINES READ WHOLE. L6 to L10 of this document were
+    dumped to a file and read entire.'
+- id: DRG-168
+  claim: The source behind the targeted-degradation argument is published as a review article, and the document
+    prints that article-type label itself, directly under its abstract.
+  topic: 'targeted proteoform degradation: the source is labelled a review article by the document itself'
+  source:
+    doc_id: PMC13159605
+    title: Targeted proteoform degradation for precision drug design, delivery, and therapy
+    authors: Cui, C.; Zhang, H.; Wang, X.; Li, N.; Zhan, X.
+    journal: Drug Delivery
+    year: 2026
+    doi: 10.1080/10717544.2026.2665871
+    bibkey: cui2026proteoformdegradation
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L8
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC13159605#L8
+    quote: Review Article
+  confidence: high
+  note: 'WRITTEN 2026-12-19 by the chapter 12 owed-records pass (research/blocks/ch12-owed-2026-12-19.yml,
+    built against base md5 fcc532c055b118445362d4bfd458e4cb). tier: the document''s own article-type label,
+    read in place. WHY IT EXISTS. RECORDS-OWED row ch08-ch12:12-012, classed ambiguous for the same reason
+    as ch08-ch12:12-011 and settled the same way: L8 of this document reads Review Article, directly under
+    the abstract at L7. WHAT IT LICENSES. That the paragraph at :700 may be read as one review''s argument.
+    It does not license any statement about the primary work behind that argument; the file''s leads still
+    record the review''s one concrete example, selective degradation of mutant KRAS, as not read. SHARED ANCHOR:
+    none. DRG-043 cites L23 and DRG-044 L62. LINES READ WHOLE. L7 and L8 of this document were dumped to a
+    file and read entire.'
+- id: DRG-133
+  claim: In patient material the picture is thinner than in the cell lines. A screen of 2,835 metastatic tumour
+    samples across many cancer types found eight that produced one of the shortened messages, and only three
+    of those eight carried the mutation the drugs target. Sequencing reads compatible with a deletion were
+    found in two of those three, a melanoma and a breast cancer, and in none of the other five tumours. Those
+    two samples carried unusually high whole-genome coverage over this part of the gene compared with the rest,
+    which the authors offer as the reason a deletion was readily detectable only there. The breast tumour is
+    described as oestrogen-receptor-positive and HER2-negative.
+  note: 'THE WEAK HALF OF THE 2024 PAPER, AND THE BOOK MUST NOT OVERSTATE IT. A deletion was found in two of
+    eight. For the other six the authors offer insufficient sequencing depth as the reason, which is a rationale
+    and not a result. Their own limitations paragraph, DRG-134, concedes they cannot show the deletions are
+    universal. The strong claim is about the cell lines; in patients the honest statement is that the deletion
+    has been seen where there was depth to see it. Source supplied by the user as a PDF on 2026-12-01 and held
+    in the paperclip clipboard at /clipboard/braf/, not in the public corpus. Full text, so details beyond
+    the abstract are citable. Corrected 2026-12-01 after a records review checked every claim against the source.
+    Three further corrections, all in the direction of weakening it. The screen is pan-cancer and not a melanoma
+    series, so the denominator of 2,835 is not comparable with any cohort of resistant melanomas. The patient-level
+    evidence is read alignments the authors describe as compatible with a deletion, with no confirmation by
+    PCR and sequencing of the kind done in the cell lines, and the figure legends say the deletions potentially
+    explain the messages. And the coverage comparison is relative, within this region, not a statement that
+    these were the most deeply sequenced samples overall. Corrected 2026-12-01 after a second records review.
+    The denominator that matters is three and not eight: five of the eight tumours did not carry the mutation
+    at all, and no deletion was found in any of them. Writing ''two of eight'' understates the hit rate among
+    the relevant tumours and overstates the breadth of the search at the same time.
+
+
+    APPENDED 2026-12-19 by the chapter 12 owed-records pass (research/blocks/ch12-owed-2026-12-19.yml, built
+    against base md5 fcc532c055b118445362d4bfd458e4cb). THE SUPERLATIVE IS OUT OF THE CLAIM. RECORDS-OWED row
+    ch08-ch12:12-048 records that two reviews hold L97 not to support the deepest-coverage reading while the
+    softening sat in this note alone, and that the chapter at :577 repeated the claim''s wording. The last
+    sentence of the claim now reads as the line does, as high coverage in this region relative to the other
+    samples offered as the reason the deletions were readily detectable there, and the chapter sentence is
+    changed with it. The ER-positive HER2-negative identity of the breast tumour, also asked for by that row,
+    is now in the claim; it is on the same line. HOW L97 WAS READ, AND THIS IS A FILTERED READ. paperclip cat
+    and paperclip head both answer Document not found on /clipboard paths, so this line could not be dumped
+    whole, and the only route to it is grep, which returns a window of about 400 to 500 characters per match
+    and elides the rest. L97 was therefore read in two overlapping windows, one anchored on intragenic deletions
+    and one on coverage, which meet at the phrase that received MAPKi, and only the overlap makes the reconstruction
+    checkable. Nothing here rests on an unoverlapped edge. NOT ANSWERED. The five-cancer-type scope of the
+    screen, which the same row also asks for, is not in this claim. The cancer-type breakdown appears at L107,
+    which reads as a table rather than as body text, and research/SCHEMA.md forbids a table or legend as the
+    sole anchor for a fact. The stored quote is unchanged and still byte-exact on L97.'
+- id: DRG-130
+  note: 'This is what makes the result hard to explain any other way. A shared splicing defect would not produce
+    a different deletion in each line whose boundaries track that line''s own missing exons. It also absorbs
+    DRG-125, which recorded four different transcript boundaries among six patients as a puzzle for a single
+    splicing lesion; the puzzle now has an answer. Corrected 2026-12-01 after a records review checked every
+    claim against the source. TWO CORRECTIONS. The five lines carry FOUR distinct messages, not five: the same
+    form appears in two of the lines, at L63 and L92, so do not write five lines and five different transcripts.
+    And DO NOT NAME WHICH OF THE TWO SUBLINES OF THE 1205Lu PARENT CARRIES WHICH FORM: the paper assigns them
+    one way at L63 and the other way round at L92, and this project cannot tell which is correct. Whether the
+    two lines sharing a form have different breakpoints is shown only in a figure panel whose text did not
+    survive extraction, so it is not citable. Source supplied by the user as a PDF on 2026-12-01 and held in
+    the paperclip clipboard at /clipboard/braf/, not in the public corpus.
+
+
+    APPENDED 2026-12-19 by the chapter 12 owed-records pass (research/blocks/ch12-owed-2026-12-19.yml, built
+    against base md5 fcc532c055b118445362d4bfd458e4cb). tier: the authors'' own summary of their own results,
+    written in the discussion. WHY THIS TIER IS ADDED. RECORDS-OWED row ch08-ch12:12-052 asks for the exon-matching
+    statement to be tiered as the authors'' discussion summary at L114 rather than as a per-line comparison
+    this project checked, because the chapter at :560 repeats the claim''s second sentence flatly. L114 is
+    a discussion line: it introduces the pairs as previously documented, then says in one sentence that a genomic
+    deletion encompassing the skipped exons was seen for each pair, then turns to the allele restriction. This
+    project did not check the five pairs one by one, and the record should not read as though it had. The chapter
+    sentence now attributes the summary to the authors. The claim is unchanged, because what changes is the
+    standing of the statement rather than its content, and the record''s own figures are untouched. HOW L114
+    WAS READ, AND THIS IS A FILTERED READ. cat and head both answer Document not found on /clipboard paths.
+    L114 was read through a grep window of about 500 characters anchored on the phrase precisely encompassing,
+    so the line was not dumped whole and nothing is asserted here about what stands beyond that window.'

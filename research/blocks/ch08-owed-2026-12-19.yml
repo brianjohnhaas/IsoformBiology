@@ -1,0 +1,94 @@
+area: single cells and space
+researcher: agent-ch08-owed-2026-12-19
+date: '2026-12-19'
+corpus: paperclip 0.9.18
+claims:
+- id: SCS-145
+  claim: Of four RNA-seq datasets of five naive immune cell types, two human and two mouse, the cross-species
+    test ran one human dataset against one mouse dataset, picked because one laboratory had produced both,
+    and in it 62 to 67 per cent of the orthologous alternative splicing events testable in a given cell type
+    used a significantly different ratio in the two species while 21 to 25 per cent kept the same ratio, against
+    54 to 61 per cent unchanged and 29 to 37 per cent differing in the human-against-human comparison of the
+    same events.
+  note: 'tier: cross-species comparison of a measured isoform ratio against a within-species control. Disagrees
+    in direction with SCS-018, which reports that exons distinguishing mouse brain cell types tended to distinguish
+    the same cell types in human hippocampus. The two are not strictly comparable and the chapter must say
+    so: SCS-018 asks whether a cell-type contrast transfers, this asks whether the absolute usage ratio in
+    one cell type matches between species, and this measurement is bulk RNA-seq of sorted populations, not
+    single cells - the authors state they filtered single-cell datasets out of their GEO search. The denominator
+    needs flagging the way the chapter flags the 60-per-cent UTR case: these percentages are of events comparable
+    in that cell type, whereas the 1,823 figure counts events comparable in at least one cell type, and the
+    per-cell-type comparable counts, which are the denominators of these percentages, appear only in the source''s
+    Table 1, cited by row name at L30; the figures L30 prints in running text, 748 to 908 differentially spliced
+    and 271 to 349 unchanged, are the numerators. The design is asymmetric and the claim now says so: L26 names
+    the three comparisons actually run, and the cross-species one is a single human dataset against a single
+    mouse dataset, chosen at L15 because one laboratory generated both, with the second dataset of each species
+    supplying only the within-species control. The 1,823 in turn came from 110,174 orthologous junctions, so
+    the percentages describe only well-covered genes. The within-species figures are not a clean technical
+    control: the authors read the 29 to 37 per cent within-human rate as showing their differential-splicing
+    calls are either noisy or protocol-dependent, which is why they added the reproducibility filter SCS-146
+    records. PROMOTED 2026-12-18 by the chapter 8 owed-records pass: the half of this note saying the measurement
+    is not of single cells is now SCS-361, anchored on the methods line L15, which lists single-cell datasets
+    among those filtered out of the repository search. Two qualifications came out of that read and are recorded
+    here because they bear on what the chapter may write. The word bulk appears nowhere in this document, so
+    it cannot be used of this measurement in prose or in a claim. The word sorted is used only of other studies,
+    at L7, and of alignment files, at L15, so "sorted populations" is an inference from L7''s contrast and
+    not a statement about these four datasets. That reaches this record''s own claim, which says "five sorted
+    naive immune cell types": the word is on no line of this document and an amendment is owed on the claim
+    as well as on the chapter. SCS-361 quotes L15, which this record and SCS-147 also cite; this record''s
+    quote is on L27 and SCS-147''s on L36, so the three spans do not overlap. AMENDED 2026-12-19 by the chapter
+    8 owed-records pass, which closes the half of ch08-ch12:08-061 that the 2026-12-18 pass left open. The
+    word sorted has been taken out of this claim. A within-document grep of bio_8a2c7d9f0d7b for sort, every
+    flag written separately, returns four lines, and all four were dumped whole and read. Three hold the word
+    itself: L7 uses it only of what the earlier large-scale cross-species comparisons did not examine, L15
+    only of the alignment files SAMtools put in order, and L28 only of how the events in a figure are arranged.
+    The fourth, L53, is the acknowledgements and matches only inside the word consortium, which is why a count
+    taken off the grep rather than off the lines would have said three. None of the four says anything about
+    how the cells in these four datasets were obtained, so the claim had no anchor for the word. The two repository
+    series the cross-species test rests on were checked as well: /geo/GSE115736/content.lines and /geo/GSE116177/content.lines
+    were each read whole and a grep of each for sort returns no match. A digest''s silence is not a statement
+    that the populations were unsorted, so nothing licenses the opposite word either, and the lead added in
+    this pass records what would settle it. What stays citable about the measurement unit is SCS-361. Two sentences
+    above are now spent, and both are reproduced here only so a later reader can see what went: the one saying
+    an amendment is owed on this claim, and the clause of the tier sentence calling this measurement bulk RNA-seq
+    of sorted populations, which no line of the document supports in either word. Five and naive both stand:
+    L8 puts the 1,823 events in five immune cell types as tested and L15 sets the repository search at four
+    or more naive immune cell types, and both lines are already cited here. Every digit of the claim is unchanged
+    and the quote on L27 is untouched.'
+- id: SCS-147
+  claim: 'The same authors found the species divergence smaller outside the immune system: of 778 orthologous
+    splicing events testable in human and mouse dermal fibroblasts by RNA-seq, 269, or 35 per cent, differed
+    in ratio between species and 407, or 52 per cent, did not, where in each immune cell type the majority
+    differed.
+
+    '
+  note: 'tier: cross-species comparison of a measured isoform ratio in a second cell type. Same laboratory
+    and same pipeline as SCS-145 and SCS-146, so it is not independent of them; it is the internal contrast
+    that stops SCS-145 being read as a statement about mammalian splicing in general. The 778 is the subset
+    of the 1,823 immune-testable events that were also expressed highly enough in fibroblasts in both species,
+    43 per cent of them, so the two percentages rest on different gene sets and the comparison is not a paired
+    one. SHARED ANCHOR DECLARED 2026-12-18 by the chapter 8 owed-records pass. This record cites L15 of bio_8a2c7d9f0d7b
+    without quoting it, and SCS-361, written in that pass, quotes L15 for the exclusion of single-cell datasets
+    from the repository search. This record''s quote is on L36, so the two spans do not overlap. SCS-145 also
+    cites L15 and quotes L27. AMENDED 2026-12-19 by the chapter 8 owed-records pass, for the same reason SCS-361''s
+    note gives on the companion record. The phrase by bulk RNA-seq has been taken out of this claim: a within-document
+    grep of bio_8a2c7d9f0d7b for bulk, run with every flag written separately and again without regard to case,
+    returns no match, so the word describes nothing this document says. The word RNA-seq is kept, because L15,
+    which this record cites and which was read whole, does call the fibroblast data RNA-seq; what that line
+    names is a public accession holding dermal fibroblasts of both species, and it says nothing about whether
+    the libraries came from populations or from single cells. Every digit of the claim is unchanged and the
+    quote on L36 is untouched. The fibroblast arm sits outside the four datasets SCS-361 covers, so no record
+    now states its measurement unit at all; the lead added in this pass says what would be needed to state
+    one.'
+leads:
+- note: 'The fibroblast arm of the human-against-mouse splicing comparison in nergaon2026splicingratio is taken
+    from accession E-MTAB-5919, which is an ArrayExpress entry rather than a GEO series. Paperclip returns
+    no folder for it under /geo/, so nothing this book can read says whether those dermal fibroblasts were
+    cultured lines or freshly obtained, or whether the libraries were made from populations or from single
+    cells. Until a document that does say so is found, no claim and no chapter sentence may put a measurement
+    unit on that 778-event comparison. The same gap applies in weaker form to the four immune datasets: SCS-361
+    establishes that single-cell data were filtered out, which is the only unit statement available, and the
+    GEO digests for GSE115736 and GSE116177 carry no word about sorting either way.'
+  why: Chapter 8 printed a measurement unit at the fibroblast sentence on the strength of a word absent from
+    the paper. The sentence now carries no unit, which is the honest state, but it leaves the contrast with
+    the chapter's single-cell results unmarked at that one site.

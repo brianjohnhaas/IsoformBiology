@@ -143,6 +143,9 @@ def main() -> int:
     ap.add_argument("files", nargs="*")
     ap.add_argument("--write", action="store_true", help="apply fixes in place")
     ap.add_argument("--check", action="store_true", help="report only (default)")
+    ap.add_argument("--fill-only", action="store_true",
+                    help="with --write, touch only blank and RESOLVE_FROM_DOI "
+                         "fields and leave every recorded byline alone")
     ap.add_argument("--delay", type=float, default=0.3)
     args = ap.parse_args()
 
@@ -163,6 +166,7 @@ def main() -> int:
         text = path.read_text(encoding="utf-8")
         doc = yaml.safe_load(text) or {}
         claims = doc.get("claims") or []
+        touched = False
         print(f"\n=== {path.name} ({len(claims)} claims) ===")
 
         for c in claims:
@@ -222,19 +226,28 @@ def main() -> int:
                 # thing to report and have a person settle, never a thing to
                 # apply. Journal and year are not name-ordered and are still
                 # taken.
+                # --fill-only is the mode to reach for when the job is the
+                # placeholders. Without it this writes every byline in the
+                # book from Crossref, which is 1,213 records rewritten to fix
+                # 46, and the mismatch guard below catches a disagreement on
+                # the first author only. Nothing checks the rest of the list.
+                fill_only = getattr(args, "fill_only", False)
+                if fill_only and not (blank or placeheld):
+                    continue
                 if mismatched:
                     print(f"  [kept]  {cid}: recorded byline kept, Crossref "
                           f"disagrees on the first author")
                 else:
                     src["authors"] = true_auth
-                if true_jour:
-                    src["journal"] = true_jour
+                if true_jour or not src.get("journal"):
+                    src["journal"] = true_jour or src.get("journal")
                 if true_year:
                     src["year"] = true_year
                 src["metadata_source"] = ("crossref, byline not taken"
                                           if mismatched else "crossref")
+                touched = True
 
-        if args.write:
+        if args.write and touched:
             path.write_text(
                 yaml.safe_dump(doc, sort_keys=False, allow_unicode=True,
                                width=100, default_flow_style=False),
