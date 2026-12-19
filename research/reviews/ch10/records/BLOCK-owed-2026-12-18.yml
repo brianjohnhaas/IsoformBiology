@@ -1,0 +1,979 @@
+area: owed records, variants and QTLs
+researcher: owed-records pass, chapter 10, 2026-12-18
+date: '2026-12-18'
+corpus: paperclip 0.9.18, read 2026-12-18
+note: Rows of research/reviews/RECORDS-OWED.md for chapter 10, worked worst first. NEW RECORDS carry source
+  and evidence and are whole records; PATCHES carry id plus only the fields that change and no source
+  or evidence key, so merge_blocks.py patches those keys and leaves source, evidence, lines, anchor and
+  the stored quote untouched. No stored quote was altered and no line range was widened on any existing
+  record. Each patched note is the base file's note loaded programmatically and whitespace-collapsed,
+  with an append, so the merge's verbatim-containment test holds and no earlier correction or tier string
+  is dropped. Two existing claims are amended, VAR-117 and VAR-265, each from a line it already cites
+  and each a pure insertion word-diffed against the base with no number lost or gained. New ids run VAR-466
+  to VAR-477, taken above the maximum id present in research/*.yml and in every unmerged block under research/reviews/
+  on 2026-12-18, which was VAR-465. Every cited line was dumped whole with paperclip cat and the quotes
+  were sliced from those dumps between ASCII anchors, never retyped. No chapter file was changed. The
+  report for this pass is research/reviews/ch10/owed-2026-12-18.md.
+claims:
+- id: VAR-466
+  claim: 'The two effect patterns the B-cell isoform study reports are nested rather than parallel. Its
+    methods compare, with a t-test, the two fitted effects a variant has on two isoforms of one gene;
+    a variant whose difference clears a p-value of 0.01 is put in the first class; and the second label
+    is then applied only inside that class, to the members whose two fitted effects carry contrary signs.
+    The smaller count is therefore a part of the larger one and not a further set beside it.
+
+    '
+  topic: whether the opposite-direction isoform QTLs sit inside the differential set or beside it
+  source:
+    doc_id: PMC12060498
+    title: Long-read sequencing reveals novel isoform-specific eQTLs and regulatory mechanisms of isoform
+      expression in human B cells
+    authors: Nagura, Y.; Shimada, M.; Kuribayashi, R.; Ikemoto, K.; Kiyose, H.; Igarashi, A.; Kaname,
+      T.; Unoki, M.; Fujimoto, A.
+    journal: Genome Biology
+    year: 2025
+    doi: 10.1186/s13059-025-03583-w
+    bibkey: nagura2025longread
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L78
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12060498#L78
+    quote: 'Among these, ieQTLs with β values displaying opposite signs were termed “opposite ieQTLs”
+
+      '
+  confidence: high
+  note: 'tier: a study''s own methods definition of the two classes whose counts it reports. Written 2026-12-18
+    by the owed-records pass for chapter 10, which works from research/reviews/RECORDS-OWED.md: each record
+    here exists because a sentence in the chapter rested on a note, a lead or nothing. The report for
+    this pass is research/reviews/ch10/owed-2026-12-18.md. This closes register row 1218:10-04, where
+    chapter 10 says a further 153 variants and chapter 13 says in the same data, and VAR-017 joined the
+    two counts with and, deciding neither. The cited line settles it: the second class is defined as a
+    subset of the first, so of those is right and a further is wrong. The same line carries the significance
+    rule the counts rest on, a t-test on the difference between two regression coefficients at p below
+    0.01, which is a nominal per-pair threshold and not the Bonferroni-then-Benjamini-Hochberg correction
+    L25 describes for the underlying association scan; a chapter sentence that calls these variants significant
+    should carry which of the two rules it means. The figure 1C legend at L26 states the nesting too,
+    in the same words, but a caption may not be the sole anchor for a fact, so this record is anchored
+    on the methods line at L78 and the legend is recorded here only. L78 of this document is cited by
+    no other record in any research file; VAR-017 cites L27 for the counts themselves, VAR-016 L20, L50
+    and L74, VAR-018 L39 and L55, VAR-022 L29, and LR-017 in the long-reads file L20 and L27. WHAT THIS
+    LICENSES is the word subset, or of those, at the chapter''s opposite-direction sentence. It does not
+    license any count: the counts stay with VAR-017.
+
+    '
+- id: VAR-467
+  claim: 'The one framework that came out of that gene-nomination benchmark with its false discoveries
+    under control belongs to the authors who ran the benchmark. Their discussion presents the design that
+    takes every gene''s predicted expression and every variant in a region into one model as their own
+    widening of the transcriptome-wide association test, and says the reduction in false findings is what
+    their own simulations and trait analyses established.
+
+    '
+  topic: the gene-nomination benchmark's winning method is the reporting authors' own
+  source:
+    doc_id: PMC10864181
+    title: Adjusting for genetic confounders in transcriptome-wide association studies improves discovery
+      of risk genes of complex traits
+    authors: Zhao, S.; Crouse, W.; Qian, S.; Luo, K.; Stephens, M.; He, X.
+    journal: Nature Genetics
+    year: 2024
+    doi: 10.1038/s41588-023-01648-9
+    bibkey: zhao2024confounders
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L88
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10864181#L88
+    quote: 'Our approach generalizes the TWAS model by jointly modeling the effects of all gene expression
+      traits and genetic variants in a region
+
+      '
+  confidence: high
+  note: 'tier: a paper''s own discussion naming the method it proposes and the result it claims for it.
+    Written 2026-12-18 by the owed-records pass for chapter 10, which works from research/reviews/RECORDS-OWED.md:
+    each record here exists because a sentence in the chapter rested on a note, a lead or nothing. The
+    report for this pass is research/reviews/ch10/owed-2026-12-18.md. This closes register rows ch10:10-01
+    and ch01040506:10-01, both of which rest on the sentence in VAR-247''s note that the authors'' own
+    method is the one that passed. L88 is the first line of the discussion and carries both halves on
+    one line, which is why it is the anchor rather than L17, where the same authors first propose the
+    framework and name it, since L17 is already cited by VAR-270. L30, where the benchmark itself is reported
+    and the eight methods are named, is cited by VAR-247 and by VAR-468 in this block. The claim does
+    not name the framework, because the chapter does not: it describes it as the one that models nearby
+    genes and variants jointly, which is VAR-247''s wording for the same thing. That a benchmark run by
+    a method''s own authors is for that reason less reliable is kind 3 in SCHEMA.md''s three kinds of
+    note: this project''s judgement, for the chapter to state in its own voice or not to write. The claim
+    stops at what the paper says about whose method is whose. WHAT THIS LICENSES is a chapter sentence
+    that attributes the controlled false discovery proportion to the reporting group''s own framework
+    rather than delivering it as an outside verdict.
+
+    '
+- id: VAR-468
+  claim: 'The benchmark names its probabilistic fine-mapping arm and its own reference list says which
+    work that arm is. The arm is entered under a four-letter label as a method that works over several
+    genes at once, and the entry that label points to is a 2019 Nature Genetics paper carrying the digital
+    object identifier this book records for the framework built in answer to linkage disequilibrium producing
+    associations at genes that are not causal. The remedy and one of the methods this simulation found
+    to have a high false-positive rate are therefore the same tool.
+
+    '
+  topic: the failed probabilistic fine-mapping arm is the credible-set framework, identified by the benchmark's
+    own reference entry
+  source:
+    doc_id: PMC10864181
+    title: Adjusting for genetic confounders in transcriptome-wide association studies improves discovery
+      of risk genes of complex traits
+    authors: Zhao, S.; Crouse, W.; Qian, S.; Luo, K.; Stephens, M.; He, X.
+    journal: Nature Genetics
+    year: 2024
+    doi: 10.1038/s41588-023-01648-9
+    bibkey: zhao2024confounders
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L30,L168
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10864181#L30,L168
+    quote: 'and FOCUS[14], a multigene analysis method
+
+      '
+  confidence: high
+  note: 'tier: comparison of a document''s own method list with its own reference entry for one of the
+    methods. Written 2026-12-18 by the owed-records pass for chapter 10, which works from research/reviews/RECORDS-OWED.md:
+    each record here exists because a sentence in the chapter rested on a note, a lead or nothing. The
+    report for this pass is research/reviews/ch10/owed-2026-12-18.md. This closes register row ch10:10-02,
+    which asks for a claim joining the probabilistic fine-mapping that failed this benchmark to the credible-set
+    framework of VAR-253. Both sides sit inside this one document, which is the PRO-390 shape SCHEMA and
+    AGENT-BRIEFS prefer: L30 lists the compared methods and ends on FOCUS, superscript 14, and L168 is
+    reference 14, read whole, which prints Mancuso N, the title Probabilistic fine-mapping of transcriptome-wide
+    association studies, Nat. Genet. 2019, volume 51, pages 675 to 682, the digital object identifier
+    and the PubMed identifier 30926970. The digital object identifier on that entry is character for character
+    the one in VAR-253''s own source block, so the identification does not depend on matching a title
+    or a surname; it is deliberately not printed in the claim, which describes it instead, because a chapter
+    has no business printing one. SHARED ANCHOR: L30 of this document is cited by VAR-247 as well, whose
+    quote is the sentence about all these methods suffering high false-positive rates; this record''s
+    quote is the method-list fragment that names FOCUS, a span that does not overlap it, and the two records
+    state different findings. VAR-467 in this block cites L88 of the same document and no line in common.
+    WHAT THIS LICENSES is a chapter sentence saying that the remedy it has just described is among the
+    methods the benchmark found wanting.
+
+    '
+- id: VAR-469
+  claim: 'The newer splicing-QTL test whose yield that brain study sets against an earlier method''s is
+    the study''s own. The paper reports calibrating that test by simulation against three methods it calls
+    existing ones in the same category. The winning side of the comparison is therefore the reporting
+    group''s.
+
+    '
+  topic: the brain splicing-QTL study's winning test is its own, and it calls the comparators existing
+    methods
+  source:
+    doc_id: PMC9470536
+    title: Genetic control of RNA splicing and its distinct role in complex trait variation
+    authors: Qi, T.; Wu, Y.; Fang, H.; Zhang, F.; Liu, S.; Zeng, J.; Yang, J.
+    journal: Nature Genetics
+    year: 2022
+    doi: 10.1038/s41588-022-01154-4
+    bibkey: qi2022genetic
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L9,L18
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC9470536#L9,L18
+    quote: 'We calibrated THISTLE using simulations in comparison with three existing sQTL methods in
+      the same category
+
+      '
+  confidence: high
+  note: 'tier: a methods paper''s own statement of which of the compared tests is its contribution. Written
+    2026-12-18 by the owed-records pass for chapter 10, which works from research/reviews/RECORDS-OWED.md:
+    each record here exists because a sentence in the chapter rested on a note, a lead or nothing. The
+    report for this pass is research/reviews/ch10/owed-2026-12-18.md. This closes register rows ch10:10-04
+    and ch01040506:10-05, which rest on the sentence in VAR-171''s note that the authors are the developers
+    of the method that won. L18 is the anchor rather than L9, where the same paper writes that it introduces
+    the test. L9 is cited here as well, because it is the line on which this paper says in so many words
+    that it introduces the test, so the ownership is read and not inferred. SHARED ANCHOR: L9 is cited
+    by VAR-009 and VAR-010 too; the quote stored here is sliced from L18 and overlaps neither of theirs,
+    which sit on L26 and L41, and all three records state different findings. Both are patched in this
+    same block to declare this record. The claim does not list the three comparators, because the cited
+    line gives them as software names with version numbers; the names on the line are sQTLseekeR v.2,
+    DRIMSeq v.1.18 and multivariate analysis of variance implemented in rrcov v.1.5.5. The pairwise figures
+    the chapter prints, 6,358 genes against 3,077, are VAR-171''s and sit on L20, which this record does
+    not cite. The same line reports the winning test more powerful than all three in most simulated scenarios,
+    which this record does not claim, and reports its average area under the curve only 4.7 per cent larger
+    than the transcript-ratio test''s, which belongs with the threshold dependence already in VAR-171''s
+    claim. That a benchmark run by a method''s own authors is for that reason less reliable is kind 3
+    in SCHEMA.md''s three kinds of note: this project''s judgement, for the chapter to state in its own
+    voice or not to write. The claim stops at what the paper says about whose method is whose. L18 of
+    this document is cited by no other record in any research file. WHAT THIS LICENSES is naming the newer
+    test as the reporting group''s at the chapter''s 6,358-against-3,077 sentence.
+
+    '
+- id: VAR-470
+  claim: 'The method that combines colocalisation with association testing in that plasma-metabolite comparison
+    is not the one that paper introduces but an earlier one that four of its own names stand on. Its simulation
+    section attaches the number 8 to the combining method; that reference''s entry opens with Okamoto,
+    Wang, Yin, Luca, Pique-Regi and Helms before breaking off; and four of those printed names stand on
+    this paper''s own thirteen-name byline, Okamoto first, Yin second, Luca fifth and Pique-Regi sixth.
+    The entry for the method and the byline reporting what it found therefore print at least four names
+    in common.
+
+    '
+  topic: the combining method in the metabolite comparison is an earlier method of four of the reporting
+    authors
+  source:
+    doc_id: PMC11789355
+    title: 'Multi-INTACT: integrative analysis of the genome, transcriptome, and proteome identifies causal
+      mechanisms of complex traits'
+    authors: Okamoto, J.; Yin, X.; Ryan, B.; Chiou, J.; Luca, F.; Pique-Regi, R.; Im, H. K.; Morrison,
+      J.; Burant, C.; Fauman, E. B.; Laakso, M.; Boehnke, M.; Wen, X.
+    journal: Genome Biology
+    year: 2025
+    doi: 10.1186/s13059-025-03480-2
+    bibkey: okamoto2025multiintact
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L18,L30,L41,L130
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11789355#L3,L18,L30,L41,L130
+    quote: '8. Okamoto J Wang L Yin X Luca F Pique-Regi R Helms A
+
+      '
+  confidence: high
+  note: 'tier: comparison of a document''s own byline with its own reference entry for the method whose
+    count it reports. Written 2026-12-18 by the owed-records pass for chapter 10, which works from research/reviews/RECORDS-OWED.md:
+    each record here exists because a sentence in the chapter rested on a note, a lead or nothing. The
+    report for this pass is research/reviews/ch10/owed-2026-12-18.md. This closes register row ch10:10-05,
+    whose site is the chapter sentence printing a count of 293, and which asks for a claim stating that
+    the method combining colocalisation and association testing is the reporting authors'' own. CORRECTION
+    TO THIS PASS''S OWN FIRST DRAFT, made before the block was merged: that draft anchored on L18, where
+    this paper introduces Multi-INTACT, and it was wrong. VAR-265''s stored quote names the method that
+    implicated 293 as INTACT, not Multi-INTACT, and L30 confirms they are two methods: it runs Multi-INTACT
+    on the simulated data and runs single-molecular-trait INTACT, its reference 8, for comparison. L18
+    therefore does not reach the row and this relation does. L3 is this paper''s byline, dumped and read
+    whole and counted off that line: Jeffrey Okamoto, Xianyong Yin, Brady Ryan, Joshua Chiou, Francesca
+    Luca, Roger Pique-Regi, Hae Kyung Im, Jean Morrison, Charles Burant, Eric B. Fauman, Markku Laakso,
+    Michael Boehnke, Xiaoquan Wen, thirteen names. L30 is where the number 8 is attached to the combining
+    method. L130 is reference 8, read whole: Okamoto J, Wang L, Yin X, Luca F, Pique-Regi R, Helms A,
+    et al., then the title about probabilistic integration of transcriptome-wide association studies and
+    colocalization analysis, Am J Hum Genet 2023, 110, pages 44 to 57, a digital object identifier and
+    the PubMed identifier 36608684. The entry breaks off at six names with an et al., so the claim stops
+    at the printed ones; Wen, who closes this paper''s byline, is not printed in that entry and is not
+    claimed. L18 is cited because it is where the paper introduces the multi-product generalisation, and
+    L41 because it is where the combining method is named as the one that produced the count and is described
+    there as combining colocalisation and association evidence. SHARED ANCHOR: L41 is VAR-265''s anchor;
+    that record''s quote is the sentence of three counts and this record''s is the reference entry on
+    L130, spans that do not overlap, and the two state different findings. No count is in this claim and
+    the quantity stays with VAR-265. The cited lines carry a further promotable fact this record does
+    not claim: on L41 these authors call the discordance between the two approaches their own previous
+    work. That a benchmark run by a method''s own authors is for that reason less reliable is kind 3 in
+    SCHEMA.md''s three kinds of note: this project''s judgement, for the chapter to state in its own voice
+    or not to write. The claim stops at what the paper says about whose method is whose. L3, L30 and L130
+    of this document are cited by no other record in any research file; VAR-265 cites L41 and VAR-266
+    L42. WHAT THIS LICENSES is saying that the combining method in the metabolite comparison came from
+    four of the same people who report what it found.
+
+    '
+- id: VAR-471
+  claim: 'The comparison that ranks isoform-aware mapping against gene-total mapping is run by the side
+    it favours. That paper opens by saying it is putting forward the several isoform-aware approaches
+    it then measures, and the collective name those approaches go by is its own coinage, so the ranking
+    is a proposal graded by its proposers.
+
+    '
+  topic: the isoform-aware against gene-total comparison is run by the proposers of the favoured family
+  source:
+    doc_id: PMC10890775
+    title: Accounting for isoform expression increases power to identify genetic regulation of gene expression
+    authors: LaPierre, N.; Pimentel, H.
+    journal: PLOS Computational Biology
+    year: 2024
+    doi: 10.1371/journal.pcbi.1011857
+    bibkey: lapierre2024isoformaware
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L16
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC10890775#L16
+    quote: 'we propose and examine the performance of several approaches for accounting for isoform expression
+      in eQTL mapping
+
+      '
+  confidence: high
+  note: 'tier: a paper''s own statement that the method family it ranks is the one it proposes. Written
+    2026-12-18 by the owed-records pass for chapter 10, which works from research/reviews/RECORDS-OWED.md:
+    each record here exists because a sentence in the chapter rested on a note, a lead or nothing. The
+    report for this pass is research/reviews/ch10/owed-2026-12-18.md. This closes register rows ch10:10-06
+    and ch01040506:10-02, which rest on the sentence added to VAR-341''s note on 2026-12-05 that at L16
+    these authors put themselves forward as proposers of the very family this simulation then ranks. That
+    sentence names the line, which is why this record could be written without widening any search. The
+    same line also widens two words on this paper''s own authority: it says that in this manuscript the
+    terms for a variant and for a gene with an association are used in a broader sense than the usual
+    summed-isoform definition, so a count taken from this paper is not counting the same objects as a
+    gene-level map. That widening is a separate promotable fact and is not claimed here. Neither the generative
+    model nor the parameter that drives the simulation is claimed here either; both are in VAR-341. That
+    a benchmark run by a method''s own authors is for that reason less reliable is kind 3 in SCHEMA.md''s
+    three kinds of note: this project''s judgement, for the chapter to state in its own voice or not to
+    write. The claim stops at what the paper says about whose method is whose. L16 of this document is
+    cited by no other record in any research file; VAR-343 and VAR-344 cite L18, which is a different
+    line. WHAT THIS LICENSES is saying at the chapter''s power comparison that the proposers of one family
+    ran it.
+
+    '
+- id: VAR-472
+  claim: 'The paper that measures true false discovery rates for competing differential-transcript-usage
+    tests is also announcing a test of its own. Its abstract puts forward a new procedure built on compositional
+    regression of transcript proportions, together with an extension that takes quantification uncertainty
+    from bootstrap replicates, and claims for the first of them improved sensitivity and fewer false positives
+    than existing methods. One of the parties being compared is thus running the comparison.
+
+    '
+  topic: the differential-usage benchmark is run by the authors of one of the methods in it
+  source:
+    doc_id: bio_f6ef09f66e08
+    title: Differential Transcript Usage Analysis Incorporating Quantification Uncertainty Via Compositional
+      Measurement Error Regression Modeling
+    authors: Van Buren, S.; Rashid, N.
+    journal: bioRxiv
+    year: 2020
+    doi: 10.1101/2020.05.22.111450
+    bibkey: vanburen2020compdtu
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L12
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_f6ef09f66e08#L12
+    quote: 'we propose a new method, termed  CompDTU , that utilizes compositional regression
+
+      '
+  confidence: high
+  note: 'tier: a methods preprint''s own abstract naming its contribution and the claim it makes for it.
+    Written 2026-12-18 by the owed-records pass for chapter 10, which works from research/reviews/RECORDS-OWED.md:
+    each record here exists because a sentence in the chapter rested on a note, a lead or nothing. The
+    report for this pass is research/reviews/ch10/owed-2026-12-18.md. This closes register rows ch10:10-11
+    and ch01040506:10-03, which rest on the first sentence of VAR-347''s note, that this is a benchmark
+    of competing methods reported by the authors of one of them. The 0.464 true false discovery rate the
+    chapter prints is VAR-347''s and sits on L55, L58 and L60, which this record does not cite; the claim
+    deliberately states no figure, since the cited line carries none. Two spans of the cited line are
+    inside the quote''s own neighbourhood and carry odd spacing in this document''s content.lines, the
+    method names appearing with a space on each side, so the quote was sliced from the dumped line rather
+    than retyped. ONE HAZARD FOR A WRITER: bootstrap replicates appear on both sides of this comparison.
+    The 0.464 in VAR-347 is for a rival test run with bootstrap replicates, and the extension this paper
+    proposes also takes quantification uncertainty from bootstrap replicates, so a sentence built from
+    the two claims together could silently make them one procedure. They are two. Preprint lines: read
+    from the bioRxiv preprint, preprint true kept as the other records on this bibkey have it. That a
+    benchmark run by a method''s own authors is for that reason less reliable is kind 3 in SCHEMA.md''s
+    three kinds of note: this project''s judgement, for the chapter to state in its own voice or not to
+    write. The claim stops at what the paper says about whose method is whose. L12 of this document is
+    cited by no other record in any research file. WHAT THIS LICENSES is saying at the chapter''s 0.464
+    sentence that the benchmark had a proposer inside it.
+
+    '
+- id: VAR-473
+  claim: 'The probabilistic-colocalisation assessment prints, inside its own covers, the ancestry of fastENLOC,
+    the framework it gives a section to and names there. Its byline runs to six names ending on Xiaoquan
+    Wen, with Milton Pividori second, Francesca Luca third and Roger Pique-Regi fourth. Its own section
+    on that method attributes the original to its reference 14 and an improved, faster version to its
+    reference 6. Reference 14, printed in full, names three authors and no others, Wen, Pique-Regi and
+    Luca, and reference 6''s entry stops at its first author, Pividori. Four of the six names reporting
+    the assessment therefore stand on the entries for that method''s two versions.
+
+    '
+  topic: the framework compared against coloc descends from four of the six names reporting the comparison,
+    from this document's byline and its own reference entries
+  source:
+    doc_id: bio_1d53487c6cf7
+    title: 'Probabilistic Colocalization of Genetic Variants from Complex and Molecular Traits: Promise
+      and Limitations'
+    authors: Hukku, A.; Pividori, M.; Luca, F.; Pique-Regi, R.; Im, H. K.; Wen, X.
+    journal: The American Journal of Human Genetics
+    year: 2021
+    doi: 10.1016/j.ajhg.2020.11.012
+    bibkey: hukku2021probabilistic
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L2,L84,L115,L123
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_1d53487c6cf7#L2,L84,L115,L123
+    quote: 'ENLOC is first proposed in [ 14 ]. An improved version, fastENLOC, with accelerated computation
+      and enhanced precision is recently described in
+
+      '
+  confidence: high
+  note: 'tier: comparison of a document''s own byline with its own reference entries for the method it
+    runs. Written 2026-12-18 by the owed-records pass for chapter 10, which works from research/reviews/RECORDS-OWED.md:
+    each record here exists because a sentence in the chapter rested on a note, a lead or nothing. The
+    report for this pass is research/reviews/ch10/owed-2026-12-18.md. This closes register row ch10:10-03,
+    which asks for a claim stating that the framework ahead of coloc in this assessment is these authors''
+    own and which the register records as unfunded, VAR-158 reaching only the GTEx companion analysis''s
+    reference entry for this preprint. Every clause is checkable from the three cited lines. L2 is the
+    byline, dumped and read whole and counted off that line: Abhay Hukku, Milton Pividori, Francesca Luca,
+    Roger Pique-Regi, Hae Kyung Im, Xiaoquan Wen, six names, with the asterisk on the last. L84 is the
+    paper''s own description of the framework and attributes the original to reference 14 and the faster
+    version to reference 6. L123 is reference 14, read whole: Wen, X., Pique-Regi, R. and Luca, F., a
+    complete three-name list, so last place and completeness are read off the entry rather than inferred
+    from an et al. L115 is reference 6, which prints Pividori, M. et al. and stops, which is why the claim
+    says the entry stops at the first author and claims nothing further about it. THREE CAUTIONS. No quantity
+    from the comparison is in this claim, deliberately: the roughly-half figure the chapter prints is
+    VAR-110''s, read on L35, which this record does not cite, so a chapter sentence must take the quantity
+    from VAR-110 and the ancestry from here. That the four name strings are the same four people, and
+    that the assessment is therefore not disinterested, is kind 3 in SCHEMA.md''s three kinds of note:
+    this project''s judgement, for the chapter to state in its own voice or not to write. And one entry
+    in this reference list is printed twice, the 2016 deterministic-approximation paper of Wen, Lee, Luca
+    and Pique-Regi standing identically as reference 16 at L125 and as reference 22 at L131, which is
+    why every reference number here was read from L84 and every entry from the line that carries it rather
+    than from a search for a title; reference 14 itself appears once, at L123. None of L2, L84, L115 or
+    L123 is cited by any other record in any research file; VAR-108 cites L47, VAR-109 L62 and L66, VAR-110
+    L35 and VAR-111 L13. WHAT THIS LICENSES is saying at the chapter''s coloc-against-fastENLOC sentence
+    that the framework that came out ahead descends from work by four of the six people reporting it.
+
+    '
+- id: VAR-474
+  claim: 'That lung study''s splice-junction enrichment is reported twice in the same paper and the two
+    reports do not agree. The results line names a chi-squared test and compares the splice-junction class
+    against the whole of the linkage-pruned isoform-level association set; the methods line names Fisher''s
+    exact test and gives the comparison set as those associations that do not lie in a splice junction
+    site, which is the and describes the pruning for linkage in a separate sentence rather than as part
+    of that set. The results line gives the splice-junction class a count of 60; neither line gives any
+    count for the set the class was tested against, under either description, and nothing in the paper
+    reconciles the two accounts.
+
+    '
+  topic: 'a source-internal discrepancy: two test names and two comparison arms for one enrichment'
+  source:
+    doc_id: bio_8d0d37ad90b8
+    title: Single-cell full-length transcriptome of human lung reveals genetic effects on isoform regulation
+      beyond gene-level expression
+    authors: Li, B.; Luong, T.; Sisay, E.; Yin, J.; Zhang, Z. E.; Vaziripour, M.; Shin, J. H.; Zhao, Y.;
+      Tran, B.; Byun, J.; Li, Y.; Lee, C. H.; O’Neill, M.; Andresson, T.; Chang, Y. S.; Gazal, S.; Landi,
+      M. T.; Rothman, N.; Long, E.; Lan, Q.; Amos, C. I.; Zhou, A. X.; Zhang, T.; Lee, J. G.; Shi, J.;
+      Mancuso, N.; Xia, J.; Zhang, H.; Kim, E. Y.; Choi, J.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.03.27.714873
+    bibkey: li2026lungisoqtl
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L35,L83
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_8d0d37ad90b8#L35,L83
+    quote: 'we used Fisher’s exact test to compare whether the proportion of sjs-isoQTLs associated with
+      more than one isoform is larger
+
+      '
+  confidence: high
+  note: 'tier: a conflict between two lines of one source, recorded rather than resolved, under SCHEMA.md''s
+    rule that a conflict is recorded attributed and not adjudicated. Written 2026-12-18 by the owed-records
+    pass for chapter 10, which works from research/reviews/RECORDS-OWED.md: each record here exists because
+    a sentence in the chapter rested on a note, a lead or nothing. The report for this pass is research/reviews/ch10/owed-2026-12-18.md.
+    This is the records job the arithmetic pass of 2026-12-18 handed on at research/reviews/ch10/records/ARITHMETIC-2026-12-18.md,
+    under the heading naming two mismatches for a records reviewer rather than for that pass. Both were
+    checked here against the lines dumped whole. On the test: L35 prints the p-value with a chi-squared
+    label and L83 says Fisher''s exact test, and no line reconciles them; which was run is not decidable
+    from this document, and a chapter sentence must not name either test. On the arm: L35 gives the comparator
+    as the linkage-pruned associations entire, L32, the legend of Fig. 5E, agrees with L35, and L83 gives
+    it as the associations away from such sites, which is the narrower set, so the figure the chapter
+    prints is measured against whichever arm the reader takes from whichever line. L32 is a caption and
+    may not be the sole anchor for a fact, so it is recorded here and not cited; it is cited by no record.
+    VAR-371''s claim follows L35 and L32, the wider arm, which is the right reading of the line it cites
+    and is not corrected by this record. SHARED ANCHOR: L35 is cited by VAR-371, whose quote is the sentence
+    giving the two percentages; this record''s quote is sliced from L83 and overlaps it nowhere, and the
+    two records state different findings, VAR-371 the enrichment and this one the discrepancy between
+    the two accounts of how it was measured. Other records on this document take other lines: VAR-355
+    L25, L65, L66 and L78, VAR-356 and VAR-358 L27, VAR-358 also L31, VAR-372 L28, VAR-357 L9, L33, L58,
+    L62 and L64. Preprint lines: read from the bioRxiv preprint, preprint true kept, source.doi as the
+    other records on this bibkey have it. WHAT THIS LICENSES is a chapter sentence that gives the enrichment
+    without naming a test, or that says the source states its own test and its own comparison set two
+    ways.
+
+    '
+- id: VAR-475
+  claim: 'The isoform-level association method and the six-cancer application of it print most of their
+    relation inside the application itself. Its own byline runs to nine names, opening on Yung-Han Chang
+    and closing on Arjun Bhattacharya, with Bogdan Pasaniuc seventh. Its reference list credits the method
+    paper to Bhattacharya A and five more names before breaking off. On the method paper''s own byline
+    line, read whole in this corpus and named in this record''s note, those same two names stand first
+    and seventh of eight.
+
+    '
+  topic: the isoTWAS method paper and the six-cancer application share their first and seventh authors,
+    anchored on the application's byline and its own reference entry
+  source:
+    doc_id: PMC12449480
+    title: Isoform-level analyses of 6 cancers uncover extensive genetic risk mechanisms undetected at
+      the gene-level
+    authors: Chang, Y. H.; Bresnahan, S. T.; Taylor Head, S.; Harrison, T. A.; Yu, Y.; Huff, C. D.; Pasaniuc,
+      B.; Lindström, S.; Bhattacharya, A.
+    journal: British Journal of Cancer
+    year: 2025
+    doi: 10.1038/s41416-025-03141-y
+    bibkey: chang2025isoform
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L93
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12449480#L3,L93
+    quote: 'Bogdan Pasaniuc, Sara Lindström, Arjun Bhattacharya
+
+      '
+  confidence: high
+  note: 'tier: comparison of a document''s own byline with its own reference entry for the other paper,
+    with the other paper''s byline read as well. Written 2026-12-18 by the owed-records pass for chapter
+    10, which works from research/reviews/RECORDS-OWED.md: each record here exists because a sentence
+    in the chapter rested on a note, a lead or nothing. The report for this pass is research/reviews/ch10/owed-2026-12-18.md.
+    This closes register row ch10:10-08, and most of ch01040506:10-09, which rest on the notes of VAR-254
+    and VAR-264 and which the register records as having no byline record on any of the three isoTWAS
+    bibkeys. L3 is this paper''s byline, dumped and read whole and counted off that line: Yung-Han Chang,
+    Sean T. Bresnahan, S. Taylor Head, Tabitha A. Harrison, Yao Yu, Chad D. Huff, Bogdan Pasaniuc, Sara
+    Lindström, Arjun Bhattacharya, nine names, with Pasaniuc seventh and Bhattacharya ninth and last.
+    L93 is this paper''s reference 13, read whole: Bhattacharya A, Vo DD, Jops C, Kim M, Wen C, Hervoso
+    JL, then an et al., the title about isoform-level transcriptome-wide association and neuropsychiatric
+    disorders, Nat Genet 2023, 55, pages 2117 to 28, and a digital object identifier that is character
+    for character the one in VAR-254''s own source block, so the identification of which paper is cited
+    does not depend on a title match. THE ENTRY TRUNCATES, which is why the other half was read elsewhere:
+    the entry stops at six names and Pasaniuc is not among them, so Pasaniuc''s position on the method
+    paper comes from PMC10703692 L3, which I dumped and read whole and counted myself: Arjun Bhattacharya,
+    Daniel D. Vo, Connor Jops, Minsoo Kim, Cindy Wen, Jonatan L. Hervoso, Bogdan Pasaniuc, Michael J.
+    Gandal, eight names, Bhattacharya first and Pasaniuc seventh. That line is not cited by this record
+    and is cited by no record in any research file. That a name string printed in two places is the same
+    person, and so that the two works are not independent lines of evidence, is kind 3 in SCHEMA.md''s
+    three kinds of note: this project''s judgement, for the chapter to state in its own voice or not to
+    write at all. The claim stops at the printed names and their printed positions. WHAT THIS LICENSES
+    is a sentence in @sec-isoform-twas saying that the method and its six-cancer application share their
+    first-listed and seventh-listed authors, said as a statement about a byline and a reference entry.
+    It does not license calling them one laboratory. Use with VAR-254 to VAR-259, VAR-264, VAR-260 to
+    VAR-263 and VAR-476. Neither L3 nor L93 of this document is cited by any other record in any research
+    file; VAR-260 cites L29, VAR-261 L34, VAR-262 L36 and L74 and VAR-263 L47.
+
+    '
+- id: VAR-476
+  claim: 'The developing-brain atlas and the six-cancer application share two names, and both bylines
+    were read whole in this corpus. The atlas preprint''s own byline, the line this record cites, runs
+    to thirty-six names: it opens on Cindy Wen, prints Arjun Bhattacharya seventh and Bogdan Pasaniuc
+    thirty-first, and closes on Michael J. Gandal. On the six-cancer application''s byline line, named
+    in this record''s note, the same two names stand ninth and seventh of nine. Each reference list was
+    searched for the other paper and neither carries it, so nothing here rests on a reference entry.
+
+    '
+  topic: the developing-brain atlas and the six-cancer application share two authors, read from both bylines
+  source:
+    doc_id: med_1c2d186d6c02
+    title: Cross-ancestry, cell-type-informed atlas of gene, isoform, and splicing regulation in the developing
+      human brain
+    authors: Wen, C.; Margolis, M.; Dai, R.; Zhang, P.; Przytycki, P. F.; Vo, D. D.; Bhattacharya, A.;
+      Matoba, N.; Tang, M.; Jiao, C.; Kim, M.; Tsai, E.; Hoh, C.; Aygün, N.; Walker, R. L.; Chatzinakos,
+      C.; Clarke, D.; Pratt, H.; PsychENCODE Consortium†; Peters, M. A.; Gerstein, M.; Daskalakis, N.
+      P.; Weng, Z.; Jaffe, A. E.; Kleinman, J. E.; Hyde, T. M.; Weinberger, D. R.; Bray, N. J.; Sestan,
+      N.; Geschwind, D. H.; Roeder, K.; Gusev, A.; Pasaniuc, B.; Stein, J. L.; Love, M. I.; Pollard, K.
+      S.; Liu, C.; Gandal, M. J.; Akbarian, S.; Abyzov, A.; Ahituv, N.; Arasappan, D.; Almagro Armenteros,
+      J. J.; Beliveau, B. J.; Bendl, J.; Berretta, S.; Bharadwaj, R. A.; Bicks, L.; Brennand, K.; Capauto,
+      D.; Champagne, F. A.; Chatterjee, T.; Chatzinakos, C.; Chen, Y.; Chen, H. I.; Cheng, Y.; Cheng,
+      L.; Chess, A.; Chien, J. f.; Chu, Z.; Clement, A.; Collado-Torres, L.; Cooper, G. M.; Crawford,
+      G. E.; Davila-Velderrain, J.; Deep-Soboslay, A.; Deng, C.; DiPietro, C. P.; Dracheva, S.; Drusinsky,
+      S.; Duan, Z.; Duong, D.; Dursun, C.; Eagles, N. J.; Edelstein, J.; Emani, P. S.; Fullard, J. F.;
+      Galani, K.; Galeev, T.; Gaynor, S.; Girdhar, K.; Goes, F. S.; Greenleaf, W.; Grundman, J.; Guo,
+      H.; Guo, Q.; Gupta, C.; Hadas, Y.; Hallmayer, J.; Han, X.; Haroutunian, V.; Hawken, N.; He, C.;
+      Henry, E.; Hicks, S. C.; Ho, M.; Ho, L. L.; Hoffman, G. E.; Huang, Y.; Huuki-Myers, L. A.; Hwang,
+      A.; Iatrou, A.; Inoue, F.; Jajoo, A.; Jensen, M.; Jiang, L.; Jin, P.; Jin, T.; Jops, C.; Jourdon,
+      A.; Kawaguchi, R.; Kellis, M.; Kleopoulos, S. P.; Kozlenkov, A.; Kriegstein, A.; Kundaje, A.; Kundu,
+      S.; Lee, C.; Lee, D.; Li, J.; Li, M.; Lin, X.; Liu, S.; Liu, J.; Liu, J.; Liu, S.; Lou, S.; Loupe,
+      J. M.; Lu, D.; Ma, S.; Ma, L.; Mariani, J.; Martinowich, K.; Maynard, K. R.; Mazariegos, S.; Meng,
+      R.; Myers, R. M.; Micallef, C.; Mikhailova, T.; Ming, G. l.; Mohammadi, S.; Monte, E.; Montgomery,
+      K. S.; Moore, J. E.; Moran, J. R.; Mukamel, E. A.; Nairn, A. C.; Nemeroff, C. B.; Ni, P.; Norton,
+      S.; Nowakowski, T.; Omberg, L.; Page, S. C.; Park, S.; Patowary, A.; Pattni, R.; Pertea, G.; Phalke,
+      N.; Pinto, D.; Pjanic, M.; Pochareddy, S.; Pollen, A.; Purmann, C.; Qin, Z. S.; Qu, P. P.; Quintero,
+      D.; Raj, T.; Rajagopalan, A. S.; Reach, S.; Reimonn, T.; Ressler, K. J.; Ross, D.; Roussos, P.;
+      Rozowsky, J.; Ruth, M.; Ruzicka, W. B.; Sanders, S. J.; Schneider, J. M.; Scuderi, S.; Sebra, R.;
+      Seyfried, N.; Shao, Z.; Shedd, N.; Shieh, A. W.; Shin, J. H.; Skarica, M.; Snijders, C.; Song, H.;
+      State, M. W.; Steyert, M.; Subburaju, S.; Sudhof, T.; Snyder, M.; Tao, R.; Therrien, K.; Tsai, L.
+      H.; Urban, A. E.; Vaccarino, F. M.; van Bakel, H.; Voloudakis, G.; Wamsley, B.; Wang, T.; Wang,
+      S. H.; Wang, D.; Wang, Y.; Warrell, J.; Wei, Y.; Weimer, A. K.; Whalen, S.; White, K. P.; Willsey,
+      A. J.; Won, H.; Wong, W.; Wu, H.; Wu, F.; Wuchty, S.; Wylie, D.; Xu, S.; Yap, C. X.; Zeng, B.; Zhang,
+      C.; Zhang, B.; Zhang, J.; Zhang, Y.; Zhou, X.; Ziffra, R.; Zeier, Z. R.; Zintel, T. M.
+    journal: Science
+    year: 2024
+    doi: 10.1126/science.adh0829
+    bibkey: wen2024crossancestry
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L2
+    anchor: https://paperclip.gxl.ai/citations/papers/med_1c2d186d6c02#L2
+    quote: 'Alexander Gusev, Bogdan Pasaniuc, Jason L. Stein
+
+      '
+  confidence: high
+  note: 'tier: comparison of two documents'' own byline lines, one of them the line this record cites.
+    Written 2026-12-18 by the owed-records pass for chapter 10, which works from research/reviews/RECORDS-OWED.md:
+    each record here exists because a sentence in the chapter rested on a note, a lead or nothing. The
+    report for this pass is research/reviews/ch10/owed-2026-12-18.md. This closes register row ch10:10-09.
+    The relation cannot take the strongest, one-document shape: I searched the six-cancer application
+    for a reference entry to this atlas and found none, its only entries naming Bhattacharya being its
+    references 13, 68, 70 and 78, so it is written as the two-byline case on the precedent of VAR-462,
+    with the claim naming which half sits on the cited line. L2 is this preprint''s byline, dumped and
+    read whole and counted off that line, thirty-six names, with Bhattacharya seventh and Pasaniuc thirty-first
+    and an asterisk on the last name only. The other side is PMC12449480 L3, which VAR-475 cites and quotes
+    and which I counted myself rather than taking the order from that record: nine names, Pasaniuc seventh,
+    Bhattacharya ninth. ORDINALS DIFFER BETWEEN THE PREPRINT AND THE RECORDED LIST, which is the trap
+    on this record: this book''s source.authors field for this work, resolved from Crossref for the journal
+    version, carries a name the preprint byline does not, Tang, M., so a position counted in that field
+    is not the position on this line. Every ordinal in the claim is counted off L2 itself. That a name
+    string printed in two places is the same person, and so that the two works are not independent lines
+    of evidence, is kind 3 in SCHEMA.md''s three kinds of note: this project''s judgement, for the chapter
+    to state in its own voice or not to write at all. The claim stops at the printed names and their printed
+    positions. Preprint lines: read from the medRxiv preprint, preprint true kept and source.doi carrying
+    the Science version, as VAR-364 and VAR-365 have it. WHAT THIS LICENSES is a sentence in @sec-isoform-twas
+    saying the atlas and the cancer application share two authors. It does not license any statement about
+    the method paper against this atlas, which is register row ch10:10-10 and is written nowhere. Use
+    with VAR-364, VAR-365 and VAR-475. L2 of this document is cited by no other record in any research
+    file; VAR-364 cites L60, L63 and L247 and VAR-365 L270.
+
+    '
+- id: VAR-477
+  claim: 'The negative-binomial model whose gain that lung map reports runs inside a tool the same preprint
+    credits to five named people, and three of those name strings stand in the author list this book records
+    for the preprint itself. The results line names the tool and cites it as its reference 37; that reference,
+    printed in full with no et al., gives Zhang, Kim, Suboc, Mancuso and Gazal; and Zhang with those initials,
+    Gazal and Mancuso stand fifth, sixteenth and twenty-sixth of the thirty names recorded for this preprint.
+    For that second half what is established is a match of name strings in metadata: this preprint''s
+    document in this corpus carries no byline line at all, and no document was opened for it.
+
+    '
+  topic: the tool behind the lung map's negative-binomial gain is credited to five people, three of whose
+    names are in the preprint's own recorded author list
+  source:
+    doc_id: bio_8d0d37ad90b8
+    title: Single-cell full-length transcriptome of human lung reveals genetic effects on isoform regulation
+      beyond gene-level expression
+    authors: Li, B.; Luong, T.; Sisay, E.; Yin, J.; Zhang, Z. E.; Vaziripour, M.; Shin, J. H.; Zhao, Y.;
+      Tran, B.; Byun, J.; Li, Y.; Lee, C. H.; O’Neill, M.; Andresson, T.; Chang, Y. S.; Gazal, S.; Landi,
+      M. T.; Rothman, N.; Long, E.; Lan, Q.; Amos, C. I.; Zhou, A. X.; Zhang, T.; Lee, J. G.; Shi, J.;
+      Mancuso, N.; Xia, J.; Zhang, H.; Kim, E. Y.; Choi, J.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.03.27.714873
+    bibkey: li2026lungisoqtl
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L27,L94
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_8d0d37ad90b8#L27,L94
+    quote: '37.Zhang, Z. E., Kim, A., Suboc, N., Mancuso, N. & Gazal, S.
+
+      '
+  confidence: medium
+  note: 'tier: comparison of a document''s own reference entry with this project''s recorded author list
+    for that same document, one side read and one side not. Written 2026-12-18 by the owed-records pass
+    for chapter 10, which works from research/reviews/RECORDS-OWED.md: each record here exists because
+    a sentence in the chapter rested on a note, a lead or nothing. The report for this pass is research/reviews/ch10/owed-2026-12-18.md.
+    This closes register rows ch10:10-07 and ch01040506:10-04, which rest on the NOT A NEUTRAL SENSITIVITY
+    TEST passage in VAR-356''s note. That passage says the reference gives five authors and that three
+    name strings recur, without naming them or anchoring the entry; both are now read. L94 is this preprint''s
+    reference list, dumped and read whole around the entry: reference 36 is a lung-marker paper, reference
+    37 is Zhang, Z. E., Kim, A., Suboc, N., Mancuso, N. and Gazal, S., a count-based single-cell expression
+    QTL method posted to medRxiv in 2025, and reference 38 is the multivariate-conditions paper, so the
+    number 37 is read off its own entry and not inferred from position. L27 is where the tool is named
+    and carries that superscript. THE ORDINALS AND THE SURNAME TRAP: the thirty-name list is this record''s
+    own source.authors field, metadata_source crossref, which is also what this document''s meta.json
+    holds; Zhang, Z. E. is fifth, Gazal, S. sixteenth and Mancuso, N. twenty-sixth, each counted off the
+    field. Zhang appears three times in that field, as Zhang, Z. E. fifth, Zhang, T. twenty-third and
+    Zhang, H. twenty-eighth, so the match is on the initials as well as the surname and the claim says
+    which. Confidence is medium for the same reason VAR-465''s is: one side was read in no document, because
+    this preprint''s content.lines begins with its abstract at L1, which I dumped and read whole here,
+    with no byline and no affiliation block anywhere at the head of the document. The published version
+    at PMC13107204 does print a byline at L3, which VAR-278 cites for a different relation, and this record
+    does not use it, because whether the reference keeps the number 37 in that version was not checked
+    and carrying a number across versions is the failure AGENT-BRIEFS names. SHARED ANCHOR: L27 is cited
+    by VAR-356 and by VAR-358; this record''s quote is sliced from L94, so it overlaps neither, and all
+    three state different findings. Both are patched in this same block to declare it. That the three
+    name strings are the same three people, and that the 27.5 per cent gain is therefore not a neutral
+    sensitivity test, is kind 3 in SCHEMA.md''s three kinds of note: this project''s judgement, for the
+    chapter to state in its own voice or not to write at all. Preprint lines: read from the bioRxiv preprint,
+    preprint true kept, source copied from VAR-371''s block. WHAT THIS LICENSES is a metadata-scoped sentence,
+    that the tool behind the gain is credited to five people of whom three are among this preprint''s
+    own recorded authors. It does not license the word byline for this preprint''s side.
+
+    '
+- id: VAR-017
+  note: 'tier: within-cohort breakdown of the mapping result by effect pattern. The isoform and gene counts
+    are now in the claim because without them the variant counts read as touching a far wider part of
+    the transcriptome than they do. OWED-RECORDS PASS 2026-12-18: the counts on the cited line are joined
+    here with and, which decides neither a subset nor a disjoint further set, and chapter 10 and chapter
+    13 had read it both ways. VAR-466 now carries the relation from this document''s own methods line,
+    L78, where the opposite-direction class is defined inside the differential class, so the 153 are part
+    of the 1,135. VAR-466 also carries the p below 0.01 t-test rule those classes rest on, which the cited
+    line does not state. Cite the two records together wherever the chapter prints both counts.'
+- id: VAR-247
+  note: 'tier: head-to-head method comparison against simulated ground truth. The named methods are listed
+    on the same line; probabilistic TWAS fine-mapping, the remedy of VAR-253, is among the methods that
+    failed here, which the chapter should not smooth over. The authors'' own method is the one that passed,
+    so this is not a disinterested benchmark. OWED-RECORDS PASS 2026-12-18: the sentence above that the
+    authors'' own method is the one that passed has been promoted. VAR-467 carries it from L88, the first
+    line of this paper''s discussion, where the authors call the jointly modelling design their own and
+    say their simulations are what showed it reduced false findings. And the probabilistic fine-mapping
+    arm named on this record''s own cited line is identified in VAR-468, from this document''s reference
+    14 at L168, as the credible-set framework of VAR-253. SHARED ANCHOR: L30 of this document is cited
+    by VAR-468 as well; that record''s quote is the method-list fragment naming FOCUS and this record''s
+    is the sentence about high false-positive rates, spans that do not overlap, and the two state different
+    findings.'
+- id: VAR-171
+  note: 'tier: two phenotype definitions applied to one dataset and compared. The comparison is between
+    two methods that both use transcript-level phenotypes, so it isolates the statistical test from the
+    phenotype definition. The authors are the developers of the method that won, which is the ordinary
+    asymmetry of a methods paper and should be said in the prose. Corrected: the previous claim credited
+    the doubling to the test rather than the data without carrying the threshold dependence the cited
+    line reports beside it, and that dependence is now in the claim. The same line also reports close
+    agreement between the two p-value approximations the methods use. OWED-RECORDS PASS 2026-12-18: the
+    sentence above that the authors are the developers of the method that won has been promoted. VAR-469
+    carries it from L18, where this paper reports calibrating that test against three methods it calls
+    existing ones in the same category. The remedy the sentence above asks for, saying it in the prose,
+    now has a claim behind it.'
+- id: VAR-265
+  claim: 'Across 1,408 plasma metabolite GWAS integrated with UK Biobank protein QTLs, and all counted
+    at a 5 per cent false discovery rate, a proteome-wide association test implicated 2,217 genes, colocalisation
+    implicated 170, and a method combining the two implicated 293; the authors state that roughly 95 per
+    cent of the association-test genes had no colocalisation support and attribute that to linkage-disequilibrium
+    hitchhiking.
+
+    '
+  note: 'tier: three estimators applied to one dataset, with the disagreement between them as the result.
+    This is the sharpest available illustration for the chapter that an association count and a colocalisation
+    count are not two measurements of one thing: on the same data they differ thirteen-fold. The authors
+    share Hae Kyung Im with VAR-249 to VAR-251, so the two TWAS critiques in this file are not fully independent.
+    OWED-RECORDS PASS 2026-12-18. Two changes. First, the false discovery rate the three counts were all
+    read at, 5 per cent, is given on the cited line in parentheses and was missing from this claim; it
+    is now in it, read off L41 dumped and read whole on 2026-12-18, with no line widened and the stored
+    quote unchanged. Second, whose method the combining one is was in no claim on this bibkey, and it
+    is not the method this paper introduces: the method that implicated 293 is INTACT, which this record''s
+    own stored quote names, while the paper introduces Multi-INTACT, and L30 runs the two against each
+    other. VAR-470 carries the relation that does hold, from this paper''s byline at L3, from L30 where
+    the combining method is given its reference number, and from that reference''s entry at L130, which
+    shares four printed names with the byline. SHARED ANCHOR: VAR-470 cites L41 as well; its quote is
+    that reference entry on L130 and this record''s is the sentence of three counts, spans that do not
+    overlap, and the two state different findings. The cited line also calls the discordance between colocalisation
+    and association testing these authors'' own previous work, citing references 8 and 20, which is a
+    further promotable fact on this very line and is in no claim.'
+- id: VAR-341
+  note: 'tier: simulation study against a known generative model, with real genotypes. The simulation
+    uses GEUVADIS genotypes and kallisto-filtered isoform sets, not real expression; the matching real-data
+    result is VAR-369. negpct is the authors'' parameter for the percentage of within-gene cis-effect
+    covariances that are negative. No annotation release is named for the simulation; the real-data analyses
+    used kallisto. CORRECTED 2026-12-05: the cited line gives the summing methods power comparable to
+    SOME of that class, and this record used to drop the qualifier and measure them against the class
+    entire. Added in the same pass: at L16 these authors put themselves forward as proposers of the very
+    family of methods this simulation then ranks, so the ranking is a proposal assessed by its own proposers
+    rather than an outside comparison, and the generative model and its parameter are theirs too. OWED-RECORDS
+    PASS 2026-12-18: the sentence above naming L16 as where these authors put themselves forward as proposers
+    of the family they then rank has been promoted. VAR-471 carries it, anchored on that line. The same
+    line''s widening of what this paper means by a variant and by a gene with an association, broader
+    than the summed-isoform definition, is recorded in VAR-471''s note and is still in no claim.'
+- id: VAR-347
+  note: 'tier: benchmark of competing methods reported by the authors of one of them, which is the independence
+    problem on this record. The figure is for RATs run with bootstrap replicates and is the authors''
+    own measurement. The lines read do not state the eFDR threshold at which the 0.464 was read off, which
+    the paper''s figure caption gives as 0.05, so the claim states the value without the threshold. The
+    second test is DRIMSeq and its inflation is slight; the sequence-overlap dependence is the generalisable
+    part, because it says the error grows exactly where isoform quantification is hardest. This is a differential-usage
+    comparison between conditions, not a QTL scan, and must not be stated as a QTL false discovery rate.
+    CORRECTED 2026-12-05, and this was the heaviest defect on the record. The claim used to report the
+    0.464 against a null built by permuting the condition labels. Both arms of that simulation permute
+    those labels; what divides them is whether a difference was then induced on top, and the quantity
+    reported here is a true false discovery rate, which the cited line defines by reference to genes that
+    really do differ - so it exists only in the arm where some do. For the null arm the same page reports
+    type I error and false positive rates instead. The figure was right and the arm was wrong. Where the
+    panels are labelled with their change values, and where the threshold the 0.464 was read off is given,
+    is the figure-2 caption; since a caption cannot be the sole anchor for a fact, the claim carries neither,
+    and both are recorded in this file''s leads. The ninefold ratio has gone from topic: for the same
+    reason, needing that threshold to exist. "Widely used" has gone from the claim, having no anchor anywhere
+    in the document. Three qualifiers that ARE on cited lines: this test discards almost every gene and
+    its p-values are then set to one; its sharply reduced sensitivity at the same threshold is laid by
+    the authors at the door of its own reproducibility filter, which leaves only the strongest results;
+    and they give the 0.464 without accounting for it. Whether the filter is therefore what produces the
+    figure is no one''s statement in this document and is not asserted here. OWED-RECORDS PASS 2026-12-18:
+    the tier sentence above, that this is a benchmark of competing methods reported by the authors of
+    one of them, has been promoted out of the note. VAR-472 carries it from L12, this preprint''s own
+    abstract, where the new compositional-regression test is announced and claimed to improve on existing
+    methods. Cite the two together wherever the chapter prints the 0.464.'
+- id: VAR-371
+  note: 'tier: within-cohort enrichment of a variant class against the rest of the same association set.
+    The two figures on the cited line do not reconcile: 64.5 per cent of 60 is not a whole number, so
+    60 cannot be the denominator of the 64.5 per cent and the claim reports the two as the paper does
+    rather than deriving a count from them. The class is small, and the window of two bases at each end
+    of an intron is the authors'' own definition of a splice junction site using introns extracted from
+    their own long-read reference, including novel introns, so the class is not annotation-independent.
+    The reciprocal interpretation is the authors'' explanation, not a measured direction. Fifth record
+    on this document. CORRECTED 2026-12-05: the window on the cited line is the first and the last two
+    bases of an intron, two bases at either end of it rather than the two terminal bases this record used
+    to name, and the line frames the class as conserved splice-junction sites, a qualifier the claim dropped.
+    ARITHMETIC PASS 2026-12-18: check_claim_arithmetic.py reports this record and its docstring calls
+    the record silent about the mismatch, which is stale, since the sentences above have carried it since
+    2026-12-05; what this pass changes is that the mismatch is in the claim, where it can be cited. Two
+    uncited lines of this document were read whole here and neither carries a count behind the percentage.
+    L83, the methods, says the associations were pruned for linkage with plink --indep-pairwise 200 1
+    0.1 and describes the test as comparing the splice-junction class against the associations lying outside
+    such sites, which is narrower than the arm the cited line names. L32, the legend of Fig. 5E, names
+    the comparator as all of the linkage-pruned associations, which agrees with the cited line rather
+    than with L83, and gives no count for either set. So a pruned subset smaller than 60 is one candidate
+    denominator for the 64.5 per cent, 20 of 31 being the smallest whole-number pair that prints as that
+    figure, and this pass cannot choose between that reading and an error in the paper, which is why the
+    claim states only that the two printed figures cannot share the denominator 60. One further mismatch
+    belongs to a records reviewer rather than to this pass: the cited line names a chi-squared test where
+    L83 describes Fisher''s exact test. OWED-RECORDS PASS 2026-12-18: the two mismatches that pass handed
+    to a records reviewer are now in a claim. VAR-474 cites L35 and L83 together and states both: that
+    the results line names a chi-squared test where the methods line names Fisher''s exact test, and that
+    the comparison arm this claim follows, the linkage-pruned associations entire, is the wider of the
+    two the document gives, L83 giving the narrower arm of associations outside splice junction sites.
+    This record''s claim is not corrected: it is a faithful reading of the line it cites. SHARED ANCHOR:
+    L35 is cited by VAR-474 as well, whose quote is sliced from L83 and overlaps this record''s quote
+    nowhere, and the two state different findings.'
+- id: VAR-117
+  claim: 'In the same simulations, the SMR with HEIDI procedure declared significant heterogeneity, and
+    so called a shared causal variant absent, for 15 per cent of simulated loci where the causal variant
+    was in fact shared. The cited line is where those authors set out the comparison, and they describe
+    it there as a test of their own method, which they abbreviate from joint likelihood mapping, against
+    three they call existing, SMR with HEIDI among them. The procedure was also not run throughout at
+    its own defaults: those authors moved the threshold that picks the top associated expression QTL from
+    five times ten to the minus eight out to 0.01, so that the test would run on simulated pairs whose
+    expression QTL signal was weak, and what the procedure would have given at its own threshold is not
+    reported on these lines.
+
+    '
+  note: 'tier: method assessment against simulated ground truth, performed by the authors of a competing
+    method: L50 introduces JLIM as the authors'' own method, and L17 is where they benchmark it against
+    three others, SMR with HEIDI among them. An earlier version of this claim called the 15 per cent a
+    floor on the method''s false-negative rate independent of the data. It is a rate for one altered setting,
+    in a simulation designed by the authors of a method it is being measured against, and that it therefore
+    carries less about the method than it appears to is this project''s reading. The 0.01 it was moved
+    to is also the point at which L17 reports these authors'' own resolution running out. OWED-RECORDS
+    PASS 2026-12-18: register row ch10:10-12 asks whether the 15 per cent was measured by the authors
+    of the rival joint-likelihood method, and raises it as an open question. The cited line answers it
+    in the paper''s own words, calling the joint-likelihood method theirs and the other three existing,
+    so the ownership is now in the claim rather than in the first sentence of this note, and the row is
+    closed on this record without a new one. No line was widened and the stored quote is unchanged; the
+    clause added is read off L50, the line this record already cites, dumped and read whole on 2026-12-18.
+    The claim names only SMR with HEIDI among the three comparators, because the line gives them as software
+    names with version numbers; the three are coloc version 2.3-1, gwas-pw version 0.21 and SMR/HEIDI
+    version 0.64. That a method assessment run by a rival''s authors is for that reason less reliable
+    stays kind 3, this project''s judgement, and the claim stops at who says the method is whose.'
+- id: VAR-009
+  note: 'tier: transcriptome-wide mapping result in a named cohort. The unit of the 61 per cent is genes,
+    which is how the abstract and the results line both attach it; the discussion phrases the same figure
+    as a percentage of splicing QTLs, and the claim followed that looser phrasing until now. It matters
+    because this paper also reports over a million unique cis-splicing-QTL variants, so putting the proportion
+    on sQTLs invites a division none of its own counts can support. The sample figure counts samples and
+    not people, which is why both are now in the claim, as is the European-ancestry restriction. Shares
+    L9 with VAR-010, L26 with VAR-170, and L22 with both VAR-168 and VAR-170, which widened to that line
+    for the sample figure; all of those quotes sit on different lines or different spans, offsets checked.
+    Offsets are character positions in the whitespace-collapsed line with its L-label and the corpus reader''s
+    trailing usage hint removed. On L22 only VAR-168 has a span, at 1573; this record''s quote sits on
+    L26 at 1239 and VAR-170''s on L24 at 524. VAR-170 sets out how that proportion is composed, and compares
+    the two splicing phenotypes at matched denominators. OWED-RECORDS PASS 2026-12-18: SHARED ANCHOR,
+    a third record on L9. VAR-469 cites L9 and L18 together, for the fact that this paper says on L9 that
+    it introduces the winning test and on L18 that the three methods it calibrated against are existing
+    ones. Its quote is sliced from L18. Of the three records now on L9, only VAR-010 quotes from L9 itself;
+    this record''s quote sits on L26, as the sentence above records, and VAR-469''s on L18, so no two
+    spans overlap and the three state different findings. Declared on all three. CORRECTION made in this
+    same block before merging: a first draft of this append said VAR-010''s quote sits on L41, which is
+    wrong; I tested it against L9 dumped whole and it is on L9.'
+- id: VAR-010
+  note: 'tier: GWAS integration of one cohort''s splicing QTLs across twelve traits. The claim previously
+    called this the keystone modern demonstration that splicing variation carries disease risk expression
+    variation does not; the cited lines say nothing about where the study stands in its field, so that
+    was kind 3, this project''s own assessment, standing inside a sentence that carries a citation, and
+    it is gone. What does make the comparison meaningful is on the line: the expression QTLs were derived
+    from the same samples, which VAR-009 now states. Byline overlap, which is a fact in the documents
+    and not an inference: four names on this paper''s byline at PMC9470536 L3 - Yang Wu, Shouye Liu, Jian
+    Zeng and Jian Yang - also appear on the byline of VAR-014''s source at med_c1a89028787d L2, and the
+    Institute for Molecular Bioscience at the University of Queensland is in both affiliation blocks,
+    PMC9470536 L6 and med_c1a89028787d L3. I read both bylines. VAR-037 records this with its own anchor.
+    Shares the L9 anchor with VAR-009, which quotes a different line of the pair. OWED-RECORDS PASS 2026-12-18:
+    SHARED ANCHOR, a third record on L9. VAR-469 cites L9 and L18 together, for the fact that this paper
+    says on L9 that it introduces the winning test and on L18 that the three methods it calibrated against
+    are existing ones. Its quote is sliced from L18. This record''s own quote is on L9, tested against
+    that line dumped whole in this pass, and VAR-009''s is on L26, so of the three records citing L9 only
+    this one quotes from it and no two spans overlap. Declared on all three.'
+- id: VAR-264
+  note: 'tier: a mapping result stated in the source''s own abstract. On independence, checked against
+    author lists: this 2023 paper is the first application of the design, the cancer analysis of VAR-260
+    to VAR-263 is the second, a breast-cancer long-read analysis noted in the leads is a third, and all
+    three share Bhattacharya, with Pasaniuc on the first two. They are therefore one group''s three applications
+    and must not be presented as independent demonstrations of each other. An application whose byline
+    carries none of these three names is recorded at VAR-274; it reruns the design rather than the software,
+    and that byline does overlap two other sources cited in this file, which VAR-278 anchors. Corrected:
+    the topic string called this the second isoform-level TWAS, against both the claim and this note,
+    which call it the first. OWED-RECORDS PASS 2026-12-18: the pair in the sentence above that the chapter
+    actually depends on is now a claim. That sentence names three applications sharing Bhattacharya, with
+    Pasaniuc on the first two: this method paper, the six-cancer analysis of VAR-260 to VAR-263, and a
+    breast-cancer long-read analysis that lives in this file''s leads and that no chapter sentence cites.
+    VAR-475 carries the first two against each other, read from the cancer paper''s own byline and its
+    own reference entry for this method paper, with this paper''s byline line read as well and named there.
+    The developing-brain atlas is a separate relation, recorded in VAR-364''s note rather than in this
+    one, and VAR-476 carries it against the cancer paper. The method-paper-against-atlas pair is register
+    row ch10:10-10, which the register itself marks as possibly unneeded; both bylines are in the corpus
+    and dumped in this pass, so it is cheap to write, and it is deliberately not inferred here from the
+    other two.'
+- id: VAR-364
+  note: 'tier: mapping result from a uniformly reprocessed meta-cohort. The lines read are the medRxiv
+    preprint; the journal version is Science 2024 and the DOI recorded is the journal''s, which is the
+    case SCHEMA.md requires preprint: true for. The cohort is five individual cohorts reprocessed together,
+    672 donors reduced to 654 after quality control; the only mapping sample size stated in the lines
+    read is 629 for gene expression, and the sample size used for the isoform-level mapping is not given
+    there, so it must not be asserted. The three counts do not sum to either total because the cited figure
+    is a three-way overlap of gene-expression, isoform and splicing gene sets, not a two-way split, and
+    the lines do not say how the remainder of each set distributes. These are per-gene counts, not variant
+    counts. Isoform abundance here is imputed from short reads against a fixed annotation, so it is a
+    different measurement from the long-read isoform counts of VAR-355 and VAR-356. This is not the largest
+    isoform-level map in the chapter: the Framingham isoform-ratio cohort the chapter already carries
+    is 2,622. Two of these authors, Bhattacharya and Pasaniuc, are also authors of the isoform-level cancer
+    association study behind the chapter''s existing records, so those two results are not independent.
+    OWED-RECORDS PASS 2026-12-18: VAR-476 cites this document''s byline line, L2, for the fact that this
+    atlas and the six-cancer application share two authors, Bhattacharya seventh here and Pasaniuc thirty-first,
+    counted off L2 itself. A warning that belongs on this record too, and it is larger than it looks:
+    the author list in this record''s source.authors field, resolved from Crossref for the journal version,
+    holds 228 names where the preprint byline at L2 holds 36. Every one of the 36 is in the 228, but the
+    228 adds a consortium and its members, so positions diverge after the seventh name and an ordinal
+    counted in that field is not an ordinal on L2. Measured: Bhattacharya is seventh in both, while Pasaniuc
+    is thirty-third in the field and thirty-first on L2. Every ordinal in VAR-476 is counted off L2 itself.
+    L2 is cited by no record other than VAR-476.'
+- id: VAR-358
+  note: 'tier: cross-resource comparison, with ancestry as a stated confounder. This is not a clean phenotype
+    comparison: the reference is GTEx v8 lung splicing QTLs from bulk short reads in a cohort about 85
+    per cent European, while the new cohort is East Asian, and the authors show the difference is partly
+    allele frequency, as the claim records. So cell type, read length, annotation, phenotype definition
+    and ancestry all differ at once and none of the five can be credited alone. Amended 2026-12-05: L27
+    was added, because the 1,562 in the claim - the denominator under the 41.1 per cent - is stated there
+    and not on L31, the one line this record used to cite. L27 is accordingly an anchor shared with VAR-356;
+    different spans, different findings, declared on both. The model behind both counts belongs in part
+    to this preprint''s own authors, as VAR-356 now records. Fourth record on this document. OWED-RECORDS
+    PASS 2026-12-18: SHARED ANCHOR, a third record on L27. VAR-477 cites L27 and L94 together, for the
+    tool behind the negative-binomial gain and the five names its reference 37 prints. Its quote is sliced
+    from L94, so it overlaps neither this record''s span on L27 nor VAR-356''s, and the three state different
+    findings. Declared on all three.'
+- id: VAR-356
+  note: 'tier: mapping result plus the authors'' own power analysis. The 2,016 is a count of isoforms
+    pooled across cell types, not of variants or of variant-isoform pairs, so it is not comparable with
+    the variant counts the chapter already carries from the B-cell and Framingham studies. The power finding
+    is the cost of this design stated by its own authors: with 129 donors the binding constraint was sequencing
+    depth per cell type, and they recommend fewer multiplexed donors or more coverage rather than more
+    donors. NOT A NEUTRAL SENSITIVITY TEST, added 2026-12-05. The model that gained 27.5 per cent runs
+    inside a tool the cited line names and cites as reference 37. This preprint''s own reference list
+    gives that reference five authors, and three of those name strings recur on this preprint''s byline,
+    read in its meta.json. The gain over the comparator is therefore published by people who are among
+    the authors of the winning tool, and the 2,016-and-1,562 headline is that tool''s output. Treating
+    the three strings as the same three people is this project''s reading: the reference-list entry gives
+    initials only and no document maps an author to an affiliation. VAR-347 is the record in this block
+    that declares a comparison of this shape properly, and it is the model followed here. Second record
+    on this document; VAR-355 uses different lines. Declared in the same pass: L27 is an anchor this record
+    holds in common with VAR-358, which takes from it the gene count its own percentage is a share of;
+    different spans, different findings. OWED-RECORDS PASS 2026-12-18: the NOT A NEUTRAL SENSITIVITY TEST
+    passage above has been promoted as far as this corpus allows. VAR-477 carries it, anchored on L27
+    and on L94, this preprint''s own reference list, where entry 37 is read whole and gives five complete
+    names; the three recurring strings are named there with their positions in the recorded author list,
+    and the claim keeps the limit the passage above implies, that one side is a metadata match because
+    this document carries no byline line. I dumped L1 to L5 and confirmed it: content.lines begins with
+    the abstract. SHARED ANCHOR: VAR-477 cites L27 as well, quoting from L94 instead, so its span overlaps
+    neither this record''s nor VAR-358''s and the three state different findings.'
