@@ -37,8 +37,28 @@ STOPSPANS = re.compile(
 # alone and reported overlap where there was none.
 TOKEN = re.compile(r"\d+\.\d+|[A-Za-z0-9'\-]+")
 
+# Typographic punctuation, folded to ASCII before tokenising.
+#
+# Why this is here. The token pattern above accepts a straight apostrophe and
+# not a curly one, so a stored quote carrying U+2019 tokenised "gene's" as two
+# words while a chapter carrying U+0027 tokenised it as one. Every shingle
+# across that point then failed to align, and an eight-word span copied
+# verbatim out of an audit quote scored zero shared 8-grams. The glossary's DTU
+# entry had exactly that and this gate reported the file clean. Sources and
+# publishers use curly quotation marks as a matter of course, so the defect
+# fires precisely where the text came from a document rather than from a
+# keyboard, which is the case this gate exists for.
+PUNCT = str.maketrans({
+    "\u2018": "'", "\u2019": "'", "\u201a": "'", "\u201b": "'",
+    "\u2032": "'", "\u00b4": "'", "\u0060": "'",
+    "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-",
+    "\u2014": "-", "\u2015": "-", "\u2212": "-",
+    "\u00a0": " ", "\u2009": " ", "\u202f": " ",
+})
+
 
 def words(text: str) -> list[str]:
+    text = text.translate(PUNCT)
     text = re.sub(r"(?<=\d),(?=\d\d\d)", "", text.lower())
     return TOKEN.findall(text)
 
