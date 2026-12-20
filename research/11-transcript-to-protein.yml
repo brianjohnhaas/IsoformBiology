@@ -13868,8 +13868,8 @@ claims:
   claim: 'Their worked example is AK2 after GEMIN5 knockdown, where the gene went up while isoform usage
     moved off the canonical AK2-214 and onto AK2-206, the form missing exon 6: structure prediction put
     the canonical isoform on the interface with AIFM1 described before, placed the shorter form on the
-    far side of AIFM1 instead, and dropped the interface confidence score from 0.59 to 0.21, with neither
-    of the other two knockdowns changing AK2 at all.'
+    far side of AIFM1 instead, and dropped the interface confidence score from 0.59 to 0.21, while no
+    change in AK2 expression or isoform usage was observed after either of the other two knockdowns.'
   topic: 'from transcript to protein: one isoform switch traced to a predicted interface'
   source:
     doc_id: bio_0d9428b274f0
@@ -13889,8 +13889,15 @@ claims:
     quote: 'AK2-206/AIFM1 modeling instead predicted binding on the opposite face of AIFM1, with interaction
       confidence dropping sharply (ipTM: 0.59 → 0.21'
   confidence: medium
-  note: 'tier: isoform-specific measurement of a usage shift, with the protein consequence predicted and
-    not measured. Kind 1, missing fact: the earlier description of the AK2 interface with AIFM1 is another
+  note: 'REVIEWED AGAINST THE SOURCE 2026-12-19, in the corrections pass on research/reviews/ch08/perturb-records-review-2026-12-19.md.
+    The claim ended "with neither of the other two knockdowns changing AK2 at all", where L59 says "No
+    changes in AK2 expression or isoform usage were observed following DDX6 or GFI1B knockdown". An absence
+    observed in one experiment became an absence of any change, which is a stronger statement than any
+    screen can make and is the form a reader could not check. The claim now states the observation.
+
+
+    tier: isoform-specific measurement of a usage shift, with the protein consequence predicted and not
+    measured. Kind 1, missing fact: the earlier description of the AK2 interface with AIFM1 is another
     group''s result cited on this line, not a finding of this paper, and a sentence saying the prediction
     recapitulates a known interface must attribute that interface elsewhere. Kind 2, rule for the prose:
     0.59 and 0.21 are interface predicted template-modelling scores from a structure predictor, so no
@@ -13934,8 +13941,12 @@ claims:
     this project''s judgement: this is the record that makes the ESR1 promoter work an isoform story rather
     than a dosage story, and it is also the only gene in that screen for which the two promoters are shown
     to give different proteins, so the chapter may not generalise the pattern to the other 41 candidates.
-    Every line this record rests on was dumped whole to a file and read from the file, not from grep output
-    or a terminal.'
+    Kind 1, missing fact, added 2026-12-19: the function of the activation function-2 domain is borrowed
+    too. L137 calls it "a region responsible for binding estrogen, transcriptional coactivators, and selective
+    estrogen receptor modulators (SERMs)" and cites reference 48 for it, so it is not this paper''s result
+    either, and a chapter stating what the domain does needs a source of its own for that. The note flagged
+    the other two borrowings on this line and missed this one. Every line this record rests on was dumped
+    whole to a file and read from the file, not from grep output or a terminal.'
 - id: PRO-435
   claim: 'The isoform that carried the whole result changes no amino acid: reverse transcription PCR of
     primary human T cells found three LRRN3 transcripts, 201, 203 and 204, with 201 the most abundant,
@@ -13972,9 +13983,10 @@ claims:
     to a file and read from the file, not from grep output or a terminal.'
 - id: PRO-436
   claim: 'Put in front of a fluorescent reporter in Jurkat cells, the three LRRN3 untranslated regions
-    gave different amounts of protein: the 203 version drove the most, about 28 per cent of cells expressing
-    the reporter against 16 per cent for 204 and 18 per cent for 201, which is the measured step between
-    the isoform shift and the cell''s behaviour.'
+    gave different amounts of reporter: the construct carrying the 203 version drove the greatest total
+    blue fluorescent protein expression, about 28 per cent against 16 per cent for 204 and 18 per cent
+    for 201, three percentages the line reports without saying what they are a share of, and this is the
+    measured step between the isoform shift and the cell''s behaviour.'
   topic: 'from transcript to protein: how much protein an untranslated region buys'
   source:
     doc_id: bio_34869dff6d61
@@ -13994,19 +14006,32 @@ claims:
     anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L68
     quote: The construct bearing the LRRN3-203 UTR drove the greatest expression level of total BFP
   confidence: medium
-  note: 'tier: isoform-specific biochemical difference measured on a reporter construct, with no organismal
+  note: 'REVIEWED AGAINST THE SOURCE 2026-12-19, in the corrections pass on research/reviews/ch08/perturb-records-review-2026-12-19.md.
+    The claim gave the three figures a denominator the line does not state. L68 reads "The construct bearing
+    the LRRN3-203 UTR drove the greatest expression level of total BFP - ∼28% versus 16% and 18% for the
+    -204 and -201 UTRs, respectively", which names no denominator at all; the claim said "28 per cent
+    of cells expressing the reporter" and the note below asserted that reading as fact. Both are corrected:
+    the claim now says the line states no denominator, which is the only way to keep the forbidden readings
+    unavailable while a chapter can still use the figures, and the note''s sentence asserting shares of
+    a transduced population is replaced below. The order of the three figures was checked against the
+    line and is right, 16 for -204 and 18 for -201.
+
+
+    tier: isoform-specific biochemical difference measured on a reporter construct, with no organismal
     phenotype in this record. Kind 1, missing fact: the three figures are read off a reporter assay in
     a Jurkat cell line, not in the primary T cells the screen used, and the line says the construct carried
     the untranslated region upstream of a blue fluorescent protein, so what was measured is reporter expression
-    and not LRRN3 protein. Kind 2, rule for the prose, which is why the claim says cells expressing the
-    reporter: 28, 16 and 18 per cent are shares of cells in a transduced population, and the chapter must
-    not read them as fold changes in protein amount or as translation efficiency. The word efficiency
-    appears in the discussion of this document and not on this line. Kind 3, this project''s judgement:
-    a reporter in a cell line is the weakest link in the LRRN3 chain, and the chapter should say that
-    the protein itself was not quantified in the cells where the phenotype was measured. Shares its cited
-    line with PRO-435; the records quote disjoint spans and state different findings, declared on every
-    record of the group as SCHEMA.md requires. Every line this record rests on was dumped whole to a file
-    and read from the file, not from grep output or a terminal.'
+    and not LRRN3 protein. Kind 2, rule for the prose, which is why the claim says so in so many words:
+    the line gives no denominator for 28, 16 and 18 per cent, reporting them only as the expression level
+    of total BFP, so no sentence may present them as shares of cells, as fold changes in protein amount,
+    or as translation efficiency. What they are a share of is on no line read and would have to be found
+    before any sentence names one. The word efficiency appears in the discussion of this document and
+    not on this line. Kind 3, this project''s judgement: a reporter in a cell line is the weakest link
+    in the LRRN3 chain, and the chapter should say that the protein itself was not quantified in the cells
+    where the phenotype was measured. Shares its cited line with PRO-435; the records quote disjoint spans
+    and state different findings, declared on every record of the group as SCHEMA.md requires. Every line
+    this record rests on was dumped whole to a file and read from the file, not from grep output or a
+    terminal.'
 leads:
 - note: 'The mapping from each microexon combination to each protein C-terminus could not be stated from
     any single line in the corpus. Park and Nam name junctions (ex4:ex6, ex4:22bp, ex4:3bp, ex4:18bp),

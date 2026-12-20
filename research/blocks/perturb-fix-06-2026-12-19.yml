@@ -1,0 +1,198 @@
+claims:
+- id: CAN-526
+  claim: 'In MCF-7 breast cancer cells, silencing the two promoters of the estrogen receptor gene ESR1 did not have
+    the same consequence for growth: live cell imaging showed that knocking down the P2 promoter significantly slowed
+    proliferation, while knocking down P1 gave no significant change, which those authors call a minimal effect
+    on cell growth at a probability of 0.0798, and inferred copy number analysis found an increase in copy number
+    variation among cell cycle genes only in the P2 knockdown population.'
+  note: 'REVIEWED AGAINST THE SOURCE 2026-12-19, in the corrections pass on research/reviews/ch08/perturb-records-review-2026-12-19.md.
+    Two changes. The claim said the P1 arm "left growth essentially unchanged", which its own note below rules out
+    in so many words: at P = 0.0798 the P1 arm is a non-significant result and must be written as no significant
+    change, never as no change. The claim now says that, and carries the probability so the forbidden reading is
+    not available. The opening "had opposite consequences for growth" went with it, because one arm slowed proliferation
+    and the other did not reach significance, which is not an opposite pair; the genuinely opposite pair in this
+    paper is the tamoxifen result in CAN-527 and CAN-528. The claim also called P2 the downstream promoter and P1
+    the upstream one: no line read of this document says which of the two lies upstream, the word upstream occurring
+    only at L75, about a selection rule, and at L151, about regulatory changes, so both words are dropped rather
+    than anchored. The same word was dropped from SCS-399 in this pass for the same reason.
+
+
+    tier: isoform-specific perturbation with a measured phenotype. Kind 1, missing fact: the statistics are on the
+    cited line, a linear mixed model giving a probability below 1.62 times ten to the minus 10 for the P2 effect
+    and 0.0798 for the P1 effect, so the P1 arm is a non-significant result and not a measured absence of effect.
+    Kind 2, rule for the prose: the P1 arm must be written as no significant change, never as no change, and the
+    copy number result is inferred from single-cell expression by inferCNV rather than sequenced, so no sentence
+    may call it a measured change in copy number. Kind 3, this project''s judgement: a copy number change appearing
+    within the duration of a knockdown experiment is more likely to reflect what the inference tool reads out of
+    an altered expression profile than genuine chromosomal change, and the book should not repeat it as genomic
+    instability. Every line this record rests on was dumped whole to a file and read from the file, not from grep
+    output or a terminal.'
+- id: CAN-541
+  claim: 'One isoform was taken to an animal model: NSG mice given A375 melanoma together with receptor-engineered
+    T cells carrying LRRN3-203-promoting guides showed significantly delayed tumour growth, 25 per cent of that
+    group surviving long term against none of the controls, and at day 60 imaging put 55 per cent of them progression-free
+    against 33 per cent of control-guide recipients.'
+  topic: 'splice sites perturbed: an isoform-specific perturbation taken to an animal model'
+  note: 'REVIEWED AGAINST THE SOURCE 2026-12-19, in the corrections pass on research/reviews/ch08/perturb-records-review-2026-12-19.md.
+    The claim wrote the strain as "immunodeficient mice"; L74 says only "NSG mice", and the expansion, though true,
+    came from outside the document, which SCHEMA forbids. The claim now uses the document''s own term. The note
+    below said the group sizes are on no line read, which was true of the lines this record cites and is no longer
+    true of the document: the methods at L144 give n = 10 for control, n = 11 for the LRRN3-edited arm and n = 5
+    for an untreated arm, while the Extended Data Figure 10 legend at L162 says n = 10 per group. The two disagree,
+    neither makes 25 per cent a whole number of animals, and a legend may not be the sole anchor for a fact, so
+    the percentages remain the only form in which this record states the result and a later pass must settle the
+    two statements before any sentence converts one.
+
+
+    tier: isoform-specific perturbation with an organismal phenotype. Kind 1, missing fact: the group sizes are
+    on no line read, so 25 per cent against 0 per cent and 55 against 33 cannot be converted to animals, and the
+    percentages are the only form in which the result can be stated. Kind 2, rule for the prose: the T cells were
+    edited to shift splicing, not transfected with an isoform, so the sentence is about biasing a cell''s own isoform
+    ratio and not about delivering a transcript. The 55 and 33 per cent are from bioluminescence imaging at one
+    timepoint and are a different measure from the survival percentages, so they may not be put in one series. Kind
+    3, this project''s judgement: with no group sizes a difference between 55 and 33 per cent cannot be weighed,
+    and the chapter should lead on the survival figure, which carries a test. Every line this record rests on was
+    dumped whole to a file and read from the file, not from grep output or a terminal.'
+- id: CAN-532
+  claim: Ranking all the screen's perturbed genes by how far each knockdown shifted the balance between the two
+    programmes, the gene sets coming out on top were mostly splicing-related, which those authors read as indicating
+    that splicing factors themselves count among the regulators of the shift.
+  note: 'REVIEWED AGAINST THE SOURCE 2026-12-19, in the corrections pass on research/reviews/ch08/perturb-records-review-2026-12-19.md.
+    Strength upgrade against L108 removed. The line says the enrichment indicates "that splicing factors themselves
+    are important in regulating the carcinogenic activation of cancer splicing programs". The claim said splicing
+    factors are "the main regulators" of the shift, which ranks them against every other class of regulator and
+    is not what the line states; the same paper goes on to name MYC and other pathways as drivers. The claim now
+    states what the line states, and the note''s judgement that the result is close to circular is unchanged.
+
+
+    tier: enrichment analysis over an inferred score across a perturbation screen. Kind 2, rule for the prose: the
+    ranked statistic is a difference between two inferred programme activities, and the enrichment is of gene sets
+    among perturbed genes, so no sentence may say that silencing these genes changed splicing. The supporting figure
+    is supplementary and this record does not license any named gene set. Kind 3, this project''s judgement: a score
+    built from splicing factor target networks ranking splicing-related perturbations highest is close to circular,
+    and the chapter should either say so in its own voice or leave this result out. Confidence is medium for that
+    reason. Every line this record rests on was dumped whole to a file and read from the file, not from grep output
+    or a terminal.'
+- id: CAN-531
+  note: 'tier: correlation between two inferred activity scores across a perturbation screen. Kind 1, missing fact:
+    both quantities are medians of inferred splicing factor activities, not measurements, and the bound on that
+    inference is SCS-417, which a chapter using this number needs beside it. Confidence is medium for that reason.
+    Kind 2, rule for the prose: a correlation of minus 0.49 between two scores computed from the same gene expression
+    signature through overlapping networks is not evidence that one set represses the other, and the chapter must
+    not write the authors'' cross-regulation reading as a mechanism. Kind 3, this project''s judgement: the two
+    programme scores are derived from one expression vector, so they are not independent measurements and a negative
+    correlation between them can arise from the construction; no line addresses that. SHARED ANCHOR, declared 2026-12-19
+    and the one cross-file pair the shared-anchor audit found undeclared: PMC12530888 L106 is cited by this record,
+    which cites L106,L109, and by SCS-413 in research/08-singlecell-spatial.yml. This record''s quote lies entirely
+    on L109 and SCS-413''s lies on L106, so the two spans cannot overlap, and the findings differ: SCS-413 states
+    what was perturbed and measured in the reanalysed screen, this record the correlation between the two programme
+    scores across it. Declared on both sides as SCHEMA.md requires. Every line this record rests on was dumped whole
+    to a file and read from the file, not from grep output or a terminal.'
+- id: CAN-533
+  claim: 'This design perturbs isoforms rather than genes or promoters: a pooled CRISPR screen cuts at intron-exon
+    junctions so that editing destroys a splice site and pushes a gene''s output onto an alternative transcript,
+    which those authors describe as raising the alternative isoform while the canonical transcript loses out, all
+    of it in the native genomic context, and it was run alongside a matched gene-knockout arm so the two kinds of
+    perturbation could be compared directly.'
+  topic: 'splice sites perturbed: what was perturbed'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz, M. A.;
+      Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji, A. M.; karni,
+      R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L48,L78
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L48,L78
+    quote: a CRISPR editing strategy that targets splice sites to rewire isoform expression
+  confidence: high
+  note: 'REVIEWED AGAINST THE SOURCE 2026-12-19, in the corrections pass on research/reviews/ch08/perturb-records-review-2026-12-19.md.
+    ANCHOR WIDENED from L48 to L48,L78. Three load-bearing phrases of the claim are not on L48 and are on L78, as
+    this record''s own note already said while the claim stated them anyway: the cutting at intron-exon junctions,
+    the native genomic context, and the alternative isoform being raised at the canonical transcript''s expense.
+    L78 reads "pooled CRISPR-Cas9 perturbation of intron-exon junction splice sites to shift isoform ratios in their
+    endogenous genomic context" and "our platform simultaneously overexpresses selected alternative isoforms at
+    the expense of the canonical transcripts". L48 carries the splice-site targeting strategy and the matched gene-knockout
+    arm. The facts were true and the anchor was insufficient, so both lines are cited; the audit quote is unchanged
+    and still lies on L48. The claim opened "The fourth design is the one that", an ordering of this book''s that
+    no line states, and which was removed from SCS-396 and SCS-413 in this same pass; the rest of the sentence is
+    unchanged. L78 is cited by no other record.
+
+
+    tier: isoform-specific perturbation with a phenotype, at screen scale. Kind 1, missing fact: this book already
+    holds one record on this document, LR-035 in the long-read chapter, taken from L36 on the overlap between differentially
+    expressed isoforms and differentially expressed genes; no record here cites L36 and none repeats that finding.
+    Kind 1, missing fact: the description of the platform as overexpressing the alternative isoform at the expense
+    of the canonical one is on L78 of the same document, in the discussion, which this record does not cite; a chapter
+    wanting that wording as a claim needs that line. Kind 2, rule for the prose, and the reason this book needs
+    all four designs kept apart: this screen perturbs a splice site to redirect isoform usage, SCS-396 perturbs
+    a promoter, and SCS-382 and SCS-413 perturb whole genes. Writing any of them as the same experiment would lose
+    the distinction the chapter exists to make. Kind 3, this project''s judgement: the perturbation is a cut at
+    a splice site, so what it produces is whatever the cell splices in the absence of that site, and the realised
+    isoform shift has to be checked gene by gene, which CAN-539 is about. Shares its cited line with CAN-534; the
+    records quote disjoint spans and state different findings, declared on every record of the group as SCHEMA.md
+    requires. Every line this record rests on was dumped whole to a file and read from the file, not from grep output
+    or a terminal.'
+- id: CAN-543
+  claim: 'Those authors present the panel''s size as a choice rather than a limit: they say they narrowed the library
+    deliberately to 150 immune receptors, so that receptor-specific splicing could be interrogated deeply without
+    screening depth being diluted; they call the platform readily extensible to larger libraries; and they name
+    the hand design of each splicing guide as what still constrains that extension, a step they expect to ease as
+    models that predict splicing regulatory elements get better.'
+  topic: 'splice sites perturbed: the authors'' own account of the panel''s size and of what bounds extension'
+  note: 'REVIEWED AGAINST THE SOURCE 2026-12-19, in the corrections pass on research/reviews/ch08/perturb-records-review-2026-12-19.md.
+    The severity-1 defect in this record, the claim inverting the authors'' own account of why the panel is small,
+    was fixed earlier on 2026-12-19 and is not reopened here; the replacement states what L79 states. What this
+    pass changes is a second defect the fix introduced: scripts/check_claim_source_echo.py reports the replacement
+    claim reproducing two eight-word runs of L79, "remains the manual design of splicing regulatory guides" and
+    "the manual design of splicing regulatory guides which". That is the hazard of writing a correction from the
+    reviewer''s quotation of the source, and no gate in the merge path sees it. The claim is restated here with
+    the same content and no run of eight words shared with the line; the check reports zero spans on it afterwards.
+
+
+    CLAIM REPLACED 2026-12-19, after a records-against-sources review read L79 whole. The previous claim said the
+    guides have to be designed by hand, "which is why their library was a curated panel of 150 receptors rather
+    than a genome-wide one". L79 says the opposite on both halves: "we deliberately focused our SpliceSeek library
+    on a curated panel of 150 immune receptors, enabling deep interrogation of receptor specific splicing without
+    diluting screening depth", and "our platform is readily extensible to larger libraries; the primary constraint
+    remains the manual design of splicing regulatory guides". Manual guide design is named as the constraint on
+    extending the platform, not as the cause of the panel''s size, and the focus is presented as a scientific choice
+    made because genome-wide screens can overlook immune receptors. A chapter written from the old claim would have
+    told readers these authors could not scale, where they say they chose not to and could.
+
+
+    tier: practitioners'' own statement about their own design. Kind 2, rule for the prose: this is a statement
+    about guide design in 2025 and not a measurement, so it must be attributed, and the deliberate-choice half must
+    travel with the constraint half or the sentence reverts to the error above. Kind 3, this project''s judgement:
+    read beside SCS-394, where a different group names sequencing depth as the cost bound on a different kind of
+    isoform-resolved screen, this gives the chapter one real cost bound and one stated design choice, which are
+    not two constraints on the field and must not be written as a pair. The earlier version of this note called
+    them "two constraints on two designs"; pairing a real bound with an invented one is how a chapter''s conclusion
+    about scale goes wrong, and that pairing is withdrawn here.
+
+
+    The stored quote is unchanged and remains byte-exact on L79. L79 was dumped whole to a file and read from the
+    file, both by the review and by this amendment.'
+- id: CAN-534
+  topic: 'splice sites perturbed: how the library was chosen and how big it was'
+- id: CAN-535
+  topic: 'splice sites perturbed: what the phenotype was and how it was read'
+- id: CAN-536
+  topic: 'splice sites perturbed: the matched gene-knockout reference arm'
+- id: CAN-537
+  topic: 'splice sites perturbed: how many hits, out of what'
+- id: CAN-538
+  topic: 'splice sites perturbed: isoform hits that a gene knockout screen does not find'
+- id: CAN-539
+  topic: 'splice sites perturbed: what the validation could not show'
+- id: CAN-540
+  topic: 'splice sites perturbed: the replication arm'
+- id: CAN-542
+  topic: 'splice sites perturbed: the same isoform in public survival data'
