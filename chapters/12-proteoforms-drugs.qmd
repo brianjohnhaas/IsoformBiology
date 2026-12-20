@@ -4,7 +4,8 @@
 ## First draft
 Written from `research/12-proteoforms-drugs.yml` and not yet reviewed by a
 second reader, except for the BRAF section, whose records two readers checked
-against their sources. Four of its sources are FDA regulatory documents and one
+against their sources. Records written or amended since that check are not
+covered by it. Four of its sources are FDA regulatory documents and one
 is a trial registry record, cited as primary evidence for an approval and its
 trials. Six sources are abstract-only, and those carry the proteoform-scale
 estimate, the clinical frequency of CD19 escape and the alternative genetic
@@ -71,14 +72,18 @@ of charge states, so its signal-to-noise ratio falls sharply in a complex sample
 
 That ceiling is not absolute, and the exception shows what it depends on. In
 single muscle fibres dissected from rats, proteoforms above 200 kDa were
-resolved, including myosin heavy chain at about 223 kDa, well enough to classify
-each fibre by type [@melby2023singlemuscle]. The two studies differ in three ways. One
-sample was a complex human lysate and the other a single fibre from another
-species. They also ran on different instruments from different makers: a Thermo
-Q-Exactive HF for the survey that stopped at 30 kDa [@mccool2022topdown],
-against a Bruker maXis II quadrupole time-of-flight for the single fibres
-[@melby2023singlemuscle]. Which of the three sets the window is not settled by
-anything read for this book.
+resolved, including myosin heavy chain at about 223 kDa, well enough to
+classify each fibre by type [@melby2023singlemuscle]. Those myosin forms are
+not alternative forms of one gene. Rat skeletal muscle has four major ones,
+from four separate genes, of similar mass and more than 80 per cent homologous
+in sequence [@melby2023singlemuscle]. The authors give that homology as the
+reason a peptide-based workflow struggles with them [@melby2023singlemuscle].
+The two studies differ in three ways. One sample was a complex human lysate
+and the other a single fibre from another species. They also ran on different
+instruments from different makers: a Thermo Q-Exactive HF for the survey that
+stopped at 30 kDa [@mccool2022topdown], against a Bruker maXis II quadrupole
+time-of-flight for the single fibres [@melby2023singlemuscle]. Which of the
+three sets the window is not settled by anything read for this book.
 
 Depth at this resolution is bought with instrument time, and the price has been
 reported. Obtaining 13,975 proteoforms from 2,720 proteins in human Caco-2 cells
@@ -120,10 +125,9 @@ Spectral ambiguity between peptides has been bounded, and it is not the
 question. Of 969,900 tryptic peptide precursors generated in silico from the
 canonical human proteome, only 3,084, or 0.32 per cent, were predicted to be
 indistinguishable by retention time and fragmentation pattern on
-high-resolution instruments [@elhamraoui2024indistinguishable]. That proteome
-holds one representative sequence per gene, so the search space contains no
-pair of isoforms of one gene. The figure says nothing about telling two
-isoforms apart.
+high-resolution instruments [@elhamraoui2024indistinguishable]. That number
+counts one peptide against another. It says nothing about telling two isoforms
+apart.
 The specific obstacle is abundance, because the peptide that distinguishes one
 isoform from another is usually the scarce one and isoforms go unrecorded for
 want of signal [@korchak2024isprm].
@@ -441,7 +445,11 @@ highest in the patient who relapsed fastest, detectable in the non-responder,
 and absent in the one complete responder. Four patients are too few to support
 any statistical inference [@dam2026cd19exon2].
 Selection of a pre-existing minor form is the supportable description, and
-switching is not.
+switching is not. The paper making the attribution and the paper reporting
+those pre-treatment levels are not independent. The first carries three authors,
+and all three stand among the ten on the second [@barnkob2022carisoform;
+@dam2026cd19exon2]. That match is between the two author lines as this book
+reads them.
 
 The protein does not behave as the simple story implies. Expressed in
 CD19-deleted leukaemia lines, the exon-2-skipped protein stayed inside the cell
@@ -475,15 +483,17 @@ splicing event dominating. Retention of CD19 intron 2 made up about three
 fifths of the reads joining into exon 3 in the relapse sample, and it
 introduces a premature stop codon [@asnani2019intron2].
 
-Those sources are less independent than a list of citations suggests. Several
-re-sequence or re-analyse the same patients from the same centre, so the
-disagreement is partly neighbours arguing over shared samples. What survives is
-narrower than the review-level claim. A splice form can contribute to antigen
-loss, and the dominant mechanism in the deeply sequenced series read for this
-book was genetic. No study read here shows a drug inducing the splice form
-rather than enriching one already present. How often relapse follows isoform
-loss rather than loss of the whole antigen is not resolved by anything in this
-book's corpus.
+Those sources are less independent than a list of citations suggests. Six of
+the twenty-six samples in the deeply sequenced series had already been studied
+in the 2015 report [@chen2022cd19genomic; @convergence2015cd19]. That series
+names it in its references and lists the six by identifier
+[@chen2022cd19genomic]. Part of the disagreement is therefore neighbours
+arguing over shared material. What survives is narrower than the review-level
+claim. A splice form can contribute to antigen loss, and the dominant
+mechanism in the deeply sequenced series read for this book was genetic. No
+study read here shows a drug inducing the splice form rather than enriching
+one already present. How often relapse follows isoform loss rather than loss
+of the whole antigen is not resolved by anything in this book's corpus.
 
 ### CD20, the same argument with a cleaner experiment
 
@@ -539,8 +549,8 @@ second group, sharing no author with the first, found the same messages in
 twelve of thirty-eight progressing tumours [@rizos2014brafresistance]. A third
 series put the frequency lower, at six of forty-eight progressing tumours with
 matched pre-treatment RNA, and it shares eight authors with the first report
-[@shi2014acquiredresistance]. The three published counts are therefore not three
-independent cohorts [@shi2014acquiredresistance]. The
+[@shi2014acquiredresistance]. The three published counts therefore do not come
+from three independent groups [@shi2014acquiredresistance]. The
 resistance those messages carry was pinned down early. Vemurafenib inhibited the
 shorter kinase and the full-length protein at similar concentrations in vitro,
 so the drug reaches it. Blocking dimerisation restored sensitivity in cells,
@@ -552,15 +562,28 @@ profiling of the BRAF locus in the resistant clones showed no sign of a deletion
 inside the gene [@poulikakos2011braf; @genomicdeletions2024altbraf]. Patient
 tumours were never profiled that way [@poulikakos2011braf].
 
-A candidate lesion arrived four years later, and not from outside the group that
-proposed the mechanism. Of the six names on its author list, three stand on the
-report that first read the messages as splicing. That count is read from the
-author lists this book's own records hold, not from a byline in any document.
-One resistant clone differed from its parent by a C-to-G substitution fifty-one
-nucleotides upstream of the intron 8 acceptor, at a predicted branch point and
-on the mutant allele alone [@salton2015braf]. Its positive evidence was a
-minigene in which the substitution roughly doubled the shortened form
-[@salton2015braf].
+One observation came with the first description of these messages. They arose
+only from the mutant copy of the gene, with the reading frame preserved, both
+in that group's lines and in its patients [@poulikakos2011braf]. Those authors
+offered an alteration at the locus itself as the likely cause, in its sequence
+or in how it is modified, rather than a cell-wide loss of splicing accuracy
+[@poulikakos2011braf]. The second group's series saw the same restriction three
+years on. Its shorter messages carried only the mutant version of the
+altered codon, and an antibody specific to the mutant protein picked up the
+shortened product [@rizos2014brafresistance]. Full-length message in the
+matched biopsies taken before treatment usually carried both versions
+[@rizos2014brafresistance].
+
+A candidate lesion arrived four years after that first report, and not from
+outside the group that proposed the mechanism. The report carrying it has six
+names on its author line [@salton2015braf], and the first report has
+twenty-four [@poulikakos2011braf]. Three names stand on both, as this book
+reads the two lines. The clone it studied came from the 2011 report, which
+this paper cites as its source for those cells [@salton2015braf]. It differed
+from its parent by a C-to-G substitution fifty-one nucleotides upstream of the
+intron 8 acceptor, at a predicted branch point and on the mutant allele alone
+[@salton2015braf]. Its positive evidence was a minigene in which the
+substitution roughly doubled the shortened form [@salton2015braf].
 
 The measurement that could decide it came in 2024, on the same pair of lines.
 Whole-genome sequencing of the melanoma line and its resistant clone found read
@@ -568,8 +591,10 @@ depth falling away across part of two introns in the clone alone, with reads
 matching both introns at once. Amplifying that region from genomic DNA gave a
 product that read from one intron into the other [@genomicdeletions2024altbraf].
 Five vemurafenib-resistant lines, carrying four different messages between them,
-each held a deletion of its own. In each line the missing DNA covered just those
-exons its own message lacked [@genomicdeletions2024altbraf].
+each held a deletion of its own. The authors name, line by line, the deletion
+that accounts for that line's message, and summarise the set by saying that in
+every pair the missing DNA covered just the exons that message lacked
+[@genomicdeletions2024altbraf].
 
 The substitution is real, and it is not the cause. It sits in the resistant
 clone's own genome, and the group that found it there could not reproduce the
@@ -577,16 +602,22 @@ splicing change credited to it, across several cell lines and five reporter
 constructs [@genomicdeletions2024altbraf]. Branch points in that intron had
 already been mapped directly, by sequencing the looped intermediates splicing
 leaves behind. The proposed position was not among them, in the normal or the
-resistant version of the sequence [@ajiro2015brafbranchpoints]. The clone also
-carries a second change in the same intron, about four hundred bases further
-from the junction [@ajiro2015brafbranchpoints].
+resistant version of the sequence [@ajiro2015brafbranchpoints]. The material
+behind that mapping was not independent of the report it tested. Its authors
+thank two authors of that report for supplying both the parent line and the
+resistant clone, and for reading the manuscript [@ajiro2015brafbranchpoints].
+The clone also carries a second change in the same intron, about four hundred
+bases further from the junction [@ajiro2015brafbranchpoints].
 
 In patient material the evidence is thinner. A pan-cancer screen of 2,835
 metastatic samples found eight producing one of the shortened messages. Three of
 those carried the mutation the drugs target. Reads compatible with a deletion
-appeared in two of the three, a melanoma and a breast cancer, and in none of the
-other five [@genomicdeletions2024altbraf]. Those two had the deepest coverage of
-this stretch of the gene [@genomicdeletions2024altbraf]. The authors say
+appeared in two of the three, a melanoma and a breast cancer that was
+oestrogen-receptor-positive and HER2-negative, and in none of the other five
+[@genomicdeletions2024altbraf]. Those two carried unusually high coverage over
+this stretch of the gene, higher than the other samples, which the authors offer
+as the reason a deletion was readily visible only there
+[@genomicdeletions2024altbraf]. The authors say
 themselves that tumours are mixtures, and the sequencing too shallow to show a
 deletion behind every such message [@genomicdeletions2024altbraf]. An earlier
 progression biopsy had tied such a deletion to the shortened message in one
@@ -694,10 +725,11 @@ If a target is an isoform, the binding reagent has to discriminate at that
 resolution. Two approaches are being developed, and both run into the same
 circular problem.
 
-Single-domain antibodies keep full binding capacity at one-tenth the size of a
-conventional antibody [@vanfossen2025nanobodies]. The property that matters here
-is discrimination rather than affinity, since they can distinguish shapes of the
-same protein that differ only slightly [@vanfossen2025nanobodies].
+The authors of one perspective report that single-domain antibodies keep full
+binding capacity at one-tenth the size of a conventional antibody
+[@vanfossen2025nanobodies]. The property that matters here is discrimination
+rather than affinity, and the same article says they can distinguish shapes of
+the same protein that differ only slightly [@vanfossen2025nanobodies].
 
 Raising a reagent against one protein form requires having that form in quantity
 and purity first [@vanfossen2025nanobodies], so measurement and reagent
@@ -709,9 +741,10 @@ raised against a difference of three residues, and zolbetuximab is another,
 binding a difference at one protein end.
 
 Targeted degradation inherits the same blind spot in a more dangerous form. A
-degrader designed against a protein does not distinguish that protein's forms,
-so it may remove the harmless one and leave the harmful one to take over
-[@cui2026proteoformdegradation]. Stated the other way round, a drug aimed at a
+review puts the case this way. A degrader designed against a protein does not
+distinguish that protein's forms, so it may remove the harmless one and leave
+the harmful one to take over [@cui2026proteoformdegradation]. Stated the other
+way round, a drug aimed at a
 gene's canonical product may work against some of that gene's protein forms and
 not others. The consequence can be adverse effects, or a failure to achieve what
 was expected [@cui2026proteoformdegradation]. A proteoform-blind drug need not

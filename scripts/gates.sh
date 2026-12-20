@@ -39,10 +39,11 @@ run check_headings    python3 -I scripts/check_headings.py     || fails=$((fails
 run check_xrefs       python3 -I scripts/check_xrefs.py        || fails=$((fails+1))
 run check_style       python3 -I scripts/check_style.py        || fails=$((fails+1))
 run check_accounting  python3 -I scripts/check_accounting.py   || fails=$((fails+1))
+run check_twins       python3 -I scripts/check_twin_records.py || fails=$((fails+1))
 
 echo
 if [ "$fails" -eq 0 ]; then
-  echo "all 12 gates pass"
+  echo "all 13 gates pass"
 else
   echo "$fails gate(s) FAILED - do not commit"
 fi
