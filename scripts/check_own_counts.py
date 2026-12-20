@@ -88,6 +88,15 @@ def main(argv: list[str]) -> int:
         truth = {
             "cited": len(cited),
             "preprint": sum(1 for k in cited if pre[k]),
+            # NOT "no journal version exists". `journal[bk]` counts records
+            # on that bibkey NOT flagged preprint, so `preprint_only` means
+            # every record on the source was read as a preprint, and says
+            # nothing about whether a journal version exists or is held. Five
+            # of chapter 7's nineteen carry a journal name and a journal DOI
+            # and are counted here all the same. A callout reasoned from this
+            # number to "it holds no journal version at all" on 2026-12-19 and
+            # was false for those five. The name is kept because seventeen
+            # declarations use it; the meaning is here.
             "preprint_only": sum(1 for k in cited if pre[k] and not journal[k]),
             "abstract": sum(1 for k in cited
                             if "abstract_only" in access.get(k, set())),
