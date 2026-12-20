@@ -1159,6 +1159,352 @@ mapped subcellular localisation in intact tissue rather than in culture, and
 made every measurement per gene [@novoselsky2026subcellular]. Imaging does
 reach isoform resolution in tissue, as @sec-imaging records.
 
+## Perturbation screens, and what each one resolves {#sec-sc-perturb}
+
+Every measurement above finds isoform differences where they already sit. A
+perturbation asks something else: silence a thing, then see what moved. Three
+screens in this book's records do that, and no two of them perturb or read the
+same thing. One silences a gene and sequences its transcripts. A second
+silences one promoter of a gene. The third silences genes at genome scale and
+measures no transcript at all. Those are three different questions, and a
+sentence running them together is wrong about all three.
+
+### A gene silenced, its isoforms sequenced
+
+The target in the first of them was three genes, and the readout was
+transcripts. CRISPR interference went in against DDX6, GEMIN5 and GFI1B in
+K562, a human myelogenous leukaemia line [@andrews2026isoform]. Those three
+were chosen because their regulatory jobs are unalike: one in the decay of
+messenger RNA, one in RNA binding and the control of splicing, one in
+repressing transcription [@andrews2026isoform]. Each guide was aimed at its
+target's transcription start site, and five guides aimed at nothing served as
+the control arm [@andrews2026isoform]. The perturbed cells came from a single
+pool, which was then divided between two library chemistries
+[@andrews2026isoform]. Out of the 10x Genomics 5-prime half came three
+sequencing runs, Illumina, PacBio and Oxford Nanopore, while the Parse
+Biosciences Evercode half went to Illumina alone [@andrews2026isoform]. One
+pool behind four arms is what makes them comparable, and that reading is this
+book's rather than a sentence of the paper.
+
+Filtering kept only cells holding a single guide RNA, which left 574 from Parse
+and 2,491 from 10x [@andrews2026isoform]. Cells with no guide fall out of such
+a filter as well as cells that took up several. All four datasets together
+showed 20,164 genes, counted with every read in play [@andrews2026isoform].
+Against other perturbation screens this one is small, a comparison this book
+draws and the paper does not.
+
+Platforms without isoform resolution got it here from putting long reads
+through the same single-cell cDNA. The test was how many splice junctions
+carried enough coverage to be tested at all [@andrews2026isoform]. Each
+long-read arm cleared both short-read arms on that count, PacBio by the widest
+margin, and did so on shallower sequencing [@andrews2026isoform]. Parse trailed
+everything, which those authors attribute to the share of its reads landing in
+introns [@andrews2026isoform]. These are counts of testable junctions, not of
+isoforms recovered.
+
+Position along the transcript matters too, and it matters differently on each
+platform. Testable junctions in the short-read 10x arm packed in about eight
+times as densely near a transcript's 5-prime end as near its 3-prime end
+[@andrews2026isoform]. Both long-read arms carried the same lean, less steeply
+[@andrews2026isoform]. Random hexamer priming did not spare Parse, which leaned
+towards the 5-prime end as well [@andrews2026isoform]. Splitting transcripts by
+length then made the cost of that visible. The longer the transcript, the worse
+the 10x lean became, while the other three arms held steadier
+[@andrews2026isoform]. Those authors take it to mean that splicing called from
+short-read 10x data grows less complete as genes get longer
+[@andrews2026isoform].
+
+Two Nanopore flow cells, 232 million long reads in all, carry every
+isoform-level result here [@andrews2026isoform]. The second contributed 119
+million, and was run so that the splicing analysis would have power across
+three perturbations and a range of depths [@andrews2026isoform]. Taken together
+the two gave 969 calls of differential isoform usage, spread over 616 genes and
+three knockdowns [@andrews2026isoform]. Both totals cover three perturbations,
+one cell line and one sequencing arm.
+
+The three knockdowns did not move splicing by comparable amounts. Losing GEMIN5
+produced far more alternative splicing events that reached significance than
+losing DDX6 did, and exon skipping led the event types [@andrews2026isoform].
+The GFI1B arm returned too few events to be set against either of the others
+[@andrews2026isoform]. That makes it a null and not a negative, so no sentence
+here says that GFI1B leaves splicing alone. One arm of three being
+uninformative, the contrast is really between two genes, as this book reads it.
+
+How closely the isoform layer followed the expression layer turned on which
+gene had gone. GFI1B gave the tightest agreement, a correlation of 0.88
+[@andrews2026isoform]. GEMIN5 and DDX6 gave 0.57 and 0.75, with much of the
+isoform movement not tracking expression at all [@andrews2026isoform]. Some
+genes held their output steady and redistributed it across isoforms anyway
+[@andrews2026isoform]. Three coefficients from three arms of one screen will
+not rank kinds of gene.
+
+Direction separates the two knockdowns further, and not only their size. With
+GEMIN5 gone, usage shifted away from protein-coding entries and towards those
+annotated as intron-retaining or as targets of nonsense-mediated decay
+[@andrews2026isoform]. Losing DDX6 reshuffled the proportions without any such
+direction [@andrews2026isoform]. The difference between the two is one of kind,
+not only of magnitude. An ordinary expression analysis would have ranked GEMIN5
+last of the three, and it is the gene that did most to splicing. Estimating
+transcriptome-wide effect without a significance threshold, those authors put
+DDX6 at around 3,000 genes touched, and found GEMIN5 touching a great many
+genes a little each [@andrews2026isoform]. That estimate comes out of a model
+of how true effect sizes are distributed, rather than from counting genes that
+pass a test [@andrews2026isoform]. It is their explanation for one gene being
+quietest on expression and loudest on splicing [@andrews2026isoform].
+
+The sequencing bill was worked out on the arm most favourable to it. Working on
+the GEMIN5 arm alone, about 20.6 million long reads were enough to reach 80 per
+cent of the events full depth detects, with an event scored as a gene changing
+which isoform it used [@andrews2026isoform]. That number is for isoform
+fractions shifting by 0.05, and demanding only a 0.1 shift drops it to about
+12.1 million [@andrews2026isoform]. Both are costs for one perturbation, in one
+arm, in one cell line. GEMIN5 was the arm that responded most.
+
+Those authors are plain about what bounds the approach. Hundreds of
+perturbations stay expensive at the long-read throughput they had
+[@andrews2026isoform]. Flow cells that can be reused, cheaper bases and newer
+chemistries are what they expect to ease that, and they do not claim it has
+been eased [@andrews2026isoform]. They add an assessment of their field. Nearly
+all CRISPR screens to date, they say, have been analysed at the resolution of
+the gene [@andrews2026isoform]. A gene whose work is mostly
+post-transcriptional is therefore at risk of looking smaller than it is, or of
+not showing up, and GEMIN5 is their own example [@andrews2026isoform]. That
+count of the field is theirs and not this book's, which has no independent one
+to offer.
+
+### One promoter silenced inside a gene
+
+The second design puts the guides inside a promoter instead of in front of a
+gene. Working in MCF-7 breast cancer cells, a single-cell CRISPR interference
+library went after alternative promoters one at a time, across 42 candidate
+genes [@king2026isoformspecific]. Five conditions got a gene onto that list. It
+had to clear two transcripts per million in MCF-7 and keep more than a thousand
+bases between its promoters [@king2026isoformspecific]. It also had to encode a
+regulatory protein, show the chromatin mark that flags an active promoter, and
+keep its minor promoter downstream of the major one [@king2026isoformspecific].
+The 42 counts candidates admitted to the library. It is not a count of
+promoters, nor of the genes that finally produced something analysable.
+
+Every guide landed within the opening hundred bases of the promoter it was
+aimed at, four to a promoter and two to each dual-guide vector
+[@king2026isoformspecific]. The cells carried a catalytically dead Cas9 joined
+to a KRAB repressor domain [@king2026isoformspecific]. Before the screen
+proper, ESR1 was the test case: guides against its P1 promoter lowered the
+transcripts P1 produces, measured by quantitative PCR
+[@king2026isoformspecific]. Isoform-specific is those authors' label for a
+promoter-targeted knockdown. It earns the word where a gene's two promoters
+make different transcripts, which that paper shows for ESR1 and not for every
+gene in the library.
+
+Two places in the paper give the share of the library that targets nothing, and
+they disagree: the methods say 5 per cent, the results 10
+[@king2026isoformspecific]. This book prints both and settles neither. The
+results section also confines the screen to genes whose two promoters stand
+over a thousand bases apart, and names the three gene classes it drew on, which
+are transcription factors, chromatin modifiers and proteins binding RNA
+[@king2026isoformspecific].
+
+A physical premise borrowed from earlier work holds the design up. The effect
+of CRISPR interference on transcription usually stays inside roughly a thousand
+bases of the guide's binding site [@king2026isoformspecific]. Promoters further
+apart than that might therefore be switched off singly, is how those authors
+read it [@king2026isoformspecific]. So the thousand bases measures a
+repressor's reach and sets a selection rule. It is not a distance at which
+promoters stop influencing each other.
+
+How many genes a design like this could reach was then counted. A cap analysis
+atlas covering over fifty tissue types holds 9,770 protein-coding genes, and
+1,444 of them carry a second promoter beyond that thousand-base reach
+[@king2026isoformspecific]. The share is 14.8 per cent, and those authors put
+it forward as the set where targeting might work promoter by promoter instead
+of gene-wide [@king2026isoformspecific]. The denominator is the 9,770 genes in
+that atlas, and only promoters outside the repressor's reach are counted. The
+figure is therefore not a tally of genes with more than one promoter.
+
+Published Nanopore data from K562 cells supplied a count of the promoters
+actually in use, with three supporting reads the bar for calling one active,
+applied across all protein-coding genes [@king2026isoformspecific]. Set against
+published genome-wide CRISPR interference screens in that same line, apparent
+knockdown efficiency dropped off significantly as a gene's tally of active
+alternative promoters grew [@king2026isoformspecific]. Those authors put that
+down to the promoters nobody targeted continuing to supply the gene, not to
+poor guides [@king2026isoformspecific]. The relation is between genes in an
+existing dataset, so it shows no promoter causing a drop in anything.
+
+Moving the same reanalysis to transcripts gave two numbers. Where one promoter
+of a gene was repressed, 27.5 per cent of the gene's other promoters moved by
+less than 0.5 on a log2 fold-change scale against the control that targets
+nothing [@king2026isoformspecific]. Another 11.3 per cent rose past that, and
+compensation is what those authors call it [@king2026isoformspecific]. Both
+percentages are shares of untargeted promoters, and adding them gives no share
+of genes that shrug off a knockdown. Nothing in the result shows the rise to be
+caused by the repression instead of merely accompanying it.
+
+An audit in the same paper looked at two genome-wide CRISPR interference
+libraries in common use [@king2026isoformspecific]. Promoters close to the
+major one are covered well, and most of those beyond a thousand bases are not
+[@king2026isoformspecific]. Missed among them are promoters that belong to
+1,337 genes, which is 11.5 per cent of those the audit tested, and in these the
+leading promoter changes from tissue to tissue [@king2026isoformspecific]. That
+denominator is the audit's own tested set, not the 9,770 of the atlas.
+
+The screen itself read 27,063 cells in all [@king2026isoformspecific]. A median
+cell gave up 13,971 unique molecules, with 3,718 genes detected in it
+[@king2026isoformspecific]. Perturbed and non-targeting cells are both inside
+that total, so it is not a per-promoter figure. It is also an order of
+magnitude above the cell count the long-read screen retained, a comparison this
+book draws because neither paper draws it. Cells are what the cheaper readout
+buys, and isoforms are what the dearer one buys.
+
+In 35 genes the knockdown showed its aim. Transcripts starting at the promoter
+under attack dropped significantly, while those starting at the gene's other
+promoter did not [@king2026isoformspecific]. That is the evidence for promoter
+specificity at the scale of a whole screen rather than in one validated gene
+[@king2026isoformspecific]. The 35 is a denominator of its own, distinct from
+the 42 candidates and from the 31 behind the headline.
+
+Fewer genes carry the headline than entered the library. Two filters apply
+first: the knockdown had to reach the promoter it aimed at, and the gene's
+other promoter had to stay expressed [@king2026isoformspecific]. Of the 31
+genes left, 16 gave a significant difference between silencing one promoter and
+silencing the other, measured as energy distance between whole transcriptomes
+[@king2026isoformspecific]. That fraction is 51.6 per cent, the effect sizes
+are small by those authors' own account, and 6 of the 31 carry the stronger
+ones [@king2026isoformspecific]. Those filters select on the property being
+tested, which is why the percentage reads stronger than it is.
+
+One result, three denominators, three places in the paper. In the abstract the
+figure attaches to 51.6 per cent of the genes targeted
+[@king2026isoformspecific]. In the discussion it is rounded to 52 per cent of
+the transcription and chromatin factors surveyed [@king2026isoformspecific].
+The results section is the checkable version: 16 of the 31 genes that cleared
+both filters [@king2026isoformspecific].
+
+A promoter's share of its gene's expression said little about what silencing it
+would do [@king2026isoformspecific]. Usage accounted for little of the
+variation in how far the transcriptome moved, and a lightly used promoter was
+not dependably a mild one [@king2026isoformspecific]. How hard the on-target
+knockdown hit predicted nothing either [@king2026isoformspecific]. Failing to
+predict is not the same as having no correlation.
+
+Marker genes placed each cell in a cell cycle phase, and 34.38 per cent of the
+silenced promoters moved how cells were spread across those phases,
+significantly so against the control [@king2026isoformspecific]. Phase came
+from marker expression rather than from imaging or DNA content, so the
+phenotype is read out of the transcriptome itself [@king2026isoformspecific].
+Promoters are the denominator, so the figure will not become a count of genes.
+
+Those authors are candid about the readout. Sparsity and variability make
+differential expression from single-cell data something to read with care, and
+their design carries no true biological replicates [@king2026isoformspecific].
+The modest fold changes they report could be genuine movements of a regulatory
+programme rather than one promoter exerting much force
+[@king2026isoformspecific]. Every percentage this book takes from the paper
+sits under that caveat, which is why it is said once and not attached to each
+figure.
+
+A design fault shows up only with hindsight. No floor was set on expression
+when promoters were chosen for targeting [@king2026isoformspecific]. The
+library would have been better, those authors write, had each targeted promoter
+been required to account for at least 5 per cent of the expression of its gene
+[@king2026isoformspecific]. Their reason is that the promoters with the biggest
+phenotypes in the screen stood above that line [@king2026isoformspecific]. The
+figure is a proposal made afterwards, and the screen as run had no such floor.
+
+### Genes silenced, splicing inferred
+
+The biggest perturbation set of the three contains no transcript measurement.
+It is a reanalysis: 2,285 genes were silenced in RPE1, an immortalised line,
+and the published screen recorded nothing but each perturbation's change in
+gene expression [@angladagirotto2025using]. Splicing factor activity was then
+inferred from those expression changes [@angladagirotto2025using]. Beside the
+three genes of the long-read screen, 2,285 is about three orders of magnitude
+more, and the readout that pays for the scale is the one blind to transcripts.
+That trade is this book's framing and neither paper's.
+
+Those authors name the difficulty in their abstract. Perturb-seq delivers
+expression signatures for very large numbers of perturbations and resolves
+nothing at the level of an exon, which is what they say limits its use for
+analysing splicing factor activity [@angladagirotto2025using]. The limit is the
+readout's and not single-cell sequencing's, and the long-read arms described
+earlier are the counterexample.
+
+What they build on top of it predicts instead of measuring. A shallow neural
+network reads an expression signature and returns an activity estimate for each
+splicing factor [@angladagirotto2025using]. Splicing regulation can then be
+scored where no exon junction was ever sequenced [@angladagirotto2025using].
+Training used bulk RNA sequencing from 1,019 cancer cell lines
+[@angladagirotto2025using]. The activity is inferred, its definition resting on
+the target set assigned to each factor, and nothing in it measures splicing.
+The models learned from cancer lines and were then applied to a line that is
+immortalised but not cancerous, which this book reads as an extrapolation.
+
+Those target networks come out of perturbation experiments, and they do not
+cover everything. A HeLa dataset silencing 305 splicing factors added 151
+factors to the analysis, taking the total to 394 [@angladagirotto2025using].
+Their annotation lists 509, so 115 are left without any network of targets
+[@angladagirotto2025using]. The 509 comes from the annotation these authors
+adopted, not from an agreed count of how many splicing factors a human has.
+
+What the test asked was whether the substitution could point to the factor that
+had been hit. One perturbation dataset at a time was held out and the networks
+rebuilt without it [@angladagirotto2025using]. Networks built on gene
+expression matched or beat the exon-based ones at naming the held-out factor,
+with the median area under the receiver operating curve staying at 0.75 or
+above [@angladagirotto2025using]. Naming a perturbed factor is classification,
+not a measurement of splicing. One group produced both the method and the test
+it is judged by.
+
+On the quantity the paper then uses, the substitution falls short. Programme
+activity differences from the exon-based networks were not fully reproduced by
+any gene-based network [@angladagirotto2025using]. Bulk RNA sequencing came
+closest, with a Euclidean distance of 0.73 [@angladagirotto2025using]. At the
+immortalised stage the bulk gene-based estimate sat close to zero while the
+ground truth from exon-based networks was a negative value
+[@angladagirotto2025using]. Networks resting on expression cannot capture the
+quantity in full, as those authors put it plainly [@angladagirotto2025using].
+On this book's reading the unadjusted gene-based estimate gets the sign wrong
+at the stage that matters. That bound lies under everything the paper takes
+from the screen.
+
+They point to a weakness in the ground truth they use, and then show it did not
+bite. Activity read off exon inclusion may not capture everything every
+splicing factor does [@angladagirotto2025using]. SF3B1 is the example, a factor
+that mostly changes the choice of 3-prime splice site and not whether an exon
+is kept [@angladagirotto2025using]. In their data, though, the inclusion
+changes after SF3B1 knockdown were the ones that held up best across cell
+types, which they take as support for the proxy [@angladagirotto2025using].
+This caveat belongs to the exon-level ground truth, sitting one level under the
+gene-level substitution above, and the two should not be read as one.
+
+### An atlas read before anything was perturbed
+
+One dataset in this book's records sits before a screen rather than inside one.
+Three healthy donors gave CD8 T cells, sampled six times across 72 hours of
+activation [@tzaban2025rna]. PacBio read those same cells for isoform
+structure, Illumina for gene expression [@tzaban2025rna]. Both readouts
+survived on 11,495 cells, covering 8,764 genes and upwards of 15,000 distinct
+transcripts [@tzaban2025rna]. One detectable isoform was all that 4,932 of
+those genes showed, while 3,832 showed two or more [@tzaban2025rna]. The 11,495
+are cells kept with both modalities and the 8,764 are genes with a transcript
+detected, so neither counts cells sequenced. At this depth a single detectable
+isoform says something about detection rather than about the gene.
+@sec-isoform-only uses the same paper for its comparison of differentially
+expressed isoforms against differentially expressed genes.
+
+### Three designs, and what none of them reaches
+
+None of the three answers what the other two leave open. The screen that
+sequenced transcripts reached three genes [@andrews2026isoform]. The screen
+that reached 42 candidate genes perturbed promoters, leaning on a repressor
+those authors credit with about a thousand bases of reach
+[@king2026isoformspecific]. The reanalysis that reached 2,285 genes measured
+nothing at transcript level [@angladagirotto2025using]. Specificity in the
+middle case comes from guide placement rather than from what the sequencing
+resolves, which is this book's reading. On the same reading, none of the three
+perturbs isoforms in quantity and then measures isoforms. Each paper says as much
+about its own design, in the sentences above.
+
 ## Molecules lost between the cell and the library {#sec-sc-chain}
 
 Every single-cell number begins with a loss. Spike-in standards on SMART-seq
