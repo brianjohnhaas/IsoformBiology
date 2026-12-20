@@ -3,30 +3,38 @@ area: 'chapter 10 owed-records pass: method ownership already closed, then units
 researcher: ch10-owed 2026-12-19
 date: '2026-12-19'
 corpus: paperclip 0.9.18, read 2026-12-19
-note: 'Eleven new records, VAR-478 to VAR-488, and twenty-one patches, built against research/10-variants-qtl.yml
-  at md5 8d819e650dfc60ca20ffebef8fbdb6fa. Rebuild rather than merge if the base has moved. ALL TWENTY-ONE
+note: 'Twelve new records, VAR-478 to VAR-489, and twenty-three patches, built against research/10-variants-qtl.yml
+  at md5 8d819e650dfc60ca20ffebef8fbdb6fa. Rebuild rather than merge if the base has moved. ALL TWENTY-THREE
   PATCHES carry id and the changed fields only, with no source and no evidence key, so merge_blocks.py
   treats each as a patch and merges it field by field. Every patched note is the existing note copied
   verbatim by script from the base file with one paragraph appended, so verbatim containment holds. Six
-  patches also carry a changed claim, VAR-106, VAR-149, VAR-150, VAR-177, VAR-190 and VAR-194; every one
-  is an insertion or a unit correction read off a line the record already cites, no stored quote and no
-  lines field is touched anywhere in this block, and each was applied by script as a single exact substitution
-  asserted to match once. NO SOURCE BLOCK IN THIS BLOCK WAS TYPED: each of the eleven is a deep copy of
-  the source of a base record on the same doc_id, asserted field-for-field equal against every base record
-  on that document at build time. DO NOT MERGE THIS TWICE. WHICH REGISTER ROWS THIS CLOSES, from research/reviews/RECORDS-OWED.md:
-  ch10:10-16 by VAR-478, ch10:10-65 by VAR-479, ch10:10-69 by VAR-480, ch10:10-70 by VAR-481, ch10:10-42
-  by VAR-482, ch10:10-60 by VAR-483, ch10:10-34 by VAR-485, ch10:10-71 by VAR-486, ch10:10-58 by VAR-487
-  for the figure it lacked, ch10:10-25 and ch01040506:10-06 by VAR-488, ch10:10-78 by the VAR-106 patch,
-  ch10:10-29 by the VAR-149 and VAR-150 patches together, ch10:10-46 by the VAR-177 patch, and ch10:10-57
-  by the VAR-194 patch. WHICH IT REFUSES. ch10:10-33 asks for a claim naming the cohort''s two compared
-  continental groups; there are not two. PMC11291278 L19 gives 26 populations across five continental
-  groups and L58 reports the range between pairs of them, naming none, both lines dumped and read whole.
-  VAR-484 supplies what the chapter sentence needs instead and the VAR-190 patch removes the two-group
-  reading from that claim. WHICH IT LEAVES OPEN. ch01040506:10-13 is confirmed and unclosed: med_681f0a9e6da7
-  does hold two versions of its own abstract, differing on six quantities, but a meta.json field carries
-  no line label and so cannot carry an audit quote. Recorded in a lead and on the notes of VAR-147, VAR-148
-  and VAR-478, with the finding that the paper''s own results text at L25 and L26 agrees with the L1 version
-  the records use.'
+  patches also carry a changed claim, VAR-106, VAR-149, VAR-150, VAR-177, VAR-190, VAR-191 and VAR-194;
+  every one is an insertion or a unit correction read off a line the record already cites, no stored quote
+  and no lines field is touched anywhere in this block, and each was applied by script as a single exact
+  substitution asserted to match once. NO SOURCE BLOCK IN THIS BLOCK WAS TYPED: each of the twelve is
+  a deep copy of the source of a base record on the same doc_id, asserted field-for-field equal against
+  every base record on that document at build time. DO NOT MERGE THIS TWICE. WHICH REGISTER ROWS THIS
+  CLOSES, from research/reviews/RECORDS-OWED.md: ch10:10-16 by VAR-478, ch10:10-65 by VAR-479, ch10:10-69
+  by VAR-480, ch10:10-70 by VAR-481, ch10:10-42 by VAR-482, ch10:10-60 by VAR-483, ch10:10-34 by VAR-485,
+  ch10:10-71 by VAR-486, ch10:10-58 by VAR-487 for the figure it lacked, ch10:10-38 by VAR-489 for what
+  its source will support, ch10:10-25 and ch01040506:10-06 by VAR-488, ch10:10-78 by the VAR-106 patch,
+  ch10:10-29 by the VAR-149 and VAR-150 patches together, ch10:10-46 by the VAR-177 patch, ch10:10-57
+  by the VAR-194 patch, and ch10:10-32 by the VAR-191 patch as far as that paper reaches. WHICH IT REFUSES.
+  ch10:10-33 asks for a claim naming the cohort''s two compared continental groups; there are not two.
+  PMC11291278 L19 gives 26 populations across five continental groups and L58 reports the range between
+  pairs of them, naming none, both lines dumped and read whole. VAR-484 supplies what the chapter sentence
+  needs instead and the VAR-190 patch removes the two-group reading from that claim. Two further rows
+  are refused in part and closed to the limit of their sources. ch10:10-32 asks for the monocyte cohort
+  composition; PMC11875316 L61, read whole, states none, giving a numeric breakdown for peripheral blood
+  mononuclear cells alone and grouping monocytes with those and with T cells as the three MESA-only sets
+  it calls most diverse, which the VAR-191 patch now carries. ch10:10-38 asks for a claim that chromatin
+  and expression were measured in the same cells; document 45445921 is abstract-only, its whole text is
+  L1, and L1 names the macrophage system and three exposures without a word about sample identity, so
+  VAR-489 states the system and states outright that the same-cells fact is absent. WHICH IT LEAVES OPEN.
+  ch01040506:10-13 is confirmed and unclosed: med_681f0a9e6da7 does hold two versions of its own abstract,
+  differing on six quantities, but a meta.json field carries no line label and so cannot carry an audit
+  quote. Recorded in a lead and on the notes of VAR-147, VAR-148 and VAR-478, with the finding that the
+  paper''s own results text at L25 and L26 agrees with the L1 version the records use.'
 claims:
 - id: VAR-478
   claim: 'The locus unit behind that colocalisation count is not a position on a chromosome. In this analysis
@@ -532,6 +540,52 @@ claims:
     are cited by no other record: VAR-205 cites L42, VAR-206 L40, VAR-207 L39, VAR-208 L38, VAR-209 L41,
     VAR-210 L70, VAR-211 L20. LINES READ WHOLE. L1 to L5 and L183 of this document were dumped to files
     and read entire, and the nine names and the position of the last were counted off L3 itself.'
+- id: VAR-489
+  claim: 'That study mapped quantitative trait loci for two phenotypes in human macrophages, the accessibility
+    of chromatin and the level of gene expression, under three exposures: interferon gamma alone, Salmonella
+    alone, and the two together. The abstract gives that as the system and the set of conditions. It does
+    not state that the two phenotypes were assayed in the same cells, or in cells from the same donors.'
+  topic: which two phenotypes the macrophage study mapped, and in what it mapped them
+  source:
+    doc_id: '45445921'
+    title: Shared genetic effects on chromatin and gene expression indicate a role for enhancer priming
+      in immune response
+    authors: Alasoo, K.; Rodrigues, J.; Mukhopadhyay, S.; Knights, A. J.; Mann, A. L.; Kundu, K.; Hale,
+      C.; Dougan, G.; Gaffney, D. J.; HIPSCI Consortium
+    journal: Nature Genetics
+    year: 2018
+    doi: 10.1038/s41588-018-0046-7
+    bibkey: shared2018enhancerpriming
+    metadata_source: crossref
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/45445921#L1
+    quote: shared quantitative trait loci (QTLs) for chromatin accessibility and gene expression in human
+      macrophages exposed to
+  confidence: high
+  note: 'tier: an abstract''s own statement of what it measured and in what. WRITTEN 2026-12-19 by the
+    chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml, built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa).
+    It works from research/reviews/RECORDS-OWED.md: each record here exists because a sentence, a heading
+    or a table cell in chapter 10 rested on a note, a lead or nothing at all. Every register row was re-checked
+    against the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to
+    have been closed already by the pass of 2026-12-18. WHY IT EXISTS, AND WHY THE ROW IS PARTLY REFUSED.
+    Register row ch10:10-38 asks for a claim stating that the two phenotypes were measured in the same
+    cells, which is the chapter''s framing sentence at :249. This document is abstract-only, its whole
+    text is L1, and L1 was dumped and read whole: it says the loci were identified in human macrophages
+    under three named exposures and says nothing about sample identity. So the same-cells fact is not
+    available here at any strength, and the claim says so in its own words rather than leaving the absence
+    to a note. What the chapter sentence may say instead is that both phenotypes were mapped in one macrophage
+    system, which is what this claim licenses. ABSTRACT-ONLY. text_access is abstract_only and the full
+    text is not in this corpus under this doc_id, so no methods line can be opened to settle sample identity;
+    finding one would mean locating another version of this work, which this pass did not attempt. SHARED
+    ANCHOR. L1 of this document is also VAR-139''s, which is unavoidable because the document is one line.
+    The two records quote non-overlapping spans, VAR-139''s the sentence giving about 60 per cent and
+    this one''s the sentence naming the two phenotypes and the system, and they state different findings,
+    which is what research/SCHEMA.md asks of a shared line and expressly allows for an abstract-only document.
+    The declaration is appended to VAR-139. NOT CLAIMED HERE. The 60 per cent, the enhancer-priming reading
+    and the transcription factors are VAR-139''s. LINES READ WHOLE. L1 of this document, which is the
+    whole of it.'
 - id: VAR-106
   claim: Re-running the same joint likelihood test on the same 373 Geuvadis lymphoblastoid transcriptomes
     at five quantification resolutions raised the number of causal cis-expression QTLs found across 38
@@ -563,6 +617,29 @@ claims:
     which way. Whether one causal cis-expression QTL is one locus is stated on neither line and is not
     asserted. Word-diffed against the previous text: no figure lost, the figure 38 gained once where the
     claim now names the denominator a second time. No line was widened and the stored quote is unchanged.'
+- id: VAR-139
+  note: 'tier: paired chromatin accessibility and expression QTL mapping across stimulation conditions.
+    Abstract-only record. The 60 per cent has as its denominator the stimulus-specific expression QTLs
+    with a detectable chromatin effect, not all stimulus-specific expression QTLs. One name shared with
+    VAR-143 and VAR-144, Gaffney, in this record''s Crossref author field and on bio_f29672cc6d87 L2,
+    with HipSci named on each side as well. Neither side spells a first name out: doc 45445921 has no
+    byline at all, and the Jerber byline is initialised in the document itself, so what matches is a surname
+    with one initial and no identity is established. The research notes lean on this record as the bound
+    on the whole context explanation, and VAR-143 and VAR-144 are context records of exactly the kind
+    that bound is aimed at, though that file names neither of them anywhere, so setting the three against
+    each other is this project''s pairing. SHARED ANCHOR DECLARED 2026-12-19. WRITTEN 2026-12-19 by the
+    chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml, built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa).
+    It works from research/reviews/RECORDS-OWED.md: each record here exists because a sentence, a heading
+    or a table cell in chapter 10 rested on a note, a lead or nothing at all. Every register row was re-checked
+    against the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to
+    have been closed already by the pass of 2026-12-18. L1 of this document, which is the whole of this
+    abstract-only record, is now also cited by VAR-489, written in that block for register row ch10:10-38.
+    The two records quote non-overlapping spans of L1, this one the sentence giving about 60 per cent
+    and that one the sentence naming the two phenotypes and the macrophage system, and they state different
+    findings, which research/SCHEMA.md expressly allows on an abstract-only document. VAR-489 also records
+    what L1 does not support: it names the system and the three exposures and says nothing about whether
+    the two phenotypes were assayed in the same cells or in cells from the same donors, which is what
+    the chapter asserted at :249 and has been corrected to drop.'
 - id: VAR-147
   note: 'tier: context-dependent QTL mapping and colocalisation in one cohort with a newly introduced
     model. Preprint. The 197 is the number of loci added by modelling context in the same cells, which
@@ -832,6 +909,39 @@ claims:
     cohort composition the chapter sentence at :837-839 needs, and the chapter''s own the two continental
     groups compared is a prose defect repaired in the same pass. SHARED ANCHOR: L58 is also cited by VAR-484,
     whose quote is sliced from L19 and overlaps this record''s nowhere.'
+- id: VAR-191
+  claim: 'The TOPMed whole-blood splicing-QTL scan was run on an ancestrally mixed sample, in which 50.8
+    per cent of samples had at least 90 per cent of the genome attributable to European ancestry and 46.7
+    per cent were admixed, mostly across European, African and American ancestries; its lung and nasal
+    epithelial scans were far less diverse, at 87.0 and 91.1 per cent respectively above the same European
+    threshold. The three sets drawn only from the MESA cohort, its peripheral blood mononuclear cells,
+    its monocytes and its T cells, are the ones that paper calls most diverse, and it breaks only the
+    first of the three down: 31.7 per cent of those samples were at least 90 per cent European, 6.5 per
+    cent at least 90 per cent African, 5.2 per cent above 90 per cent East Asian and 56.5 per cent admixed.'
+  note: 'tier: transcriptome-wide mapping result in a named cohort. Ancestry here is genetically inferred
+    global ancestry against a reference panel, not self-reported, and the thresholds are the authors’.
+    Diversity differs sharply between tissues inside one resource, so a statement about a resource’s diversity
+    has to name the tissue. Preprint lines: the figures here were read from the medRxiv preprint PMC11875316
+    and preprint: true stays set, while source.doi, journal and year now point at the published Science
+    version, which the corpus holds as the abstract-only record 186511701. That abstract carries no splicing
+    counts, so the anchor stays on the preprint. The recorded author list is still the preprint''s and
+    journal is the schema placeholder; both need resolve_metadata.py against the new DOI. AMENDED 2026-12-19.
+    WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
+    built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
+    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
+    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
+    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
+    2026-12-18. Register row ch10:10-32 asks for a claim giving the cohort composition of the monocyte
+    tissue, because the chapter prints the monocyte sample count and this record covered three tissues
+    only. L61, the line this record already cites, was dumped and read whole. There is no monocyte composition
+    on it. What the line gives is that the three sets taken only from the MESA cohort, its peripheral
+    blood mononuclear cells, its monocytes and its T cells, are the ones it calls most diverse among the
+    six, with a breakdown for those cells alone. That much is now in the claim, so the row closes as far
+    as the source reaches and is refused as written: no claim can give a monocyte composition, because
+    this paper states none on the line that states every other tissue''s. A pure insertion gaining the
+    figures 31.7, 6.5, 5.2 and 56.5 and losing none, with no line widened and the stored quote unchanged.
+    A chapter sentence may not infer the monocyte figure from the mononuclear-cell one; they are different
+    preparations.'
 - id: VAR-194
   claim: 'Splicing QTLs acting at a distance were scarce in GTEx v8: across 49 tissues GTEx v8 found 29
     genes with a trans-splicing QTL at a 5 per cent false discovery rate applied per tissue, against 143

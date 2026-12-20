@@ -1,0 +1,180 @@
+claims:
+- id: PRO-432
+  claim: 'Having found which isoforms changed, those authors asked what the change would do to a protein''s
+    binding partners by prediction rather than by assay: for the 116 genes in which one protein-coding
+    isoform gave way to another, they predicted structures for 3,414 pairings of an isoform with a partner
+    drawn from two interaction databases, obtained 1,650 complete comparisons between a losing and a gaining
+    isoform, and scored 391 of those as substantially changed, 197 gains of predicted binding confidence
+    against 194 losses.'
+  topic: 'from transcript to protein: predicted interaction consequences of an isoform switch'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L58
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L58
+    quote: we predicted interaction confidence for 3, 414 isoform-partner pairs across 116 genes with
+      protein-coding isoform switches, yielding 1, 650 complete pairwise comparisons
+  confidence: high
+  note: 'The source prints its thousands separator with a space after the comma, so a digit check reading
+    this claim against the cited line reports the figures as absent; they are on the line, written that
+    way. tier: computational prediction of binding, with no binding measured. Kind 2, rule for the prose:
+    every number here is a count of predictions from a protein structure model, and no sentence may say
+    an interaction was gained or lost, only that the predicted interface confidence changed. The 391 has
+    1,650 as its denominator, not 3,414: the difference is pairs for which only one of the two isoforms
+    could be modelled, and both figures must appear together or the completion rate is lost. Kind 3, this
+    project''s judgement: 116 genes with a protein-coding isoform switch is a subset of the 616 genes
+    with differential isoform usage in SCS-390, and no line gives the step between them. Every line this
+    record rests on was dumped whole to a file and read from the file, not from grep output or a terminal.'
+- id: PRO-433
+  claim: 'Their worked example is AK2 after GEMIN5 knockdown, where the gene went up while isoform usage
+    moved off the canonical AK2-214 and onto AK2-206, the form missing exon 6: structure prediction put
+    the canonical isoform on the interface with AIFM1 described before, placed the shorter form on the
+    far side of AIFM1 instead, and dropped the interface confidence score from 0.59 to 0.21, with neither
+    of the other two knockdowns changing AK2 at all.'
+  topic: 'from transcript to protein: one isoform switch traced to a predicted interface'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L59
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L59
+    quote: 'AK2-206/AIFM1 modeling instead predicted binding on the opposite face of AIFM1, with interaction
+      confidence dropping sharply (ipTM: 0.59 → 0.21'
+  confidence: medium
+  note: 'tier: isoform-specific measurement of a usage shift, with the protein consequence predicted and
+    not measured. Kind 1, missing fact: the earlier description of the AK2 interface with AIFM1 is another
+    group''s result cited on this line, not a finding of this paper, and a sentence saying the prediction
+    recapitulates a known interface must attribute that interface elsewhere. Kind 2, rule for the prose:
+    0.59 and 0.21 are interface predicted template-modelling scores from a structure predictor, so no
+    sentence may call the drop a loss of binding, a loss of affinity, or a displacement that was observed.
+    The authors'' further reading, that AK2 would be displaced from the mitochondrial membrane, is a hypothesis
+    they state as one. Confidence is medium because the whole protein-level half of this record is prediction.
+    Every line this record rests on was dumped whole to a file and read from the file, not from grep output
+    or a terminal.'
+- id: PRO-434
+  claim: 'The two ESR1 promoters do not merely start transcription in different places: nanopore long-read
+    data from MCF-7 cells showed the P1 start site splicing to an alternative last exon, so the two promoters
+    give proteins that differ in the activation function-2 domain, the part of the receptor that binds
+    estrogen, coactivators and the drugs that modulate it, with P2 giving the canonical protein and P1
+    a form predicted to carry a disordered C-terminus.'
+  topic: 'from transcript to protein: a start site that changes the protein''s far end'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L137
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L137
+    quote: This results in the P1 and P2 promoters driving the production of distinct protein isoforms
+      with coding differences in the activation function-2 (AF2) domain
+  confidence: medium
+  note: 'tier: isoform-specific measurement of a transcript structure, with the protein consequence predicted
+    and not measured. Kind 1, missing fact: the coupling between the P1 start site and the alternative
+    last exon is read from nanopore data across a range of MCF-7 cells in two cited studies and shown
+    in a supplementary figure, and the domain diagram is a figure, so what this record licenses is the
+    body''s statement of the coupling and the domain, not the structure of either protein. Kind 2, rule
+    for the prose: the disordered C-terminal domain is predicted, and the chapter must say predicted;
+    nothing here measures estrogen binding, coactivator binding or drug binding by either form. Kind 3,
+    this project''s judgement: this is the record that makes the ESR1 promoter work an isoform story rather
+    than a dosage story, and it is also the only gene in that screen for which the two promoters are shown
+    to give different proteins, so the chapter may not generalise the pattern to the other 41 candidates.
+    Every line this record rests on was dumped whole to a file and read from the file, not from grep output
+    or a terminal.'
+- id: PRO-435
+  claim: 'The isoform that carried the whole result changes no amino acid: reverse transcription PCR of
+    primary human T cells found three LRRN3 transcripts, 201, 203 and 204, with 201 the most abundant,
+    and the three differ only in their 5'' untranslated regions while encoding an identical protein.'
+  topic: 'from transcript to protein: an isoform difference confined to the untranslated region'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz,
+      M. A.; Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji,
+      A. M.; karni, R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L68
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L68
+    quote: These isoforms differ in their 5′ untranslated regions (UTR) yet encode an identical protein
+  confidence: high
+  note: 'tier: isoform-specific measurement of transcript structure. Kind 1, missing fact: this book already
+    holds one record on this document, LR-035 in the long-read chapter, taken from L36 on the overlap
+    between differentially expressed isoforms and differentially expressed genes; no record here cites
+    L36 and none repeats that finding. Kind 2, rule for the prose: identical protein means identical sequence,
+    so every functional difference attributed to LRRN3-203 has to run through how much protein is made
+    and not through what the protein is; the reporter measurement of that is PRO-436. Kind 3, this project''s
+    judgement: this is the cleanest case in this group of papers of an isoform mattering without a coding
+    change, and it sits opposite PRO-434, where a promoter choice does change the protein. Shares its
+    cited line with PRO-436; the records quote disjoint spans and state different findings, declared on
+    every record of the group as SCHEMA.md requires. Every line this record rests on was dumped whole
+    to a file and read from the file, not from grep output or a terminal.'
+- id: PRO-436
+  claim: 'Put in front of a fluorescent reporter in Jurkat cells, the three LRRN3 untranslated regions
+    gave different amounts of protein: the 203 version drove the most, about 28 per cent of cells expressing
+    the reporter against 16 per cent for 204 and 18 per cent for 201, which is the measured step between
+    the isoform shift and the cell''s behaviour.'
+  topic: 'from transcript to protein: how much protein an untranslated region buys'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz,
+      M. A.; Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji,
+      A. M.; karni, R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L68
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L68
+    quote: The construct bearing the LRRN3-203 UTR drove the greatest expression level of total BFP
+  confidence: medium
+  note: 'tier: isoform-specific biochemical difference measured on a reporter construct, with no organismal
+    phenotype in this record. Kind 1, missing fact: the three figures are read off a reporter assay in
+    a Jurkat cell line, not in the primary T cells the screen used, and the line says the construct carried
+    the untranslated region upstream of a blue fluorescent protein, so what was measured is reporter expression
+    and not LRRN3 protein. Kind 2, rule for the prose, which is why the claim says cells expressing the
+    reporter: 28, 16 and 18 per cent are shares of cells in a transduced population, and the chapter must
+    not read them as fold changes in protein amount or as translation efficiency. The word efficiency
+    appears in the discussion of this document and not on this line. Kind 3, this project''s judgement:
+    a reporter in a cell line is the weakest link in the LRRN3 chain, and the chapter should say that
+    the protein itself was not quantified in the cells where the phenotype was measured. Shares its cited
+    line with PRO-435; the records quote disjoint spans and state different findings, declared on every
+    record of the group as SCHEMA.md requires. Every line this record rests on was dumped whole to a file
+    and read from the file, not from grep output or a terminal.'

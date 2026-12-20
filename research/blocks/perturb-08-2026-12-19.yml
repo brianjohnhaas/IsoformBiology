@@ -1,0 +1,1295 @@
+claims:
+- id: SCS-382
+  claim: 'The first single-cell CRISPR screen in this book''s corpus to read its readout as transcripts
+    rather than as genes silenced three genes, not three isoforms: DDX6, GEMIN5 and GFI1B were knocked
+    down by CRISPR interference in the K562 human myelogenous leukaemia line, and the three were picked
+    for unlike regulatory jobs, messenger RNA decay, RNA binding and splicing regulation, and transcriptional
+    repression.'
+  topic: 'isoform-resolved CRISPR screens: what was perturbed and in what cells'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L36
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L36
+    quote: We targeted three genes (DDX6, GEMIN5 and GFI1B) for knockdown with CRISPRi in the human myelogenous
+      leukemia K562 cell line
+  confidence: high
+  note: 'tier: gene-level perturbation in one cell line with an isoform-resolved readout. Kind 1, missing
+    facts, promoted rather than left here: the guide design and the control arm are SCS-383, the cell
+    and gene denominators SCS-384. Kind 2, rule for the prose, which is why the claim says it in so many
+    words: this experiment perturbs a gene and reads isoforms, and it must never be written as an isoform-level
+    or promoter-level perturbation, which is what SCS-396 onwards describe from a different paper. The
+    gene-level reading is the document''s own, not an inference: its title calls the thing perturbed a
+    gene. Shares its cited line with SCS-383; the records quote disjoint spans and state different findings,
+    declared on every record of the group as SCHEMA.md requires. Every line this record rests on was dumped
+    whole to a file and read from the file, not from grep output or a terminal.'
+- id: SCS-383
+  claim: 'Guides in that screen were aimed at each target gene''s transcription start site, with five
+    non-targeting guides as the control arm, and one pool of perturbed cells was then split between two
+    library chemistries: a 10x Genomics 5'' library, which was sequenced three ways, by Illumina, by PacBio
+    and by Oxford Nanopore, and a Parse Biosciences Evercode library, which was sequenced by Illumina
+    only.'
+  topic: 'isoform-resolved CRISPR screens: guides, controls and the four platform arms'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L36
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L36
+    quote: We designed guide RNAs (gRNAs) to target the transcription start sites of each gene, as well
+      as five non-targeting control (NTC) gRNAs
+  confidence: high
+  note: 'tier: design description of a platform comparison carried on one perturbation experiment. Kind
+    1, missing fact, and it is on the same line so no promotion is needed: the same line names the three
+    sequencing arms of the 10x library and the single Illumina arm of the Parse library, which is why
+    the claim can state both. Kind 3, this project''s judgement: the single-pool-split design is what
+    makes the four arms comparable at all, and no sentence of the document says so in those words, so
+    the book may say it only in its own voice. Kind 2, rule for the prose: the Parse arm has no long-read
+    counterpart, so no sentence may compare Parse against a long-read platform as though the comparison
+    had been run. Shares its cited line with SCS-382; the records quote disjoint spans and state different
+    findings, declared on every record of the group as SCHEMA.md requires. Every line this record rests
+    on was dumped whole to a file and read from the file, not from grep output or a terminal.'
+- id: SCS-384
+  claim: 'The screen is small by the standards of a perturbation screen: after quality control and after
+    discarding cells carrying more than one guide, the Parse library left 574 cells and the 10x library
+    2,491, and 20,164 genes were detected in all four of the datasets using every available read.'
+  topic: 'isoform-resolved CRISPR screens: how many cells and how many genes'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L37
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L37
+    quote: we retained 2, 491 cells from the 10x library and 574 cells from the Parse library for analysis
+  confidence: high
+  note: 'The source prints its thousands separator with a space after the comma, so a digit check reading
+    this claim against the cited line reports the figures as absent; they are on the line, written that
+    way. tier: denominators of the platform comparison. Kind 1, missing fact: the per-dataset read depths
+    are given only in a supplementary figure, which this record does not cite and the book may not. Kind
+    2, rule for the prose: 2,491 and 574 are cells, not perturbations, and the chapter must not divide
+    one by the other or by the number of guides; the guide counts are in SCS-383''s cited line and the
+    cells were not partitioned per guide in any line read. Kind 3, this project''s judgement: calling
+    the screen small is the book''s own comparison against the genome-scale screens the same document
+    cites, and the document itself says only that such work remains limited in scale, which is SCS-395.
+    Every line this record rests on was dumped whole to a file and read from the file, not from grep output
+    or a terminal.'
+- id: SCS-385
+  claim: 'Isoform resolution on a platform that has none came from sequencing the same single-cell cDNA
+    with long reads: tested by splice junction counting, both long-read arms yielded more junctions with
+    coverage enough to test than either short-read arm did, PacBio the most of all, and this held even
+    though the long-read arms were sequenced less deeply, while the Parse short-read arm yielded far fewer
+    junctions than the others because so many of its reads fall in introns.'
+  topic: 'isoform-resolved CRISPR screens: where the isoform resolution comes from'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L51
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L51
+    quote: both long-read datasets captured more testable splice junctions than either short-read method,
+      with LR-PB yielding the most overall
+  confidence: high
+  note: 'tier: method assessment of four platforms against each other on one perturbation experiment.
+    Kind 1, missing fact: the junction counts themselves are in a figure and a supplementary table that
+    this record does not cite, so the claim states the ordering the body states and no count. Kind 2,
+    rule for the prose: testable junctions are not isoforms, and no sentence may convert this ordering
+    into a count of isoforms resolved; the isoform-level counts are SCS-390. Shares its cited line with
+    SCS-386; the records quote disjoint spans and state different findings, declared on every record of
+    the group as SCHEMA.md requires. Every line this record rests on was dumped whole to a file and read
+    from the file, not from grep output or a terminal.'
+- id: SCS-386
+  claim: 'The same comparison found that where along a transcript a platform can see a splice junction
+    differs by platform: the short-read 10x arm had roughly an eightfold higher density of testable junctions
+    at the 5'' end of transcripts than at the 3'' end, the two long-read arms showed a milder version
+    of the same skew, and the Parse arm showed a 5'' skew as well despite its random hexamer priming.'
+  topic: 'isoform-resolved CRISPR screens: positional bias in what a platform can test'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L51
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L51
+    quote: SR-10x showed the strongest 5’ enrichment, with an approximately 8-fold difference in testable
+      splice junction density between the 5’ and 3’ ends of transcripts
+  confidence: high
+  note: 'tier: method assessment of four platforms on one perturbation experiment. Kind 1, missing fact:
+    the finding that the 10x 5'' skew worsens with transcript length rests on a supplementary figure,
+    cited on the same line, and is recorded here rather than claimed. Kind 2, rule for the prose: eightfold
+    is a ratio of junction densities between two ends of a transcript in one arm, not a ratio between
+    platforms, and must be written with both of its terms. Shares its cited line with SCS-385; the records
+    quote disjoint spans and state different findings, declared on every record of the group as SCHEMA.md
+    requires. Every line this record rests on was dumped whole to a file and read from the file, not from
+    grep output or a terminal.'
+- id: SCS-387
+  claim: The isoform-level results of that screen rest on 232 million Nanopore long reads over two flow
+    cells, the second of which added 119 million reads and was added specifically to give the splicing
+    analysis statistical power across three perturbations and several read depths.
+  topic: 'isoform-resolved CRISPR screens: the sequencing the isoform calls rest on'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L54
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L54
+    quote: we incorporated a second ONT flow cell, adding 119 million reads for a total of 232 million
+      ONT long-reads
+  confidence: high
+  note: 'tier: statement of the measurement the downstream isoform results were computed from. Kind 2,
+    rule for the prose: 232 million is a total over two flow cells for one Nanopore arm of one screen
+    with three perturbations, so it may not be quoted as a per-perturbation or per-platform depth; the
+    per-perturbation depth requirement is SCS-389. Shares its cited line with SCS-388 and SCS-389; the
+    records quote disjoint spans and state different findings, declared on every record of the group as
+    SCHEMA.md requires. Every line this record rests on was dumped whole to a file and read from the file,
+    not from grep output or a terminal.'
+- id: SCS-388
+  claim: 'Across the three knocked-down genes the splicing response was uneven: GEMIN5 knockdown gave
+    substantially more significant alternative splicing events than DDX6, with exon skipping the commonest
+    event type, and GFI1B knockdown gave too few events for the authors to compare it against either.'
+  topic: 'isoform-resolved CRISPR screens: what the authors say the design cannot show'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L54
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L54
+    quote: knockdown produced substantially more significant ASEs than DDX6, with exon skipping as the
+      dominant event type, while GFI1B produced too few events for meaningful comparison
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation, inside a result. Kind 2, rule for the prose:
+    GFI1B is a null arm of this screen and not a negative result about GFI1B; a sentence saying GFI1B
+    knockdown does not change splicing would invert what the line says, which is that the screen produced
+    too few events to judge. Kind 3, this project''s judgement: with three perturbations and one of them
+    uninformative, the contrast in this record rests on two genes, and the chapter may say so only in
+    its own voice. Shares its cited line with SCS-387 and SCS-389; the records quote disjoint spans and
+    state different findings, declared on every record of the group as SCHEMA.md requires. Every line
+    this record rests on was dumped whole to a file and read from the file, not from grep output or a
+    terminal.'
+- id: SCS-389
+  claim: Measured on the GEMIN5 arm alone, and scored by whether a gene changed which isoform it used,
+    reaching 80 per cent of the events detectable at full depth took about 20.6 million long reads for
+    a shift in isoform fraction of 0.05 and about 12.1 million for a shift of 0.1, which is the sequencing
+    cost of isoform resolution for a single perturbation.
+  topic: 'isoform-resolved CRISPR screens: reads needed per perturbation'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L54
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L54
+    quote: approximately 20.6 million reads were required to reach 80% saturation, while a less stringent
+      threshold of ΔIF > 0.1 required approximately 12.1 million reads
+  confidence: high
+  note: 'tier: saturation measurement by downsampling one arm of one screen. Kind 1, missing fact: the
+    paper''s own abstract rounds the 0.05 figure to about 21 million reads, so the two numbers in this
+    book''s corpus for one quantity are 20.6 million in the body and 21 million in the abstract; the body
+    figure is the one recorded. Kind 2, rule for the prose: this is per perturbation, on one gene''s arm,
+    at one effect-size threshold, in one cell line, and every sentence using it needs the threshold beside
+    it, because the two thresholds differ by a factor of about 1.7 in reads. Kind 3, this project''s judgement:
+    GEMIN5 was chosen for this estimate because it had the largest splicing response, so the figure is
+    an estimate from the most favourable arm. Shares its cited line with SCS-387 and SCS-388; the records
+    quote disjoint spans and state different findings, declared on every record of the group as SCHEMA.md
+    requires. Every line this record rests on was dumped whole to a file and read from the file, not from
+    grep output or a terminal.'
+- id: SCS-390
+  claim: Pooling both Nanopore flow cells, the screen called 969 instances of differential isoform usage
+    in 616 genes across its three gene-level knockdowns.
+  topic: 'isoform-resolved CRISPR screens: how much isoform-level change three knockdowns produced'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L55
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L55
+    quote: we identified 969 cases of differential isoform usage (DIU) within 616 genes
+  confidence: high
+  note: 'tier: count of isoform-level calls from a gene-level perturbation. Kind 2, rule for the prose:
+    969 and 616 are totals over three perturbations in one cell line from one sequencing arm, and the
+    chapter must not present either as a per-perturbation figure or divide one by the other to get events
+    per gene without saying the denominator is genes with at least one call. Shares its cited line with
+    SCS-391; the records quote disjoint spans and state different findings, declared on every record of
+    the group as SCHEMA.md requires. Every line this record rests on was dumped whole to a file and read
+    from the file, not from grep output or a terminal.'
+- id: SCS-391
+  claim: 'Whether isoform-level change tracked gene-level change depended on which gene had been silenced:
+    for GFI1B the two moved together, at a correlation of 0.88, while for GEMIN5 and DDX6 much of the
+    isoform-usage change was independent of expression change, at correlations of 0.57 and 0.75, and isoform
+    proportions moving substantially in genes whose overall expression barely changed.'
+  topic: 'isoform-resolved CRISPR screens: isoform change decoupled from expression change'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L55
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L55
+    quote: GEMIN5 and DDX6 knockdown drove extensive DIU largely independent of gene expression changes
+      (r = 0.57 and 0.75 respectively
+  confidence: high
+  note: 'tier: within-experiment comparison of two readouts on the same cells. Kind 1, missing fact: the
+    three correlations are between isoform expression change and gene expression change over the genes
+    tested in each arm, and the per-arm denominators appear on no line read. Kind 2, rule for the prose:
+    these are three correlations in three arms of one screen in one cell line, so no sentence may order
+    gene classes by them or say that correlation falls with a gene''s regulatory role; what the line supports
+    is that the three arms differ. Shares its cited line with SCS-390; the records quote disjoint spans
+    and state different findings, declared on every record of the group as SCHEMA.md requires. Every line
+    this record rests on was dumped whole to a file and read from the file, not from grep output or a
+    terminal.'
+- id: SCS-392
+  claim: Silencing GEMIN5 moved isoform usage systematically off protein-coding transcripts and onto transcripts
+    annotated as nonsense-mediated decay targets or as intron-retaining, whereas silencing DDX6 redistributed
+    isoform proportions with no systematic direction, so the two knockdowns differ in kind and not only
+    in size.
+  topic: 'isoform-resolved CRISPR screens: which way the isoform usage moved'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L57
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L57
+    quote: GEMIN5 knockdown producing a systematic shift away from protein-coding isoforms and a corresponding
+      increase in transcripts subject to nonsense-mediated decay and intron retention
+  confidence: high
+  note: 'tier: direction of an isoform-usage shift measured in one arm against another. Kind 1, missing
+    fact: the counts behind the biotype shift are in a figure and a supplementary figure this record does
+    not cite, so the claim carries the direction and no number. Kind 3, this project''s judgement: the
+    authors read the direction as consistent with GEMIN5''s part in spliceosome biogenesis, which is their
+    interpretation and must be attributed to them if the book repeats it. Every line this record rests
+    on was dumped whole to a file and read from the file, not from grep output or a terminal.'
+- id: SCS-393
+  claim: 'The gene whose knockdown reshaped splicing most was the one a conventional screen would have
+    called the weakest hit: a threshold-free estimate of transcriptome-wide effect put DDX6 knockdown
+    at roughly 3,000 genes affected and found GEMIN5 affecting many genes by small amounts each, which
+    is why of the three knockdowns GEMIN5 gave the faintest signal in an ordinary expression analysis
+    and the loudest in a splicing one.'
+  topic: 'isoform-resolved CRISPR screens: a strong splicing hit that is a weak expression hit'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L48
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L48
+    quote: revealed that GEMIN5 affected a large number of genes, but with small per-gene effects
+  confidence: high
+  note: 'The source prints its thousands separator with a space after the comma, so a digit check reading
+    this claim against the cited line reports the figures as absent; they are on the line, written that
+    way. tier: within-experiment comparison of a threshold-free expression estimate against a splicing
+    readout. Kind 1, missing fact: the roughly 3,000 figure for DDX6 is an estimate from a model of the
+    distribution of true effect sizes, not a count of genes passing a test, and the line says so; the
+    claim therefore says estimate. Kind 2, rule for the prose: the comparison is between this estimate
+    and the splicing counts in SCS-388, two different readouts, and no sentence may subtract one from
+    the other. Every line this record rests on was dumped whole to a file and read from the file, not
+    from grep output or a terminal.'
+- id: SCS-394
+  claim: 'Those authors state the bound on their own approach plainly: at the long-read throughput available
+    to them, a screen with hundreds of perturbations remains costly, and they expect reusable flow cells,
+    falling per-base cost and new library chemistries to lift it rather than claiming it has been lifted.'
+  topic: 'isoform-resolved perturbation screens: the authors'' own bound on scale'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L64
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L64
+    quote: current long-read throughput means that screens with hundreds of perturbations remain costly
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation. Kind 2, rule for the prose: this is a statement
+    about cost at the time of writing and not a measurement, so no sentence may give it a number of perturbations
+    as a ceiling; the line says hundreds and says costly, not impossible. Kind 3, this project''s judgement:
+    the expectation that the barrier is close to being overcome is those authors'' forecast and the book
+    must attribute it, not report it. Every line this record rests on was dumped whole to a file and read
+    from the file, not from grep output or a terminal.'
+- id: SCS-395
+  claim: Those authors state that the great majority of CRISPR screens run so far have been analysed at
+    gene-level resolution, and argue that this systematically underestimates or misses the effects of
+    genes whose main job is post-transcriptional, their own GEMIN5 arm being the example.
+  topic: 'isoform-resolved perturbation screens: the authors'' account of what gene-level screens miss'
+  source:
+    doc_id: bio_0d9428b274f0
+    title: Isoform-level resolution in single-cell CRISPR screens reveals hidden functional consequences
+      of gene perturbation
+    authors: Andrews, N.; Gleeson, J.; Panten, J.; Öling, S.; Lundqvist, S.; Lappalainen, T.
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.07.09.737410
+    bibkey: andrews2026isoform
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L63
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_0d9428b274f0#L63
+    quote: genes with primarily post-transcriptional functions risk having their effects underestimated
+      or missed entirely
+  confidence: medium
+  note: 'tier: practitioners'' own statement about the state of their field. Kind 2, rule for the prose:
+    this is a claim about the evidence rather than about biology, and the book may write it only as those
+    authors'' assessment with a citation, never as this book''s own count of how much isoform-resolved
+    screening exists. Confidence is medium for that reason: the line supports what those authors say,
+    and no line supports the underlying count. Kind 3, this project''s judgement: this book''s own corpus
+    search found no other isoform-resolved perturbation screen recorded in its 2,800 claim records before
+    this pass, which is a statement about this book and belongs in the book''s own voice if it is written
+    at all. Every line this record rests on was dumped whole to a file and read from the file, not from
+    grep output or a terminal.'
+- id: SCS-396
+  claim: 'The second kind of experiment perturbs the promoter and not the gene: a single-cell CRISPR interference
+    screen in the MCF-7 breast cancer line targeted individual alternative promoters of 42 candidate genes,
+    each chosen because the gene is expressed in MCF-7 above two transcripts per million, has promoters
+    more than a thousand bases apart, encodes a regulatory protein, and carries the chromatin mark of
+    an active promoter.'
+  topic: 'isoform-specific perturbation screens: what was perturbed and in what cells'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L74
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L74
+    quote: A total of 42 candidates of genes were targeted in the MCF-7 cell line
+  confidence: high
+  note: 'tier: promoter-level perturbation with a single-cell transcriptome readout. Kind 1, missing fact,
+    on the same cited line''s neighbour and promoted as SCS-397: the guide design rules and the non-targeting
+    share. Kind 2, rule for the prose, which is why the claim opens with it: 42 is a count of candidate
+    genes entering the library, not of promoters and not of the genes that produced an analysable result,
+    and the analysed denominator is 31, in SCS-408. The chapter must not put this screen and the gene-level
+    screen in SCS-382 in one series as though they perturbed the same kind of thing. Kind 3, this project''s
+    judgement: calling a promoter-targeted knockdown isoform-specific is the authors'' own term and holds
+    only where the two promoters give different transcripts, which this paper establishes for ESR1 and
+    does not establish gene by gene. Every line this record rests on was dumped whole to a file and read
+    from the file, not from grep output or a terminal.'
+- id: SCS-397
+  claim: Guides in that screen were placed in the first hundred bases of the promoter being targeted,
+    four per promoter and two per dual-guide vector, and the methods section puts non-targeting guides
+    at 5 per cent of the library.
+  topic: 'isoform-specific perturbation screens: guide placement and the control share'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L75
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L75
+    quote: Per promoter (e.g. STAT3 P1), four guides were chosen or, two per dual guide vector. non-targeting
+      sgRNAs composed 5% of the total library
+  confidence: high
+  note: 'tier: design description. Kind 1, missing fact, now a claim of its own: the paper states the
+    non-targeting share twice and the two statements disagree, 5 per cent in this methods line and 10
+    per cent in the results line cited by SCS-398. Both are recorded, neither is averaged, and SCHEMA.md''s
+    rule on conflicting sources applies inside one paper as well as between two. Kind 2, rule for the
+    prose: no sentence may give a single figure for the non-targeting share of this library; it must give
+    both or neither. Every line this record rests on was dumped whole to a file and read from the file,
+    not from grep output or a terminal.'
+- id: SCS-398
+  claim: The results section of the same paper restricts the screen to genes whose promoters lie more
+    than a thousand bases apart, names three classes of gene as the ones it drew on, transcription factors,
+    modifiers of chromatin and proteins that bind RNA, and puts the non-targeting share of the library
+    at 10 per cent, which is twice the figure its own methods section gives.
+  topic: 'isoform-specific perturbation screens: the selection rule and a disagreement over the control
+    share'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L121
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L121
+    quote: only selected genes with promoters >1000 nucleotide apart (Fig. 2B). Additionally, 10% of the
+      library was assigned to NTC sgRNAs
+  confidence: high
+  note: 'tier: design description carrying an internal inconsistency. Kind 1, missing fact: SCS-397 holds
+    the other half of the disagreement, from the methods section, and the two records exist so the chapter
+    cannot quote one figure. Kind 2, rule for the prose: the thousand-base rule is a selection criterion
+    of this screen and not a biological threshold, and no sentence may read it as the distance at which
+    promoters become independent; what the thousand bases describes is the reach of the repressor, in
+    SCS-402. Kind 3, this project''s judgement: a factor-of-two disagreement about a control arm inside
+    one paper is worth stating in the book''s own voice if the control share is used for anything. Every
+    line this record rests on was dumped whole to a file and read from the file, not from grep output
+    or a terminal.'
+- id: SCS-399
+  claim: The screen was run in MCF-7 cells made to express a catalytically dead Cas9 fused to a repressor,
+    with two guides against each promoter in one vector, and promoter-specific knockdown was first checked
+    by quantitative PCR on the estrogen receptor gene ESR1, where targeting the upstream P1 promoter cut
+    transcripts specific to P1.
+  topic: 'isoform-specific perturbation screens: how promoter specificity was first checked'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L123
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L123
+    quote: we employed a dual guide RNA strategy, targeting each promoter with two sgRNAs
+  confidence: high
+  note: 'tier: isoform-specific perturbation validated by a targeted assay before the screen. Kind 1,
+    missing fact: the quantitative PCR result itself is in a figure and a supplementary table this record
+    does not cite, so the claim states the direction the body states and no number. Kind 2, rule for the
+    prose: this is one gene checked by one assay, and the screen-wide version of the same question is
+    SCS-401, with a different denominator and a different method. Every line this record rests on was
+    dumped whole to a file and read from the file, not from grep output or a terminal.'
+- id: SCS-400
+  claim: That screen read 27,063 cells, at a median of 13,971 unique molecules and 3,718 genes detected
+    per cell, which is an order of magnitude more cells than the gene-level screen with the long-read
+    readout and a readout that resolves no isoform by itself.
+  topic: 'isoform-specific perturbation screens: how many cells and how deeply read'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L124
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L124
+    quote: Median nUMIs per cell = 13 971, Median nGene per cell = 3718) across 27 063 cells
+  confidence: high
+  note: 'tier: denominators of the screen. Kind 2, rule for the prose: the 27,063 cells carry the whole
+    library, perturbed and non-targeting together, so no sentence may present it as cells per promoter
+    or per gene; no line read gives a per-promoter cell count. Kind 3, this project''s judgement: the
+    comparison against SCS-384''s 2,491 cells is this book''s, drawn between two papers that never compare
+    themselves, and the point of it is that the cheaper readout buys cells while the dearer one buys isoforms.
+    The chapter must own that sentence rather than cite it. Shares its cited line with SCS-401; the records
+    quote disjoint spans and state different findings, declared on every record of the group as SCHEMA.md
+    requires. Every line this record rests on was dumped whole to a file and read from the file, not from
+    grep output or a terminal.'
+- id: SCS-401
+  claim: Across 35 genes of that screen, transcripts initiated at the targeted promoter fell significantly
+    while transcripts from the untargeted promoter of the same gene held up, which is how a knockdown
+    aimed at a promoter was shown to be promoter-specific at screen scale rather than gene by gene.
+  topic: 'isoform-specific perturbation screens: promoter specificity at screen scale'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L124
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L124
+    quote: a significant reduction in transcripts associated with targeted promoters while maintaining
+      expression from untargeted promoters (Fig. 2D, n = 35
+  confidence: high
+  note: 'tier: isoform-specific perturbation with a transcript-level readout of on-target and off-target
+    promoters. Kind 1, missing fact: the promoter-level quantification behind this was done on pseudobulk
+    alignment files split by knockdown, not on the single-cell counts, and the methods line that says
+    so is not cited here; a sentence calling this a single-cell measurement of promoter specificity would
+    be wrong. Kind 2, rule for the prose: the denominator is 35 genes, after filtering out transcripts
+    lowly expressed in the non-targeting background, and it is neither the 42 of SCS-396 nor the 31 of
+    SCS-408. All three denominators belong to this one screen and any table putting them side by side
+    must say what each counts. Shares its cited line with SCS-400; the records quote disjoint spans and
+    state different findings, declared on every record of the group as SCHEMA.md requires. Every line
+    this record rests on was dumped whole to a file and read from the file, not from grep output or a
+    terminal.'
+- id: SCS-402
+  claim: 'The whole design rests on one physical fact the authors take from earlier work: CRISPR interference
+    suppresses transcription only within about a thousand bases of where its guide binds, so two promoters
+    of one gene that sit further apart than that can be switched off one at a time.'
+  topic: 'isoform-specific perturbation screens: why a promoter can be targeted on its own'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L28
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L28
+    quote: The CRISPRi machinery typically influences transcription within ∼1000 nucleotides of the guide
+      RNA binding site
+  confidence: medium
+  note: 'tier: the premise of the method, cited by these authors to another group. Kind 2, rule for the
+    prose: this line cites reference 14 for the thousand-base figure, so it is not this paper''s measurement
+    and must not be written as one. Confidence is medium for that reason. Kind 3, this project''s judgement:
+    the figure is approximate in the source, which writes it with a tilde, so the chapter should write
+    about a thousand bases and not 1,000. Every line this record rests on was dumped whole to a file and
+    read from the file, not from grep output or a terminal.'
+- id: SCS-403
+  claim: Counted from cap analysis of gene expression across more than fifty tissue types, 1,444 of 9,770
+    human protein-coding genes, or 14.8 per cent, carry an alternative promoter more than a thousand bases
+    from the gene's major promoter, which is the set of genes a promoter-specific screen can reach.
+  topic: 'isoform-specific perturbation screens: how many genes the approach can reach'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L112
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L112
+    quote: 14.8% (1444/9770) of human protein-coding genes have alternative promoters >1000 nucleotides
+      from the major promoter
+  confidence: high
+  note: 'tier: reanalysis of a published promoter atlas to bound a method''s scope. Kind 2, rule for the
+    prose: the denominator is 9,770 genes measured in that atlas, not all human protein-coding genes,
+    and the figure counts only promoters beyond the repressor''s reach, so it is not a count of genes
+    with alternative promoters. The paper''s own abstract says over 60 per cent of human genes have multiple
+    promoters, a different quantity with a different denominator, and the chapter may not put 14.8 and
+    60 in one sentence without naming both. Every line this record rests on was dumped whole to a file
+    and read from the file, not from grep output or a terminal.'
+- id: SCS-404
+  claim: To count how many promoters of a gene are actually in use, those authors went to published Nanopore
+    long-read data from K562 cells and called a promoter active where at least three reads supported it,
+    doing this for every protein-coding gene.
+  topic: 'isoform-specific perturbation screens: how active promoters were counted'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L113
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L113
+    quote: Using long-read Nanopore sequencing data from K562 cells [40], we quantified actively expressed
+      promoters (> 3 supporting reads) for all protein-coding genes
+  confidence: high
+  note: 'tier: method description for a reanalysis of published data. Kind 2, rule for the prose: three
+    reads is a threshold on a reanalysis of someone else''s K562 data, not a measurement in the MCF-7
+    screen, and the chapter must keep the two cell lines apart; this count is the independent variable
+    of SCS-405, which is about K562 as well. Shares its cited line with SCS-405; the records quote disjoint
+    spans and state different findings, declared on every record of the group as SCHEMA.md requires. Every
+    line this record rests on was dumped whole to a file and read from the file, not from grep output
+    or a terminal.'
+- id: SCS-405
+  claim: In published genome-wide CRISPR interference screens of K562 cells, the measured knockdown of
+    a gene fell as the number of its actively expressed alternative promoters rose, a significant inverse
+    relationship, which those authors read as the untargeted promoters keeping the gene expressed rather
+    than as the guides working badly.
+  topic: 'isoform-specific perturbation screens: why multi-promoter genes look like weak knockdowns'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L113
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L113
+    quote: inverse correlation between gene knockdown efficiency [4] and the number of alternative promoters
+      expressed per gene
+  confidence: high
+  note: 'tier: reanalysis of published screen data against a promoter count from published long reads.
+    Kind 1, missing fact: the test is a Mann-Whitney comparison with a probability below 5.58 times ten
+    to the minus 37, which the claim leaves out because the exponent alone would invite being read as
+    an effect size; the figure is on the cited line for anyone checking. Kind 2, rule for the prose: this
+    is a correlation across genes in a published dataset, so no sentence may say that targeting one promoter
+    caused a measured drop in apparent efficiency; the direct test is SCS-406. Kind 3, this project''s
+    judgement: the reading that apparent efficiency understates real repression is the authors'', and
+    it is supported by SCS-406 rather than by this line. Shares its cited line with SCS-404; the records
+    quote disjoint spans and state different findings, declared on every record of the group as SCHEMA.md
+    requires. Every line this record rests on was dumped whole to a file and read from the file, not from
+    grep output or a terminal.'
+- id: SCS-406
+  claim: 'Looking at transcripts rather than at genes in those published screens showed two things at
+    once: 27.5 per cent of untargeted promoters kept their expression within a log2 fold change of 0.5
+    of the non-targeting control while their gene''s other promoter was repressed, and a further 11.3
+    per cent went up by more than that, which the authors call compensation.'
+  topic: 'isoform-specific perturbation screens: compensation by the untargeted promoter'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L116
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L116
+    quote: 27.5% of untargeted promoters maintained stable expression (logFC < 0.5, relative to NTC cells)
+  confidence: high
+  note: 'tier: transcript-level reanalysis of published perturbation data. Kind 2, rule for the prose:
+    both percentages have untargeted promoters as their denominator, not genes and not promoters in general,
+    and the 27.5 and the 11.3 do not sum to a share of genes that resist knockdown. Kind 3, this project''s
+    judgement: calling the 11.3 per cent compensation is the authors'' interpretation of a direction of
+    change in a reanalysis, and nothing in the line shows the increase is a response to the repression
+    rather than something that accompanies it. Every line this record rests on was dumped whole to a file
+    and read from the file, not from grep output or a terminal.'
+- id: SCS-407
+  claim: Two widely used genome-wide CRISPR interference libraries were found to target proximal alternative
+    promoters well and to miss most alternative promoters sitting more than a thousand bases from the
+    major one, including the alternative promoters of 1,337 genes, 11.5 per cent of those tested, in which
+    which promoter dominates switches between tissues.
+  topic: 'isoform-specific perturbation screens: what existing libraries do not target'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L119
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L119
+    quote: they failed to target most alternative promoters separated by >1000 nucleotides
+  confidence: high
+  note: 'tier: audit of two published guide libraries against a promoter atlas. Kind 1, missing fact:
+    the two libraries are named on this line and the claim does not name them, because naming them would
+    put this book in the position of grading named tools on one group''s audit; anyone checking the claim
+    has them on the cited line. Kind 2, rule for the prose: 11.5 per cent and 1,337 share a denominator
+    of genes tested in this audit, which is not the 9,770 of SCS-403, and the two figures may not be put
+    in one series. This is a claim about the evidence rather than about biology, so the book writes it
+    as those authors'' audit with a citation. Every line this record rests on was dumped whole to a file
+    and read from the file, not from grep output or a terminal.'
+- id: SCS-408
+  claim: 'The screen''s headline result rests on fewer genes than the library started with: among the
+    genes where knockdown hit its target promoter and the other promoter kept being expressed, 16 of 31,
+    or 51.6 per cent, showed a significant difference between knocking down one promoter and the other
+    when whole transcriptomes were compared by energy distance, and the authors call the effect sizes
+    small, with 6 of 31 showing stronger effects.'
+  topic: 'isoform-specific perturbation screens: how often two promoters of a gene do different things'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L126
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L126
+    quote: 51.6% (16/31) of genes with alternative promoters showed significant differences, albeit with
+      small effect size
+  confidence: high
+  note: 'tier: isoform-specific perturbation with a transcriptome-wide readout, effect sizes small by
+    the authors'' own account. Kind 1, missing fact: the paper states this result with three different
+    denominators in three places. The abstract calls it 51.6 per cent of targeted genes, the discussion
+    calls it 52 per cent of surveyed transcription and chromatin factors, and this results line gives
+    16 of 31 genes that passed two filters, namely that the knockdown reached its own promoter and that
+    the gene''s other promoter kept being expressed. The 31 is the one a reader can check, and the claim
+    states it. Kind 2, rule for the prose: the chapter must not write 51.6 per cent of genes with alternative
+    promoters, nor of the 42 targeted genes, and must not drop the authors'' own qualification that the
+    effects are small. Kind 3, this project''s judgement: those two filters condition the result on the
+    very thing the claim is about, and a chapter that quotes the percentage without them overstates it.
+    Every line this record rests on was dumped whole to a file and read from the file, not from grep output
+    or a terminal.'
+- id: SCS-409
+  claim: 'How much of a gene''s expression a promoter accounts for did not predict how much the transcriptome
+    moved when that promoter was silenced: across their comparisons, promoter usage explained little of
+    the variance in downstream effect, weakly used promoters did not reliably give weaker outcomes, and
+    the size of the on-target knockdown did not predict it either.'
+  topic: 'isoform-specific perturbation screens: a minor promoter is not a minor effect'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L127
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L127
+    quote: promoter usage explained only a minimal proportion of the variance in downstream effects, and
+      weakly used promoters did not consistently produce weaker perturbation outcomes
+  confidence: high
+  note: 'tier: within-screen correlation between a baseline measurement and a perturbation outcome. Kind
+    1, missing fact: the correlations are reported only in a supplementary figure, cited on this line,
+    with values of -0.16 and 0.38 for energy distance and -0.14 and 0.41 for the count of differentially
+    expressed genes; the claim states the direction and not these numbers because two of the four have
+    the opposite sign to the other two. Kind 2, rule for the prose: no sentence may say promoter usage
+    is uncorrelated with effect, because two of the four reported coefficients are positive and moderate;
+    what the line supports is that usage does not predict outcome. Every line this record rests on was
+    dumped whole to a file and read from the file, not from grep output or a terminal.'
+- id: SCS-410
+  claim: Scoring every cell for cell cycle phase from marker genes, 34.38 per cent of the alternative
+    promoters knocked down in that screen shifted the distribution of cells across phases significantly
+    against the non-targeting control, which is a phenotype read out of the same single-cell transcriptomes
+    rather than from a separate assay.
+  topic: 'isoform-specific perturbation screens: a phenotype read from the transcriptome'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L133
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L133
+    quote: 34.38% of alternative promoters significantly altered cell cycle state distributions compared
+      to controls (Fig. 3B, P <.05, two-sided Welch’s t-test, Benjamini–Hochberg FDR
+  confidence: high
+  note: 'tier: isoform-specific perturbation with a phenotype inferred from expression markers. Kind 1,
+    missing fact: the denominator is promoters, not genes, and the number of promoters in the analysed
+    set appears on no line read, so 34.38 per cent cannot be converted to a count. Kind 2, rule for the
+    prose: cell cycle phase here is assigned by scoring marker gene expression in each cell, not measured
+    by imaging or by DNA content, so the chapter must not call it a measured proliferation phenotype;
+    the one measured proliferation result in this paper is CAN-526. Every line this record rests on was
+    dumped whole to a file and read from the file, not from grep output or a terminal.'
+- id: SCS-411
+  claim: 'Those authors state the weakness of their own readout: differential expression from single-cell
+    data has to be read cautiously because the data are sparse and variable and because the design has
+    no true biological replicates, and they say the small fold changes they report may be real shifts
+    in regulatory programmes rather than strong effects of any one promoter.'
+  topic: 'isoform-specific perturbation screens: what the authors say their design cannot show'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L145
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L145
+    quote: differential expression in single-cell data must be interpreted cautiously due to the inherent
+      sparsity, variability, and lack of true biological replicates
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation. Kind 2, rule for the prose: this is the
+    authors'' caveat on their own screen and must be attributed, and it is the reason no sentence may
+    upgrade SCS-408''s 51.6 per cent into a claim that half of alternative promoter pairs have distinct
+    functions. Kind 3, this project''s judgement: the absence of true biological replicates bears on every
+    percentage recorded from this paper, and the chapter is better served by stating it once in its own
+    voice than by hedging each figure. Every line this record rests on was dumped whole to a file and
+    read from the file, not from grep output or a terminal.'
+- id: SCS-412
+  claim: 'Those authors also name a design fault in hindsight: they set no minimum expression level when
+    choosing which promoters to target, and say that requiring a promoter to carry at least 5 per cent
+    of its gene''s expression would have been the better rule, because the promoters that produced a phenotype
+    in their screen were all above that level.'
+  topic: 'isoform-specific perturbation screens: the selection rule the authors would now change'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L155
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L155
+    quote: An important limitation of our work is that we did not impose a minimum expression cutoff during
+      guide design
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation. Kind 1, missing fact: the observation that
+    the phenotypically active promoters carried at least 5 per cent of gene expression is stated in the
+    results as well, on a line this record does not cite, so a chapter wanting it as a result rather than
+    as a regret needs that line. Kind 2, rule for the prose: the 5 per cent is a threshold those authors
+    propose after the fact, not one the screen applied, and no sentence may describe the screen as having
+    used it. Every line this record rests on was dumped whole to a file and read from the file, not from
+    grep output or a terminal.'
+- id: SCS-413
+  claim: 'The third kind of experiment perturbs genes at genome scale and never measures an isoform at
+    all: this study is a reanalysis of a published Perturb-seq screen that silenced 2,285 genes in the
+    immortalised retinal pigment epithelium line RPE1 and measured only gene expression change per perturbation,
+    from which the authors then inferred splicing factor activity.'
+  topic: 'inferred splicing readouts: what was perturbed and what was measured'
+  source:
+    doc_id: PMC12530888
+    title: Using single-cell perturbation screens to decode the regulatory architecture of splicing factor
+      programs
+    authors: Anglada-Girotto, M.; Miravet-Verde, S.; Serrano, L.
+    journal: Nucleic Acids Research
+    year: 2025
+    doi: 10.1093/nar/gkaf855
+    bibkey: angladagirotto2025using
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L106
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12530888#L106
+    quote: CRISPR silencing of 2285 genes in RPE1 cells, an immortalized cell line
+  confidence: high
+  note: 'tier: reanalysis of a published gene-level perturbation screen with an inferred splicing readout.
+    Kind 1, missing fact, promoted as SCS-414: that Perturb-seq has no exon-level resolution is these
+    authors'' own statement in their abstract. Kind 2, rule for the prose, and the reason the claim leads
+    with it: nothing isoform-level was measured in this screen, so the chapter must never place it beside
+    SCS-382''s long-read screen as a second isoform-resolved screen. What it is, is the largest perturbation
+    set in this group of papers and the one furthest from an isoform measurement, and that trade is the
+    point. Kind 3, this project''s judgement: 2,285 against the three genes of SCS-382 is roughly three
+    orders of magnitude, and the readout that buys the scale is the one that cannot see a transcript.
+    Every line this record rests on was dumped whole to a file and read from the file, not from grep output
+    or a terminal.'
+- id: SCS-414
+  claim: 'Those authors put the problem in their own abstract: Perturb-seq measures gene expression signatures
+    for very many perturbations at once and has no exon-level resolution, which is what limits its use
+    for anything that depends on splicing.'
+  topic: 'inferred splicing readouts: the authors'' statement that the platform has no exon resolution'
+  source:
+    doc_id: PMC12530888
+    title: Using single-cell perturbation screens to decode the regulatory architecture of splicing factor
+      programs
+    authors: Anglada-Girotto, M.; Miravet-Verde, S.; Serrano, L.
+    journal: Nucleic Acids Research
+    year: 2025
+    doi: 10.1093/nar/gkaf855
+    bibkey: angladagirotto2025using
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L9
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12530888#L9
+    quote: Perturb-seq, which combines CRISPR-based perturbations with single-cell RNA sequencing, enables
+      high-throughput measurement of perturbed gene expression signatures but lacks exon-level resolution
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation of the platform they use. Kind 1, missing
+    fact, promoted as SCS-415: the workaround they build on top of that limitation. Kind 2, rule for the
+    prose: this is a statement about the standard Perturb-seq readout, not about single-cell sequencing
+    in general, and the long-read screen in SCS-385 is the counterexample that shows the limit belongs
+    to the readout and not to the perturbation method. Shares its cited line with SCS-415; the records
+    quote disjoint spans and state different findings, declared on every record of the group as SCHEMA.md
+    requires. Every line this record rests on was dumped whole to a file and read from the file, not from
+    grep output or a terminal.'
+- id: SCS-415
+  claim: 'Their workaround is to predict rather than to measure: shallow neural networks take a gene expression
+    signature and return an estimate of each splicing factor''s activity, so splicing regulation can be
+    scored in a screen that never sequenced an exon junction, and the models were trained on bulk RNA
+    sequencing of 1,019 cancer cell lines.'
+  topic: 'inferred splicing readouts: estimating splicing factor activity from gene expression'
+  source:
+    doc_id: PMC12530888
+    title: Using single-cell perturbation screens to decode the regulatory architecture of splicing factor
+      programs
+    authors: Anglada-Girotto, M.; Miravet-Verde, S.; Serrano, L.
+    journal: Nucleic Acids Research
+    year: 2025
+    doi: 10.1093/nar/gkaf855
+    bibkey: angladagirotto2025using
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L9,L53
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12530888#L9,L53
+    quote: shallow artificial neural networks can estimate splicing factor activity from gene expression
+      signatures, bypassing the need for exon-level data
+  confidence: high
+  note: 'tier: method that substitutes a prediction for a measurement. Kind 1, missing fact, and the reason
+    this record cites two lines: the training set of 1,019 cancer cell lines is stated only in the methods,
+    at L53, while the quote and the rest of the claim come from the abstract at L9. The two spans do not
+    overlap and the figure would otherwise sit in a claim with no anchor. Kind 2, rule for the prose:
+    splicing factor activity here is an inferred quantity, defined by a network of a factor''s targets,
+    and the chapter must never write it as a measurement of splicing, of exon inclusion, or of a splicing
+    factor''s protein level. Kind 3, this project''s judgement: a model trained on cancer cell lines and
+    applied to an immortalised non-cancer line is an extrapolation, and the authors'' own benchmark in
+    SCS-417 is where its cost shows. Shares its cited line with SCS-414; the records quote disjoint spans
+    and state different findings, declared on every record of the group as SCHEMA.md requires. Every line
+    this record rests on was dumped whole to a file and read from the file, not from grep output or a
+    terminal.'
+- id: SCS-416
+  claim: 'The test they set the substitution was whether it could name the factor that had been perturbed:
+    holding out one splicing factor perturbation dataset at a time and rebuilding the networks without
+    it, the gene-expression-based networks identified the perturbed factor as well as the exon-based ones
+    or better, at a median area under the receiver operating curve of at least 0.75.'
+  topic: 'inferred splicing readouts: how the substitution was benchmarked'
+  source:
+    doc_id: PMC12530888
+    title: Using single-cell perturbation screens to decode the regulatory architecture of splicing factor
+      programs
+    authors: Anglada-Girotto, M.; Miravet-Verde, S.; Serrano, L.
+    journal: Nucleic Acids Research
+    year: 2025
+    doi: 10.1093/nar/gkaf855
+    bibkey: angladagirotto2025using
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L98
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12530888#L98
+    quote: gene-based networks performed similarly to, or better than, exon-based networks in this classification
+      task, with a median ROC AUC
+  confidence: high
+  note: 'tier: method assessment against a held-out perturbation as ground truth. Kind 1, missing fact:
+    the per-network results are in supplementary figures this record does not cite, so 0.75 is recorded
+    as the median floor the body states and not as any one network''s score. Kind 2, rule for the prose:
+    identifying which factor was perturbed is a classification task, not a measurement of splicing, so
+    a sentence saying the method recovers splicing changes at this accuracy would overstate it; what it
+    recovers is the identity of the perturbed factor. Kind 3, this project''s judgement: the benchmark
+    and the method are the same group''s, which is the pattern this book''s reviews flag as a benchmark
+    presented as an outside verdict. Every line this record rests on was dumped whole to a file and read
+    from the file, not from grep output or a terminal.'
+- id: SCS-417
+  claim: 'On the quantity the paper actually goes on to use, the substitution does not hold: no gene-expression-based
+    network reproduced the programme activity differences that exon-based networks give, the closest coming
+    within a Euclidean distance of 0.73, and at the immortalised stage the gene-based estimate sat near
+    zero where the exon-based ground truth was negative, so those authors state plainly that networks
+    built on gene expression do not fully capture the quantity.'
+  topic: 'inferred splicing readouts: what the authors say the substitution cannot do'
+  source:
+    doc_id: PMC12530888
+    title: Using single-cell perturbation screens to decode the regulatory architecture of splicing factor
+      programs
+    authors: Anglada-Girotto, M.; Miravet-Verde, S.; Serrano, L.
+    journal: Nucleic Acids Research
+    year: 2025
+    doi: 10.1093/nar/gkaf855
+    bibkey: angladagirotto2025using
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L99
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12530888#L99
+    quote: none of the gene-based networks fully recapitulated the exon-based program activity differences
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation, quantified against their own ground truth.
+    Kind 1, missing fact: the comparison is shown in a figure cited on this line, and the exon-based estimate
+    is the paper''s own ground truth, which the same line says. Kind 2, rule for the prose: this record
+    is the one that bounds every result the paper draws from the screen, so any chapter sentence using
+    the screen''s findings is owed this one beside it. A Euclidean distance of 0.73 has no interpretation
+    without the vectors it is between, so no sentence may present it as a goodness of fit or convert it
+    to a percentage. Kind 3, this project''s judgement: the shallow network stage was added to close exactly
+    this gap, and whether it closes it is not settled on any line read; the honest statement is that the
+    unadjusted gene-based estimate misses the sign of the quantity at the stage of interest. Every line
+    this record rests on was dumped whole to a file and read from the file, not from grep output or a
+    terminal.'
+- id: SCS-418
+  claim: 'The target networks that define splicing factor activity were built from perturbation experiments,
+    and their coverage is partial: adding a HeLa dataset in which 305 splicing factors had been silenced
+    brought 151 more factors into the analysis for a total of 394, leaving 115 with no network of targets
+    at all out of the 509 splicing factors their annotation lists.'
+  topic: 'inferred splicing readouts: how many splicing factors the method can score'
+  source:
+    doc_id: PMC12530888
+    title: Using single-cell perturbation screens to decode the regulatory architecture of splicing factor
+      programs
+    authors: Anglada-Girotto, M.; Miravet-Verde, S.; Serrano, L.
+    journal: Nucleic Acids Research
+    year: 2025
+    doi: 10.1093/nar/gkaf855
+    bibkey: angladagirotto2025using
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L93
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12530888#L93
+    quote: HeLa cells were transcriptomically profiled after silencing 305 splicing factors
+  confidence: high
+  note: 'tier: coverage bound of a method''s reference data. Kind 2, rule for the prose: 394 and 115 sum
+    to 509, so the chapter may state either as a share of annotated human splicing factors, but 305 is
+    the number silenced in one contributing experiment and is not part of that sum; a sentence putting
+    305 and 394 in one series would double-count. Kind 3, this project''s judgement: 509 is the annotation
+    these authors work from and not a settled census of human splicing factors, and the chapter should
+    attribute it. Every line this record rests on was dumped whole to a file and read from the file, not
+    from grep output or a terminal.'
+- id: SCS-419
+  claim: 'Those authors name the hole in their own ground truth: exon inclusion signatures may not capture
+    every splicing factor''s activity, and they give SF3B1, which mainly shifts which 3'' splice site
+    is used rather than whether an exon is included, as the case where an inclusion-based readout would
+    look in the wrong place.'
+  topic: 'inferred splicing readouts: what an exon inclusion readout cannot see'
+  source:
+    doc_id: PMC12530888
+    title: Using single-cell perturbation screens to decode the regulatory architecture of splicing factor
+      programs
+    authors: Anglada-Girotto, M.; Miravet-Verde, S.; Serrano, L.
+    journal: Nucleic Acids Research
+    year: 2025
+    doi: 10.1093/nar/gkaf855
+    bibkey: angladagirotto2025using
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L143
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12530888#L143
+    quote: exon inclusion signatures may not fully capture the activity of all splicing factors. For example,
+      SF3B1 predominantly regulates alternative 3′ splice site usage
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation. Kind 1, missing fact: the same line reports
+    that SF3B1 knockdown nonetheless gave the most reproducible exon inclusion changes across cell types,
+    which the authors read as support for the proxy and which a chapter using this record must not omit;
+    it rests on a supplementary figure. The same line also says the programmes were defined across solid
+    tumours only, with haematological malignancies deliberately excluded for want of a healthy counterpart
+    tissue. Kind 2, rule for the prose: this limitation is about the exon-level ground truth, one layer
+    below the gene-level substitution in SCS-417, and the two must not be run together as one caveat.
+    Every line this record rests on was dumped whole to a file and read from the file, not from grep output
+    or a terminal.'
+- id: SCS-420
+  claim: 'The atlas the screen was designed from paired two sequencing chemistries on the same cells:
+    three healthy donors each supplied CD8 T cells, which were sampled at six points across 72 hours of
+    activation and read both by PacBio long reads for isoform structure and by Illumina short reads for
+    gene expression, leaving 11,495 cells with both kinds of data, over 15,000 distinct transcripts and
+    8,764 genes, of which 4,932 showed only one detectable isoform and 3,832 showed two or more.'
+  topic: 'single-cell isoform atlases: the measurement a perturbation screen was designed from'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz,
+      M. A.; Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji,
+      A. M.; karni, R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L30
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L30
+    quote: we retained 11,495 cells with both gene-expression and long-read isoform data, identifying
+      over 15,000 unique transcripts across 8,764 genes
+  confidence: high
+  note: 'tier: single-cell isoform measurement across an activation time course. Kind 1, missing fact:
+    this book already holds one record on this document, LR-035 in the long-read chapter, taken from L36
+    on the overlap between differentially expressed isoforms and differentially expressed genes; no record
+    here cites L36 and none repeats that finding. Kind 2, rule for the prose: 11,495 is cells retained
+    with both modalities and 8,764 is genes with a detected transcript, so neither is a count of cells
+    sequenced or of genes in the genome; 4,932 and 3,832 sum to 8,764 and the chapter may state the split
+    only with that denominator named. Kind 3, this project''s judgement: a single detectable isoform in
+    this dataset is a statement about detection depth, not about the gene, and the chapter should not
+    read 4,932 as single-isoform genes. Every line this record rests on was dumped whole to a file and
+    read from the file, not from grep output or a terminal.'
+leads:
+- note: 'bio_34869dff6d61 L78 names three earlier approaches to perturbing an isoform rather than a gene,
+    each with a citation: dCas13d scanning of splice-regulatory sites attributed to Recinos et al., exon
+    deletion screens identifying essential exons attributed to Xiao et al., and isoform-specific knockdown
+    that lowers one transcript without raising the alternative, attributed to Schertzer et al. None of
+    the three is recorded anywhere in this book and none was searched for in this pass.'
+  why: each is a different way of perturbing an isoform, and the chapter needs the comparison the four
+    papers recorded here cannot give it on their own
+- note: The Perturb-seq screens that paper PMC12530888 reanalyses and that paper PMC12926921 mines for
+    knockdown efficiency are both attributed to Replogle et al., covering 2,285 genes in RPE1 cells and
+    a genome-wide screen in K562. This book holds no record on that primary. It was not looked up in this
+    pass.
+  why: three of the four papers recorded here depend on it, and a chapter that cites them all without
+    the primary cites one dataset three times
+- note: The number of splice-site guides in the SpliceSeek library, and the group sizes of the mouse experiment,
+    are in supplementary tables 4 and 5 and in figure panels of bio_34869dff6d61. Neither is on any body
+    line read in this pass, so CAN-534 states 150 genes rather than a guide count and CAN-541 states percentages
+    with no animals behind them.
+  why: without a guide count the screen's size cannot be compared against the other three designs, and
+    without group sizes the 55 against 33 per cent cannot be weighed
+- note: No per-promoter or per-guide cell count appears on any body line read of PMC12926921, so SCS-400's
+    27,063 cells cannot be divided by the library. The deposited data is named on its own line as ArrayExpress
+    E-MTAB-14567.
+  why: a reader comparing this screen's power against the long-read screen in SCS-384 needs cells per
+    perturbation, not cells in total
+- note: meta.json for bio_0d9428b274f0 carries pub_date 2026-01-01 while its DOI string encodes 2026.07.09,
+    and the record carries no pub_year key at all. source.year is recorded as 2026 on both readings, and
+    no author list or journal was taken from anywhere but meta.json. A published version was not searched
+    for in this pass.
+  why: SCHEMA.md requires the Crossref issue year in source.year and the preprint flag where the lines
+    read are a preprint's; both are set, but the day of posting is unresolved
+- note: PMC12926921 L149 points at engineered zinc fingers driving differential activation of alternative
+    promoters, attributed to de Mendoza et al., as complementary to its own approach. Not searched for
+    in this pass.
+  why: it would be a second way of perturbing a promoter rather than a gene, which no record in this book
+    holds
+- note: 'PMC12926921 states its headline result with three different denominators: 51.6 per cent of targeted
+    genes in the abstract, 52 per cent of surveyed transcription and chromatin factors in the discussion,
+    and 16 of 31 filtered genes in the results. SCS-408 records the results figure. Whether the abstract''s
+    phrasing is an error or a different count was not settled, because no line read gives a 51.6 per cent
+    over the 42 targeted genes.'
+  why: a chapter quoting the abstract's wording would state a denominator the paper's own results section
+    contradicts
+- note: PMC12926921 gives the non-targeting share of its library as 5 per cent in the methods, at L75,
+    and 10 per cent in the results, at L121. Both are recorded, as SCS-397 and SCS-398. Which is right
+    was not settled from any line read.
+  why: the control arm sets the baseline every percentage in that screen is measured against

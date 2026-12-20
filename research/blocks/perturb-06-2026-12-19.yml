@@ -1,0 +1,607 @@
+claims:
+- id: CAN-526
+  claim: 'In MCF-7 breast cancer cells, silencing the two promoters of the estrogen receptor gene ESR1
+    had opposite consequences for growth: live cell imaging showed that knocking down the downstream P2
+    promoter significantly slowed proliferation while knocking down the upstream P1 promoter left growth
+    essentially unchanged, and inferred copy number analysis found an increase in copy number variation
+    among cell cycle genes only in the P2 knockdown population.'
+  topic: 'ESR1 promoters: opposite effects on proliferation'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L134
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L134
+    quote: Live cell imaging confirmed these findings, showing that P2 knockdown significantly reduced
+      proliferation rates
+  confidence: high
+  note: 'tier: isoform-specific perturbation with a measured phenotype. Kind 1, missing fact: the statistics
+    are on the cited line, a linear mixed model giving a probability below 1.62 times ten to the minus
+    10 for the P2 effect and 0.0798 for the P1 effect, so the P1 arm is a non-significant result and not
+    a measured absence of effect. Kind 2, rule for the prose: the P1 arm must be written as no significant
+    change, never as no change, and the copy number result is inferred from single-cell expression by
+    inferCNV rather than sequenced, so no sentence may call it a measured change in copy number. Kind
+    3, this project''s judgement: a copy number change appearing within the duration of a knockdown experiment
+    is more likely to reflect what the inference tool reads out of an altered expression profile than
+    genuine chromosomal change, and the book should not repeat it as genomic instability. Every line this
+    record rests on was dumped whole to a file and read from the file, not from grep output or a terminal.'
+- id: CAN-527
+  claim: Silencing the ESR1 P2 promoter made MCF-7 cells more sensitive to tamoxifen, significantly reducing
+    their proliferation rate against control cells in the drug, which is a drug response assigned to one
+    promoter of one gene rather than to the gene.
+  topic: 'ESR1 promoters: tamoxifen response assigned to a promoter'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L141
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L141
+    quote: P2 knockdown cells showed heightened sensitivity to tamoxifen, with a significant reduction
+      in proliferation rate compared to control cells
+  confidence: high
+  note: 'A digit check reports a figure 7 as absent from the cited line; it is the 7 of MCF-7, which the
+    line carries. tier: isoform-specific perturbation with a measured drug-response phenotype. Kind 2,
+    rule for the prose: this is one arm of a two-arm comparison and must be written beside CAN-528, because
+    the point of the experiment is the opposition between the two arms and either arm alone reads as an
+    ordinary drug sensitivity result. The assay is proliferation rate under tamoxifen, not viability,
+    not an IC50, and not an apoptosis readout. Shares its cited line with CAN-528; the records quote disjoint
+    spans and state different findings, declared on every record of the group as SCHEMA.md requires. Every
+    line this record rests on was dumped whole to a file and read from the file, not from grep output
+    or a terminal.'
+- id: CAN-528
+  claim: 'Silencing the other ESR1 promoter had the opposite effect in the same experiment: P1 knockdown
+    cells grew significantly faster than control cells in the presence of tamoxifen, so the two promoters
+    of one gene push drug response in opposite directions in one cell line.'
+  topic: 'ESR1 promoters: the opposite arm of the tamoxifen comparison'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L141
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L141
+    quote: P1 knockdown cells exhibited increased proliferation in the presence of tamoxifen, growing
+      significantly faster than control cells
+  confidence: high
+  note: 'tier: isoform-specific perturbation with a measured drug-response phenotype. Kind 1, missing
+    fact: the cited line says these divergent responses were specific to tamoxifen because baseline proliferation
+    showed different patterns, and the baseline measurement itself is CAN-526, where P1 knockdown had
+    no significant effect on growth without the drug. Kind 2, rule for the prose: faster growth under
+    tamoxifen after losing P1 transcripts is not the same as resistance conferred by P1 transcripts, and
+    the chapter must not run the two together; the authors themselves write it as a potential association.
+    Shares its cited line with CAN-527; the records quote disjoint spans and state different findings,
+    declared on every record of the group as SCHEMA.md requires. Every line this record rests on was dumped
+    whole to a file and read from the file, not from grep output or a terminal.'
+- id: CAN-529
+  claim: Reanalysis of published RNA sequencing of tamoxifen-resistant MCF-7 cells found P1 promoter usage
+    2.3-fold higher than in the parental cells, with P2 activity falling correspondingly, which is a correlation
+    in someone else's cells rather than a result of the screen.
+  topic: 'ESR1 promoters: promoter usage in acquired tamoxifen resistance'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L140
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L140
+    quote: Resistant cells showed a 2.3-fold increase in P1 promoter usage (P <.01) with a corresponding
+      decrease in P2 promoter activity
+  confidence: medium
+  note: 'tier: correlation of a promoter usage ratio with a resistant phenotype, in reanalysed published
+    data. Kind 1, missing fact: the resistant and parental lines come from a published study cited on
+    this line, so the comparison is between two states of one laboratory''s cell line and not between
+    patients or between replicates recorded here. Kind 2, rule for the prose: 2.3-fold is a change in
+    promoter usage, meaning the share of the gene''s expression initiated at P1, not a change in the gene''s
+    expression, and the chapter must say which. This record and the perturbation records CAN-527 and CAN-528
+    point the same way and must not be presented as independent confirmations: they are one group''s reanalysis
+    and one group''s experiment in the same paper. Every line this record rests on was dumped whole to
+    a file and read from the file, not from grep output or a terminal.'
+- id: CAN-530
+  claim: In 299 breast cancer patients from The Cancer Genome Atlas, high expression from the ESR1 P1
+    promoter went with shorter survival in the luminal A subtype, at a hazard ratio of 1.9, whereas expression
+    from P2 carried no significant association and a hazard ratio of 1.2, and no such relationship appeared
+    in luminal B disease.
+  topic: 'ESR1 promoters: promoter usage against patient survival'
+  source:
+    doc_id: PMC12926921
+    title: Isoform-specific single-cell perturb-seq reveals distinct functions of alternative promoters
+      in drug response
+    authors: King, H. E.; O’Connell, S.; Kavanagh, D.; Mason, S.; McCool, C.; Fernandez-Chamorro, J.;
+      Chaffer, C. L.; Clark, S. J.; Vieira, H. G. S.; Sterne-Weiler, T.; Weatheritt, R. J.
+    journal: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkag118
+    bibkey: king2026isoformspecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L138
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12926921#L138
+    quote: High expression from the P1 promoter strongly correlated with decreased survival
+  confidence: medium
+  note: 'tier: correlation of a promoter usage measure with a clinical outcome, in a public cohort. Kind
+    1, missing fact: the two probabilities are on the cited line, below 0.015 for P1 and 0.43 for P2,
+    and the luminal B result rests on a supplementary figure this record does not cite, so the subtype
+    restriction is stated as what the body says and not as a tested contrast between subtypes. Kind 2,
+    rule for the prose: 299 is the patient count stated on this line for the survival analysis, and the
+    methods elsewhere in the paper describe subsetting 415 luminal A and 192 luminal B patients through
+    a public expression portal, so the chapter must not quote 299 as the luminal A denominator. Non-significance
+    in luminal B is not evidence of a subtype-specific effect, and the authors write it as potential.
+    Kind 3, this project''s judgement: a hazard ratio from a public cohort beside a promoter knockdown
+    in one cell line is two kinds of evidence, and the chapter gains nothing by letting the clinical figure
+    borrow the experiment''s causal direction. Every line this record rests on was dumped whole to a file
+    and read from the file, not from grep output or a terminal.'
+- id: CAN-531
+  claim: 'Scored across all 2,285 knockdowns of that screen, the two sets of splicing factors moved against
+    each other: perturbations that raised the inferred activity of the oncogenic-like set lowered that
+    of the tumour-suppressor-like set and the reverse, at a correlation of minus 0.49, which those authors
+    read as cross-regulation among splicing factors rather than as independent responses.'
+  topic: 'cancer splicing programmes: two sets of splicing factors moving against each other'
+  source:
+    doc_id: PMC12530888
+    title: Using single-cell perturbation screens to decode the regulatory architecture of splicing factor
+      programs
+    authors: Anglada-Girotto, M.; Miravet-Verde, S.; Serrano, L.
+    journal: Nucleic Acids Research
+    year: 2025
+    doi: 10.1093/nar/gkaf855
+    bibkey: angladagirotto2025using
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L106,L109
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12530888#L106,L109
+    quote: most perturbations activating the oncogenic-like program simultaneously inactivate the tumor
+      suppressor-like program, or vice versa (Pearson Corr. Coef. = −0.49, P < 2.2 × 10−16
+  confidence: medium
+  note: 'tier: correlation between two inferred activity scores across a perturbation screen. Kind 1,
+    missing fact: both quantities are medians of inferred splicing factor activities, not measurements,
+    and the bound on that inference is SCS-417, which a chapter using this number needs beside it. Confidence
+    is medium for that reason. Kind 2, rule for the prose: a correlation of minus 0.49 between two scores
+    computed from the same gene expression signature through overlapping networks is not evidence that
+    one set represses the other, and the chapter must not write the authors'' cross-regulation reading
+    as a mechanism. Kind 3, this project''s judgement: the two programme scores are derived from one expression
+    vector, so they are not independent measurements and a negative correlation between them can arise
+    from the construction; no line addresses that. Every line this record rests on was dumped whole to
+    a file and read from the file, not from grep output or a terminal.'
+- id: CAN-532
+  claim: Ranking all the screen's perturbed genes by how far each knockdown shifted the balance between
+    the two programmes, the gene sets coming out on top were mostly splicing-related, which those authors
+    take as showing that splicing factors are themselves the main regulators of the shift.
+  topic: 'cancer splicing programmes: which perturbations shift them'
+  source:
+    doc_id: PMC12530888
+    title: Using single-cell perturbation screens to decode the regulatory architecture of splicing factor
+      programs
+    authors: Anglada-Girotto, M.; Miravet-Verde, S.; Serrano, L.
+    journal: Nucleic Acids Research
+    year: 2025
+    doi: 10.1093/nar/gkaf855
+    bibkey: angladagirotto2025using
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L108
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12530888#L108
+    quote: Most enriched terms (FDR < 0.05, GSEA) were related to splicing
+  confidence: medium
+  note: 'tier: enrichment analysis over an inferred score across a perturbation screen. Kind 2, rule for
+    the prose: the ranked statistic is a difference between two inferred programme activities, and the
+    enrichment is of gene sets among perturbed genes, so no sentence may say that silencing these genes
+    changed splicing. The supporting figure is supplementary and this record does not license any named
+    gene set. Kind 3, this project''s judgement: a score built from splicing factor target networks ranking
+    splicing-related perturbations highest is close to circular, and the chapter should either say so
+    in its own voice or leave this result out. Confidence is medium for that reason. Every line this record
+    rests on was dumped whole to a file and read from the file, not from grep output or a terminal.'
+- id: CAN-533
+  claim: 'The fourth design is the one that perturbs isoforms rather than genes or promoters: a pooled
+    CRISPR screen cuts at intron-exon junctions so that editing destroys a splice site and pushes a gene''s
+    output onto an alternative transcript, which those authors describe as raising the alternative isoform
+    while the canonical transcript loses out, all of it in the native genomic context, and it was run
+    alongside a matched gene-knockout arm so the two kinds of perturbation could be compared directly.'
+  topic: 'isoform perturbation screens: what was perturbed'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz,
+      M. A.; Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji,
+      A. M.; karni, R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L48
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L48
+    quote: a CRISPR editing strategy that targets splice sites to rewire isoform expression
+  confidence: high
+  note: 'tier: isoform-specific perturbation with a phenotype, at screen scale. Kind 1, missing fact:
+    this book already holds one record on this document, LR-035 in the long-read chapter, taken from L36
+    on the overlap between differentially expressed isoforms and differentially expressed genes; no record
+    here cites L36 and none repeats that finding. Kind 1, missing fact: the description of the platform
+    as overexpressing the alternative isoform at the expense of the canonical one is on L78 of the same
+    document, in the discussion, which this record does not cite; a chapter wanting that wording as a
+    claim needs that line. Kind 2, rule for the prose, and the reason this book needs all four designs
+    kept apart: this screen perturbs a splice site to redirect isoform usage, SCS-396 perturbs a promoter,
+    and SCS-382 and SCS-413 perturb whole genes. Writing any of them as the same experiment would lose
+    the distinction the chapter exists to make. Kind 3, this project''s judgement: the perturbation is
+    a cut at a splice site, so what it produces is whatever the cell splices in the absence of that site,
+    and the realised isoform shift has to be checked gene by gene, which CAN-539 is about. Shares its
+    cited line with CAN-534; the records quote disjoint spans and state different findings, declared on
+    every record of the group as SCHEMA.md requires. Every line this record rests on was dumped whole
+    to a file and read from the file, not from grep output or a terminal.'
+- id: CAN-534
+  claim: 'The library was deliberately small and chosen by subject: 150 immunoglobulin superfamily receptors,
+    including the established checkpoints PD-1, TIM-3 and LAG3 together with many whose function is uncharacterised,
+    picked because the atlas had shown immune receptors to be among the genes most often affected by splicing
+    changes across T cell states.'
+  topic: 'isoform perturbation screens: how the library was chosen and how big it was'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz,
+      M. A.; Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji,
+      A. M.; karni, R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L48
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L48
+    quote: we curated a focused library of 150 immunoglobulin superfamily (IgSF) receptors for functional
+      screening
+  confidence: high
+  note: 'tier: design description. Kind 2, rule for the prose: 150 is genes in the library, not perturbations
+    and not guides; the number of splice-site guides appears on no line read. The library is a curated
+    receptor panel and not a genome-wide screen, so no sentence may describe isoform-level screening as
+    having been done at genome scale. Kind 3, this project''s judgement: a library chosen from the same
+    atlas that the screen''s candidates came from is not an unbiased test of which isoforms matter, and
+    the chapter should say so in its own voice. Shares its cited line with CAN-533; the records quote
+    disjoint spans and state different findings, declared on every record of the group as SCHEMA.md requires.
+    Every line this record rests on was dumped whole to a file and read from the file, not from grep output
+    or a terminal.'
+- id: CAN-535
+  claim: 'The phenotype that sorted the screen was a cytokine: primary human T cells carrying an NY-ESO-1-specific
+    T cell receptor were given the guide library and Cas9 protein, co-cultured with peptide-loaded target
+    cells, and then stained for interferon gamma inside the cell, which served both as the functional
+    readout and as the marker cells were sorted on.'
+  topic: 'isoform perturbation screens: what the phenotype was and how it was read'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz,
+      M. A.; Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji,
+      A. M.; karni, R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L51
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L51
+    quote: IFN-γ production, measured by intracellular cytokine staining (ICS), was used as both the functional
+      readout and the sorting marker
+  confidence: high
+  note: 'tier: isoform-specific perturbation with a sorted functional phenotype. Kind 2, rule for the
+    prose: the readout is intracellular interferon gamma staining in a co-culture, not killing, not tumour
+    control and not proliferation, and the chapter must name it; the correlation with cytotoxicity rests
+    on a figure this record does not cite. Kind 3, this project''s judgement: using one cytokine as both
+    the selection and the result means every hit of this screen is a hit for interferon gamma, and the
+    broader effector claims rest on the follow-up assays in CAN-538 rather than on the screen. Every line
+    this record rests on was dumped whole to a file and read from the file, not from grep output or a
+    terminal.'
+- id: CAN-536
+  claim: 'The comparison this book has had no case of was built into the design: the same immunoglobulin
+    superfamily gene set was also put through an ordinary gene-level knockout screen, in three T cell
+    populations, with Jurkat cells sorted on interleukin 2 output and primary blood mononuclear cells
+    on interferon gamma, to set the bar a splicing perturbation would have to clear.'
+  topic: 'isoform perturbation screens: the matched gene-knockout reference arm'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz,
+      M. A.; Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji,
+      A. M.; karni, R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L52
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L52
+    quote: a reference, gene-level loss-of-function CRISPR knockout screen using the same IgSF gene set
+  confidence: high
+  note: 'tier: design description of a within-study comparison between two kinds of perturbation. Kind
+    2, rule for the prose: the two arms do not share their cells or their cytokine. The isoform arm is
+    primary T cells sorted on interferon gamma, the reference arm spans wild-type Jurkat cells, Jurkat
+    cells with the same receptor and primary blood mononuclear cells, sorted on two different cytokines,
+    so the hit comparison in CAN-537 is not a like-for-like one and no sentence may present it as one.
+    Kind 3, this project''s judgement: this mismatch is the main thing this book should say about the
+    comparison, because the comparison is otherwise the most direct evidence in the corpus that perturbing
+    an isoform and deleting its gene are different experiments. Every line this record rests on was dumped
+    whole to a file and read from the file, not from grep output or a terminal.'
+- id: CAN-537
+  claim: Run on T cells from three healthy donors sorted into high and low interferon gamma producers,
+    the splice-site screen returned 24 perturbations that raised interferon gamma output, among them perturbations
+    of LRRN3, SEMA4F and IL1R1.
+  topic: 'isoform perturbation screens: how many hits, out of what'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz,
+      M. A.; Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji,
+      A. M.; karni, R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L55
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L55
+    quote: T cells were sorted into high and low IFN-γ–producing populations ( Extended Data Fig. 7a ),
+      and 24 splicing perturbations emerged as enhancing IFN-γ production
+  confidence: high
+  note: 'tier: isoform-specific perturbation with a sorted phenotype. Kind 2, rule for the prose: 24 is
+    a count of positive hits out of a 150-gene library, and the chapter must give that denominator; it
+    is not 24 isoforms out of all isoforms of those genes, because no line read gives the number of splice
+    sites targeted. The guides were designed from junctions conserved in the same atlas plus public annotation,
+    so the hits are drawn from a pre-filtered set. Every line this record rests on was dumped whole to
+    a file and read from the file, not from grep output or a terminal.'
+- id: CAN-538
+  claim: 'The two arms barely agreed, which is the result this book''s chapter on cancer most needs: of
+    the 24 positive hits from the splice-site screen only BSG was also a top hit when its gene was knocked
+    out, and for LRRN3 and BTN3A1 the two screens pointed opposite ways, knockout cutting interferon gamma
+    while the splice-site perturbation raised it.'
+  topic: 'isoform perturbation screens: isoform hits that a gene knockout screen does not find'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz,
+      M. A.; Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji,
+      A. M.; karni, R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L57
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L57
+    quote: Of the 24 positive hits, only BSG overlapped with the knockout screen, ranking among the top
+      agonist receptors in both platforms
+  confidence: high
+  note: 'tier: within-study comparison of isoform-level against gene-level perturbation. Kind 1, missing
+    fact: the direction reversal for LRRN3 and BTN3A1 rests on this line''s body text with its figure
+    in extended data, and the knockout arm it is compared against is the primary blood mononuclear cell
+    arm of CAN-536, in different cells from the splicing screen. Kind 2, rule for the prose: this is a
+    hit-overlap comparison between two screens that differ in cells and in sorting cytokine, so a sentence
+    saying gene-level screens miss isoform-level biology is stronger than the line supports; what the
+    line supports is that these two screens, as run, shared one hit of 24. The claim says of the 24 and
+    must keep that denominator. Kind 3, this project''s judgement: a one-in-24 overlap between two screens
+    is also what two noisy screens in different cells would give, and the chapter should rest the argument
+    on the two direction reversals and on the single-gene validation in CAN-539, not on the overlap count.
+    Every line this record rests on was dumped whole to a file and read from the file, not from grep output
+    or a terminal.'
+- id: CAN-539
+  claim: 'Checking the top four hits one guide at a time showed that the intended isoform shift could
+    not be confirmed for half of them: editing raised LRRN3-203 robustly and raised SEMA4F-201, but HAVCR2-207
+    differs from the canonical transcript by only 37 bases and fell below the detection threshold of the
+    assay, and the rise in TMIGD2-203 was modest and not significant.'
+  topic: 'isoform perturbation screens: what the validation could not show'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz,
+      M. A.; Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji,
+      A. M.; karni, R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L61
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L61
+    quote: the HAVCR2-207 isoform differed by only 37 base pairs from the canonical transcript, falling
+      below our detection threshold
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation, inside a validation experiment. Kind 1,
+    missing fact: the assay is reverse transcription PCR, named on this line, and its detection threshold
+    is what 37 bases falls below, so the limit is the length difference against a gel-based readout and
+    not anything about the isoform. Kind 2, rule for the prose: HAVCR2 and TMIGD2 are hits whose isoform
+    shift was not demonstrated, and the chapter must not list all four hits as isoform shifts confirmed;
+    nor may it write HAVCR2-207 as unchanged, because the line says undetectable by this assay, not absent.
+    Kind 3, this project''s judgement: two of four is the right denominator for how much of this screen''s
+    mechanism was verified at the transcript level, and it is this book''s arithmetic from the line rather
+    than a figure the paper states. Every line this record rests on was dumped whole to a file and read
+    from the file, not from grep output or a terminal.'
+- id: CAN-540
+  claim: The hits were re-run as a focused sub-library of the top 24 splicing targets with control genes,
+    in three independent experiments on T cells from three healthy donors each, nine biological replicates
+    in all, and four targets, HAVCR2, LRRN3, SEMA4F and TMIGD2, raised interferon gamma consistently across
+    donors and experiments while all four also improved a degranulation measure of killing capacity.
+  topic: 'isoform perturbation screens: the replication arm'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz,
+      M. A.; Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji,
+      A. M.; karni, R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L59
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L59
+    quote: The screen was conducted in three independent experiments, each using T cells from three healthy
+      donors, for a total of nine biological replicates
+  confidence: high
+  note: 'tier: replication of a screen''s hits in a focused sub-library. Kind 1, missing fact: the degranulation
+    readout is surface CD107a mobilisation, named on this line, and its correlation with the interferon
+    gamma readout is given as 0.63 in extended data this record does not cite. Kind 2, rule for the prose:
+    nine biological replicates means three donors in each of three experiments, not nine donors, and the
+    chapter must not write nine donors. TMIGD2 is among the four here and is the target whose isoform
+    shift CAN-539 could not confirm and whose effector phenotype the paper elsewhere calls minimal, so
+    the chapter must not carry it forward as a validated hit. Every line this record rests on was dumped
+    whole to a file and read from the file, not from grep output or a terminal.'
+- id: CAN-541
+  claim: 'One isoform was taken to an animal model: immunodeficient mice given A375 melanoma together
+    with receptor-engineered T cells carrying LRRN3-203-promoting guides showed significantly delayed
+    tumour growth, 25 per cent of that group surviving long term against none of the controls, and at
+    day 60 imaging put 55 per cent of them progression-free against 33 per cent of control-guide recipients.'
+  topic: 'isoform perturbation screens: an isoform-specific perturbation taken to an animal model'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz,
+      M. A.; Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji,
+      A. M.; karni, R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L74
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L74
+    quote: 25% of the LRRN3-203 cohort were long-term survivors versus 0% of the controls (log-rank p
+      = 0.02
+  confidence: high
+  note: 'tier: isoform-specific perturbation with an organismal phenotype. Kind 1, missing fact: the group
+    sizes are on no line read, so 25 per cent against 0 per cent and 55 against 33 cannot be converted
+    to animals, and the percentages are the only form in which the result can be stated. Kind 2, rule
+    for the prose: the T cells were edited to shift splicing, not transfected with an isoform, so the
+    sentence is about biasing a cell''s own isoform ratio and not about delivering a transcript. The 55
+    and 33 per cent are from bioluminescence imaging at one timepoint and are a different measure from
+    the survival percentages, so they may not be put in one series. Kind 3, this project''s judgement:
+    with no group sizes a difference between 55 and 33 per cent cannot be weighed, and the chapter should
+    lead on the survival figure, which carries a test. Every line this record rests on was dumped whole
+    to a file and read from the file, not from grep output or a terminal.'
+- id: CAN-542
+  claim: 'The same isoform distinction appeared in public tumour data: across four Cancer Genome Atlas
+    cohorts, higher total LRRN3 went modestly with better survival, the association grew stronger for
+    LRRN3-203 and vanished for LRRN3-201, and in prostate adenocarcinoma patients high LRRN3-203 came
+    with over 95 per cent ten-year survival against about 60 per cent in the low group.'
+  topic: 'isoform perturbation screens: the same isoform in public survival data'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz,
+      M. A.; Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji,
+      A. M.; karni, R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L70
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L70
+    quote: this effect was amplified for the LRRN3-203 isoform and absent for LRRN3-201
+  confidence: medium
+  note: 'tier: correlation of an isoform''s abundance with a clinical outcome. Kind 1, missing fact: the
+    isoform-level survival curves are in extended data this record does not cite, so what the body supports
+    is the direction and the one prostate figure with its log-rank probability of 0.046; those authors
+    themselves call these analyses retrospective and correlative, on a discussion line not cited here.
+    The partial dependence on the amount of lymphocyte in the tumour was tested against CD3E at a Spearman
+    correlation of about 0.40, on the next line. Kind 2, rule for the prose: an isoform measured in bulk
+    tumour RNA is measured in whatever cells are in the tumour, and the chapter may not write this as
+    a measurement in T cells. Over 95 per cent against about 60 per cent is one cohort of four and the
+    chapter must say which. Kind 3, this project''s judgement: the survival association and the mouse
+    experiment point the same way but are not independent evidence, being one group''s work in one paper
+    on one isoform. Every line this record rests on was dumped whole to a file and read from the file,
+    not from grep output or a terminal.'
+- id: CAN-543
+  claim: 'Those authors name what stops the approach scaling: the guides that redirect splicing have to
+    be designed by hand, which is why their library was a curated panel of 150 receptors rather than a
+    genome-wide one, and they expect better models of splicing regulatory elements to lift that limit
+    rather than claiming it has been lifted.'
+  topic: 'isoform perturbation screens: the authors'' own bound on scale'
+  source:
+    doc_id: bio_34869dff6d61
+    title: RNA splicing dynamics in CD8 T cells uncovers isoforms that impact T cell-mediated cancer immunotherapy
+    authors: Tzaban, S.; Appasamy, P.; Zisman, E.; Klein, S.; Lewis, R.; Yu, H.; Khorgade, A.; Schwartz,
+      M. A.; Sade-Feldman, M.; Eisenhaure, T.; Parnas, O.; Popovtzer, A.; Cohen, C.; Shifrut, E.; Al’Khafaji,
+      A. M.; karni, R.; Eisenberg, G.; Hacohen, N.; Lotem, M.
+    journal: bioRxiv
+    year: 2025
+    doi: 10.1101/2025.09.07.674706
+    bibkey: tzaban2025rna
+    metadata_source: paperclip meta.json
+    preprint: true
+  evidence:
+    text_access: full_text
+    lines: L79
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_34869dff6d61#L79
+    quote: the primary constraint remains the manual design of splicing regulatory guides
+  confidence: high
+  note: 'tier: practitioners'' own statement of a limitation. Kind 2, rule for the prose: this is a statement
+    about guide design in 2025 and not a measurement, and it must be attributed. Read beside SCS-394,
+    where a different group names sequencing depth as the constraint on a different kind of isoform-resolved
+    screen, it gives the chapter two constraints on two designs, which must not be merged into one claim
+    about the field. Kind 3, this project''s judgement: the two bounds are the chapter''s real finding
+    about scale, and the sentence that puts them together is the book''s own and needs no citation beyond
+    the two records. Every line this record rests on was dumped whole to a file and read from the file,
+    not from grep output or a terminal.'
