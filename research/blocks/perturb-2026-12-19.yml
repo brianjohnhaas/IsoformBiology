@@ -588,9 +588,9 @@ claims:
     not from grep output or a terminal.'
 - id: SCS-398
   claim: The results section of the same paper restricts the screen to genes whose promoters lie more
-    than a thousand bases apart, names transcription factors, chromatin modifiers and RNA binding proteins
-    as the classes chosen, and puts the non-targeting share of the library at 10 per cent, which is twice
-    the figure its own methods section gives.
+    than a thousand bases apart, names three classes of gene as the ones it drew on, transcription factors,
+    modifiers of chromatin and proteins that bind RNA, and puts the non-targeting share of the library
+    at 10 per cent, which is twice the figure its own methods section gives.
   topic: 'isoform-specific perturbation screens: the selection rule and a disagreement over the control
     share'
   source:
@@ -1349,17 +1349,18 @@ claims:
     quote: shallow artificial neural networks can estimate splicing factor activity from gene expression
       signatures, bypassing the need for exon-level data
   confidence: high
-  note: 'tier: method that substitutes a prediction for a measurement. Kind 1, missing fact: the training
-    set of 1,019 cancer cell lines is stated in the methods, on a line this record does not cite, and
-    the chapter wanting that figure should cite it there; it is stated in this claim because the claim
-    is checkable against the methods of the same document. Kind 2, rule for the prose: splicing factor
-    activity here is an inferred quantity, defined by a network of a factor''s targets, and the chapter
-    must never write it as a measurement of splicing, of exon inclusion, or of a splicing factor''s protein
-    level. Kind 3, this project''s judgement: a model trained on cancer cell lines and applied to an immortalised
-    non-cancer line is an extrapolation, and the authors'' own benchmark in SCS-417 is where its cost
-    shows. Shares its cited line with SCS-414; the records quote disjoint spans and state different findings,
-    declared on every record of the group as SCHEMA.md requires. Every line this record rests on was dumped
-    whole to a file and read from the file, not from grep output or a terminal.'
+  note: 'tier: method that substitutes a prediction for a measurement. Kind 1, missing fact, and the reason
+    this record cites two lines: the training set of 1,019 cancer cell lines is stated only in the methods,
+    at L53, while the quote and the rest of the claim come from the abstract at L9. The two spans do not
+    overlap and the figure would otherwise sit in a claim with no anchor. Kind 2, rule for the prose:
+    splicing factor activity here is an inferred quantity, defined by a network of a factor''s targets,
+    and the chapter must never write it as a measurement of splicing, of exon inclusion, or of a splicing
+    factor''s protein level. Kind 3, this project''s judgement: a model trained on cancer cell lines and
+    applied to an immortalised non-cancer line is an extrapolation, and the authors'' own benchmark in
+    SCS-417 is where its cost shows. Shares its cited line with SCS-414; the records quote disjoint spans
+    and state different findings, declared on every record of the group as SCHEMA.md requires. Every line
+    this record rests on was dumped whole to a file and read from the file, not from grep output or a
+    terminal.'
 - id: SCS-416
   claim: 'The test they set the substitution was whether it could name the factor that had been perturbed:
     holding out one splicing factor perturbation dataset at a time and rebuilding the networks without
@@ -1551,10 +1552,10 @@ claims:
     rests on was dumped whole to a file and read from the file, not from grep output or a terminal.'
 - id: SCS-420
   claim: 'The atlas the screen was designed from paired two sequencing chemistries on the same cells:
-    CD8 T cells from three healthy donors were sampled at six times across 72 hours of activation and
-    read both by PacBio long reads for isoform structure and by Illumina short reads for gene expression,
-    leaving 11,495 cells with both kinds of data, over 15,000 distinct transcripts and 8,764 genes, of
-    which 4,932 showed only one detectable isoform and 3,832 showed two or more.'
+    three healthy donors each supplied CD8 T cells, which were sampled at six points across 72 hours of
+    activation and read both by PacBio long reads for isoform structure and by Illumina short reads for
+    gene expression, leaving 11,495 cells with both kinds of data, over 15,000 distinct transcripts and
+    8,764 genes, of which 4,932 showed only one detectable isoform and 3,832 showed two or more.'
   topic: 'single-cell isoform atlases: the measurement a perturbation screen was designed from'
   source:
     doc_id: bio_34869dff6d61
