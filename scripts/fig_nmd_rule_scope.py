@@ -26,21 +26,27 @@ model's attribution of escapes, and 18 per cent there really is a per cent of
 stop codons. An earlier version of this figure labelled the left axis "per cent
 of stop codons of that class followed by decay", which converts an efficiency
 into a proportion of stop codons and makes the two panels look like one quantity
-measured twice. The
+measured twice. The first translated-denominator figure in this book was wrong
+in exactly that way, carrying one axis label across two denominators, so each
+panel here states its own and the figure carries no shared axis label.
 
-Two more things the figure gate licensed and a reader caught. The 9,769 is the
-cohort the source compiled and NOT the denominator of the efficiencies, which
-FND-267's note puts at 2,840 stops in 1,900 genes from 1,271 patients, so the
-label reads "in a cohort of" rather than "across". And the footer used to
-contrast "a measured efficiency against a model's attribution", where the same
-note records that the left panel's percentages are themselves normalised against
-the authors' own model of the maximum observable. Neither panel is a raw count,
-which is what the footer now says. Every token in both wordings was licensed by
-a claim: check_fig_text.py checks words against claims and cannot check what the
-words assemble into.
-translated-denominator figure in this book was once wrong in exactly that way,
-carrying one axis label across two denominators, so each panel here states its
-own and the figure carries no shared axis label.
+Two more things the figure gate licensed and a reader caught, both now fixed in
+the label rather than only in this docstring. The 9,769 is the number of
+patients the source compiled and is NOT the denominator of the efficiencies.
+FND-362, written 2026-12-19 from L16, states what is: after filters for absence
+of copy-number alteration, high variant frequency, high expression and a steady
+wild-type level, 2,840 high-confidence nonsense mutations in 1,900 genes from
+1,271 patients carried efficiency estimates. The label said "in a cohort of
+9,769 tumours" from 12-18 until 12-19, which was better than "across" and still
+named the wrong denominator; it now names the 2,840.
+
+And the efficiencies are not raw. FND-363, from L19 and L62, records that the
+line reporting 1.7 against 84.7 per cent defines efficiency as observed decay
+efficiency divided by the maximum observable under the authors' own model. The
+label says so, and the footer no longer contrasts "a measured efficiency against
+a model's attribution", because both panels pass through a model. Every token in
+every wording here was licensed by a claim: check_fig_text.py checks words
+against claims and cannot check what the words assemble into.
 
 The right panel is a model's output applied in silico, not an observation, and
 the subtitle says so. Its four shares do not sum to the whole, because the
@@ -69,8 +75,9 @@ MEASURED = [
     ("within the final\n50 nucleotides", 2.2),
     ("further\nupstream", 84.7),
 ]
-MEASURED_DENOM = ("decay efficiency for stop codons of that class,\n"
-                  "in a cohort of 9,769 tumours, no decay inhibited")
+MEASURED_DENOM = ("decay efficiency for stop codons of that class, normalised\n"
+                  "against the authors' own maximum observable; 2,840 stops in\n"
+                  "1,900 genes from 1,271 patients, no decay inhibited")
 
 # Right panel: where a model attributes escape, over every possible stop
 # codon (FND-274).
@@ -143,7 +150,10 @@ def draw(mode: str) -> None:
              ha="left", va="center", color=c["muted"], fontsize=8.8,
              style="italic")
 
-    fig.subplots_adjust(left=0.055, right=0.985, top=0.88, bottom=0.34)
+    # The left panel's denominator line runs to three lines since the
+    # 2,840 replaced the 9,769, and at bottom=0.34 its last line sat on
+    # top of the footer. The axes start higher so the block clears it.
+    fig.subplots_adjust(left=0.055, right=0.985, top=0.88, bottom=0.40)
     suffix = "" if mode == "light" else "-dark"
     fig.savefig(ROOT / f"figures/nmd-rule-scope{suffix}.svg",
                 format="svg", facecolor=c["surface"])
