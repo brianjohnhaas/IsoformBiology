@@ -2,9 +2,10 @@
 
 ::: {.callout-warning}
 ## First draft
-Assembled from the claim records the earlier chapters were written from, and not
-yet reviewed by a second reader. It introduces no source and no number that is
-not already stated in full somewhere earlier in the book.
+Assembled from the claim records the earlier chapters were written from. Two
+readers have checked its older rows against those records, and the ten rows
+added last have had only the pass that proposed them. It introduces no source
+and no number that is not already stated in full somewhere earlier in the book.
 :::
 
 Every chapter so far has argued the same proposition one study at a time, and
@@ -21,7 +22,7 @@ bar chart would invite the comparison the numbers cannot support.
 
 Each row gives a figure in the unit its source used, what that figure counts,
 and the section where the result is stated in full. Nothing is averaged or
-pooled across rows. Five rows give their fraction in words, and the section
+pooled across rows. Five rows give their figure in words, and the section
 named in each of those rows states it in the same words.
 
 | Figure | What it counts | Assay | Home | Source |
@@ -38,7 +39,7 @@ named in each of those rows states it in the same words.
 | 713 of 4,270 | colocalisations in independent linkage blocks found only by a transcript-level quantification and not by gene-level expression QTLs | reprocessed RNA-seq, 95 datasets, 14 traits | @sec-sqtl-finds | [@kerimov2021compendium] |
 | 1,383 | multi-isoform genes found by an isoform-aware test and missed by summing isoform abundances into a gene total | GEUVADIS, isoform-aware test | @sec-isoform-qtl | [@lapierre2024isoformaware] |
 | 606 | genes with an isoform-abundance association and no gene-expression association at all | cattle cohort, gene phenotype on short reads and isoform phenotype on long | @sec-isoform-qtl | [@zheng2026cattle], preprint |
-| 684 of 936 | gene-level protein interactions not shared by all isoforms of the gene | isoform-resolved binding screen, 87 transcription factor genes | @sec-interactome | [@lambourne2025tfisoforms], preprint |
+| 684 of 936 | gene-level protein interactions not shared by all isoforms of the gene | isoform-resolved binding screen in yeast, 87 transcription factor genes | @sec-interactome | [@lambourne2025tfisoforms], preprint |
 | 73.0 per cent | protein-coding genes whose top-expressed transcript was not the same one in every sample | long-read RNA-seq, ENCODE4 panel | @sec-encode4 | [@reese2023encode4], preprint |
 | 11 to 25 per cent | gene-level lead variants in linkage disequilibrium above r-squared 0.8 with a transcript-level lead on the same samples | stem-cell derived macrophages | @sec-isoform-qtl | [@alasoo2019promoter] |
 | over a thousand | alternative splicing events called in an isogenic mutant line whose overall gene expression barely moved | isogenic SRSF2 P95H erythroleukaemia model | @sec-invisible-switches | [@liang2018srsf2] |
@@ -59,7 +60,7 @@ different variants.
 The configuration that makes a gene total actively misleading is narrower than
 any of these rows. In the B cell data, 1,135 variants had significantly
 different effect sizes on different isoforms of one gene, hitting 661 isoforms
-in 254 genes. In the same data, 153 variants pushed two isoforms in opposite
+in 254 genes. Of those, 153 pushed two isoforms in opposite
 directions, hitting 75 isoforms in 22 genes [@nagura2025longread]. The gene
 counts are what show how narrow the configuration is. Summing isoform counts
 into a gene total cancels the opposite-direction group exactly, and no amount
@@ -84,10 +85,11 @@ collecting them is the only honest way to read the table above.
 | 92 against 86 per cent | multi-exon genes, against all human genes, with a minor isoform reaching 15 per cent frequency in at least one sample | 2008 RNA-seq tissue survey, ten tissues and five cell lines | @sec-rnaseq-arrives | [@wang2008alternative] |
 | 2,110 to 470 | inversely correlated isoform pairs before and after RNA integrity number was modelled as a covariate | TCGA breast cohort | @sec-invisible-switches | [@zhao2016switching] |
 | 15 per cent | transcript molecules from protein-coding genes that are unproductive, threefold more than steady-state RNA had suggested | eight assays, lymphoblastoid lines from 40 to 86 donors | @sec-how-functional | [@fair2024unproductivesplicing] |
-| roughly 15 per cent | tandem-tail genes with significantly different stabilities between their isoforms | one mouse cell line | @sec-utr-only | [@spies2013utrisoform] |
+| roughly 15 per cent | genes carrying tandem tails with significantly different stabilities between their two tail forms | one mouse cell line | @sec-utr-only | [@spies2013utrisoform] |
 | 1,294 to 9,364 | genes with a cis association on one set of 87 samples, depending on which test was run, the two highest counts judged by those authors to reflect inflated false discovery | GEUVADIS, kallisto isoform abundances | @sec-isoform-phenotype | [@lapierre2024isoformaware] |
 
-Two rows of this second table carry a qualification from their own source. The
+Three rows of this second table carry a qualification from their own source, and
+two of them share one. The
 major-transcript share and the twofold dominance figure are both about how much
 of a gene's output one transcript carries. Neither says which transcript that
 is, and the same 2013 study found about 35 per cent of genes switching which
@@ -147,12 +149,13 @@ above is really a disagreement about which of the three a given number answers.
 Three gaps are worth stating plainly, because each one bounds how far the
 tables above can be taken.
 
-The fractions cannot be combined with each other. They count genes,
-gene-by-cell-class pairs, isoform pairs, transcripts, events, QTLs, lead
-variants, associations, colocalisations and protein interactions, measured on
-different assays and in different material. Several rows are not tissue at all.
-They are B cell lines, macrophages derived from stem cells, one
-mouse cell line and a collection of cloned isoforms. Two QTL rows that look
+The fractions cannot be combined with each other. Among the units they count are
+genes, gene-by-cell-class pairs, isoform pairs, transcripts, exons, events, QTLs,
+lead variants, associations, colocalisations, protein interactions and patients,
+measured on different assays and in different material. Several rows are not
+tissue at all. They are B cell lines, lymphoblastoid lines, macrophages derived
+from stem cells, one mouse cell line, an erythroleukaemia line and a collection
+of cloned isoforms. Two QTL rows that look
 alike differ by design. One counts isoform-level expression QTLs on nanopore reads
 in 67 cell lines [@nagura2025longread]. The other counts associations on isoform-to-gene
 ratios in 2,622 whole-blood samples on short reads [@liu2025integrating]. Anyone wanting one number for how much isoform biology matters
@@ -165,10 +168,12 @@ splicing are detected about as often as the constitutive ones. @sec-measuring
 explains why confirming a particular proteoform in a particular tissue remains a
 targeted experiment.
 
-Eleven rows carry a tag, and the two tags mean different things. Eight say
+Eleven rows carry a tag, and the two tags mean different things. Nine say
 preprint, which means the lines read for this book were a preprint's. A number
-from a preprint is not wrong, and for one of the six, the transcription factor
-screen, the reference list gives the journal version. Three say abstract only, and all three are journal papers of which only the
-abstract could be read, one of them on a row that carries both tags. Nothing beyond the abstract is asserted for them. There is no list elsewhere in this
+from a preprint is not wrong, and for one of the nine, the transcription factor
+screen, the reference list gives the journal version. Three say abstract only,
+and for two of those the abstract was a journal paper's. The third carries both
+tags, and its abstract was a preprint's. Nothing beyond the abstract is asserted
+for them. There is no list elsewhere in this
 project that collects the tagged sources, so the tags in the table are the
 record.

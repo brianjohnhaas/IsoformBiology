@@ -9,17 +9,38 @@ bibkey in the row and requires the row's figures to appear in a claim recorded
 against that bibkey.
 
 What it cannot do, which it now says out loud: a Figure cell with no digit in
-it gives this check nothing to match. Six of the twenty-two rows read "roughly a
-quarter", "about seven in ten", "a fifth" and the like, and for those the gate
-built an empty set, compared it against the claims, found nothing missing and
-counted the row as checked. "22 rows checked, 0 mismatches" meant sixteen. A
-reviewer reading the table by hand found two of those six rounding a figure its
-source states to one decimal place, both under a green gate.
+it gives this check nothing to match. Several rows read "roughly a quarter",
+"about seven in ten", "a fifth" and the like, and for those the gate built an
+empty set, compared it against the claims, found nothing missing and counted
+the row as checked. "22 rows checked, 0 mismatches" meant sixteen. A reviewer
+reading the table by hand found two of those rounding a figure its source
+states to one decimal place, both under a green gate.
 
 So the count is now split, and the digit-free rows are listed. They are not
 failures: rounding a figure into words is allowed, and only a reader can say
 whether the wording is faithful. They are the rows no machine here has looked
 at, and the gate's output should not let them hide among the ones it has.
+
+**The provenance tag is now checked too, added 2026-12-19.** The Source cell
+carries the bibkey and, where it applies, the words "preprint" or "abstract
+only". Nothing compared those words against the records, so a row could carry a
+figure read from a preprint and say nothing, or carry a tag no record supports.
+A tag present must be borne out by some record on that bibkey. A tag absent is
+a failure only where EVERY record on the bibkey is a preprint, or every one is
+abstract-only, because a source read both ways legitimately carries the figure
+from whichever reading the row's record used, and the gate cannot tell which.
+
+**What it still does not check, measured on 2026-12-19 and recorded so the next
+reader does not have to rediscover it.** It reads the first cell and the last
+and nothing between, so every assay figure, cohort size and denominator in the
+What-it-counts, Assay and Home columns is unchecked. It cannot see running
+prose, which is how a sentence counting the table's own preprint rows stood at
+eight while the table held nine. It skips spelled numbers everywhere. It
+accepts a range such as "11 to 25 per cent" when 11 and 25 sit in two unrelated
+records on that bibkey. It pools claim, topic and source title across every
+record on a bibkey, so a figure can match a number from an entirely different
+finding. And chapter 13 carries no own-count declaration, so the one gate that
+recomputes a chapter's statements about the corpus never looks at it.
 
 Usage: python3 scripts/check_accounting.py
 Exit 1 on any mismatch.
@@ -53,11 +74,38 @@ def claims_by_bibkey() -> dict[str, set[str]]:
     return out
 
 
+def provenance_by_bibkey() -> dict[str, dict[str, int]]:
+    """How each source was read, counted per bibkey.
+
+    `any_pre` and `any_abs` are what a tag present must be borne out by.
+    `all_pre` and `all_abs` are what makes a missing tag a failure: a source
+    read both ways carries its figure from whichever reading the row's record
+    used, and this gate cannot tell which.
+    """
+    out: dict[str, dict[str, int]] = {}
+    for p in sorted((ROOT / "research").glob("*.yml")):
+        doc = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        for c in doc.get("claims") or []:
+            src = c.get("source") or {}
+            key = src.get("bibkey")
+            if not key:
+                continue
+            rec = out.setdefault(key, {"n": 0, "pre": 0, "abs": 0})
+            rec["n"] += 1
+            if src.get("preprint"):
+                rec["pre"] += 1
+            if "abstract_only" in str((c.get("evidence") or {}).get(
+                    "text_access", "")):
+                rec["abs"] += 1
+    return out
+
+
 def main() -> int:
     if not TARGET.exists():
         print(f"{TARGET.name} not present; nothing to check")
         return 0
     index = claims_by_bibkey()
+    prov = provenance_by_bibkey()
     fails = []
     unverifiable: list[str] = []
     rows = 0
@@ -74,11 +122,30 @@ def main() -> int:
             # Nothing to match. Record it rather than counting it as checked.
             unverifiable.append(f"{TARGET.name}:{lineno}: {cells[0]!r} "
                                 f"({', '.join(keys)}) - no digit to check")
+        source_cell = (cells[-1] if cells else "").lower()
         for key in keys:
             if key not in index:
                 fails.append(f"{TARGET.name}:{lineno}: no claim records for "
                              f"{key!r}")
                 continue
+            p = prov.get(key, {"n": 0, "pre": 0, "abs": 0})
+            tagged_pre = "preprint" in source_cell
+            tagged_abs = "abstract" in source_cell
+            if tagged_pre and not p["pre"]:
+                fails.append(f"{TARGET.name}:{lineno}: row tags {key!r} as a "
+                             f"preprint and no record on it is flagged one")
+            if tagged_abs and not p["abs"]:
+                fails.append(f"{TARGET.name}:{lineno}: row tags {key!r} as "
+                             f"abstract only and no record on it was read that "
+                             f"way")
+            if p["n"] and p["pre"] == p["n"] and not tagged_pre:
+                fails.append(f"{TARGET.name}:{lineno}: every record on {key!r} "
+                             f"was read in a preprint and the row does not say "
+                             f"so")
+            if p["n"] and p["abs"] == p["n"] and not tagged_abs:
+                fails.append(f"{TARGET.name}:{lineno}: every record on {key!r} "
+                             f"was read from an abstract and the row does not "
+                             f"say so")
             missing = sorted(figures - index[key])
             if missing:
                 fails.append(
