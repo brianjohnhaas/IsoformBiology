@@ -1492,6 +1492,31 @@ piped extract. State in the report which lines were read whole and which were
 read through a filter; the three passes that found this all disclosed it, and
 that disclosure is what let the error be caught.
 
+## A supplement cannot be anchored at all, settled 2026-12-19
+
+`verify_claims.py` resolves a record's `doc_id` to that document's own
+`content.lines` and checks the stored quote against the cited line of that file
+(`corpus_root` and the fetch beside it). **A supplementary table or figure is a
+different document, so no line of one can be cited, and a quote taken from one
+cannot be verified by anything in this repository.** A figure legend inside the
+body is a line, and `SCHEMA.md` already bars a caption as a sole anchor, so
+between them the two rules put every number that lives only in a supplement
+outside what a claim may carry.
+
+This is not the same as the material being unreadable. A chapter 6 pass read a
+supplement's headings whole and settled a patient count at two, then could not
+claim it. What it could claim was what the body says about the same figure, and
+that is the pattern to follow: **go back to the body for a statement that
+licenses the sentence, or write nothing.**
+
+**And a paper's own cross-reference into its supplement can be wrong.** That same
+pass found the body pointing at "Supplementary Table 3" for baseline patient
+characteristics, where Table 3 is the adverse-events table and the
+characteristics are in Table 2. An earlier pass had taken the paper's word for
+it and recorded the wrong table in a note, which then sent this pass to the
+wrong place. Read the supplement's own headings rather than the body's pointer
+to them.
+
 ## A record the line-oriented grep cannot see, settled 2026-12-19
 
 `research/09-catalogs.yml` holds 512 records. A pass that enumerates records by
