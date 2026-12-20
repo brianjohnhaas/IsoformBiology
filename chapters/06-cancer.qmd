@@ -9,10 +9,10 @@ review and draws on records held in `research/12-proteoforms-drugs.yml`, which
 two readers have since checked. Four of the sources behind it reached this book
 as PDFs rather than through the corpus.
 
-Of the 112 sources the chapter cites, 21 carry at least one record read as an
-abstract rather than as full text, and 8 were read in a preprint. Two of the
-eight are named where they are used; the rest are not.
-<!-- own-count: cited=112 abstract=21 preprint=8 -->
+Of the 115 sources the chapter cites, 21 carry at least one record read as an
+abstract rather than as full text, and 9 have at least one record read in a
+preprint. Three of the nine are named where they are used; the rest are not.
+<!-- own-count: cited=115 abstract=21 preprint=9 -->
 :::
 
 Cancer transcriptomes are usually read for which genes went up and which went
@@ -399,6 +399,187 @@ claim the gene is known for, and the earliest, CD44, is the exception.
 | Survivin-2B | Isoform-specific interfering RNA [@fuller2022survivin2b] | Gemcitabine sensitivity restored | No splice form rescued survivin depletion, and the variant proteins were undetectable at endogenous level in the cells examined [@jacob2012survivinvariants] |
 
 : Oncogenic isoform cases with an isoform-specific experiment, and the result that limits each one. {#tbl-isoform-cases}
+
+## Perturbation screens that reach below the gene {#sec-perturbation-screens}
+
+The cases above perturb one isoform of one gene at a time. Three screens ask a
+version of that question at library scale, and each perturbs something
+different. One silences a single promoter and one cuts a single splice site. The
+third perturbs whole genes and reads splicing out as a score. Only the second of
+the three perturbs an isoform directly, so the three are worth keeping apart.
+
+### Two promoters of one gene, silenced separately
+
+The estrogen receptor gene ESR1 is transcribed from two promoters, and in the
+MCF-7 breast cancer line each was knocked down on its own. Live cell imaging
+showed that silencing P2 slowed proliferation significantly. Silencing P1
+produced no change that reached significance, and those authors give its effect
+on growth as minimal, at a p of 0.0798 [@king2026isoformspecific]. A result that
+misses significance does not measure the absence of an effect. Inferred copy
+number analysis found more variation in copy number across cell cycle genes, in
+the P2 population alone [@king2026isoformspecific]. That variation is read out
+of single-cell expression rather than sequenced. On this book's reading it is
+weak evidence of a genomic change. An expression profile shifted by the
+knockdown is enough to move the inference.
+
+The drug result is what separates the two promoters. Cells with P2 silenced
+became more sensitive to tamoxifen, their proliferation rate falling
+significantly below that of controls given the drug [@king2026isoformspecific].
+Cells with P1 silenced did the opposite in the same experiment, growing
+significantly faster than controls under tamoxifen [@king2026isoformspecific].
+One gene's two promoters therefore send its drug response opposite ways, inside
+a single cell line. What the experiment assigns to a promoter is a proliferation
+rate under the drug, and not a mechanism of resistance.
+
+A reanalysis in the same paper points the same way. In published sequencing of
+MCF-7 cells made resistant to tamoxifen, P1 usage ran 2.3-fold above the
+parental line, with P2 activity falling to match [@king2026isoformspecific].
+Usage here is the fraction of the gene's output starting at P1. That is not the
+same as the gene's expression level. The reanalysis and the knockdown arms are
+one group's work inside one paper, so neither confirms the other independently.
+
+A survival analysis of 299 breast cancer patients in The Cancer Genome Atlas
+followed each promoter on its own. Within luminal A disease, high P1 expression
+ran with shorter survival, hazard ratio 1.9 [@king2026isoformspecific]. P2
+expression showed no such association, hazard ratio 1.2, and luminal B tumours
+showed nothing of the kind [@king2026isoformspecific]. Failing significance in
+luminal B does not show that the effect belongs to one subtype. A hazard ratio
+computed in a public cohort is also a different kind of evidence from a
+knockdown in one line. The clinical figure does not inherit the experiment's
+direction of cause.
+
+### Cutting the splice site itself
+
+The second screen perturbs the isoform rather than the gene. Pooled CRISPR
+guides cut at intron-exon junctions, destroying a splice site [@tzaban2025rna].
+A gene's output then moves onto an alternative transcript, in the native genomic
+context [@tzaban2025rna]. Those authors describe the platform as pushing the
+alternative isoform up while the canonical form gives way [@tzaban2025rna]. The
+library was deliberately narrow and picked by subject, 150 receptors of the
+immunoglobulin superfamily [@tzaban2025rna]. Among them sit LAG3, TIM-3 and
+PD-1, checkpoints already established, beside many receptors whose function is
+uncharacterised [@tzaban2025rna]. Those 150 are genes, not guides and not
+perturbations. An atlas of T cell states had put immune receptors among the
+genes splicing changes reach most often, which is why they were picked
+[@tzaban2025rna]. A library drawn from the atlas that supplied its own
+candidates cannot test without bias which isoforms matter.
+
+A cytokine was what the sorting ran on. The cells were primary human T cells
+engineered with a T cell receptor specific for NY-ESO-1 [@tzaban2025rna]. They
+received the guide library together with Cas9 protein, met target cells loaded
+with peptide in co-culture, and were stained for intracellular interferon
+gamma [@tzaban2025rna]. The same stain supplied both the readout of function
+and the marker for sorting [@tzaban2025rna]. Each hit is therefore a hit for
+one cytokine, and not for killing, for tumour control or for proliferation. T
+cells drawn from three healthy donors were then sorted by how much interferon
+gamma they made [@tzaban2025rna]. That returned 24 splice-site perturbations
+raising it, among them LRRN3, SEMA4F and IL1R1 [@tzaban2025rna]. Those 24 come
+out of a library of 150 genes.
+
+### The knockout arm run beside it
+
+A reference arm was built into the same design. The same receptor gene set
+also went through a plain gene-level knockout screen [@tzaban2025rna]. That
+arm covered three T cell populations. Jurkat cells were sorted there on
+interleukin 2 output, while interferon gamma sorted the primary blood
+mononuclear cells [@tzaban2025rna]. That fixes the level a splicing
+perturbation has to beat. The first thing to say about the comparison is that
+the two arms share neither their cells nor their cytokine.
+
+On the hits themselves the two arms barely agreed. Of the 24 positive hits, BSG
+alone also ranked near the top of the knockout screen [@tzaban2025rna]. LRRN3
+and BTN3A1 went the other way in each screen, since knocking the gene out
+lowered interferon gamma while cutting the splice site raised it
+[@tzaban2025rna]. What that supports is narrower than it looks. As they were
+run, the two screens agreed on a single hit out of 24, in unlike cells and on
+unlike sorting cytokines. Two noisy screens in unlike cells would also overlap
+about that much. So the weight belongs on the two reversals of direction rather
+than on the overlap count. No other pair of screens in this book's corpus puts
+one gene set through both kinds of perturbation. That is why it is worth the
+space here.
+
+### Four hits checked one at a time
+
+Four of the hits were then taken up individually, one guide at a time
+[@tzaban2025rna]. Half of them did not show the isoform shift they were meant to
+show [@tzaban2025rna]. Editing lifted LRRN3-203 robustly, and lifted SEMA4F-201
+as well [@tzaban2025rna]. HAVCR2-207 sits only 37 bases away from the canonical
+transcript, which put it under the assay's detection threshold
+[@tzaban2025rna]. The TMIGD2-203 shift was modest, and it did not reach
+significance [@tzaban2025rna]. Undetectable by that assay is not the same as
+unchanged. Two of four is the share of this screen's mechanism confirmed at the
+level of the transcript. That arithmetic is this book's rather than the paper's.
+
+The hits also went back through a focused sub-library, the top 24 splicing
+targets beside control genes [@tzaban2025rna]. Three independent experiments
+each used cells from three healthy donors, which is nine biological replicates
+and not nine donors [@tzaban2025rna]. Four targets raised interferon gamma
+consistently, donor to donor and experiment to experiment: HAVCR2, LRRN3, SEMA4F
+and TMIGD2 [@tzaban2025rna]. All four also lifted a degranulation readout of
+killing capacity [@tzaban2025rna]. Two of those four are the pair whose isoform
+shift the single-guide work could not confirm. For those two the effector
+phenotype rests on no demonstrated shift.
+
+### One isoform in a mouse, and in four cohorts
+
+One of the four was carried into an animal. NSG mice received A375 melanoma
+cells and, with them, receptor-engineered T cells whose guides promote
+LRRN3-203 [@tzaban2025rna]. Tumour growth in that group was significantly
+delayed [@tzaban2025rna]. Of that group 25 per cent were long-term survivors,
+and of the controls none were [@tzaban2025rna]. Imaging at day 60 found 55 per
+cent progression-free in that group, where the control-guide recipients were
+at 33 per cent [@tzaban2025rna]. That is a different measure from survival and
+does not belong in one series with it. This book gives both as percentages,
+because the animal counts behind them are not settled. Those T cells had their
+own splicing redirected by editing, which is not the same as delivering a
+transcript. Both the mouse experiment and the screen behind it are reported in
+a preprint.
+
+The same isoform distinction turns up in public tumour data. In four Cancer
+Genome Atlas cohorts, total LRRN3 at higher levels went modestly with longer
+survival [@tzaban2025rna]. For LRRN3-203 that association strengthened, and for
+LRRN3-201 it disappeared [@tzaban2025rna]. Prostate adenocarcinoma patients high
+for LRRN3-203 passed 95 per cent survival at ten years, where the low group sat
+near 60 per cent [@tzaban2025rna]. That is one cohort of the four. LRRN3 read
+out of bulk tumour RNA is read out of whatever cells the tumour holds. It is not
+a measurement made in T cells. The survival curve and the animal experiment run
+in one direction, and both are one group's work on one isoform in one paper.
+
+Those authors are explicit that the panel's size was a choice and not a ceiling.
+They narrowed it to 150 receptors deliberately, to interrogate receptor splicing
+in depth without thinning what the screen could see [@tzaban2025rna]. They
+describe the platform as extensible to larger libraries [@tzaban2025rna]. What
+they name as the brake on extending it is the hand design of every splicing
+guide [@tzaban2025rna]. That is a step they expect to get easier as the
+prediction of splicing regulatory sequence improves [@tzaban2025rna].
+
+### Splicing programmes scored from a gene-level screen
+
+The third screen trades the other way. It perturbs genes, and resolves splicing
+as an inferred activity score. Across the screen's 2,285 knockdowns, two groups
+of splicing factors tracked each other inversely [@angladagirotto2025using]. A
+knockdown that lifted the oncogenic-like group's inferred activity pushed the
+tumour-suppressor-like group down, and the reverse held too, the two scores
+correlating at minus 0.49 [@angladagirotto2025using]. Those authors take this as
+cross-regulation between splicing factors, rather than two responses arising
+separately [@angladagirotto2025using]. Each quantity is a median of inferred
+activities and not a measurement. The two scores are computed from one
+expression signature through overlapping networks. Two scores built that way can
+correlate negatively for reasons of construction alone. Nothing here shows one
+set repressing the other.
+
+The screen's perturbed genes were then ranked by how far each knockdown tipped
+one programme against the other [@angladagirotto2025using]. Mostly
+splicing-related gene sets came out at the top, which those authors read as
+splicing factors counting among the regulators of that shift
+[@angladagirotto2025using]. A score assembled from the target networks of
+splicing factors will rank splicing perturbations highest, which comes close to
+circular. This book takes the result no further than that.
+
+What the splice-site arm adds to the chapter is not a longer list of oncogenic
+isoforms. It is a direct test of whether deleting a gene and redirecting its
+splicing answer the same question. In two genes of 24 they answered in opposite
+directions [@tzaban2025rna].
 
 ## Splicing factor mutations {#sec-splicing-factors}
 
