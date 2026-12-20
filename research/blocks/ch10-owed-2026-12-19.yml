@@ -7,7 +7,7 @@ note: 'Twelve new records, VAR-478 to VAR-489, and twenty-three patches, built a
   at md5 8d819e650dfc60ca20ffebef8fbdb6fa. Rebuild rather than merge if the base has moved. ALL TWENTY-THREE
   PATCHES carry id and the changed fields only, with no source and no evidence key, so merge_blocks.py
   treats each as a patch and merges it field by field. Every patched note is the existing note copied
-  verbatim by script from the base file with one paragraph appended, so verbatim containment holds. Six
+  verbatim by script from the base file with one paragraph appended, so verbatim containment holds. Seven
   patches also carry a changed claim, VAR-106, VAR-149, VAR-150, VAR-177, VAR-190, VAR-191 and VAR-194;
   every one is an insertion or a unit correction read off a line the record already cites, no stored quote
   and no lines field is touched anywhere in this block, and each was applied by script as a single exact
@@ -34,7 +34,33 @@ note: 'Twelve new records, VAR-478 to VAR-489, and twenty-three patches, built a
   ch01040506:10-13 is confirmed and unclosed: med_681f0a9e6da7 does hold two versions of its own abstract,
   differing on six quantities, but a meta.json field carries no line label and so cannot carry an audit
   quote. Recorded in a lead and on the notes of VAR-147, VAR-148 and VAR-478, with the finding that the
-  paper''s own results text at L25 and L26 agrees with the L1 version the records use.'
+  paper''s own introduction at L6, results at L25 and L26 and discussion at L38 all agree with the L1
+  version the records use, and that the two abstracts differ in kind as well as on six figures: the metadata
+  version calls the adipose stem cell arm simulations based on metabolic stimulation and gives no gain
+  figure for it. WHAT THIS BLOCK DEPENDS ON IN THE BASE. For the 23 patches, only each record''s existing
+  note and claim text; the patches carry no source and no evidence key and touch no quote and no lines
+  field. For the 12 new records, the source block of one base record on the same doc_id, for twelve documents
+  none of which carries a RESOLVE_FROM_DOI author list. scripts/resolve_metadata.py will change the base
+  md5 and may rewrite source.journal on kimhellmuth2020celltype, orchard2025crosscohort, trans2018omnigenicinheritance
+  and transcriptome2021directed; none of those four is a document this block copies a source from, and
+  no claim here rests on a byline of any of them, so a Crossref fill does not invalidate this block. Measured
+  for this pass: research/10-variants-qtl.yml holds 18 RESOLVE_FROM_DOI field lines, 17 of them journal
+  and 1 authors, across 17 records on four bibkeys, plus 8 further mentions of the string inside note
+  text. Only transcriptome2021directed, on VAR-029, lacks an author list, and no open register row for
+  this chapter depends on it. PROSE WRITTEN IN THE SAME PASS, so a later reader can tell the record work
+  from the writing. chapters/10-variants-qtl.qmd was edited at fifteen sites. Nine of them write from
+  records this block does not touch, the own-method and byline records VAR-117, VAR-265, VAR-467, VAR-469,
+  VAR-470, VAR-471, VAR-472, VAR-473, VAR-475, VAR-476 and VAR-477, all written or amended by the pass
+  of 2026-12-18 and cited by no sentence until now; none of those twelve source documents was opened in
+  this pass, so no prose was drafted with source text in view. The rest write from records in this block
+  or correct a defect it exposed: the unit of the odhams counts, the unit of the 197, the five continental
+  groups, the six named African populations, the two false discovery rates in @sec-celltype-qtl, the one-or-more
+  scoping of the 34 per cent, the two trans procedures, the four per-tissue counts, the EU against CEU
+  labels, the prioritised 242, the scanner-modification clearance, the guideline''s third and fourth recommendations,
+  and the same-cells sentence in @sec-context-qtl, which asserted what document 45445921 does not say
+  and has been corrected. Three further hunks write the cis-expression frequency floor from VAR-487, the
+  shared printed name from VAR-488 and the MESA diversity passage from the VAR-191 patch, so every one
+  of the twelve new records has at least one sentence written from it in this pass.'
 claims:
 - id: VAR-478
   claim: 'The locus unit behind that colocalisation count is not a position on a chromosome. In this analysis
@@ -67,32 +93,33 @@ claims:
   note: 'tier: a reanalysis''s own comparison of its colocalisations against those from the static map
     of the same data. WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. WHY IT EXISTS. Register row ch10:10-16 asks for VAR-147''s claim to name the unit of the
-    197, because the chapter asserts at :380-381 that the denominator is loci and not GWAS associations
-    and no claim said so. The register adds that whichever unit is right has to come from this document
-    and that its pass did not open it. It has now been opened. L26 settles the unit outright and L25 says
-    what the unit is made of, so the fact is kind 1 under research/SCHEMA.md and is anchored rather than
-    promoted from the note. WHY A NEW RECORD RATHER THAN A PATCH. VAR-147 cites L1, the abstract, and
-    the two lines that carry the definition are results text. A patch cannot move or widen an evidence.lines
-    field, so the unit had to come with its own anchor. VAR-147''s note now points here. WHAT THE PROSE
-    MAY NOT TAKE FROM THIS. The word loci is the paper''s own and it does not mean a genomic interval
-    here; a chapter sentence that prints 270 loci without the gene-by-trait-by-compartment definition
-    invites the reading this record exists to close. NO SHARED ANCHOR. L25 and L26 of this document are
-    cited by no other record in research/*.yml; VAR-147 cites L1 and VAR-148 cites L1 and L6. LINES READ
-    WHOLE. L1, L19, L25 and L26 of this document were each dumped to a file and read entire. The ordinals
-    and counts in this claim were read off L25 and L26 themselves and not carried from any report. A DISCREPANCY
-    INSIDE THIS DOCUMENT, recorded and not claimed. Its meta.json abstract is a different version of its
-    own abstract from the one at L1: it gives 2,983 context-dependent eGenes where L1 gives 3,155 context-dependent
-    eQTL associations, 1,951 against 2,022, 329 colocalisations against 374, 83 traits against 94, 230
-    loci against 270 and 174 unrecovered against 197, and it names the first quantity eGenes where L1
-    names it associations. That is register row ch01040506:10-13. The figures this book uses are the ones
-    the body text supports: L25 and L26, read whole, agree with L1 and not with the metadata abstract.
-    The discrepancy itself is not claimed anywhere, because a meta.json field is not a line-addressed
-    document body and so cannot carry an audit quote under research/SCHEMA.md; a lead in this block records
-    it and says it may be a corpus job rather than a records one.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. WHY IT EXISTS. Register row ch10:10-16 asks for VAR-147''s
+    claim to name the unit of the 197, because the chapter asserts at @sec-celltype-qtl that the denominator
+    is loci and not GWAS associations and no claim said so. The register adds that whichever unit is right
+    has to come from this document and that its pass did not open it. It has now been opened. L26 settles
+    the unit outright and L25 says what the unit is made of, so the fact is kind 1 under research/SCHEMA.md
+    and is anchored rather than promoted from the note. WHY A NEW RECORD RATHER THAN A PATCH. VAR-147
+    cites L1, the abstract, and the two lines that carry the definition are results text. A patch cannot
+    move or widen an evidence.lines field, so the unit had to come with its own anchor. VAR-147''s note
+    now points here. WHAT THE PROSE MAY NOT TAKE FROM THIS. The word loci is the paper''s own and it does
+    not mean a genomic interval here; a chapter sentence that prints 270 loci without the gene-by-trait-by-compartment
+    definition invites the reading this record exists to close. NO SHARED ANCHOR. L25 and L26 of this
+    document are cited by no other record in research/*.yml; VAR-147 cites L1 and VAR-148 cites L1 and
+    L6. LINES READ WHOLE. L1, L19, L25 and L26 of this document were each dumped to a file and read entire.
+    The ordinals and counts in this claim were read off L25 and L26 themselves and not carried from any
+    report. A DISCREPANCY INSIDE THIS DOCUMENT, recorded and not claimed. Its meta.json abstract is a
+    different version of its own abstract from the one at L1: it gives 2,983 context-dependent eGenes
+    where L1 gives 3,155 context-dependent eQTL associations, 1,951 against 2,022, 329 colocalisations
+    against 374, 83 traits against 94, 230 loci against 270 and 174 unrecovered against 197, and it names
+    the first quantity eGenes where L1 names it associations. That is register row ch01040506:10-13. The
+    figures this book uses are the ones the body text supports: L25 and L26, read whole, agree with L1
+    and not with the metadata abstract. The discrepancy itself is not claimed anywhere, because a meta.json
+    field is not a line-addressed document body and so cannot carry an audit quote under research/SCHEMA.md;
+    a lead in this block records it and says it may be a corpus job rather than a records one.'
 - id: VAR-479
   claim: The 242 variants the laboratories went back to were chosen, not sampled. Each pair of laboratories
     picked which of its own interpretation differences to revisit, taking first the variants one laboratory
@@ -121,30 +148,34 @@ claims:
   confidence: high
   note: 'tier: a study''s own account of how it selected the cases it re-examined. WRITTEN 2026-12-19
     by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml, built against base
-    md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md: each record
-    here exists because a sentence, a heading or a table cell in chapter 10 rested on a note, a lead or
-    nothing at all. Every register row was re-checked against the files before it was obeyed, and twenty-one
-    of the fifty-three open rows turned out to have been closed already by the pass of 2026-12-18. WHY
-    IT EXISTS. Register row ch10:10-65 says the 242 were a chosen subset of the 724 rather than a sample
-    and that the authors say so at two lines no record cites. Both were opened. L31, the methods, gives
-    the selection rule and the priority order; L38 gives the composition of the chosen set. VAR-319''s
-    claim says only that the laboratories reassessed 242 of the 724, so a reader of the chapter at :2097-2098
-    is left to assume a sample, and the resolution rate that follows is a rate over variants picked for
-    being resolvable. Kind 1 under research/SCHEMA.md and anchored, not promoted. NOT CLAIMED HERE. The
-    724, the 242 as a fraction of it and the 87.2 per cent resolved are VAR-319''s and VAR-320''s on L17,
-    L19, L42 and L43; this record repeats the 242 only because the selection rule is about that set. That
-    a rate measured on a prioritised subset cannot be read as a rate over all discordances is this project''s
-    inference and stays out of every claim. NO SHARED ANCHOR. L31 and L38 of this document are cited by
-    no other record: VAR-318 cites L34 to L36, VAR-319 L17 and L19, VAR-320 L42 and L43, VAR-321 L40,
-    L42, L46 and L47. LINES READ WHOLE. L17, L18, L19, L31 and L38 of this document were each dumped to
-    a file and read entire. The two counts 116 and 126 were read off L38 itself.'
+    md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md: every entry
+    in that block, new record or patch, is there because a sentence, a heading or a table cell in chapter
+    10 rested on a note, a lead, a stored audit quote or nothing at all, or because a record a closing
+    one touches had to declare a shared line. Every register row was re-checked against the files before
+    it was obeyed, and twenty-one of the fifty-three open rows turned out to have been closed already
+    by the pass of 2026-12-18. WHY IT EXISTS. Register row ch10:10-65 says the 242 were a chosen subset
+    of the 724 rather than a sample and that the authors say so at two lines no record cites. Both were
+    opened. L31, the methods, gives the selection rule and the priority order; L38 gives the composition
+    of the chosen set. VAR-319''s claim says only that the laboratories reassessed 242 of the 724, so
+    a reader of @sec-lab-concordance is left to assume a sample, and the resolution rate that follows
+    is a rate over variants prioritised by the severity of the disagreement, which is the rule L31 states.
+    Whether they were also the easiest to resolve is on neither line and is not claimed. Kind 1 under
+    research/SCHEMA.md and anchored, not promoted. NOT CLAIMED HERE. The 724, the 242 as a fraction of
+    it and the 87.2 per cent resolved are VAR-319''s and VAR-320''s on L17, L19, L42 and L43; this record
+    repeats the 242 only because the selection rule is about that set. That a rate measured on a prioritised
+    subset cannot be read as a rate over all discordances is this project''s inference and stays out of
+    every claim. NO SHARED ANCHOR. L31 and L38 of this document are cited by no other record: VAR-318
+    cites L34 to L36, VAR-319 L17 and L19, VAR-320 L42 and L43, VAR-321 L40, L42, L46 and L47. LINES READ
+    WHOLE. L17, L18, L19, L31 and L38 of this document were each dumped to a file and read entire. The
+    two counts 116 and 126 were read off L38 itself.'
 - id: VAR-480
   claim: 'The same guideline runs in both directions. Its third recommendation tells clinicians that in
     node-negative, oestrogen-receptor-positive, HER2-negative disease a high-risk score from one named
     expression test may be taken as support for offering adjuvant chemotherapy, and that a high recurrence
     score of that kind is able to predict who benefits from it. Its qualifying statement restricts that
-    to the one test: for the other four assays it names, the guideline says the evidence is not enough
-    to show that chemotherapy predictably helps clinically low-risk patients whose score comes back high.'
+    to the one test: for the other four assays it names, the guideline says there is not enough evidence
+    that a high score from them identifies who gains from chemotherapy among patients at low clinical
+    risk.'
   topic: the guideline recommendation that a high-risk expression result may support offering chemotherapy
   source:
     doc_id: PMC9029123
@@ -166,25 +197,27 @@ claims:
   note: 'tier: a clinical practice guideline''s own recommendation, with its own qualifying statement.
     WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. WHY IT EXISTS. Register row ch10:10-69 says recommendations 3 and 4 are named with their
-    sections, at L73 and L82, and are in no record, and that the chapter''s tension between prognostic-only
-    labelling and practice is stronger than VAR-446 alone can support. L73 and L82 are section headings
-    only; the recommendations themselves are at L74 and L83, which is where this record and VAR-481 are
-    anchored. WHAT THIS DOES AND DOES NOT SAY. It is the guideline''s recommendation, not a measured outcome.
-    The trial figures behind it sit at L78 and are not claimed here, and L78 itself records that one re-analysis
-    drew its endocrine-only comparison group from patients whose data had gone into building the assay,
-    which it says may confound those results; that is a promotable fact and no record carries it. NO SHARED
-    ANCHOR. L74 and L76 are cited by no other record: VAR-446 cites L48 and L51, VAR-447 L46, VAR-448
-    L52, VAR-457 L60 and L62. LINES READ WHOLE. L73 to L90 of this document were dumped to one file and
-    read entire. The count of four other assays was read off L76 itself.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. WHY IT EXISTS. Register row ch10:10-69 says recommendations
+    3 and 4 are named with their sections, at L73 and L82, and are in no record, and that the chapter''s
+    tension between prognostic-only labelling and practice is stronger than VAR-446 alone can support.
+    L73 and L82 are section headings only; the recommendations themselves are at L74 and L83, which is
+    where this record and VAR-481 are anchored. WHAT THIS DOES AND DOES NOT SAY. It is the guideline''s
+    recommendation, not a measured outcome. The trial figures behind it sit at L78 and are not claimed
+    here, and L78 itself records that one re-analysis drew its endocrine-only comparison group from patients
+    whose data had gone into building the assay, which it says may confound those results; that is a promotable
+    fact and no record carries it. NO SHARED ANCHOR. L74 and L76 are cited by no other record: VAR-446
+    cites L48 and L51, VAR-447 L46, VAR-448 L52, VAR-457 L60 and L62. LINES READ WHOLE. L73 to L90 of
+    this document were dumped to one file and read entire. The count of four other assays was read off
+    L76 itself.'
 - id: VAR-481
   claim: 'The fourth recommendation reaches past node-negative disease. In postmenopausal patients whose
     tumour is oestrogen-receptor-positive and HER2-negative with one to three involved nodes, the guideline
     says chemotherapy may be withheld on a low-risk score from either of two named expression tests, so
-    long as the rest of the clinical and pathological picture supports that decision. Its qualifying statement
+    long as other clinical, pathological and patient factors support the decision. Its qualifying statement
     sets the limit: patients who have not reached menopause and are under fifty benefit significantly
     from chemotherapy even when their score is low.'
   topic: the guideline recommendation permitting withholding in node-positive postmenopausal disease
@@ -208,18 +241,20 @@ claims:
   note: 'tier: a clinical practice guideline''s own recommendation, with its own qualifying statement.
     WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. WHY IT EXISTS. Register row ch10:10-70 asks for this recommendation and notes that VAR-457''s
-    claim is scoped to early-stage node-negative disease, so it does not reach the one-to-three-node postmenopausal
-    case. The scope here is the one thing the record is for, and it is the guideline''s own. NOT CLAIMED
-    HERE. No trial figure. The RxPONDER and SWOG-8814 results that support this recommendation are at
-    L89 and are in no record. The age threshold is written as a word in the claim because the source prints
-    it as an inequality. NO SHARED ANCHOR. L83 and L85 are cited by no other record on this document.
-    LINES READ WHOLE. L73 to L90 of this document were dumped to one file and read entire.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. WHY IT EXISTS. Register row ch10:10-70 asks for this recommendation
+    and notes that VAR-457''s claim is scoped to early-stage node-negative disease, so it does not reach
+    the one-to-three-node postmenopausal case. The scope here is the one thing the record is for, and
+    it is the guideline''s own. NOT CLAIMED HERE. No trial figure. The RxPONDER and SWOG-8814 results
+    that support this recommendation are at L89 and are in no record. The age threshold is written as
+    a word in the claim because the source prints it as an inequality. NO SHARED ANCHOR. L83 and L85 are
+    cited by no other record on this document. LINES READ WHOLE. L73 to L90 of this document were dumped
+    to one file and read entire.'
 - id: VAR-482
-  claim: The cross-tissue replication range rests on four small per-tissue sets. Applying intron-excision
+  claim: The cross-tissue replication range is computed from four per-tissue sets. Applying intron-excision
     quantification to four GTEx tissues returned 442 splicing QTLs in heart, 1,058 in lung, 1,047 in thyroid
     gland and 692 in whole blood, each at a 1 per cent false discovery rate, and the same analysis left
     7 to 25 per cent of splicing QTLs behaving as specific to one tissue.
@@ -243,27 +278,31 @@ claims:
   confidence: high
   note: 'tier: transcriptome-wide mapping counts in four named tissues of one cohort. WRITTEN 2026-12-19
     by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml, built against base
-    md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md: each record
-    here exists because a sentence, a heading or a table cell in chapter 10 rested on a note, a lead or
-    nothing at all. Every register row was re-checked against the files before it was obeyed, and twenty-one
-    of the fifty-three open rows turned out to have been closed already by the pass of 2026-12-18. WHY
-    IT EXISTS. Register row ch10:10-42 says the four per-tissue counts behind the sharing estimate appear
-    only in VAR-202''s note, which is where they were. They are figures this paper states on the line
-    VAR-202 already cites, so they are kind 1 and anchored here. The chapter prints the 75 to 93 per cent
-    range at :728-730 with no indication of how few events it is computed over. SHARED ANCHOR. L38 of
-    this document is also cited by VAR-202, which takes the two sharing ranges from it. The two records
-    quote non-overlapping spans, VAR-202''s the 75 to 93 per cent sentence and this one''s the per-tissue
-    count sentence, and they state different findings, which is what research/SCHEMA.md asks of a shared
-    line. The same declaration is appended to VAR-202. NOT CLAIMED HERE. The 75 to 93 per cent and the
-    9 to 48 per cent are VAR-202''s. That four sets of this size make the sharing estimate fragile is
-    this project''s reading and stays out of the claim. LINES READ WHOLE. L36, L37 and L38 of this document
-    were dumped to one file and read entire, and every count here was read off L38.'
+    md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md: every entry
+    in that block, new record or patch, is there because a sentence, a heading or a table cell in chapter
+    10 rested on a note, a lead, a stored audit quote or nothing at all, or because a record a closing
+    one touches had to declare a shared line. Every register row was re-checked against the files before
+    it was obeyed, and twenty-one of the fifty-three open rows turned out to have been closed already
+    by the pass of 2026-12-18. WHY IT EXISTS. Register row ch10:10-42 says the four per-tissue counts
+    behind the sharing estimate appear only in VAR-202''s note, which is where they were. They are figures
+    this paper states on the line VAR-202 already cites, so they are kind 1 and anchored here. The chapter
+    prints the 75 to 93 per cent range in @sec-sqtl-phenotype with no indication of how few events it
+    is computed over. SHARED ANCHOR. L38 of this document is also cited by VAR-202, which takes the two
+    sharing ranges from it. The two records quote non-overlapping spans, VAR-202''s the 75 to 93 per cent
+    sentence and this one''s the per-tissue count sentence, and they state different findings, which is
+    what research/SCHEMA.md asks of a shared line. The same declaration is appended to VAR-202. NOT CLAIMED
+    HERE. The 75 to 93 per cent and the 9 to 48 per cent are VAR-202''s. That four sets of this size make
+    the sharing estimate fragile is this project''s reading and stays out of the claim; an earlier draft
+    of this claim called the four sets small, which is the same judgement smuggled into the claim, and
+    it has been removed from the claim and from the chapter sentence written from it. LINES READ WHOLE.
+    L36, L37 and L38 of this document were dumped to one file and read entire, and every count here was
+    read off L38.'
 - id: VAR-483
-  claim: This paper gives its own European lymphoblastoid splicing-QTL yield twice and the two figures
-    differ by one. The results text puts the count at 5,774 at a 5 per cent false discovery rate, against
-    620 transcript-ratio QTLs reported by the original study of those same samples, while the row of the
-    paper's own summary table for that analysis reads 5,775. Each figure occurs once in the document and
-    nothing in it reconciles them.
+  claim: Two figures in this paper for intron-excision splicing QTLs in its European lymphoblastoid samples
+    at a 5 per cent false discovery rate differ by one. Its results text gives 5,774, in 372 samples it
+    labels EU, beside 620 transcript-ratio QTLs from the original study of those samples. Its own summary
+    table gives 5,775 under a column it heads CEU, and the row of that table for the earlier study carries
+    the same 620 the text does. The body label and the column heading are not the same word.
   topic: one analysis reported twice in one paper with counts differing by one
   source:
     doc_id: PMC5742080
@@ -277,32 +316,43 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L36,L83
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC5742080#L36,L83
+    lines: L36,L82,L83,L86
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5742080#L36,L82,L83,L86
     quote: We found 5,774 sQTLs at 5% FDR (compared to 620 trQTLs in the original study at 5% FDR
   confidence: high
   note: 'tier: a discrepancy inside one source, recorded attributed and unadjudicated as research/SCHEMA.md
     requires. WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. WHY IT EXISTS. Register row ch10:10-60 asks for the second of this paper''s two source-internal
-    discrepancies, that the running text and the Table 1 row differ by one splicing QTL for the same analysis.
-    It sat in VAR-173''s note. WHY A TABLE ROW IS CITED HERE AND IS NOT A CAPTION. research/SCHEMA.md
-    forbids a caption as the sole anchor for a fact. The caption of this table is L81 and is not cited;
-    L82 is the column header and L83 is the data row, and the fact being recorded is precisely what that
-    row prints, so the row is the primary evidence for it rather than an authors'' gloss on something
-    stated elsewhere. The body half of the discrepancy is L36, ordinary results prose. HOW THE ONCE-ONLY
-    STATEMENT WAS ESTABLISHED. A within-document grep of this document''s own content.lines for 5,775
-    returns L83 alone and one for 5,774 returns L36 alone, each run with every flag written separately.
-    That is a scoped statement about this document and not about the literature. SHARED ANCHOR, twice
-    over. L36 is VAR-173''s, whose quote is the fold-ratio sentence; this record''s span is the 5,774
-    sentence and the two do not overlap. L83 falls inside VAR-174''s L83-L85, whose quote is the Altrans
-    row on L84; this record quotes nothing from L83 at all. Findings differ in both cases. The declaration
-    is appended to VAR-173 and to VAR-174 as well as standing here. NOT CLAIMED HERE. Which of the two
-    counts is right. The document does not say, and no sentence of the book may pick one. LINES READ WHOLE.
-    L36, L37, L38 and L78 to L88 of this document were dumped to files and read entire.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. WHY IT EXISTS. Register row ch10:10-60 asks for the second
+    of this paper''s two source-internal discrepancies, that the running text and the Table 1 row differ
+    by one splicing QTL for the same analysis. It sat in VAR-173''s note. WHY A TABLE ROW IS CITED HERE
+    AND IS NOT A CAPTION. research/SCHEMA.md forbids a caption as the sole anchor for a fact. The caption
+    of this table is L81 and is not cited; L82 is the column header and L83 is the data row, and the fact
+    being recorded is precisely what that row prints, so the row is the primary evidence for it rather
+    than an authors'' gloss on something stated elsewhere. The body half of the discrepancy is L36, ordinary
+    results prose. WHAT IS THIS PROJECT''S READING AND NOT THE PAPER''S. That the table column headed
+    CEU reports the same analysis as the body sentence about 372 samples it labels EU. The ground for
+    it is that the row of the same table for the earlier study, L86, carries 620, the figure the body
+    sentence gives for that study at the same threshold. L82 is cited because it is the line that prints
+    the column heading CEU, and the claim states that heading; the heading is a table header row and not
+    a caption, and the figure under it is read from L83. threshold. The paper nowhere says the two labels
+    mean one thing, and the claim therefore reports the two figures with their labels rather than asserting
+    one analysis. L81, the caption, is not cited. SCOPE OF THE SEARCH. A within-document grep of this
+    document''s own content.lines for 5,775 returns L83 alone and one for 5,774 returns L36 alone, each
+    run with every flag written separately. That bounds where each figure occurs and is not a statement
+    that nothing in the paper reconciles them, which an earlier draft of this claim asserted and which
+    two digit greps cannot establish. SHARED ANCHOR, twice over. L36 is VAR-173''s, whose quote is the
+    fold-ratio sentence; this record''s span is the 5,774 sentence and the two do not overlap. L83 and
+    L86 both fall inside VAR-174''s L83-L85 range or beside it: L83 is inside it and L86 is not cited
+    by any other record. VAR-174''s quote is the Altrans row on L84, and this record quotes nothing from
+    L83 or L86 at all. Findings differ in both cases. The declaration is appended to VAR-173 and to VAR-174
+    as well as standing here. NOT CLAIMED HERE. Which of the two counts is right. The document does not
+    say, and no sentence of the book may pick one. LINES READ WHOLE. L36, L37, L38 and L78 to L88 of this
+    document were dumped to files and read entire.'
 - id: VAR-484
   claim: The cohort behind that concordance figure is not a pair of groups. Its 731 donors come from 26
     populations, 27 to 30 individuals in each, sorted into 5 continental groups, and the stratified mapping
@@ -329,21 +379,23 @@ claims:
   note: 'tier: a cohort''s own description of its composition, set beside the line that reports the comparison.
     WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. WHY IT EXISTS, AND WHY THE REGISTER ROW IT ANSWERS IS REFUSED AS WRITTEN. Register row
-    ch10:10-33 asks for a claim naming MAGE''s two compared continental groups. There are not two. L19,
-    read whole, gives 26 populations across 5 continental groups, and L58, read whole, reports the 97.5
-    to 99.8 per cent range between pairs of continental groups, plural, naming none of them. So the owed
-    fact as the register states it does not exist, and this record supplies what the chapter sentence
-    at :837-839 actually needs instead. WHAT IS STILL NOT AVAILABLE. Which pairs were compared, and whether
-    the range is a minimum and maximum over all pairs or something else. Neither line says. A chapter
-    sentence may not name a pair. SHARED ANCHOR, twice over. L19 is also VAR-179''s, whose quote is sliced
-    from L39 and overlaps nothing here. L58 is VAR-190''s, whose quote is the 97.5 to 99.8 per cent sentence
-    on that line; this record''s span is from L19 and overlaps it nowhere. Findings differ in both cases,
-    and the declaration is appended to VAR-179 and VAR-190. LINES READ WHOLE. L19, L20 and L58 of this
-    document were dumped to files and read entire. Every count here was read off L19 itself.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. WHY IT EXISTS, AND WHY THE REGISTER ROW IT ANSWERS IS REFUSED
+    AS WRITTEN. Register row ch10:10-33 asks for a claim naming MAGE''s two compared continental groups.
+    There are not two. L19, read whole, gives 26 populations across 5 continental groups, and L58, read
+    whole, reports the 97.5 to 99.8 per cent range between pairs of continental groups, plural, naming
+    none of them. So the owed fact as the register states it does not exist, and this record supplies
+    what the chapter sentence in @sec-qtl-ancestry actually needs instead. WHAT IS STILL NOT AVAILABLE.
+    Which pairs were compared, and whether the range is a minimum and maximum over all pairs or something
+    else. Neither line says. A chapter sentence may not name a pair. SHARED ANCHOR, twice over. L19 is
+    also VAR-179''s, whose quote is sliced from L39 and overlaps nothing here. L58 is VAR-190''s, whose
+    quote is the 97.5 to 99.8 per cent sentence on that line; this record''s span is from L19 and overlaps
+    it nowhere. Findings differ in both cases, and the declaration is appended to VAR-179 and VAR-190.
+    LINES READ WHOLE. L19, L20 and L58 of this document were dumped to files and read entire. Every count
+    here was read off L19 itself.'
 - id: VAR-485
   claim: The six African populations in that map are named with their sample counts. From the 1000 Genomes
     Project came 99 Esan in Nigeria, 112 Gambian in the Western Division, 97 Luhya in Webuye in Kenya,
@@ -375,28 +427,30 @@ claims:
   confidence: high
   note: 'tier: a cohort''s own description of its composition. WRITTEN 2026-12-19 by the chapter 10 owed-records
     pass (research/blocks/ch10-owed-2026-12-19.yml, built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa).
-    It works from research/reviews/RECORDS-OWED.md: each record here exists because a sentence, a heading
-    or a table cell in chapter 10 rested on a note, a lead or nothing at all. Every register row was re-checked
-    against the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to
-    have been closed already by the pass of 2026-12-18. WHY IT EXISTS. Register row ch10:10-34 says the
-    six African populations are never named and no claim names them, and the chapter at :842-843 prints
-    the figure of six with no names. All six are on L31, so the fact is kind 1 and anchored. THE COUNTS
-    CLOSE. The six add to the 599 donors VAR-213''s claim gives, which was checked by addition from the
-    figures on L31 and not carried from any other document. NOT CLAIMED HERE. The splicing-QTL yields
-    per population and the pairwise replication figures are VAR-213''s, VAR-214''s and VAR-215''s. The
-    chromatin-accessibility subset is given in the claim without its count because 100 is VAR-213''s figure
-    from L28 and this record does not cite that line. NO SHARED ANCHOR. L31 of this document is cited
-    by no other record: VAR-213 cites L28 and L50, VAR-214 L54, VAR-215 L28 and L53, VAR-277 L2. LINES
-    READ WHOLE. L28 and L31 of this document were dumped to files and read entire. The population names,
-    their order and their counts were read off L31 itself; a corpus-wide pattern of surname-like population
-    names was deliberately not used, because a pattern narrow enough to match what was expected cannot
-    say what is there.'
+    It works from research/reviews/RECORDS-OWED.md: every entry in that block, new record or patch, is
+    there because a sentence, a heading or a table cell in chapter 10 rested on a note, a lead, a stored
+    audit quote or nothing at all, or because a record a closing one touches had to declare a shared line.
+    Every register row was re-checked against the files before it was obeyed, and twenty-one of the fifty-three
+    open rows turned out to have been closed already by the pass of 2026-12-18. WHY IT EXISTS. Register
+    row ch10:10-34 says the six African populations are never named and no claim names them, and @sec-qtl-ancestry
+    printed the figure of six with no names. All six are on L31, so the fact is kind 1 and anchored. THE
+    COUNTS CLOSE. The six add to the 599 donors VAR-213''s claim gives, which was checked by addition
+    from the figures on L31 and not carried from any other document. NOT CLAIMED HERE. The splicing-QTL
+    yields per population and the pairwise replication figures are VAR-213''s, VAR-214''s and VAR-215''s.
+    The chromatin-accessibility subset is given in the claim without its count because 100 is VAR-213''s
+    figure from L28 and this record does not cite that line. NO SHARED ANCHOR. L31 of this document is
+    cited by no other record: VAR-213 cites L28 and L50, VAR-214 L54, VAR-215 L28 and L53, VAR-277 L2.
+    LINES READ WHOLE. L28 and L31 of this document were dumped to files and read entire. The population
+    names, their order and their counts were read off L31 itself; a corpus-wide pattern of surname-like
+    population names was deliberately not used, because a pattern narrow enough to match what was expected
+    cannot say what is there.'
 - id: VAR-486
   claim: That clearance is a modification of an earlier one rather than a fresh clinical clearance. The
     review records the device as substantially equivalent to the same company's earlier submission for
-    the same test, leaving the indications for use unchanged and the technology close to unchanged, with
-    one named make of microarray scanner now permitted. The analyses it presents relating the test's index
-    to clinical outcome come from a study that was submitted under that earlier clearance.
+    the same test, leaving the indications for use unchanged and the technology close to unchanged, the
+    sole difference being that one named make of microarray scanner is now permitted. The analyses it
+    presents relating the test's index to clinical outcome come from a study that was submitted under
+    that earlier clearance.
   topic: what kind of submission the second clearance for the expression test is
   source:
     doc_id: fda_6b5d9d4183dc
@@ -415,32 +469,37 @@ claims:
   confidence: high
   note: 'tier: the reviewing agency''s own statement of the basis on which it cleared the device. WRITTEN
     2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml, built against
-    base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md: each record
-    here exists because a sentence, a heading or a table cell in chapter 10 rested on a note, a lead or
-    nothing at all. Every register row was re-checked against the files before it was obeyed, and twenty-one
-    of the fifty-three open rows turned out to have been closed already by the pass of 2026-12-18. WHY
-    IT EXISTS. Register row ch10:10-71 says nothing in either record on this document tells a writer that
-    it is not a fresh clinical clearance, and that a grep of every claim in research/*.yml for K201902
-    and for RASTER returns nothing. VAR-408 carries the prognostic-only indication and VAR-409 the cleared
-    population and the five-year horizon; neither says what kind of submission this is. The chapter leans
-    on the prognostic-only labelling at :2211. WHAT IS DELIBERATELY NOT SAID. That this is the only clinical
-    evidence in the document. That is an absence and this record does not assert it; what the lines support
-    is that the outcome analyses presented came from a study submitted previously, which is weaker and
-    is what the claim says. The predicate''s own number, K141142, is on L55 and is left to the note because
-    the claim does not need it. THE PATIENT COUNT IS NOT CLAIMED. L74 is the body of the table of recurrence
-    risk by index level and its total reads 345 patients. That is a table row rather than prose, the figure
-    is a column total, and no sentence of the book needs it, so it is recorded here and claimed nowhere.
-    ADDRESSING CHECKED. research/AGENT-BRIEFS.md records that cat and grep can disagree by one line on
-    an FDA document. On this document they agree at the lines used: a grep with every flag written separately
-    put substantially equivalent at L7 and L55 and RASTER at L70 and L73, and cat on those labels returned
-    the matching text. The first label of this document is L1, not L0. NO SHARED ANCHOR. L55 and L70 are
-    cited by no other record: VAR-408 cites L24 and VAR-409 L23 and L24. LINES READ WHOLE. L1 to L10,
-    L55, L69, L70 to L73 and L77 to L80 of this document were dumped to files and read entire.'
+    base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md: every
+    entry in that block, new record or patch, is there because a sentence, a heading or a table cell in
+    chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a record a
+    closing one touches had to declare a shared line. Every register row was re-checked against the files
+    before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been closed already
+    by the pass of 2026-12-18. WHY IT EXISTS. Register row ch10:10-71 says nothing in either record on
+    this document tells a writer that it is not a fresh clinical clearance, and that a grep of every claim
+    in research/*.yml for K201902 and for RASTER returns nothing. VAR-408 carries the prognostic-only
+    indication and VAR-409 the cleared population and the five-year horizon; neither says what kind of
+    submission this is. The chapter leans on the prognostic-only labelling in @sec-cleared-tests. WHAT
+    IS DELIBERATELY NOT SAID. That this is the only clinical evidence in the document. That is an absence
+    and this record does not assert it; what the lines support is that the outcome analyses presented
+    came from a study submitted previously, which is weaker and is what the claim says. The predicate''s
+    own number, K141142, is on L55 and is left to the note because the claim does not need it. THE PATIENT
+    COUNT IS NOT CLAIMED. L74 is the body of the table of recurrence risk by index level and its total
+    reads 345 patients. That is a table row rather than prose, the figure is a column total, and no sentence
+    of the book needs it, so it is recorded here and claimed nowhere. ADDRESSING CHECKED. research/AGENT-BRIEFS.md
+    records that cat and grep can disagree by one line on an FDA document. On this document they agree
+    at the lines used: a grep with every flag written separately put substantially equivalent at L7 and
+    L55 and RASTER at L70 and L73, and cat on those labels returned the matching text. The first label
+    of this document is L1, not L0. NO SHARED ANCHOR. L55 and L70 are cited by no other record: VAR-408
+    cites L24 and VAR-409 L23 and L24. LINES READ WHOLE. L1 to L10, L55, L69, L70 to L73 and L77 to L80
+    of this document were dumped to files and read entire.'
 - id: VAR-487
   claim: The cis-expression scan in that release admitted every variant whose minor allele frequency across
     the 838 donors reached 0.01, tested it against genes within 1 Mb of a transcription start site, used
     the same variant set in every tissue, and called a gene significant at a false discovery rate threshold
-    of 0.05 on gene-level q-values.
+    of 0.05 on gene-level q-values. The section setting out the cis-splicing scan restates no frequency
+    restriction of its own. It presents that scan as closely following the cis-expression one, names the
+    same software, the same window and the same false discovery rate computation, and adds grouped permutations
+    over a gene's intron clusters.
   topic: the allele-frequency floor and threshold of the cis-expression scan in that release
   source:
     doc_id: bio_f292f4666c1a
@@ -461,42 +520,54 @@ claims:
     metadata_source: crossref
   evidence:
     text_access: full_text
-    lines: L349
-    anchor: https://paperclip.gxl.ai/citations/papers/bio_f292f4666c1a#L349
+    lines: L349,L360
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_f292f4666c1a#L349,L360
     quote: all variants with minor allele frequency $\ge 0.01$ across the 838 donors were included
   confidence: high
   note: 'tier: a consortium''s own statement of how it ran one of its scans. WRITTEN 2026-12-19 by the
     chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml, built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa).
-    It works from research/reviews/RECORDS-OWED.md: each record here exists because a sentence, a heading
-    or a table cell in chapter 10 rested on a note, a lead or nothing at all. Every register row was re-checked
-    against the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to
-    have been closed already by the pass of 2026-12-18. WHY IT EXISTS. Register row ch10:10-58 says that
-    the trans scan''s allele-frequency floor being five times the cis scans'' appears only in a note,
-    and that no claim gives the cis floor: the only 0.01 in the file was VAR-167''s, a different resource.
-    The cis figure is now anchored here, on a line no record cited. Set beside VAR-195''s claim, which
-    gives the trans-splicing scan''s floor of 0.05, a reader can see the relation without any claim asserting
-    it, which is what research/SCHEMA.md asks for a rule that lives in a note. WHAT STAYS OUT. The words
-    five times, and the conclusion that the two counts are therefore not drawn from one tested space.
-    Both are this project''s arithmetic and judgement on two stated figures and neither is written into
-    any claim. THE SPLICING SIDE OF THE CIS SCAN HAS NO FLOOR OF ITS OWN. L360, VAR-161''s line, read
-    whole, presents the cis-splicing mapping as closely following the cis-expression procedure of the
-    preceding section and states no minor allele frequency restriction at all. So the claim is scoped
-    to the expression scan, and a chapter sentence about the cis scans in the plural would be reaching
-    past what either line says. NO SHARED ANCHOR. L349 of this document is cited by no record in research/*.yml;
-    the eleven records on it cite L2, L104, L108, L111, L112, L128, L130, L131, L132, L133, L134, L152,
-    L320, L360, L379 and L471-L472. LINES READ WHOLE. L111, L320, L349, L350, L351, L352, L360, L377,
-    L378 and L379 of this document were dumped to files and read entire. Two targeted greps for the cis
-    floor, on the latex form of the inequality and on the string 0.01, each missed it; it was found through
-    a grep for minor allele with every flag written separately, and a negative from the first two greps
-    would have been wrong.'
+    It works from research/reviews/RECORDS-OWED.md: every entry in that block, new record or patch, is
+    there because a sentence, a heading or a table cell in chapter 10 rested on a note, a lead, a stored
+    audit quote or nothing at all, or because a record a closing one touches had to declare a shared line.
+    Every register row was re-checked against the files before it was obeyed, and twenty-one of the fifty-three
+    open rows turned out to have been closed already by the pass of 2026-12-18. WHY IT EXISTS. Register
+    row ch10:10-58 says that the trans scan''s allele-frequency floor being five times the cis scans''
+    appears only in a note, and that no claim gives the cis floor: the only 0.01 in the file was VAR-167''s,
+    a different resource. The cis figure is now anchored here, on a line no record cited. Set beside VAR-195''s
+    claim, which gives the trans-splicing scan''s floor of 0.05, a reader can see the relation without
+    any claim asserting it, which is what research/SCHEMA.md asks for a rule that lives in a note. WHAT
+    STAYS OUT. The words five times, and the conclusion that the two counts are therefore not drawn from
+    one tested space. Both are this project''s arithmetic and judgement on two stated figures and neither
+    is written into any claim. THE SPLICING SIDE RESTATES NO FLOOR, WHICH IS NOT THE SAME AS HAVING NONE.
+    L360, now cited here and also VAR-161''s, read whole, presents the cis-splicing mapping as closely
+    following the cis-expression procedure of the preceding section, names the same software, window and
+    false discovery rate computation, and gives no minor allele frequency restriction of its own. What
+    that supports is that the section does not restate a floor, which is what the claim says. It does
+    not support a claim that the splicing scan had no floor. L106 and L108, both read whole, put 0.01
+    in the frame: L106 counts the release''s variants at or above that frequency and L108 gives its cis-expression
+    variant total as a share of them, while the cis-splicing sentence on L108 carries no frequency at
+    all. A grep of this document for MAF, every flag written separately, returns thirty-eight lines, of
+    which six were opened: L106, L108, L287, L289, L349 and L379. A chapter sentence giving the cis-splicing
+    scan a floor, or denying it one, reaches past every line read. SHARED ANCHOR. L349 is cited by no
+    other record, but L360 is VAR-161''s, whose quote is sliced from L360 itself; this record''s quote
+    is sliced from L349, the two spans do not overlap, and the findings differ, VAR-161''s being how a
+    splicing QTL is called and this one''s being the frequency floor and the absence of one on the splicing
+    side. The declaration is appended to VAR-161. The eleven other records on this document cite L2, L104,
+    L108, L111, L112, L128, L130, L131, L132, L133, L134, L152, L320, L360, L379 and L471-L472. LINES
+    READ WHOLE. L111, L320, L349, L350, L351, L352, L360, L377, L378 and L379 of this document were dumped
+    to files and read entire. HOW THE LINE WAS FOUND, STATED ACCURATELY BECAUSE A FIRST DRAFT OF THIS
+    NOTE WAS NOT. A grep for the latex form of the inequality returned nothing, which would have been
+    a false negative had it been believed. A grep for the bare string 0.01 did return L349, among twenty-six
+    lines, so it was not a negative at all. What identified the line was a grep for minor allele, four
+    lines, followed by opening L349 whole. Every flag was written separately on all three.'
 - id: VAR-488
-  claim: The paper arguing that the two classes of QTL look more independent than they are is not at arm's
-    length from the quantification those comparisons were made with. Its own byline closes on Yang I.
-    Li, last of nine names, and its reference list credits the intron-excision method to Li, Y. I. as
-    that method's first-listed author, under a digital object identifier matching character for character
-    the one this book records for the method. What one document therefore establishes is a shared name
-    across a byline and a reference entry; the entry stops after the first author, so no further name
-    is claimed from it.
+  claim: The paper arguing that a lead-variant comparison overstates how independent the two classes of
+    QTL are shares a printed name with the method those comparisons were quantified with. Its own byline
+    closes on Yang I. Li, last of nine names, and its reference list credits the intron-excision method
+    to Li, Y. I. as that method's first-listed author, under a digital object identifier matching character
+    for character the one this book records for the method. What one document therefore establishes is
+    a shared name across a byline and a reference entry; the entry stops after the first author, so no
+    further name is claimed from it.
   topic: the unproductive-splicing argument against the intron-excision method it argues about
   source:
     doc_id: PMC11387194
@@ -518,28 +589,30 @@ claims:
   note: 'tier: a byline relation read off one document''s own byline and its own reference entry for the
     other work. WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. WHY IT EXISTS. Register rows ch10:10-25 and ch01040506:10-06 both ask for it, the first
-    saying the group arguing at :491 is not an independent commentator on the counts it argues about,
-    the second listing it among the seven relations the byline pass of 2026-12-12 left for a following
-    one. The fact sat in VAR-205''s note, and a grep of every claim in research/*.yml for the name returned
-    nothing. The pass of 2026-12-18 named this as the obvious next tranche. THE STRONGEST SHAPE WAS AVAILABLE.
-    One document prints both sides. L3 is this paper''s byline, dumped and counted off the line: Benjamin
-    Fair, Carlos F. Buen Abad Najar, Junxing Zhao, Stephanie Lozano, Austin Reilly, Gabriela Mossian,
-    Jonathan P. Staley, Jingxin Wang, Yang I. Li, nine names, the last of them the one at issue. L183
-    is its reference 56, read whole, which prints the method paper with 10.1038/s41588-017-0004-9, identical
-    to the doi field of every li2017annotation record in this file. The identification rests on that identifier
-    and not on a title or a surname. WHAT IS CLAIMED AND WHAT IS NOT. A match of a surname with two initials,
-    between a byline line and a reference entry, in one document. Not one laboratory, not an identity
-    of persons established by anything stronger than those two printed strings, and not the inference
-    that a commentator sharing a name with a method is for that reason unable to judge it. That last is
-    kind 3 under research/SCHEMA.md, this project''s own judgement, and the chapter may state it in the
-    book''s own voice and own it or not state it at all. NO SHARED ANCHOR. L3 and L183 of this document
-    are cited by no other record: VAR-205 cites L42, VAR-206 L40, VAR-207 L39, VAR-208 L38, VAR-209 L41,
-    VAR-210 L70, VAR-211 L20. LINES READ WHOLE. L1 to L5 and L183 of this document were dumped to files
-    and read entire, and the nine names and the position of the last were counted off L3 itself.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. WHY IT EXISTS. Register rows ch10:10-25 and ch01040506:10-06
+    both ask for it, the first saying the group arguing in @sec-qtl-position is not an independent commentator
+    on the counts it argues about, the second listing it among the seven relations the byline pass of
+    2026-12-12 left for a following one. The fact sat in VAR-205''s note, and a grep of every claim in
+    research/*.yml for the name returned nothing. The pass of 2026-12-18 named this as the obvious next
+    tranche. THE STRONGEST SHAPE WAS AVAILABLE. One document prints both sides. L3 is this paper''s byline,
+    dumped and counted off the line: Benjamin Fair, Carlos F. Buen Abad Najar, Junxing Zhao, Stephanie
+    Lozano, Austin Reilly, Gabriela Mossian, Jonathan P. Staley, Jingxin Wang, Yang I. Li, nine names,
+    the last of them the one at issue. L183 is its reference 56, read whole, which prints the method paper
+    with 10.1038/s41588-017-0004-9, identical to the doi field of every li2017annotation record in this
+    file. The identification rests on that identifier and not on a title or a surname. WHAT IS CLAIMED
+    AND WHAT IS NOT. A match of a surname with two initials, between a byline line and a reference entry,
+    in one document. Not one laboratory, not an identity of persons established by anything stronger than
+    those two printed strings, and not the inference that a commentator sharing a name with a method is
+    for that reason unable to judge it. That last is kind 3 under research/SCHEMA.md, this project''s
+    own judgement, and the chapter may state it in the book''s own voice and own it or not state it at
+    all. NO SHARED ANCHOR. L3 and L183 of this document are cited by no other record: VAR-205 cites L42,
+    VAR-206 L40, VAR-207 L39, VAR-208 L38, VAR-209 L41, VAR-210 L70, VAR-211 L20. LINES READ WHOLE. L1
+    to L5 and L183 of this document were dumped to files and read entire, and the nine names and the position
+    of the last were counted off L3 itself.'
 - id: VAR-489
   claim: 'That study mapped quantitative trait loci for two phenotypes in human macrophages, the accessibility
     of chromatin and the level of gene expression, under three exposures: interferon gamma alone, Salmonella
@@ -566,26 +639,27 @@ claims:
   confidence: high
   note: 'tier: an abstract''s own statement of what it measured and in what. WRITTEN 2026-12-19 by the
     chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml, built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa).
-    It works from research/reviews/RECORDS-OWED.md: each record here exists because a sentence, a heading
-    or a table cell in chapter 10 rested on a note, a lead or nothing at all. Every register row was re-checked
-    against the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to
-    have been closed already by the pass of 2026-12-18. WHY IT EXISTS, AND WHY THE ROW IS PARTLY REFUSED.
-    Register row ch10:10-38 asks for a claim stating that the two phenotypes were measured in the same
-    cells, which is the chapter''s framing sentence at :249. This document is abstract-only, its whole
-    text is L1, and L1 was dumped and read whole: it says the loci were identified in human macrophages
-    under three named exposures and says nothing about sample identity. So the same-cells fact is not
-    available here at any strength, and the claim says so in its own words rather than leaving the absence
-    to a note. What the chapter sentence may say instead is that both phenotypes were mapped in one macrophage
-    system, which is what this claim licenses. ABSTRACT-ONLY. text_access is abstract_only and the full
-    text is not in this corpus under this doc_id, so no methods line can be opened to settle sample identity;
-    finding one would mean locating another version of this work, which this pass did not attempt. SHARED
-    ANCHOR. L1 of this document is also VAR-139''s, which is unavoidable because the document is one line.
-    The two records quote non-overlapping spans, VAR-139''s the sentence giving about 60 per cent and
-    this one''s the sentence naming the two phenotypes and the system, and they state different findings,
-    which is what research/SCHEMA.md asks of a shared line and expressly allows for an abstract-only document.
-    The declaration is appended to VAR-139. NOT CLAIMED HERE. The 60 per cent, the enhancer-priming reading
-    and the transcription factors are VAR-139''s. LINES READ WHOLE. L1 of this document, which is the
-    whole of it.'
+    It works from research/reviews/RECORDS-OWED.md: every entry in that block, new record or patch, is
+    there because a sentence, a heading or a table cell in chapter 10 rested on a note, a lead, a stored
+    audit quote or nothing at all, or because a record a closing one touches had to declare a shared line.
+    Every register row was re-checked against the files before it was obeyed, and twenty-one of the fifty-three
+    open rows turned out to have been closed already by the pass of 2026-12-18. WHY IT EXISTS, AND WHY
+    THE ROW IS PARTLY REFUSED. Register row ch10:10-38 asks for a claim stating that the two phenotypes
+    were measured in the same cells, which is the chapter''s framing sentence in @sec-context-qtl. This
+    document is abstract-only, its whole text is L1, and L1 was dumped and read whole: it says the loci
+    were identified in human macrophages under three named exposures and says nothing about sample identity.
+    So the same-cells fact is not available here at any strength, and the claim says so in its own words
+    rather than leaving the absence to a note. What the chapter sentence may say instead is that both
+    phenotypes were mapped in one macrophage system, which is what this claim licenses. ABSTRACT-ONLY.
+    text_access is abstract_only and the full text is not in this corpus under this doc_id, so no methods
+    line can be opened to settle sample identity; finding one would mean locating another version of this
+    work, which this pass did not attempt. SHARED ANCHOR. L1 of this document is also VAR-139''s, which
+    is unavoidable because the document is one line. The two records quote non-overlapping spans, VAR-139''s
+    the sentence giving about 60 per cent and this one''s the sentence naming the two phenotypes and the
+    system, and they state different findings, which is what research/SCHEMA.md asks of a shared line
+    and expressly allows for an abstract-only document. The declaration is appended to VAR-139. NOT CLAIMED
+    HERE. The 60 per cent, the enhancer-priming reading and the transcription factors are VAR-139''s.
+    LINES READ WHOLE. L1 of this document, which is the whole of it.'
 - id: VAR-106
   claim: Re-running the same joint likelihood test on the same 373 Geuvadis lymphoblastoid transcriptomes
     at five quantification resolutions raised the number of causal cis-expression QTLs found across 38
@@ -603,20 +677,22 @@ claims:
     written out as a word on L30, so the number check will go on reporting that figure as absent; it is
     on the cited line. AMENDED 2026-12-19. WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. Register row ch10:10-78 says this claim''s unit is wrong, that the percentages are of
-    the 38 lupus loci while the counts are of causal cis-expression QTLs, and that the chapter repeats
-    the wrong unit at :140-142. Both cited lines were dumped and read whole to settle it. L17 states the
-    gene-level figure as two of the 38 lupus loci, calling those two loci the causal cis-expression QTLs,
-    so the count of 2 is a count of loci. L30 states the other two as a number of causal cis-eQTLs, four
-    and seven, each with a percentage expressed against the 38 total loci, and the same line gives the
-    exon-level analysis nine unique genes from 24 variant-exon pairs, so the seven is neither a gene count
-    nor a pair count. The claim now carries the units the source gives and says which figure is worded
-    which way. Whether one causal cis-expression QTL is one locus is stated on neither line and is not
-    asserted. Word-diffed against the previous text: no figure lost, the figure 38 gained once where the
-    claim now names the denominator a second time. No line was widened and the stored quote is unchanged.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. Register row ch10:10-78 says this claim''s unit is wrong,
+    that the percentages are of the 38 lupus loci while the counts are of causal cis-expression QTLs,
+    and that the chapter repeats the wrong unit at :140-142. Both cited lines were dumped and read whole
+    to settle it. L17 states the gene-level figure as two of the 38 lupus loci, calling those two loci
+    the causal cis-expression QTLs, so the count of 2 is a count of loci. L30 states the other two as
+    a number of causal cis-eQTLs, four and seven, each with a percentage expressed against the 38 total
+    loci, and the same line gives the exon-level analysis nine unique genes from 24 variant-exon pairs,
+    so the seven is neither a gene count nor a pair count. The claim now carries the units the source
+    gives and says which figure is worded which way. Whether one causal cis-expression QTL is one locus
+    is stated on neither line and is not asserted. Word-diffed against the previous text: no figure lost,
+    the figure 38 gained once where the claim now names the denominator a second time. No line was widened
+    and the stored quote is unchanged.'
 - id: VAR-139
   note: 'tier: paired chromatin accessibility and expression QTL mapping across stimulation conditions.
     Abstract-only record. The 60 per cent has as its denominator the stimulus-specific expression QTLs
@@ -629,17 +705,18 @@ claims:
     that bound is aimed at, though that file names neither of them anywhere, so setting the three against
     each other is this project''s pairing. SHARED ANCHOR DECLARED 2026-12-19. WRITTEN 2026-12-19 by the
     chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml, built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa).
-    It works from research/reviews/RECORDS-OWED.md: each record here exists because a sentence, a heading
-    or a table cell in chapter 10 rested on a note, a lead or nothing at all. Every register row was re-checked
-    against the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to
-    have been closed already by the pass of 2026-12-18. L1 of this document, which is the whole of this
-    abstract-only record, is now also cited by VAR-489, written in that block for register row ch10:10-38.
-    The two records quote non-overlapping spans of L1, this one the sentence giving about 60 per cent
-    and that one the sentence naming the two phenotypes and the macrophage system, and they state different
-    findings, which research/SCHEMA.md expressly allows on an abstract-only document. VAR-489 also records
-    what L1 does not support: it names the system and the three exposures and says nothing about whether
-    the two phenotypes were assayed in the same cells or in cells from the same donors, which is what
-    the chapter asserted at :249 and has been corrected to drop.'
+    It works from research/reviews/RECORDS-OWED.md: every entry in that block, new record or patch, is
+    there because a sentence, a heading or a table cell in chapter 10 rested on a note, a lead, a stored
+    audit quote or nothing at all, or because a record a closing one touches had to declare a shared line.
+    Every register row was re-checked against the files before it was obeyed, and twenty-one of the fifty-three
+    open rows turned out to have been closed already by the pass of 2026-12-18. L1 of this document, which
+    is the whole of this abstract-only record, is now also cited by VAR-489, written in that block for
+    register row ch10:10-38. The two records quote non-overlapping spans of L1, this one the sentence
+    giving about 60 per cent and that one the sentence naming the two phenotypes and the macrophage system,
+    and they state different findings, which research/SCHEMA.md expressly allows on an abstract-only document.
+    VAR-489 also records what L1 does not support: it names the system and the three exposures and says
+    nothing about whether the two phenotypes were assayed in the same cells or in cells from the same
+    donors, which is what the chapter asserted at :249 and has been corrected to drop.'
 - id: VAR-147
   note: 'tier: context-dependent QTL mapping and colocalisation in one cohort with a newly introduced
     model. Preprint. The 197 is the number of loci added by modelling context in the same cells, which
@@ -655,24 +732,25 @@ claims:
     of the abstracts index for this title, spelled in full, brings back this medRxiv record and nothing
     else, and it was posted in 2026. OWED-RECORDS PASS 2026-12-19. WRITTEN 2026-12-19 by the chapter 10
     owed-records pass (research/blocks/ch10-owed-2026-12-19.yml, built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa).
-    It works from research/reviews/RECORDS-OWED.md: each record here exists because a sentence, a heading
-    or a table cell in chapter 10 rested on a note, a lead or nothing at all. Every register row was re-checked
-    against the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to
-    have been closed already by the pass of 2026-12-18. Register row ch10:10-16 asked for this claim to
-    name the unit of the 197, which the chapter asserts at :380-381 on this note''s authority. The register
-    added that the unit had to come from this document and that its pass did not open it. It has been
-    opened and the row is closed by VAR-478, a new record on L25 and L26, rather than by a patch here,
-    because those two lines are results text and this record cites L1 alone. L26 says outright that 197
-    of the 270 loci, 73 per cent, were not recovered, and L25 says a locus here is one gene by trait by
-    cell compartment combination, so the unit is loci in that sense and not a genomic interval. A chapter
-    sentence taking the 197 from this claim should take the definition from VAR-478. SEPARATELY, register
-    row ch01040506:10-13 is confirmed and left open. This document holds two versions of its own abstract.
-    The meta.json abstract gives 2,983 context-dependent eGenes against 3,155 associations at L1, 1,951
-    against 2,022, 329 colocalisations against 374, 83 traits against 94, 230 loci against 270 and 174
-    unrecovered against 197. L25 and L26, read whole, agree with L1, so the figures this claim carries
-    are the ones the paper''s own results text supports. The discrepancy is not itself claimed anywhere,
-    because a meta.json field carries no line label and so cannot carry an audit quote; a lead records
-    it.'
+    It works from research/reviews/RECORDS-OWED.md: every entry in that block, new record or patch, is
+    there because a sentence, a heading or a table cell in chapter 10 rested on a note, a lead, a stored
+    audit quote or nothing at all, or because a record a closing one touches had to declare a shared line.
+    Every register row was re-checked against the files before it was obeyed, and twenty-one of the fifty-three
+    open rows turned out to have been closed already by the pass of 2026-12-18. Register row ch10:10-16
+    asked for this claim to name the unit of the 197, which the chapter asserts at :380-381 on this note''s
+    authority. The register added that the unit had to come from this document and that its pass did not
+    open it. It has been opened and the row is closed by VAR-478, a new record on L25 and L26, rather
+    than by a patch here, because those two lines are results text and this record cites L1 alone. L26
+    says outright that 197 of the 270 loci, 73 per cent, were not recovered, and L25 says a locus here
+    is one gene by trait by cell compartment combination, so the unit is loci in that sense and not a
+    genomic interval. A chapter sentence taking the 197 from this claim should take the definition from
+    VAR-478. SEPARATELY, register row ch01040506:10-13 is confirmed and left open. This document holds
+    two versions of its own abstract. The meta.json abstract gives 2,983 context-dependent eGenes against
+    3,155 associations at L1, 1,951 against 2,022, 329 colocalisations against 374, 83 traits against
+    94, 230 loci against 270 and 174 unrecovered against 197. L25 and L26, read whole, agree with L1,
+    so the figures this claim carries are the ones the paper''s own results text supports. The discrepancy
+    is not itself claimed anywhere, because a meta.json field carries no line label and so cannot carry
+    an audit quote; a lead records it.'
 - id: VAR-148
   note: 'tier: discovery-count comparison within one cohort. Preprint; shares the abstract line with VAR-147
     but a different span, and the range is across cell populations rather than a single estimate. The
@@ -684,16 +762,23 @@ claims:
     back this medRxiv record and nothing else, and it was posted in 2026. OWED-RECORDS PASS 2026-12-19.
     WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. Register row ch01040506:10-13 names this record and VAR-147 for the finding that this
-    document holds two versions of its own abstract. Confirmed by reading both whole: the meta.json abstract
-    gives 2,983 context-dependent eGenes where L1 gives 3,155 context-dependent eQTL associations, and
-    differs from L1 on five further quantities. This record''s own figures were checked against the version
-    at L1 and against the results text, which agrees with L1. No claim records the discrepancy, because
-    the metadata abstract carries no line label and therefore no audit quote; a lead in the 2026-12-19
-    block records it and says it may be a corpus job rather than a records one.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. Register row ch01040506:10-13 names this record and VAR-147
+    for the finding that this document holds two versions of its own abstract. Confirmed by reading both
+    whole: the meta.json abstract gives 2,983 context-dependent eGenes where L1 gives 3,155 context-dependent
+    eQTL associations, and differs from L1 on five further quantities. This record''s own figures were
+    checked against the version at L1 and against L6 and L38, the introduction and the discussion, both
+    dumped and read whole in this pass, and both agree with L1 rather than with the metadata abstract.
+    The two abstracts also differ in kind and not only on six figures: the metadata version calls the
+    adipose stem cell work simulations based on metabolic stimulation and gives no gain figure for it,
+    where L1, L6 and L38 all describe cells differentiated and exposed to perturbations and give a gain
+    of 36 to 92 per cent. That is the half of the discrepancy bearing on this record, whose claim is the
+    adipose arm. No claim records the discrepancy, because the metadata abstract carries no line label
+    and therefore no audit quote; a lead in the 2026-12-19 block records it and says it may be a corpus
+    job rather than a records one.'
 - id: VAR-149
   claim: Mapping interactions between estimated cell-type abundance and genotype across 43 cell-type and
     tissue combinations in GTEx v8 gave 3,347 protein-coding and lincRNA genes with a cell-type interaction
@@ -727,18 +812,20 @@ claims:
     DOI will replace it with the published version''s list, which costs nothing here because every dependence
     finding on this work is anchored to a byline line and not to that field. AMENDED 2026-12-19. WRITTEN
     2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml, built against
-    base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md: each record
-    here exists because a sentence, a heading or a table cell in chapter 10 rested on a note, a lead or
-    nothing at all. Every register row was re-checked against the files before it was obeyed, and twenty-one
-    of the fifty-three open rows turned out to have been closed already by the pass of 2026-12-18. Register
-    row ch10:10-29 asks for each count''s own false discovery rate threshold to be stated inside its own
-    claim, because the chapter prints this record''s counts and VAR-150''s eight lines apart and its layout
-    then invites a reader to compare them. The threshold was already on L44, the line this record cites,
-    and has been inserted into the claim: a pure insertion gaining the figure 5 and losing none, with
-    no line widened and the stored quote unchanged. L44 was dumped and read whole for it. The matching
-    insertion is on VAR-150. That the two sets of counts are therefore not comparable is a rule for the
-    prose, kind 2 under research/SCHEMA.md, and stays out of both claims; what the claims now do instead
-    is carry the threshold that makes the comparison visibly wrong.'
+    base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md: every
+    entry in that block, new record or patch, is there because a sentence, a heading or a table cell in
+    chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a record a
+    closing one touches had to declare a shared line. Every register row was re-checked against the files
+    before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been closed already
+    by the pass of 2026-12-18. Register row ch10:10-29 asks for each count''s own false discovery rate
+    threshold to be stated inside its own claim, because the chapter prints this record''s counts and
+    VAR-150''s a few lines apart in @sec-celltype-qtl and its layout then invites a reader to compare
+    them. The threshold was already on L44, the line this record cites, and has been inserted into the
+    claim: a pure insertion gaining the figure 5 and losing none, with no line widened and the stored
+    quote unchanged. L44 was dumped and read whole for it. The matching insertion is on VAR-150. That
+    the two sets of counts are therefore not comparable is a rule for the prose, kind 2 under research/SCHEMA.md,
+    and stays out of both claims; what the claims now do instead is carry the threshold that makes the
+    comparison visibly wrong.'
 - id: VAR-150
   claim: Of 13,702 interaction expression QTL genes and 2,938 interaction splicing QTL genes, taken at
     a relaxed 40 per cent false discovery rate and tested against 87 complex traits, 1,370 interaction
@@ -768,16 +855,17 @@ claims:
     DOI will replace it with the published version''s list, which costs nothing here because every dependence
     finding on this work is anchored to a byline line and not to that field. AMENDED 2026-12-19. WRITTEN
     2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml, built against
-    base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md: each record
-    here exists because a sentence, a heading or a table cell in chapter 10 rested on a note, a lead or
-    nothing at all. Every register row was re-checked against the files before it was obeyed, and twenty-one
-    of the fifty-three open rows turned out to have been closed already by the pass of 2026-12-18. Register
-    row ch10:10-29 asks for each count''s own false discovery rate threshold inside its own claim. The
-    40 per cent was already on L52, the line this record cites, where it scopes the tested sets of 13,702
-    and 2,938 genes rather than the colocalisation counts themselves, and the claim now says so in that
-    position. A pure insertion gaining the figure 40 and losing none, with no line widened and the stored
-    quote unchanged. L52 was dumped and read whole for it. The matching insertion is on VAR-149. The not
-    comparable inference stays kind 2 and out of both claims.'
+    base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md: every
+    entry in that block, new record or patch, is there because a sentence, a heading or a table cell in
+    chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a record a
+    closing one touches had to declare a shared line. Every register row was re-checked against the files
+    before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been closed already
+    by the pass of 2026-12-18. Register row ch10:10-29 asks for each count''s own false discovery rate
+    threshold inside its own claim. The 40 per cent was already on L52, the line this record cites, where
+    it scopes the tested sets of 13,702 and 2,938 genes rather than the colocalisation counts themselves,
+    and the claim now says so in that position. A pure insertion gaining the figure 40 and losing none,
+    with no line widened and the stored quote unchanged. L52 was dumped and read whole for it. The matching
+    insertion is on VAR-149. The not comparable inference stays kind 2 and out of both claims.'
 - id: VAR-161
   note: 'tier: method description read from the authors'' own methods section. Read from the supplementary
     methods of the GTEx v8 bioRxiv preprint. Corrected: this note used to call that preprint the work''s
@@ -791,17 +879,20 @@ claims:
     only these five would put two DOIs under one bibkey. See CD-REPORT.md section 1: the edit has to be
     made on all ten at once. READ AND NOT AMENDED, 2026-12-19. WRITTEN 2026-12-19 by the chapter 10 owed-records
     pass (research/blocks/ch10-owed-2026-12-19.yml, built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa).
-    It works from research/reviews/RECORDS-OWED.md: each record here exists because a sentence, a heading
-    or a table cell in chapter 10 rested on a note, a lead or nothing at all. Every register row was re-checked
-    against the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to
-    have been closed already by the pass of 2026-12-18. L360, this record''s line, was dumped and read
-    whole while settling register row ch10:10-58, which needed the minor allele frequency floor of the
-    cis scans. L360 states none: it presents the cis-splicing mapping as closely following the cis-expression
-    procedure of the preceding section, names FastQTL, the one-megabase window, the grouped permutations
-    and the matching false discovery rate computation, and gives no frequency restriction at all. So the
-    cis-expression floor, which VAR-487 now carries from L349, cannot be read onto the splicing side as
-    a stated fact, and no chapter sentence may give a floor for the cis-splicing scan. Nothing on this
-    record is changed.'
+    It works from research/reviews/RECORDS-OWED.md: every entry in that block, new record or patch, is
+    there because a sentence, a heading or a table cell in chapter 10 rested on a note, a lead, a stored
+    audit quote or nothing at all, or because a record a closing one touches had to declare a shared line.
+    Every register row was re-checked against the files before it was obeyed, and twenty-one of the fifty-three
+    open rows turned out to have been closed already by the pass of 2026-12-18. L360, this record''s line,
+    was dumped and read whole while settling register row ch10:10-58, which needed the minor allele frequency
+    floor of the cis scans. L360 states none: it presents the cis-splicing mapping as closely following
+    the cis-expression procedure of the preceding section, names FastQTL, the one-megabase window, the
+    grouped permutations and the matching false discovery rate computation, and gives no frequency restriction
+    at all. So the cis-expression floor, which VAR-487 now carries from L349, cannot be read onto the
+    splicing side as a stated fact, and no chapter sentence may give a floor for the cis-splicing scan.
+    VAR-487 cites L349 and L360 together, so L360 is now a shared anchor: that record''s quote is sliced
+    from L349 and this one''s from L360, the two spans do not overlap and the findings differ. Nothing
+    else on this record is changed.'
 - id: VAR-173
   note: 'tier: two phenotype definitions applied to one dataset and compared. The authors of the winning
     method ran the comparison. Corrected: the previous claim gave the sharing range as 0.52 to 0.72, which
@@ -814,17 +905,21 @@ claims:
     comparison. That paragraph says 5,774 while the paper''s own Table 1 row says 5,775 for the same analysis;
     the discrepancy is in the source and is left as found. SHARED ANCHOR DECLARED 2026-12-19. WRITTEN
     2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml, built against
-    base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md: each record
-    here exists because a sentence, a heading or a table cell in chapter 10 rested on a note, a lead or
-    nothing at all. Every register row was re-checked against the files before it was obeyed, and twenty-one
-    of the fifty-three open rows turned out to have been closed already by the pass of 2026-12-18. L36
-    of this document is also cited by VAR-482 and by VAR-483, both written in that block. VAR-482 cites
-    L38 and not L36 and so shares no line with this record. VAR-483 cites L36 and L83 and quotes the 5,774
-    sentence from L36, where this record''s quote is the fold-ratio sentence; the spans do not overlap
-    and the findings differ, which is what research/SCHEMA.md asks of a shared line. VAR-483 carries the
-    discrepancy the last sentence of this note describes, that the paragraph says 5,774 while the paper''s
-    own table row says 5,775, which register row ch10:10-60 asked for; it is now in a claim and the sentence
-    here is spent. The table row is L83 and the table caption is L81, which VAR-483 does not cite.'
+    base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md: every
+    entry in that block, new record or patch, is there because a sentence, a heading or a table cell in
+    chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a record a
+    closing one touches had to declare a shared line. Every register row was re-checked against the files
+    before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been closed already
+    by the pass of 2026-12-18. L36 of this document is also cited by VAR-483, written in that block. VAR-482,
+    written in the same block, cites L38 and not L36 and so shares no line with this record. VAR-483 cites
+    L36, L83 and L86 and quotes the 5,774 sentence from L36, where this record''s quote is the fold-ratio
+    sentence; the spans do not overlap and the findings differ, which is what research/SCHEMA.md asks
+    of a shared line. VAR-483 carries the discrepancy the last sentence of this note describes, that the
+    paragraph says 5,774 while the paper''s own table row says 5,775, which register row ch10:10-60 asked
+    for; it is now in a claim and the sentence here is spent. The table row is L83 and the table caption
+    is L81, which VAR-483 does not cite. VAR-483 also records what this note does not: the body sentence
+    labels its 372 samples EU and the table column is headed CEU, so reading the two as one analysis is
+    this project''s step, resting on the earlier study''s 620 appearing in both places.'
 - id: VAR-174
   note: 'tier: two phenotype definitions applied to one dataset and compared. The cited lines are the
     data rows of the paper’s Table 1, not a figure caption; the table’s own caption sits at L81 and is
@@ -832,14 +927,17 @@ claims:
     at 5 per cent, which is a different pipeline and not part of the controlled comparison. SHARED ANCHOR
     DECLARED 2026-12-19. WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. L83 of this document, which falls inside this record''s L83-L85, is now also cited by
-    VAR-483, written in that block for the discrepancy between the paper''s results text and its own table.
-    This record''s quote is the Altrans row, which sits on L84; VAR-483 quotes nothing from L83 and takes
-    its span from L36 instead, so the two do not overlap and the findings differ. The figure VAR-483 reads
-    off L83 is 5,775, the European column, which this record''s claim does not carry.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. L83 of this document, which falls inside this record''s
+    L83-L85, is now also cited by VAR-483, written in that block for the discrepancy between the paper''s
+    results text and its own table. This record''s quote is the Altrans row, which sits on L84; VAR-483
+    quotes nothing from L83 and takes its span from L36 instead, so the two do not overlap and the findings
+    differ. The figure VAR-483 reads off L83 is 5,775, in the column that table heads CEU, which this
+    record''s claim does not carry; VAR-483 also cites L86, the row for the earlier GEUVADIS study, which
+    falls outside this record''s range and is cited by no other record.'
 - id: VAR-177
   claim: Classifying the events behind each splicing QTL in that transcript-ratio catalogue showed that
     58 per cent of them were associated with events affecting first or last exons and untranslated regions,
@@ -853,20 +951,21 @@ claims:
     in the narrow sense, which is the mechanical reason its overlap with expression QTLs is large. AMENDED
     2026-12-19. WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. Register row ch10:10-46 says that the event classes are not mutually exclusive and that
-    one splicing QTL is associated with several events appears only in this note, while the claim prints
-    two shares a reader will add. L26 was dumped and read whole. Half the remedy was already in the claim,
-    the 2.63 events on average. The other half is the source''s own scoping of the 34 per cent, which
-    counts splicing QTLs related to at least one internal event rather than splicing QTLs whose events
-    are all internal, and the claim now carries it as one or more. A pure insertion: no figure gained
-    or lost, no line widened, stored quote unchanged. What is deliberately not written is the step from
-    there to the two shares not being addable. That is a rule for the prose, kind 2 under research/SCHEMA.md,
-    and the 58 and the 34 add to 92 rather than to more than a hundred, so nothing in the arithmetic flags
-    the overlap by itself; the scoping in the claim is what warns a reader, and it is the remedy SCHEMA
-    prescribes for a kind-2 note.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. Register row ch10:10-46 says that the event classes are
+    not mutually exclusive and that one splicing QTL is associated with several events appears only in
+    this note, while the claim prints two shares a reader will add. L26 was dumped and read whole. Half
+    the remedy was already in the claim, the 2.63 events on average. The other half is the source''s own
+    scoping of the 34 per cent, which counts splicing QTLs related to at least one internal event rather
+    than splicing QTLs whose events are all internal, and the claim now carries it as one or more. A pure
+    insertion: no figure gained or lost, no line widened, stored quote unchanged. What is deliberately
+    not written is the step from there to the two shares not being addable. That is a rule for the prose,
+    kind 2 under research/SCHEMA.md, and the 58 and the 34 add to 92 rather than to more than a hundred,
+    so nothing in the arithmetic flags the overlap by itself; the scoping in the claim is what warns a
+    reader, and it is the remedy SCHEMA prescribes for a kind-2 note.'
 - id: VAR-179
   note: 'tier: transcriptome-wide mapping result in a named cohort. The enrichments replicate, in an independent
     and multi-ancestry cohort and with SuSiE fine-mapping rather than lead-variant annotation, the splice-site
@@ -878,13 +977,14 @@ claims:
     to stand as the only anchor for a fact. No other record cites L19. SHARED ANCHOR DECLARED 2026-12-19.
     WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. L19 of this document is now also cited by VAR-484, written in that block for the number
-    of populations and continental groups in this cohort. This record''s quote is sliced from L39 and
-    VAR-484''s from L19, so the spans do not overlap, and the findings differ: this record is about where
-    lead splicing QTLs sit and that one about who the donors are.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. L19 of this document is now also cited by VAR-484, written
+    in that block for the number of populations and continental groups in this cohort. This record''s
+    quote is sliced from L39 and VAR-484''s from L19, so the spans do not overlap, and the findings differ:
+    this record is about where lead splicing QTLs sit and that one about who the donors are.'
 - id: VAR-190
   claim: 'In the same cohort, expression-QTL effect sizes were highly consistent across ancestry: under
     stratified mapping and fine-mapping within each continental group, between 97.5 and 99.8 per cent
@@ -895,20 +995,22 @@ claims:
     authors read it as evidence that effect-size heterogeneity between populations is rare. No corresponding
     splicing-QTL figure was found in this paper’s running text. AMENDED 2026-12-19. WRITTEN 2026-12-19
     by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml, built against base
-    md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md: each record
-    here exists because a sentence, a heading or a table cell in chapter 10 rested on a note, a lead or
-    nothing at all. Every register row was re-checked against the files before it was obeyed, and twenty-one
-    of the fifty-three open rows turned out to have been closed already by the pass of 2026-12-18. Register
-    row ch10:10-33 asks for a claim naming this cohort''s two compared continental groups. The row is
-    refused as written: there are not two. L19, dumped and read whole, gives 26 populations across five
-    continental groups, and L58, the line this record cites, dumped and read whole, reports the range
-    between pairs of continental groups, plural, naming none. The claim''s closing phrase has been changed
-    from between the two continental groups being compared to within each compared pair of continental
-    groups, which is what the line supports and removes the reading that the cohort holds two groups.
-    Word-diffed: no figure gained or lost, no line widened, stored quote unchanged. VAR-484 carries the
-    cohort composition the chapter sentence at :837-839 needs, and the chapter''s own the two continental
-    groups compared is a prose defect repaired in the same pass. SHARED ANCHOR: L58 is also cited by VAR-484,
-    whose quote is sliced from L19 and overlaps this record''s nowhere.'
+    md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md: every entry
+    in that block, new record or patch, is there because a sentence, a heading or a table cell in chapter
+    10 rested on a note, a lead, a stored audit quote or nothing at all, or because a record a closing
+    one touches had to declare a shared line. Every register row was re-checked against the files before
+    it was obeyed, and twenty-one of the fifty-three open rows turned out to have been closed already
+    by the pass of 2026-12-18. Register row ch10:10-33 asks for a claim naming this cohort''s two compared
+    continental groups. The row is refused as written: there are not two. L19, dumped and read whole,
+    gives 26 populations across five continental groups, and L58, the line this record cites, dumped and
+    read whole, reports the range between pairs of continental groups, plural, naming none. The claim''s
+    closing phrase has been changed from between the two continental groups being compared to within each
+    compared pair of continental groups, which is what the line supports and removes the reading that
+    the cohort holds two groups. Word-diffed: no figure gained or lost, no line widened, stored quote
+    unchanged. VAR-484 carries the cohort composition the sentence in @sec-qtl-ancestry needs, and the
+    chapter''s own the two continental groups compared, in @sec-qtl-ancestry, is a prose defect repaired
+    in the same pass. SHARED ANCHOR: L58 is also cited by VAR-484, whose quote is sliced from L19 and
+    overlaps this record''s nowhere.'
 - id: VAR-191
   claim: 'The TOPMed whole-blood splicing-QTL scan was run on an ancestrally mixed sample, in which 50.8
     per cent of samples had at least 90 per cent of the genome attributable to European ancestry and 46.7
@@ -917,7 +1019,9 @@ claims:
     threshold. The three sets drawn only from the MESA cohort, its peripheral blood mononuclear cells,
     its monocytes and its T cells, are the ones that paper calls most diverse, and it breaks only the
     first of the three down: 31.7 per cent of those samples were at least 90 per cent European, 6.5 per
-    cent at least 90 per cent African, 5.2 per cent above 90 per cent East Asian and 56.5 per cent admixed.'
+    cent at least 90 per cent African, 5.2 per cent above 90 per cent East Asian and 56.5 per cent admixed.
+    The same line gives no ancestry breakdown for the monocyte or T cell samples, which are the two of
+    the six it leaves unbroken.'
   note: 'tier: transcriptome-wide mapping result in a named cohort. Ancestry here is genetically inferred
     global ancestry against a reference panel, not self-reported, and the thresholds are the authors’.
     Diversity differs sharply between tissues inside one resource, so a statement about a resource’s diversity
@@ -928,20 +1032,27 @@ claims:
     journal is the schema placeholder; both need resolve_metadata.py against the new DOI. AMENDED 2026-12-19.
     WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. Register row ch10:10-32 asks for a claim giving the cohort composition of the monocyte
-    tissue, because the chapter prints the monocyte sample count and this record covered three tissues
-    only. L61, the line this record already cites, was dumped and read whole. There is no monocyte composition
-    on it. What the line gives is that the three sets taken only from the MESA cohort, its peripheral
-    blood mononuclear cells, its monocytes and its T cells, are the ones it calls most diverse among the
-    six, with a breakdown for those cells alone. That much is now in the claim, so the row closes as far
-    as the source reaches and is refused as written: no claim can give a monocyte composition, because
-    this paper states none on the line that states every other tissue''s. A pure insertion gaining the
-    figures 31.7, 6.5, 5.2 and 56.5 and losing none, with no line widened and the stored quote unchanged.
-    A chapter sentence may not infer the monocyte figure from the mononuclear-cell one; they are different
-    preparations.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. Register row ch10:10-32 asks for a claim giving the cohort
+    composition of the monocyte tissue, because @sec-sqtl-phenotype prints the monocyte sample count and
+    this record covered three tissues only. L61, the line this record already cites, was dumped and read
+    whole. There is no monocyte composition on it, nor on any other line of this document that names monocytes:
+    a within-document grep for monocyte, every flag written separately, returns eleven lines, L61, L63,
+    L88, L89, L124, L181, L213, L217, L268, L374 and L400, and all eleven were dumped and read whole,
+    none carrying an ancestry breakdown for that cell type. L181 gives the fact nearest to one: 334 MESA
+    donors contributed T cell, monocyte and peripheral blood mononuclear cell samples alike. Reading the
+    mononuclear-cell breakdown onto the monocytes through that overlap would be this project''s inference
+    and is in no claim. What the line this record cites gives is that the three sets taken only from the
+    MESA cohort, its peripheral blood mononuclear cells, its monocytes and its T cells, are the ones it
+    calls most diverse among the six, with a breakdown for those cells alone. That much is now in the
+    claim, so the row closes as far as the source reaches and is refused as written: no claim can give
+    a monocyte composition, because this paper states none on the line that states every other tissue''s.
+    A pure insertion gaining the figures 31.7, 6.5, 5.2 and 56.5 and losing none, with no line widened
+    and the stored quote unchanged. A chapter sentence may not infer the monocyte figure from the mononuclear-cell
+    one; they are different preparations.'
 - id: VAR-194
   claim: 'Splicing QTLs acting at a distance were scarce in GTEx v8: across 49 tissues GTEx v8 found 29
     genes with a trans-splicing QTL at a 5 per cent false discovery rate applied per tissue, against 143
@@ -962,20 +1073,21 @@ claims:
     DOIs under one bibkey. See CD-REPORT.md section 1: the edit has to be made on all ten at once. AMENDED
     2026-12-19. WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. Register row ch10:10-57 says that the two trans counts use different gene-level false
-    discovery rate procedures appears only in this note while the claim sets them side by side under one
-    threshold phrase. L111, the line this record cites, was dumped and read whole: it gives the 143 trans-expression
-    genes as 121 protein-coding and 22 long intergenic non-coding at a 5 per cent rate assessed at the
-    gene level and separately for each gene type, and the 29 trans-splicing genes at a 5 per cent rate
-    per tissue. Both procedures are now in the claim in their own clauses, with the gene-type split that
-    is the reason the expression side needed two. A pure insertion gaining the figures 121 and 22 and
-    losing none, with no line widened and the stored quote unchanged. The further half of the procedures,
-    the minimum-p correction across a gene''s intron phenotypes, is on L379 and is VAR-195''s line, so
-    it is not claimed here. That the two counts are therefore not comparable stays kind 2 and out of the
-    claim.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. Register row ch10:10-57 says that the two trans counts use
+    different gene-level false discovery rate procedures appears only in this note while the claim sets
+    them side by side under one threshold phrase. L111, the line this record cites, was dumped and read
+    whole: it gives the 143 trans-expression genes as 121 protein-coding and 22 long intergenic non-coding
+    at a 5 per cent rate assessed at the gene level and separately for each gene type, and the 29 trans-splicing
+    genes at a 5 per cent rate per tissue. Both procedures are now in the claim in their own clauses,
+    with the gene-type split that is the reason the expression side needed two. A pure insertion gaining
+    the figures 121 and 22 and losing none, with no line widened and the stored quote unchanged. The further
+    half of the procedures, the minimum-p correction across a gene''s intron phenotypes, is on L379 and
+    is VAR-195''s line, so it is not claimed here. That the two counts are therefore not comparable stays
+    kind 2 and out of the claim.'
 - id: VAR-195
   note: 'tier: method description read from the authors’ own methods section. The frequency floor is five
     times higher than in the cis scans, so the trans count and the cis count are not drawn from the same
@@ -988,19 +1100,22 @@ claims:
     one bibkey. See CD-REPORT.md section 1: the edit has to be made on all ten at once. OWED-RECORDS PASS
     2026-12-19. WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. Register row ch10:10-58 asks for a claim stating that the trans scan''s allele-frequency
-    floor is five times the cis scans'', so the two counts are not drawn from one tested space, and records
-    that no claim gave the cis floor. The cis-expression floor is now VAR-487''s, read off L349 of this
-    document, a line no record cited: every variant reaching 0.01 in frequency across that release''s
-    838-donor panel. This record''s 0.05 and that 0.01 now stand in two claims, so the relation is a reader''s
-    arithmetic on two stated figures rather than anything a claim asserts, which is what research/SCHEMA.md
-    prescribes for a rule living in a note. The words five times and the conclusion about one tested space
-    are in no claim. The cis-splicing scan states no floor of its own: L360, VAR-161''s line, read whole,
-    presents its approach as closely following the cis-expression procedure, so a sentence about the cis
-    scans in the plural reaches past both lines. No shared anchor is created: VAR-487 cites L349 alone.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. Register row ch10:10-58 asks for a claim stating that the
+    trans scan''s allele-frequency floor is five times the cis scans'', so the two counts are not drawn
+    from one tested space, and records that no claim gave the cis floor. The cis-expression floor is now
+    VAR-487''s, read off L349 of this document, a line no record cited: every variant reaching 0.01 in
+    frequency across that release''s 838-donor panel. This record''s 0.05 and that 0.01 now stand in two
+    claims, so the relation is a reader''s arithmetic on two stated figures rather than anything a claim
+    asserts, which is what research/SCHEMA.md prescribes for a rule living in a note. The words five times
+    and the conclusion about one tested space are in no claim. The cis-splicing scan states no floor of
+    its own: L360, VAR-161''s line, read whole, presents its approach as closely following the cis-expression
+    procedure, so a sentence about the cis scans in the plural reaches past both lines. VAR-487 cites
+    L349 and L360, so L360, which VAR-161 cites, is a shared anchor; the two quotes are sliced from different
+    lines and the findings differ.'
 - id: VAR-202
   note: 'tier: two phenotype definitions applied to one dataset and compared, with the caveat that the
     earlier 9 to 48 per cent figure is another group’s result cited by these authors rather than one they
@@ -1008,16 +1123,17 @@ claims:
     at 1 per cent false discovery rate, which are small enough that the sharing estimates rest on few
     events. SHARED ANCHOR DECLARED 2026-12-19. WRITTEN 2026-12-19 by the chapter 10 owed-records pass
     (research/blocks/ch10-owed-2026-12-19.yml, built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa).
-    It works from research/reviews/RECORDS-OWED.md: each record here exists because a sentence, a heading
-    or a table cell in chapter 10 rested on a note, a lead or nothing at all. Every register row was re-checked
-    against the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to
-    have been closed already by the pass of 2026-12-18. L38 of this document is now also cited by VAR-482,
-    written in that block to carry the four per-tissue splicing-QTL counts this note''s last sentence
-    gives, which register row ch10:10-42 asked for. The two records quote non-overlapping spans of L38,
-    this one the 75 to 93 per cent sentence and that one the per-tissue count sentence, and they state
-    different findings, which is what research/SCHEMA.md asks of a shared line. The counts in this note
-    were checked against L38 dumped and read whole and are unchanged; the sentence here is now spent,
-    since a chapter sentence takes them from VAR-482''s claim instead.'
+    It works from research/reviews/RECORDS-OWED.md: every entry in that block, new record or patch, is
+    there because a sentence, a heading or a table cell in chapter 10 rested on a note, a lead, a stored
+    audit quote or nothing at all, or because a record a closing one touches had to declare a shared line.
+    Every register row was re-checked against the files before it was obeyed, and twenty-one of the fifty-three
+    open rows turned out to have been closed already by the pass of 2026-12-18. L38 of this document is
+    now also cited by VAR-482, written in that block to carry the four per-tissue splicing-QTL counts
+    this note''s last sentence gives, which register row ch10:10-42 asked for. The two records quote non-overlapping
+    spans of L38, this one the 75 to 93 per cent sentence and that one the per-tissue count sentence,
+    and they state different findings, which is what research/SCHEMA.md asks of a shared line. The counts
+    in this note were checked against L38 dumped and read whole and are unchanged; the sentence here is
+    now spent, since a chapter sentence takes them from VAR-482''s claim instead.'
 - id: VAR-205
   note: 'tier: practitioners’ own statement of a limitation. These are the authors’ two proposed reconciliations,
     offered as mutually compatible explanations rather than as a measured decomposition, and the chapter
@@ -1025,19 +1141,20 @@ claims:
     brain and GTEx counts rest on, so it is not an independent commentator on them. OWED-RECORDS PASS
     2026-12-19. WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. Register rows ch10:10-25 and ch01040506:10-06 both ask for the shared author between this
-    paper and the intron-excision method the counts it argues about rest on, which has been sitting in
-    this note. It is now VAR-488''s, in the strongest available shape: L3 of this same document is its
-    byline, nine names closing on Yang I. Li, and L183 is its reference 56, which credits the method to
-    Li, Y. I. as first-listed author under a digital object identifier identical to the one every li2017annotation
-    record here carries. So one document establishes both sides. What VAR-488 licenses is a shared name
-    across a byline and a reference entry; the sentence in this note that the group is therefore not an
-    independent commentator is this project''s judgement, kind 3 under research/SCHEMA.md, and the chapter
-    may say it in the book''s own voice and own it or not at all. No shared anchor is created: this record
-    cites L42 and VAR-488 cites L3 and L183.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. Register rows ch10:10-25 and ch01040506:10-06 both ask for
+    the shared author between this paper and the intron-excision method the counts it argues about rest
+    on, which has been sitting in this note. It is now VAR-488''s, in the strongest available shape: L3
+    of this same document is its byline, nine names closing on Yang I. Li, and L183 is its reference 56,
+    which credits the method to Li, Y. I. as first-listed author under a digital object identifier identical
+    to the one every li2017annotation record here carries. So one document establishes both sides. What
+    VAR-488 licenses is a shared name across a byline and a reference entry; the sentence in this note
+    that the group is therefore not an independent commentator is this project''s judgement, kind 3 under
+    research/SCHEMA.md, and the chapter may say it in the book''s own voice and own it or not at all.
+    No shared anchor is created: this record cites L42 and VAR-488 cites L3 and L183.'
 - id: VAR-213
   note: 'tier: transcriptome-wide mapping result in a named cohort. Lymphoblastoid cell lines, so the
     same immortalised cell type as the multi-ancestry cohort in VAR-187. The per-population counts are
@@ -1055,14 +1172,16 @@ claims:
     differ, this record recording the map and VAR-215 the effect-size comparison. OWED-RECORDS PASS 2026-12-19.
     WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. Register row ch10:10-34 says the six African populations this claim counts are never named
-    in any claim. They are now VAR-485''s, read off L31 of this document, a line no record cited: 99 Esan,
-    112 Gambian, 97 Luhya, 83 Mende and 42 Yoruba from the 1000 Genomes Project and 166 Maasai from the
-    HapMap Project. Those six add to the 599 donors this claim gives, checked by addition from L31 itself.
-    No shared anchor is created: this record cites L28 and L50 and VAR-485 cites L31.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. Register row ch10:10-34 says the six African populations
+    this claim counts are never named in any claim. They are now VAR-485''s, read off L31 of this document,
+    a line no record cited: 99 Esan, 112 Gambian, 97 Luhya, 83 Mende and 42 Yoruba from the 1000 Genomes
+    Project and 166 Maasai from the HapMap Project. Those six add to the 599 donors this claim gives,
+    checked by addition from L31 itself. No shared anchor is created: this record cites L28 and L50 and
+    VAR-485 cites L31.'
 - id: VAR-319
   note: 'Observed. The 242 were a chosen subset of the 724, not a sample, and the authors say so, so the
     87.2 per cent is a resolution rate among variants selected for reassessment rather than an estimate
@@ -1073,17 +1192,18 @@ claims:
     claim reads as though both applied every time. tier: inter-laboratory reconciliation measurement OWED-RECORDS
     PASS 2026-12-19. WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. Register row ch10:10-65 says the 242 reassessed variants were a chosen subset of the 724
-    rather than a sample, that the authors say so at two lines no record cites, and that the chapter prints
-    the sentence at :2097-2098 so a reader is left to assume a sample. Both lines were opened and the
-    fact is now VAR-479''s, anchored on L31, the methods, with the composition of the chosen set on L38.
-    The resolution rate this record carries is therefore a rate over variants picked for being the most
-    consequential differences, which a chapter sentence should say; that it cannot be read as a rate over
-    all discordances is this project''s inference and is in no claim. No shared anchor is created: this
-    record cites L17 and L19.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. Register row ch10:10-65 says the 242 reassessed variants
+    were a chosen subset of the 724 rather than a sample, that the authors say so at two lines no record
+    cites, and that the chapter prints the sentence in @sec-lab-concordance so a reader is left to assume
+    a sample. Both lines were opened and the fact is now VAR-479''s, anchored on L31, the methods, with
+    the composition of the chosen set on L38. The resolution rate this record carries is therefore a rate
+    over variants picked for being the most consequential differences, which a chapter sentence should
+    say; that it cannot be read as a rate over all discordances is this project''s inference and is in
+    no claim. No shared anchor is created: this record cites L17 and L19.'
 - id: VAR-408
   note: 'Read from the FDA 510(k) document (November 2020), not from a paper. tier: regulatory document
     stating the cleared indication. Amended 2026-12-05 on three points. The gene count has come out of
@@ -1104,16 +1224,17 @@ claims:
     findings. What kind of submission this document is is recorded in VAR-409''s note. OWED-RECORDS PASS
     2026-12-19. WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. Register row ch10:10-71 says nothing in either record on this document tells a writer
-    that it is not a fresh clinical clearance. What kind of submission it is is now VAR-486''s, read off
-    L55 and L70, two lines no record cited: substantially equivalent to the same company''s earlier submission
-    for the same test, with identical indications for use, the single difference being that one named
-    make of microarray scanner may be used, and the outcome analyses carried over from a study submitted
-    under that earlier clearance. The prognostic-only indication this record carries is unchanged. No
-    shared anchor is created: this record cites L24.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. Register row ch10:10-71 says nothing in either record on
+    this document tells a writer that it is not a fresh clinical clearance. What kind of submission it
+    is is now VAR-486''s, read off L55 and L70, two lines no record cited: substantially equivalent to
+    the same company''s earlier submission for the same test, with identical indications for use, the
+    single difference being that one named make of microarray scanner may be used, and the outcome analyses
+    carried over from a study submitted under that earlier clearance. The prognostic-only indication this
+    record carries is unchanged. No shared anchor is created: this record cites L24.'
 - id: VAR-409
   note: 'Read from the FDA 510(k) document. tier: regulatory document stating the cleared indication.
     The five-year horizon and the single-laboratory service model differ from the 10-year horizon and
@@ -1130,14 +1251,15 @@ claims:
     the indications would take this for a fresh clinical clearance, and it is not one. OWED-RECORDS PASS
     2026-12-19. WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. Register row ch10:10-71 records that the scanner-modification fact went into this record''s
-    note rather than into a claim. It is now VAR-486''s, anchored on L55 and L70 of this same document.
-    The 345-patient total of the recurrence-risk table is at L74, which is the table''s data rows rather
-    than prose; it is recorded on VAR-486 and claimed nowhere, and no chapter sentence may print it. No
-    shared anchor is created: this record cites L23 and L24.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. Register row ch10:10-71 records that the scanner-modification
+    fact went into this record''s note rather than into a claim. It is now VAR-486''s, anchored on L55
+    and L70 of this same document. The 345-patient total of the recurrence-risk table is at L74, which
+    is the table''s data rows rather than prose; it is recorded on VAR-486 and claimed nowhere, and no
+    chapter sentence may print it. No shared anchor is created: this record cites L23 and L24.'
 - id: VAR-446
   note: 'Read from the guideline document itself, not from a review of it. tier: clinical practice guideline
     recommendation with its qualifying statement. The recommendation this claim carries is should consider
@@ -1158,17 +1280,18 @@ claims:
     unrelated topics, far weaker than what those notes record and still worth the chapter knowing. OWED-RECORDS
     PASS 2026-12-19. WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. Register rows ch10:10-69 and ch10:10-70 say this guideline''s recommendations 3 and 4
-    are named with their sections and are in no record, and that the chapter''s tension between prognostic-only
-    labelling and practice is stronger than this record alone can support. Both are now written: VAR-480
-    carries recommendation 3 from L74 with its qualifying statement at L76, and VAR-481 carries recommendation
-    4 from L83 with its qualifying statement at L85. L73 and L82, the lines the reviews named, are section
-    headings and carry no recommendation text, which is why the new records are anchored one line later
-    in each case. This record''s recommendation 1 is unchanged. No shared anchor is created: this record
-    cites L48 and L51.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. Register rows ch10:10-69 and ch10:10-70 say this guideline''s
+    recommendations 3 and 4 are named with their sections and are in no record, and that the chapter''s
+    tension between prognostic-only labelling and practice is stronger than this record alone can support.
+    Both are now written: VAR-480 carries recommendation 3 from L74 with its qualifying statement at L76,
+    and VAR-481 carries recommendation 4 from L83 with its qualifying statement at L85. L73 and L82, the
+    lines the reviews named, are section headings and carry no recommendation text, which is why the new
+    records are anchored one line later in each case. This record''s recommendation 1 is unchanged. No
+    shared anchor is created: this record cites L48 and L51.'
 - id: VAR-457
   note: 'Read from the guideline''s own recommendation section rather than from its abstract: L60 is the
     second recommendation and L62 is that recommendation''s qualifying statement. tier: clinical practice
@@ -1182,26 +1305,32 @@ claims:
     beginning L73 and L82. This guideline is Ontario Health''s and other bodies'' recommendations may
     differ. OWED-RECORDS PASS 2026-12-19. WRITTEN 2026-12-19 by the chapter 10 owed-records pass (research/blocks/ch10-owed-2026-12-19.yml,
     built against base md5 8d819e650dfc60ca20ffebef8fbdb6fa). It works from research/reviews/RECORDS-OWED.md:
-    each record here exists because a sentence, a heading or a table cell in chapter 10 rested on a note,
-    a lead or nothing at all. Every register row was re-checked against the files before it was obeyed,
-    and twenty-one of the fifty-three open rows turned out to have been closed already by the pass of
-    2026-12-18. Register row ch10:10-70 notes that this claim is scoped to early-stage node-negative disease
-    and so does not reach the one-to-three-node postmenopausal case the guideline''s fourth recommendation
-    covers. That case is now VAR-481''s, read off L83 with the under-fifty premenopausal limit from L85.
-    This record''s scope is unchanged and the two must not be merged into one permission, because they
-    differ in nodal status and in which tests they name. No shared anchor is created: this record cites
-    L60 and L62.'
+    every entry in that block, new record or patch, is there because a sentence, a heading or a table
+    cell in chapter 10 rested on a note, a lead, a stored audit quote or nothing at all, or because a
+    record a closing one touches had to declare a shared line. Every register row was re-checked against
+    the files before it was obeyed, and twenty-one of the fifty-three open rows turned out to have been
+    closed already by the pass of 2026-12-18. Register row ch10:10-70 notes that this claim is scoped
+    to early-stage node-negative disease and so does not reach the one-to-three-node postmenopausal case
+    the guideline''s fourth recommendation covers. That case is now VAR-481''s, read off L83 with the
+    under-fifty premenopausal limit from L85. This record''s scope is unchanged and the two must not be
+    merged into one permission, because they differ in nodal status and in which tests they name. No shared
+    anchor is created: this record cites L60 and L62.'
 leads:
 - note: 'The corpus document med_681f0a9e6da7 (liu2026scalable) holds two different versions of its own
     abstract. The abstract at L1 of content.lines gives 3,155 context-dependent eQTL associations, 2,022
     genes with no static effect, 374 colocalisations, 94 traits, 270 loci and 197 not recovered. The abstract
     field of its meta.json gives 2,983 context-dependent eGenes, 1,951, 329, 83, 230 and 174, and names
-    the first quantity differently. Both were dumped and read whole on 2026-12-19. The paper''s own results
-    text at L25 and L26 agrees with the L1 version, so the figures in VAR-147, VAR-148 and VAR-478 are
-    the ones the body supports. This is register row ch01040506:10-13, left open: a meta.json field carries
-    no line label and so cannot carry an audit quote, so no claim can record the discrepancy as research/SCHEMA.md
-    requires, and whether a record may cite a corpus artefact as a finding about a document needs a ruling
-    this pass cannot make.'
+    the first quantity differently. Both were dumped and read whole on 2026-12-19. The two also differ
+    in kind and not only on six figures: the metadata version calls the adipose stem cell arm simulations
+    based on metabolic stimulation and gives no gain figure for it, where L1 describes cells exposed to
+    metabolic stimulations and gives a gain of 36 to 92 per cent. The paper''s own introduction at L6,
+    its results at L25 and L26 and its discussion at L38, all four dumped and read whole, agree with the
+    L1 version on every one of those quantities and describe the adipose arm as cells differentiated and
+    perturbed rather than simulated, so the figures in VAR-147, VAR-148 and VAR-478 and the chapter sentences
+    resting on them are the ones the body supports. This is register row ch01040506:10-13, left open:
+    a meta.json field carries no line label and so cannot carry an audit quote, so no claim can record
+    the discrepancy as research/SCHEMA.md requires, and whether a record may cite a corpus artefact as
+    a finding about a document needs a ruling this pass cannot make.'
   why: A reader following the DOI will meet different numbers from the ones the chapter prints at :375-385,
     and the chapter's one cohort analysed twice paragraph sits on top of them. It may be a corpus job
     rather than a records one.

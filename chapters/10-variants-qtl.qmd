@@ -118,14 +118,18 @@ The number of causal variants a locus is allowed changes the answer too. In
 simulations from that same preprint, where a locus carried more than one causal
 expression QTL, coloc recovered roughly half as many true colocalisations as
 fastENLOC, which models the multiple signals explicitly
-[@hukku2021probabilistic]. Where a shared variant
+[@hukku2021probabilistic]. That assessment prints fastENLOC's ancestry inside its
+own covers. Four of its six reporting names stand on the reference entries for
+that method's two versions [@hukku2021probabilistic]. Where a shared variant
 sits among unshared ones, coloc
 neither accepted nor rejected colocalisation for peak pairs arising from distinct
 variants, which fine-mapping each trait first reduces [@wallace2021accurate]. A
 published false-negative rate belongs to a setting rather than to a method. SMR
-with HEIDI missed a shared variant at 15 per cent of simulated shared loci. The
-threshold for picking the top expression QTL in that run had been moved off its
-own default, out to 0.01 [@chun2017limited].
+with HEIDI missed a shared variant at 15 per cent of simulated shared loci. Those
+authors set that out as a test of their own joint likelihood method against three
+they call existing, SMR with HEIDI among them [@chun2017limited].
+The threshold for picking the top expression QTL in that run had been moved off
+its own default, out to 0.01 [@chun2017limited].
 
 The choice between methods was not made at arm's length, as this book reads it.
 The companion analysis behind those GTEx v8 figures chose enloc over coloc. Its
@@ -137,9 +141,11 @@ authors, three of whose surnames stand on the analysis's own byline
 
 Quantification resolution moves the fraction as well. One joint likelihood test
 was re-run on 373 Geuvadis lymphoblastoid transcriptomes at five resolutions. The
-share of 38 systemic lupus erythematosus loci with a shared causal expression
-QTL rose from 2 loci at gene level to 7 at exon level [@odhams2017profiling].
-Junction and intron level gave 4 loci. Combining all five, 9 of the 38 loci, 24 per cent,
+number of causal expression QTLs found across 38 systemic lupus erythematosus
+loci rose from 2 at gene level to 7 at exon level [@odhams2017profiling].
+Junction level and intron level each gave 4. That study counts causal
+expression QTLs here and expresses each count as a share of the 38 loci
+[@odhams2017profiling]. Combining all five, 9 of the 38 loci, 24 per cent,
 were driven by the same causal variant as an expression QTL in lymphoblastoid
 lines alone [@odhams2017profiling]. Those authors note that this is close to the
 figure the earlier joint likelihood study reached across three cell types. See @sec-sqtl-phenotype on phenotype definition.
@@ -246,9 +252,11 @@ posteriors rather than one posterior over a threshold. One
 paper therefore reports both that enrichment and four resolved loci, and an
 account of it needs both.
 
-Chromatin has been measured alongside expression in the same cells. Macrophages
+Chromatin accessibility and expression have been mapped in one macrophage
+system. Macrophages
 were exposed to interferon gamma, to Salmonella, and to both
-[@shared2018enhancerpriming]. About 60 per cent of the stimulus-specific
+[@shared2018enhancerpriming]. That abstract does not say whether the two
+phenotypes were assayed in the same cells [@shared2018enhancerpriming]. About 60 per cent of the stimulus-specific
 expression QTLs that had a detectable chromatin effect already altered
 chromatin accessibility in the unstimulated cells. Those authors read that as
 enhancer priming, and as a reason that detecting the downstream expression
@@ -323,15 +331,18 @@ Interactions between estimated cell-type abundance and genotype were mapped
 across 43 cell-type and tissue combinations in GTEx v8
 [@kimhellmuth2020celltype]. That gave 3,347 protein-coding and lincRNA genes
 with a cell-type interaction expression QTL, and 987 with an interaction
-splicing QTL. Of the interaction expression QTLs, 85 per cent were at genes
+splicing QTL, both at a 5 per cent false discovery rate taken per cell-type and
+tissue combination. Of the interaction expression QTLs, 85 per cent were at genes
 that also had a standard expression QTL, and 21 per cent of those were not in
 linkage disequilibrium with any of the gene's independent standard signals.
 These counts come from a preprint and not from a peer-reviewed version.
 
-Tested against 87 complex traits, 13,702 interaction expression QTL genes and
-2,938 interaction splicing QTL genes gave 1,370 interaction expression QTLs and
-89 interaction splicing QTLs colocalising with at least one trait
-[@kimhellmuth2020celltype]. For 467 of those 1,370, 34 per cent, only the
+The colocalisation test ran on a wider set. Its input genes were taken at a
+relaxed 40 per cent false discovery rate rather than at 5 per cent
+[@kimhellmuth2020celltype]. Of 13,702 interaction expression QTL genes and 2,938
+interaction splicing QTL genes tested against 87 complex traits, 1,370
+interaction expression QTLs and 89 interaction splicing QTLs colocalised with at
+least one trait [@kimhellmuth2020celltype]. For 467 of those 1,370, 34 per cent, only the
 interaction QTL colocalised and the standard bulk tissue expression QTL did
 not. The interaction expression QTLs were active in an average of four
 tissues for epithelial cells and five for neurons. The standard expression QTLs
@@ -377,8 +388,10 @@ Testing for genotype-by-context interaction in
 context-dependent expression QTL associations [@liu2026scalable]. They included
 2,022 genes with no detectable static effect. The test gave 374
 colocalisations across 94 traits at 270 distinct loci, 197 of which the
-matching static expression QTLs did not recover. The denominator of that 197 is
-loci and not GWAS associations, and the counts come from a preprint. The same
+matching static expression QTLs did not recover [@liu2026scalable]. A locus
+there is one combination of a gene, a trait and a cell compartment, so the 197
+counts those combinations rather than colocalisations [@liu2026scalable]. The
+counts above come from a preprint. The same
 interaction test was applied to adipose-derived mesenchymal stem cells from 118
 donors under metabolic stimulation [@liu2026scalable]. That raised the number of
 genes with a detected expression QTL by 36 to 92 per cent, depending on the cell
@@ -493,7 +506,13 @@ partly an artefact of comparing lead variants. On that argument, a gene's top
 splicing QTL is often one that switches between productive isoforms, and so does
 not change expression. The splicing QTLs that do change expression, on the same
 account, need not be the gene's lead expression QTL, since many genes have
-several independent ones [@fair2024unproductivesplicing].
+several independent ones [@fair2024unproductivesplicing]. That paper shares a
+printed name with the method those comparisons were quantified with. It closes
+its own byline on the name its reference entry puts first on the intron-excision
+method [@fair2024unproductivesplicing]. What that establishes is a shared name
+string across a byline and a reference list, not a shared laboratory. Reading it
+as a reason to discount the argument would be this book's step and not the
+paper's.
 
 ## Genes found only through splicing QTLs {#sec-sqtl-finds}
 
@@ -639,7 +658,11 @@ same order. The authors of the intron-excision method ran the comparison. On
 sharing between method pairs that paper prints two different things. One is a
 range of 0.53 to 0.72 from Storey's pi1 over splicing QTLs taken at 10 per
 cent false discovery rate. The other is four separate values, the smallest of
-them 0.52.
+them 0.52. That paper also prints two counts of its European
+lymphoblastoid splicing QTLs at 5 per cent false discovery rate. The text says 5,774 in 372 samples it labels EU
+and the table says 5,775 under a column headed CEU [@li2017annotation]. Reading
+the two as one analysis is this book's step, taken because the earlier study's
+620 appears in both places.
 
 The two phenotypes do not simply disagree. Of 491 lead transcript-ratio QTLs
 previously reported for the same lymphoblastoid samples, 399, or 81.3 per
@@ -661,7 +684,10 @@ At a p-value threshold of 5 x 10-8 the newer test found 6,358 genes and
 on identical data found 3,077 genes and 390,497 variants [@qi2022genetic].
 Those are differences of 2.1-fold and 2.0-fold. The ratio falls to close to 1
 as the threshold loosens, so the doubling belongs to the strictest threshold
-rather than to the pair of tests.
+rather than to the pair of tests. The newer test is that study's own. The paper
+reports calibrating it against three methods it calls existing ones in the same
+category, so the winning side of the comparison is the reporting group's
+[@qi2022genetic].
 
 A transcript-level test and LeafCutter intron excision ratios were mapped on
 the same 2,865 brain transcriptomes, and they largely did not find the same
@@ -686,10 +712,11 @@ transcript-ratio approach recovers more events at the gene termini and more
 intron retention, the intron-excision approach more events at internal exons.
 The two also have power for different genes, by expression level, intron
 length and minor allele frequency. The events behind each splicing QTL in that
-transcript-ratio catalogue were then classified, and 58 per cent of them
-involve events affecting first or last exons and untranslated regions, against
-about 34 per cent at an internal exon or intron
-[@garridomartin2021identification]. None of this is an outside verdict on the
+transcript-ratio catalogue were then classified. Of those splicing QTLs, 58 per
+cent involve events affecting first or last exons and untranslated regions, against
+about 34 per cent with one or more events at an internal exon or intron
+[@garridomartin2021identification]. A splicing QTL there is associated with 2.63
+events on average. None of this is an outside verdict on the
 consortium. The GTEx v8 byline carries the first author and the last-listed
 author of the comparing paper [@aguet2019gtex].
 
@@ -726,7 +753,10 @@ isoform quantifier Cufflinks.
 
 Agreement across tissues is method-dependent in the same way. Using intron
 excision ratios on four GTEx tissues, one group estimated that 75 to 93 per
-cent of splicing QTLs replicate across tissue pairs [@li2017annotation]. They
+cent of splicing QTLs replicate across tissue pairs [@li2017annotation]. The
+four per-tissue sets behind that range are 442 splicing QTLs in heart,
+1,058 in lung, 1,047 in thyroid gland and 692 in whole blood, each at 1 per cent
+false discovery rate [@li2017annotation]. They
 contrasted that with the much lower pairwise sharing of 9 to 48 per cent
 reported previously for the same data. They attribute the difference to their
 method's greater power on specific splicing events.
@@ -737,8 +767,10 @@ A variant associated with the splicing of a distant gene is a statement about
 distance, not yet one about mechanism.
 
 Across 49 tissues GTEx v8 found 29 genes with a trans-splicing QTL at 5 per
-cent false discovery rate per tissue, against 143 genes with a
-trans-expression QTL [@aguet2019gtex]. The consortium read that as showing
+cent false discovery rate per tissue [@aguet2019gtex]. It found 143 genes with a
+trans-expression QTL, 121 protein-coding and 22 long intergenic non-coding,
+whose own 5 per cent rate was assessed at the gene level and separately for each
+of those two gene types [@aguet2019gtex]. The consortium read that as showing
 that trans-splicing QTL mapping is hard rather than that the effects are
 absent. Every count here but the brain one was read from preprint text rather
 than from a published version.
@@ -747,7 +779,10 @@ What makes such a count a distal result at all is a filter. That scan tested
 variants with minor allele frequency of at least 0.05 against
 inverse-normal-transformed intron excision phenotypes, and discarded variants
 within a megabase of genes whose sequence cross-maps with the candidate gene
-[@aguet2019gtex]. The cross-mapping filter is what distinguishes a trans
+[@aguet2019gtex]. The release's cis-expression scan instead took every variant
+whose frequency reached 0.01 among its 838 donors, tested within 1 Mb of a
+transcription start site [@aguet2019gtex]. The section setting out the
+cis-splicing scan restates no floor of its own [@aguet2019gtex]. The cross-mapping filter is what distinguishes a trans
 effect from a read-misalignment artefact.
 
 The brain data divide in trans as they do in cis. There the transcript-level
@@ -803,7 +838,12 @@ cent of the genome attributable to European ancestry. Another 46.7 per cent
 were admixed, mostly across European, African and American ancestries
 [@orchard2025crosscohort]. The lung and nasal epithelial scans were far less
 diverse, at 87.0 and 91.1 per cent respectively above the same European
-threshold. Those figures were read from preprint text, as were the
+threshold. The three sets drawn only from the MESA cohort are the ones that
+paper calls most diverse. It breaks down only the first of them. Of its
+peripheral blood mononuclear cell samples, 31.7 per cent were at least 90 per
+cent European and 56.5 per cent were admixed [@orchard2025crosscohort]. No ancestry breakdown is
+given for the monocyte or T cell samples, the two of the six left unbroken where
+every other tissue's is stated [@orchard2025crosscohort]. Those figures were read from preprint text, as were the
 African-population figures below, and no published version of either has been
 located by the one route this book tried.
 
@@ -833,15 +873,18 @@ by frequency is left to a figure. So the 1,657 is that paper's own summary
 figure and not a breakdown by continental group.
 
 Where expression-QTL effect sizes can be compared they mostly agree. Mapping
-and fine-mapping were also run stratified within each continental group.
-Between 97.5 and 99.8 per cent of credible sets had expression-QTL effect
-sizes that did not differ significantly between the two continental groups
-compared [@taylor2024sources].
+and fine-mapping were also run stratified within each continental group. That
+cohort holds 731 donors from 26 populations sorted into five continental groups
+[@taylor2024sources]. Between 97.5 and 99.8 per cent of credible sets had
+expression-QTL effect sizes that did not differ significantly within a compared
+pair of those groups [@taylor2024sources].
 
 Replication across populations has been measured for splicing as well as
 expression. A splicing-QTL map was built in lymphoblastoid lines from 599
 individuals across six African populations, on intron excision ratios and
 variants above 5 per cent minor allele frequency
+[@degorter2023transcriptomics]. The six are Esan, Gambian, Luhya, Mende and
+Yoruba from the 1000 Genomes Project, together with Maasai from HapMap
 [@degorter2023transcriptomics]. It yielded between 473 and 842 splicing QTLs
 within each population at 5 per cent false discovery rate, and 6,949 in the
 meta-analysis across all of them. In pairwise population comparisons the
@@ -1132,7 +1175,10 @@ expression and GWAS data returned high false-positive rates at stringent
 thresholds [@zhao2024confounders]. Colocalisation and probabilistic
 fine-mapping were among them [@zhao2024confounders]. Only the method modelling
 nearby genes and variants jointly held the false discovery proportion down, at
-a cost in power [@zhao2024confounders]. Those authors argue that the false-positive scenario is the common case and not
+a cost in power [@zhao2024confounders]. That method is the benchmarking authors'
+own. Their discussion presents it as their widening of the association test, and
+credits the reduction in false findings to their own simulations and trait
+analyses [@zhao2024confounders]. Those authors argue that the false-positive scenario is the common case and not
 the exception. Co-regulation of genes by shared regulatory elements is ordinary,
 on their argument [@zhao2024confounders]. They add that half of all common
 variants in GTEx are an expression QTL in at least one tissue
@@ -1161,7 +1207,10 @@ sort the inconsistent results into two kinds [@reconciling2022colocalization].
 The gap has been measured on proteins rather than transcripts. Across 1,408
 plasma metabolite GWAS integrated with UK Biobank protein QTLs, a proteome-wide
 association test implicated 2,217 genes, colocalisation implicated 170, and a
-method combining the two implicated 293 [@okamoto2025multiintact]. Roughly 95
+method combining the two implicated 293, all three at a 5 per cent false
+discovery rate [@okamoto2025multiintact]. The combining method is not the one
+that paper introduces but an earlier one whose reference entry prints four names
+that also stand on this paper's own byline [@okamoto2025multiintact]. Roughly 95
 per cent of the association-test genes had no colocalisation support, which those authors attribute to linkage-disequilibrium hitchhiking
 [@okamoto2025multiintact]. That comparison and the polygenicity critique share
 an author. The critique's three-name byline closes with Hae Kyung Im, and the
@@ -1242,7 +1291,11 @@ The maps this book's corpus holds divide by phenotype: some measure isoform
 abundance, others a ratio. The lung map is single-cell, from the lungs of 129
 never-smoking Korean women [@li2026lungisoqtl]. It returned 2,016 isoforms in
 1,562 genes with an association in at least one of 33 cell types, 27.5 per cent
-more isoforms than a linear model gave on the same data [@li2026lungisoqtl].
+more isoforms than a linear model gave on the same data [@li2026lungisoqtl]. The
+model that gained runs inside a tool the same preprint credits to five named
+people, three of whose name strings stand in the author list this book records
+for the preprint [@li2026lungisoqtl]. That second half is a match of name strings
+in metadata, since no byline line for the preprint was opened.
 One study has mapped isoform abundance and isoform ratio side by side on the
 same samples, 33,451 isoforms each way, in blood from 400 to 432 dairy cattle
 [@zheng2026cattle].
@@ -1348,7 +1401,10 @@ how many of the SNP-isoform effects within a gene were negatively correlated.
 Where 10 per cent of them were, methods that sum or average isoform abundances
 into a gene total matched part of the isoform-aware class for power. They did
 not match all of it. Power fell to nearly zero where 90 per cent were, at a
-false discovery threshold of 10 per cent [@lapierre2024isoformaware].
+false discovery threshold of 10 per cent [@lapierre2024isoformaware]. That
+comparison is run by the side it favours. The paper opens by putting forward the
+isoform-aware approaches it then measures, and the collective name they go by is
+its own coinage [@lapierre2024isoformaware].
 
 A ratio phenotype brings arithmetic of its own, and the three paragraphs that
 follow are read from one preprint. Isoform ratios within a gene must sum to
@@ -1371,7 +1427,9 @@ is not of a QTL scan. One arm of a GEUVADIS E-GEUV-1 simulation gave half of
 the genes a real difference between the two conditions. In that arm, one
 differential-transcript-usage test run with bootstrap replicates reached a
 true false discovery rate of 0.464. That is, 0.464 of its significant calls
-fell on genes with no real difference. The same authors report that the
+fell on genes with no real difference. The paper measuring those rates is also
+announcing a procedure of its own, and claims for it better sensitivity and
+fewer false positives than existing methods [@vanburen2020compdtu]. The same authors report that the
 inflation they measured for a second such test worsens for genes whose
 transcripts share more of their exonic sequence [@vanburen2020compdtu].
 
@@ -1476,6 +1534,15 @@ application went to 15 neuropsychiatric traits. It reported more imputable
 genes and more power inside GWAS loci than gene-level testing. It prioritised
 isoforms of AKT3, CUL3 and HSPD1 in schizophrenia, and of PCLO across several
 disorders [@bhattacharya2023isotwas].
+
+The author lists of the method paper, the six-cancer application and the
+developing-brain atlas overlap. The application's own byline closes on the name
+that stands first on the method paper, and its reference entry for that paper
+opens on the same name [@chang2025isoform]. A second name stands seventh on both
+bylines [@chang2025isoform]. The atlas prints the first of those names seventh of
+its thirty-six and the second thirty-first, and neither it nor the application
+cites the other [@wen2024crossancestry]. That is a statement about author lists
+and one reference entry, and not about one laboratory.
 
 An isoform-level association study has since been run on a different design,
 in a preprint. Isoform expression was imputed per cell type from single-cell
@@ -2098,7 +2165,9 @@ types, rather than RNA evidence specifically.
 
 Part of that disagreement then proved removable. The laboratories reassessed 242
 of the 724 discordant variants, and 211 of those, 87.2 per cent, were resolved
-[@harrison2017clinical]. They were resolved by reassessment against current
+[@harrison2017clinical]. The 242 were chosen rather than sampled, each pair of
+laboratories taking first the variants it had split between pathogenic and
+benign, then the other medically significant differences [@harrison2017clinical]. They were resolved by reassessment against current
 criteria and by sharing internal data, and concordance across the 6,169 shared
 variants rose from 88.3 to 91.7 per cent. The 211 are counted against the 242 reassessed, and not
 against the 724.
@@ -2217,6 +2286,13 @@ diagnostic run in one central laboratory, reading an expression profile off
 formalin-fixed breast tumour tissue to put a figure on the risk of distant
 metastasis inside five years. It is cleared only for disease at Stage I or II, with a
 tumour no larger than 5.0 cm and no nodal involvement
+[@fdamammaprintffpe510k2020]. That clearance is a modification of an earlier one
+rather than a fresh clinical clearance. The review finds the device
+substantially equivalent to the same company's earlier submission for the same
+test, with identical indications for use, the single difference being that one
+named make of microarray scanner may now be used
+[@fdamammaprintffpe510k2020]. The analyses in it relating the index to clinical
+outcome come from a study submitted under that earlier clearance
 [@fdamammaprintffpe510k2020].
 
 The gene count for that test comes from a review. A 2023 review describes
@@ -2274,9 +2350,24 @@ that patients under 50 may benefit from chemotherapy even with a low-risk score.
 A score is to be read with caution and weighed against the other clinical,
 pathological and patient factors [@blanchette2022clinical].
 
+The guideline also runs the other way. In node-negative disease of the same
+receptor status, a high-risk score from one of the five assays may be taken as
+support for offering adjuvant chemotherapy, and the guideline states that a high
+recurrence score of that kind can predict who benefits [@blanchette2022clinical].
+It names that one assay and no other. For the remaining four it says there is
+not enough evidence that a high score from them identifies who gains from
+chemotherapy among patients at low clinical risk [@blanchette2022clinical]. A further
+recommendation reaches past node-negative disease: in postmenopausal patients
+with one to three involved nodes, chemotherapy may be withheld on a low-risk
+score from either of two of the assays, where other factors support that
+[@blanchette2022clinical]. Its own qualifier is stronger than the earlier one,
+holding that premenopausal patients under 50 benefit significantly from
+chemotherapy even on a low score.
+
 Those two kinds of document do not say the same thing. One labelling rules out
 help with selecting a therapy. One guideline lets a low-risk result stand behind
-leaving a therapy out. Reading the pair as a tension is this book's own step.
+leaving a therapy out, and a high one stand behind putting a therapy in. Reading
+the pair as a tension is this book's own step.
 
 The guideline is explicit about what its own evidence base cannot settle, and it
 keeps three statements apart. It set out to weigh clinical utility rather than to
