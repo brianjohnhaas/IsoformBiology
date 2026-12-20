@@ -4,10 +4,10 @@
 ## First draft
 Written from `research/05-long-reads.yml`, apart from @sec-sc-chemistry, whose
 records sit in the single-cell chapter's file. Three cautions specific to this
-chapter. Of the 68 sources it cites, 18 were read as preprints, and most of
+chapter. Of the 69 sources it cites, 18 were read as preprints, and most of
 its benchmark and quantification figures come from them; one further source,
 the first human nanopore transcriptome, is held here only as an abstract.
-<!-- own-count: cited=68 preprint=18 --> The platform
+<!-- own-count: cited=69 preprint=18 --> The platform
 figures below were measured on a range of chemistries and in different years,
 several of them since superseded, so each describes what was measured then
 rather than the present state, and where a chemistry is not named with a
@@ -73,8 +73,7 @@ about single molecules and unavailable from fragments.
 A transcript has three parts that can differ between isoforms: a start site, a
 splice chain, and an end site. Whether they vary independently of one another is
 a separate question, and @sec-ends in the first chapter reports that end choice
-and splicing are not independent. One widely used annotation release collapses two of
-them.
+and splicing are not independent. One annotation release collapses two of them.
 
 In GENCODE v40 a multi-exon splice chain carries at most three annotated start
 or end sites. It is given exactly one start site in 99.7 per cent of cases and
@@ -188,13 +187,23 @@ sequencing study put reads attributable to internal A-rich sequence or to short
 non-templated oligo(A) tails at about 60 per cent of all reads under a
 conventional oligo-dT capture. That fell to about 17 per cent with a
 45-thymidine chimeric capture oligo [@hoque2012analysis]. Both
-figures pool two artefact classes and come from a capture step in a 3'-end
-assay. An Arabidopsis dataset from 2012 was
+figures pool two artefact classes, and both come from an assay that binds RNA
+fragments rather than whole transcripts. The RNA was selected on its tail, broken
+up, and caught on oligonucleotide-coated beads before any reverse transcription
+ran [@hoque2012analysis]. Those fragments were then read from one end, seventy-two
+bases at a time, on an Illumina instrument of that period [@hoque2012analysis].
+An Arabidopsis dataset from 2012 was
 sequenced without reverse transcription or oligo-dT priming. In it only 27 of
 20,972
 runs of six or more genomic adenines, 0.13 per cent, had ten or more read ends
-just upstream [@sherstnev2012direct]. Neither measurement is nanopore direct RNA,
-and no long-read internal-priming rate appears in this book's corpus.
+just upstream [@sherstnev2012direct]. That second dataset was read on the
+Helicos single-molecule instrument, where the native strand is itself the
+template [@sherstnev2012direct]. The mouse study's authors do not treat that
+route as clear of the problem, because an oligo-dT step fills the tail region
+there before sequencing [@hoque2012analysis]. So the two readings of one platform
+disagree, and this book reports the disagreement rather than settling it. Neither
+measurement is nanopore direct RNA, and no long-read internal-priming rate
+appears in this book's corpus.
 
 The filter has a cost of its own. Genuine poly(A) sites do sit in A-rich genomic
 sequence. Of the mouse sites mapped by a method that avoids oligo-dT priming,
@@ -221,6 +230,13 @@ libraries across two species and three platforms, one group argues that the
 spurious poly(A) sites usually blamed on internal priming are produced by
 template switching instead. Many appeared at sites carrying only three to five
 adenines, too few for an oligo-dT primer to bind [@balazs2019template].
+Template switching is the reverse transcriptase moving to another point on its
+template and carrying on, so the stretch it skips is read later as an intron. One
+quality-control tool looks for the mark of it, a repeat of the same sequence at
+the two edges of the suspect intron [@tardaguila2018sqanti]. Those authors credit
+that signature to earlier work rather than establishing it there.
+@sec-low-throughput reports what that earlier scan of human splice sites found
+[@cocquet2006templateswitching].
 
 An apparent intron can be made by the enzyme rather than by the spliceosome. A
 117-nucleotide intron seemingly removed from about 30 per cent of one yeast
@@ -239,8 +255,9 @@ the lesson is not that every such junction is one.
 Removing reverse transcription does not remove the problem. Internal sequencing
 adapters are the mark of two molecules joined during library preparation. They
 were found inside 0.67 to 1.25 per cent of reads in each of five human cell
-lines from one public nanopore direct-RNA dataset, whose kit that source does
-not name [@li2026genomic]. Those adapter-bridged joins were the dominant source
+lines from one public nanopore direct-RNA dataset [@li2026genomic]. Nothing read
+for this book names the kit behind those five libraries, so that range carries no
+chemistry. Those adapter-bridged joins were the dominant source
 of apparent rearrangement rather than a minor one. They accounted for 63 to 85
 per cent of all chimeric reads across the same five cell lines
 [@li2026genomic].
@@ -309,7 +326,13 @@ paired-strand nanopore at 95.6 per cent
 [@volden2018improving]. Splice-site precision followed it: the share of splice
 sites matching an annotated site exactly was 80.4 per cent for single-pass
 nanopore, 91.3 per cent after rolling-circle consensus and 96.9 per cent for
-PacBio circular consensus [@volden2018improving]. The 98.9 per cent is the only PacBio cDNA accuracy
+PacBio circular consensus [@volden2018improving]. The paired-strand route bought
+its accuracy with reads. A standard, heavily multiplexed run of it on the
+same pool returned 5,904 full-length single-strand reads and only 1,142
+paired-strand ones, where the PacBio protocol on that pool returned 233,852
+circular consensus reads [@volden2018improving]. Those totals differ in
+multiplexing as well as in platform, so they are not a like-for-like yield
+comparison. The 98.9 per cent is the only PacBio cDNA accuracy
 measurement in this book's corpus. It dates from 2018 and
 the Sequel instrument, and nothing here measures PacBio cDNA accuracy on a later
 one. So that figure and the nanopore figures below do not show the two platforms
@@ -385,8 +408,9 @@ The native molecule carries more than its sequence. Reading the poly(A) tail as
 part of the same molecule that identified the isoform showed that two isoforms
 of DDX5 carry very different tails. The intron-retaining isoform had a median
 tail of 327 nucleotides, against 125 for the protein-coding one
-[@workman2019nanopore]. Tail length is a per-isoform property, and it had been
-measured per gene.
+[@workman2019nanopore]. Tail length is a per-isoform property, and the authors of
+an isoform-stability method state that short reads cannot deliver it per isoform
+[@maier2020native].
 
 Stability behaves the same way, and metabolic labelling read out on native
 nanopore molecules showed that individual isoforms do not share a single
@@ -423,7 +447,11 @@ purification was not detected by the subsequent nanopore sequencing, and about 9
 [@ibrahim2021teraseq]. That paper reports the spike-in result in one sentence, as
 data not shown [@ibrahim2021teraseq]. Depleting ribosomal RNA instead changes which transcripts
 exist in the data: in blood libraries only the ribosomal-depleted ones detected
-any transcript longer than 50 kb [@natrajgayathri2026polya].
+any transcript longer than 50 kb [@natrajgayathri2026polya]. Those are short-read
+libraries, and which junctions one of them supports depends on the enrichment
+step [@natrajgayathri2026polya]. The two enrichment arms in that blood dataset
+were prepared from portions of one pooled RNA rather than from different people
+[@natrajgayathri2026polya].
 
 Annotation is still catching up, including in genomes that have been available
 for a long time. The Arabidopsis authors note that a genome sequence available
@@ -518,8 +546,11 @@ positions where the candidates differ, for whether sequencing error explains the
 evidence better. A candidate keeps the least significant result from all its
 pairwise tests [@sahlin2018isocon].
 
-Correcting against the annotation carries an annotation-shaped bias. In one
-pipeline a non-canonical junction survives into the output only if the reference
+Correcting against the annotation carries an annotation-shaped bias. The
+pipeline here is TALON, and the correction it runs first removes microindels,
+mismatches and non-canonical junctions against the reference in a variant-aware
+way [@wyman2019technology]. In it a non-canonical junction survives into the
+output only if the reference
 annotation already contains it. So a genuinely novel non-canonical junction is
 removed by the same rule that removes a sequencing error
 [@wyman2019technology]. Discovery can also hold novelty and familiarity to
@@ -562,13 +593,16 @@ made or cited here. No comparative claim about the method was recorded from its
 own preprint.
 
 The disclosure covers two methods in this chapter, not one. That same person is
-an author of the reference-free assembler described above, and the three records
-behind that description are likewise that method's authors' own account of what
-it does [@grabherr2011trinity]. Both authorships are this project's own record of
-who directs it, rather than an inference drawn from a byline. The author list
-this project holds for the assembler came from Crossref metadata and not from a
-byline read in a document. The two halves of the disclosure therefore rest on
-records of different strength, even though the fact stated in each is the same.
+an author of the reference-free assembler described above. Two of the three
+records behind that description are its authors' own account of what the approach
+does. The third is a result, and the paper introducing the method states that its
+own authors ran the evaluation the paralogue-recovery figures come from
+[@grabherr2011trinity]. That document also prints its author list, and the same
+name stands second on a list of twenty-one [@grabherr2011trinity]. Reading that
+name and the one on the long-read framework's byline as the same person is this
+book's own reading, not something either document says. What this project records
+is that its director is an author of the long-read framework, and what the two
+author lists establish is that they carry the same name.
 :::
 
 ### Short reads against long reads, measured
@@ -607,7 +641,14 @@ One result should discourage the obvious remedy. In a 2024
 assessment, sequencing more deeply did not make long-read identification more
 precise. For methods that do not correct read errors before deciding structures
 it made precision worse, because extra depth supplied extra error-bearing reads
-from which extra false structures could be built [@su2024assessment].
+from which extra false structures could be built [@su2024assessment]. That
+assessment gives TALON as one example of a tool markedly affected, and puts it
+among the methods carrying no error-correction step [@su2024assessment]. Its own
+methods report running the other such tool in its unguided mode with the
+correction step not performed, because that step needs a reference annotation
+[@su2024assessment]. So the pipeline described above as correcting errors and the
+pipeline classed here as not correcting them look like two configurations of one
+pipeline rather than two papers in dispute.
 
 ### A tension this book has to own
 
@@ -632,8 +673,15 @@ have come from that isoform. The unknowns are one relative abundance per isoform
 constrained to sum to one across the gene [@hu2021liqa]. The iteration that
 solves for them starts from the assumption that every isoform is equally
 expressed, and stops when the log likelihood stops rising appreciably
-[@hu2021liqa]. What is reported is the fixed point of alternating between
-apportioning ambiguous reads and re-estimating abundances.
+[@hu2021liqa]. The apportioning step between those two ends is a proportional
+split. A read that several isoforms could explain is divided between them in
+proportion to three things multiplied together: that isoform's current abundance
+estimate, a quality score matching the read's bases against that isoform's
+sequence, and a read-length probability specific to that isoform [@hu2021liqa].
+The same products summed over the candidates are the divisor [@hu2021liqa]. The
+re-estimation step then gives each isoform the total weight it collected, divided
+by the number of reads [@hu2021liqa]. What is reported is the fixed point of
+those two steps.
 
 Ambiguous reads are not a corner case. Between 13.8 and 49.5 per cent of reads
 matched more than one transcript across the nanopore samples examined in one
@@ -784,9 +832,9 @@ than for short-read sequencing [@shahnaee2026rna].
 Full-length coverage in a single cell changes how many genes can be scored for
 splicing.
 Droplet data yielded computable splicing scores for 1,416 genes, against 9,802
-for plate-based full-length data. The source names the individual behind the
-droplet count and says nothing about whose cells gave the other, so the two are
-not a matched pair. Those authors
+for plate-based full-length data. The droplet count comes from the first of two
+human individuals. Nothing this book records assigns a donor to the plate-based
+count, so the two are not a matched pair. Those authors
 state that 3'-biased droplet reads never reach some splicing events at all
 [@olivieri2021splicing]. The alternatively spliced exons of PTPRC sit near
 the 5' end of the transcript. A subsampling analysis of one pool of one

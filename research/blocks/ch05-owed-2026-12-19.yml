@@ -1,0 +1,666 @@
+area: 'long reads: owed records from research/reviews/RECORDS-OWED.md, 2026-12-19 pass'
+researcher: agent-ch05-owed-2026-12-19
+date: '2026-12-19'
+corpus: paperclip 0.9.18, read 2026-12-19
+note: 'Twelve new records, LR-160 to LR-171, and ten patches. The entries carrying id, claim, topic, source,
+  evidence, confidence and note are whole records and merge_blocks.py adds them; the entries carrying
+  only id and note, and the one carrying id, claim and note, are PATCHES, and each patch''s note is the
+  record''s existing note preserved verbatim with one paragraph appended, because a patch replaces a field
+  wholesale. Containment of every carried note inside its replacement was asserted by the script that
+  built this file. One patch also rewrites a claim, LR-116, which is the amendment its own note and LR-144''s
+  note have recommended since 2026-12-12; the rewrite was word-diffed against the previous text and removes
+  and adds no figure. Every source block is copied verbatim from an existing record on the same bibkey,
+  including preprint: true and metadata_source. Every cited line was opened with paperclip cat, dumped
+  whole to a scratch file, and every audit quote is a byte-exact slice of that dump taken between two
+  anchors, never retyped; the script asserts each quote is a substring of the dump and at most 25 words.
+  Seven of the new records share a cited line with another record (LR-160 and LR-161 with each other on
+  L46, LR-162 with LR-041 on L38, LR-163 and LR-170 with LR-039 and with each other on L28, LR-164 with
+  LR-070 and LR-154 on L22, LR-168 with LR-111 on L27, LR-169 with LR-128 on L73); each declares the pairing,
+  quotes a span that does not overlap, and the reciprocal declaration is in the other record''s patch.
+  Three readings in the repository are corrected here rather than only in prose: LR-083 says an E-step
+  formula is unreadable in the corpus and it is readable at L76 with its two terms defined at L62, a leads
+  entry in this file says Cocquet et al. 2006 was not located in the corpus and it is held abstract-only
+  as TECH-146 in research/04-technology-arc.yml and already cited by chapter 4, and register row ch01040506:05-44
+  calls a yield figure the rolling-circle route''s where L22 puts it on the paired-strand run. The conflict
+  LR-128 records and leaves open is addressed by LR-171 as two configurations of one pipeline rather than
+  a dispute between two papers. Four facts were checked and deliberately NOT promoted, each being SCHEMA
+  kind 3: that the two internal-priming readings of the single-molecule platform conflict, that the paralogue-recovery
+  numbers bound what any method could reach, that the two accounts of one pipeline amount to two configurations,
+  and that two read yields measured under different multiplexing are comparable. merge_blocks.py was not
+  run against this file in any mode, on instruction, and neither was scripts/gates.sh.'
+claims:
+- id: LR-160
+  claim: Those internal-priming figures were not measured with long reads. The fragments carrying them
+    were read from one end only, seventy-two bases at a time, on an Illumina Genome Analyzer of that period.
+  topic: internal priming, how often - the sequencing platform behind the mouse 3'-end figures
+  source:
+    doc_id: PMC3560312
+    title: Analysis of alterative cleavage and polyadenylation by 3′ region extraction and deep sequencing
+    authors: Hoque, M.; Ji, Z.; Zheng, D.; Luo, W.; Li, W.; You, B.; Park, J. Y.; Yehia, G.; Tian, B.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2288
+    bibkey: hoque2012analysis
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L46
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3560312#L46
+    quote: cDNA libraries were sequenced on an Illumina Genome Analyzer GAIIx (1×72 nt)
+  confidence: high
+  note: 'tier: the sequencing platform behind a figure, read in the paper''s own methods. Every line cited
+    here was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit quote,
+    so no quote was retyped. Written 2026-12-19 by the chapter 5 owed-records pass against base 05-long-reads.yml
+    at 159 records, maximum id LR-159; rebuild rather than merge if the base has moved. LR-041''s note
+    says the about-60 and about-17 per cent figures are not a long-read internal-priming rate, and this
+    is the line that settles what they were read on. Shares the L46 anchor with LR-161, which quotes the
+    bead-capture span of the same line; the two spans do not overlap and the findings differ, and the
+    reciprocal declaration is on that record. Different line from LR-041 (L38), so no anchor is shared
+    with it. WHAT THIS LICENSES: the chapter''s statement that neither internal-priming measurement it
+    holds is a long-read or nanopore direct-RNA measurement, for the mouse half of that pair, where LR-147
+    already carries the Arabidopsis half.'
+- id: LR-161
+  claim: The capture those figures bound was fragmented RNA rather than whole transcripts. Poly(A)-selected
+    RNA was broken up first, and the fragments were caught on oligonucleotide-coated beads, eluted and
+    ligated to adapters before any reverse transcription ran.
+  topic: internal priming, how often - the bead-capture assay the mouse figures were measured in
+  source:
+    doc_id: PMC3560312
+    title: Analysis of alterative cleavage and polyadenylation by 3′ region extraction and deep sequencing
+    authors: Hoque, M.; Ji, Z.; Zheng, D.; Luo, W.; Li, W.; You, B.; Park, J. Y.; Yehia, G.; Tian, B.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2288
+    bibkey: hoque2012analysis
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L46
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3560312#L46
+    quote: Poly(A)-containing RNA fragments were isolated using the CU5T45 oligo (Sigma) which were bound
+      to the MyOne streptavidin C1 beads
+  confidence: high
+  note: 'tier: the assay behind a figure, read step by step in the paper''s own methods. Every line cited
+    here was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit quote,
+    so no quote was retyped. Written 2026-12-19 by the chapter 5 owed-records pass against base 05-long-reads.yml
+    at 159 records, maximum id LR-159; rebuild rather than merge if the base has moved. LR-041''s note
+    says this is bead capture of fragmented RNA rather than oligo-dT priming of full-length cDNA, and
+    the cited line carries the order of the steps: poly(A) selection, fragmentation, capture on beads,
+    elution, adapter ligation, then reverse transcription. The line does not say which primer started
+    the reverse transcription, so this claim says only that capture came first. Shares the L46 anchor
+    with LR-160, which quotes the sequencing span of the same line; the two spans do not overlap and the
+    findings differ, and the reciprocal declaration is on that record. WHAT THIS LICENSES: the chapter
+    saying what assay the about-60 and about-17 per cent figures are a property of, which it currently
+    takes from LR-041''s note.'
+- id: LR-162
+  claim: Those same authors do not treat the single-molecule route as free of the problem. On the line
+    that carries their own two figures they write that direct RNA sequencing on the Helicos system needs
+    no reverse transcription and can still be caught by internal A-rich sequence, because an oligo-dT
+    step fills the tail region before sequencing.
+  topic: internal priming, how often - the authors' own reading of the single-molecule platform
+  source:
+    doc_id: PMC3560312
+    title: Analysis of alterative cleavage and polyadenylation by 3′ region extraction and deep sequencing
+    authors: Hoque, M.; Ji, Z.; Zheng, D.; Luo, W.; Li, W.; You, B.; Park, J. Y.; Yehia, G.; Tian, B.
+    journal: Nature Methods
+    year: 2013
+    doi: 10.1038/nmeth.2288
+    bibkey: hoque2012analysis
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L38
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3560312#L38
+    quote: does not require reverse transcription, but this method can also be affected by internal A-rich
+      sequences because of using oligo(dT)
+  confidence: high
+  note: 'tier: one source''s reading of another platform, read on the line that reports its own measurement.
+    Every line cited here was opened with paperclip cat, dumped whole to a scratch file and sliced for
+    the audit quote, so no quote was retyped. Written 2026-12-19 by the chapter 5 owed-records pass against
+    base 05-long-reads.yml at 159 records, maximum id LR-159; rebuild rather than merge if the base has
+    moved. This is the unrecorded side of the internal-priming disagreement a leads entry in this file
+    describes: LR-042 and LR-147 record Sherstnev''s reading of the same platform, that internal priming
+    there is rare, and this record carries Hoque''s reading that it is not excluded. Whether the two readings
+    conflict is this project''s own judgement, SCHEMA''s kind 3, so the chapter must own any such sentence
+    in its own voice rather than citing either paper for it. Shares the L38 anchor with LR-041, whose
+    quote is the about-17 and about-60 per cent span; the two spans do not overlap and the findings differ,
+    and the reciprocal declaration is in LR-041''s patch in this block. WHAT THIS LICENSES: naming both
+    sides of that disagreement, where one of them was held only as a lead.'
+- id: LR-163
+  claim: Template switching has a mechanism and a signature, and one quality-control tool looks for the
+    signature. The enzyme moves to another point on its template and keeps copying, so the stretch it
+    skips is later read as an intron. The mark those authors look for is a repeat of the same sequence
+    at the two edges of the suspect intron, one copy at its upstream end and one in the intron sequence
+    next to the downstream exon, and the tool carries an algorithm that finds those repeats.
+  topic: template switching - the mechanism and the rule a pipeline detects it by
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in
+      full-length transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco,
+      H.; Ferrell, M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez,
+      J.; Tress, M.; Mortazavi, A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L28
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L28
+    quote: A hallmark of RT switching is the presence of a direct repeat between the upstream mRNA boundary
+      of the noncanonical intron
+  confidence: high
+  note: 'tier: a detection rule read on the line that states it, in the paper describing the tool that
+    applies it. Every line cited here was opened with paperclip cat, dumped whole to a scratch file and
+    sliced for the audit quote, so no quote was retyped. Written 2026-12-19 by the chapter 5 owed-records
+    pass against base 05-long-reads.yml at 159 records, maximum id LR-159; rebuild rather than merge if
+    the base has moved. A leads entry in this file records this rule as read and not anchored; this record
+    anchors it. IMPORTANT ATTRIBUTION: the same line credits the direct-repeat signature to Cocquet et
+    al. 2006, which is not held in this book''s corpus, so the chapter must present the repeat as the
+    rule this tool applies rather than as this paper''s own finding. The line also states the mechanism
+    in the authors'' own words and attributes the enhancement of switching by RNA secondary structure
+    to the same earlier work and to the in-vitro study recorded at LR-053 and LR-054. Shares the L28 anchor
+    with LR-039, whose quote is the downstream-adenine-percentage span; the two spans do not overlap and
+    the findings differ, and the reciprocal declaration is in LR-039''s patch in this block. WHAT THIS
+    LICENSES: explaining template switching where the chapter names it, which it does three times without
+    saying what it is.'
+- id: LR-164
+  claim: Reading both strands of a molecule costs reads. A standard, heavily multiplexed paired-strand
+    run on the same synthetic cDNA pool returned 5,904 full-length single-strand reads and 1,142 paired-strand
+    reads, where the PacBio protocol on that pool returned 233,852 circular consensus reads. The two figures
+    are not a like-for-like yield comparison, because the runs differ in multiplexing as well as in platform.
+  topic: accuracy-raising strategies and their cost - what each route returned from one pool
+  source:
+    doc_id: PMC6166824
+    title: Improving nanopore read accuracy with the R2C2 method enables the sequencing of highly multiplexed
+      full-length single-cell cDNA
+    authors: Volden, R.; Palmer, T.; Byrne, A.; Cole, C.; Schmitz, R. J.; Green, R. E.; Vollmers, C.
+    journal: Proceedings of the National Academy of Sciences
+    year: 2018
+    doi: 10.1073/pnas.1806447115
+    bibkey: volden2018improving
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L22
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6166824#L22
+    quote: generating 5,904 full-length 1D and 1,142 1D2 cDNA reads and the PacBio IsoSeq protocol generating
+      233,852 full-length cDNA Circular Consensus (CCS) reads
+  confidence: high
+  note: 'tier: read yields reported beside the accuracy figures they belong to, in the paper''s own results.
+    Every line cited here was opened with paperclip cat, dumped whole to a scratch file and sliced for
+    the audit quote, so no quote was retyped. Written 2026-12-19 by the chapter 5 owed-records pass against
+    base 05-long-reads.yml at 159 records, maximum id LR-159; rebuild rather than merge if the base has
+    moved. A CORRECTION, and part of why this record exists. research/reviews/RECORDS-OWED.md row ch01040506:05-44
+    calls these yields the cost of the rolling-circle route; the cited line puts them on the paired-strand
+    run instead, and the rolling-circle cost on that same line is the authors'' closing statement that
+    filtering harder on raw read quality and subread coverage would raise the median accuracy and lower
+    the read output. That statement was not promoted here because it is a conditional about an analysis
+    not run. Shares the L22 anchor with LR-070, whose quote is the three median accuracy figures, and
+    with LR-154, whose quote is the flow-cell span of L66; no span overlaps another and the three findings
+    differ, and the reciprocal declarations are in the LR-070 and LR-154 patches in this block. WHAT THIS
+    LICENSES: the chapter''s sentence that each accuracy-raising route costs something, which currently
+    rests on LR-070''s note for its yields.'
+- id: LR-165
+  claim: The assembler's own document prints its author list. Brian J. Haas stands second of the twenty-one
+    names on that line, and the affiliation block that follows opens with the Broad Institute of MIT and
+    Harvard.
+  topic: authorship of one of the methods described - the assembler's byline, read in its own document
+  source:
+    doc_id: PMC3571712
+    title: 'Trinity: reconstructing a full-length transcriptome without a genome from RNA-Seq data'
+    authors: Grabherr, M. G.; Haas, B. J.; Yassour, M.; Levin, J. Z.; Thompson, D. A.; Amit, I.; Adiconis,
+      X.; Fan, L.; Raychowdhury, R.; Zeng, Q.; Chen, Z.; Mauceli, E.; Hacohen, N.; Gnirke, A.; Rhind,
+      N.; di Palma, F.; Birren, B. W.; Nusbaum, C.; Lindblad-Toh, K.; Friedman, N.; Regev, A.
+    journal: Nature Biotechnology
+    year: 2011
+    doi: 10.1038/nbt.1883
+    bibkey: grabherr2011trinity
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L3,L4
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3571712#L3,L4
+    quote: Manfred G. Grabherr, Brian J. Haas, Moran Yassour, Joshua Z. Levin, Dawn A. Thompson
+  confidence: high
+  note: 'tier: an author list and an affiliation block read on the document''s own byline lines. Every
+    line cited here was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit
+    quote, so no quote was retyped. Written 2026-12-19 by the chapter 5 owed-records pass against base
+    05-long-reads.yml at 159 records, maximum id LR-159; rebuild rather than merge if the base has moved.
+    The ordinal and the count were re-counted off the dumped L3 and not carried from any metadata field:
+    twenty-one names, with this one second. LR-121 is the same shape for the long-read framework, where
+    the same name string stands twenty-second of twenty-three. WHAT THIS DOES NOT ESTABLISH, and the register
+    is explicit about it at row ch01040506:05-22: no document read for this book identifies that name
+    with the person directing this book, so the disclosure itself still rests on this project''s own record
+    in research/ALLOCATION.md, and reading the two bylines as one person is this project''s reading rather
+    than a statement either document makes. ALLOCATION.md records the authorship of the long-read framework
+    only. WHAT THIS LICENSES: the chapter''s disclosure resting the assembler half on a byline read in
+    a document, which it currently says it cannot do.'
+- id: LR-166
+  claim: The paralogue-recovery figures are a method's authors evaluating their own method. The paper
+    introduces the assembler as new work and states that its authors evaluated it on two well-annotated
+    species, one of them the fission yeast those gene-family counts were counted in.
+  topic: de novo assembly - whose evaluation the paralogue-recovery figures are
+  source:
+    doc_id: PMC3571712
+    title: 'Trinity: reconstructing a full-length transcriptome without a genome from RNA-Seq data'
+    authors: Grabherr, M. G.; Haas, B. J.; Yassour, M.; Levin, J. Z.; Thompson, D. A.; Amit, I.; Adiconis,
+      X.; Fan, L.; Raychowdhury, R.; Zeng, Q.; Chen, Z.; Mauceli, E.; Hacohen, N.; Gnirke, A.; Rhind,
+      N.; di Palma, F.; Birren, B. W.; Nusbaum, C.; Lindblad-Toh, K.; Friedman, N.; Regev, A.
+    journal: Nature Biotechnology
+    year: 2011
+    doi: 10.1038/nbt.1883
+    bibkey: grabherr2011trinity
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L19
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC3571712#L19
+    quote: We evaluated Trinity on data from two well-annotated species
+  confidence: high
+  note: 'tier: the provenance of an evaluation, read in the paper''s own introduction. Every line cited
+    here was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit quote,
+    so no quote was retyped. Written 2026-12-19 by the chapter 5 owed-records pass against base 05-long-reads.yml
+    at 159 records, maximum id LR-159; rebuild rather than merge if the base has moved. LR-110''s note
+    says the paralogue numbers are the authors'' own evaluation of their own tool rather than a bound
+    on what any method could reach, and this record anchors the first half of that. The second half, that
+    the numbers do not bound other methods, is this project''s reading, SCHEMA''s kind 3, and was deliberately
+    not promoted. Different line from LR-110 (L41) and from LR-108 (L17,L18), so no anchor is shared.
+    WHAT THIS LICENSES: the chapter''s disclosure callout describing the records behind the assembler
+    as its authors'' own account, where one of the three is a result rather than a description, and the
+    chapter naming the owner of the recovery figures.'
+- id: LR-167
+  claim: 'The apportioning step is a proportional split, and the paper writes it out. A read that several
+    isoforms could explain is divided between them in proportion to a product of three things: that isoform''s
+    current abundance estimate, a quality score matching the read''s bases against that isoform''s sequence,
+    and a read-length probability specific to that isoform. The same products summed over the candidate
+    isoforms are the divisor. The step after it sets each isoform''s next abundance to the total weight
+    it collected, divided by the number of reads.'
+  topic: EM-based quantification - the apportioning rule and the re-estimation rule
+  source:
+    doc_id: PMC8212471
+    title: 'LIQA: long-read isoform quantification and analysis'
+    authors: Hu, Y.; Fang, L.; Chen, X.; Zhong, J. F.; Li, M.; Wang, K.
+    journal: Genome Biology
+    year: 2021
+    doi: 10.1186/s13059-021-02399-8
+    bibkey: hu2021liqa
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L62,L74,L76,L77,L78
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8212471#L62,L74,L76,L77,L78
+    quote: \frac{q\left(r,i\right)f\left({L}_r\right){\theta}_i^{(t)}}{\sum \limits_{u\in \boldsymbol{I}}q\left(r,u\right)f\left({L}_r\right){\theta}_u^{(t)}}
+  confidence: high
+  note: 'tier: the update rule of an algorithm, read on the lines that define it. Every line cited here
+    was opened with paperclip cat, dumped whole to a scratch file and sliced for the audit quote, so no
+    quote was retyped. Written 2026-12-19 by the chapter 5 owed-records pass against base 05-long-reads.yml
+    at 159 records, maximum id LR-159; rebuild rather than merge if the base has moved. A CORRECTION to
+    LR-083''s note, which says the formula sits at L73 and renders in the corpus as LaTeX preamble rather
+    than readable text, so the apportioning rule was not read verbatim. The preamble is real and it sits
+    on the same line as each formula, but the expressions themselves are readable after the \begin{document}
+    marker: L74 labels the E-step, L76 carries the per-read weight as a fraction, L77 labels the M-step
+    and L78 carries the re-estimation. The quote stored here is a slice of the L76 fraction rather than
+    prose, because the finding is the formula. The two terms in that fraction were not guessed: L62 was
+    dumped and read whole, and it defines q(r,i) as an isoform-specific read quality score, a product
+    over read positions of the probability of seeing the observed base given the isoform''s own base,
+    and f(L_r) as an isoform-specific read length probability. That read-length term must not be confused
+    with the transcript-length term LR-086 and LR-087 are about. Different lines from LR-083 (L79) and
+    LR-082 (L57), so no anchor is shared. WHAT THIS LICENSES: the full explanation of EM-based quantification
+    that STYLE.md at the repository root promises and the chapter stops short of, where the account currently
+    ends at the initialisation and the stopping rule.'
+- id: LR-168
+  claim: That pipeline has a name, and so does the correction step inside it. The paper introduces the
+    pipeline as TALON and describes the reference-based correction it runs first, TranscriptClean, as
+    removing microindels, mismatches and non-canonical junctions in a variant-aware way.
+  topic: long-read identification - the name of the pipeline whose correction step is at issue
+  source:
+    doc_id: bio_768dce506cd0
+    title: A technology-agnostic long-read analysis pipeline for transcriptome discovery and quantification
+    authors: Wyman, D.; Balderrama-Gutierrez, G.; Reese, F.; Jiang, S.; Rahmanian, S.; Forner, S.; Matheos,
+      D.; Zeng, W.; Williams, B.; Trout, D.; England, W.; Chu, S. H.; Spitale, R. C.; Tenner, A. J.; Wold,
+      B. J.; Mortazavi, A.
+    journal: bioRxiv
+    year: 2019
+    doi: 10.1101/672931
+    bibkey: wyman2019technology
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L27
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_768dce506cd0#L27
+    quote: we developed a technology-agnostic long-read pipeline called TALON
+  confidence: high
+  note: 'tier: a pipeline''s own name and the name of its correction step, read in the paper that introduces
+    it. Every line cited here was opened with paperclip cat, dumped whole to a scratch file and sliced
+    for the audit quote, so no quote was retyped. Written 2026-12-19 by the chapter 5 owed-records pass
+    against base 05-long-reads.yml at 159 records, maximum id LR-159; rebuild rather than merge if the
+    base has moved. LR-111''s note names TALON and TranscriptClean and says the names are note-only; this
+    record anchors both on the line LR-111 already cites. Shares the L27 anchor with LR-111, whose quote
+    is the non-canonical-junction rule; the two spans do not overlap and the findings differ, and the
+    reciprocal declaration is in LR-111''s patch in this block. Read as a preprint. WHAT THIS LICENSES:
+    naming this side of the conflict with LR-128 and LR-169, which the chapter cannot currently state
+    because neither side''s claim names the pipeline.'
+- id: LR-169
+  claim: The later benchmark names the pipelines it puts among those without error correction. It gives
+    TALON and the unguided mode of a second tool as examples of those notably affected by a change in
+    coverage, and says that they do not carry an error-correction step before isoform detection.
+  topic: honest limits - the name of the pipeline the depth result is charged to
+  source:
+    doc_id: PMC11087464
+    title: Comprehensive assessment of mRNA isoform detection methods for long-read sequencing data
+    authors: Su, Y.; Yu, Z.; Jin, S.; Ai, Z.; Yuan, R.; Chen, X.; Xue, Z.; Guo, Y.; Chen, D.; Liang, H.;
+      Liu, Z.; Liu, W.
+    journal: Nature Communications
+    year: 2024
+    doi: 10.1038/s41467-024-48117-3
+    bibkey: su2024assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L73
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11087464#L73
+    quote: tools that were notably affected by changes in coverage (such as TALON, and FLAIR (unguided))
+      do not incorporate an error correction step
+  confidence: high
+  note: 'tier: a benchmark''s own classification of the tools it ran, read on the line that states it.
+    Every line cited here was opened with paperclip cat, dumped whole to a scratch file and sliced for
+    the audit quote, so no quote was retyped. Written 2026-12-19 by the chapter 5 owed-records pass against
+    base 05-long-reads.yml at 159 records, maximum id LR-159; rebuild rather than merge if the base has
+    moved. LR-128''s note says the cited line names TALON and unguided FLAIR as methods lacking a correction
+    step, which L73 does, and records a conflict with the TALON preprint, which describes reference-based
+    correction as part of the pipeline. THE CLAIM IS SCOPED TO WHAT THE LINE SAYS: it says notably affected
+    and gives the two as examples, so neither this claim nor any chapter sentence may call them the two
+    most affected. Shares the L73 anchor with LR-128, whose quote is the false-positive span; the two
+    spans do not overlap and the findings differ, and the reciprocal declaration is in LR-128''s patch
+    in this block. The conflict LR-128 flags is addressed by LR-171, read in this paper''s own methods,
+    and is better explained as two configurations than as a dispute. WHAT THIS LICENSES: naming this side,
+    so a reader can see which pipeline is meant.'
+- id: LR-170
+  claim: That signature is not this paper's own finding. The same line credits the direct repeat, and
+    the finding that structure in the template raises the rate of switching, to a 2006 study and to the
+    in-vitro work this chapter cites separately, so the tool applies a rule it inherited.
+  topic: template switching - whose finding the direct-repeat signature is
+  source:
+    doc_id: PMC5848618
+    title: 'SQANTI: extensive characterization of long-read transcript sequences for quality control in
+      full-length transcriptome identification and quantification'
+    authors: Tardaguila, M.; de la Fuente, L.; Marti, C.; Pereira, C.; Pardo-Palacios, F. J.; del Risco,
+      H.; Ferrell, M.; Mellado, M.; Macchietto, M.; Verheggen, K.; Edelmann, M.; Ezkurdia, I.; Vazquez,
+      J.; Tress, M.; Mortazavi, A.; Martens, L.; Rodriguez-Navarro, S.; Moreno-Manzano, V.; Conesa, A.
+    journal: Genome Research
+    year: 2018
+    doi: 10.1101/gr.222976.117
+    bibkey: tardaguila2018sqanti
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L28
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5848618#L28
+    quote: Secondary structures in RNA templates have been shown to enhance RT switching activity (Cocquet
+      et al. 2006; Houseley and Tollervey 2010)
+  confidence: high
+  note: 'tier: the attribution of a rule, read on the line that applies it. Every line cited here was
+    opened with paperclip cat, dumped whole to a scratch file and sliced for the audit quote, so no quote
+    was retyped. Written 2026-12-19 by the chapter 5 owed-records pass against base 05-long-reads.yml
+    at 159 records, maximum id LR-159; rebuild rather than merge if the base has moved. The line carries
+    two parenthetical attributions to Cocquet et al. 2006, one on the secondary-structure finding quoted
+    here and one closing the hallmark sentence LR-163 quotes, and the same parenthesis names the in-vitro
+    study recorded in this file at LR-053 and LR-054. A CORRECTION to a leads entry in this file, which
+    says that 2006 paper was not located in the corpus: it is held, abstract-only, as TECH-146 in research/04-technology-arc.yml
+    under the bibkey cocquet2006templateswitching, and chapters/04-technology-arc.qmd already cites it
+    for the direct-repeat signature. So chapter 5 may cite that primary rather than state an absence,
+    and the cross-chapter sweep that found it is the TECH-275 shape the register warns about. Shares the
+    L28 anchor with LR-039 and LR-163; the three spans do not overlap and the three findings differ, and
+    the reciprocal declarations are in LR-039''s patch in this block and in LR-163''s own note. WHAT THIS
+    LICENSES: the chapter saying that these authors take the signature from earlier work rather than establishing
+    it, which would otherwise rest on LR-163''s note.'
+- id: LR-171
+  claim: That benchmark's own methods say how each of the two was run, and one of them was run with its
+    correction switched off. The unguided mode of the second tool had its correction step not performed,
+    because that step needs a reference annotation, and the pipeline of the other was run as its annotation,
+    labelling and filtering modules with their thresholds named on the same line.
+  topic: honest limits - the configuration the depth result was measured in
+  source:
+    doc_id: PMC11087464
+    title: Comprehensive assessment of mRNA isoform detection methods for long-read sequencing data
+    authors: Su, Y.; Yu, Z.; Jin, S.; Ai, Z.; Yuan, R.; Chen, X.; Xue, Z.; Guo, Y.; Chen, D.; Liang, H.;
+      Liu, Z.; Liu, W.
+    journal: Nature Communications
+    year: 2024
+    doi: 10.1038/s41467-024-48117-3
+    bibkey: su2024assessment
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L101
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC11087464#L101
+    quote: For the unguided mode of FLAIR (version 1.5), the correction step was not performed as it requires
+      a reference annotation
+  confidence: high
+  note: 'tier: the configuration a benchmark ran, read in its own methods. Every line cited here was opened
+    with paperclip cat, dumped whole to a scratch file and sliced for the audit quote, so no quote was
+    retyped. Written 2026-12-19 by the chapter 5 owed-records pass against base 05-long-reads.yml at 159
+    records, maximum id LR-159; rebuild rather than merge if the base has moved. This is the line that
+    explains the conflict LR-128''s note records and leaves unresolved. The TALON preprint puts a reference-based
+    correction step, TranscriptClean, ahead of the pipeline''s own modules, and this benchmark''s methods
+    name the TALON modules and their thresholds and do not name that correction step; a within-document
+    grep of this paper for TranscriptClean, run against its own content.lines rather than across the corpus,
+    returns no line. So the two accounts are better read as two configurations of one pipeline than as
+    a disagreement between two papers, which is a reading this project owes to its own voice rather than
+    to either source. Different line from LR-128 and LR-169, which cite L73, and from LR-150, which cites
+    L43, so no anchor is shared. WHAT THIS LICENSES: the chapter saying that the pipeline described as
+    correcting errors and the pipeline classed as not correcting them were run differently, in place of
+    a sentence calling that a dispute.'
+- id: LR-116
+  claim: Long-read methods need an explicit tolerance for calling two structures the same isoform, because
+    exact agreement is unattainable at long-read error rates; one such rule merges predicted transcripts
+    carrying the same number of splice positions when the start and end differences at a splice position,
+    each taken in absolute value, add to no more than a default of ten base pairs, trading structural
+    resolution for precision.
+  note: 'Scallop-LR again, read as a preprint. The ten base pair default is stated on the same line and
+    applies to the sum of the absolute start and end differences at a splice position, not to each separately.
+    The same work defines a transcript boundary only where at least three boundary-bearing reads agree
+    within a tolerance (L29), which is the matching rule for ends rather than for junctions. MTH-024 measures
+    what such a tolerance is absorbing.
+
+
+    PROMOTED 2026-12-12: the sum-not-each rule in this note is now a claim at LR-144, which shares this
+    record''s L32 anchor and quotes the sentence that states the rule. RECOMMENDED AMENDMENT, not applied
+    by that pass: this record''s own claim says each position agrees to within a default of ten base pairs,
+    which the line does not support, and the chapter inherits that wording. MTH-024 in this note is LR-127
+    in this file.
+
+
+
+    AMENDMENT APPLIED 2026-12-19 by the chapter 5 owed-records pass, which is the amendment this note
+    and LR-144''s note have both recommended since 2026-12-12 and which the 2026-12-18 block did not apply.
+    The claim above said the merge fires when each splice position agrees to within a default of ten base
+    pairs. L32 states the allowance on the two differences added together, so the claim now says the start
+    and end differences at a splice position, each in absolute value, add to no more than that default.
+    Nothing else in the claim changed and no figure was added or removed; the amended wording was word-diffed
+    against the previous text. The corrected reading also stands as its own claim at LR-144, which shares
+    this record''s L32 anchor and quotes the sentence stating the rule, and that is the reciprocal declaration
+    this note has owed it.'
+- id: LR-041
+  note: 'Two artefact classes are pooled in this figure. L18 of the same paper splits the 17 per cent
+    into about 6 per cent whose last aligned position sits in genomic A-rich sequence and about 11 per
+    cent that does not, the latter attributed to oligo(A) tails. This is bead capture of fragmented RNA
+    rather than oligo-dT priming of full-length cDNA, so it bounds how readily an internal A-rich stretch
+    substitutes for a tail; it is not a long-read internal-priming rate.
+
+
+
+    PROMOTED 2026-12-19: the two things this note carries that the chapter was leaning on are now claims
+    of their own. The assay, bead capture of fragmented RNA rather than oligo-dT priming of full-length
+    cDNA, is LR-161, and the platform those libraries were read on is LR-160; both cite L46, the methods
+    line, which is a different line from this record''s L38, so neither shares an anchor with it. Separately,
+    LR-162 quotes a span of this record''s own L38, the sentence in which these authors say that the Helicos
+    route needs no reverse transcription and is still exposed to runs of adenine inside a transcript;
+    that span does not overlap the about-17 and about-60 per cent span stored here and the finding differs,
+    and this paragraph is the reciprocal declaration LR-162 is owed. The instruction in this note that
+    these figures are not a long-read internal-priming rate stays here, being a rule for the prose.'
+- id: LR-039
+  note: 'The same paper''s L33 describes the separate filtering step, an option to discard transcripts
+    flagged as intra-priming candidates, but reports no count of how many transcripts that removes. Cited
+    here at L28; the chapter already cites this source at L42 for non-canonical novel junctions.
+
+
+
+    PROMOTED 2026-12-19: the rest of this line is now a claim at LR-163, which states what template switching
+    is and the direct-repeat signature the same tool looks for. It shares this record''s L28 anchor, quoting
+    the hallmark sentence rather than the downstream-adenine span stored here; the two spans do not overlap
+    and the findings differ, and this paragraph is the reciprocal declaration. A third record, LR-170,
+    also shares this L28 anchor, quoting the secondary-structure attribution span; it overlaps neither
+    of the other two and states a third finding, that the direct-repeat rule is credited on that line
+    to Cocquet et al. 2006, which this book''s corpus does not hold.'
+- id: LR-070
+  note: 'Generation: the synthetic-RNA rolling-circle run used the ONT 1D sample prep kit on a single
+    9.5 flow cell, with the 1D2 kit for the paired-strand run, against PacBio Sequel Iso-Seq, 2018; the
+    RAD004 rapid kit and four 9.5 flow cells were used for the separate single-cell B cell runs (L66).
+    The 94 per cent figure for consensus reads is in the same cited line. Yield is the hidden cost - the
+    same line reports that the 1D2 run returned 5,904 full-length single-strand reads but only 1,142 paired-strand
+    reads, and the authors note that filtering harder on subread count would raise accuracy further at
+    the expense of read number.
+
+
+    PROMOTED 2026-12-18: the generation this note gives is now a claim at LR-154, on L22 and L66. It shares
+    this record''s L22 anchor, quoting the flow-cell span of L66 and the paired-strand run description
+    of L22, neither of which overlaps the three median accuracy figures stored here; the reciprocal declaration
+    is owed on this record and is this paragraph. LR-154 corrects this note on one name: L66 writes the
+    rapid kit as RAD4, not RAD004. The yield figures in this note, 5,904 single-strand against 1,142 paired-strand
+    reads, were not promoted, because the chapter makes no use of them.
+
+
+
+    PROMOTED 2026-12-19: the yield figures this note gives, 5,904 full-length single-strand reads against
+    1,142 paired-strand reads, are now a claim at LR-164, together with the 233,852 PacBio circular consensus
+    reads the same line reports from the same pool. The note above says they were not promoted because
+    the chapter makes no use of them; the chapter''s sentence that each accuracy-raising route costs something
+    is that use. LR-164 shares this record''s L22 anchor, quoting the yield span, which does not overlap
+    the three median accuracy figures stored here, and this paragraph is the reciprocal declaration. One
+    correction to the reading of these yields, not to this note: they belong to the paired-strand run
+    and not to the rolling-circle route, which is how research/reviews/RECORDS-OWED.md row ch01040506:05-44
+    describes them.'
+- id: LR-154
+  note: 'tier: the library chemistry behind a set of accuracy figures, read in the methods and the results.
+    Promoted 2026-12-18 by the chapter 5 sections 2 and 4 pass, from the note on LR-070. Built against
+    base 05-long-reads.yml at 146 records, maximum id LR-146; rebuild rather than merge if the base has
+    moved. Every line cited here was opened with paperclip cat, dumped whole to a scratch file and sliced
+    for the audit quote, so no quote was retyped. LR-070''s note gives the generation as the ONT 1D sample
+    prep kit on one 9.5 flow cell with the 1D2 kit for the paired-strand run, against PacBio Sequel Iso-Seq,
+    and the RAD004 rapid kit with four 9.5 flow cells for the single-cell runs, citing L66. L66 carries
+    the kits and the flow cells and the basecaller version, and names the rapid kit RAD4 rather than RAD004,
+    which is why this claim says rapid kit. The paired-strand run is on L22, where the authors describe
+    it as a standard heavily multiplexed run of the two-direction kit on the same pool. Shares the L22
+    anchor with LR-070, whose quote is the three median accuracy figures; the spans do not overlap, the
+    findings differ, and the reciprocal declaration is owed on LR-070. LR-071''s note defers its generation
+    to LR-070''s, so this record serves both. WHAT THIS LICENSES: the chapter attaching a chemistry to
+    the 87, 94, 95.6 and 98.9 per cent figures and to the splice-site precision figures beside them, which
+    currently carry a year, an instrument and a mode but no chemistry.
+
+
+
+    DECLARATION 2026-12-19: a third record now shares this record''s L22 anchor. LR-164 quotes the read
+    yields of that line, 5,904 single-strand against 1,142 paired-strand reads and 233,852 PacBio circular
+    consensus reads, which overlaps neither the flow-cell span quoted here nor the median accuracy figures
+    quoted by LR-070, and all three findings differ.'
+- id: LR-110
+  note: 'Numbers are from the authors'' own evaluation of Trinity, so they describe what that approach
+    achieved rather than a bound on what any method could. The source frames this as success, noting that
+    highly expressed near-identical ribosomal protein paralogues were resolved, and attributes the failures
+    to low expression; the denominators are families, 33 of 77 complete, 33 of 77 partial, 11 of 77 entirely
+    missing.
+
+
+
+    PROMOTED 2026-12-19: the first half of this note, that the numbers are the authors'' own evaluation
+    of their own tool, is now a claim at LR-166, anchored on L19 where the paper introduces the method
+    and states that its authors evaluated it on two well-annotated species. Different line from this record''s
+    L41, so no anchor is shared. The second half of this note, that the figures therefore bound what that
+    approach achieved rather than what any method could, was checked and deliberately NOT promoted: no
+    line says it, so it is this project''s reading, SCHEMA''s kind 3, and the chapter must own it in its
+    own voice.'
+- id: LR-111
+  note: 'The pipeline is TALON and the correction step it calls is TranscriptClean; the rule is stated
+    for that pipeline, not shown to be general. The same line describes the correction as removing microindels,
+    mismatches and non-canonical junctions from alignments in a variant-aware way, and a separate labelling
+    step that records the fraction of adenines following each alignment so internal-priming artefacts
+    can be filtered later. Read as a preprint. Note the conflict flagged at MTH-023: a later benchmark
+    classes TALON among the methods lacking an error correction step.
+
+
+    ID CORRECTION 2026-12-12: MTH-023 in this note does not resolve to the record the note describes.
+    The benchmark that classes TALON among the methods lacking an error correction step is LR-128 in this
+    file, su2024assessment, which is MTH-025 under the identification block''s numbering; MTH-023 is LR-126,
+    a different paper. Read the conflict against LR-128.
+
+
+
+    PROMOTED 2026-12-19: the pipeline name and the name of its correction step, which this note says are
+    note-only, are now a claim at LR-168. It shares this record''s L27 anchor, quoting the sentence in
+    which the paper introduces the pipeline, a span that does not overlap the non-canonical-junction rule
+    stored here, and this paragraph is the reciprocal declaration. The conflict this note flags is now
+    statable from claims on both sides, LR-168 here and LR-169 on the benchmark, though the judgement
+    that the two accounts conflict remains this project''s own.'
+- id: LR-128
+  note: 'From a benchmark of thirteen analysis modes across nine tools. The depth result is from simulated
+    reads at 10, 25, 40, 55 and 70-fold coverage under six error models (L43, L46), not from real libraries.
+    The cited line names TALON and unguided FLAIR as methods lacking a correction step, which conflicts
+    with MTH-008: TALON''s own preprint describes reference-based correction as part of the pipeline.
+    Recorded as a conflict, not resolved. The short-read analogue, that depth does not substitute for
+    length, is in research/04-technology-arc.yml at TECH-032 and TECH-033.
+
+
+    PROMOTED 2026-12-18: the simulated provenance of the depth result is now a claim at LR-150, on L43,
+    which carries the three replicates, the six error models and all five simulated coverages in the authors''
+    own words, so the chapter may say that the depth result is a simulation result in the sentence that
+    states it. Different line from this record''s L73, so no anchor is shared. The TALON conflict recorded
+    above was not re-examined by that pass.
+
+
+
+    PROMOTED 2026-12-19: the naming this note describes is now a claim at LR-169, which shares this record''s
+    L73 anchor and quotes the sentence giving the tools notably affected by coverage and stating that
+    they carry no error-correction step. That span does not overlap the false-positive span stored here
+    and the findings differ, and this paragraph is the reciprocal declaration. The conflict this note
+    records and leaves unresolved is now addressed rather than resolved: LR-171, on the methods line L101,
+    carries the configurations the benchmark ran, including the unguided mode run with its correction
+    step not performed, and this paper never names the correction step the TALON preprint puts first.
+    The two accounts therefore look like two configurations of one pipeline rather than a disagreement
+    between two papers, and that reading is this project''s own.'
+- id: LR-083
+  note: 'The E-step formula itself sits at L73 and renders in the corpus as LaTeX preamble rather than
+    readable text, so the apportioning rule was not read verbatim; only the initialisation and the stopping
+    rule are anchored here.
+
+
+
+    CORRECTED AND PROMOTED 2026-12-19. This note says the E-step formula sits at L73 and renders in the
+    corpus as LaTeX preamble rather than readable text, so the apportioning rule was not read verbatim.
+    Re-read on 2026-12-19 with the lines dumped whole: L73 is the prose sentence introducing the update
+    procedure, and the formulae are at L75 to L78. Each of those lines does begin with a LaTeX preamble,
+    which is what the earlier read stopped at, but the expression itself follows the \begin{document}
+    marker on the same line and is readable. The per-read weight is at L76 and the re-estimation at L78,
+    and both are now a claim at LR-167, which cites L74, L76, L77 and L78. Different lines from this record''s
+    L79, so no anchor is shared.'
+- id: LR-121
+  note: 'research/ALLOCATION.md states that the person directing this book is an author of LRAA, that
+    an earlier research pass deliberately left the preprint unread for that reason, and that its inclusion
+    was then requested by that person. Which author that is was not established from any source read here,
+    so the prose should rest the disclosure on the project''s own record rather than on an inference from
+    this author list. L15 carries the corresponding-author line, bhaas@broadinstitute.org and aalkhafa@broadinstitute.org.
+    The same name appears second on the author list of the reference-free assembler recorded at MTH-005
+    to MTH-007, so if the identification holds the disclosure covers two of the methods in this section.
+
+
+
+    DECLARATION 2026-12-19: the last sentence of this note, that the same name appears second on the author
+    list of the reference-free assembler, is now a claim of its own at LR-165, read and counted off that
+    document''s own byline line rather than taken from a metadata field. What this note says about the
+    identification still holds and is not promotable: no document read for this book identifies that name
+    with the person directing this book, so the disclosure rests on research/ALLOCATION.md, which records
+    the authorship of this framework only. Different document from this record, so no anchor is shared.'
