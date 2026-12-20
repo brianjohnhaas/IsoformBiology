@@ -1,128 +1,129 @@
 # Where to pick up
 
-Current as of 2026-12-18, evening. The book's measured state is in
-`research/reviews/LEDGER.md`; this file is what is open. Both were rebuilt from
-the repository on 2026-12-18 because the previous pair had drifted: they
-disagreed with each other about whether chapters 2 and 13 had been reviewed,
-said seven chapters carried a stale "not yet reviewed" callout when one did,
-gave record counts low by 41, and put the sources with unresolved metadata at
-four when there are 23. **Check an item here against the repo before acting on
-it.** Every number below says how it was measured.
+Rebuilt 2026-12-19, late, from the hand-backs of eleven passes run that day and
+from measurement of the repository. `research/reviews/LEDGER.md` holds the
+book's measured state; this file is what is open.
 
-## Settled on 2026-12-18, no longer open
+**Check an item here against the repo before acting on it.** On 2026-12-19 the
+register of owed records was found wrong in nine chapters, in both directions:
+stale sites whose sentence no longer exists, counts off by nearly a factor of
+two, and premises that were simply false. Every pass that checked before obeying
+found this. This file is written by the same kind of process and deserves the
+same treatment.
 
-- **The chapter 2 merge landed.** 8,462 words to 15,003 by `wordcount.py`,
-  commit `d26bbff`. That commit's headline took its before from `wc -w` and
-  its after from neither method, so both figures here name one. All
-  seventy records that cited nowhere are now cited; `uncited_records.py` reports
-  `02-animals.yml` clean at 213. Five sentences the merge made false were
-  repaired, and the callout's two placeholder counts were measured rather than
-  guessed at forty-two of 114 and five.
-- **Chapter 5's disclosure names the director as an author of both methods.**
-  Asked of the user three times and answered on 12-18. Narrowing it back to one
-  method is no longer an option on the table.
-- **`TECH-123`'s note no longer calls its pair an independent replication.** The
-  substrates differ, so neither experiment tests the other. Chapter 4's prose
-  was already correct, which the previous version of this file had wrong.
+## Rules settled on 2026-12-19 that bind every item below
+
+- **A supplement cannot be anchored.** `verify_claims.py` resolves a `doc_id` to
+  that document's own `content.lines`, so a supplementary table is a different
+  document and no line of one can be cited. With a caption already barred as a
+  sole anchor, every number living only in a supplement is outside what a claim
+  may carry. Go back to the body or write nothing.
+- **A claim may not reproduce a run of its own source's words.** Run
+  `scripts/check_claim_source_echo.py` on a block before merging it. Three
+  passes found this by hand in one evening with `check_claim_echo` reporting
+  zero, because that gate compares claims against stored quotes.
+- **Enumerate records with `yaml.safe_load`, never `^- id:`.** Thirty records do
+  not have `id` as their first key.
+- **A corpus search is not a grep.** `grep PATTERN /papers/` returns a
+  ~250-character window and can never establish an absence. Dump the document
+  with `paperclip cat papers/<id>/content.lines --full` and read the file. Never
+  cluster short flags: `grep -ni X` discards the whole group and runs
+  case-sensitive.
 
 ## Open, in order
 
-1. **Whatever the chapter 2 close read and merge audit return.** Both were
-   dispatched against the merged chapter on 12-18. 5,971 words of it had never
-   been read in place by anyone when they started. The close read is the first
-   that chapter has ever had.
+1. **Write the perturbation-screen material into the book.** 62 records, now 64,
+   sit in chapters 6, 8 and 11 with no sentence citing them, which is 45 of the
+   book's 66 uncited records. The records-against-sources review is done and is
+   at `research/reviews/ch08/perturb-records-review-2026-12-19.md`; 21 defects
+   were found and repaired. This is the one place where the book's material is
+   ready and the prose is not. The four designs must be kept apart: a gene
+   perturbed with isoforms sequenced, a promoter perturbed, genes perturbed with
+   splicing inferred and no isoform measured, and a splice site perturbed. The
+   topic prefixes now say which.
 
-2. **The 50 records whose source no chapter cites.** Chapter 7's 34 are
-   scattered singletons, chapter 12's four are one unbroken run on a single
-   source, and chapters 3, 6 and 8 hold the rest. A run is a writing job and
-   singletons are a triage job. Triage of all 51 was dispatched 12-18.
+2. **The leads the perturbation pass filed.** One source names three earlier
+   isoform-perturbation strategies with citations, dCas13d scanning of
+   splice-regulatory sites, exon-deletion screens, and isoform-specific
+   knockdown that lowers one transcript without raising the alternative. **None
+   is anywhere in this book and nobody has searched for them.** The Replogle
+   primary that three of those four papers depend on is also unrecorded.
 
-3. **Twelve arithmetic relations inside claims that do not close**, from
-   `check_claim_arithmetic.py`. Chapters 9 and 10 print five of those numbers in
-   the prose, which makes those five the urgent ones. `VAR-427` is the worst
-   shape: a total of 517 split into 292 and 237, which sum to 529. Verification
-   against the sources was dispatched 12-18.
+3. **The owed rows each pass named as unattempted.** These are the lists their
+   hand-backs give, not a fresh reading of the register:
+   - chapter 8: 49 rows from `ch08-ch12:08-054` onward in register order.
+   - chapter 2: `02-014`, `02-035` with `1218:02-26`, `02-042`, `02-044`,
+     `02-045`, `02-046`, `02-059` with `loose:02-03`, `02-078`, `02-091`,
+     `1218:02-08`, `loose:02-07`, and the *Sycon* half of `02-103`.
+   - chapter 10: twelve rows, `ch10:10-26`, `10-27`, `10-28`, `10-35`, `10-36`,
+     `10-37`, `10-49`, `10-61`, and `ch01040506:10-07`, `10-10`, `10-11`,
+     `10-12`.
+   - chapter 9: `09-055`, `09-099` and `09-050` are one subject in three rows,
+     the April 2015 set's size relation, which nothing anchors. Then `09-087`,
+     `09-047`, `09-043`, `09-102`, then the cheap promotions `09-003` to
+     `09-154`. New ids from CAT-655.
+   - chapter 4: `04-06`, `04-12`, `04-14`, `04-16`, `04-21`, `04-26`, and three
+     requested rows.
+   - chapter 5: `05-10` and `05-15` carry live sentences and are still open;
+     `05-05`, `05-06` and `05-42` have no live site.
+   - chapter 1: `FND-283`'s note residue needs a read of one reference list.
 
-4. **The register of records owed by the 12-12 reviews.** Perhaps eighty
-   findings across chapters 5 and 7 to 13 are of the shape "the prose states
-   something no record supports". They exist only inside review reports, so each
-   one vanishes when its session ends. A register was dispatched 12-18, and it
-   must mark each item open or closed, because several were closed the same day
-   they were raised.
+4. **Three rulings only the author can give.**
+   - Whether a record may cite a corpus artefact. A preprint holds two versions
+     of its own abstract and they differ in kind, not only in six figures: the
+     metadata version calls one arm "simulations based on metabolic stimulation"
+     and gives no gain figure where three body lines describe cells
+     differentiated and perturbed. The body backs the records. No claim can
+     record the discrepancy, because a `meta.json` field carries no line label
+     and so cannot carry an audit quote.
+   - Whether chapter 1's two "same group" sentences, at the independence
+     judgement in the book's voice, should both stand or both change. A pass
+     changed one and reverted it for consistency with the other.
+   - The three glossary terms still awaiting sign-off, and the twelve entries
+     that now rest on the book's own authority.
 
-5. **23 sources whose `authors` or `journal` is the literal
-   `RESOLVE_FROM_DOI`.** This blocks byline work, which is the method this book
-   uses to decide whether two results are independent: a source with a
-   placeholder author list cannot be compared with anything. Chapter 3 holds ten
-   of them and chapter 2 four. `scripts/resolve_metadata.py --check` was run
-   12-18; it queries Crossref with a User-Agent carrying no name, address or URL,
-   which was audited that day and is clean.
+5. **Two bylines that block independence work.** `PRO-375`'s journal field is
+   the placeholder because its source is on SSRN and has no journal, which the
+   field should say rather than leaving a marker. The ESSENCE topline carries
+   the project's unknown marker deliberately as of tonight, because Crossref's
+   deposit for that DOI is a garbled initialism; a person has to read the
+   abstract's own author line. Chapter 2's `1218:02-14` and the byline half of
+   `1218:02-12` are blocked on two more.
 
-6. **`scripts/merge_blocks.py` has two defects**, and parallel record passes
-   will meet both. A merge run against copies in a scratch directory rewrites
-   the repository's real `references.bib`, because `build_bib.py` resolves paths
-   from the script's own location. And the shared-anchor report misses a pair
-   when one side writes `L55-L55` where the other writes `L55`. A fix was
-   dispatched 12-18.
+6. **`research/ALLOCATION.md` is stale in two ways.** Its contested-topics table
+   assigns no home for `#sec-rnaseq-arrives` or `#sec-isoform-phenotype`, both
+   of which chapter 13 now gives a Home cell. Its statement that chapter 13's
+   disclosure "pointed readers at this file" is historical; the chapter now says
+   the opposite.
 
-7. **Chapter 2's severity-2 and -3 findings**, in `ch02/prose/HANDBACK.md`.
-   Severity 1 is repaired. Still open: two reviews cited for primary findings at
-   five sites, with `holzmann2011fgfrigiiisplicing` the worse of the two; a
-   byline overlap behind the Bcl-x disagreement that no record carries; and
-   fifteen dropped qualifiers.
+7. **Records whose own notes name an unfinished job.** `SCS-377`'s claim opens
+   "Both counts from that spatial reanalysis come out of the method the paper
+   introduces" where the same pass's report says only one is. `ANM-065`'s note
+   records that a benchmark's comparator is not independent of its mapping test,
+   which the benchmark paragraph does not answer. `TECH-210` is owed a
+   reciprocal shared-anchor declaration, and `check_twin_records.py` will not
+   catch it, because it fires on equal claims and not on shared anchors.
 
-8. **Chapter 12's severity-2 list**, in `ch12/prose/HANDBACK.md`.
+8. **Chapter 7's remaining recheck findings.** Two records that rulings 4 and 10
+   call for, and B12, B13, B20, B21, B23 and C1 to C22, which are defects in
+   draft comments, self-counts or records rather than in chapter prose. The two
+   reviews are on disk at `research/reviews/ch07/`.
 
-9. **Chapter 5's section 2 and section 4.** Section 3's promotion pass landed as
-   `LR-129` to `LR-146`. Section 4 is now a table of 70 platform figures with
-   whether each carries a date and a chemistry. **Twenty carry neither**, not
-   the eight this file used to say, and 29 if a bare platform name is not
-   counted as a chemistry, which is how the chapter's own callout reads.
-   Fourteen of the twenty sit outside `#sec-platforms`, and the callout's
-   warning is met inside it.
+## Settled on 2026-12-19, no longer open
 
-10. **Chapter 2 against chapter 3 on event-class balance.** `ANM-117` now
-    exists and states the relation: the later survey cites the earlier one as an
-    instance of the evidence type its own detection explanation is about, so the
-    two are not independent measurements of one quantity. What is still owed is
-    the chapter-3 side — a reciprocal note on `PFO-427` and a record for the
-    expressed-sequence half, which belongs in
-    `research/03-plants-fungi-other.yml`. Neither chapter may say the other is
-    wrong and neither may average them.
-
-11. **`research/ALLOCATION.md` has no row for the dung-beetle version split**,
-    confirmed by grep on 12-18 for the bibkey, the author name and the
-    preprint's doc id. `ANM-088`'s note claims the arrangement is the one that
-    file records. Either the row was never written or it is under a name nobody
-    has guessed. Chapter 2 states the split in its own voice meanwhile.
-
-12. **Fourteen proposed rows for chapter 13**, from `accounting_candidates.py`.
-    The tool over-reports on purpose: last time a reviewer rejected all fourteen
-    and found two the tool had missed.
-
-13. **Figures.** Fifteen in 186,872 words, against 544 `figure_idea` fields, so
-    there is no list worth keeping. Chapter 1 carries one figure in 20,094
-    words. Draw one where the prose has a comparison a reader cannot hold in
-    mind, and remember that `check_fig_text.py` checks words against claims and
-    cannot check what the words assemble into: a figure in chapter 1 passed it
-    three times while misleading three different ways.
-
-14. **Three glossary terms await a reader's sign-off**, which the glossary says
-    itself at `chapters/99-glossary.qmd:17`. The glossary has had no prose
-    review and no close read.
-
-15. **One heading level.** `## Why a spliced-out segment changes stiffness` in
-    chapter 2 is a `##` sitting under the titin section and reads as a sibling
-    of it. It predates the merge.
-
-## Reviews in the repository
-
-Twelve chapters have a `fable-read-2026-12-12.md`; chapter 2's is dated 12-18.
-Every chapter has a prose review. Chapters 7 and 8 have four and five readers'
-reports each, chapters 9, 10 and 11 have whole directories. Chapter 13 has both.
-
-**Repair from the hand-back, never from a summary.** A hand-back quotes both
-sides of every finding and gives the site; a summary of one has produced a wrong
-repair on this project more than once. The three reports that corrected
-*themselves* on 12-12 are the reason this instruction is in capitals nowhere
-else.
+- The eleven character-for-character duplicate records are a recorded decision,
+  declared in both directions, undrifted, and now held to it by
+  `check_twin_records.py`, the thirteenth gate.
+- `FND-256`'s consortium byline is readable after all. The document prints 161
+  names at L135, and three of the thirteen names on the comparing paper's byline
+  stand on that list.
+- Placeholder metadata went from 46 records over 23 sources to one field, by
+  `resolve_metadata.py --write --fill-only`, a mode added the same day because
+  plain `--write` rewrites every byline in the book from Crossref.
+- The chapter 7 draft is landed, including the block the landing dropped, and
+  its source-count callout no longer reasons from `preprint_only` to "holds no
+  journal version at all".
+- Chapter 5's two callouts disagreed on the preprint count, 18 against
+  seventeen. Both are right about different sets and now say which.
+- Chapter 13 is reconciled against the ten home chapters that moved, and
+  `check_accounting.py` now checks the provenance tag in each row.
