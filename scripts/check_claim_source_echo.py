@@ -69,6 +69,9 @@ def main() -> int:
     ap.add_argument("--n", type=int, default=8,
                     help="shingle length; 8 matches check_overlap, 6 is the "
                          "threshold the hand checks used")
+    ap.add_argument("--claims-only", action="store_true",
+                    help="skip the note check; claims are what the book is "
+                         "written from")
     ap.add_argument("--ids", default="",
                     help="comma-separated record ids to check, instead of all")
     args = ap.parse_args()
@@ -76,6 +79,7 @@ def main() -> int:
 
     checked = unreadable = 0
     findings: list[str] = []
+    note_echoes: list[str] = []
 
     for path in [pathlib.Path(f) for f in args.files]:
         doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -97,17 +101,35 @@ def main() -> int:
                                 f"{doc_id} {lines}: {exc}")
                 continue
             checked += 1
-            shared = shingles(text, args.n) & shingles(line_text, args.n)
-            for span in sorted(shared):
+            src_shingles = shingles(line_text, args.n)
+            for span in sorted(shingles(text, args.n) & src_shingles):
                 findings.append(
                     f"ECHO {path.name}:{cid} reproduces {args.n} words of "
                     f"{doc_id} {lines}:\n       \"{' '.join(span)}\"")
+            # Notes are audit-only and are never published, so a run here is a
+            # lesser finding than one in a claim. It is still a finding: a note
+            # is where a pass records what it read, and the wording it reaches
+            # for is the source's. One was found by hand on 2026-12-19, in a
+            # note written the same day, by a pass that had already run this
+            # script and been told zero, because this script read only claims.
+            if not args.claims_only:
+                for span in sorted(shingles(str(claim.get("note") or ""),
+                                            args.n) & src_shingles):
+                    note_echoes.append(
+                        f"NOTE {path.name}:{cid} note reproduces {args.n} "
+                        f"words of {doc_id} {lines}:\n       "
+                        f"\"{' '.join(span)}\"")
 
     for line in findings:
+        print(line)
+    for line in note_echoes:
         print(line)
     echoes = sum(1 for f in findings if f.startswith("ECHO"))
     print(f"\n{checked} claim(s) checked against their own cited lines at "
           f"{args.n} words, {echoes} span(s) shared, {unreadable} unreadable.")
+    if not args.claims_only:
+        print(f"{len(note_echoes)} span(s) shared by a note, which is "
+              f"audit-only and never published.")
     print("A claim is published prose in all but name. A shared run with no "
           "synonym is a finding to disclose, not to ignore.")
     return 0

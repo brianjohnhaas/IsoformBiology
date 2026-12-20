@@ -1,0 +1,329 @@
+area: animals
+researcher: ch02-owed-pass-2026-12-19
+date: '2026-12-19'
+corpus: paperclip 0.9.18
+claims:
+- id: CEL-033
+  claim: The re-expression percentages the chapter carries come from one comparison between
+    two yellow fever epitopes, which those authors summarise as similar courses of CD45RA
+    return, and the kinetics behind that comparison are placed in a supplementary figure rather
+    than in a panel of the paper itself.
+  topic: CD45 isoform switching in human CD8 T cells
+  source:
+    doc_id: PMC12358852
+    title: 'Regulation of CD45 isoforms during human effector and memory CD8 T cell differentiation:
+      Implications for T cell nomenclature'
+    authors: McGuire, D. J.; Akondy, R. S.; Yang, S.; Edupuganti, S.; Nagar, S.; Michael,
+      G.; De Rosa, S. C.; Newell, E. W.; Farber, D. L.; Kissick, H. T.; McElrath, M. J.; Ahmed,
+      R.
+    journal: Proceedings of the National Academy of Sciences
+    year: 2025
+    doi: 10.1073/pnas.2322982122
+    bibkey: mcguire2025cd45reexpression
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L22
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC12358852#L22
+    quote: we found the two had similar kinetics of CD45RA reexpression (SI Appendix, Fig.
+      S1)
+  confidence: high
+  note: 'tier: isoform-resolved staining of sorted human cells over time, with no perturbation.
+    SCHEMA note kind 1 on what the line gives, and this record exists because row ch02:02-036
+    of research/reviews/RECORDS-OWED.md asks for a donor count that L22 does not give. THE
+    ROW IS REFUSED, with the search scoped. PMC12358852 was dumped whole, 118 lines, and searched
+    in the local file for donor, vaccinee, volunteer, subject, participant, individual, YF-17D
+    and n followed by a number; every line that matched, and its neighbours, were then read
+    whole from that dump, which is L17 to L30, L32 to L36, L40 to L44, L48, L49 and L54 to
+    L62. L22 gives the four percentages and sends the kinetics to SI Appendix, Fig. S1. research/AGENT-BRIEFS.md
+    settled on 2026-12-19 that a supplement is a different document and that no line of one
+    can be cited, so that count cannot be anchored by anything in this repository. WHAT THE
+    BODY DOES GIVE, none of it the denominator the row asks for: L27 gives three to five donors
+    for the densitometry CEL-032 rests on; L28, a figure legend and so barred as a sole anchor,
+    gives four, three, seven and nine for the four RNA-seq groups and calls the gel representative
+    of three to four experiments; L36, also a legend, gives five donors for the ex vivo experiment
+    behind CEL-008; L44 gives nine to twelve for the SARS-CoV-2 series and L49 fifty-five
+    and twenty for the healthy-adult frequencies. L55, the Donors and Vaccination paragraph,
+    describes the yellow fever cohort as donors aged 18 to 45 years immunised with a standard
+    dose of at least 10^5 pfu under trial NCT00694655, and gives no number. The remedy that
+    the supplement ruling names is to go back to the body for a statement that licenses the
+    sentence, and that statement is this record: the percentages are a two-epitope comparison
+    whose courses those authors call similar. SCHEMA note kind 2, a rule and not a claim:
+    no chapter sentence may turn those percentages into a cohort mean, because nothing in
+    the body says how many people they came from. Shared anchor declaration: CEL-007 also
+    cites L22, for the percentages themselves; the two records quote non-overlapping spans
+    of that line and state different findings. Written 2026-12-19 by the chapter 2 owed-records
+    pass. The cited line was dumped whole with paperclip cat --full and read from the local
+    file; the audit quote was sliced from that dump between two ASCII anchors and not retyped.
+    The source block is a field-for-field copy of CEL-007''s from research/02-animals.yml,
+    because this pass did not open this document''s meta.json and research/AGENT-BRIEFS.md
+    forbids supplying bibliographic metadata from memory.'
+- id: CEL-034
+  claim: 'Those authors lay most of the kidney phenotype at the receptor''s door and then
+    name the part that does not fit: they report that renal aplasia was not seen routinely
+    in the receptor mutants, that glomeruli were larger in those mutants while staying the
+    same size in the Esrp1 nulls, and they read how often aplasia occurred as a sign that
+    other targets of the splicing factor account for some of what they saw.'
+  topic: FGFR IIIb/IIIc regulation
+  source:
+    doc_id: PMC5096029
+    title: Ablation of the epithelial-specific splicing factor Esrp1 results in ureteric branching
+      defects and reduced nephron number
+    authors: Bebee, T. W.; Sims‐Lucas, S.; Park, J. W.; Bushnell, D.; Cieply, B.; Xing, Y.;
+      Bates, C. M.; Carstens, R. P.
+    journal: Developmental Dynamics
+    year: 2016
+    doi: 10.1002/dvdy.24431
+    bibkey: bebee2016esrp1kidney
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L60
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC5096029#L60
+    quote: there are some phenotypic differences between Esrp mutants and Fgfr2 mutants. First,
+      unlike in the Esrp1 mutants, we did not routinely observe renal aplasia
+  confidence: high
+  note: 'tier: the authors'' own statement, in their discussion, of where their mutant and
+    the receptor mutant part company. SCHEMA note kind 1 throughout, and this record exists
+    because row ch02:02-041 of research/reviews/RECORDS-OWED.md asks for it and no claim on
+    bebee2016esrp1kidney carried it; CEL-022 is the glomerulus count alone. L60 was dumped
+    whole and read. THE CLAIM''S FIRST CLAUSE IS ON THE LINE AND MATTERS: L60 opens by crediting
+    the loss of the factor''s effect on receptor splicing with most of the ureteric and kidney
+    defects it goes on to describe, and only then lists the differences, so a claim pitched
+    as the two phenotypes being unrelated would be stronger than its own source. What else
+    L60 holds and this claim deliberately does not: the authors'' mechanistic account of why
+    the two differ, which turns on deletion of the epithelial exon causing both exons to be
+    skipped and so removing the receptor from epithelia, against the knockout switching splicing
+    to the mesenchymal exon and leaving a receptor that still answers other ligands. That
+    account is reasoning rather than measurement, and a chapter sentence on it would have
+    to attribute it. SCHEMA note kind 3 and left out of the claim: whether this makes the
+    kidney phenotype unassignable to the receptor switch, which is the step the chapter makes
+    in its own voice beside CEL-031. No other record cites L60 of this document; CEL-022 cites
+    L37, L40 and L47. Written 2026-12-19 by the chapter 2 owed-records pass. The cited line
+    was dumped whole with paperclip cat --full and read from the local file; the audit quote
+    was sliced from that dump between two ASCII anchors and not retyped. The source block
+    is a field-for-field copy of CEL-022''s from research/02-animals.yml, because this pass
+    did not open this document''s meta.json and research/AGENT-BRIEFS.md forbids supplying
+    bibliographic metadata from memory.'
+- id: DSC-033
+  claim: 'Those authors set their result against the earlier conclusion rather than beside
+    it: they write that their data sit somewhat awkwardly with the proposal that one ectodomain
+    is enough for a single neuron to segregate its sister branches reliably, and they offer
+    three candidate reasons for the gap, the mutants used, the amount of protein those mutants
+    carry, and the way the single-cell clones were generated.'
+  topic: Dscam1 diversity requirement
+  source:
+    doc_id: bio_96a4fc8773dd
+    title: Self-avoidance alone does not explain the function of Dscam1 in mushroom body axonal
+      wiring
+    authors: Dong, H.; Guo, P.; Zhang, J.; Wu, L.; Fu, Y.; Li, L.; Zhu, Y.; Du, Y.; Shi, J.;
+      Zhang, S.; Li, G.; Xu, B.; Bian, L.; Zhu, X.; You, W.; Shi, F.; Yang, X.; Huang, J.;
+      Jin, Y.
+    journal: Current Biology
+    year: 2022
+    doi: 10.1016/j.cub.2022.05.030
+    bibkey: dong2022selfavoidance
+    preprint: true
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L63
+    anchor: https://paperclip.gxl.ai/citations/papers/bio_96a4fc8773dd#L63
+    quote: Our data are somewhat inconsistent with the previously proposed notion that the
+      expression of single isoforms is sufficient to support sister branch segregation
+  confidence: high
+  note: 'tier: the authors'' own statement of a disagreement with earlier work, plus their
+    own candidate explanations for it. Read as a preprint, which is why preprint is set on
+    the source. SCHEMA note kind 1, and this record exists because row ch02:02-034 of research/reviews/RECORDS-OWED.md
+    asks for it. A DEFECT IN THE RECORD THE ROW NAMES, found by opening the line: DSC-016''s
+    note says the authors name the disagreement in that line''s own paragraph, and L49 does
+    not. L49 was dumped whole and read; it gives the segregation frequencies and then says
+    similar phenomena have been reported for the axonal branching of mechanosensory neurons,
+    which is a point of agreement with earlier work. WHERE THE DISAGREEMENT ACTUALLY IS, every
+    line below dumped whole and read: the paper sets itself against the earlier studies in
+    five places, not one. L20 is the summary and says the two smaller repertoires showed two
+    further high-frequency phenotypes. L38 contrasts the range of lobe defects. L60 contrasts
+    the phenotype types again and offers the different mutants as the reason. L48 states what
+    the earlier studies proposed about sister-branch segregation and says the present data
+    run against it. L63, the line this record cites, is the one that states the segregation
+    disagreement and also carries the three candidate explanations for it, which is why it
+    is cited rather than any of the others. DSC-016''s note is patched in this block to point
+    here. What L63 holds and the claim leaves out: the authors'' further argument from their
+    own later work that cross-reactivity between clone and background cells is not the cause,
+    and their closing statement that self-avoidance alone does not explain the gene''s part
+    in mushroom body axon growth. SCHEMA note kind 2, a rule and not a claim: the hedge is
+    the authors'' own, so no chapter sentence may harden it into a flat contradiction. DSC-015,
+    DSC-016, DSC-017 and DSC-018 cite L36, L49, L38 and L52 of this document, so no line is
+    shared with this record. Written 2026-12-19 by the chapter 2 owed-records pass. The cited
+    line was dumped whole with paperclip cat --full and read from the local file; the audit
+    quote was sliced from that dump between two ASCII anchors and not retyped. The source
+    block is a field-for-field copy of DSC-016''s from research/02-animals.yml, because this
+    pass did not open this document''s meta.json and research/AGENT-BRIEFS.md forbids supplying
+    bibliographic metadata from memory.'
+- id: SWI-040
+  claim: 'What that study measured is a transcript ratio in cultured blood cells: the relative
+    amounts of the two WT1 forms, in the one carrier and in the healthy controls alike, were
+    scored by semiquantitative RT-PCR on RNA taken from immortalised lymphocytes.'
+  topic: WT1 KTS isoforms in human sex determination
+  source:
+    doc_id: '141038088'
+    title: WT1 splice-site mutations are rarely associated with primary steroid-resistant
+      focal and segmental glomerulosclerosis
+    authors: Denamur, E.; Bocquet, N.; Baudouin, V.; Da Silva, F.; Veitia, R.; Peuchmaur,
+      M.; Elion, J.; Gubler, M. C.; Fellous, M.; Niaudet, P.; Loirat, C.
+    journal: Kidney International
+    year: 2000
+    doi: 10.1046/j.1523-1755.2000.00036.x
+    bibkey: wt12000splicesiterarefsgs
+    metadata_source: crossref
+  evidence:
+    text_access: abstract_only
+    lines: L1
+    anchor: https://paperclip.gxl.ai/citations/papers/141038088#L1
+    quote: Semiquantitative reverse transcription-polymerase chain reaction (RT-PCR) was used
+      to determine the relative ratio of +KTS/-KTS transcripts from immortalized lymphocyte
+      RNA
+  confidence: high
+  note: 'tier: the assay and the material a reported ratio was measured on. SCHEMA note kind
+    1, and this record exists because row ch02:02-037 of research/reviews/RECORDS-OWED.md
+    asks for the tissue and no claim in research/02-animals.yml named it; it sat in SWI-031''s
+    note. Abstract-only, and the whole abstract is L1, which was dumped whole and read: it
+    names immortalised lymphocyte RNA twice, once in the methods sentence this record quotes
+    and again in the results sentence that gives the 0.43 ratio, so both the patient''s value
+    and the control range rest on that material. SCHEMA note kind 3 and deliberately not in
+    the claim: that a lymphocyte line is a surrogate for the gonad, and so that a ratio measured
+    there is not the ratio in the tissue whose development the chapter''s section is about.
+    The abstract does not say it, and the chapter must make that step in its own voice. Shared
+    anchor declaration: SWI-031 also cites L1, for the 0.43 ratio, the control range and the
+    37-child denominator; the two records quote non-overlapping spans of that line and state
+    different findings, which SCHEMA allows and which chapter 2 already does five times on
+    abstract-only documents. Written 2026-12-19 by the chapter 2 owed-records pass. The cited
+    line was dumped whole with paperclip cat --full and read from the local file; the audit
+    quote was sliced from that dump between two ASCII anchors and not retyped. The source
+    block is a field-for-field copy of SWI-031''s from research/02-animals.yml, because this
+    pass did not open this document''s meta.json and research/AGENT-BRIEFS.md forbids supplying
+    bibliographic metadata from memory.'
+- id: SWI-041
+  claim: Those authors carry the autoregulation model over to the other tephritids from the
+    similar organisation of their transcripts rather than from any experiment, and they state
+    on the same line that the mechanism by which that protein acts on its own transcript's
+    splicing is not known at present.
+  topic: How a splicing switch is held
+  source:
+    doc_id: PMC2080774
+    title: The Gene Transformer of Anastrepha Fruit Flies (Diptera, Tephritidae) and Its Evolution
+      in Insects
+    authors: Ruiz, M. F.; Milano, A.; Salvemini, M.; Eirín-López, J. M.; Perondini, A. L.
+      P.; Selivon, D.; Polito, C.; Saccone, G.; Sánchez, L.
+    journal: PLoS ONE
+    year: 2007
+    doi: 10.1371/journal.pone.0001239
+    bibkey: ruiz2007traanastrepha
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L60
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC2080774#L60
+    quote: Nothing is presently known about the mechanism through which the tephritid Tra
+      protein controls the splicing of its own transcript
+  confidence: high
+  note: 'tier: the authors'' own statement of what is not established about the mechanism
+    they propose. SCHEMA note kind 1, and this record exists because row ch02:02-039 of research/reviews/RECORDS-OWED.md
+    asks for it: SWI-015''s claim states the autoregulatory arrangement and the statement
+    that nothing is known about the mechanism sat in its note, where no chapter sentence could
+    cite it. L60 was dumped whole and read. Both halves of the claim are on it. The second
+    is the sentence this record quotes. The first is the sentence before it, which says a
+    model like the one proposed for Ceratitis seems applicable to the other tephritids because
+    the molecular organisation of their transcripts is similar, and the claim says rather
+    than from any experiment because similar organisation is the only ground the line offers.
+    What L60 also holds and the claim leaves out: the comparison of the genomic region across
+    twelve species and the search for putative binding sites, which is the evidence SWI-015
+    already covers, and the primer pair and its supporting table, which belong to methods.
+    SWI-015 cites L10 of this document, so no line is shared. Written 2026-12-19 by the chapter
+    2 owed-records pass. The cited line was dumped whole with paperclip cat --full and read
+    from the local file; the audit quote was sliced from that dump between two ASCII anchors
+    and not retyped. The source block is a field-for-field copy of SWI-015''s from research/02-animals.yml,
+    because this pass did not open this document''s meta.json and research/AGENT-BRIEFS.md
+    forbids supplying bibliographic metadata from memory.'
+- id: CEL-007
+  note: 'Denominator in each case is the tetramer-positive CD8 T cells for that one epitope
+    in peripheral blood, not all CD8 T cells. The two-week figures of 21 and 22.5 per cent
+    are on the same line. The line gives no donor count and the percentages may come from
+    a single vaccinee, so they should be presented as an example trajectory rather than a
+    cohort mean. PROMOTED IN PART 2026-12-19 by the chapter 2 owed-records pass, on row ch02:02-036.
+    The donor count this note calls absent is absent from the whole body and not only from
+    this line: PMC12358852 was dumped whole, searched, and every matching line read whole,
+    and L22 sends its kinetics to SI Appendix, Fig. S1, which the 2026-12-19 supplement ruling
+    in research/AGENT-BRIEFS.md puts outside what any claim may carry. What the body does
+    license is now CEL-033, on this same line: the percentages are one comparison between
+    two epitopes whose courses those authors call similar. The guidance in the sentence above
+    therefore stands, and the chapter may now cite a claim for it rather than this note. Shared
+    anchor declaration: CEL-033 also cites L22 and quotes a non-overlapping span of it, stating
+    a different finding.'
+- id: SWI-031
+  note: 'Denominators, from the same abstract line: 37 children with non-familial primary
+    steroid-resistant nephrotic syndrome were screened across WT1 exons 8 and 9 and the flanking
+    boundaries, one carried the mutation, and the ratios were measured by semiquantitative
+    RT-PCR on RNA from immortalised lymphocytes, which is a surrogate tissue and not gonad.
+    The control range 1.50 to 2.00 is on the same line as the quote. The authors'' own conclusion
+    is that these mutations are unlikely to be a common cause of isolated steroid-resistant
+    nephrotic syndrome. Abstract-only; no author list or journal in meta.json; DOI 10.1046/j.1523-1755.2000.00036.x,
+    PMID 10792605. PROMOTED 2026-12-19 by the chapter 2 owed-records pass, on row ch02:02-037.
+    The assay and the material in the sentence above, semiquantitative RT-PCR on RNA from
+    immortalised lymphocytes, are now in a claim of their own, SWI-040, on this same line,
+    so the sentence above is no longer the only place they live. The reading that a lymphocyte
+    line is a surrogate and not gonad stays here, because the abstract does not say it. The
+    statement in the sentence above that meta.json carries no author list or journal was true
+    when written; both fields in this record''s source block were filled from Crossref since.
+    Shared anchor declaration: SWI-040 also cites L1 and quotes a non-overlapping span of
+    it, stating a different finding.'
+- id: DSC-016
+  note: 'CONFLICT with the earlier single-isoform experiments, which found sister-branch segregation
+    restored in isolated neurons expressing one ectodomain and concluded diversity is dispensable
+    within a single neuron. Those authors name the disagreement in this line''s own paragraph.
+    CORRECTED 2026-12-19 by the chapter 2 owed-records pass, on row ch02:02-034. The sentence
+    above saying that those authors name the disagreement in this line''s own paragraph is
+    WRONG, and L49 was dumped whole and read to establish it: L49 gives the segregation frequencies
+    and then says similar phenomena have been reported for the axonal branching of mechanosensory
+    neurons, which is agreement with earlier work rather than disagreement. The paper sets
+    itself against the earlier studies at L20, L38, L48, L60 and L63, all read whole; L63
+    is the line that states the segregation disagreement and carries the authors'' three candidate
+    explanations for it, and that is now DSC-033. No line of this record is shared with it.'
+leads:
+- note: 'SCHEMA rule 2 asks for "a claim or lead stating that the definitions differ" before
+    counts from two projects may sit side by side, and nothing in this book states it for
+    the two event-class surveys that chapters 2 and 3 place next to each other. This is that
+    lead, written because no claim or lead in either research file states it, and because
+    no source line was opened for this pass that could carry it. What the records hold is
+    each rule on its own. ANM-116 gives the 65-species survey''s two detection rules, skipping
+    scored off the three exon-to-exon junctions of a triplet and retention off the two junctions
+    spanning an intron''s ends, together with those authors'' own statement that the two are
+    not equally comparable between species. ANM-036 gives that survey''s denominator of 65
+    eukaryotic transcriptomes. PFO-426 in research/03-plants-fungi-other.yml gives the other
+    survey''s basis, expressed-sequence and cDNA alignments over 42 organisms, 14 fungi and
+    9 protists, 13 multicellular animals and 6 plants. ANM-117 is as close as any source comes:
+    it carries the later survey''s citation of the earlier one and those authors'' own account
+    of the disagreement, which is that retained introns sit in weakly expressed transcripts
+    and so escape detection. None of the four says the rules differ. Checked for this pass
+    with yaml.safe_load over both files, 220 claims and 63 leads in research/02-animals.yml
+    and 367 claims and 95 leads in research/03-plants-fungi-other.yml: the nearest claims
+    are PFO-312, which gives two Arabidopsis prevalence figures ten points apart from one
+    dataset under two counting rules, PFO-423 on what that gap is made of, PFO-324 on two
+    studies sharing a normalisation and differing in absolute percentage, and PFO-431 on the
+    42-organism survey''s own vocabulary for what it counted. All four are about other pairs
+    or about one survey alone. Whether either survey states the difference somewhere this
+    pass did not open is not settled here: no line of either document was read for this entry,
+    so the scope of this absence is the two research files and not the literature. So the
+    statement that these two rules differ is this project''s reading of ANM-116 and PFO-426
+    set side by side, which the book may make audibly in its own voice and may not put behind
+    a citation. This lead is the record of that, and closes row loose:02-06 of research/reviews/RECORDS-OWED.md
+    on the footing the 2026-12-18 hand-back set for it, which is that the row is owed a lead
+    and not a claim.
+
+    '
+  why: 'Without it a reader meeting intron retention as the commoner event in one survey and
+    cassette exons as the commoner class in the other reads an error rather than two different
+    counting rules, which is the defect SCHEMA''s conflict rule exists to stop. Chapters 2
+    and 3 print the two orderings in adjacent sections, so the risk is live rather than hypothetical.
+
+    '
