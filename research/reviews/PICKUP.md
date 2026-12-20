@@ -32,7 +32,27 @@ same treatment.
 
 ## Open, in order
 
-1. **Read the two perturbation sections written on 2026-12-19.** Chapter 8's
+1. **Twenty-two open findings on the two perturbation sections**, from the two
+   close reads at `research/reviews/ch06/perturbation-section-read-2026-12-19.md`
+   and `research/reviews/ch08/perturbation-section-read-2026-12-19.md`. Each
+   finding is marked FIXED or OPEN and names its records. Both severity-1
+   findings and five severity-2 findings were repaired the same night; what
+   remains is twelve in chapter 6 and ten in chapter 8.
+
+   Two are worth doing first because they are the same defect in both sections:
+   **a judgement in the book's voice with no audible marker**, four of eight in
+   chapter 6 and five of sixteen in chapter 8. The 2026-12-12 ruling allows such
+   a sentence in the book's voice provided the voice is audible, and forbids
+   saying it flatly as though a source had said it. And **a kind-2 note's rule
+   stated as prose instead of obeyed**, nine times in chapter 6 and four in
+   chapter 8; one of the nine puts the correction behind a citation.
+
+   The chapter 8 reader also asks a question nothing in the repository answers:
+   the closing sentence is a corpus-scope claim that any new record could
+   falsify, **and nothing would tell the writer of that sentence it had
+   happened.**
+
+2. **The older read, still owed.** Chapter 8's
    "Perturbation screens, and what each one resolves", 3,336 words citing all 41
    of its records, and chapter 6's "Perturbation screens that reach below the
    gene", 1,774 words citing all 18. **Neither has had a reader other than its
