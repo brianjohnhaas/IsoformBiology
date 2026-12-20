@@ -5911,7 +5911,13 @@ claims:
     differ, and VAR-201''s note declares the same pairing. VAR-172 and VAR-214 are the other two direct
     lookups in this file, across phenotypes and across populations.
 
-    '
+
+    SOURCE RESIDUE DISCLOSED 2026-12-19 by the two-hop pass. scripts/check_claim_source_echo.py, run on
+    this record at eight words, reported this claim sharing a run with its own cited line: "cd14 monocytes
+    cd16 neutrophils and naive cd4 t cells". The run is a list of three cell types named by their surface
+    markers. A cell type has no synonym, and renaming one would change which cells the replication estimate
+    was averaged over, so this is residue rather than borrowed wording. At six words the run does not
+    extend beyond the list. Nothing is changed in the claim or in the chapter.'
 - id: VAR-201
   claim: 'That replication figure was computed across large differences between the two studies, which
     its authors list: tissues against purified cell types, unstranded poly-A against stranded ribosome-depleted
@@ -8674,8 +8680,8 @@ claims:
 - id: VAR-281
   claim: 'The published form of the ClinGen Sequence Variant Interpretation splicing subgroup''s recommendations
     assigns each kind of splicing observation to a named code: experimental RNA evidence that a variant
-    yields transcripts with loss of function is carried by repurposing PVS1_Strength, RNA showing no splicing
-    impact for intronic and synonymous variants is carried by BP7, PS3 and BS3 are reserved for well-established
+    yields transcripts with loss of function is carried by repurposing PVS1_Strength, RNA showing no effect
+    on splicing is carried by BP7 for intronic and synonymous variants, PS3 and BS3 are reserved for well-established
     assays measuring functional impact that an RNA splicing assay does not capture, and PS1 is applied
     when a variant''s predicted RNA effect matches that of a known pathogenic variant. These are recommendations
     for an existing framework, not measurements.'
@@ -8722,7 +8728,20 @@ claims:
     of Crossref rosters and must never be reported as a byline read in a document; doc 3715694 at VAR-307
     and VAR-310 is in the same position. the published title says ''related to'' where the preprint says
     ''relevant to''. tier: expert-subgroup recommendation for an existing classification framework, not
-    a measurement'
+    a measurement
+
+
+    CLAIM RESTATED 2026-12-19, wording only, by the two-hop pass. scripts/check_claim_source_echo.py,
+    run on this record at eight words, reported this claim reproducing a run of its own cited line: "no
+    splicing impact for intronic and synonymous variants". check_claim_echo.py reported zero, because
+    it compares a claim against the stored quotes and this run sits in neither. The claim was faithful
+    and its phrasing was the source''s, so only the wording is changed here: no figure, scope, direction
+    or attribution moved, and the stored quote is untouched. Only the noun compound is restated; BP7''s
+    scope stays "intronic and synonymous variants" word for word, because the later chapter paragraph
+    comparing the preprint abstract''s scope with the published abstract''s turns on exactly those words.
+    The chapter sentence written from this clause carried the same run and was restated with it. The check
+    also reported "the clingen sequence variant interpretation splicing" on this record, which is the
+    subgroup''s own name and is left standing.'
   figure_idea: 'A one-way map from observation to code: rows for complete loss-of-function transcript,
     partial aberration, no aberration in a silent or intronic variant, and matched predicted event; columns
     for the code and the strength each one reaches.'
@@ -12606,7 +12625,13 @@ claims:
     this record ought to carry that count at all, its own subject being the phenotype definition. Noted
     2026-12-05.
 
-    '
+
+    SOURCE RESIDUE DISCLOSED 2026-12-19 by the two-hop pass. scripts/check_claim_source_echo.py, run on
+    this record at eight words, reported this claim sharing a run with its own cited line: "in 15 043
+    genes with at least 5". Three of the eight words are the figures themselves, 15,043 and 5, and what
+    is left is the prepositional frame a count and a threshold have to sit in. There is no clause here
+    to carry over, so the run is disclosed rather than restated. Nothing is changed in the claim or in
+    the chapter.'
 - id: VAR-383
   claim: 'The original transcript-ratio map is also the first counterweight: in lymphoblastoid lines from
     the 462 individuals across five populations who passed quality control for messenger RNA, 421 of them
@@ -14437,8 +14462,8 @@ claims:
   claim: 'That trial''s result was a negative one in the useful sense: endocrine therapy alone was non-inferior
     to chemoendocrine therapy for invasive disease-free survival, hazard ratio 1.08 with a 95 per cent
     confidence interval of 0.94 to 1.24, with nine-year invasive disease-free survival of 83.3 against
-    84.3 per cent, although some benefit of chemotherapy was found in women aged 50 or under with scores
-    of 16 to 25.
+    84.3 per cent, although some chemotherapy benefit did appear for women aged 50 or under whose recurrence
+    scores fell between 16 and 25.
 
     '
   topic: what the trial of an expression signature actually showed
@@ -14469,7 +14494,15 @@ claims:
     it. The comparison is between treatment arms within one score band, not between the test and another
     test.
 
-    '
+
+    CLAIM RESTATED 2026-12-19, wording only, by the two-hop pass. scripts/check_claim_source_echo.py,
+    run on this record at eight words, reported this claim reproducing a run of its own cited line: "although
+    some benefit of chemotherapy was found in". check_claim_echo.py reported zero, because it compares
+    a claim against the stored quotes and this run sits in neither. The claim was faithful and its phrasing
+    was the source''s, so only the wording is changed here: no figure, scope, direction or attribution
+    moved, and the stored quote is untouched. The hedge "some" and the age and score qualifier this note
+    calls load-bearing both stay. The chapter sentence written from this clause carried seven of those
+    eight words and was restated with it.'
 - id: VAR-446
   claim: 'A provincial clinical practice guideline, built on a systematic review, places five expression-based
     assays inside routine care: in early-stage oestrogen-receptor-positive, HER2-negative breast cancer

@@ -819,8 +819,8 @@ claims:
   confidence: high
 - id: TECH-032
   claim: 'The limitation is formal, not only practical: different sets of transcript abundances can generate
-    the observed reads with equal likelihood, so the maximum-likelihood answer is not unique and the underlying
-    true expression cannot be determined from the reads.
+    the observed reads with equal likelihood, so the maximum-likelihood answer is not unique and the reads
+    leave the true abundances undetermined.
 
     '
   topic: central limitation - non-identifiability of transcript quantification
@@ -842,6 +842,13 @@ claims:
 
       '
   confidence: high
+  note: 'CLAIM RESTATED 2026-12-19, wording only, by the two-hop pass. scripts/check_claim_source_echo.py,
+    run on this record at eight words, reported this claim reproducing a run of its own cited line: "and the
+    underlying true expression cannot be determined". check_claim_echo.py reported zero, because it compares
+    a claim against the stored quotes and this run sits in neither. The claim was faithful and its phrasing
+    was the source''s, so only the wording is changed here: no figure, scope, direction or attribution moved,
+    and the stored quote is untouched. The chapter sentence written from this clause carried the same run and
+    was restated with it. This record carried no note field at all before this amendment.'
 - id: TECH-033
   claim: 'Greater sequencing depth does not dissolve the ambiguity: whatever the depth, RNA-seq libraries contain
     abundant multi-mapping reads, so collecting more data cannot address this source of uncertainty.

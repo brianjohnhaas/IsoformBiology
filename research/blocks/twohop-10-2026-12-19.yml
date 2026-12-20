@@ -1,0 +1,109 @@
+claims:
+- id: VAR-200
+  note: 'tier: transcriptome-wide mapping result in a named cohort. Corrected: this record used to call the
+    two datasets independently generated, which the documents do not support. The Blueprint study on the other
+    side carries two of this paper''s five authors on its own byline, among them the two standing first and
+    last here; the names are anchored at VAR-220, and reading a shared name string as one person is this project''s
+    inference from the two bylines rather than anything either document states. The two sides also share a
+    software lineage: Blueprint called its splicing QTLs with sQTLseekeR version 2.0 and quantified isoform
+    abundance with Cufflinks, against sQTLseekeR2 on the GTEx side. Nor does the source settle which catalogue
+    was the discovery set: the narrative sentence at L25 and the heading above the methods read as GTEx pairs
+    looked up in Blueprint, while L87''s methods sentence reads at least as naturally in reverse, so no chapter
+    sentence may turn on the direction. Storey''s estimator gives the proportion of true positives among the
+    pairs looked up and is not a fraction of significant replications. This record shares the L87 anchor with
+    VAR-201, whose quote sits at characters 254 to 370 of L87 while this record''s is drawn from L25, so the
+    two do not overlap and the two findings differ, and VAR-201''s note declares the same pairing. VAR-172
+    and VAR-214 are the other two direct lookups in this file, across phenotypes and across populations.
+
+
+    SOURCE RESIDUE DISCLOSED 2026-12-19 by the two-hop pass. scripts/check_claim_source_echo.py, run on this
+    record at eight words, reported this claim sharing a run with its own cited line: "cd14 monocytes cd16
+    neutrophils and naive cd4 t cells". The run is a list of three cell types named by their surface markers.
+    A cell type has no synonym, and renaming one would change which cells the replication estimate was averaged
+    over, so this is residue rather than borrowed wording. At six words the run does not extend beyond the
+    list. Nothing is changed in the claim or in the chapter.'
+- id: VAR-281
+  claim: 'The published form of the ClinGen Sequence Variant Interpretation splicing subgroup''s recommendations
+    assigns each kind of splicing observation to a named code: experimental RNA evidence that a variant yields
+    transcripts with loss of function is carried by repurposing PVS1_Strength, RNA showing no effect on splicing
+    is carried by BP7 for intronic and synonymous variants, PS3 and BS3 are reserved for well-established assays
+    measuring functional impact that an RNA splicing assay does not capture, and PS1 is applied when a variant''s
+    predicted RNA effect matches that of a known pathogenic variant. These are recommendations for an existing
+    framework, not measurements.'
+  note: 'PROVENANCE: this is the PUBLISHED version of the paper behind the existing VAR-027 and VAR-028, located
+    as abstract-only corpus doc 165536344 (American Journal of Human Genetics 110:1046-1067, 2023; PMID 37352859;
+    PMC10357475, whose full text is not in the corpus). VAR-027 and VAR-028 were once recorded as citing the
+    medRxiv preprint doi 10.1101/2023.02.24.23286431 under this bibkey; each of them now carries 10.1016/j.ajhg.2023.06.002,
+    the journal doi, which is what every record on this work carries, per SCHEMA.md''s preprint rule, so the
+    one-key-two-DOIs risk this note used to warn of is spent; the residue that sentence named is also spent:
+    both now carry the published title, the one with ''related to'', so the bibkey no longer has two titles
+    under it. CORRECTED 2026-12-05: the author field was NOT taken from the preprint''s L2, as this note said.
+    It is the Crossref record, as metadata_source says. It ran to 35 names and repeated two of them, which
+    is what a journal byline concatenated with a working-group roster looks like, where the preprint byline
+    at med_0ed2036e6c0d L2 has 16 names. The Crossref author field carried two entries twice, Pesaran, T. and
+    Harrison, S. M.; the second of each pair is removed here, on all twelve records of this work, leaving 33
+    entries. I read the byline myself at med_0ed2036e6c0d L2: it carries sixteen entries, and neither of those
+    two surnames occurs twice in it. resolve_metadata.py --write would restore the duplicates from Crossref.
+    Thirty-three entries are still a byline plus a roster, so this field is not a byline and no overlap computed
+    from it may be reported as one. The meta.json of 165536344 was read in full and has no authors field and
+    no journal field whatever. An overlap computed from this record''s author field is therefore an overlap
+    of Crossref rosters and must never be reported as a byline read in a document; doc 3715694 at VAR-307 and
+    VAR-310 is in the same position. the published title says ''related to'' where the preprint says ''relevant
+    to''. tier: expert-subgroup recommendation for an existing classification framework, not a measurement
+
+
+    CLAIM RESTATED 2026-12-19, wording only, by the two-hop pass. scripts/check_claim_source_echo.py, run on
+    this record at eight words, reported this claim reproducing a run of its own cited line: "no splicing impact
+    for intronic and synonymous variants". check_claim_echo.py reported zero, because it compares a claim against
+    the stored quotes and this run sits in neither. The claim was faithful and its phrasing was the source''s,
+    so only the wording is changed here: no figure, scope, direction or attribution moved, and the stored quote
+    is untouched. Only the noun compound is restated; BP7''s scope stays "intronic and synonymous variants"
+    word for word, because the later chapter paragraph comparing the preprint abstract''s scope with the published
+    abstract''s turns on exactly those words. The chapter sentence written from this clause carried the same
+    run and was restated with it. The check also reported "the clingen sequence variant interpretation splicing"
+    on this record, which is the subgroup''s own name and is left standing.'
+- id: VAR-382
+  note: 'tier: reading of a study''s own phenotype definition and quantification, for a study the chapter already
+    cites. The cohort size, 52 lines, is not in the chapter and is the smallest of the three phenotypes the
+    chapter reports side by side. The de novo peak calling is the authors'' own stated reason for not using
+    an annotation, which they describe as biased, so no annotation release applies to this phenotype at all
+    and it cannot be lined up against the annotation-dependent phenotypes of VAR-381 or of the long-read maps
+    here. The 443 figure is for the total messenger RNA fraction and 152 of the 602 nuclear associations were
+    nuclear-specific, so the fraction assayed is part of the phenotype definition. SHARED ANCHOR, now named:
+    L25 is held in common with VAR-023. The quoted spans are distinct, this record''s coming from L19, but
+    the FINDINGS may not be: VAR-023 exists to state the count of nuclear associations and their gene total,
+    and this record''s claim gives the same count again. So SCHEMA.md''s second condition, that the two records
+    state different findings, is open for this pair, and it is the only pair in either of this pass''s blocks
+    where that condition is in question. VAR-023 lies outside this pass''s id range, so the question is reported
+    rather than settled: a later pass should decide whether this record ought to carry that count at all, its
+    own subject being the phenotype definition. Noted 2026-12-05.
+
+
+    SOURCE RESIDUE DISCLOSED 2026-12-19 by the two-hop pass. scripts/check_claim_source_echo.py, run on this
+    record at eight words, reported this claim sharing a run with its own cited line: "in 15 043 genes with
+    at least 5". Three of the eight words are the figures themselves, 15,043 and 5, and what is left is the
+    prepositional frame a count and a threshold have to sit in. There is no clause here to carry over, so the
+    run is disclosed rather than restated. Nothing is changed in the claim or in the chapter.'
+- id: VAR-445
+  claim: 'That trial''s result was a negative one in the useful sense: endocrine therapy alone was non-inferior
+    to chemoendocrine therapy for invasive disease-free survival, hazard ratio 1.08 with a 95 per cent confidence
+    interval of 0.94 to 1.24, with nine-year invasive disease-free survival of 83.3 against 84.3 per cent,
+    although some chemotherapy benefit did appear for women aged 50 or under whose recurrence scores fell between
+    16 and 25.
+
+    '
+  note: 'Read as an abstract-only record; same line as VAR-444, different span, different finding. tier: prospective
+    randomised non-inferiority trial result. The interaction with age is reported with p = 0.004 and qualifies
+    the headline, and the abstract does not say whether that analysis was pre-specified; a chapter sentence
+    that says the test spared chemotherapy without the age qualifier would overstate it. The comparison is
+    between treatment arms within one score band, not between the test and another test.
+
+
+    CLAIM RESTATED 2026-12-19, wording only, by the two-hop pass. scripts/check_claim_source_echo.py, run on
+    this record at eight words, reported this claim reproducing a run of its own cited line: "although some
+    benefit of chemotherapy was found in". check_claim_echo.py reported zero, because it compares a claim against
+    the stored quotes and this run sits in neither. The claim was faithful and its phrasing was the source''s,
+    so only the wording is changed here: no figure, scope, direction or attribution moved, and the stored quote
+    is untouched. The hedge "some" and the age and score qualifier this note calls load-bearing both stay.
+    The chapter sentence written from this clause carried seven of those eight words and was restated with
+    it.'
