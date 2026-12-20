@@ -1492,6 +1492,44 @@ piped extract. State in the report which lines were read whole and which were
 read through a filter; the three passes that found this all disclosed it, and
 that disclosure is what let the error be caught.
 
+## A claim may not reproduce its own source's words, settled 2026-12-19
+
+`check_claim_echo.py` compares a claim against the **stored quotes** in the
+records. It cannot see the other direction: a claim reproducing a span of the
+source line it cites, where no stored quote happens to carry that span. Three
+separate passes found that by hand on one evening, in records written that same
+day, and `check_claim_echo` reported zero on every one:
+
+    TECH-318  "as a method for identifying differential splicing events"
+    TECH-319  "an alternative approach for finding alternative splicing patterns"
+    TECH-320  "208 patients with a panel of 117 genes"
+    SCS-398   "transcription factors chromatin modifiers and rna binding proteins"
+    SCS-420   "cd8 t cells from three healthy donors were"
+
+A claim is published prose in all but name, because every sentence in the book
+is written from one. An eight-word run shared with the source is the defect
+`check_overlap.py` exists to stop, arriving one step earlier in the pipeline
+where nothing was looking for it.
+
+**`scripts/check_claim_source_echo.py` now looks for it.** Run it on a block
+before the block is merged, which is the moment the defect is cheap to fix:
+
+```
+python3 scripts/check_claim_source_echo.py research/blocks/<block>.yml
+python3 scripts/check_claim_source_echo.py research/09-catalogs.yml --n 6
+```
+
+It reads every cited line out of the corpus through `paperclip`, one subprocess
+per line, so it is a report and cannot be a gate: a book-wide run is minutes.
+It reuses `verify_claims.py`'s own readers, so `/fda`, `/trials`, `/proteins`
+and clipboard documents resolve exactly as the verifier resolves them, and it
+reads the cited lines **unpadded**, because a span sitting on an uncited
+neighbour is a different finding and belongs to the verifier.
+
+Exit status is always 0. A span with no synonym available, such as a gene name
+or an assay name, is a finding to disclose in the note rather than a defect to
+fix; a span of ordinary prose is a defect.
+
 ## A supplement cannot be anchored at all, settled 2026-12-19
 
 `verify_claims.py` resolves a record's `doc_id` to that document's own
