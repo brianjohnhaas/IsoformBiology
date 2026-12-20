@@ -6,10 +6,10 @@ Written from `research/09-catalogs.yml` and not yet reviewed by a second
 reader.
 :::
 
-Long reads showed that many unannotated transcripts are real, without settling
-what a reference annotation is for, and that second question is now the harder
-one. Depth alone could inflate reference transcript sets by millions of models,
-one Perspective warns [@monzo2025challenges]. This chapter reads the decision facing
+Depth alone could inflate reference transcript sets by millions of models, one
+Perspective warns [@monzo2025challenges]. That warning turns the question from
+whether novel transcripts are real into what a reference annotation is for
+[@monzo2025challenges]. The second question is now the harder one. This chapter reads the decision facing
 every catalogue as editorial rather than technical.
 
 ## Catalogue size is a policy choice {#sec-per-gene-counts}
@@ -22,7 +22,11 @@ project reports 89 per cent of RefSeq coding sequences matching exactly in all
 three. It explains that by Ensembl's and UCSC's automatic pipelines taking
 RefSeq cDNA as input. Agreement resting on a shared input is not corroboration.
 Still, 33,977 GENCODE coding transcripts fell in neither of the other two sets.
-That paper names no release for either set it was compared against.
+That paper names no release for either set it was compared against. It was also
+published by the project behind one of the three sets, and its abstract sets
+out the consortium's aims, reports the completeness checks in the first person,
+and ends at the download address [@harrow2012gencode]. A project reporting its
+own counts is not an outside comparison.
 
 A project can also change its own count by changing its rule. The first CHESS release raised the
 protein-coding transcript count from RefSeq's 127,718 to 266,347, about 13.1
@@ -100,7 +104,10 @@ prediction from Ensembl's automatic pipeline. In release 7 the three levels held
 9,019, 118,657 and 33,699 transcripts, so the confirmed level was much the
 smallest, and those counts are not current. The pseudogene rule made agreement
 between three separately produced sets the test, at a 50 bp overlap, and the
-7,183 all three agreed on were tagged level 1.
+7,183 all three agreed on were tagged level 1. The release paper describes such
+a pseudogene as one the three strategies confirmed independently
+[@harrow2012gencode]. That word is the project's own term for its top level and
+not a measurement of independence.
 
 RefSeq's rule is completeness rather than abundance: a coding region must look
 full length, a transcript at least nearly complete, and fragments stay out
@@ -170,8 +177,10 @@ its non-coding transcripts sat at 797 loci it classifies as protein-coding
 [@pruitt2012refseq]. Per-biotype counts come from CHESS 3, arguing for its own valid-ORF rule:
 33,750 GENCODE transcripts tagged retained intron and 20,933 tagged nonsense
 mediated decay at protein-coding loci [@varabyou2023chess3]. Those are one
-catalogue's recount of another, and the GENCODE release that paper names as its
-comparison is release 41. @sec-annotation-growth's release tables count transcripts by the gene's
+catalogue's recount of another. The two biotype counts carry no release of
+their own [@varabyou2023chess3]. Release 41 and the primary chromosomes are
+named in the earlier paragraph holding the protein-coding totals, and the
+sentence giving these two names neither [@varabyou2023chess3]. @sec-annotation-growth's release tables count transcripts by the gene's
 biotype instead.
 
 ## Ribo-seq ORFs stayed out of the reference {#sec-translation-evidence}
@@ -194,7 +203,10 @@ Recurrence became the criterion, because the studies pooled differed in protocol
 and in the pipeline that called the frames: a frame counted as replicated if
 more than one dataset reported it, which 3,085 of the 7,264 did
 [@mudge2022riboseqorfs]. The pass rate differed sharply by class, 62.8 per cent
-of overlapping upstream frames against 12.8 per cent of downstream ones.
+of overlapping upstream frames against 12.8 per cent of downstream ones. A
+sixth class sits below both of those. Downstream frames overlapping another
+replicated at 8.2 per cent of their own class, five frames, which is the lowest
+share and the lowest count of the six [@mudge2022riboseqorfs].
 
 Replication shows only that the profiling signal is consistent
 [@mudge2022riboseqorfs]. Failure to replicate does not make the other 4,179
@@ -515,7 +527,11 @@ towards disease [@mccarthy2014transcriptchoice]. Ensembl offered 208,677
 transcripts against RefSeq's 105,258, a factor of about two by this book's own
 division of those two release totals [@mccarthy2014transcriptchoice]. The
 annotator used 115,901 of the one and 41,501 of the other
-[@mccarthy2014transcriptchoice]. The two annotations
+[@mccarthy2014transcriptchoice]. That paper states the Ensembl figure twice and
+the two statements differ. Its account of the asymmetry between the two sets
+gives 115,091 instead, beside the 92,776 of them carrying coding sequence
+[@mccarthy2014transcriptchoice]. This chapter prints the first of the two and
+takes no side. The two annotations
 matched on 85 per cent of calls overall, and on only 44 per cent of putative
 loss-of-function variants [@mccarthy2014transcriptchoice]. Those authors call
 that figure a matching rate and an overall agreement rate, got from one program
@@ -593,7 +609,9 @@ Asked which reference sequences they use to report variants, clinical
 respondents reported using RefSeq at 73 per cent, against 24 per cent for
 Ensembl and GENCODE [@morales2021primarytranscripts]. And 27 per cent reported
 Locus Reference Genomic sequences as well, against 4 per cent of the
-non-clinical respondents [@morales2021primarytranscripts]. On the genome build the same
+non-clinical respondents [@morales2021primarytranscripts]. Those three clinical
+shares add to more than a hundred, by this book's own addition, so they are not
+parts of one whole. On the genome build the same
 paper gives two answers for the same respondents. Its results text puts the
 clinical group at 71 per cent for GRCh37, and the legend of the figure meant to
 show that result puts them at 45 [@morales2021primarytranscripts].
@@ -877,7 +895,7 @@ A real transcript the subtraction database does not hold is a junction with noth
 
 ## EGASP: the first measured shortfall {#sec-egasp}
 
-The first community attempt to measure automatic annotation against curation stated its target. The manual GENCODE annotation of all 44 ENCODE pilot regions comprised 2,471 transcripts at 434 protein-coding loci [@guigo2006egasp]. Accuracy was then scored on less than that, on the 31 evaluated test regions, 21.6 megabases of the pilot regions' 30 [@guigo2006egasp]. No method predicted more than 45 per cent of the manually annotated coding transcripts exactly, meaning the right translation start and stop and every coding splice site [@guigo2006egasp].
+The first published attempt to measure automatic annotation against curation stated its target [@guigo2006egasp]. The manual GENCODE annotation of all 44 ENCODE pilot regions comprised 2,471 transcripts at 434 protein-coding loci [@guigo2006egasp]. Accuracy was then scored on less than that, on the 31 evaluated test regions, 21.6 megabases of the pilot regions' 30 [@guigo2006egasp]. No method predicted more than 45 per cent of the manually annotated coding transcripts exactly, meaning the right translation start and stop and every coding splice site [@guigo2006egasp].
 
 Finding a gene was easier than getting its structure right. In the coding-sequence evaluation of submissions built on expressed-sequence evidence, Ensembl reached 71.6 per cent gene-level sensitivity, against 69.6 per cent for the best combined aligner-predictor. That figure sits within one category and is not the ceiling, since JIGSAW was the more sensitive of the only two submissions clearing 70 per cent overall [@guigo2006egasp].
 
@@ -897,7 +915,7 @@ The LRGASP consortium later put the curators' refusals to the same kind of assay
 
 The standard those verdicts were scored against was the judged project's own work. GENCODE's expert staff annotated the loci from the consortium's long-read data, keeping every isoform that met the project's existing criteria [@pardopalacios2024lrgasp]. Loci were drawn at random inside constraints on intron length, reads per locus and prior short-read support [@pardopalacios2024lrgasp]. Because annotation ran independently for each library preparation, the standard exists as twelve sets, 635 transcript models and 641 polyadenylation sites in human [@pardopalacios2024lrgasp]. It reaches 50 loci per species, a ceiling set by the speed of the process [@pardopalacios2024lrgasp].
 
-Across the vertebrate genomes one audit surveyed, selenoprotein genes were absent, or modelled without their selenocysteine-encoding UGA codon, in 88 per cent of cases in Ensembl, on figures read from a preprint [@tico2026selenoproteins]. In RefSeq the rate was 24 per cent and in GenBank 94 per cent. RefSeq's margin follows from a pipeline dedicated to the family: 76 per cent of those genes carry the residue correctly [@tico2026selenoproteins].
+Across the vertebrate genomes one audit surveyed, selenoprotein genes were absent, or modelled without their selenocysteine-encoding UGA codon, in 88 per cent of cases in Ensembl, on figures read from a preprint [@tico2026selenoproteins]. In RefSeq the rate was 24 per cent and in GenBank 94 per cent. RefSeq's margin follows from a pipeline dedicated to the family: 76 per cent of those genes carry the residue correctly [@tico2026selenoproteins]. That audit prints four personal names, and one of them stands on the author line of five GENCODE documents this chapter cites [@tico2026selenoproteins]. Taking repeated names for the same people, as this book does, that audit is not a wholly outside voice among this chapter's annotation sources.
 
 One flow cell run can generate more complementary DNAs than the INSDC human sequence databases held in 2009 [@mudge2024gencode]. What the reading behind this chapter prices is hand annotation, and it prices it in time. The HAVANA group needed about 13 years to work once by hand across the whole human reference genome [@zerbino2020annotating]. That span is the price in speed which buys a curated annotation its sensitivity and specificity, as that review presents it [@zerbino2020annotating]. Hand-annotating further genomes as human and mouse were annotated is now called neither practical nor necessary by that project [@mudge2024gencode]. No person-year or cost-per-locus figure for curation turned up in the reading behind this chapter.
 
@@ -905,7 +923,7 @@ One flow cell run can generate more complementary DNAs than the INSDC human sequ
 
 Underneath every quantification benchmark in this chapter sits read assignment. Mapping sixteen Human Body Map libraries at 75 base pairs to the transcriptome alone left on average 6.9 per cent of reads multiply mapped under Ensembl [@zhao2015annotations]. Under RefGene and the UCSC models the figures were 1.4 and 1.8 per cent. Among the genes all three annotations contain, only 16.3 per cent came out with the same count, and 28.1 per cent differed by at least 5 per cent between RefGene and Ensembl [@zhao2015annotations]. The 2,038 genes that differed by at least half are a subset of that 28.1 per cent, not a group beside it. One simulation in @sec-which-annotation bins transcripts by their gene's isoform count. Two of its four printed names are this evaluation's whole byline, and both address blocks name one company's site [@zhang2017isoformtools]. That a repeated name is one person is this book's step, and it stops the two counting as independent lines of evidence.
 
-Reads are also lost outright rather than merely spread. Counting fragments to genes in the SEQC libraries, both Ensembl release 100 and the August 2020 RefSeq annotation left more unassigned than the smaller April 2015 set [@chisanga2022annotationchoice]. Fragments overlapped no annotated exon, or fell on exons shared between overlapping genes. About 6 per cent of fragments went to pseudogenes under Ensembl, against under 1 per cent under either RefSeq set, which those authors put down to Ensembl's far larger pseudogene count [@chisanga2022annotationchoice]. A filtered view is also individually easier to assign reads to. Mappability is computed from an annotation alone, by simulating reads along every transcript and splitting each read's weight among the places it aligns [@hamaguchi2021mappability]. Filtering a release raised it in both pairs that paper measured [@hamaguchi2021mappability].
+Reads are also lost outright rather than merely spread. Counting fragments to genes in the SEQC libraries, both Ensembl release 100 and the August 2020 RefSeq annotation left more unassigned than the smaller April 2015 set [@chisanga2022annotationchoice]. Fragments overlapped no annotated exon, or fell on exons shared between overlapping genes. About 6 per cent of fragments went to pseudogenes under Ensembl, against under 1 per cent under either RefSeq set, which those authors put down to Ensembl's far larger pseudogene count [@chisanga2022annotationchoice]. A filtered view is also individually easier to assign reads to. Mappability is computed from an annotation alone, by simulating reads along every transcript and splitting each read's weight among the places it aligns [@hamaguchi2021mappability]. Filtering a release raised it in both pairs that paper measured [@hamaguchi2021mappability]. That study ranked five sets, and the full GENCODE release placed above both RefSeq sets but under the filtered GENCODE view, with NONCODE highest of the five [@hamaguchi2021mappability]. At the releases used, full GENCODE held 226,882 transcripts and NONCODE 172,216, against the RefSeq curated subset's 73,442 [@hamaguchi2021mappability]. So the five do not run from smallest to largest in the order mappability put them [@hamaguchi2021mappability].
 
 Scored against TaqMan RT-PCR values, the titration monotonicity built into the SEQC mixtures and microarray readings of the same RNA, the conservative RefSeq models beat the more comprehensive Ensembl release 100 at gene level [@chisanga2022annotationchoice]. The April 2015 RefSeq release then beat the August 2020 one in almost every comparison [@chisanga2022annotationchoice]. Those authors suspect reconstruction errors that arrived with short-read data, and report RefSeq's vertebrate mammalian transcript count rising from 3.6 million in March 2015 to 7.8 million in July 2020 [@chisanga2022annotationchoice]. Restricting the comparison to genes all three annotations contain leaves Ensembl and the 2020 RefSeq inseparable against the RT-PCR panel [@chisanga2022annotationchoice]. The microarray readings put Ensembl last in every comparison run. The release that won ships as the default of the toolkit the benchmark ran in, and swapping the STAR aligner in for that toolkit's own left it ahead of both the others [@chisanga2022annotationchoice]. No order between those two other annotations is stated under STAR, so the swap bears on the winner alone [@chisanga2022annotationchoice]. The aligner and the counter are that toolkit's too, and the reference entries for both carry two of the paper's three names [@chisanga2022annotationchoice].
 
@@ -1117,10 +1135,11 @@ could count as novel. GffCompare then scored the same assembly against the
 Ensembl release 105 that had guided it [@lee2024ccrcclongread]. It put 15,099
 models, 28.32 per cent, in its exact-intron-chain-match class, so the known
 fraction moves by eight percentage points with the classifier alone
-[@lee2024ccrcclongread]. The two shares are not taken over the same total.
-The first is stated out of 54,185, while the second count and its share imply a
-smaller one, so applying the second percentage to the first total returns a
-number the paper never prints. One
+[@lee2024ccrcclongread]. Only one of the two shares has its set size printed
+[@lee2024ccrcclongread]. The full splice matches are counted out of 54,185,
+while each GffCompare class carries a count and a percentage and no total of
+its own [@lee2024ccrcclongread]. No total is printed for the second share, so
+this chapter takes none over the first. One
 study publishes the spread between its own samples: a breast cancer resource
 scored 30 samples by SQANTI against GENCODE v30, and its novel share runs from
 17 to 55 per cent between them, averaging 37 per cent [@veiga2022breast].
@@ -1160,14 +1179,18 @@ and set them aside as low-confidence all the same
 Those authors name three reasons for reporting so many fewer novel isoforms
 than two earlier long-read surveys. They are the reference database each was
 scored against, the discovery tool, and depth with the strictness of the
-novelty rule [@aguzzoliheberle2024cortex]. The GTEx long-read survey of
+novelty rule [@aguzzoliheberle2024cortex]. The tool behind that survey's
+catalogue is named in its methods as bambu [@aguzzoliheberle2024cortex]. The GTEx long-read survey of
 @sec-gtex-long-read called novelty against annotations from 2016. The cortex
 authors state that roughly 50,000 new isoforms have been added since then
 [@aguzzoliheberle2024cortex].
 Re-running the GTEx data through their own tool and annotation raised the
 overlap between the two catalogues' discoveries by 33.8 per cent. That is a
 rise in overlap and not an overlap. Those authors read it as evidence that the
-discovery tool drives most of the disagreement [@aguzzoliheberle2024cortex].
+discovery tool drives most of the disagreement [@aguzzoliheberle2024cortex]. On
+that same line they grant that the annotations used and the read depth both
+changed how many new isoforms were called, and judge neither large enough to
+explain the gap [@aguzzoliheberle2024cortex].
 Down-sampling their own libraries to a fifth of the reads cut unfiltered
 discovery from 1,534 to 490. The reported count fell from 428 to 238
 [@aguzzoliheberle2024cortex].
@@ -1284,7 +1307,10 @@ effect size attached. Those authors report running three checks on it. They
 equalised read depth across samples, scored against RefSeq instead of GENCODE,
 and changed the filtering strategy [@clavellrevelles2025ancestry]. Five of the
 ten names on that cohort's author line are also on the author line of the
-GENCODE release paper of @sec-gencode [@clavellrevelles2025ancestry]. Taking
+GENCODE release paper of @sec-gencode [@clavellrevelles2025ancestry]. Three of
+the ten are also on the author line of the earlier GENCODE release report this
+chapter takes its biotype tables from, two printed identically and the third
+differing only in an accent [@frankish2023gencode]. Taking
 repeated names for the same people, as this book does, the rescoring against
 RefSeq was not run from outside that project.
 
@@ -1548,7 +1574,12 @@ ground truth. The eleven that could be sorted by structural category
 disagreed by about two orders of magnitude in isoform count
 [@su2024assessment]. The same PacBio reads from one mouse neural sample gave
 about 90,000, 13,000 and 16,000 transcripts under the TAPIS, IDP and ToFU
-pipelines [@tardaguila2018sqanti]. The filter that same paper goes on to
+pipelines [@tardaguila2018sqanti]. That group names the clustering step of one
+of the three, ToFU, as its own choice for curating a transcriptome
+[@tardaguila2018sqanti]. It ran its own raw mouse reads through the other two
+pipelines and scored what came back with its own quality-control tool
+[@tardaguila2018sqanti]. The three-way spread is therefore measured from inside
+one of the three. The filter that same paper goes on to
 build is @sec-filtering. How an isoform is called from reads is
 @sec-identification.
 
@@ -1575,7 +1606,10 @@ ones [@su2024assessment]. Of the outputs that did line up closely, those
 authors doubt whether the shared novel-in-catalog calls are real. Platforms
 disagree in much the same shape. Over seven human lines, long and short
 reads named the same major isoform for an average of 13,481 genes per line
-and a different one for 7,389 [@chen2025sgnexbenchmark]. Their abundance
+and a different one for 7,389 [@chen2025sgnexbenchmark]. That benchmark names
+one release throughout, Ensembl 91 on the GRCh38 assembly, which its methods
+give for the annotation and the genome sequence together
+[@chen2025sgnexbenchmark]. The two read types' abundance
 estimates agreed closely at genes with few annotated alternatives, and less
 closely as that number rose. At 13 discordant, highly expressed genes in one
 breast cancer line, digital PCR made the long-read-specific major isoform

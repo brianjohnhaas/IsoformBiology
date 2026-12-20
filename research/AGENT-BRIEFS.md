@@ -1492,6 +1492,25 @@ piped extract. State in the report which lines were read whole and which were
 read through a filter; the three passes that found this all disclosed it, and
 that disclosure is what let the error be caught.
 
+## A record the line-oriented grep cannot see, settled 2026-12-19
+
+`research/09-catalogs.yml` holds 512 records. A pass that enumerates records by
+matching `^- id:` finds 482, because in 30 of them `id` is not the first key.
+Measured book-wide the same day: 30 of 3,549 records, all of them in that one
+file. The ids are CAT-032, 039, 164, 178, 192, 196, 203, 207, 209, 210, 218,
+225 to 227, 230, 231, 244 to 247, 251, 253, 254, 258, 260, 263, 265, 273, 274
+and 360.
+
+**So any verdict of the form "a grep of all 497 claims returns none" is unsound
+by up to 6 per cent of that file**, and the register of owed records contains
+fifteen such verdicts for chapter 9 that a later pass showed to be false. Two
+causes compounded there: the stale count, and the enumeration method.
+
+**The rule.** Enumerate records with `yaml.safe_load`, never with a line
+pattern. A record is a mapping and its keys have no guaranteed order; nothing
+in `SCHEMA.md` promises `id` comes first, and `merge_blocks.py` preserves
+whatever order a block was written in.
+
 **And scope the pattern, not the needle.** A chapter 2 sponge grep used
 `sponge|Porifera|Sycon|Amphimedon` and missed *Oscarella carmela*, which is
 the two-haystack rule arriving in a new place: a pattern narrow enough to
