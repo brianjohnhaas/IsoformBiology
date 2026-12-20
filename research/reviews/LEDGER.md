@@ -27,22 +27,22 @@ excludes table rows by design.
 
 | Chapter | Words | Records | Leads | Sources cited | Abstract-only | Preprint | Uncited records | Close read |
 |---|---|---|---|---|---|---|---|---|
-| 01 foundations | 20,704 | 302 | 75 | 166 | 48 | 15 | 0 | 12-12 |
+| 01 foundations | 20,695 | 302 | 75 | 166 | 48 | 15 | 0 | 12-12 |
 | 02 animals | 16,237 | 225 | 64 | 114 | 42 | 5 | 0 | 12-18, first ever |
 | 03 plants, fungi, protists | 16,825 | 367 | 95 | 149 | 41 | 8 | 5 | 12-12 |
-| 04 technology arc | 11,208 | 253 | 61 | 125 | 81 | 1 | 0 | 12-12 |
+| 04 technology arc | 11,206 | 253 | 61 | 125 | 81 | 1 | 0 | 12-12 |
 | 05 long reads | 8,346 | 171 | 55 | 69 | 2 | 18 | 0 | 12-12 |
-| 06 cancer | 11,193 | 206 | 53 | 112 | 21 | 8 | 7 | 12-12 |
+| 06 cancer | 12,916 | 206 | 53 | 115 | 21 | 9 | 0 | 12-12, new section 12-19 unread |
 | 07 neuro and Mendelian | 18,854 | 391 | 107 | 150 | 27 | 20 | 2 | 12-19, merged chapter |
-| 08 single cells and space | 14,438 | 344 | 78 | 88 | 8 | 22 | 45 | 12-12 |
+| 08 single cells and space | 17,669 | 344 | 78 | 91 | 8 | 23 | 5 | 12-12, new section 12-19 unread |
 | 09 annotations and catalogues | 19,034 | 512 | 100 | 76 | 4 | 12 | 0 | 12-12 |
-| 10 variants and QTLs | 25,053 | 398 | 95 | 102 | 23 | 19 | 0 | 12-12 |
-| 11 transcript to protein | 26,462 | 365 | 71 | 78 | 23 | 13 | 3 | 12-12 |
+| 10 variants and QTLs | 25,052 | 398 | 95 | 102 | 23 | 19 | 0 | 12-12 |
+| 11 transcript to protein | 26,462 | 365 | 71 | 78 | 23 | 13 | 0 | 12-12 |
 | 12 proteoforms and drugs | 7,533 | 156 | 55 | 61 | 7 | 2 | 4 | 12-12 |
 | 13 accounting | 1,272 | — | — | 28 bibkeys in rows | — | — | — | 12-12, reconciled 12-19 |
 | 99 glossary | 2,141 | — | — | — | — | — | — | none |
 | index | 779 | — | — | — | — | — | — | — |
-| **total** | **199,300** | **3,690** | **909** | **1,252 distinct** | — | — | **66** | |
+| **total** | **204,254** | **3,690** | **909** | **1,252 distinct** | — | — | **16** | |
 
 The source columns are per chapter and double-count a source two chapters cite.
 `Abstract-only` counts a cited source with at least one record read from an
@@ -53,7 +53,7 @@ callout reasoned from one to the other and was false for five sources.
 
 ## What changed on 2026-12-19
 
-Twenty-five commits. The book went from about 188,000 words to 199,300 and from
+Thirty-two commits. The book went from about 188,000 words to 204,254 and from
 3,455 records to 3,690. Eleven chapters took work, nine of them from an agent
 holding that chapter alone.
 
@@ -81,6 +81,19 @@ records-against-sources review of the block found 41 sound and 21 carrying a
 defect, one of which inverted the authors' own account of why their library was
 small. No prose is written from any of it.
 
+**The two sections the evening's research earned.** The perturbation material
+was written into chapters 6 and 8 the same night the records were made and
+reviewed, 5,110 words in all. Neither section has had a reader other than its
+writer, which the ledger's close-read column now says.
+
+**A second wording path, measured and partly closed.** `check_prose_echo.py`
+compares a chapter's prose against the claims it was written from, which
+`check_overlap.py` never does. Book-wide: 5,808 runs of eight words or more,
+263 of them thirty words or longer. Of the 233 records behind the long runs,
+eleven also shared eight words with their own source line, and those eleven are
+repaired at both ends. The rest is the book repeating its own records, which is
+a quality matter and not a provenance one.
+
 **Three new tools.** `check_twin_records.py` is the thirteenth gate and holds
 the eleven deliberately duplicated records to their declared equality.
 `check_claim_source_echo.py` is a report, not a gate, and catches a claim
@@ -96,11 +109,11 @@ found this, and that checking is the most valuable thing the passes produced.
 
 ## Where the uncited records are
 
-`scripts/uncited_records.py` reports 66 records whose source no chapter cites,
-and 45 of them are the perturbation block in chapter 8. That run is correct and
-deliberate: the briefs require a records-against-sources review of a new block
-before a writer sees it, that review has happened, and the writing has not. The
-other 21 are scattered singletons across chapters 3, 6, 7, 11 and 12.
+`scripts/uncited_records.py` reports **16**, down from 66 earlier the same day.
+The 45 that were the perturbation block in chapter 8 are gone, because both
+perturbation sections were written: 3,336 words in chapter 8 citing all 41 of
+its records, and 1,774 in chapter 6 citing all 18. What remains is scattered
+singletons across chapters 3, 7, 8 and 12.
 
 ## Reviews on disk
 

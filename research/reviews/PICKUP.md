@@ -32,15 +32,18 @@ same treatment.
 
 ## Open, in order
 
-1. **Write the perturbation-screen material into the book.** 62 records, now 64,
-   sit in chapters 6, 8 and 11 with no sentence citing them, which is 45 of the
-   book's 66 uncited records. The records-against-sources review is done and is
-   at `research/reviews/ch08/perturb-records-review-2026-12-19.md`; 21 defects
-   were found and repaired. This is the one place where the book's material is
-   ready and the prose is not. The four designs must be kept apart: a gene
-   perturbed with isoforms sequenced, a promoter perturbed, genes perturbed with
-   splicing inferred and no isoform measured, and a splice site perturbed. The
-   topic prefixes now say which.
+1. **Read the two perturbation sections written on 2026-12-19.** Chapter 8's
+   "Perturbation screens, and what each one resolves", 3,336 words citing all 41
+   of its records, and chapter 6's "Perturbation screens that reach below the
+   gene", 1,774 words citing all 18. **Neither has had a reader other than its
+   writer.** This book's standing instruction is that prose about the standing
+   of evidence is its hardest prose and the writer is its worst reader, and both
+   sections are almost entirely that. Read the chapter 8 closing subsection and
+   chapter 6's knockout-arm subsection first; each carries corpus-scope
+   statements in the book's own voice that no record can check.
+
+   Five chapter 11 records, `PRO-432` to `PRO-436`, are still uncited. They are
+   the protein-interaction side of the same four papers.
 
 2. **The leads the perturbation pass filed.** One source names three earlier
    isoform-perturbation strategies with citations, dCas13d scanning of
