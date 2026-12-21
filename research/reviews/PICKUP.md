@@ -132,6 +132,41 @@ same treatment.
    draft comments, self-counts or records rather than in chapter prose. The two
    reviews are on disk at `research/reviews/ch07/`.
 
+9. **Ageing, which the book does not cover, and the author asked for on
+   2026-12-21.** To be taken up when the next writing pass starts, not before.
+
+   Measured that day across all 3,714 records with a pattern for ageing,
+   senescence, progeria, lifespan and post-mortem: **32 records match and
+   nearly all match incidentally**, post-mortem brain as the tissue a
+   measurement was taken in or senescence as an assay endpoint in two cancer
+   records. No chapter has a heading on ageing. One source has ageing as its
+   subject, `isaev2025aging`, three records, a preprint, and chapter 8 cites it
+   for where isoform variation sits rather than for ageing. `magadi2025rps24`
+   gives a microglial isoform rising from 22.7 to 29.5 per cent at three months
+   to 36.0 to 39.0 at twenty-four, in a mouse RiboTag reanalysis.
+   `aguzzoliheberle2024cortex` has aged cortex as its tissue, not its subject.
+
+   **Lamin A and progerin are absent from the whole repository.** Every `lamin`
+   match is the *Arabidopsis* gene `FLM` and the one `Hutchinson` is an author
+   surname on a titin reference. Nothing matches sarcopenia, replicative
+   senescence or senescence-associated splicing factors either. Progerin is
+   where to start: a silent mutation activating a cryptic splice site, the
+   isoform itself being the disease, and the same isoform reported at low level
+   in normally aged cells. It is a bounded story this book's evidence standard
+   can carry, and the chapter a reader would look in for it has no mention.
+
+   This needs a corpus search and a research pass before any prose. It is not a
+   rewrite of anything that exists.
+
+10. **Two primaries behind chapter 7's tau section are not held.** Hong et al
+    1998 and Stanford et al 2003 are the references the field cites for an
+    altered 3R:4R ratio being causal in either direction, and neither is in
+    `references.bib`. The section reaches that ground through
+    `@liu2008tauexon10` and correctly writes the claim as that review's
+    argument rather than as a measured result, so nothing is wrong as written.
+    Holding the primaries would let the sentence rest on the experiments
+    instead. Noticed 2026-12-21 from a passage the author brought in.
+
 ## Settled on 2026-12-19, no longer open
 
 - The eleven character-for-character duplicate records are a recorded decision,
