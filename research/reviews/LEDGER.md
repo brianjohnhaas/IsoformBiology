@@ -1,5 +1,9 @@
 # Book state, measured from the repo
 
+Chapter 11's row and the total row were remeasured 2026-12-21 by the same
+commands, after a pass added 24 records and one section to that chapter. Every
+other row still carries its 2026-12-19 measurement.
+
 Rebuilt 2026-12-19, late, from `scripts/wordcount.py chapters/*.qmd index.qmd`,
 a record count taken with `yaml.safe_load` over `research/*.yml`,
 `scripts/uncited_records.py`, the citation extractor inside
@@ -37,12 +41,12 @@ excludes table rows by design.
 | 08 single cells and space | 17,669 | 344 | 78 | 91 | 8 | 23 | 5 | 12-12, new section 12-19 unread |
 | 09 annotations and catalogues | 19,034 | 512 | 100 | 76 | 4 | 12 | 0 | 12-12 |
 | 10 variants and QTLs | 25,052 | 398 | 95 | 102 | 23 | 19 | 0 | 12-12 |
-| 11 transcript to protein | 26,462 | 365 | 71 | 78 | 23 | 13 | 0 | 12-12 |
+| 11 transcript to protein | 27,995 | 389 | 76 | 81 | 23 | 13 | 0 | 12-12, new section 12-21 unread |
 | 12 proteoforms and drugs | 7,533 | 156 | 55 | 61 | 7 | 2 | 4 | 12-12 |
 | 13 accounting | 1,272 | — | — | 28 bibkeys in rows | — | — | — | 12-12, reconciled 12-19 |
 | 99 glossary | 2,141 | — | — | — | — | — | — | none |
 | index | 779 | — | — | — | — | — | — | — |
-| **total** | **204,254** | **3,690** | **909** | **1,252 distinct** | — | — | **16** | |
+| **total** | **206,679** | **3,714** | **914** | **1,243 distinct** | — | — | **16** | |
 
 The source columns are per chapter and double-count a source two chapters cite.
 `Abstract-only` counts a cited source with at least one record read from an
@@ -50,6 +54,35 @@ abstract. `Preprint` counts a cited source with at least one record read in a
 preprint, which is **not** the same as a source with no journal version: see
 the comment in `check_own_counts.py`, which was written after a chapter 7
 callout reasoned from one to the other and was false for five sources.
+
+## What changed on 2026-12-21
+
+Two commits, `e719f03` and `666c05f`, both on `main` and neither pushed.
+Chapter 11 gained `PRO-437` to `PRO-460`, five leads and one section,
+`#sec-curated-list`, 1,597 words placed after `#sec-functional-evidence`. All
+24 records are cited. Three sources that the book held and cited nowhere are
+now cited: `rodriguez2020tissuespecific`, `pozo2021trifid` and
+`titus2021spliceform`. `bhuiyan2018fdsi` was already cited and its second table
+was not used; it is now, including the 23 human gene names.
+
+All 13 gates pass. `uncited_records.py` still reports 16 and chapter 11 is
+clean within it.
+
+**The distinct-source total does not reconcile with the 2026-12-19 figure and
+is left unreconciled.** Recounting today with `check_own_counts.py`'s own
+extractor over `chapters/*.qmd` and `index.qmd` gives 1,243, where this file
+recorded 1,252 two days ago, and three sources have been added since. The
+direction is wrong for an addition, so one of the two measurements used a
+different set and nobody has found which. The per-chapter source columns above
+are unaffected: each was taken with that same extractor on its own chapter.
+
+**A truncated read reached a committed claim, and was caught in the second
+commit.** `PRO-448` was written from a 1,143-character source line displayed
+through a 900-character window, and the cut clause was the one naming the
+classifier's evolutionary features. Nine further defects of that family were
+fixed with it. The pass's own review is at
+`research/reviews/ch11/as-function-reviews-2026-12-21.md`, with every finding
+marked FIXED, OPEN or REFUSED and the truncation disclosed.
 
 ## What changed on 2026-12-19
 
