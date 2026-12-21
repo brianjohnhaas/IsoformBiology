@@ -1,0 +1,749 @@
+claims:
+- id: PRO-437
+  claim: The protein-level set behind this analysis was assembled from peptides rather than from annotation.
+    Each side of a junction had to be seen in at least three separate experiments, which left 255 splice
+    events drawn from 217 genes, the set those authors label ASE255.
+  topic: how much of the isoform set has functional evidence - the protein-level denominator
+  source:
+    doc_id: PMC7561204
+    title: An analysis of tissue-specific alternative splicing at the protein level
+    authors: Rodriguez, J. M.; Pozo, F.; di Domenico, T.; Vazquez, J.; Tress, M. L.
+    journal: PLoS Computational Biology
+    year: 2020
+    doi: 10.1371/journal.pcbi.1008287
+    bibkey: rodriguez2020tissuespecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L21
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7561204#L21
+    quote: we were able to define a set of 255 alternative splicing events that came from 217 genes
+  confidence: high
+  note: 'tier: definition of the analysed set from peptide evidence, with a stated support floor. The
+    support unit is the PED, a peptide seen in a different experiment, and the floor is three PEDs on
+    each side of the event, so a gene absent from this set may be absent for want of peptide coverage
+    rather than for want of an isoform; PRO-446 carries that limit in the authors'' own terms. The main
+    and alternative sides of each event are assigned by which side carries more support, not by annotation.
+    This is the denominator for PRO-438 to PRO-442, and no figure from those records may be read against
+    any other denominator. Every line this record rests on was dumped whole to a file in this pass''s
+    own scratch directory and read from that file, never from grep output or a terminal.'
+- id: PRO-438
+  claim: Of those 255 events, 95 carried evidence of tissue or group-specific expression at the protein
+    level, which that paper gives as 37.3 per cent. Taken separately, 51 events differed significantly
+    within at least one of 30 single tissues, 87 differed between tissue groups, and 43 of them did both.
+  topic: how much of the isoform set has functional evidence - tissue specificity at the protein level
+  source:
+    doc_id: PMC7561204
+    title: An analysis of tissue-specific alternative splicing at the protein level
+    authors: Rodriguez, J. M.; Pozo, F.; di Domenico, T.; Vazquez, J.; Tress, M. L.
+    journal: PLoS Computational Biology
+    year: 2020
+    doi: 10.1371/journal.pcbi.1008287
+    bibkey: rodriguez2020tissuespecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L23
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7561204#L23
+    quote: In total 95 of the 255 events had evidence for either tissue or group-specific splicing (37.3%)
+  confidence: high
+  note: 'tier: statistical comparison of peptide counts between tissues, within one proteomics dataset.
+    The 51 and the 87 are not parts of the 95 in any simple way, since 43 events appear in both, and the
+    line states that; a chapter sentence must not add or subtract them. The denominator is the 255 events
+    of PRO-437 and not the human gene set. The comparison is of peptide distributions between the two
+    sides of an event and against the rest of the protein, so the quantity is a difference in detection
+    between tissues. Disclosed: this note shares a six-word span with the cited line in naming those two
+    sides, which is the paper''s own vocabulary for them. Every line this record rests on was dumped whole
+    to a file in this pass''s own scratch directory and read from that file, never from grep output or
+    a terminal.'
+- id: PRO-439
+  claim: The tissue specificity concentrated in nervous tissue. More than half of the 87 events with significant
+    group-level differences were specific to the nervous group, which that analysis composed of frontal
+    cortex, fetal brain, spinal cord and retina, and frontal cortex alone carried 17 tissue-specific events,
+    more than any other single tissue.
+  topic: how much of the isoform set has functional evidence - where protein-level tissue specificity
+    sits
+  source:
+    doc_id: PMC7561204
+    title: An analysis of tissue-specific alternative splicing at the protein level
+    authors: Rodriguez, J. M.; Pozo, F.; di Domenico, T.; Vazquez, J.; Tress, M. L.
+    journal: PLoS Computational Biology
+    year: 2020
+    doi: 10.1371/journal.pcbi.1008287
+    bibkey: rodriguez2020tissuespecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L24
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7561204#L24
+    quote: more than 50% of the 87 events that had significant differences in group-specific splicing
+      were group-specific in nervous tissues
+  confidence: high
+  note: 'tier: statistical comparison of peptide counts between tissues and tissue groups. The 17 is a
+    count of events in one tissue and the more-than-half is a share of the 87 group-level events of PRO-438,
+    so the two figures have different denominators and the claim names each. Fetal and adult heart are
+    given on the same line as the next most numerous single tissues, at more than ten events each, and
+    that figure is not restated here. The line cites a supplementary figure for the frontal cortex count,
+    so the count is taken from the body sentence rather than from the figure it points at. Disclosed:
+    the four tissue names in this claim run to a six-word span of the cited line, which check_claim_source_echo.py
+    reports at that threshold. The names of four tissues in a fixed order have no synonym, so the span
+    stays. Every line this record rests on was dumped whole to a file in this pass''s own scratch directory
+    and read from that file, never from grep output or a terminal.'
+- id: PRO-440
+  claim: 'Set against the whole gene set, human alternative exons are mostly recent: that analysis puts
+    76 per cent of them in the primate clade, arriving over the last 90 million years, and only 5.7 per
+    cent older than 400 million years. The exons were taken from APPRIS annotations with a floor of 42
+    bases, and those authors present the dating as an approximation good for relative proportions rather
+    than as a measurement.'
+  topic: age of alternative exons against age of protein-detected splice events
+  source:
+    doc_id: PMC7561204
+    title: An analysis of tissue-specific alternative splicing at the protein level
+    authors: Rodriguez, J. M.; Pozo, F.; di Domenico, T.; Vazquez, J.; Tress, M. L.
+    journal: PLoS Computational Biology
+    year: 2020
+    doi: 10.1371/journal.pcbi.1008287
+    bibkey: rodriguez2020tissuespecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L37
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7561204#L37
+    quote: 76% of alternative exons in the human genome appeared in the primate clade, within the last
+      90 million years
+  confidence: high
+  note: 'tier: automated dating of annotated exons, described by its own authors as an approximation.
+    The method words matter and are in the claim: the exon set is APPRIS-annotated, a 42-base minimum
+    length was applied, and the age estimate is called an approximation on the same line. The 76 and the
+    5.7 do not sum with anything in PRO-441 or PRO-442, because this record counts annotated exons across
+    the genome while those count splice events detected in proteomics, which is the contrast the paper
+    is drawing. The abstract puts the same figure as three in four. Every line this record rests on was
+    dumped whole to a file in this pass''s own scratch directory and read from that file, never from grep
+    output or a terminal.'
+- id: PRO-441
+  claim: The events visible in the proteomics data run the other way. Over half of the ASE255 set is older
+    than 400 million years, and just 7.8 per cent of it derives from the primate clade.
+  topic: age of alternative exons against age of protein-detected splice events
+  source:
+    doc_id: PMC7561204
+    title: An analysis of tissue-specific alternative splicing at the protein level
+    authors: Rodriguez, J. M.; Pozo, F.; di Domenico, T.; Vazquez, J.; Tress, M. L.
+    journal: PLoS Computational Biology
+    year: 2020
+    doi: 10.1371/journal.pcbi.1008287
+    bibkey: rodriguez2020tissuespecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L39
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7561204#L39
+    quote: more than half of the alternative events in the ASE255 set evolved more than 400 million years
+      ago and only 7.8%
+  confidence: high
+  note: 'tier: dating of a peptide-defined event set by the same automated procedure as PRO-440. Those
+    authors state on the same line that two of their earlier papers found detection in proteomics to favour
+    ancient gene families and to be thin for coding genes of primate origin, and they present the conservation
+    of this set as unsurprising in that light. So the age difference between this record and PRO-440 is
+    partly a property of what proteomics detects, which is those authors'' own reading and is why no sentence
+    may turn this contrast into a statement about which exons matter. Every line this record rests on
+    was dumped whole to a file in this pass''s own scratch directory and read from that file, never from
+    grep output or a terminal.'
+- id: PRO-442
+  claim: 'Narrowing to the events that showed tissue specificity at the protein level sharpens the contrast:
+    73.7 per cent of them are older than 400 million years, and those authors report no protein-level
+    evidence whatever for tissue-specific splicing of any primate-derived event.'
+  topic: age of alternative exons against age of protein-detected splice events
+  source:
+    doc_id: PMC7561204
+    title: An analysis of tissue-specific alternative splicing at the protein level
+    authors: Rodriguez, J. M.; Pozo, F.; di Domenico, T.; Vazquez, J.; Tress, M. L.
+    journal: PLoS Computational Biology
+    year: 2020
+    doi: 10.1371/journal.pcbi.1008287
+    bibkey: rodriguez2020tissuespecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L40
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7561204#L40
+    quote: Almost three quarters (73.7%) of events with evidence of tissue specificity at the proteomics
+      level evolved more than 400 million years ago
+  confidence: high
+  note: 'tier: dating of the tissue-specific subset by the same automated procedure as PRO-440. The denominator
+    is the 95 tissue or group-specific events of PRO-438 and not the 255. The absence clause is the authors''
+    own and is scoped to their own data, to protein-level evidence, and to this event set; it is not a
+    statement that no primate-derived event is tissue-specific, and a chapter sentence must carry the
+    scope. Both figures in this record cite a figure for support, and both are stated in the body sentence
+    quoted here rather than in that figure''s legend. Every line this record rests on was dumped whole
+    to a file in this pass''s own scratch directory and read from that file, never from grep output or
+    a terminal.'
+- id: PRO-443
+  claim: Those authors draw the limit themselves. Because the events they detect differ so sharply in
+    age from the alternative exons of the gene set at large, they state that their findings do not carry
+    over to the genome as a whole, and they argue further that tissue-specific splicing is improbable
+    as a source of important differences between species.
+  topic: what the protein-level tissue-specificity result does not license
+  source:
+    doc_id: PMC7561204
+    title: An analysis of tissue-specific alternative splicing at the protein level
+    authors: Rodriguez, J. M.; Pozo, F.; di Domenico, T.; Vazquez, J.; Tress, M. L.
+    journal: PLoS Computational Biology
+    year: 2020
+    doi: 10.1371/journal.pcbi.1008287
+    bibkey: rodriguez2020tissuespecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L74
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7561204#L74
+    quote: our results cannot be extrapolated to the whole genome
+  confidence: high
+  note: 'tier: the authors'' own statement of the scope of their result, plus an inference they draw from
+    it. The two halves are of different strengths and the claim separates them: the non-extrapolation
+    is a limit on their own data, while the conclusion about species-specific differences is an argument
+    from an absence of detection and is marked as theirs. The same line also suggests primate-derived
+    events may have low-amplitude tissue differences if any, which is a further step and is not in this
+    claim. Any chapter sentence setting PRO-440 beside PRO-442 owes this record its scope clause. Every
+    line this record rests on was dumped whole to a file in this pass''s own scratch directory and read
+    from that file, never from grep output or a terminal.'
+- id: PRO-444
+  claim: The genes behind those events are cytoskeletal. All ten of the highest-scoring gene ontology
+    terms over the 217 genes were cytoskeleton-related, 111 of the 217 carried a cytoskeleton term, and
+    an event in a cytoskeleton gene was significantly more likely to be tissue-specific than an event
+    elsewhere, at a Fisher exact test value of 0.0004.
+  topic: what the protein-detected splice events are genes for
+  source:
+    doc_id: PMC7561204
+    title: An analysis of tissue-specific alternative splicing at the protein level
+    authors: Rodriguez, J. M.; Pozo, F.; di Domenico, T.; Vazquez, J.; Tress, M. L.
+    journal: PLoS Computational Biology
+    year: 2020
+    doi: 10.1371/journal.pcbi.1008287
+    bibkey: rodriguez2020tissuespecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L44
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7561204#L44
+    quote: A total of 111 of the 217 ASE255 genes were labelled with terms related to the cytoskeleton
+  confidence: high
+  note: 'tier: gene ontology enrichment over a peptide-defined gene set, with one Fisher test. Those authors
+    give a reason for the enrichment on the line before: proteomics analyses are themselves enriched in
+    abundant proteins, including actin cytoskeleton proteins, and depleted in integral membrane proteins,
+    so the term enrichment is partly a property of the assay. Kind 2, a rule for the prose: no sentence
+    may read this as cytoskeletal genes being the genes that use alternative splicing functionally. A
+    further figure on the same line, that 82.1 per cent of tissue-specific events in cytoskeleton genes
+    predate or fall within the vertebrate clade, rests on a supplementary figure and is not recorded.
+    Every line this record rests on was dumped whole to a file in this pass''s own scratch directory and
+    read from that file, never from grep output or a terminal.'
+- id: PRO-445
+  claim: The two best-supported tissue groups split by function as well as by tissue. At the protein level,
+    group-restricted events numbered 43 from 37 genes in nervous tissues and 24 from 18 genes in muscle,
+    with the nervous set enriched for adhesion and cell-communication terms and the muscle set for terms
+    of muscle structure, and actin filament binding was the only term the two top-ten lists had in common.
+  topic: what the protein-detected splice events are genes for
+  source:
+    doc_id: PMC7561204
+    title: An analysis of tissue-specific alternative splicing at the protein level
+    authors: Rodriguez, J. M.; Pozo, F.; di Domenico, T.; Vazquez, J.; Tress, M. L.
+    journal: PLoS Computational Biology
+    year: 2020
+    doi: 10.1371/journal.pcbi.1008287
+    bibkey: rodriguez2020tissuespecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L45,L46
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7561204#L45,L46
+    quote: There was one term in common in the top 10 significantly enriched GO terms, actin filament
+      binding
+  confidence: high
+  note: 'tier: gene ontology enrichment over two subsets of a peptide-defined gene set. The event and
+    gene counts are on L45 and the terms on L46. Both subsets are drawn from the 95 group-specific events
+    of PRO-438, so the 43 and the 24 are parts of that set and not of the 255. Enrichment q-values for
+    the individual terms are on L46 and are not restated, because the claim names which terms were enriched
+    rather than how strongly. The paper points at a supplementary table for the full term lists and that
+    table is not read here. Every line this record rests on was dumped whole to a file in this pass''s
+    own scratch directory and read from that file, never from grep output or a terminal.'
+- id: PRO-446
+  claim: Those authors state what their design cannot show. Because three experiment-level peptides were
+    required on each side of an event, the analysis cannot demonstrate of any event that it is not tissue-specific,
+    and events in six named genes that looked tissue-specific at the protein level were left out because
+    one side of each carried only two such peptides.
+  topic: what the protein-level tissue-specificity result does not license
+  source:
+    doc_id: PMC7561204
+    title: An analysis of tissue-specific alternative splicing at the protein level
+    authors: Rodriguez, J. M.; Pozo, F.; di Domenico, T.; Vazquez, J.; Tress, M. L.
+    journal: PLoS Computational Biology
+    year: 2020
+    doi: 10.1371/journal.pcbi.1008287
+    bibkey: rodriguez2020tissuespecific
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L70
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC7561204#L70
+    quote: we cannot demonstrate that any splice event is not tissue or tissue group specific
+  confidence: high
+  note: 'tier: the authors'' own statement of a detection limit, with a worked count of what it excluded.
+    This is the record that stops any complement of PRO-438 being read as events shown not to be tissue-specific.
+    The same line gives two further genes whose brain enrichment at the transcript level did not reach
+    significance at the protein level for want of coverage, and dates all eight of the excluded events
+    to at least the divergence of fish; the eight is not in this claim because it mixes the six and the
+    two. Every line this record rests on was dumped whole to a file in this pass''s own scratch directory
+    and read from that file, never from grep output or a terminal.'
+- id: PRO-447
+  claim: Training a classifier of isoform importance ran into an absence of ground truth at both ends.
+    Those authors report that relatively few alternative isoforms have a known cellular function to learn
+    from, and that the negative side is harder still, since no isoform is known to be non-functional and
+    demonstrating that one does nothing at all in the cell is close to impossible. Their answer was to
+    let proteomics evidence define both sides of the training set instead of drawing the positive side
+    from curated papers.
+  topic: predicting isoform importance - what the training set could be made of
+  source:
+    doc_id: PMC8140736
+    title: Assessing the functional relevance of splice isoforms
+    authors: Pozo, F.; Martinez-Gomez, L.; Walsh, T. A.; Rodriguez, J. M.; Di Domenico, T.; Abascal, F.;
+      Vazquez, J.; Tress, M. L.
+    journal: NAR Genomics and Bioinformatics
+    year: 2021
+    doi: 10.1093/nargab/lqab044
+    bibkey: pozo2021trifid
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L30,L31
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8140736#L30,L31
+    quote: The solution to the problem was to use proteomics evidence to seed both the positive and negative
+      sets
+  confidence: high
+  note: 'tier: the authors'' own account of why their training sets are what they are. This is the statement
+    that fixes what the whole method measures: peptide detection stands in for functional importance throughout,
+    so every downstream figure in PRO-449 to PRO-452 is a figure about a proxy. PRO-453 carries the exception
+    those authors themselves name to that proxy. The line also states that a positive set by manual curation
+    of papers would have been possible and that the matching negative set does not exist, which is the
+    same gap the curation behind PRO-151 and PRO-152 measures from the other side. Every line this record
+    rests on was dumped whole to a file in this pass''s own scratch directory and read from that file,
+    never from grep output or a terminal.'
+- id: PRO-448
+  claim: 'That classifier takes 45 features in five categories, one of which is evolution, and two of
+    its features measure conservation directly: a comparative-genomics coding score, and a variant of
+    the APPRIS CORSAIR module that dates an isoform by how far out a gapless orthologue can still be found.'
+  topic: predicting isoform importance - what the classifier reads
+  source:
+    doc_id: PMC8140736
+    title: Assessing the functional relevance of splice isoforms
+    authors: Pozo, F.; Martinez-Gomez, L.; Walsh, T. A.; Rodriguez, J. M.; Di Domenico, T.; Abascal, F.;
+      Vazquez, J.; Tress, M. L.
+    journal: NAR Genomics and Bioinformatics
+    year: 2021
+    doi: 10.1093/nargab/lqab044
+    bibkey: pozo2021trifid
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L62,L65
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8140736#L62,L65
+    quote: we collected 45 predictive features for both canonical (APPRIS principal) and alternative splice
+      isoforms
+  confidence: high
+  note: 'tier: description of a predictor''s inputs, read from its methods. The two conservation features
+    are named on L62 and the 45 features and five categories on L65. This record exists so that the chapter
+    can say in its own voice what no line of the paper says: cross-species conservation is among the inputs
+    to the score and is also offered as evidence that the score finds functional isoforms. That step is
+    kind 3, this project''s judgement, so the book must own it or stay silent, and it must not be written
+    behind a citation to this paper. The selection test of PRO-449 to PRO-451 uses human population variation
+    instead, which is not among the features. Every line this record rests on was dumped whole to a file
+    in this pass''s own scratch directory and read from that file, never from grep output or a terminal.'
+- id: PRO-449
+  claim: The selection test compares allele-frequency classes rather than species. Exons were binned in
+    five score intervals, and in each bin the non-synonymous to synonymous variant ratio was taken separately
+    for common and for rare alleles, on the phase 3 variants of 2,504 people from the 1000 Genomes Project,
+    with common alleles set at frequencies above 0.005. An exon under selective pressure should show the
+    lower ratio for the common alleles.
+  topic: predicting isoform importance - how selection was tested
+  source:
+    doc_id: PMC8140736
+    title: Assessing the functional relevance of splice isoforms
+    authors: Pozo, F.; Martinez-Gomez, L.; Walsh, T. A.; Rodriguez, J. M.; Di Domenico, T.; Abascal, F.;
+      Vazquez, J.; Tress, M. L.
+    journal: NAR Genomics and Bioinformatics
+    year: 2021
+    doi: 10.1093/nargab/lqab044
+    bibkey: pozo2021trifid
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L77,L78,L121
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8140736#L77,L78,L121
+    quote: Exons under selective pressure should have non-synonymous to synonymous ratios that are significantly
+      lower for common allele frequencies than for rare allele frequencies
+  confidence: high
+  note: 'tier: description of a population-genetic test, read from its methods and its results text. The
+    cohort and the remapping are on L77, the allele-frequency threshold and the principal-against-alternative
+    split of exons on L78, and the test logic on L121. The expectation in the last sentence is the authors''
+    stated reasoning rather than a result. L78 also puts principal exons at about 90 per cent of all exons,
+    which is not in this claim. The classifier''s own features are in PRO-448 and do not include this
+    variation data. Every line this record rests on was dumped whole to a file in this pass''s own scratch
+    directory and read from that file, never from grep output or a terminal.'
+- id: PRO-450
+  claim: Among exons of alternative transcripts the ratio fell significantly for common alleles against
+    rare ones only in the two highest score bands, from 0.6 to 0.8 and above 0.8. Those authors read that
+    as a sizeable part of the alternative transcripts scoring above 0.6 being under selective pressure,
+    which is weaker than saying that all of them are.
+  topic: predicting isoform importance - what selection says about high-scoring isoforms
+  source:
+    doc_id: PMC8140736
+    title: Assessing the functional relevance of splice isoforms
+    authors: Pozo, F.; Martinez-Gomez, L.; Walsh, T. A.; Rodriguez, J. M.; Di Domenico, T.; Abascal, F.;
+      Vazquez, J.; Tress, M. L.
+    journal: NAR Genomics and Bioinformatics
+    year: 2021
+    doi: 10.1093/nargab/lqab044
+    bibkey: pozo2021trifid
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L124
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8140736#L124
+    quote: non-synonymous to synonymous ratios are significantly lower for common alleles than for rare
+      alleles at normalized TRIFID scores of 0.6
+  confidence: high
+  note: 'tier: population-genetic test on one bin of a score, with the authors'' own hedge recorded. The
+    hedge is load-bearing and is in the claim: the line says at least a considerable fraction, not all.
+    The same line states that alternative exons are comparatively few, that common variants per bin are
+    correspondingly few, and that the confidence intervals are therefore wider, so the positive result
+    rests on the sparser half of the data while the negative result of PRO-451 rests on the denser half.
+    The paper''s own abstract states this conclusion without the hedge, which PRO-451 records. Every line
+    this record rests on was dumped whole to a file in this pass''s own scratch directory and read from
+    that file, never from grep output or a terminal.'
+- id: PRO-451
+  claim: Below a normalised score of 0.6 no such difference appeared, in a category those authors note
+    has more instances and therefore more statistical power, and they conclude that most such exons show
+    no sign of selective pressure. The isoforms translated from them are almost 85 per cent of every alternative
+    isoform.
+  topic: predicting isoform importance - what selection says about low-scoring isoforms
+  source:
+    doc_id: PMC8140736
+    title: Assessing the functional relevance of splice isoforms
+    authors: Pozo, F.; Martinez-Gomez, L.; Walsh, T. A.; Rodriguez, J. M.; Di Domenico, T.; Abascal, F.;
+      Vazquez, J.; Tress, M. L.
+    journal: NAR Genomics and Bioinformatics
+    year: 2021
+    doi: 10.1093/nargab/lqab044
+    bibkey: pozo2021trifid
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L125
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8140736#L125
+    quote: Isoforms translated from these lowest scoring exons make up almost 85% of all alternative isoforms
+  confidence: high
+  note: 'tier: population-genetic test on the remaining bins of a score, reported as a null. The abstract
+    of this paper, at L12, states the pair of results flatly, that exons coding for functionally important
+    isoforms are under purifying selection while exons from low-scoring transcripts largely appear to
+    be evolving neutrally. The body is more careful on both sides: PRO-450 carries the authors'' hedge
+    on the positive side, and this line says most of these exons rather than all of them. A chapter sentence
+    should follow the body. The 85 per cent is a share of alternative isoforms, not of transcripts and
+    not of genes. Every line this record rests on was dumped whole to a file in this pass''s own scratch
+    directory and read from that file, never from grep output or a terminal.'
+- id: PRO-452
+  claim: Taking 0.6 as the cut, those authors put 15.6 per cent of GENCODE's annotated alternative isoforms
+    above it.
+  topic: predicting isoform importance - how many isoforms score as important
+  source:
+    doc_id: PMC8140736
+    title: Assessing the functional relevance of splice isoforms
+    authors: Pozo, F.; Martinez-Gomez, L.; Walsh, T. A.; Rodriguez, J. M.; Di Domenico, T.; Abascal, F.;
+      Vazquez, J.; Tress, M. L.
+    journal: NAR Genomics and Bioinformatics
+    year: 2021
+    doi: 10.1093/nargab/lqab044
+    bibkey: pozo2021trifid
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L132
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8140736#L132
+    quote: 15.6% of alternative isoforms in the GENCODE human gene set have a normalized TRIFID score
+      greater than 0.6
+  confidence: high
+  note: 'tier: a count over an annotation release under a score threshold. The denominator is alternative
+    isoforms of the GENCODE human gene set, which the methods at L75 put at 38,040 non-redundant alternative
+    isoforms after filtering; that figure is not in this claim because the line carrying the 15.6 per
+    cent does not state which set it divided by. The threshold is the same 0.6 as PRO-450 and PRO-451,
+    so this is the share of alternative isoforms on the side where the selection signal was found, and
+    not a share shown to be functional. Every line this record rests on was dumped whole to a file in
+    this pass''s own scratch directory and read from that file, never from grep output or a terminal.'
+- id: PRO-453
+  claim: Those authors name their own exception to the reasoning that a detected peptide implies importance.
+    They report having shown that exons derived from SINE Alu insertions do appear in proteomics experiments,
+    while nothing suggests those insertions have any role in the cell.
+  topic: predicting isoform importance - the authors' own exception to the peptide proxy
+  source:
+    doc_id: PMC8140736
+    title: Assessing the functional relevance of splice isoforms
+    authors: Pozo, F.; Martinez-Gomez, L.; Walsh, T. A.; Rodriguez, J. M.; Di Domenico, T.; Abascal, F.;
+      Vazquez, J.; Tress, M. L.
+    journal: NAR Genomics and Bioinformatics
+    year: 2021
+    doi: 10.1093/nargab/lqab044
+    bibkey: pozo2021trifid
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L32
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8140736#L32
+    quote: SINE Alu exons are detected in proteomics experiments, but there is no evidence to suggest
+      that these SINE Alu insertions have any functional role
+  confidence: high
+  note: 'tier: the authors'' statement of a counter-example to their own proxy, citing their own earlier
+    work. The claim says they report having shown it, because the line attributes it to a reference rather
+    than to this paper''s own results, and this pass did not open that reference. The rest of the line
+    sets out the chain the proxy rests on, four steps each carried by a reference to earlier work rather
+    than by this paper: where principal isoforms sit in the peptide evidence, what selection acts on them,
+    how rarely alternative exons are seen at all, and what selection does not do to those. None of the
+    four is recorded here as this paper''s finding. Every line this record rests on was dumped whole to
+    a file in this pass''s own scratch directory and read from that file, never from grep output or a
+    terminal.'
+- id: PRO-454
+  claim: One document carries both sides of the relation between this book's protein-level sceptical sources.
+    The eight names on the byline of the 2021 classifier paper include all five printed on its own reference
+    entry for the 2020 protein-level tissue-specificity analysis, and the same reference list prints the
+    six-name 2015 dominant-isoform survey and the three-name 2017 review, with the surname Tress standing
+    in all four lists.
+  topic: whose the protein-level sceptical case is
+  source:
+    doc_id: PMC8140736
+    title: Assessing the functional relevance of splice isoforms
+    authors: Pozo, F.; Martinez-Gomez, L.; Walsh, T. A.; Rodriguez, J. M.; Di Domenico, T.; Abascal, F.;
+      Vazquez, J.; Tress, M. L.
+    journal: NAR Genomics and Bioinformatics
+    year: 2021
+    doi: 10.1093/nargab/lqab044
+    bibkey: pozo2021trifid
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L3,L163,L167,L170
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8140736#L3,L163,L167,L170
+    quote: Rodriguez J.M. , Pozo F. , di Domenico T. , Vazquez J. , Tress M.L.
+  confidence: high
+  note: 'tier: one document printing its own byline beside its own reference entries for three others.
+    This is the strongest form the project''s byline ruling allows, because a single source establishes
+    the whole relation and no cross-document name matching is needed. Matching is by surname and initials:
+    Rodriguez J.M., Pozo F., di Domenico T., Vazquez J. and Tress M.L. on L170 against Jose Manuel Rodriguez,
+    Fernando Pozo, Tomas Di Domenico, Jesus Vazquez and Michael L Tress in the eight-name byline at L3.
+    Treating a shared surname and initials as the same person is this project''s reading and not the document''s.
+    The 2015 survey is at L163 and the 2017 review at L167, and those two are the sources chapter 11 already
+    weighs at sec-sceptical-pole, where Tress is the surname spanning them. The consequence is narrow:
+    these sources are one line of work and should be weighed once. Disclosed: this note reproduces runs
+    of the reference entry it reads, because the finding is the names themselves and a byline cannot be
+    paraphrased. Every line this record rests on was dumped whole to a file in this pass''s own scratch
+    directory and read from that file, never from grep output or a terminal.'
+- id: PRO-455
+  claim: 'That curation prints its 23 human genes by name: AR, BCAR1, BDNF, BIRC5, BOK, CD44, CFLAR, CSPP1,
+    DPF3, EIF4G1, EIF4G2, HBS1L, KLF6, MADD, MST1R, PML, PGAM5, PRMT5, STIM2, SUN1, TICAM1, TICAM2 and
+    TP63, each with a row of its own in that paper''s second table.'
+  topic: how much of the isoform set has functional evidence - which genes they are
+  source:
+    doc_id: PMC6114036
+    title: Systematic evaluation of isoform function in literature reports of alternative splicing
+    authors: Bhuiyan, S. A.; Ly, S.; Phan, M.; Huntington, B.; Hogan, E.; Liu, C. C.; Liu, J.; Pavlidis,
+      P.
+    journal: BMC Genomics
+    year: 2018
+    doi: 10.1186/s12864-018-5013-2
+    bibkey: bhuiyan2018fdsi
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L36,L39-L51
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6114036#L36,L39-L51
+    quote: '| AR | 3 | 9 | 31 | Yes | NA | BCAR1'
+  confidence: high
+  note: 'tier: the named output of a literature curation against a stated standard of evidence. The 23
+    is on L36, the section heading, and the names are in the table rows at L40 to L51, which are body
+    text in this corpus and pipe-delimited; the column names are on the header row at L39, cited here
+    with the rows. The table''s own title at L38 is a caption and is not an anchor for this record, as
+    research/SCHEMA.md forbids building a claim on one. The gene names were counted from the dumped rows
+    by script and come to 23, which matches the heading. Two genes stand in a column pair on each row
+    and the last row carries one gene, which is why 12 rows hold 23 names. The standard itself is PRO-407,
+    the 4 per cent and the 23 against 555 are PRO-151, and neither is restated here. The mouse side of
+    the same table runs to L61, not L60, and holds 20 names. Shares L39 to L51 with PRO-456, which quotes
+    the header row while this record quotes the first data row, so the two spans do not overlap. Every
+    line this record rests on was dumped whole to a file in this pass''s own scratch directory and read
+    from that file, never from grep output or a terminal.'
+- id: PRO-456
+  claim: That table also records, gene by gene, whether the curators could link a gene's functionally
+    distinct isoforms back to Ensembl. Counting the rows gives yes for 13 of the human genes and no for
+    the other 10, a split this book took from the column rather than from any sentence of the paper.
+  topic: linking function to annotated isoforms
+  source:
+    doc_id: PMC6114036
+    title: Systematic evaluation of isoform function in literature reports of alternative splicing
+    authors: Bhuiyan, S. A.; Ly, S.; Phan, M.; Huntington, B.; Hogan, E.; Liu, C. C.; Liu, J.; Pavlidis,
+      P.
+    journal: BMC Genomics
+    year: 2018
+    doi: 10.1186/s12864-018-5013-2
+    bibkey: bhuiyan2018fdsi
+    metadata_source: crossref
+  evidence:
+    text_access: full_text
+    lines: L39-L51
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC6114036#L39-L51
+    quote: '| Gene | Number of FDSIs | Number of Ensembl Transcripts | Number of Studies | Mappable to
+      Ensembl?'
+  confidence: high
+  note: 'tier: a count taken from a table''s own column. The 13 and the 10 are this book''s arithmetic
+    over the rows and appear on no line, so check_claim_digits.py will report them as absent from the
+    cited lines; that flag is correct and expected, and the claim says where the figures come from, which
+    is the answer that script''s own header prescribes. They were counted by script from the dumped rows,
+    not by eye. The column''s meaning is given in the table footnote at L62, as genes where all of a gene''s
+    functionally distinct isoforms were successfully linked to Ensembl; that footnote is not an anchor
+    here and the claim therefore says only what the column is headed. Kind 3, this project''s judgement:
+    the yes rows come to 13 human and 11 mouse, 24 in all, while PRO-156 records the paper''s own figure
+    of 25 of 43 cases linked, and the paper does not say whether a case is a gene or an isoform, so the
+    two cannot be set side by side and no chapter sentence may do it. Shares L39 to L51 with PRO-455,
+    which quotes the first data row while this record quotes the header row, so the two spans do not overlap.
+    Every line this record rests on was dumped whole to a file in this pass''s own scratch directory and
+    read from that file, never from grep output or a terminal.'
+- id: PRO-457
+  claim: A 2021 review devoted to spliceform-specific function sets the volume of transcriptomic evidence
+    against what it calls a relative paucity of examples in which two spliceforms of one gene have been
+    shown to do different things. It attributes the shortage partly to how hard it remains, even with
+    current tools, to tell the functions of two spliceforms apart, and calls for spliceform-specific mutants
+    and antibodies to be made.
+  topic: how much of the isoform set has functional evidence - a review's own framing
+  source:
+    doc_id: PMC8652244
+    title: Exploring the Diverse Functional and Regulatory Consequences of Alternative Splicing in Development
+      and Disease
+    authors: Titus, M. B.; Chang, A. W.; Olesnicky, E. C.
+    journal: Frontiers in Genetics
+    year: 2021
+    doi: 10.3389/fgene.2021.775395
+    bibkey: titus2021spliceform
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L10
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8652244#L10
+    quote: there is a relative paucity of examples for how different spliceforms from the same gene have
+      different functions
+  confidence: medium
+  note: 'tier: a review''s characterisation of the state of its own field, not a measurement. The phrase
+    relative paucity of examples is that review''s own and is marked in the claim as quoted from it. The
+    line cites Tress et al 2017 and Rodriguez et al 2020 for an adjacent sentence calling splicing the
+    least understood part of gene regulation, and PRO-454 establishes that those two sources and this
+    book''s other protein-level sceptical sources are one line of work, so this review is not an independent
+    voice on that point. Kind 2, a rule for the prose: a review may be cited as a review and never for
+    a primary finding, so no number in this book may rest on this record. Every line this record rests
+    on was dumped whole to a file in this pass''s own scratch directory and read from that file, never
+    from grep output or a terminal.'
+- id: PRO-458
+  claim: The same review relays the protein-level analysis as finding nearly 40 per cent of 255 splice
+    events to yield an alternative protein isoform whose expression is restricted by tissue.
+  topic: how a figure travels - the protein-level tissue-specificity share as relayed
+  source:
+    doc_id: PMC8652244
+    title: Exploring the Diverse Functional and Regulatory Consequences of Alternative Splicing in Development
+      and Disease
+    authors: Titus, M. B.; Chang, A. W.; Olesnicky, E. C.
+    journal: Frontiers in Genetics
+    year: 2021
+    doi: 10.3389/fgene.2021.775395
+    bibkey: titus2021spliceform
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L235
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8652244#L235
+    quote: In one study that examined 255 alternative splice events, nearly 40% of the splicing events
+      resulted in tissue-specific expression
+  confidence: high
+  note: 'tier: one paper''s relay of another paper''s figure. The primary is PRO-438, whose own body sentence
+    gives 95 of 255 events, or 37.3 per cent, so the relay rounds the figure upward and drops the denominator''s
+    provenance. The book must cite the primary for the figure and may cite this record only for the fact
+    of the relay. The review attributes the figure to Rodriguez et al 2020, which is the primary, so the
+    attribution is correct and the arithmetic is loose rather than wrong. Every line this record rests
+    on was dumped whole to a file in this pass''s own scratch directory and read from that file, never
+    from grep output or a terminal.'
+- id: PRO-459
+  claim: That review also carries a case against its own subject. In Drosophila Fmr1 the two major protein
+    isoforms rescued neuronal phenotypes unequally, but the weaker isoform is the scarcer one, and raising
+    its level by replacing its non-canonical start codon restored the rescue, which that review reads
+    as one function expressed at two levels rather than two functions. It adds that a real difference
+    between the two may yet be found, since the gene's developmental roles have not been examined isoform
+    by isoform.
+  topic: how much of the isoform set has functional evidence - a case that resolved to expression level
+  source:
+    doc_id: PMC8652244
+    title: Exploring the Diverse Functional and Regulatory Consequences of Alternative Splicing in Development
+      and Disease
+    authors: Titus, M. B.; Chang, A. W.; Olesnicky, E. C.
+    journal: Frontiers in Genetics
+    year: 2021
+    doi: 10.3389/fgene.2021.775395
+    bibkey: titus2021spliceform
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L239
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8652244#L239
+    quote: not all alternative protein isoforms result in differing functions
+  confidence: high
+  note: 'tier: a review''s account of a published isoform rescue experiment, with that review''s own reading
+    of it. The experiment is in Drosophila and the species is in the claim; the chapter''s argument here
+    is about standards of evidence and not about the fly. The underlying work is attributed on the line
+    to Beerman and Jongens 2011 and this pass did not open it, so the claim says what the review reports
+    rather than what the experiment showed. The review''s own closing qualification is in the claim because
+    without it the case reads as settled, and that review does not treat it as settled. Every line this
+    record rests on was dumped whole to a file in this pass''s own scratch directory and read from that
+    file, never from grep output or a terminal.'
+leads:
+- note: PMC7561204 relays at L14 that the GTEx consortium found 84 per cent of the variance between tissues
+    to be due to gene expression rather than alternative splicing, and that a re-analysis of the same
+    data found half of genes with tissue-specific transcripts while most tissue-dependent events involved
+    untranslated exons. Both are other groups' results carried in this paper's introduction behind its
+    references 11 and 12, and neither primary was opened in this pass.
+  why: The 84 per cent is the sharpest single bound in the book's vicinity on how much between-tissue
+    difference splicing accounts for, and nothing in this book carries it. CONTRIBUTING.md forbids citing
+    a paper for someone else's finding, so it cannot be written from PMC7561204. The primaries behind
+    references 11 and 12 of that paper would let the chapter state it.
+- note: The FYN worked example in PMC7561204 is readable only in the legend of its figure 4, at L41, which
+    states that the alternative side of the junction is significantly enriched in peptides from nervous
+    tissues and the main side in blood cells, and that FYN does not count twice towards the 99 cases of
+    the PGE99 set because the main side is enriched in blood cells. The PGE99 set itself is defined in
+    the body at L52. The body at L17 mentions FYN only as something the original Kim et al proteomics
+    study highlighted.
+  why: FYN is the one gene this analysis works through, and a caption cannot be the sole anchor for a
+    fact, so the case cannot be written from this paper. A body statement in another source, or the Kim
+    et al study itself, would let the chapter carry it.
+- note: Two figure legends in PMC7561204 disagree on the complement of its tissue-specific set. The legend
+    of figure 2 at L30 gives 95 tissue or group-specific events and 160 non-tissue-specific; the legend
+    of figure 3 at L38 gives 95 and 161. The body at L21 and L23 gives 255 events in the set and 95 with
+    tissue or group-specific evidence, and states no complement at all. Both lines were dumped whole and
+    read.
+  why: The discrepancy is real and sits inside one document, but it lives entirely in two captions, which
+    SCHEMA.md bars as the sole anchor for a fact, so it cannot be a claim. It is recorded here so that
+    no later pass takes either complement as the paper's figure, and so that a reader who meets 160 and
+    161 knows the book saw both.
+- note: 'PMC8652244 works through four Drosophila cases of spliceform-specific function besides the Fmr1
+    counter-case of PRO-459: CRMP at L235, TrpA1 at L236, lola at L237 and found-in-neurons at L238, and
+    a mouse case, Kif2a, at L234 with an isoform-restricted rescue of radial neuron migration and isoform-specific
+    interactors. None is recorded as a claim here.'
+  why: Animal cases belong to chapter 2 rather than to chapter 11, whose argument is about what counts
+    as evidence. The lines are named so a chapter 2 pass need not search for them, and each is a review's
+    account of someone else's experiment, so the primaries are what that pass would need.
+- note: 'Table 2 of PMC6114036 carries two columns this pass did not record: the number of studies retrieved
+    for a gene by an alternative splicing PubMed query, and whether the PULSE predictor was given the
+    gene and whether it predicted multiple functional isoforms. Counted from the dumped rows, the PULSE
+    column marks 5 of the 23 human genes missed, 6 predicted and 12 not an input. Both columns are defined
+    only in the table footnote at L62.'
+  why: A column whose meaning is given only in a footnote cannot be read into a claim, and the study-count
+    column is easily misread as the number of studies supporting the gene's case when the footnote says
+    it is the size of the gene's splicing literature. The PULSE comparison would bear on how far a predictor
+    recovers curated cases, which is the question PRO-448 to PRO-452 raise for a different predictor.
