@@ -14121,7 +14121,16 @@ claims:
     the four tissue names in this claim run to a six-word span of the cited line, which check_claim_source_echo.py
     reports at that threshold. The names of four tissues in a fixed order have no synonym, so the span
     stays. Every line this record rests on was dumped whole to a file in this pass''s own scratch directory
-    and read from that file, never from grep output or a terminal.'
+    and read from that file, never from grep output or a terminal.
+
+
+    A tension with PRO-445, found 2026-12-21 after an advisory review, and this project''s own arithmetic
+    rather than anything either line states: L24 puts more than 50 per cent of the 87 group-level events
+    in nervous tissues, while L45 gives the nervous subset as 43 events, and 43 of 87 is 49.4 per cent.
+    The two lines describe the subset differently, L24 as events with significant group-specific differences
+    and L45 as the events with the most evidence of group-specific splicing, and no line read reconciles
+    them. Kind 2, a rule for the prose: the two figures may not be printed in one passage as though they
+    were one series, and the chapter now prints only this record''s share.'
 - id: PRO-440
   claim: 'Set against the whole gene set, human alternative exons are mostly recent: that analysis puts
     76 per cent of them in the primate clade, arriving over the last 90 million years, and only 5.7 per
@@ -14209,7 +14218,16 @@ claims:
     scope. Both figures in this record cite a figure for support, and both are stated in the body sentence
     quoted here rather than in that figure''s legend. Every line this record rests on was dumped whole
     to a file in this pass''s own scratch directory and read from that file, never from grep output or
-    a terminal.'
+    a terminal.
+
+
+    A denominator caution added 2026-12-21 after an advisory review. L40 states the 73.7 per cent without
+    naming what it is a share of, and this note''s sentence above supplying the 95 of PRO-438 is this
+    project''s reading rather than the line''s. Two candidates both reduce to the same fraction on this
+    book''s own arithmetic, 70 of 95 and 56 of 76, the second being the 76 distinct events behind the
+    PGE99 set defined at L52. Kind 2, a rule for the prose: no chapter sentence may attach a denominator
+    to this figure, and the chapter now states it as a share of the events that showed tissue specificity
+    at the protein level.'
 - id: PRO-443
   claim: Those authors draw the limit themselves. Because the events they detect differ so sharply in
     age from the alternative exons of the gene set at large, they state that their findings do not carry
@@ -14297,7 +14315,15 @@ claims:
     the individual terms are on L46 and are not restated, because the claim names which terms were enriched
     rather than how strongly. The paper points at a supplementary table for the full term lists and that
     table is not read here. Every line this record rests on was dumped whole to a file in this pass''s
-    own scratch directory and read from that file, never from grep output or a terminal.'
+    own scratch directory and read from that file, never from grep output or a terminal.
+
+
+    Two corrections, 2026-12-21, after an advisory review. The sentence above calling the two subsets
+    parts of the 95 tissue or group-specific events of PRO-438 names the wrong parent set: L23 gives 87
+    events with significant differences between tissue groups and 95 with either tissue or group-specific
+    evidence, and a group-specific subset belongs to the 87. And 43 of those 87 is 49.4 per cent, which
+    sits awkwardly beside the more-than-half of PRO-439; PRO-439''s note now carries that tension and
+    the rule that follows from it. The event and gene counts stay as the line prints them.'
 - id: PRO-446
   claim: Those authors state what their design cannot show. Because three experiment-level peptides were
     required on each side of an event, the analysis cannot demonstrate of any event that it is not tissue-specific,
@@ -14360,9 +14386,10 @@ claims:
     rests on was dumped whole to a file in this pass''s own scratch directory and read from that file,
     never from grep output or a terminal.'
 - id: PRO-448
-  claim: 'That classifier takes 45 features in five categories, one of which is evolution, and two of
-    its features measure conservation directly: a comparative-genomics coding score, and a variant of
-    the APPRIS CORSAIR module that dates an isoform by how far out a gapless orthologue can still be found.'
+  claim: 'That classifier takes 45 features in five categories, and the category its authors call evolution
+    is made of conservation scores. Three contribute: a comparative-genomics coding score, the APPRIS
+    CORSAIR module, which counts homologues that align with no gaps, and a variant of it that scores an
+    isoform by how far out such an orthologue is still found.'
   topic: predicting isoform importance - what the classifier reads
   source:
     doc_id: PMC8140736
@@ -14376,19 +14403,33 @@ claims:
     metadata_source: paperclip meta.json
   evidence:
     text_access: full_text
-    lines: L62,L65
-    anchor: https://paperclip.gxl.ai/citations/papers/PMC8140736#L62,L65
-    quote: we collected 45 predictive features for both canonical (APPRIS principal) and alternative splice
-      isoforms
+    lines: L53,L62,L65
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8140736#L53,L62,L65
+    quote: the evolutionary features were made up of sequence conservation scores from Alt-CORSAIR, APPRIS
+      and PhyloCSF
   confidence: high
-  note: 'tier: description of a predictor''s inputs, read from its methods. The two conservation features
-    are named on L62 and the 45 features and five categories on L65. This record exists so that the chapter
-    can say in its own voice what no line of the paper says: cross-species conservation is among the inputs
-    to the score and is also offered as evidence that the score finds functional isoforms. That step is
-    kind 3, this project''s judgement, so the book must own it or stay silent, and it must not be written
-    behind a citation to this paper. The selection test of PRO-449 to PRO-451 uses human population variation
-    instead, which is not among the features. Every line this record rests on was dumped whole to a file
-    in this pass''s own scratch directory and read from that file, never from grep output or a terminal.'
+  note: 'tier: description of a predictor''s inputs, read from its methods. L65 gives 45 features in five
+    categories and states what the evolutionary category is made of; L62 names the two conservation measures
+    added beyond APPRIS; L53 names CORSAIR among the APPRIS features and says what it counts. This record
+    exists so the chapter can set the inputs beside PRO-460, which carries what the paper reports about
+    high-scoring isoforms and conservation. Reading the pair as circular is kind 3, this project''s judgement:
+    the book must own it in its own voice and it must not be written behind a citation to this paper.
+    Every line this record rests on was dumped whole to a file in this pass''s own scratch directory and
+    read from that file, never from grep output or a terminal.
+
+
+    AMENDED 2026-12-21, same pass, after an advisory review of the committed section. Three corrections,
+    all from re-reading L65 whole. First, the method defect that caused them: L65 is 1,143 characters
+    and the first read of it was displayed through `cut -c1-900`, which cut the sentence that names the
+    evolutionary features and left the earlier version of this claim resting on a line this pass had not
+    seen the end of. The tail is the decisive span and is now the quote. Second, the earlier claim said
+    two features measure conservation directly, counting only PhyloCSF and Alt-CORSAIR from L62; the body
+    names three once CORSAIR itself is counted from L53, and the whole evolutionary category is conservation.
+    L53 is therefore now cited. Third, the earlier note licensed a sentence saying the variation test
+    of PRO-449 rests on data that is not among the features. That is an absence over a feature list the
+    body only partly enumerates, since L50, L53 and L66 each send the full list to the Supplementary Material,
+    which research/SCHEMA.md puts outside what a claim may carry. The licence is withdrawn and the sentence
+    it supported has been removed from the chapter.'
 - id: PRO-449
   claim: The selection test compares allele-frequency classes rather than species. Exons were binned in
     five score intervals, and in each bin the non-synonymous to synonymous variant ratio was taken separately
@@ -14578,7 +14619,7 @@ claims:
 - id: PRO-455
   claim: 'That curation prints its 23 human genes by name: AR, BCAR1, BDNF, BIRC5, BOK, CD44, CFLAR, CSPP1,
     DPF3, EIF4G1, EIF4G2, HBS1L, KLF6, MADD, MST1R, PML, PGAM5, PRMT5, STIM2, SUN1, TICAM1, TICAM2 and
-    TP63, each with a row of its own in that paper''s second table.'
+    TP63, set out as twelve rows of that paper''s second table with two genes to a row.'
   topic: how much of the isoform set has functional evidence - which genes they are
   source:
     doc_id: PMC6114036
@@ -14736,6 +14777,38 @@ claims:
     without it the case reads as settled, and that review does not treat it as settled. Every line this
     record rests on was dumped whole to a file in this pass''s own scratch directory and read from that
     file, never from grep output or a terminal.'
+- id: PRO-460
+  claim: Those authors report that the isoforms their classifier scored as functionally important carried
+    measurable conservation across species and had significantly fewer broken functional domains than
+    the rest.
+  topic: predicting isoform importance - what the authors offer as validation
+  source:
+    doc_id: PMC8140736
+    title: Assessing the functional relevance of splice isoforms
+    authors: Pozo, F.; Martinez-Gomez, L.; Walsh, T. A.; Rodriguez, J. M.; Di Domenico, T.; Abascal, F.;
+      Vazquez, J.; Tress, M. L.
+    journal: NAR Genomics and Bioinformatics
+    year: 2021
+    doi: 10.1093/nargab/lqab044
+    bibkey: pozo2021trifid
+    metadata_source: paperclip meta.json
+  evidence:
+    text_access: full_text
+    lines: L12
+    anchor: https://paperclip.gxl.ai/citations/papers/PMC8140736#L12
+    quote: Isoforms predicted as functionally important by the algorithm had measurable cross species
+      conservation and significantly fewer broken functional domains
+  confidence: high
+  note: 'tier: a property the authors report of their own predictor''s output. Written 2026-12-21 after
+    an advisory review found the chapter asserting this from a note rather than from a claim. L12 is this
+    paper''s abstract, which is a line of its own document and is cited as such; the line states the conservation
+    as a property the high-scoring isoforms had, not as an argument those authors build, and the claim
+    follows the line rather than the stronger reading. Set beside PRO-448, which records that the predictor''s
+    evolutionary features are conservation scores, this is the pair the chapter needs; drawing the circularity
+    from the pair is kind 3, this project''s judgement, and the chapter states it in its own voice. Nothing
+    else in this file cites L12, and PRO-451''s note quotes a different span of it for the purifying-selection
+    sentence. Every line this record rests on was dumped whole to a file in this pass''s own scratch directory
+    and read from that file, never from grep output or a terminal.'
 leads:
 - note: 'The mapping from each microexon combination to each protein C-terminus could not be stated from
     any single line in the corpus. Park and Nam name junctions (ex4:ex6, ex4:22bp, ex4:3bp, ex4:18bp),
